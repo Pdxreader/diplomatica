@@ -1,0 +1,233 @@
+// Build-time data layer. Mirrors the data scope spec (Part 4):
+//   entity, field, source, license tables + observation rows,
+//   and a current_value view that pages and the API read from.
+//
+// Every folder in datasets/ is a source: source.json, optional fields.json,
+// and observations.json (or an observations/ folder of per-entity files).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { CATEGORIES } from '../../scripts/lib/fields.mjs';
+
+const ROOT = process.cwd();
+const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+export const SITE = 'https://diplomatica.io';
+export { CATEGORIES };
+
+const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
+
+export const getEntities = once(() => readJson('data/entities.json'));
+export const getLicenses = once(() => new Map(readJson('data/licenses.json').map((l) => [l.id, l])));
+
+const getDatasetDirs = once(() => fs.readdirSync(path.join(ROOT, 'datasets'), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, 'datasets', d.name, 'source.json')))
+  .map((d) => d.name));
+
+export const getSources = once(() => new Map(getDatasetDirs().map((d) => {
+  const s = readJson(`datasets/${d}/source.json`);
+  return [s.id, { ...s, dir: d }];
+})));
+
+export const getFields = once(() => {
+  const all = [];
+  for (const d of getDatasetDirs()) {
+    const p = `datasets/${d}/fields.json`;
+    if (fs.existsSync(path.join(ROOT, p))) all.push(...readJson(p));
+  }
+  const map = new Map();
+  for (const f of all) if (!map.has(f.key)) map.set(f.key, f);
+  const catOrder = new Map(CATEGORIES.map((c, i) => [c.id, i]));
+  return [...map.values()].sort((a, b) => (catOrder.get(a.category) ?? 99) - (catOrder.get(b.category) ?? 99) || (a.order ?? 1e6) - (b.order ?? 1e6) || a.label.localeCompare(b.label));
+});
+const fieldMap = once(() => new Map(getFields().map((f) => [f.key, f])));
+export const getField = (key) => fieldMap().get(key);
+export const publicFields = () => getFields().filter((f) => f.tier !== 'premium');
+
+const entityMap = once(() => {
+  const m = new Map();
+  for (const e of getEntities()) {
+    m.set(e.id, e);
+    if (e.iso3 && !m.has(e.iso3)) m.set(e.iso3, e);
+    if (e.gec) m.set(`gec:${e.gec}`, e);
+  }
+  return m;
+});
+export const getEntity = (id) => entityMap().get(id);
+
+// Resolves the entity key on an observation row: entity_id, or iso3/gec aliases.
+function resolveEntityId(row) {
+  if (row.entity_id && entityMap().has(row.entity_id)) return entityMap().get(row.entity_id).id;
+  if (row.iso3 && entityMap().has(row.iso3)) return entityMap().get(row.iso3).id;
+  if (row.gec && entityMap().has(`gec:${row.gec}`)) return entityMap().get(`gec:${row.gec}`).id;
+  return null;
+}
+
+// All observation rows, grouped by entity.
+const getObservations = once(() => {
+  const byEntity = new Map();
+  const push = (row) => {
+    const id = resolveEntityId(row);
+    if (!id) return;
+    row.entity_id = id;
+    if (!byEntity.has(id)) byEntity.set(id, []);
+    byEntity.get(id).push(row);
+  };
+  for (const d of getDatasetDirs()) {
+    const file = path.join(ROOT, 'datasets', d, 'observations.json');
+    const dir = path.join(ROOT, 'datasets', d, 'observations');
+    if (fs.existsSync(file)) readJson(`datasets/${d}/observations.json`).forEach(push);
+    if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) readJson(`datasets/${d}/observations/${f}`).forEach(push);
+  }
+  return byEntity;
+});
+
+const periodKey = (p) => (p ? String(p).slice(-10) : '');
+
+// current_value view: latest period per entity and field, then the highest-priority source.
+const getCurrent = once(() => {
+  const sources = getSources();
+  const out = new Map();
+  for (const [id, rows] of getObservations()) {
+    const best = new Map();
+    for (const r of rows) {
+      const prev = best.get(r.field_key);
+      if (!prev) { best.set(r.field_key, r); continue; }
+      const pa = periodKey(r.period), pb = periodKey(prev.period);
+      const qa = sources.get(r.source_id)?.priority ?? 0, qb = sources.get(prev.source_id)?.priority ?? 0;
+      if (pa > pb || (pa === pb && qa > qb)) best.set(r.field_key, r);
+    }
+    out.set(id, best);
+  }
+  return out;
+});
+
+export function currentValues(entityId, { includePremium = false } = {}) {
+  const m = getCurrent().get(entityId) || new Map();
+  if (includePremium) return m;
+  return new Map([...m].filter(([k]) => getField(k)?.tier !== 'premium'));
+}
+
+export function currentValue(entityId, key) {
+  return getCurrent().get(entityId)?.get(key) ?? null;
+}
+
+// Rankings among sovereign states, by value_num, highest first.
+const rankCache = new Map();
+export function ranking(key) {
+  if (rankCache.has(key)) return rankCache.get(key);
+  const rows = getEntities()
+    .filter((e) => e.kind === 'sovereign')
+    .map((e) => ({ entity: e, obs: currentValue(e.id, key) }))
+    .filter((r) => r.obs?.value_num != null)
+    .sort((a, b) => b.obs.value_num - a.obs.value_num)
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+  rankCache.set(key, rows);
+  return rows;
+}
+export function rankOf(entityId, key) {
+  const rows = ranking(key);
+  const hit = rows.find((r) => r.entity.id === entityId);
+  return hit ? { rank: hit.rank, of: rows.length } : null;
+}
+
+// ---- Presentation ----
+
+export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key ? `#${key}` : ''}`;
+
+export function plainValue(v) {
+  if (v == null) return null;
+  if (typeof v !== 'object') return v;
+  const strip = (s) => s?.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+  const conv = (n) => {
+    if (!n.items && !n.note) return strip(n.text) ?? null;
+    const o = {};
+    if (n.text) o.text = strip(n.text);
+    if (n.items) for (const it of n.items) o[it.label] = conv(it);
+    if (n.note) o.note = strip(n.note);
+    return o;
+  };
+  return conv(v);
+}
+
+export function cite(e, f, obs) {
+  const src = getSources().get(obs.source_id);
+  const period = obs.period ? ` (${obs.period})` : '';
+  return `Diplomatica Factbook, ${e.name}, ${f?.label || obs.field_key}${period}, from ${src?.publisher ?? obs.source_id}, ${src?.dataset ?? ''}, retrieved ${obs.retrieved_at}. ${pageUrl(e, obs.field_key)}`.replace(/, ,/g, ',');
+}
+
+// One fact in the API shape from the spec.
+export function fact(e, obs) {
+  const f = getField(obs.field_key);
+  const src = getSources().get(obs.source_id);
+  const lic = getLicenses().get(obs.license_id);
+  return {
+    entity: e.id,
+    field: obs.field_key,
+    label: f?.label ?? obs.field_key,
+    value: plainValue(obs.value),
+    value_num: obs.value_num ?? null,
+    unit: obs.unit ?? f?.unit ?? null,
+    period: obs.period ?? null,
+    as_of: obs.as_of ?? null,
+    method: obs.method ?? null,
+    note: obs.note ?? null,
+    source: src ? { id: src.id, name: `${src.publisher}, ${src.dataset}`, url: src.url } : { id: obs.source_id },
+    license: lic ? { id: lic.id, commercial: lic.commercial } : { id: obs.license_id },
+    cite: cite(e, f, obs),
+    url: pageUrl(e, obs.field_key),
+  };
+}
+
+export function entitySummary(e) {
+  const pick = (k) => currentValue(e.id, k);
+  return {
+    id: e.id, name: e.name, kind: e.kind, region: e.region,
+    iso2: e.iso2, iso3: e.iso3, gec: e.gec, capital: e.capital,
+    population: pick('people.population')?.value_num ?? null,
+    url: pageUrl(e),
+    api: `${SITE}/v1/entities/${e.id}.json`,
+  };
+}
+
+export function formatUsd(n) {
+  const a = Math.abs(n);
+  if (a >= 1e12) return `$${(n / 1e12).toFixed(2)} trillion`;
+  if (a >= 1e9) return `$${(n / 1e9).toFixed(1)} billion`;
+  if (a >= 1e6) return `$${(n / 1e6).toFixed(1)} million`;
+  return `$${Math.round(n).toLocaleString('en-US')}`;
+}
+export const formatNumber = (n, digits = 2) => (n == null ? '' : n.toLocaleString('en-US', { maximumFractionDigits: digits }));
+
+// Short display of a numeric observation using its field's unit.
+export function formatNum(obs, f) {
+  const n = obs?.value_num;
+  if (n == null) return obs?.value_text ?? '';
+  const unit = obs.unit ?? f?.unit;
+  if (unit === 'USD') return formatUsd(n);
+  if (unit === 'people') return formatNumber(n, 0);
+  if (unit === 'percent' || unit === 'percent of GDP' || unit === 'percent of population') return `${formatNumber(n)}%`;
+  if (unit === 'sq km') return `${formatNumber(n, 0)} sq km`;
+  if (unit === 'Btu' || unit === 'metric tonnes') return n >= 1e6 ? `${formatNumber(n / 1e6, 1)} million ${unit}` : `${formatNumber(n)} ${unit}`;
+  return `${formatNumber(n)}${unit ? ` ${unit}` : ''}`;
+}
+
+export function flagEmoji(iso2) {
+  if (!iso2 || iso2.length !== 2 || iso2 === 'XK' || iso2 === 'UM') return '';
+  return String.fromCodePoint(...[...iso2.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+}
+
+export const KEY_FACTS = [
+  { key: 'people.population', label: 'Population' },
+  { key: 'geography.area', label: 'Area' },
+  { key: 'government.capital', label: 'Capital', text: (e) => e.capital },
+  { key: 'economy.gdp_ppp', label: 'GDP (PPP)' },
+  { key: 'economy.gdp_per_capita_ppp', label: 'GDP per person (PPP)' },
+  { key: 'people.life_expectancy', label: 'Life expectancy' },
+  { key: 'people.median_age', label: 'Median age' },
+  { key: 'derived.population_density', label: 'Population density' },
+];
+
+export const KIND_LABEL = {
+  sovereign: 'Country', dependency: 'Dependency', disputed: 'Disputed territory',
+  ocean: 'Ocean', world: 'World', other: 'Other',
+};

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSources, getLicenses } from '../lib/data.js';
+const sources = [...getSources().values()];
+const licenses = getLicenses();
+---
+<Base title="Sources and licenses" description="Where every figure in the Diplomatica Factbook comes from, and the license it is published under.">
+  <h1 style="margin-top:40px">Sources and licenses</h1>
+  <p class="lede">Every fact names one of these sources. When two sources cover the same field, the page shows the most recent period, and then the source with higher priority. Older values are kept, never overwritten.</p>
+  {sources.map((s) => (
+    <section id={s.id} class="card" style="padding:18px 20px;margin:16px 0">
+      <h2 style="margin:0 0 4px;font-size:1.25rem">{s.dataset}</h2>
+      <div class="muted">{s.publisher} · <a href={s.url}>{s.url}</a></div>
+      {s.note && <p>{s.note}</p>}
+      <p style="margin:0;font-size:.92rem">License: <a href={licenses.get(s.license_id)?.url}>{licenses.get(s.license_id)?.name}</a> · Commercial use: {licenses.get(s.license_id)?.commercial} · Updates: {s.cadence} · Last checked {s.last_checked}{s.mirror_commit && <> · Mirror commit <code>{s.mirror_commit.slice(0, 7)}</code></>}</p>
+    </section>
+  ))}
+</Base>

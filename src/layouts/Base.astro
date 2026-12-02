@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+const { title, description = 'Clear, cited facts about every country, for people and AI agents.', jsonld, nav = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title ? `${title} · Diplomatica Factbook` : 'Diplomatica Factbook: country facts you can cite';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM guide" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Diplomatica Factbook" />
+    <meta name="theme-color" content="#0e5a63" />
+    <slot name="head" />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.8 3 4.2 6.3 4.2 10S14.8 19 12 22M12 2C9.2 5 7.8 8.3 7.8 12S9.2 19 12 22"/></svg>
+          Diplomatica <small>Factbook</small>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/countries/" aria-current={nav === 'countries' ? 'page' : undefined}>Countries</a>
+          <a href="/rank/" aria-current={nav === 'rank' ? 'page' : undefined}>Rankings</a>
+          <a class="optional" href="/compare/" aria-current={nav === 'compare' ? 'page' : undefined}>Compare</a>
+          <a href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>API</a>
+          <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <strong style="color:var(--ink)">Diplomatica Factbook</strong><br />
+          Country facts you can trust and cite.
+        </div>
+        <div>
+          Base data: CIA <em>World Factbook</em>, final edition (public domain).<br />
+          <a href="/sources/">Sources and licenses</a> · <a href="/fields/">All fields</a> · <a href="/data/">API</a> · <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

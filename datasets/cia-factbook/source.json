@@ -1,0 +1,12 @@
+{
+  "id": "cia-factbook-final",
+  "publisher": "Central Intelligence Agency",
+  "dataset": "The World Factbook (final edition)",
+  "url": "https://github.com/factbook/factbook.json",
+  "license_id": "public-domain-us-gov",
+  "cadence": "frozen",
+  "priority": 10,
+  "last_checked": "2026-12-02",
+  "mirror_commit": "144d6977b2b01ac1cbd220de754c0a005616760b",
+  "note": "The CIA discontinued The World Factbook on 4 February 2026. These are its final published values, most of them estimates for 2023 to 2025."
+}

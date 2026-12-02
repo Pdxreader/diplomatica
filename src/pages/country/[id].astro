@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import FieldValue from '../../components/FieldValue.astro';
+import {
+  getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, cite,
+  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE,
+} from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return getEntities().map((e) => ({ params: { id: e.id } }));
+}
+
+const e = getEntity(Astro.params.id);
+const values = currentValues(e.id);
+const url = pageUrl(e);
+const sources = getSources();
+const licenses = getLicenses();
+
+// Group current values by category, in catalog order.
+const groups = CATEGORIES.map((c) => ({
+  ...c,
+  rows: [...values.values()]
+    .map((obs) => ({ obs, f: getField(obs.field_key) }))
+    .filter((r) => r.f?.category === c.id)
+    .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6)),
+})).filter((g) => g.rows.length);
+
+const facts = KEY_FACTS.map((k) => {
+  const obs = values.get(k.key);
+  const text = k.text ? k.text(e) : obs?.value_num != null ? formatNum(obs, getField(k.key)) : null;
+  return text ? { ...k, obs, text, rank: getField(k.key)?.rankable && e.kind === 'sovereign' ? rankOf(e.id, k.key) : null } : null;
+}).filter(Boolean);
+
+const background = values.get('intro.background')?.value?.text?.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') ?? '';
+const firstSentence = background.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
+const description = `${e.name}: population, economy, government, geography and more, each with its source and date. ${firstSentence}`.trim().slice(0, 300);
+const usedSources = [...new Set([...values.values()].map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
+const pageCitation = `Diplomatica Factbook, "${e.name}." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
+const srcLabel = (obs) => {
+  const s = sources.get(obs.source_id);
+  return s?.id === 'cia-factbook-final' ? null : `${s?.publisher ?? obs.source_id}${obs.period ? `, ${obs.period}` : ''}`;
+};
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': e.kind === 'ocean' ? 'Place' : 'Country',
+      '@id': `${url}#entity`,
+      name: e.name,
+      alternateName: [e.name_official, e.name_local].filter((x) => x && x !== e.name),
+      identifier: [e.iso2, e.iso3].filter(Boolean),
+      url,
+      description: firstSentence,
+      ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      name: `${e.name} · Diplomatica Factbook`,
+      about: { '@id': `${url}#entity` },
+      isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Countries', item: `${SITE}/countries/` },
+          { '@type': 'ListItem', position: 2, name: e.region, item: `${SITE}/countries/#${e.region_id}` },
+          { '@type': 'ListItem', position: 3, name: e.name, item: url },
+        ],
+      },
+    },
+  ],
+};
+---
+<Base title={e.name} description={description} jsonld={jsonld} nav="countries">
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / {e.name}</nav>
+
+  <div class="country-head">
+    {flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
+    <div>
+      <h1>{e.name}</h1>
+      <div class="codes">
+        <span class="badge">{KIND_LABEL[e.kind]}</span>
+        {e.name_official && e.name_official !== e.name && <> · {e.name_official}</>}
+        {e.iso2 && <> · ISO <code>{e.iso2}</code> / <code>{e.iso3}</code></>}
+        {' '}· CIA code <code>{e.gec}</code>
+      </div>
+    </div>
+  </div>
+
+  {facts.length > 0 && (
+    <dl class="facts" aria-label="Key facts">
+      {facts.map((k) => (
+        <div class="fact">
+          <dt>{k.label}</dt>
+          <dd>
+            <a href={`#${k.key}`}>{k.text}</a>
+            <span class="yr">
+              {k.obs?.period && <>{k.obs.period}</>}
+              {k.rank && <>{k.obs?.period ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <div class="country-grid">
+    <aside class="toc" aria-label="On this page">
+      <div class="eyebrow">On this page</div>
+      <ol>
+        {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        <li><a href="#cite">Cite and reuse</a></li>
+      </ol>
+    </aside>
+
+    <article>
+      {groups.map((g) => (
+        <section class="section" id={g.id}>
+          <h2>{g.title}</h2>
+          <dl class="fields">
+            {g.rows.map(({ obs, f }) => (
+              <div class="field" id={f.key}>
+                <dt>
+                  <a class="anchor" href={`#${f.key}`}>{f.label}</a>
+                  {f.rankable && e.kind === 'sovereign' && rankOf(e.id, f.key) && (
+                    <div class="muted" style="font-weight:400;font-size:.85rem"><a href={`/rank/${f.key}/`}>Rank {rankOf(e.id, f.key).rank} of {rankOf(e.id, f.key).of}</a></div>
+                  )}
+                </dt>
+                <dd>
+                  {typeof obs.value === 'object' && obs.value !== null ? <FieldValue field={obs.value} /> : <div>{formatNum(obs, f)}</div>}
+                  {obs.note && <div class="note">{obs.note}</div>}
+                  {srcLabel(obs) && <div class="src">Source: {srcLabel(obs)}</div>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+
+      <section class="section" id="cite">
+        <h2>Cite and reuse</h2>
+        <div class="card cite">
+          <div class="eyebrow">Cite this page</div>
+          <p data-citation>{pageCitation}</p>
+          <div class="row">
+            <button class="btn" type="button" data-copy>Copy citation</button>
+            <a class="btn" href={`/v1/entities/${e.id}.json`}>JSON for {e.name}</a>
+          </div>
+        </div>
+        <p class="muted" style="font-size:.9rem">Every fact on this page has its own link (click a label) and a ready-made citation in the JSON. Sources:</p>
+        <ul class="muted" style="font-size:.9rem">
+          {usedSources.map((s) => (
+            <li><a href={`/sources/#${s.id}`}>{s.publisher}, {s.dataset}</a> ({licenses.get(s.license_id)?.name}). {s.note}</li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </div>
+</Base>
+<script>
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const t = document.querySelector('[data-citation]')?.textContent || '';
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => (b.textContent = 'Copy citation'), 2000);
+  }));
+</script>

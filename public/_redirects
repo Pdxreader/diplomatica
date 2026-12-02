@@ -1,0 +1,11 @@
+# Cloudflare Pages / Netlify rewrites so the API also answers without ".json",
+# matching the spec's GET /v1/entities/{id} style.
+/v1/entities              /v1/entities.json                200
+/v1/fields                /v1/fields.json                  200
+/v1/sources               /v1/sources.json                 200
+/v1/licenses              /v1/licenses.json                200
+/v1/entities/:id          /v1/entities/:id.json            200
+/v1/fields/:key/ranking   /v1/fields/:key/ranking.json     200
+/v1/fields/:key           /v1/fields/:key.json             200
+/compare/*                /compare/                        200
+/rankings/*               /rank/                           301

@@ -1,0 +1,14 @@
+[
+ {
+  "key": "derived.population_density",
+  "category": "derived",
+  "label": "Population density",
+  "description": "People per square kilometre of total area.",
+  "unit": "people per sq km",
+  "value_type": "number",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": true,
+  "higher_is": "neutral"
+ }
+]
