@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FieldValue from '../../components/FieldValue.astro';
 import {
-  getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, cite,
+  getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE,
 } from '../../lib/data.js';
 
@@ -159,7 +159,12 @@ const jsonld = {
     </article>
   </div>
 </Base>
+<script type="application/json" id="field-aliases" set:html={JSON.stringify(Object.fromEntries(getAliasMap()))}></script>
 <script>
+  // Old field keys in a link's #anchor jump to the current field.
+  const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (aliases[h]) location.replace(`#${aliases[h]}`);
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const t = document.querySelector('[data-citation]')?.textContent || '';
     try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy'; }

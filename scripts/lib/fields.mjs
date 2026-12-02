@@ -74,11 +74,66 @@ const FACTBOOK_KEY_OVERRIDES = {
   'military:Military expenditures': 'military.expenditures',
 };
 
+// Shorter keys for long auto-generated ones (kept under ~40 characters, no units or years).
+// Set before launch, so they need no aliases.
+const SHORT_KEYS = {
+  'geography.major_watersheds_area_sq_km': 'geography.major_watersheds',
+  'geography.major_rivers_by_length_in_km': 'geography.major_rivers',
+  'geography.major_lakes_area_sq_km': 'geography.major_lakes',
+  'people.children_under_the_age_of_5_years_underweight': 'people.child_underweight',
+  'people.currently_married_women_ages_15_49': 'people.married_women',
+  'people.school_life_expectancy_primary_to_tertiary_education': 'people.school_life_expectancy',
+  'people.hiv_aids_people_living_with_hiv_aids': 'people.hiv_living_with',
+  'environment.international_environmental_agreements': 'environment.intl_agreements',
+  'environment.total_renewable_water_resources': 'environment.renewable_water',
+  'government.international_law_organization_participation': 'government.intl_law_participation',
+  'government.international_organization_participation': 'government.intl_org_participation',
+  'government.legislative_branch_lower_chamber': 'government.legislature_lower',
+  'government.legislative_branch_upper_chamber': 'government.legislature_upper',
+  'government.diplomatic_representation_in_the_us': 'government.diplomats_in_us',
+  'government.diplomatic_representation_from_the_us': 'government.diplomats_from_us',
+  'economy.gdp_composition_by_sector_of_origin': 'economy.gdp_by_sector',
+  'economy.gdp_composition_by_end_use': 'economy.gdp_by_end_use',
+  'economy.industrial_production_growth_rate': 'economy.industrial_growth',
+  'economy.youth_unemployment_rate_ages_15_24': 'economy.youth_unemployment_rate',
+  'economy.reserves_of_foreign_exchange_and_gold': 'economy.fx_reserves',
+  'economy.household_income_or_consumption_by_percentage_share': 'economy.household_income_shares',
+  'economy.ease_of_doing_business_index_scores': 'economy.ease_of_doing_business',
+  'communications.telephones_mobile_cellular': 'communications.mobile_phones',
+  'communications.telephones_fixed_lines': 'communications.fixed_phones',
+  'communications.broadband_fixed_subscriptions': 'communications.broadband_subscriptions',
+  'transportation.civil_aircraft_registration_country_code_prefix': 'transportation.aircraft_reg_prefix',
+  'transportation.airports_with_paved_runways': 'transportation.airports_paved',
+  'transportation.airports_with_unpaved_runways': 'transportation.airports_unpaved',
+  'military.military_and_security_forces': 'military.forces',
+  'military.military_and_security_service_personnel_strengths': 'military.personnel_strengths',
+  'military.military_equipment_inventories_and_acquisitions': 'military.equipment_inventories',
+  'military.military_service_age_and_obligation': 'military.service_age_and_obligation',
+  'military.military_deployments': 'military.deployments',
+  'military.military_note': 'military.note',
+  'transnational.refugees_and_internally_displaced_persons': 'transnational.refugees_and_idps',
+  'energy.electricity_installed_generating_capacity': 'energy.generating_capacity',
+  'energy.electricity_from_hydroelectric_plants': 'energy.electricity_from_hydro',
+  'energy.electricity_from_other_renewable_sources': 'energy.electricity_from_other_renewables',
+  'energy.refined_petroleum_products_production': 'energy.refined_petroleum_production',
+  'energy.refined_petroleum_products_consumption': 'energy.refined_petroleum_consumption',
+  'energy.refined_petroleum_products_exports': 'energy.refined_petroleum_exports',
+  'energy.refined_petroleum_products_imports': 'energy.refined_petroleum_imports',
+  'energy.carbon_dioxide_emissions_from_consumption_of_energy': 'energy.co2_emissions_from_energy',
+};
+
+// Keys renamed after launch go here as { newKey: [oldKey, ...] }. The site and API
+// resolve old keys to new ones, so a rename is a redirect, not a breaking change.
+export const FIELD_ALIASES = {};
+
 export function fieldKeyFor(category, factbookName) {
   const o = FACTBOOK_KEY_OVERRIDES[`${category}:${factbookName.trim()}`];
   if (o) return o;
-  return `${category}.${slugify(factbookName).replace(/-/g, '_')}`;
+  const auto = `${category}.${slugify(factbookName).replace(/-/g, '_')}`;
+  return SHORT_KEYS[auto] ?? auto;
 }
+
+export const METHODS = ['reported', 'estimate', 'forecast', 'derived', 'factbook_final'];
 
 // Labels, units and ranking direction for headline fields.
 export const CURATED_FIELDS = {

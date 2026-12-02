@@ -40,7 +40,10 @@ export const getFields = once(() => {
   return [...map.values()].sort((a, b) => (catOrder.get(a.category) ?? 99) - (catOrder.get(b.category) ?? 99) || (a.order ?? 1e6) - (b.order ?? 1e6) || a.label.localeCompare(b.label));
 });
 const fieldMap = once(() => new Map(getFields().map((f) => [f.key, f])));
-export const getField = (key) => fieldMap().get(key);
+// Old keys (aliases) resolve to their current field, so renames never break links.
+export const getAliasMap = once(() => new Map(getFields().flatMap((f) => (f.aliases ?? []).map((a) => [a, f.key]))));
+export const resolveFieldKey = (key) => (fieldMap().has(key) ? key : getAliasMap().get(key) ?? null);
+export const getField = (key) => fieldMap().get(resolveFieldKey(key));
 export const publicFields = () => getFields().filter((f) => f.tier !== 'premium');
 
 const entityMap = once(() => {
@@ -90,6 +93,8 @@ const getCurrent = once(() => {
   for (const [id, rows] of getObservations()) {
     const best = new Map();
     for (const r of rows) {
+      if (r.method === 'forecast') continue; // a projection never beats an actual
+      r.field_key = resolveFieldKey(r.field_key) ?? r.field_key;
       const prev = best.get(r.field_key);
       if (!prev) { best.set(r.field_key, r); continue; }
       const pa = periodKey(r.period), pb = periodKey(prev.period);

@@ -1,6 +1,7 @@
 [
  {
   "key": "derived.population_density",
+  "aliases": [],
   "category": "derived",
   "label": "Population density",
   "description": "People per square kilometre of total area.",

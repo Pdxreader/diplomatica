@@ -52,6 +52,7 @@ fs.writeFileSync(path.join(OUT, 'source.json'), JSON.stringify({
 fs.writeFileSync(path.join(OUT, 'fields.json'), JSON.stringify([
   {
     key: 'derived.population_density',
+    aliases: [],
     category: 'derived',
     label: 'Population density',
     description: 'People per square kilometre of total area.',
