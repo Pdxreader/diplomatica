@@ -53,3 +53,13 @@ Pages / Netlify format: they let the API answer without `.json`, serve
 
 - CIA World Factbook final edition via [factbook/factbook.json](https://github.com/factbook/factbook.json) (CC0).
 - Country code crosswalk (GEC to ISO) from [datasets/country-codes](https://github.com/datasets/country-codes) (ODC PDDL), with manual fixes for Serbia, Kosovo, Svalbard, Jan Mayen, Gaza Strip, West Bank and US Pacific islands.
+
+## Search and AI discovery
+
+- Every page sets a canonical URL, description, Open Graph/Twitter card (`public/og.png`) and one schema.org `@graph` (Organization, WebSite, plus page nodes) from `src/layouts/Base.astro` and `src/lib/seo.js`.
+- Country pages: Country/Place, Dataset (for Google Dataset Search), FAQPage from the "in brief" answers (`src/lib/answers.js`), and a Markdown copy at `/country/{id}.md`.
+- Field and ranking pages: Dataset, ItemList and BreadcrumbList. `/data/` is the DataCatalog.
+- `/sitemap.xml` is a sitemap index of `sitemap-{pages,countries,rankings,fields}.xml` (`src/lib/sitemaps.js`).
+- `robots.txt` welcomes search and AI crawlers; `/llms.txt` lists the API and every Markdown page.
+- IndexNow: `.github/workflows/indexnow.yml` pings Bing after each push to main (key file in `public/`).
+- Google Analytics: set `GA_ID` in `src/lib/seo.js`. Visitors in the EEA, UK and Switzerland are not tracked with cookies (consent mode defaults to denied).

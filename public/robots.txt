@@ -1,4 +1,30 @@
+# Diplomatica Factbook: open country data. Search engines, AI search and AI agents are all welcome.
+# Guide for AI agents: https://diplomatica.io/llms.txt
+# Free JSON API (no key): https://diplomatica.io/v1/index.json
+
 User-agent: *
+Allow: /
+
+# Named explicitly so no crawler has to guess.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckDuckBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+User-agent: MistralAI-User
+User-agent: Amazonbot
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://diplomatica.io/sitemap.xml

@@ -1,10 +1,12 @@
 import { SITE, getEntities, publicFields, getFields } from '../lib/data.js';
 
+const kinds = { sovereign: 'Countries', dependency: 'Dependencies and territories', disputed: 'Disputed territories', other: 'Other', world: 'World', ocean: 'Oceans' };
+
 export function GET() {
   const rankable = getFields().filter((f) => f.rankable).map((f) => `- ${f.label}: ${SITE}/rank/${f.key}/ (JSON: ${SITE}/v1/fields/${f.key}/ranking.json)`).join('\n');
   const body = `# Diplomatica Factbook
 
-> Clear, cited facts about ${getEntities().length} countries, territories and oceans. The base layer is the final edition of the CIA World Factbook (public domain; the CIA discontinued it in February 2026). Every fact carries its source, license, period and a citation string.
+> The successor to the CIA World Factbook. Clear, cited facts about ${getEntities().length} countries, territories and oceans. The base layer is the final edition of the CIA World Factbook (public domain; the CIA discontinued it in February 2026). Every fact carries its source, license, period and a citation string.
 
 Diplomatica is independent and not affiliated with the CIA.
 
@@ -28,6 +30,14 @@ ${rankable}
 - Fields: ${SITE}/fields/
 - Compare two countries: ${SITE}/compare/{a}-vs-{b}/
 - Sources: ${SITE}/sources/
+
+## Every place as Markdown
+Each page below is a plain-text copy of the country page: a short "in brief" answer list, then every field with its period, source and citation URL. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).
+
+${Object.entries(kinds).map(([k, title]) => {
+  const list = getEntities().filter((e) => e.kind === k);
+  return list.length ? `### ${title}\n${list.map((e) => `- [${e.name}](${SITE}/country/${e.id}.md)`).join('\n')}` : '';
+}).filter(Boolean).join('\n\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
