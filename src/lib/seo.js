@@ -1,0 +1,91 @@
+// Search and agent metadata shared by every page: site settings, schema.org
+// building blocks, and the most common period among a set of observations.
+
+import { SITE, getSources, getLicenses } from './data.js';
+
+// Google Analytics 4 measurement ID. Empty disables the tag.
+export const GA_ID = '';
+// IndexNow key (Bing, Yandex, Seznam, Naver). The same value is served at /{key}.txt.
+export const INDEXNOW_KEY = 'e1cdbb7ea9e76ebbb6beec10707cc1dd';
+
+export const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+export const ORG = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#org`,
+  name: 'Diplomatica',
+  url: `${SITE}/`,
+  logo: `${SITE}/favicon.svg`,
+};
+
+export const WEBSITE = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  name: 'Diplomatica Factbook',
+  alternateName: ['Diplomatica', 'World Factbook successor'],
+  url: `${SITE}/`,
+  description: 'Clear, cited facts about every country, for people and AI agents. Successor to the CIA World Factbook.',
+  publisher: { '@id': `${SITE}/#org` },
+  inLanguage: 'en',
+};
+
+export function breadcrumbs(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, path], i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}`,
+    })),
+  };
+}
+
+// Licenses as schema.org URLs, so Google Dataset Search can read them.
+const LICENSE_URL = {
+  'public-domain-us-gov': 'https://www.usa.gov/government-works',
+  'cc0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/',
+};
+export const licenseUrl = (id) => LICENSE_URL[id] ?? getLicenses().get(id)?.url ?? undefined;
+
+// A schema.org Dataset for Google Dataset Search and AI indexers.
+export function dataset({ path, name, description, keywords = [], sourceIds = [], distribution = [], temporal, spatial, variables = [] }) {
+  const sources = [...new Set(sourceIds)].map((id) => getSources().get(id)).filter(Boolean);
+  const lic = [...new Set(sources.map((s) => s.license_id))];
+  return {
+    '@type': 'Dataset',
+    '@id': `${SITE}${path}#dataset`,
+    name,
+    description: description.length >= 50 ? description : `${description} Each value carries its source, license and period.`,
+    url: `${SITE}${path}`,
+    keywords,
+    isAccessibleForFree: true,
+    // Most rows are public domain; derived values are CC0. Both allow any use.
+    license: licenseUrl(lic.includes('public-domain-us-gov') ? 'public-domain-us-gov' : lic[0] ?? 'cc0-1.0'),
+    creator: { '@id': `${SITE}/#org` },
+    publisher: { '@id': `${SITE}/#org` },
+    includedInDataCatalog: { '@type': 'DataCatalog', name: 'Diplomatica Factbook', url: `${SITE}/data/` },
+    isBasedOn: sources.map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, url: s.url })),
+    dateModified: BUILD_DATE,
+    ...(temporal ? { temporalCoverage: temporal } : {}),
+    ...(spatial ? { spatialCoverage: spatial } : {}),
+    ...(variables.length ? { variableMeasured: variables } : {}),
+    distribution: distribution.map(([format, p]) => ({ '@type': 'DataDownload', encodingFormat: format, contentUrl: `${SITE}${p}` })),
+  };
+}
+
+// Most common year among observations, used in titles ("... (2025)").
+export function commonYear(obsList) {
+  const n = new Map();
+  for (const o of obsList) {
+    const y = String(o?.period ?? '').match(/(19|20)\d\d/g)?.pop();
+    if (y) n.set(y, (n.get(y) ?? 0) + 1);
+  }
+  return [...n].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] ?? null;
+}
+
+// Years spanned by observations, as an ISO 8601 interval for temporalCoverage.
+export function yearSpan(obsList) {
+  const ys = obsList.flatMap((o) => String(o?.period ?? '').match(/(19|20)\d\d/g) ?? []).map(Number).filter((y) => y <= 2026);
+  if (!ys.length) return undefined;
+  const a = Math.min(...ys), b = Math.max(...ys);
+  return a === b ? String(a) : `${a}/${b}`;
+}

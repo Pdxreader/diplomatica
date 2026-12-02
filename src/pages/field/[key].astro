@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FieldValue from '../../components/FieldValue.astro';
 import { publicFields, getField, getEntities, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
+import { breadcrumbs, dataset, commonYear, yearSpan } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return publicFields().map((f) => ({ params: { key: f.key } }));
@@ -9,11 +10,28 @@ export function getStaticPaths() {
 const f = getField(Astro.params.key);
 const cat = CATEGORIES.find((c) => c.id === f.category);
 const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).filter((r) => r.obs);
+const yr = commonYear(rows.map((r) => r.obs));
+const title = `${f.label} of every country and territory${yr ? ` (${yr})` : ''}`;
+const description = `${f.label} for ${rows.length} countries and territories${f.description ? `: ${f.description.replace(/\.$/, '')}` : ''}. Each value shows its year and source, free to cite and download as JSON.`;
+const jsonld = [
+  dataset({
+    path: `/field/${f.key}/`,
+    name: `${f.label} by country`,
+    description,
+    keywords: [f.label, `${f.label} by country`, cat?.title, 'country data'].filter(Boolean),
+    sourceIds: rows.map((r) => r.obs.source_id),
+    distribution: [['application/json', `/v1/fields/${f.key}.json`]],
+    temporal: yearSpan(rows.map((r) => r.obs)),
+    spatial: { '@type': 'Place', name: 'World' },
+    variables: [{ '@type': 'PropertyValue', name: f.label, propertyID: f.key, ...(f.unit ? { unitText: f.unit } : {}), ...(f.description ? { description: f.description } : {}) }],
+  }),
+  breadcrumbs([['Fields', '/fields/'], [cat?.title ?? f.category, `/fields/#${f.category}`], [f.label, `/field/${f.key}/`]]),
+];
 ---
-<Base title={f.label} description={`${f.label} for ${rows.length} countries and territories, with the source and year of each value.`}>
+<Base title={title} description={description} jsonld={jsonld}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}.json`} />
   <nav class="breadcrumb"><a href="/fields/">Fields</a> / <a href={`/fields/#${f.category}`}>{cat?.title}</a> / {f.label}</nav>
-  <h1>{f.label}</h1>
+  <h1>{f.label} by country</h1>
   <p class="lede">
     {f.description && <>{f.description} </>}
     {rows.length} entries. Key <code>{f.key}</code>{f.unit && <>, unit {f.unit}</>}.

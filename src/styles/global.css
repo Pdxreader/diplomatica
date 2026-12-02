@@ -108,6 +108,15 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .fact { padding: 14px 16px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); margin: 0 -1px -1px 0; }
 .fact dt { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
 .fact dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+
+/* Brief answers */
+.answers { margin: 8px 0 32px; }
+.answers h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.answers dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 28px; }
+.answers dl > div { padding: 10px 0; border-top: 1px solid var(--line); }
+.answers dt { font-weight: 600; font-size: .95rem; }
+.answers dd { margin: 3px 0 0; color: var(--ink-2, var(--ink)); font-size: .95rem; }
+.answers dd a { font-size: .85rem; }
 .fact .yr { display: block; font: .8rem var(--sans); color: var(--ink-3); margin-top: 2px; }
 .fact a { color: inherit; text-decoration: none; }
 

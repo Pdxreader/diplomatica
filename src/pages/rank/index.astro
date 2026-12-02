@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getFields, CATEGORIES, ranking } from '../../lib/data.js';
 const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id) })).filter((g) => g.fields.length);
 ---
-<Base title="Country rankings" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank">
+<Base title="Country rankings: population, GDP, life expectancy and more" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank">
   <h1 style="margin-top:40px">Rankings</h1>
   <p class="lede">Sovereign countries ranked on headline figures. Dependencies, territories and oceans are left out so comparisons are like for like.</p>
   {groups.map((g) => (

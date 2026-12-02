@@ -1,6 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, getEntities, publicFields } from '../lib/data.js';
+import { SITE, getEntities, publicFields, getSources } from '../lib/data.js';
+import { licenseUrl, BUILD_DATE } from '../lib/seo.js';
+const jsonld = [{
+  '@type': 'DataCatalog',
+  '@id': `${SITE}/data/#catalog`,
+  name: 'Diplomatica Factbook',
+  description: `Cited facts on ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, available as web pages, Markdown and a free JSON API. The base layer is the final edition of the CIA World Factbook.`,
+  url: `${SITE}/data/`,
+  publisher: { '@id': `${SITE}/#org` },
+  license: licenseUrl('public-domain-us-gov'),
+  isAccessibleForFree: true,
+  dateModified: BUILD_DATE,
+  dataset: [...getSources().values()].map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, url: s.url, license: licenseUrl(s.license_id) })),
+}];
 const example = `{
   "entity": "france",
   "field": "economy.gdp_ppp",
@@ -17,7 +30,7 @@ const example = `{
   "url": "${SITE}/country/france/#economy.gdp_ppp"
 }`;
 ---
-<Base title="Data and API" description="Free JSON API for every country, field and ranking in the Diplomatica Factbook. No key needed." nav="data">
+<Base title="Free country data API (JSON)" description="Free JSON API and Markdown for every country, field and ranking in the Diplomatica Factbook. No key, no signup, CORS enabled, every fact with source and citation." nav="data" jsonld={jsonld}>
   <div class="prose">
     <h1 style="margin-top:40px">Data and API</h1>
     <p class="lede">Everything on this site is also JSON. No key is needed. Each fact comes with its source, license, period and a ready-made citation, so agents and apps can quote it exactly.</p>

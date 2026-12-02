@@ -8,15 +8,18 @@ const sovereign = all.filter((e) => e.kind === 'sovereign');
 const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine']
   .map(getEntity).filter(Boolean);
 const ranks = getFields().filter((f) => f.rankable).slice(0, 12);
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Diplomatica Factbook',
+const description = `The successor to the CIA World Factbook: population, GDP, government, geography and more for ${all.length} countries and territories. Every figure cited with its source and year, plus a free JSON API.`;
+const jsonld = [{
+  '@type': 'WebPage',
+  '@id': `${SITE}/`,
   url: `${SITE}/`,
-  description: 'Clear, cited facts about every country, for people and AI agents.',
-};
+  name: 'Diplomatica Factbook: country facts you can cite',
+  description,
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: { '@id': `${SITE}/data/#catalog` },
+}];
 ---
-<Base jsonld={jsonld}>
+<Base jsonld={jsonld} description={description}>
   <section class="hero">
     <div class="eyebrow">The Diplomatica Factbook</div>
     <h1>Every country, in plain facts you can cite.</h1>

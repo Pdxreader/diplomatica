@@ -1,9 +1,20 @@
 ---
 import '../styles/global.css';
+import { ORG, WEBSITE, GA_ID } from '../lib/seo.js';
 
-const { title, description = 'Clear, cited facts about every country, for people and AI agents.', jsonld, nav = '' } = Astro.props;
+const {
+  title, description = 'Clear, cited facts about every country, for people and AI agents.',
+  jsonld, nav = '', noindex = false, ogType = 'website', markdown,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title ? `${title} · Diplomatica Factbook` : 'Diplomatica Factbook: country facts you can cite';
+const fullTitle = title ? `${title} | Diplomatica` : 'Diplomatica Factbook: country facts you can cite';
+// Every page carries the site and publisher; page-specific nodes join the same @graph.
+const pageNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [ORG, WEBSITE, ...pageNodes.map(({ '@context': _, ...n }) => n)],
+};
+const ogImage = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,16 +23,44 @@ const fullTitle = title ? `${title} · Diplomatica Factbook` : 'Diplomatica Fact
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM guide" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents (llms.txt)" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Diplomatica Factbook" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diplomatica Factbook: every country, in plain facts you can cite" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#0e5a63" />
     <slot name="head" />
-    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {GA_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+        <script is:inline define:vars={{ GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          // No cookies for visitors in the EEA, UK and Switzerland unless they consent (no banner yet, so never).
+          gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+          gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          gtag('js', new Date());
+          gtag('config', GA_ID, { anonymize_ip: true });
+        </script>
+      </>
+    )}
   </head>
   <body>
     <header class="site-header">

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Page not found" description="This page does not exist. Search for a country or browse all countries." noindex>
+  <h1>Page not found</h1>
+  <p class="lede">That address doesn't match a page. Search for a country, or browse <a href="/countries/">all countries</a> and <a href="/rank/">rankings</a>.</p>
+  <Search />
+</Base>

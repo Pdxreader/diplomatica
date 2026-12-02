@@ -1,0 +1,17 @@
+name: IndexNow
+# After Cloudflare Pages deploys main, tell Bing and other IndexNow engines what changed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the Cloudflare Pages deploy
+        run: sleep 300
+      - run: node scripts/indexnow.mjs
