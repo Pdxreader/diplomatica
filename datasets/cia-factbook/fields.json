@@ -1,6 +1,7 @@
 [
  {
   "key": "intro.background",
+  "aliases": [],
   "category": "intro",
   "label": "Background",
   "description": null,
@@ -15,6 +16,7 @@
  },
  {
   "key": "geography.location",
+  "aliases": [],
   "category": "geography",
   "label": "Location",
   "description": null,
@@ -29,6 +31,7 @@
  },
  {
   "key": "geography.geographic_coordinates",
+  "aliases": [],
   "category": "geography",
   "label": "Geographic coordinates",
   "description": null,
@@ -43,6 +46,7 @@
  },
  {
   "key": "geography.map_references",
+  "aliases": [],
   "category": "geography",
   "label": "Map references",
   "description": null,
@@ -57,6 +61,7 @@
  },
  {
   "key": "geography.area",
+  "aliases": [],
   "category": "geography",
   "label": "Area",
   "description": null,
@@ -71,6 +76,7 @@
  },
  {
   "key": "geography.area_comparative",
+  "aliases": [],
   "category": "geography",
   "label": "Area - comparative",
   "description": null,
@@ -85,6 +91,7 @@
  },
  {
   "key": "geography.land_boundaries",
+  "aliases": [],
   "category": "geography",
   "label": "Land boundaries",
   "description": null,
@@ -99,6 +106,7 @@
  },
  {
   "key": "geography.coastline",
+  "aliases": [],
   "category": "geography",
   "label": "Coastline",
   "description": null,
@@ -113,6 +121,7 @@
  },
  {
   "key": "geography.maritime_claims",
+  "aliases": [],
   "category": "geography",
   "label": "Maritime claims",
   "description": null,
@@ -127,6 +136,7 @@
  },
  {
   "key": "geography.climate",
+  "aliases": [],
   "category": "geography",
   "label": "Climate",
   "description": null,
@@ -141,6 +151,7 @@
  },
  {
   "key": "geography.terrain",
+  "aliases": [],
   "category": "geography",
   "label": "Terrain",
   "description": null,
@@ -155,6 +166,7 @@
  },
  {
   "key": "geography.elevation",
+  "aliases": [],
   "category": "geography",
   "label": "Elevation",
   "description": null,
@@ -169,6 +181,7 @@
  },
  {
   "key": "geography.natural_resources",
+  "aliases": [],
   "category": "geography",
   "label": "Natural resources",
   "description": null,
@@ -183,6 +196,7 @@
  },
  {
   "key": "geography.land_use",
+  "aliases": [],
   "category": "geography",
   "label": "Land use",
   "description": null,
@@ -197,6 +211,7 @@
  },
  {
   "key": "geography.irrigated_land",
+  "aliases": [],
   "category": "geography",
   "label": "Irrigated land",
   "description": null,
@@ -210,7 +225,8 @@
   "count": 237
  },
  {
-  "key": "geography.major_watersheds_area_sq_km",
+  "key": "geography.major_watersheds",
+  "aliases": [],
   "category": "geography",
   "label": "Major watersheds (area sq km)",
   "description": null,
@@ -225,6 +241,7 @@
  },
  {
   "key": "geography.major_aquifers",
+  "aliases": [],
   "category": "geography",
   "label": "Major aquifers",
   "description": null,
@@ -239,6 +256,7 @@
  },
  {
   "key": "geography.population_distribution",
+  "aliases": [],
   "category": "geography",
   "label": "Population distribution",
   "description": null,
@@ -253,6 +271,7 @@
  },
  {
   "key": "geography.natural_hazards",
+  "aliases": [],
   "category": "geography",
   "label": "Natural hazards",
   "description": null,
@@ -267,6 +286,7 @@
  },
  {
   "key": "geography.geography_note",
+  "aliases": [],
   "category": "geography",
   "label": "Geography - note",
   "description": null,
@@ -281,6 +301,7 @@
  },
  {
   "key": "people.population",
+  "aliases": [],
   "category": "people",
   "label": "Population",
   "description": null,
@@ -295,6 +316,7 @@
  },
  {
   "key": "people.nationality",
+  "aliases": [],
   "category": "people",
   "label": "Nationality",
   "description": null,
@@ -309,6 +331,7 @@
  },
  {
   "key": "people.ethnic_groups",
+  "aliases": [],
   "category": "people",
   "label": "Ethnic groups",
   "description": null,
@@ -323,6 +346,7 @@
  },
  {
   "key": "people.languages",
+  "aliases": [],
   "category": "people",
   "label": "Languages",
   "description": null,
@@ -337,6 +361,7 @@
  },
  {
   "key": "people.religions",
+  "aliases": [],
   "category": "people",
   "label": "Religions",
   "description": null,
@@ -351,6 +376,7 @@
  },
  {
   "key": "people.age_structure",
+  "aliases": [],
   "category": "people",
   "label": "Age structure",
   "description": null,
@@ -365,6 +391,7 @@
  },
  {
   "key": "people.dependency_ratios",
+  "aliases": [],
   "category": "people",
   "label": "Dependency ratios",
   "description": null,
@@ -379,6 +406,7 @@
  },
  {
   "key": "people.median_age",
+  "aliases": [],
   "category": "people",
   "label": "Median age",
   "description": null,
@@ -393,6 +421,7 @@
  },
  {
   "key": "people.population_growth",
+  "aliases": [],
   "category": "people",
   "label": "Population growth rate",
   "description": null,
@@ -407,6 +436,7 @@
  },
  {
   "key": "people.birth_rate",
+  "aliases": [],
   "category": "people",
   "label": "Birth rate",
   "description": null,
@@ -421,6 +451,7 @@
  },
  {
   "key": "people.death_rate",
+  "aliases": [],
   "category": "people",
   "label": "Death rate",
   "description": null,
@@ -435,6 +466,7 @@
  },
  {
   "key": "people.net_migration_rate",
+  "aliases": [],
   "category": "people",
   "label": "Net migration rate",
   "description": null,
@@ -449,6 +481,7 @@
  },
  {
   "key": "people.population_distribution",
+  "aliases": [],
   "category": "people",
   "label": "Population distribution",
   "description": null,
@@ -463,6 +496,7 @@
  },
  {
   "key": "people.urbanization",
+  "aliases": [],
   "category": "people",
   "label": "Urbanization",
   "description": null,
@@ -477,6 +511,7 @@
  },
  {
   "key": "people.major_urban_areas_population",
+  "aliases": [],
   "category": "people",
   "label": "Major urban areas - population",
   "description": null,
@@ -491,6 +526,7 @@
  },
  {
   "key": "people.sex_ratio",
+  "aliases": [],
   "category": "people",
   "label": "Sex ratio",
   "description": null,
@@ -505,6 +541,7 @@
  },
  {
   "key": "people.maternal_mortality",
+  "aliases": [],
   "category": "people",
   "label": "Maternal mortality ratio",
   "description": null,
@@ -519,6 +556,7 @@
  },
  {
   "key": "people.infant_mortality",
+  "aliases": [],
   "category": "people",
   "label": "Infant mortality rate",
   "description": null,
@@ -533,6 +571,7 @@
  },
  {
   "key": "people.life_expectancy",
+  "aliases": [],
   "category": "people",
   "label": "Life expectancy at birth",
   "description": null,
@@ -547,6 +586,7 @@
  },
  {
   "key": "people.fertility_rate",
+  "aliases": [],
   "category": "people",
   "label": "Total fertility rate",
   "description": null,
@@ -561,6 +601,7 @@
  },
  {
   "key": "people.gross_reproduction_rate",
+  "aliases": [],
   "category": "people",
   "label": "Gross reproduction rate",
   "description": null,
@@ -575,6 +616,7 @@
  },
  {
   "key": "people.drinking_water_source",
+  "aliases": [],
   "category": "people",
   "label": "Drinking water source",
   "description": null,
@@ -589,6 +631,7 @@
  },
  {
   "key": "people.health_expenditure",
+  "aliases": [],
   "category": "people",
   "label": "Health expenditure",
   "description": null,
@@ -603,6 +646,7 @@
  },
  {
   "key": "people.physician_density",
+  "aliases": [],
   "category": "people",
   "label": "Physician density",
   "description": null,
@@ -617,6 +661,7 @@
  },
  {
   "key": "people.hospital_bed_density",
+  "aliases": [],
   "category": "people",
   "label": "Hospital bed density",
   "description": null,
@@ -631,6 +676,7 @@
  },
  {
   "key": "people.sanitation_facility_access",
+  "aliases": [],
   "category": "people",
   "label": "Sanitation facility access",
   "description": null,
@@ -645,6 +691,7 @@
  },
  {
   "key": "people.obesity_rate",
+  "aliases": [],
   "category": "people",
   "label": "Adult obesity rate",
   "description": null,
@@ -659,6 +706,7 @@
  },
  {
   "key": "people.alcohol_consumption_per_capita",
+  "aliases": [],
   "category": "people",
   "label": "Alcohol consumption per capita",
   "description": null,
@@ -673,6 +721,7 @@
  },
  {
   "key": "people.tobacco_use",
+  "aliases": [],
   "category": "people",
   "label": "Tobacco use",
   "description": null,
@@ -686,7 +735,8 @@
   "count": 168
  },
  {
-  "key": "people.children_under_the_age_of_5_years_underweight",
+  "key": "people.child_underweight",
+  "aliases": [],
   "category": "people",
   "label": "Children under the age of 5 years underweight",
   "description": null,
@@ -700,7 +750,8 @@
   "count": 130
  },
  {
-  "key": "people.currently_married_women_ages_15_49",
+  "key": "people.married_women",
+  "aliases": [],
   "category": "people",
   "label": "Currently married women (ages 15-49)",
   "description": null,
@@ -715,6 +766,7 @@
  },
  {
   "key": "people.child_marriage",
+  "aliases": [],
   "category": "people",
   "label": "Child marriage",
   "description": null,
@@ -729,6 +781,7 @@
  },
  {
   "key": "people.education_expenditure",
+  "aliases": [],
   "category": "people",
   "label": "Education expenditure",
   "description": null,
@@ -743,6 +796,7 @@
  },
  {
   "key": "people.literacy",
+  "aliases": [],
   "category": "people",
   "label": "Literacy",
   "description": null,
@@ -756,7 +810,8 @@
   "count": 131
  },
  {
-  "key": "people.school_life_expectancy_primary_to_tertiary_education",
+  "key": "people.school_life_expectancy",
+  "aliases": [],
   "category": "people",
   "label": "School life expectancy (primary to tertiary education)",
   "description": null,
@@ -771,6 +826,7 @@
  },
  {
   "key": "environment.environmental_issues",
+  "aliases": [],
   "category": "environment",
   "label": "Environmental issues",
   "description": null,
@@ -784,7 +840,8 @@
   "count": 254
  },
  {
-  "key": "environment.international_environmental_agreements",
+  "key": "environment.intl_agreements",
+  "aliases": [],
   "category": "environment",
   "label": "International environmental agreements",
   "description": null,
@@ -799,6 +856,7 @@
  },
  {
   "key": "environment.climate",
+  "aliases": [],
   "category": "environment",
   "label": "Climate",
   "description": null,
@@ -813,6 +871,7 @@
  },
  {
   "key": "environment.land_use",
+  "aliases": [],
   "category": "environment",
   "label": "Land use",
   "description": null,
@@ -827,6 +886,7 @@
  },
  {
   "key": "environment.urbanization",
+  "aliases": [],
   "category": "environment",
   "label": "Urbanization",
   "description": null,
@@ -841,6 +901,7 @@
  },
  {
   "key": "environment.co2_emissions",
+  "aliases": [],
   "category": "environment",
   "label": "Carbon dioxide emissions",
   "description": null,
@@ -855,6 +916,7 @@
  },
  {
   "key": "environment.particulate_matter_emissions",
+  "aliases": [],
   "category": "environment",
   "label": "Particulate matter emissions",
   "description": null,
@@ -869,6 +931,7 @@
  },
  {
   "key": "environment.methane_emissions",
+  "aliases": [],
   "category": "environment",
   "label": "Methane emissions",
   "description": null,
@@ -883,6 +946,7 @@
  },
  {
   "key": "environment.waste_and_recycling",
+  "aliases": [],
   "category": "environment",
   "label": "Waste and recycling",
   "description": null,
@@ -897,6 +961,7 @@
  },
  {
   "key": "environment.total_water_withdrawal",
+  "aliases": [],
   "category": "environment",
   "label": "Total water withdrawal",
   "description": null,
@@ -910,7 +975,8 @@
   "count": 184
  },
  {
-  "key": "environment.total_renewable_water_resources",
+  "key": "environment.renewable_water",
+  "aliases": [],
   "category": "environment",
   "label": "Total renewable water resources",
   "description": null,
@@ -925,6 +991,7 @@
  },
  {
   "key": "government.country_name",
+  "aliases": [],
   "category": "government",
   "label": "Country name",
   "description": null,
@@ -939,6 +1006,7 @@
  },
  {
   "key": "government.government_type",
+  "aliases": [],
   "category": "government",
   "label": "Government type",
   "description": null,
@@ -953,6 +1021,7 @@
  },
  {
   "key": "government.capital",
+  "aliases": [],
   "category": "government",
   "label": "Capital",
   "description": null,
@@ -967,6 +1036,7 @@
  },
  {
   "key": "government.administrative_divisions",
+  "aliases": [],
   "category": "government",
   "label": "Administrative divisions",
   "description": null,
@@ -981,6 +1051,7 @@
  },
  {
   "key": "government.legal_system",
+  "aliases": [],
   "category": "government",
   "label": "Legal system",
   "description": null,
@@ -995,6 +1066,7 @@
  },
  {
   "key": "government.constitution",
+  "aliases": [],
   "category": "government",
   "label": "Constitution",
   "description": null,
@@ -1008,7 +1080,8 @@
   "count": 237
  },
  {
-  "key": "government.international_law_organization_participation",
+  "key": "government.intl_law_participation",
+  "aliases": [],
   "category": "government",
   "label": "International law organization participation",
   "description": null,
@@ -1023,6 +1096,7 @@
  },
  {
   "key": "government.citizenship",
+  "aliases": [],
   "category": "government",
   "label": "Citizenship",
   "description": null,
@@ -1037,6 +1111,7 @@
  },
  {
   "key": "government.suffrage",
+  "aliases": [],
   "category": "government",
   "label": "Suffrage",
   "description": null,
@@ -1051,6 +1126,7 @@
  },
  {
   "key": "government.executive_branch",
+  "aliases": [],
   "category": "government",
   "label": "Executive branch",
   "description": null,
@@ -1065,6 +1141,7 @@
  },
  {
   "key": "government.legislative_branch",
+  "aliases": [],
   "category": "government",
   "label": "Legislative branch",
   "description": null,
@@ -1078,7 +1155,8 @@
   "count": 236
  },
  {
-  "key": "government.legislative_branch_lower_chamber",
+  "key": "government.legislature_lower",
+  "aliases": [],
   "category": "government",
   "label": "Legislative branch - lower chamber",
   "description": null,
@@ -1092,7 +1170,8 @@
   "count": 84
  },
  {
-  "key": "government.legislative_branch_upper_chamber",
+  "key": "government.legislature_upper",
+  "aliases": [],
   "category": "government",
   "label": "Legislative branch - upper chamber",
   "description": null,
@@ -1107,6 +1186,7 @@
  },
  {
   "key": "government.judicial_branch",
+  "aliases": [],
   "category": "government",
   "label": "Judicial branch",
   "description": null,
@@ -1121,6 +1201,7 @@
  },
  {
   "key": "government.political_parties",
+  "aliases": [],
   "category": "government",
   "label": "Political parties",
   "description": null,
@@ -1134,7 +1215,8 @@
   "count": 234
  },
  {
-  "key": "government.diplomatic_representation_in_the_us",
+  "key": "government.diplomats_in_us",
+  "aliases": [],
   "category": "government",
   "label": "Diplomatic representation in the US",
   "description": null,
@@ -1148,7 +1230,8 @@
   "count": 241
  },
  {
-  "key": "government.diplomatic_representation_from_the_us",
+  "key": "government.diplomats_from_us",
+  "aliases": [],
   "category": "government",
   "label": "Diplomatic representation from the US",
   "description": null,
@@ -1162,7 +1245,8 @@
   "count": 244
  },
  {
-  "key": "government.international_organization_participation",
+  "key": "government.intl_org_participation",
+  "aliases": [],
   "category": "government",
   "label": "International organization participation",
   "description": null,
@@ -1177,6 +1261,7 @@
  },
  {
   "key": "government.independence",
+  "aliases": [],
   "category": "government",
   "label": "Independence",
   "description": null,
@@ -1191,6 +1276,7 @@
  },
  {
   "key": "government.national_holiday",
+  "aliases": [],
   "category": "government",
   "label": "National holiday",
   "description": null,
@@ -1205,6 +1291,7 @@
  },
  {
   "key": "government.flag",
+  "aliases": [],
   "category": "government",
   "label": "Flag",
   "description": null,
@@ -1219,6 +1306,7 @@
  },
  {
   "key": "government.national_symbol_s",
+  "aliases": [],
   "category": "government",
   "label": "National symbol(s)",
   "description": null,
@@ -1233,6 +1321,7 @@
  },
  {
   "key": "government.national_color_s",
+  "aliases": [],
   "category": "government",
   "label": "National color(s)",
   "description": null,
@@ -1247,6 +1336,7 @@
  },
  {
   "key": "government.national_anthem_s",
+  "aliases": [],
   "category": "government",
   "label": "National anthem(s)",
   "description": null,
@@ -1261,6 +1351,7 @@
  },
  {
   "key": "government.national_heritage",
+  "aliases": [],
   "category": "government",
   "label": "National heritage",
   "description": null,
@@ -1275,6 +1366,7 @@
  },
  {
   "key": "economy.economic_overview",
+  "aliases": [],
   "category": "economy",
   "label": "Economic overview",
   "description": null,
@@ -1289,6 +1381,7 @@
  },
  {
   "key": "economy.gdp_ppp",
+  "aliases": [],
   "category": "economy",
   "label": "GDP (purchasing power parity)",
   "description": "Real GDP at purchasing power parity, in constant dollars.",
@@ -1303,6 +1396,7 @@
  },
  {
   "key": "economy.gdp_growth_real",
+  "aliases": [],
   "category": "economy",
   "label": "Real GDP growth rate",
   "description": null,
@@ -1317,6 +1411,7 @@
  },
  {
   "key": "economy.gdp_per_capita_ppp",
+  "aliases": [],
   "category": "economy",
   "label": "GDP per person (PPP)",
   "description": null,
@@ -1331,6 +1426,7 @@
  },
  {
   "key": "economy.gdp_nominal",
+  "aliases": [],
   "category": "economy",
   "label": "GDP (official exchange rate)",
   "description": null,
@@ -1345,6 +1441,7 @@
  },
  {
   "key": "economy.inflation_cpi",
+  "aliases": [],
   "category": "economy",
   "label": "Inflation rate (consumer prices)",
   "description": null,
@@ -1358,7 +1455,8 @@
   "count": 216
  },
  {
-  "key": "economy.gdp_composition_by_sector_of_origin",
+  "key": "economy.gdp_by_sector",
+  "aliases": [],
   "category": "economy",
   "label": "GDP - composition, by sector of origin",
   "description": null,
@@ -1372,7 +1470,8 @@
   "count": 210
  },
  {
-  "key": "economy.gdp_composition_by_end_use",
+  "key": "economy.gdp_by_end_use",
+  "aliases": [],
   "category": "economy",
   "label": "GDP - composition, by end use",
   "description": null,
@@ -1387,6 +1486,7 @@
  },
  {
   "key": "economy.agricultural_products",
+  "aliases": [],
   "category": "economy",
   "label": "Agricultural products",
   "description": null,
@@ -1401,6 +1501,7 @@
  },
  {
   "key": "economy.industries",
+  "aliases": [],
   "category": "economy",
   "label": "Industries",
   "description": null,
@@ -1414,7 +1515,8 @@
   "count": 237
  },
  {
-  "key": "economy.industrial_production_growth_rate",
+  "key": "economy.industrial_growth",
+  "aliases": [],
   "category": "economy",
   "label": "Industrial production growth rate",
   "description": null,
@@ -1429,6 +1531,7 @@
  },
  {
   "key": "economy.labor_force",
+  "aliases": [],
   "category": "economy",
   "label": "Labor force",
   "description": null,
@@ -1443,6 +1546,7 @@
  },
  {
   "key": "economy.unemployment_rate",
+  "aliases": [],
   "category": "economy",
   "label": "Unemployment rate",
   "description": null,
@@ -1456,7 +1560,8 @@
   "count": 193
  },
  {
-  "key": "economy.youth_unemployment_rate_ages_15_24",
+  "key": "economy.youth_unemployment_rate",
+  "aliases": [],
   "category": "economy",
   "label": "Youth unemployment rate (ages 15-24)",
   "description": null,
@@ -1471,6 +1576,7 @@
  },
  {
   "key": "economy.average_household_expenditures",
+  "aliases": [],
   "category": "economy",
   "label": "Average household expenditures",
   "description": null,
@@ -1485,6 +1591,7 @@
  },
  {
   "key": "economy.remittances",
+  "aliases": [],
   "category": "economy",
   "label": "Remittances",
   "description": null,
@@ -1499,6 +1606,7 @@
  },
  {
   "key": "economy.budget",
+  "aliases": [],
   "category": "economy",
   "label": "Budget",
   "description": null,
@@ -1513,6 +1621,7 @@
  },
  {
   "key": "economy.public_debt",
+  "aliases": [],
   "category": "economy",
   "label": "Public debt",
   "description": null,
@@ -1527,6 +1636,7 @@
  },
  {
   "key": "economy.current_account_balance",
+  "aliases": [],
   "category": "economy",
   "label": "Current account balance",
   "description": null,
@@ -1541,6 +1651,7 @@
  },
  {
   "key": "economy.exports",
+  "aliases": [],
   "category": "economy",
   "label": "Exports",
   "description": null,
@@ -1555,6 +1666,7 @@
  },
  {
   "key": "economy.exports_partners",
+  "aliases": [],
   "category": "economy",
   "label": "Exports - partners",
   "description": null,
@@ -1569,6 +1681,7 @@
  },
  {
   "key": "economy.exports_commodities",
+  "aliases": [],
   "category": "economy",
   "label": "Exports - commodities",
   "description": null,
@@ -1583,6 +1696,7 @@
  },
  {
   "key": "economy.imports",
+  "aliases": [],
   "category": "economy",
   "label": "Imports",
   "description": null,
@@ -1597,6 +1711,7 @@
  },
  {
   "key": "economy.imports_partners",
+  "aliases": [],
   "category": "economy",
   "label": "Imports - partners",
   "description": null,
@@ -1611,6 +1726,7 @@
  },
  {
   "key": "economy.imports_commodities",
+  "aliases": [],
   "category": "economy",
   "label": "Imports - commodities",
   "description": null,
@@ -1624,7 +1740,8 @@
   "count": 239
  },
  {
-  "key": "economy.reserves_of_foreign_exchange_and_gold",
+  "key": "economy.fx_reserves",
+  "aliases": [],
   "category": "economy",
   "label": "Reserves of foreign exchange and gold",
   "description": null,
@@ -1639,6 +1756,7 @@
  },
  {
   "key": "economy.debt_external",
+  "aliases": [],
   "category": "economy",
   "label": "Debt - external",
   "description": null,
@@ -1653,6 +1771,7 @@
  },
  {
   "key": "economy.exchange_rates",
+  "aliases": [],
   "category": "economy",
   "label": "Exchange rates",
   "description": null,
@@ -1667,6 +1786,7 @@
  },
  {
   "key": "energy.electricity_access",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity access",
   "description": null,
@@ -1681,6 +1801,7 @@
  },
  {
   "key": "energy.electricity",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity",
   "description": null,
@@ -1695,6 +1816,7 @@
  },
  {
   "key": "energy.electricity_generation_sources",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity generation sources",
   "description": null,
@@ -1709,6 +1831,7 @@
  },
  {
   "key": "energy.coal",
+  "aliases": [],
   "category": "energy",
   "label": "Coal",
   "description": null,
@@ -1723,6 +1846,7 @@
  },
  {
   "key": "energy.petroleum",
+  "aliases": [],
   "category": "energy",
   "label": "Petroleum",
   "description": null,
@@ -1737,6 +1861,7 @@
  },
  {
   "key": "energy.natural_gas",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas",
   "description": null,
@@ -1751,6 +1876,7 @@
  },
  {
   "key": "energy.consumption_per_capita",
+  "aliases": [],
   "category": "energy",
   "label": "Energy consumption per person",
   "description": null,
@@ -1764,7 +1890,8 @@
   "count": 197
  },
  {
-  "key": "communications.telephones_fixed_lines",
+  "key": "communications.fixed_phones",
+  "aliases": [],
   "category": "communications",
   "label": "Telephones - fixed lines",
   "description": null,
@@ -1778,7 +1905,8 @@
   "count": 228
  },
  {
-  "key": "communications.telephones_mobile_cellular",
+  "key": "communications.mobile_phones",
+  "aliases": [],
   "category": "communications",
   "label": "Telephones - mobile cellular",
   "description": null,
@@ -1793,6 +1921,7 @@
  },
  {
   "key": "communications.broadcast_media",
+  "aliases": [],
   "category": "communications",
   "label": "Broadcast media",
   "description": null,
@@ -1807,6 +1936,7 @@
  },
  {
   "key": "communications.internet_country_code",
+  "aliases": [],
   "category": "communications",
   "label": "Internet country code",
   "description": null,
@@ -1821,6 +1951,7 @@
  },
  {
   "key": "communications.internet_users",
+  "aliases": [],
   "category": "communications",
   "label": "Internet users",
   "description": null,
@@ -1834,7 +1965,8 @@
   "count": 236
  },
  {
-  "key": "communications.broadband_fixed_subscriptions",
+  "key": "communications.broadband_subscriptions",
+  "aliases": [],
   "category": "communications",
   "label": "Broadband - fixed subscriptions",
   "description": null,
@@ -1848,7 +1980,8 @@
   "count": 219
  },
  {
-  "key": "transportation.civil_aircraft_registration_country_code_prefix",
+  "key": "transportation.aircraft_reg_prefix",
+  "aliases": [],
   "category": "transportation",
   "label": "Civil aircraft registration country code prefix",
   "description": null,
@@ -1863,6 +1996,7 @@
  },
  {
   "key": "transportation.airports",
+  "aliases": [],
   "category": "transportation",
   "label": "Airports",
   "description": null,
@@ -1877,6 +2011,7 @@
  },
  {
   "key": "transportation.heliports",
+  "aliases": [],
   "category": "transportation",
   "label": "Heliports",
   "description": null,
@@ -1891,6 +2026,7 @@
  },
  {
   "key": "transportation.railways",
+  "aliases": [],
   "category": "transportation",
   "label": "Railways",
   "description": null,
@@ -1905,6 +2041,7 @@
  },
  {
   "key": "transportation.merchant_marine",
+  "aliases": [],
   "category": "transportation",
   "label": "Merchant marine",
   "description": null,
@@ -1919,6 +2056,7 @@
  },
  {
   "key": "transportation.ports",
+  "aliases": [],
   "category": "transportation",
   "label": "Ports",
   "description": null,
@@ -1932,7 +2070,8 @@
   "count": 187
  },
  {
-  "key": "military.military_and_security_forces",
+  "key": "military.forces",
+  "aliases": [],
   "category": "military",
   "label": "Military and security forces",
   "description": null,
@@ -1947,6 +2086,7 @@
  },
  {
   "key": "military.expenditures",
+  "aliases": [],
   "category": "military",
   "label": "Military spending",
   "description": null,
@@ -1960,7 +2100,8 @@
   "count": 173
  },
  {
-  "key": "military.military_and_security_service_personnel_strengths",
+  "key": "military.personnel_strengths",
+  "aliases": [],
   "category": "military",
   "label": "Military and security service personnel strengths",
   "description": null,
@@ -1974,7 +2115,8 @@
   "count": 180
  },
  {
-  "key": "military.military_equipment_inventories_and_acquisitions",
+  "key": "military.equipment_inventories",
+  "aliases": [],
   "category": "military",
   "label": "Military equipment inventories and acquisitions",
   "description": null,
@@ -1988,7 +2130,8 @@
   "count": 177
  },
  {
-  "key": "military.military_service_age_and_obligation",
+  "key": "military.service_age_and_obligation",
+  "aliases": [],
   "category": "military",
   "label": "Military service age and obligation",
   "description": null,
@@ -2002,7 +2145,8 @@
   "count": 177
  },
  {
-  "key": "military.military_note",
+  "key": "military.note",
+  "aliases": [],
   "category": "military",
   "label": "Military - note",
   "description": null,
@@ -2017,6 +2161,7 @@
  },
  {
   "key": "space.space_agency_agencies",
+  "aliases": [],
   "category": "space",
   "label": "Space agency/agencies",
   "description": null,
@@ -2031,6 +2176,7 @@
  },
  {
   "key": "space.space_launch_site_s",
+  "aliases": [],
   "category": "space",
   "label": "Space launch site(s)",
   "description": null,
@@ -2045,6 +2191,7 @@
  },
  {
   "key": "space.space_program_overview",
+  "aliases": [],
   "category": "space",
   "label": "Space program overview",
   "description": null,
@@ -2059,6 +2206,7 @@
  },
  {
   "key": "space.key_space_program_milestones",
+  "aliases": [],
   "category": "space",
   "label": "Key space-program milestones",
   "description": null,
@@ -2073,6 +2221,7 @@
  },
  {
   "key": "terrorism.terrorist_group_s",
+  "aliases": [],
   "category": "terrorism",
   "label": "Terrorist group(s)",
   "description": null,
@@ -2086,7 +2235,8 @@
   "count": 99
  },
  {
-  "key": "transnational.refugees_and_internally_displaced_persons",
+  "key": "transnational.refugees_and_idps",
+  "aliases": [],
   "category": "transnational",
   "label": "Refugees and internally displaced persons",
   "description": null,
@@ -2101,6 +2251,7 @@
  },
  {
   "key": "transnational.trafficking_in_persons",
+  "aliases": [],
   "category": "transnational",
   "label": "Trafficking in persons",
   "description": null,
@@ -2114,7 +2265,8 @@
   "count": 50
  },
  {
-  "key": "geography.major_rivers_by_length_in_km",
+  "key": "geography.major_rivers",
+  "aliases": [],
   "category": "geography",
   "label": "Major rivers (by length in km)",
   "description": null,
@@ -2129,6 +2281,7 @@
  },
  {
   "key": "people.mothers_mean_age_at_first_birth",
+  "aliases": [],
   "category": "people",
   "label": "Mother's mean age at first birth",
   "description": null,
@@ -2143,6 +2296,7 @@
  },
  {
   "key": "economy.poverty_rate",
+  "aliases": [],
   "category": "economy",
   "label": "Population below poverty line",
   "description": null,
@@ -2157,6 +2311,7 @@
  },
  {
   "key": "economy.gini_index",
+  "aliases": [],
   "category": "economy",
   "label": "Gini index",
   "description": null,
@@ -2170,7 +2325,8 @@
   "count": 150
  },
  {
-  "key": "economy.household_income_or_consumption_by_percentage_share",
+  "key": "economy.household_income_shares",
+  "aliases": [],
   "category": "economy",
   "label": "Household income or consumption by percentage share",
   "description": null,
@@ -2185,6 +2341,7 @@
  },
  {
   "key": "economy.taxes_and_other_revenues",
+  "aliases": [],
   "category": "economy",
   "label": "Taxes and other revenues",
   "description": null,
@@ -2199,6 +2356,7 @@
  },
  {
   "key": "government.national_coat_of_arms",
+  "aliases": [],
   "category": "government",
   "label": "National coat of arms",
   "description": null,
@@ -2212,7 +2370,8 @@
   "count": 55
  },
  {
-  "key": "geography.major_lakes_area_sq_km",
+  "key": "geography.major_lakes",
+  "aliases": [],
   "category": "geography",
   "label": "Major lakes (area sq km)",
   "description": null,
@@ -2226,7 +2385,8 @@
   "count": 70
  },
  {
-  "key": "military.military_deployments",
+  "key": "military.deployments",
+  "aliases": [],
   "category": "military",
   "label": "Military deployments",
   "description": null,
@@ -2241,6 +2401,7 @@
  },
  {
   "key": "energy.nuclear_energy",
+  "aliases": [],
   "category": "energy",
   "label": "Nuclear energy",
   "description": null,
@@ -2255,6 +2416,7 @@
  },
  {
   "key": "environment.geoparks",
+  "aliases": [],
   "category": "environment",
   "label": "Geoparks",
   "description": null,
@@ -2269,6 +2431,7 @@
  },
  {
   "key": "transnational.illicit_drugs",
+  "aliases": [],
   "category": "transnational",
   "label": "Illicit drugs",
   "description": null,
@@ -2283,6 +2446,7 @@
  },
  {
   "key": "government.dependency_status",
+  "aliases": [],
   "category": "government",
   "label": "Dependency status",
   "description": null,
@@ -2297,6 +2461,7 @@
  },
  {
   "key": "transportation.transportation_note",
+  "aliases": [],
   "category": "transportation",
   "label": "Transportation - note",
   "description": null,
@@ -2311,6 +2476,7 @@
  },
  {
   "key": "government.government_note",
+  "aliases": [],
   "category": "government",
   "label": "Government - note",
   "description": null,
@@ -2325,6 +2491,7 @@
  },
  {
   "key": "geography.environment_current_issues",
+  "aliases": [],
   "category": "geography",
   "label": "Environment - current issues",
   "description": null,
@@ -2339,6 +2506,7 @@
  },
  {
   "key": "people.demographic_profile",
+  "aliases": [],
   "category": "people",
   "label": "Demographic profile",
   "description": null,
@@ -2353,6 +2521,7 @@
  },
  {
   "key": "people.hiv_aids_adult_prevalence_rate",
+  "aliases": [],
   "category": "people",
   "label": "HIV/AIDS - adult prevalence rate",
   "description": null,
@@ -2366,7 +2535,8 @@
   "count": 1
  },
  {
-  "key": "people.hiv_aids_people_living_with_hiv_aids",
+  "key": "people.hiv_living_with",
+  "aliases": [],
   "category": "people",
   "label": "HIV/AIDS - people living with HIV/AIDS",
   "description": null,
@@ -2381,6 +2551,7 @@
  },
  {
   "key": "people.hiv_aids_deaths",
+  "aliases": [],
   "category": "people",
   "label": "HIV/AIDS - deaths",
   "description": null,
@@ -2395,6 +2566,7 @@
  },
  {
   "key": "people.education_expenditures",
+  "aliases": [],
   "category": "people",
   "label": "Education expenditures",
   "description": null,
@@ -2409,6 +2581,7 @@
  },
  {
   "key": "economy.gdp_real_growth_rate",
+  "aliases": [],
   "category": "economy",
   "label": "GDP real growth rate",
   "description": null,
@@ -2423,6 +2596,7 @@
  },
  {
   "key": "economy.gdp_purchasing_power_parity_real",
+  "aliases": [],
   "category": "economy",
   "label": "GDP (purchasing power parity) - real",
   "description": null,
@@ -2436,7 +2610,8 @@
   "count": 1
  },
  {
-  "key": "economy.ease_of_doing_business_index_scores",
+  "key": "economy.ease_of_doing_business",
+  "aliases": [],
   "category": "economy",
   "label": "Ease of Doing Business Index scores",
   "description": null,
@@ -2451,6 +2626,7 @@
  },
  {
   "key": "economy.agriculture_products",
+  "aliases": [],
   "category": "economy",
   "label": "Agriculture - products",
   "description": null,
@@ -2465,6 +2641,7 @@
  },
  {
   "key": "economy.labor_force_by_occupation",
+  "aliases": [],
   "category": "economy",
   "label": "Labor force - by occupation",
   "description": null,
@@ -2479,6 +2656,7 @@
  },
  {
   "key": "economy.budget_surplus_or_deficit",
+  "aliases": [],
   "category": "economy",
   "label": "Budget surplus (+) or deficit (-)",
   "description": null,
@@ -2493,6 +2671,7 @@
  },
  {
   "key": "economy.fiscal_year",
+  "aliases": [],
   "category": "economy",
   "label": "Fiscal year",
   "description": null,
@@ -2507,6 +2686,7 @@
  },
  {
   "key": "energy.electricity_production",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - production",
   "description": null,
@@ -2521,6 +2701,7 @@
  },
  {
   "key": "energy.electricity_consumption",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - consumption",
   "description": null,
@@ -2535,6 +2716,7 @@
  },
  {
   "key": "energy.electricity_exports",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - exports",
   "description": null,
@@ -2549,6 +2731,7 @@
  },
  {
   "key": "energy.electricity_imports",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - imports",
   "description": null,
@@ -2562,7 +2745,8 @@
   "count": 1
  },
  {
-  "key": "energy.electricity_installed_generating_capacity",
+  "key": "energy.generating_capacity",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - installed generating capacity",
   "description": null,
@@ -2577,6 +2761,7 @@
  },
  {
   "key": "energy.electricity_from_fossil_fuels",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - from fossil fuels",
   "description": null,
@@ -2591,6 +2776,7 @@
  },
  {
   "key": "energy.electricity_from_nuclear_fuels",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - from nuclear fuels",
   "description": null,
@@ -2604,7 +2790,8 @@
   "count": 1
  },
  {
-  "key": "energy.electricity_from_hydroelectric_plants",
+  "key": "energy.electricity_from_hydro",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - from hydroelectric plants",
   "description": null,
@@ -2618,7 +2805,8 @@
   "count": 1
  },
  {
-  "key": "energy.electricity_from_other_renewable_sources",
+  "key": "energy.electricity_from_other_renewables",
+  "aliases": [],
   "category": "energy",
   "label": "Electricity - from other renewable sources",
   "description": null,
@@ -2633,6 +2821,7 @@
  },
  {
   "key": "energy.crude_oil_production",
+  "aliases": [],
   "category": "energy",
   "label": "Crude oil - production",
   "description": null,
@@ -2647,6 +2836,7 @@
  },
  {
   "key": "energy.crude_oil_exports",
+  "aliases": [],
   "category": "energy",
   "label": "Crude oil - exports",
   "description": null,
@@ -2661,6 +2851,7 @@
  },
  {
   "key": "energy.crude_oil_imports",
+  "aliases": [],
   "category": "energy",
   "label": "Crude oil - imports",
   "description": null,
@@ -2675,6 +2866,7 @@
  },
  {
   "key": "energy.crude_oil_proved_reserves",
+  "aliases": [],
   "category": "energy",
   "label": "Crude oil - proved reserves",
   "description": null,
@@ -2688,7 +2880,8 @@
   "count": 1
  },
  {
-  "key": "energy.refined_petroleum_products_production",
+  "key": "energy.refined_petroleum_production",
+  "aliases": [],
   "category": "energy",
   "label": "Refined petroleum products - production",
   "description": null,
@@ -2702,7 +2895,8 @@
   "count": 1
  },
  {
-  "key": "energy.refined_petroleum_products_consumption",
+  "key": "energy.refined_petroleum_consumption",
+  "aliases": [],
   "category": "energy",
   "label": "Refined petroleum products - consumption",
   "description": null,
@@ -2716,7 +2910,8 @@
   "count": 1
  },
  {
-  "key": "energy.refined_petroleum_products_exports",
+  "key": "energy.refined_petroleum_exports",
+  "aliases": [],
   "category": "energy",
   "label": "Refined petroleum products - exports",
   "description": null,
@@ -2730,7 +2925,8 @@
   "count": 1
  },
  {
-  "key": "energy.refined_petroleum_products_imports",
+  "key": "energy.refined_petroleum_imports",
+  "aliases": [],
   "category": "energy",
   "label": "Refined petroleum products - imports",
   "description": null,
@@ -2745,6 +2941,7 @@
  },
  {
   "key": "energy.natural_gas_production",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas - production",
   "description": null,
@@ -2759,6 +2956,7 @@
  },
  {
   "key": "energy.natural_gas_consumption",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas - consumption",
   "description": null,
@@ -2773,6 +2971,7 @@
  },
  {
   "key": "energy.natural_gas_exports",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas - exports",
   "description": null,
@@ -2787,6 +2986,7 @@
  },
  {
   "key": "energy.natural_gas_imports",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas - imports",
   "description": null,
@@ -2801,6 +3001,7 @@
  },
  {
   "key": "energy.natural_gas_proved_reserves",
+  "aliases": [],
   "category": "energy",
   "label": "Natural gas - proved reserves",
   "description": null,
@@ -2814,7 +3015,8 @@
   "count": 1
  },
  {
-  "key": "energy.carbon_dioxide_emissions_from_consumption_of_energy",
+  "key": "energy.co2_emissions_from_energy",
+  "aliases": [],
   "category": "energy",
   "label": "Carbon dioxide emissions from consumption of energy",
   "description": null,
@@ -2829,6 +3031,7 @@
  },
  {
   "key": "communications.telecommunication_systems",
+  "aliases": [],
   "category": "communications",
   "label": "Telecommunication systems",
   "description": null,
@@ -2842,7 +3045,8 @@
   "count": 1
  },
  {
-  "key": "transportation.airports_with_paved_runways",
+  "key": "transportation.airports_paved",
+  "aliases": [],
   "category": "transportation",
   "label": "Airports - with paved runways",
   "description": null,
@@ -2856,7 +3060,8 @@
   "count": 1
  },
  {
-  "key": "transportation.airports_with_unpaved_runways",
+  "key": "transportation.airports_unpaved",
+  "aliases": [],
   "category": "transportation",
   "label": "Airports - with unpaved runways",
   "description": null,
@@ -2871,6 +3076,7 @@
  },
  {
   "key": "transportation.ports_and_terminals",
+  "aliases": [],
   "category": "transportation",
   "label": "Ports and terminals",
   "description": null,
@@ -2885,6 +3091,7 @@
  },
  {
   "key": "transnational.disputes_international",
+  "aliases": [],
   "category": "transnational",
   "label": "Disputes - international",
   "description": null,
@@ -2899,6 +3106,7 @@
  },
  {
   "key": "government.dependent_areas",
+  "aliases": [],
   "category": "government",
   "label": "Dependent areas",
   "description": null,
@@ -2913,6 +3121,7 @@
  },
  {
   "key": "people.people_note",
+  "aliases": [],
   "category": "people",
   "label": "People - note",
   "description": null,
@@ -2927,6 +3136,7 @@
  },
  {
   "key": "people.contraceptive_prevalence_rate",
+  "aliases": [],
   "category": "people",
   "label": "Contraceptive prevalence rate",
   "description": null,
@@ -2941,6 +3151,7 @@
  },
  {
   "key": "people.current_health_expenditure",
+  "aliases": [],
   "category": "people",
   "label": "Current health expenditure",
   "description": null,
@@ -2955,6 +3166,7 @@
  },
  {
   "key": "environment.environment_current_issues",
+  "aliases": [],
   "category": "environment",
   "label": "Environment - current issues",
   "description": null,
@@ -2969,6 +3181,7 @@
  },
  {
   "key": "government.flag_description",
+  "aliases": [],
   "category": "government",
   "label": "Flag description",
   "description": null,
@@ -2983,6 +3196,7 @@
  },
  {
   "key": "government.national_anthem",
+  "aliases": [],
   "category": "government",
   "label": "National anthem",
   "description": null,
@@ -2997,6 +3211,7 @@
  },
  {
   "key": "intro.preliminary_statement",
+  "aliases": [],
   "category": "intro",
   "label": "Preliminary statement",
   "description": null,
@@ -3011,6 +3226,7 @@
  },
  {
   "key": "government.union_name",
+  "aliases": [],
   "category": "government",
   "label": "Union name",
   "description": null,
@@ -3025,6 +3241,7 @@
  },
  {
   "key": "government.member_states",
+  "aliases": [],
   "category": "government",
   "label": "Member states",
   "description": null,
@@ -3039,6 +3256,7 @@
  },
  {
   "key": "geography.ocean_volume",
+  "aliases": [],
   "category": "geography",
   "label": "Ocean volume",
   "description": null,
@@ -3053,6 +3271,7 @@
  },
  {
   "key": "geography.major_ocean_currents",
+  "aliases": [],
   "category": "geography",
   "label": "Major ocean currents",
   "description": null,
@@ -3067,6 +3286,7 @@
  },
  {
   "key": "geography.bathymetry",
+  "aliases": [],
   "category": "geography",
   "label": "Bathymetry",
   "description": null,
@@ -3081,6 +3301,7 @@
  },
  {
   "key": "environment.marine_fisheries",
+  "aliases": [],
   "category": "environment",
   "label": "Marine fisheries",
   "description": null,
@@ -3095,6 +3316,7 @@
  },
  {
   "key": "communications.communications_note",
+  "aliases": [],
   "category": "communications",
   "label": "Communications - note",
   "description": null,
@@ -3109,6 +3331,7 @@
  },
  {
   "key": "geography.geographic_overview",
+  "aliases": [],
   "category": "geography",
   "label": "Geographic overview",
   "description": null,
@@ -3123,6 +3346,7 @@
  },
  {
   "key": "geography.area_rankings",
+  "aliases": [],
   "category": "geography",
   "label": "Area - rankings",
   "description": null,
@@ -3137,6 +3361,7 @@
  },
  {
   "key": "geography.wonders_of_the_world",
+  "aliases": [],
   "category": "geography",
   "label": "Wonders of the World",
   "description": null,
@@ -3151,6 +3376,7 @@
  },
  {
   "key": "environment.world_biomes",
+  "aliases": [],
   "category": "environment",
   "label": "World biomes",
   "description": null,

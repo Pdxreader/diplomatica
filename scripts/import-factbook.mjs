@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanHtml, toPlain, slugify, parseQuantity, decodeEntities } from './lib/text.mjs';
-import { CATEGORY_BY_SECTION, CURATED_FIELDS, fieldKeyFor } from './lib/fields.mjs';
+import { CATEGORY_BY_SECTION, CURATED_FIELDS, FIELD_ALIASES, fieldKeyFor } from './lib/fields.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.resolve(process.argv[2] || process.env.FACTBOOK_DIR || path.join(ROOT, 'vendor/factbook.json'));
@@ -124,6 +124,16 @@ function latestPeriod(node) {
   return valid.length ? String(Math.max(...valid)) : null;
 }
 
+// If every sub-key of a field ends in a year, returns one part per year; otherwise null.
+const YEAR_KEY = /\b((?:19|20)\d{2})\s*$/;
+function splitYears(node) {
+  if (!node || typeof node !== 'object' || typeof node.text === 'string') return null;
+  const keys = Object.keys(node).filter((k) => k !== 'note');
+  if (keys.length < 2 || !keys.every((k) => YEAR_KEY.test(k))) return null;
+  const note = node.note ? normalizeNode({ text: '', note: node.note }).note : undefined;
+  return keys.map((k) => ({ node: node[k], period: k.match(YEAR_KEY)[1], note }));
+}
+
 function entityName(gec, raw) {
   if (NAME_OVERRIDES[gec]) return NAME_OVERRIDES[gec];
   const t = raw?.Government?.['Country name']?.['conventional short form']?.text;
@@ -205,17 +215,16 @@ function main() {
         for (const [label, node] of Object.entries(fields || {})) {
           const key = fieldKeyFor(category, label);
           const curated = CURATED_FIELDS[key];
-          const value = normalizeNode(node);
-          const head = plain(headline(node));
-          const q = head ? parseQuantity(head) : { value: null, unit: null };
+          const whole = normalizeNode(node);
           if (!catalog.has(key)) {
             catalog.set(key, {
               key,
+              aliases: FIELD_ALIASES[key] ?? [],
               category,
               label: curated?.label || decodeEntities(label.trim()),
               description: curated?.description || null,
               unit: curated?.unit || null,
-              value_type: value.items ? 'object' : 'text',
+              value_type: whole.items ? 'object' : 'text',
               factbook_name: decodeEntities(label.trim()),
               tier: 'free',
               rankable: Boolean(curated?.rankable),
@@ -226,22 +235,30 @@ function main() {
           }
           const f = catalog.get(key);
           f.count += 1;
-          if (value.items) f.value_type = 'object';
-          rows.push({
-            entity_id: id,
-            field_key: key,
-            value,
-            value_num: Number.isFinite(q.value) ? q.value : null,
-            value_text: head,
-            unit: curated?.unit || q.unit || null,
-            period: latestPeriod(node),
-            as_of: AS_OF,
-            source_id: SOURCE_ID,
-            license_id: 'public-domain-us-gov',
-            method: 'factbook_final',
-            note: null,
-            retrieved_at: RETRIEVED,
-          });
+          // A value holding several years ("... 2024", "... 2023") becomes one observation per year.
+          const parts = splitYears(node) ?? [{ node, period: latestPeriod(node) }];
+          for (const part of parts) {
+            const value = normalizeNode(part.node);
+            if (part.note) value.note = part.note;
+            if (value.items) f.value_type = 'object';
+            const head = plain(headline(part.node));
+            const q = head ? parseQuantity(head) : { value: null, unit: null };
+            rows.push({
+              entity_id: id,
+              field_key: key,
+              value,
+              value_num: Number.isFinite(q.value) ? q.value : null,
+              value_text: head,
+              unit: curated?.unit || q.unit || null,
+              period: part.period,
+              as_of: AS_OF,
+              source_id: SOURCE_ID,
+              license_id: 'public-domain-us-gov',
+              method: 'factbook_final',
+              note: null,
+              retrieved_at: RETRIEVED,
+            });
+          }
         }
       }
       obsCount += rows.length;

@@ -56,3 +56,25 @@ for (const d of dirs) {
     }
   });
 }
+
+test('field keys are short, aliases are unique, methods are known', async () => {
+  const { METHODS } = await import('../scripts/lib/fields.mjs');
+  const fields = dirs.flatMap((d) => (fs.existsSync(path.join(ROOT, 'datasets', d, 'fields.json')) ? read(`datasets/${d}/fields.json`) : []));
+  const keys = new Set(fields.map((f) => f.key));
+  const aliasSeen = new Set();
+  for (const f of fields) {
+    assert.ok(f.key.length <= 40, `${f.key} is over 40 characters`);
+    assert.ok(!/(19|20)\d{2}/.test(f.key), `${f.key} embeds a year`);
+    assert.ok(Array.isArray(f.aliases), `${f.key} needs an aliases array`);
+    for (const a of f.aliases) {
+      assert.ok(!keys.has(a), `alias ${a} is also a live key`);
+      assert.ok(!aliasSeen.has(a), `alias ${a} used twice`);
+      aliasSeen.add(a);
+    }
+  }
+  for (const d of dirs) {
+    const file = path.join(ROOT, 'datasets', d, 'observations.json');
+    const sample = fs.existsSync(file) ? read(`datasets/${d}/observations.json`).slice(0, 500) : [];
+    for (const r of sample) assert.ok(METHODS.includes(r.method), `${d}: unknown method ${r.method}`);
+  }
+});

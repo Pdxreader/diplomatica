@@ -46,6 +46,7 @@ they win when they cover the same period.
     "description": "Annual change in real GDP.",
     "unit": "percent",
     "value_type": "number",
+    "aliases": [],
     "factbook_name": "Real GDP growth rate",
     "tier": "free",
     "rankable": true,
@@ -54,7 +55,10 @@ they win when they cover the same period.
 ]
 ```
 
-Keys are `category.field_name` in snake case and never change once published. Reuse an
+Keys are `category.field_name` in snake case, at most 40 characters, with no units or years,
+and never change once published. If a key must be renamed after launch, list the old key in
+the field's `aliases` array (or in `FIELD_ALIASES` in `scripts/lib/fields.mjs` for Factbook
+fields): the site, API and redirects then send the old key to the new one. Reuse an
 existing key (see `datasets/cia-factbook/fields.json` or `/v1/fields.json`) when your source
 measures the same thing; only list new keys here. Categories are listed in
 `scripts/lib/fields.mjs`. `tier: "premium"` keeps a field off public pages and the public API.
@@ -81,7 +85,15 @@ measures the same thing; only list new keys here. Categories are listed in
 ```
 
 Instead of `entity_id` you can give `iso3` (e.g. `"FRA"`) or `gec` (the CIA code, e.g. `"FR"`).
-`method` is one of `reported`, `estimate`, `derived`, `factbook_final`.
+`method` is one of `reported`, `estimate`, `forecast`, `derived`, `factbook_final`. Forecast rows
+are stored but never shown as the current value, so a projection can't beat an actual.
+Give each period its own row: values for 2023, 2024 and 2025 are three rows.
+
+## Licensing gate
+
+Every row needs a `license_id`. `npm run export:bulk` (the paid bulk files) refuses any row
+whose license's `commercial` value is not `yes`, so share-alike or ask-first data can be
+shown free on the site but never ends up in files we sell.
 
 ## Current sources
 
