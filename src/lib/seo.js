@@ -4,7 +4,7 @@
 import { SITE, getSources, getLicenses } from './data.js';
 
 // Google Analytics 4 measurement ID. Empty disables the tag.
-export const GA_ID = '';
+export const GA_ID = 'G-56CD4602SP';
 // IndexNow key (Bing, Yandex, Seznam, Naver). The same value is served at /{key}.txt.
 export const INDEXNOW_KEY = 'e1cdbb7ea9e76ebbb6beec10707cc1dd';
 
