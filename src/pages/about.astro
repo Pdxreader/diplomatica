@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" description="Why the Diplomatica Factbook exists, where its data comes from, and how it stays trustworthy." nav="about">
+  <div class="prose">
+    <h1 style="margin-top:40px">About the Diplomatica Factbook</h1>
+    <p class="lede">For more than sixty years, <em>The World Factbook</em> was where students, journalists, travelers and analysts went for quick, reliable facts about every country. The CIA shut it down on 4 February 2026.</p>
+    <p>The Diplomatica Factbook keeps that resource alive and builds on it. We start from the Factbook's final edition, which is in the public domain, and add fresher figures from open official sources over time. We are independent and not affiliated with, or endorsed by, the CIA or any government.</p>
+    <h2>How we keep it trustworthy</h2>
+    <ul>
+      <li>Every figure names its source, its license, and the period it describes.</li>
+      <li>Nothing is overwritten. When a source publishes a new value, it is added as a new record and the old one is kept.</li>
+      <li>When sources disagree, we show the most recent period first, and list where it came from.</li>
+      <li>Values we calculate ourselves, like population density, are labeled as derived and explain how.</li>
+    </ul>
+    <h2>Made for people and AI</h2>
+    <p>Pages are plain and fast. Every fact has a permanent link, every page has a <a href="/data/">JSON version</a>, and <a href="/llms.txt">llms.txt</a> tells AI assistants how to cite us.</p>
+    <p>See <a href="/sources/">sources and licenses</a> for details.</p>
+  </div>
+</Base>

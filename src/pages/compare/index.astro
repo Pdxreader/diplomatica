@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntities, getFields } from '../../lib/data.js';
+const opts = getEntities().map((e) => ({ id: e.id, name: e.name }));
+const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f.tier !== 'premium').map((f) => f.key)];
+---
+<Base title="Compare countries" description="Compare two countries side by side: population, economy, health, energy and more, each with its year and source." nav="compare">
+  <h1 style="margin-top:40px">Compare countries</h1>
+  <p class="lede">Pick two places to see their headline figures side by side. Share the link: it looks like <code>/compare/france-vs-germany/</code>.</p>
+  <form class="chips" data-compare style="align-items:center;margin-bottom:24px">
+    <select name="a" aria-label="First country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
+    <span class="muted">vs</span>
+    <select name="b" aria-label="Second country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
+  </form>
+  <div class="table-wrap"><table data-out><tbody><tr><td class="muted">Loading…</td></tr></tbody></table></div>
+  <script type="application/json" id="compare-keys" set:html={JSON.stringify(keys)}></script>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-compare]')!;
+  const out = document.querySelector<HTMLTableElement>('[data-out]')!;
+  const keys: string[] = JSON.parse(document.getElementById('compare-keys')!.textContent || '[]');
+  const selA = form.elements.namedItem('a') as HTMLSelectElement;
+  const selB = form.elements.namedItem('b') as HTMLSelectElement;
+  const fromPath = location.pathname.match(/\/compare\/([a-z0-9-]+?)-vs-([a-z0-9-]+)\/?$/);
+  const qs = new URLSearchParams(location.search);
+  selA.value = fromPath?.[1] || qs.get('a') || 'united-states';
+  selB.value = fromPath?.[2] || qs.get('b') || 'china';
+  const cache = new Map<string, any>();
+  const load = async (id: string) => cache.get(id) || cache.set(id, await (await fetch(`/v1/entities/${id}.json`)).json()).get(id);
+  const flat = (d: any) => new Map<string, any>(Object.values(d.facts).flat().map((f: any) => [f.field, f]));
+  const usd = (n: number) => n >= 1e12 ? `$${(n / 1e12).toFixed(2)} trillion` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)} billion` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)} million` : `$${n.toLocaleString('en-US')}`;
+  const headlineOf = (v: any): string => {
+    if (v == null) return '';
+    if (typeof v !== 'object') return String(v);
+    const k = Object.keys(v).find((x) => /^(name|total.*)$/i.test(x)) ?? Object.keys(v).filter((x) => x !== 'note').sort().reverse()[0];
+    return k ? headlineOf(v[k]) : '';
+  };
+  const fmt = (f: any) => {
+    if (!f) return '—';
+    const n = f.value_num;
+    if (n != null) {
+      if (f.unit === 'USD') return usd(n);
+      if (f.unit === 'people') return n.toLocaleString('en-US');
+      if (f.unit === 'sq km') return `${n.toLocaleString('en-US')} sq km`;
+      if (String(f.unit).startsWith('percent')) return `${n}%`;
+      if (f.unit === 'years') return `${n} years`;
+    }
+    return headlineOf(f.value).split('\n')[0].replace(/\s*\((?:[^()]*?\b)?(?:19|20)\d{2}(?:\s*est\.?)?\)\s*$/, '') || '—';
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  async function render() {
+    const [a, b] = await Promise.all([load(selA.value), load(selB.value)]);
+    const fa = flat(a), fb = flat(b);
+    history.replaceState(null, '', `/compare/${a.entity.id}-vs-${b.entity.id}/`);
+    document.title = `${a.entity.name} vs ${b.entity.name} · Diplomatica Factbook`;
+    const rows = keys.filter((k) => fa.has(k) || fb.has(k)).map((k) => {
+      const x = fa.get(k), y = fb.get(k);
+      const label = (x || y).label;
+      const cell = (f: any, e: any) => `<td class="num">${esc(fmt(f))}${f?.period ? ` <span class="muted">(${esc(f.period)})</span>` : ''}</td>`;
+      return `<tr><td><a href="/field/${k}/">${esc(label)}</a></td>${cell(x, a)}${cell(y, b)}</tr>`;
+    });
+    out.innerHTML = `<thead><tr><th>Field</th><th class="num"><a href="/country/${a.entity.id}/">${esc(a.entity.name)}</a></th><th class="num"><a href="/country/${b.entity.id}/">${esc(b.entity.name)}</a></th></tr></thead><tbody>${rows.join('')}</tbody>`;
+  }
+  form.addEventListener('change', render);
+  render();
+</script>

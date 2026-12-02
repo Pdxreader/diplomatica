@@ -1,0 +1,10 @@
+{
+  "id": "diplomatica-derived",
+  "publisher": "Diplomatica",
+  "dataset": "Diplomatica derived indicators",
+  "url": "https://diplomatica.io/sources/#diplomatica-derived",
+  "license_id": "cc0-1.0",
+  "cadence": "on every build",
+  "priority": 20,
+  "last_checked": "2026-12-02"
+}

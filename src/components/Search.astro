@@ -1,0 +1,64 @@
+---
+import { getEntities, flagEmoji } from '../lib/data.js';
+const { autofocus = false } = Astro.props;
+const items = getEntities().map((e) => ({ i: e.id, n: e.name, r: e.region, c: [e.iso2, e.iso3, e.gec, e.name_official, e.name_local].filter(Boolean).join(' '), f: flagEmoji(e.iso2) }));
+---
+<div class="search" data-search>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input type="search" placeholder="Search 261 countries and territories" aria-label="Search countries" autocomplete="off" autofocus={autofocus} />
+  <ul class="search-results" role="listbox"></ul>
+  <script type="application/json" set:html={JSON.stringify(items)}></script>
+</div>
+<script>
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('[data-search]').forEach((root) => {
+    const input = root.querySelector('input')!;
+    const list = root.querySelector('ul')!;
+    const items = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent || '[]');
+    let active = -1;
+    const render = () => {
+      const q = norm(input.value.trim());
+      active = -1;
+      if (!q) { list.innerHTML = ''; return; }
+      const scored = items
+        .map((it: any) => {
+          const n = norm(it.n);
+          const extra = norm(it.c);
+          const s = n.startsWith(q) || n.replace(/^the /, '').startsWith(q) ? 0 : extra.split(' ').includes(q) ? 1 : n.includes(q) ? 2 : extra.includes(q) ? 3 : 9;
+          return [s, it];
+        })
+        .filter(([s]: any) => s < 9)
+        .sort((a: any, b: any) => a[0] - b[0] || a[1].n.localeCompare(b[1].n))
+        .slice(0, 8);
+      list.innerHTML = '';
+      for (const [, it] of scored as any) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/country/${it.i}/`;
+        a.innerHTML = `<span class="flag"></span><span></span><span class="r"></span>`;
+        (a.children[0] as HTMLElement).textContent = it.f;
+        (a.children[1] as HTMLElement).textContent = it.n;
+        (a.children[2] as HTMLElement).textContent = it.r;
+        li.appendChild(a);
+        list.appendChild(li);
+      }
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', (e) => {
+      const links = [...list.querySelectorAll('a')];
+      if (!links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links.forEach((l, i) => l.classList.toggle('active', i === active));
+        links[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        location.href = (links[active] || links[0]).href;
+      } else if (e.key === 'Escape') {
+        list.innerHTML = '';
+      }
+    });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) list.innerHTML = ''; });
+  });
+</script>

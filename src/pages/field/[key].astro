@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import FieldValue from '../../components/FieldValue.astro';
+import { publicFields, getField, getEntities, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return publicFields().map((f) => ({ params: { key: f.key } }));
+}
+const f = getField(Astro.params.key);
+const cat = CATEGORIES.find((c) => c.id === f.category);
+const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).filter((r) => r.obs);
+---
+<Base title={f.label} description={`${f.label} for ${rows.length} countries and territories, with the source and year of each value.`}>
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}.json`} />
+  <nav class="breadcrumb"><a href="/fields/">Fields</a> / <a href={`/fields/#${f.category}`}>{cat?.title}</a> / {f.label}</nav>
+  <h1>{f.label}</h1>
+  <p class="lede">
+    {f.description && <>{f.description} </>}
+    {rows.length} entries. Key <code>{f.key}</code>{f.unit && <>, unit {f.unit}</>}.
+    {f.rankable && <> <a href={`/rank/${f.key}/`}>See the ranking</a>.</>}
+    {' '}<a href={`/v1/fields/${f.key}.json`}>JSON</a>
+  </p>
+  <dl class="fields">
+    {rows.map(({ e, obs }) => (
+      <div class="field" id={e.id}>
+        <dt><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> <a href={`/country/${e.id}/#${f.key}`}>{e.name}</a></dt>
+        <dd>{typeof obs.value === 'object' && obs.value ? <FieldValue field={obs.value} /> : formatNum(obs, f)}</dd>
+      </div>
+    ))}
+  </dl>
+</Base>

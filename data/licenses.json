@@ -1,0 +1,23 @@
+[
+  {
+    "id": "public-domain-us-gov",
+    "name": "Public domain (US government work)",
+    "url": "https://www.usa.gov/government-copyright",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). CIA World Factbook, final edition, via Diplomatica Factbook."
+  },
+  {
+    "id": "cc0-1.0",
+    "name": "CC0 1.0 Universal",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Diplomatica Factbook."
+  },
+  {
+    "id": "cc-by-4.0",
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. CC BY 4.0."
+  }
+]

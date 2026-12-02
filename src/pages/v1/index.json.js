@@ -1,0 +1,20 @@
+import { SITE, getEntities, publicFields } from '../../lib/data.js';
+
+export function GET() {
+  return new Response(JSON.stringify({
+    name: 'Diplomatica Factbook API',
+    version: 'v1',
+    docs: `${SITE}/data/`,
+    entities: getEntities().length,
+    fields: publicFields().length,
+    endpoints: {
+      entities: `${SITE}/v1/entities.json`,
+      entity: `${SITE}/v1/entities/{id}.json`,
+      fields: `${SITE}/v1/fields.json`,
+      field: `${SITE}/v1/fields/{key}.json`,
+      ranking: `${SITE}/v1/fields/{key}/ranking.json`,
+      sources: `${SITE}/v1/sources.json`,
+      licenses: `${SITE}/v1/licenses.json`,
+    },
+  }));
+}

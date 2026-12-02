@@ -1,0 +1,17 @@
+---
+// Renders a Factbook field's value: its own text, nested sub-items, and note.
+// HTML here was reduced at import time to <strong>, <em> and <br> only.
+const { field } = Astro.props;
+---
+{field.text && <div set:html={field.text} />}
+{field.items && field.items.length > 0 && (
+  <dl class="sub">
+    {field.items.map((it) => (
+      <>
+        <dt>{it.label}</dt>
+        <dd><Astro.self field={it} /></dd>
+      </>
+    ))}
+  </dl>
+)}
+{field.note && <div class="note" set:html={`<strong>Note:</strong> ${field.note}`} />}

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import { getEntities, getEntity, getFields, flagEmoji, SITE } from '../lib/data.js';
+
+const all = getEntities();
+const sovereign = all.filter((e) => e.kind === 'sovereign');
+const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine']
+  .map(getEntity).filter(Boolean);
+const ranks = getFields().filter((f) => f.rankable).slice(0, 12);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Diplomatica Factbook',
+  url: `${SITE}/`,
+  description: 'Clear, cited facts about every country, for people and AI agents.',
+};
+---
+<Base jsonld={jsonld}>
+  <section class="hero">
+    <div class="eyebrow">The Diplomatica Factbook</div>
+    <h1>Every country, in plain facts you can cite.</h1>
+    <p class="lede">Population, economy, government, geography and more for {all.length} countries, territories and oceans. Each figure shows its source and the year it describes, so people and AI assistants can quote it with confidence.</p>
+    <Search autofocus />
+  </section>
+
+  <h2 style="margin-top:8px;font-size:1.2rem">Popular</h2>
+  <div class="chips">
+    {featured.map((e) => <a class="chip" href={`/country/${e.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {e.name}</a>)}
+    <a class="chip" href="/countries/">All {sovereign.length} countries and {all.length - sovereign.length} other places →</a>
+  </div>
+
+  <div class="pillars">
+    <div class="card">
+      <h3>Picks up where the CIA left off</h3>
+      <p>The CIA shut down <em>The World Factbook</em> in February 2026. Its final edition is the starting point here, kept in the public domain and easy to read.</p>
+    </div>
+    <div class="card">
+      <h3>Every number has a source</h3>
+      <p>Each fact carries its source, license and the period it describes. New datasets follow the same rule, and nothing is overwritten.</p>
+    </div>
+    <div class="card">
+      <h3>Built for AI agents too</h3>
+      <p>Every page has a matching <a href="/data/">JSON API</a> response, a stable link to each fact, and an <a href="/llms.txt">llms.txt</a> guide.</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.2rem">Rankings</h2>
+  <div class="chips">
+    {ranks.map((f) => <a class="chip" href={`/rank/${f.key}/`}>{f.label}</a>)}
+    <a class="chip" href="/rank/">All rankings →</a>
+  </div>
+</Base>

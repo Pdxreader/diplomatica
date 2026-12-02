@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Search from '../../components/Search.astro';
+import { getEntities, flagEmoji, KIND_LABEL } from '../../lib/data.js';
+
+const all = getEntities();
+const regions = [...new Map(all.map((e) => [e.region_id, e.region])).entries()]
+  .sort((a, b) => (a[0] === 'world') - (b[0] === 'world') || (a[0] === 'oceans') - (b[0] === 'oceans') || a[1].localeCompare(b[1]));
+---
+<Base title="All countries and territories" description={`Facts on ${all.length} countries, dependencies, territories and oceans, grouped by region.`} nav="countries">
+  <h1 style="margin-top:40px">Countries and territories</h1>
+  <p class="lede">{all.length} entries, grouped by region the way the CIA <em>World Factbook</em> grouped them.</p>
+  <Search />
+  {regions.map(([rid, rname]) => {
+    const list = all.filter((e) => e.region_id === rid);
+    return (
+      <section id={rid}>
+        <h2>{rname} <span class="muted" style="font:400 1rem var(--sans)">({list.length})</span></h2>
+        <ul class="entity-list">
+          {list.map((e) => (
+            <li>
+              <a href={`/country/${e.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {e.name}</a>
+              {e.kind !== 'sovereign' && <span class="k">{KIND_LABEL[e.kind].toLowerCase()}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>

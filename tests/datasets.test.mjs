@@ -1,0 +1,58 @@
+// Checks every dataset in datasets/ against the schema, so new datasets slot in safely.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const entities = read('data/entities.json');
+const licenses = new Set(read('data/licenses.json').map((l) => l.id));
+const ids = new Set(entities.flatMap((e) => [e.id, e.iso3].filter(Boolean)));
+const gecs = new Set(entities.map((e) => e.gec));
+const dirs = fs.readdirSync(path.join(ROOT, 'datasets'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const KEY = /^[a-z]+\.[a-z0-9_]+$/;
+const allFields = new Set(dirs.flatMap((d) => (fs.existsSync(path.join(ROOT, 'datasets', d, 'fields.json')) ? read(`datasets/${d}/fields.json`).map((f) => f.key) : [])));
+
+test('entities have unique ids and required columns', () => {
+  const seen = new Set();
+  for (const e of entities) {
+    assert.match(e.id, /^[a-z0-9-]+$/, e.id);
+    assert.ok(!seen.has(e.id), `duplicate ${e.id}`);
+    seen.add(e.id);
+    assert.ok(e.name && e.gec && e.kind && e.region, e.id);
+    assert.ok(['sovereign', 'dependency', 'disputed', 'ocean', 'world', 'other'].includes(e.kind), `${e.id} kind ${e.kind}`);
+  }
+});
+
+for (const d of dirs) {
+  test(`dataset ${d} is valid`, () => {
+    const src = read(`datasets/${d}/source.json`);
+    for (const k of ['id', 'publisher', 'dataset', 'url', 'license_id', 'priority']) assert.ok(src[k] != null, `${d}/source.json missing ${k}`);
+    assert.ok(licenses.has(src.license_id), `${d}: unknown license ${src.license_id}; add it to data/licenses.json`);
+
+    if (fs.existsSync(path.join(ROOT, 'datasets', d, 'fields.json'))) {
+      for (const f of read(`datasets/${d}/fields.json`)) {
+        assert.match(f.key, KEY, `${d}: bad field key ${f.key}`);
+        assert.equal(f.key.split('.')[0], f.category, `${d}: ${f.key} category mismatch`);
+        assert.ok(['free', 'premium'].includes(f.tier), `${d}: ${f.key} tier`);
+        assert.ok(['better', 'worse', 'neutral'].includes(f.higher_is), `${d}: ${f.key} higher_is`);
+      }
+    }
+
+    const rows = [];
+    const file = path.join(ROOT, 'datasets', d, 'observations.json');
+    const dir = path.join(ROOT, 'datasets', d, 'observations');
+    if (fs.existsSync(file)) rows.push(...read(`datasets/${d}/observations.json`));
+    if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) rows.push(...read(`datasets/${d}/observations/${f}`));
+    assert.ok(rows.length > 0, `${d} has no observations`);
+    for (const r of rows) {
+      const known = ids.has(r.entity_id) || ids.has(r.iso3) || gecs.has(r.gec);
+      assert.ok(known, `${d}: unknown entity ${r.entity_id ?? r.iso3 ?? r.gec}`);
+      assert.ok(allFields.has(r.field_key), `${d}: field ${r.field_key} is not in any fields.json`);
+      assert.equal(r.source_id, src.id, `${d}: row source_id ${r.source_id} differs from source.json`);
+      assert.ok(licenses.has(r.license_id), `${d}: unknown license ${r.license_id}`);
+      assert.ok(r.as_of, `${d}: ${r.field_key} missing as_of`);
+    }
+  });
+}

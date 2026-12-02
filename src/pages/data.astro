@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, getEntities, publicFields } from '../lib/data.js';
+const example = `{
+  "entity": "france",
+  "field": "economy.gdp_ppp",
+  "label": "GDP (purchasing power parity)",
+  "value": { "Real GDP (purchasing power parity) 2024": "$3.732 trillion (2024 est.)", ... },
+  "value_num": 3732000000000,
+  "unit": "USD",
+  "period": "2024",
+  "as_of": "2026-01",
+  "method": "factbook_final",
+  "source": { "id": "cia-factbook-final", "name": "Central Intelligence Agency, The World Factbook (final edition)", "url": "..." },
+  "license": { "id": "public-domain-us-gov", "commercial": "yes" },
+  "cite": "Diplomatica Factbook, France, GDP (purchasing power parity) (2024), from Central Intelligence Agency, ...",
+  "url": "${SITE}/country/france/#economy.gdp_ppp"
+}`;
+---
+<Base title="Data and API" description="Free JSON API for every country, field and ranking in the Diplomatica Factbook. No key needed." nav="data">
+  <div class="prose">
+    <h1 style="margin-top:40px">Data and API</h1>
+    <p class="lede">Everything on this site is also JSON. No key is needed. Each fact comes with its source, license, period and a ready-made citation, so agents and apps can quote it exactly.</p>
+
+    <h2>Endpoints</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>API</th><th>Web page</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/v1/entities.json"><code>/v1/entities.json</code></a></td><td><a href="/countries/">/countries/</a></td></tr>
+          <tr><td><a href="/v1/entities/france.json"><code>/v1/entities/&#123;id&#125;.json</code></a></td><td><a href="/country/france/">/country/&#123;id&#125;/</a></td></tr>
+          <tr><td><a href="/v1/fields.json"><code>/v1/fields.json</code></a></td><td><a href="/fields/">/fields/</a></td></tr>
+          <tr><td><a href="/v1/fields/people.population.json"><code>/v1/fields/&#123;key&#125;.json</code></a></td><td><a href="/field/people.population/">/field/&#123;key&#125;/</a></td></tr>
+          <tr><td><a href="/v1/fields/economy.gdp_ppp/ranking.json"><code>/v1/fields/&#123;key&#125;/ranking.json</code></a></td><td><a href="/rank/economy.gdp_ppp/">/rank/&#123;key&#125;/</a></td></tr>
+          <tr><td><a href="/v1/sources.json"><code>/v1/sources.json</code></a>, <a href="/v1/licenses.json"><code>/v1/licenses.json</code></a></td><td><a href="/sources/">/sources/</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Entity ids are short names like <code>france</code> or <code>united-states</code>; the full list with ISO and CIA codes is in <code>/v1/entities.json</code>. Field keys look like <code>category.field_name</code> and never change once published. There are {getEntities().length} entities and {publicFields().length} fields.</p>
+
+    <h2>One fact</h2>
+    <pre>{example}</pre>
+
+    <h2>Reuse</h2>
+    <p>The Factbook-derived data is public domain. Please cite the Diplomatica Factbook and link the fact's <code>url</code> when you use it, so readers can check it. Bulk downloads, history back to 1990, change alerts and higher rate limits are planned as paid plans.</p>
+    <p>For AI assistants and crawlers, <a href="/llms.txt">/llms.txt</a> summarizes how to use the site.</p>
+  </div>
+</Base>
