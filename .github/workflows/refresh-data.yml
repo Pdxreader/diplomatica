@@ -1,0 +1,59 @@
+name: Refresh data
+# Fetches fresh open data (World Bank WDI, Wikidata leaders) into datasets/,
+# runs the tests, and commits the result. GitHub's runners can reach the
+# source APIs; the build itself never calls them.
+#
+# - Monthly on main: pushes a data-refresh/<date> branch and opens a pull request.
+# - On a claude/** or data/** branch that changes the refresh scripts: commits back to that branch.
+# - By hand: Actions > Refresh data > Run workflow.
+on:
+  schedule:
+    - cron: '17 9 6 * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**', 'data/**']
+    paths: ['scripts/refresh/**', '.github/workflows/refresh-data.yml']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: refresh-data-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run refresh:wb
+      - run: npm run build:derived
+      - run: npm run refresh:leaders
+        # One source being down should not block the others.
+        continue-on-error: true
+      - run: npm test
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "diplomatica-refresh[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datasets data
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          msg="Refresh World Bank WDI and Wikidata leaders ($(date -u +%Y-%m-%d))"
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            branch="data-refresh/$(date -u +%Y-%m-%d)"
+            git checkout -b "$branch"
+            git commit -q -m "$msg"
+            git push -u origin "$branch"
+            gh api repos/${GITHUB_REPOSITORY}/pulls -f title="$msg" -f head="$branch" -f base=main \
+              -f body="Automated monthly refresh from scripts/refresh/. Tests passed in the workflow. Review the changed values, then merge." \
+              || echo "Could not open the pull request (Settings > Actions > Allow GitHub Actions to create pull requests). The branch $branch is pushed."
+          else
+            git commit -q -m "$msg"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "barbados",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Barbados (head of state)",
+     "text": "Jeffrey Bostic, since 30 November 2025"
+    },
+    {
+     "label": "Prime Minister of Barbados (head of government)",
+     "text": "Mia Mottley, since 25 May 2018"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q244"
+ }
+]

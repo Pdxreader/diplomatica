@@ -1,0 +1,12 @@
+{
+  "id": "wikidata-leaders",
+  "publisher": "Wikidata (Wikimedia Foundation, community-edited)",
+  "dataset": "Heads of state and government (properties P35, P6, P1906, P1313 and P39)",
+  "url": "https://www.wikidata.org/",
+  "license_id": "cc0-community",
+  "cadence": "checked monthly by the Refresh data workflow",
+  "priority": 40,
+  "last_checked": "2026-12-03",
+  "short_name": "Wikidata",
+  "refresh": "npm run refresh:leaders (then review review.json, add checked changes to approved.json, and run npm run refresh:leaders -- --offline)"
+}

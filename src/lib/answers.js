@@ -54,7 +54,7 @@ export function quickAnswers(e) {
   if (leaders?.[0]) {
     const role = leaders[0].label.replace(/\s*\(.*\)$/, '');
     const asOf = stamp({ ...v.get('government.leaders'), source_id: 'cia-factbook-final' }).replace(/^ \(|\)$/g, '');
-    out.push({ key: 'government.leaders', q: `Who leads ${the}?`, a: `${asOf ? `As of ${asOf}, the` : 'The'} ${lc(role)} of ${the} is ${strip(leaders[0].text).replace(/, since /, ', in office since ')}.` });
+    out.push({ key: 'government.leaders', q: `Who leads ${the}?`, a: `${asOf ? `As of ${asOf}, the` : 'The'} ${/ of /.test(role) ? role : `${lc(role)} of ${the}`} is ${strip(leaders[0].text).replace(/, since /, ', in office since ')}.` });
   } else {
     const head = exec?.find((i) => /chief of state/i.test(i.label))?.text;
     if (head) out.push({ key: 'government.executive_branch', q: `Who leads ${the}?`, a: `The chief of state of ${the} is ${nameCase(strip(head).replace(/;.*$/, '').replace(/\s*\(since/, ', in office since').replace(/\)$/, ''))}${v.get('government.executive_branch')?.period ? ` (as of ${v.get('government.executive_branch').period})` : ''}.` });

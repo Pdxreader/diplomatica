@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "trinidad-and-tobago",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Trinidad and Tobago (head of state)",
+     "text": "Christine Kangaloo, since 20 March 2023"
+    },
+    {
+     "label": "Prime Minister of Trinidad and Tobago (head of government)",
+     "text": "Kamla Persad-Bissessar, since 1 May 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q754"
+ }
+]

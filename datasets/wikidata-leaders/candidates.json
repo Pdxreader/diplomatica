@@ -1,0 +1,4362 @@
+[
+  {
+    "entity_id": "afghanistan",
+    "role": "hog",
+    "person": "Q108444479",
+    "name": "Mohammad Hasan Akhund",
+    "office": "Prime Minister of Afghanistan",
+    "start": "2023-07-17",
+    "country": "Q889",
+    "via": "office"
+  },
+  {
+    "entity_id": "afghanistan",
+    "role": "hos",
+    "person": "Q24237654",
+    "name": "Hibatullah Akhundzada",
+    "office": "Supreme Leader of Afghanistan",
+    "start": "2021-08-15",
+    "country": "Q889",
+    "via": "office"
+  },
+  {
+    "entity_id": "albania",
+    "role": "hog",
+    "person": "Q316901",
+    "name": "Edi Rama",
+    "office": "Prime Minister of Albania",
+    "start": "2013-09-15",
+    "country": "Q222",
+    "via": "office"
+  },
+  {
+    "entity_id": "albania",
+    "role": "hos",
+    "person": "Q107422711",
+    "name": "Bajram Begaj",
+    "office": "President of Albania",
+    "start": "2022-07-24",
+    "country": "Q222",
+    "via": "office"
+  },
+  {
+    "entity_id": "algeria",
+    "role": "hog",
+    "person": "Q133540883",
+    "name": "Sifi Ghrieb",
+    "office": "Prime Minister of Algeria",
+    "start": "2025-08-28",
+    "country": "Q262",
+    "via": "office"
+  },
+  {
+    "entity_id": "algeria",
+    "role": "hos",
+    "person": "Q2821166",
+    "name": "Abdelmadjid Tebboune",
+    "office": "President of Algeria",
+    "start": "2019-12-19",
+    "country": "Q262",
+    "via": "office"
+  },
+  {
+    "entity_id": "american-samoa",
+    "role": "hog",
+    "person": "Q131299388",
+    "name": "Pula Nikolao Pula",
+    "office": "Governor of American Samoa",
+    "start": "2025-01-03",
+    "country": "Q16641",
+    "via": "office"
+  },
+  {
+    "entity_id": "andorra",
+    "role": "hog",
+    "person": "Q21001195",
+    "name": "Xavier Espot Zamora",
+    "office": "Prime Minister of Andorra",
+    "start": "2019-05-16",
+    "country": "Q228",
+    "via": "office"
+  },
+  {
+    "entity_id": "andorra",
+    "role": "hos",
+    "person": "Q93244592",
+    "name": "Josep-Lluís Serrano Pentinat",
+    "office": "Episcopal Co-Prince",
+    "start": "2025-05-31",
+    "country": "Q228",
+    "via": "office"
+  },
+  {
+    "entity_id": "angola",
+    "role": "hog",
+    "person": "Q28650390",
+    "name": "João Lourenço",
+    "office": "President of Angola",
+    "start": "2017-09-26",
+    "country": "Q916",
+    "via": "office"
+  },
+  {
+    "entity_id": "angola",
+    "role": "hos",
+    "person": "Q28650390",
+    "name": "João Lourenço",
+    "office": "President of Angola",
+    "start": "2017-09-26",
+    "country": "Q916",
+    "via": "office"
+  },
+  {
+    "entity_id": "anguilla",
+    "role": "hog",
+    "person": "Q56235950",
+    "name": "Cora Richardson-Hodge",
+    "office": "Premier of Anguilla",
+    "start": "2025-02-27",
+    "country": "Q25228",
+    "via": "office"
+  },
+  {
+    "entity_id": "antigua-and-barbuda",
+    "role": "hog",
+    "person": "Q17177542",
+    "name": "Gaston Browne",
+    "office": "Prime Minister of Antigua and Barbuda",
+    "start": "2014-06-13",
+    "country": "Q781",
+    "via": "office"
+  },
+  {
+    "entity_id": "antigua-and-barbuda",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Antigua and Barbuda",
+    "start": "2022-09-08",
+    "country": "Q781",
+    "via": "office"
+  },
+  {
+    "entity_id": "argentina",
+    "role": "hog",
+    "person": "Q52395487",
+    "name": "Javier Milei",
+    "office": "President of Argentina",
+    "start": "2023-12-10",
+    "country": "Q414",
+    "via": "office"
+  },
+  {
+    "entity_id": "argentina",
+    "role": "hos",
+    "person": "Q52395487",
+    "name": "Javier Milei",
+    "office": "President of Argentina",
+    "start": "2023-12-10",
+    "country": "Q414",
+    "via": "office"
+  },
+  {
+    "entity_id": "armenia",
+    "role": "hog",
+    "person": "Q7035479",
+    "name": "Nikol Pashinyan",
+    "office": "Prime Minister of Armenia",
+    "start": "2021-06-20",
+    "country": "Q399",
+    "via": "office"
+  },
+  {
+    "entity_id": "armenia",
+    "role": "hos",
+    "person": "Q3553274",
+    "name": "Vahagn Khachatryan",
+    "office": "President of Armenia",
+    "start": "2022-03-13",
+    "country": "Q399",
+    "via": "office"
+  },
+  {
+    "entity_id": "aruba",
+    "role": "hog",
+    "person": "Q1268462",
+    "name": "Mike Eman",
+    "office": "Prime Minister of Aruba",
+    "start": "2025-03-28",
+    "country": "Q21203",
+    "via": "office"
+  },
+  {
+    "entity_id": "aruba",
+    "role": "hos",
+    "person": "Q154952",
+    "name": "William Alexander of the Netherlands",
+    "office": null,
+    "start": null,
+    "country": "Q21203",
+    "via": "direct"
+  },
+  {
+    "entity_id": "australia",
+    "role": "hog",
+    "person": "Q335697",
+    "name": "Anthony Albanese",
+    "office": "Prime Minister of Australia",
+    "start": "2022-05-23",
+    "country": "Q408",
+    "via": "office"
+  },
+  {
+    "entity_id": "australia",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Australia",
+    "start": "2022-09-08",
+    "country": "Q408",
+    "via": "office"
+  },
+  {
+    "entity_id": "austria",
+    "role": "hog",
+    "person": "Q64576653",
+    "name": "Christian Stocker",
+    "office": "Federal Chancellor of Austria",
+    "start": "2025-03-03",
+    "country": "Q40",
+    "via": "office"
+  },
+  {
+    "entity_id": "austria",
+    "role": "hos",
+    "person": "Q78869",
+    "name": "Alexander Van der Bellen",
+    "office": "President of Austria",
+    "start": "2017-01-26",
+    "country": "Q40",
+    "via": "office"
+  },
+  {
+    "entity_id": "azerbaijan",
+    "role": "hog",
+    "person": "Q12850075",
+    "name": "Ali Asadov",
+    "office": "Prime Minister of Azerbaijan",
+    "start": "2019-10-08",
+    "country": "Q227",
+    "via": "office"
+  },
+  {
+    "entity_id": "azerbaijan",
+    "role": "hos",
+    "person": "Q57371",
+    "name": "Ilham Aliyev",
+    "office": "President of Azerbaijan",
+    "start": "2003-10-31",
+    "country": "Q227",
+    "via": "office"
+  },
+  {
+    "entity_id": "bahrain",
+    "role": "hog",
+    "person": "Q58140",
+    "name": "Salman bin Hamad, Crown Prince of Bahrain",
+    "office": "Prime Minister of Bahrain",
+    "start": "2020-11-11",
+    "country": "Q398",
+    "via": "office"
+  },
+  {
+    "entity_id": "bahrain",
+    "role": "hos",
+    "person": "Q57352",
+    "name": "Hamad II of Bahrain",
+    "office": "monarch of Bahrain",
+    "start": "1999-03-06",
+    "country": "Q398",
+    "via": "office"
+  },
+  {
+    "entity_id": "bangladesh",
+    "role": "hog",
+    "person": "Q7686199",
+    "name": "Tarique Rahman",
+    "office": "Prime Minister of Bangladesh",
+    "start": "2026-02-17",
+    "country": "Q902",
+    "via": "office"
+  },
+  {
+    "entity_id": "bangladesh",
+    "role": "hos",
+    "person": "Q6874839",
+    "name": "Mirza Fakhrul Islam Alamgir",
+    "office": "President of Bangladesh",
+    "start": "2026-08-21",
+    "country": "Q902",
+    "via": "office"
+  },
+  {
+    "entity_id": "barbados",
+    "role": "hog",
+    "person": "Q6827147",
+    "name": "Mia Mottley",
+    "office": "Prime Minister of Barbados",
+    "start": "2018-05-25",
+    "country": "Q244",
+    "via": "office"
+  },
+  {
+    "entity_id": "barbados",
+    "role": "hos",
+    "person": "Q107718230",
+    "name": "Jeffrey Bostic",
+    "office": "President of Barbados",
+    "start": "2025-11-30",
+    "country": "Q244",
+    "via": "office"
+  },
+  {
+    "entity_id": "belarus",
+    "role": "hog",
+    "person": "Q56235580",
+    "name": "Alexander Turchyn",
+    "office": "Prime Minister of Belarus",
+    "start": "2025-03-10",
+    "country": "Q184",
+    "via": "office"
+  },
+  {
+    "entity_id": "belarus",
+    "role": "hos",
+    "person": "Q2866",
+    "name": "Alexander Lukashenka",
+    "office": "President of Belarus",
+    "start": "1994-07-20",
+    "country": "Q184",
+    "via": "office"
+  },
+  {
+    "entity_id": "belgium",
+    "role": "hog",
+    "person": "Q336599",
+    "name": "Bart De Wever",
+    "office": "Prime Minister of Belgium",
+    "start": "2025-02-03",
+    "country": "Q31",
+    "via": "office"
+  },
+  {
+    "entity_id": "belgium",
+    "role": "hos",
+    "person": "Q155004",
+    "name": "Philippe of Belgium",
+    "office": "King of the Belgians",
+    "start": "2013-07-21",
+    "country": "Q31",
+    "via": "office"
+  },
+  {
+    "entity_id": "belize",
+    "role": "hog",
+    "person": "Q6266369",
+    "name": "Johnny Briceño",
+    "office": "Prime Minister of Belize",
+    "start": "2020-11-12",
+    "country": "Q242",
+    "via": "office"
+  },
+  {
+    "entity_id": "belize",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Belize",
+    "start": "2022-09-08",
+    "country": "Q242",
+    "via": "office"
+  },
+  {
+    "entity_id": "benin",
+    "role": "hog",
+    "person": "Q24951128",
+    "name": "Romuald Wadagni",
+    "office": "President of the Republic of Benin",
+    "start": "2026-05-24",
+    "country": "Q962",
+    "via": "office"
+  },
+  {
+    "entity_id": "benin",
+    "role": "hos",
+    "person": "Q24951128",
+    "name": "Romuald Wadagni",
+    "office": "President of the Republic of Benin",
+    "start": "2026-05-24",
+    "country": "Q962",
+    "via": "office"
+  },
+  {
+    "entity_id": "bermuda",
+    "role": "hog",
+    "person": "Q33120852",
+    "name": "E. David Burt",
+    "office": "Premier of Bermuda",
+    "start": "2017-07-19",
+    "country": "Q23635",
+    "via": "office"
+  },
+  {
+    "entity_id": "bermuda",
+    "role": "hos",
+    "person": "Q15429094",
+    "name": "John Rankin",
+    "office": null,
+    "start": null,
+    "country": "Q23635",
+    "via": "direct"
+  },
+  {
+    "entity_id": "bhutan",
+    "role": "hog",
+    "person": "Q7849613",
+    "name": "Tshering Tobgay",
+    "office": "Prime Minister of Bhutan",
+    "start": "2024-01-28",
+    "country": "Q917",
+    "via": "office"
+  },
+  {
+    "entity_id": "bhutan",
+    "role": "hos",
+    "person": "Q57376",
+    "name": "Jigme Khesar Namgyel Wangchuck",
+    "office": "King of Bhutan",
+    "start": "2006-12-14",
+    "country": "Q917",
+    "via": "office"
+  },
+  {
+    "entity_id": "bolivia",
+    "role": "hog",
+    "person": "Q110520817",
+    "name": "Rodrigo Paz",
+    "office": "president of Bolivia",
+    "start": "2025-11-08",
+    "country": "Q750",
+    "via": "office"
+  },
+  {
+    "entity_id": "bolivia",
+    "role": "hos",
+    "person": "Q110520817",
+    "name": "Rodrigo Paz",
+    "office": "president of Bolivia",
+    "start": "2025-11-08",
+    "country": "Q750",
+    "via": "office"
+  },
+  {
+    "entity_id": "bosnia-and-herzegovina",
+    "role": "hog",
+    "person": "Q387491",
+    "name": "Borjana Krišto",
+    "office": "Chairman of the Council of Ministers of Bosnia and Herzegovina",
+    "start": "2023-01-25",
+    "country": "Q225",
+    "via": "office"
+  },
+  {
+    "entity_id": "bosnia-and-herzegovina",
+    "role": "hos",
+    "person": "Q13081568",
+    "name": "Denis Bećirović",
+    "office": null,
+    "start": "2022-11-16",
+    "country": "Q225",
+    "via": "direct"
+  },
+  {
+    "entity_id": "botswana",
+    "role": "hog",
+    "person": "Q18618881",
+    "name": "Duma Boko",
+    "office": "President of Botswana",
+    "start": "2024-11-01",
+    "country": "Q963",
+    "via": "office"
+  },
+  {
+    "entity_id": "botswana",
+    "role": "hos",
+    "person": "Q18618881",
+    "name": "Duma Boko",
+    "office": "President of Botswana",
+    "start": "2024-11-01",
+    "country": "Q963",
+    "via": "office"
+  },
+  {
+    "entity_id": "brazil",
+    "role": "hog",
+    "person": "Q37181",
+    "name": "Luiz Inácio Lula da Silva",
+    "office": "President of Brazil",
+    "start": "2023-01-01",
+    "country": "Q155",
+    "via": "office"
+  },
+  {
+    "entity_id": "brazil",
+    "role": "hos",
+    "person": "Q37181",
+    "name": "Luiz Inácio Lula da Silva",
+    "office": "President of Brazil",
+    "start": "2023-01-01",
+    "country": "Q155",
+    "via": "office"
+  },
+  {
+    "entity_id": "british-virgin-islands",
+    "role": "hog",
+    "person": "Q109887658",
+    "name": "Natalio D. Wheatley",
+    "office": "Premier of the Virgin Islands",
+    "start": "2022-05-05",
+    "country": "Q25305",
+    "via": "office"
+  },
+  {
+    "entity_id": "brunei",
+    "role": "hog",
+    "person": "Q57327",
+    "name": "Hassanal Bolkiah I of Brunei",
+    "office": "Sultan of Brunei Darussalam",
+    "start": "1967-10-05",
+    "country": "Q921",
+    "via": "office"
+  },
+  {
+    "entity_id": "brunei",
+    "role": "hos",
+    "person": "Q57327",
+    "name": "Hassanal Bolkiah I of Brunei",
+    "office": "Sultan of Brunei Darussalam",
+    "start": "1967-10-05",
+    "country": "Q921",
+    "via": "office"
+  },
+  {
+    "entity_id": "bulgaria",
+    "role": "hog",
+    "person": "Q26257557",
+    "name": "Rumen Radev",
+    "office": "Prime Minister of Bulgaria",
+    "start": "2026-05-08",
+    "country": "Q219",
+    "via": "office"
+  },
+  {
+    "entity_id": "bulgaria",
+    "role": "hos",
+    "person": "Q433338",
+    "name": "Iliana Iotova",
+    "office": "President of Bulgaria",
+    "start": "2026-01-23",
+    "country": "Q219",
+    "via": "office"
+  },
+  {
+    "entity_id": "burkina-faso",
+    "role": "hog",
+    "person": "Q116056730",
+    "name": "Jean Emmanuel Ouédraogo",
+    "office": "Prime Minister of Burkina Faso",
+    "start": "2024-12-07",
+    "country": "Q965",
+    "via": "office"
+  },
+  {
+    "entity_id": "burkina-faso",
+    "role": "hos",
+    "person": "Q114341246",
+    "name": "Ibrahim Traoré",
+    "office": "president of Burkina Faso",
+    "start": "2022-09-30",
+    "country": "Q965",
+    "via": "office"
+  },
+  {
+    "entity_id": "burma",
+    "role": "hog",
+    "person": "Q116822184",
+    "name": "Moe Aung",
+    "office": "State Administration Council",
+    "start": "2024-01-07",
+    "country": "Q836",
+    "via": "office"
+  },
+  {
+    "entity_id": "burma",
+    "role": "hos",
+    "person": "Q3462649",
+    "name": "Min Aung Hlaing",
+    "office": "President of Myanmar",
+    "start": "2024-07-22",
+    "country": "Q836",
+    "via": "office"
+  },
+  {
+    "entity_id": "burundi",
+    "role": "hog",
+    "person": "Q135650664",
+    "name": "Nestor Ntahontuye",
+    "office": "Prime Minister of Burundi",
+    "start": "2025-08-05",
+    "country": "Q967",
+    "via": "office"
+  },
+  {
+    "entity_id": "burundi",
+    "role": "hos",
+    "person": "Q27329764",
+    "name": "Évariste Ndayishimiye",
+    "office": "President of Burundi",
+    "start": "2020-06-18",
+    "country": "Q967",
+    "via": "office"
+  },
+  {
+    "entity_id": "cabo-verde",
+    "role": "hog",
+    "person": "Q139594211",
+    "name": "Francisco Carvalho",
+    "office": "Prime Minister of Cabo Verde",
+    "start": "2026-06-19",
+    "country": "Q1011",
+    "via": "office"
+  },
+  {
+    "entity_id": "cabo-verde",
+    "role": "hos",
+    "person": "Q57649",
+    "name": "José Maria Neves",
+    "office": "President of Cape Verde",
+    "start": "2021-11-09",
+    "country": "Q1011",
+    "via": "office"
+  },
+  {
+    "entity_id": "cambodia",
+    "role": "hog",
+    "person": "Q13024351",
+    "name": "Hun Manet",
+    "office": "Prime Minister of Cambodia",
+    "start": "2023-08-22",
+    "country": "Q424",
+    "via": "office"
+  },
+  {
+    "entity_id": "cambodia",
+    "role": "hos",
+    "person": "Q57319",
+    "name": "Norodom Sihamoni",
+    "office": "King of Cambodia",
+    "start": "2004-10-14",
+    "country": "Q424",
+    "via": "office"
+  },
+  {
+    "entity_id": "cameroon",
+    "role": "hog",
+    "person": "Q60441515",
+    "name": "Joseph Ngute",
+    "office": "Prime Minister of Cameroon",
+    "start": "2019-01-04",
+    "country": "Q1009",
+    "via": "office"
+  },
+  {
+    "entity_id": "cameroon",
+    "role": "hos",
+    "person": "Q57272",
+    "name": "Paul Biya",
+    "office": "President of Cameroon",
+    "start": "1982-11-06",
+    "country": "Q1009",
+    "via": "office"
+  },
+  {
+    "entity_id": "canada",
+    "role": "hog",
+    "person": "Q192533",
+    "name": "Mark Carney",
+    "office": "Prime Minister of Canada",
+    "start": "2025-03-14",
+    "country": "Q16",
+    "via": "office"
+  },
+  {
+    "entity_id": "canada",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Canada",
+    "start": "2022-09-08",
+    "country": "Q16",
+    "via": "office"
+  },
+  {
+    "entity_id": "cayman-islands",
+    "role": "hog",
+    "person": "Q109772130",
+    "name": "Andre M. Ebanks",
+    "office": "Premier of the Cayman Islands",
+    "start": "2025-05-06",
+    "country": "Q5785",
+    "via": "office"
+  },
+  {
+    "entity_id": "cayman-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q5785",
+    "via": "office"
+  },
+  {
+    "entity_id": "central-african-republic",
+    "role": "hog",
+    "person": "Q88310768",
+    "name": "Félix Moloua",
+    "office": null,
+    "start": "2022-02-07",
+    "country": "Q929",
+    "via": "direct"
+  },
+  {
+    "entity_id": "central-african-republic",
+    "role": "hos",
+    "person": "Q57758",
+    "name": "Faustin-Archange Touadéra",
+    "office": "President of the Central African Republic",
+    "start": "2016-03-30",
+    "country": "Q929",
+    "via": "office"
+  },
+  {
+    "entity_id": "chad",
+    "role": "hog",
+    "person": "Q16206405",
+    "name": "Mahamat Déby",
+    "office": "President of Chad",
+    "start": "2021-04-20",
+    "country": "Q657",
+    "via": "office"
+  },
+  {
+    "entity_id": "chad",
+    "role": "hos",
+    "person": "Q16206405",
+    "name": "Mahamat Déby",
+    "office": "President of Chad",
+    "start": "2021-04-20",
+    "country": "Q657",
+    "via": "office"
+  },
+  {
+    "entity_id": "chile",
+    "role": "hog",
+    "person": "Q5937916",
+    "name": "José Antonio Kast",
+    "office": "President of Chile",
+    "start": "2026-03-11",
+    "country": "Q298",
+    "via": "office"
+  },
+  {
+    "entity_id": "chile",
+    "role": "hos",
+    "person": "Q5937916",
+    "name": "José Antonio Kast",
+    "office": "President of Chile",
+    "start": "2026-03-11",
+    "country": "Q298",
+    "via": "office"
+  },
+  {
+    "entity_id": "china",
+    "role": "hog",
+    "person": "Q4414390",
+    "name": "Li Qiang",
+    "office": "Premier of the People's Republic of China",
+    "start": "2023-03-11",
+    "country": "Q148",
+    "via": "office"
+  },
+  {
+    "entity_id": "china",
+    "role": "hos",
+    "person": "Q15031",
+    "name": "Xi Jinping",
+    "office": "President of the People's Republic of China",
+    "start": "2013-03-14",
+    "country": "Q148",
+    "via": "office"
+  },
+  {
+    "entity_id": "cocos-keeling-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Australia",
+    "start": "2022-09-08",
+    "country": "Q36004",
+    "via": "office"
+  },
+  {
+    "entity_id": "colombia",
+    "role": "hog",
+    "person": "Q137204778",
+    "name": "Abelardo de la Espriella",
+    "office": "President of Colombia",
+    "start": "2026-08-07",
+    "country": "Q739",
+    "via": "office"
+  },
+  {
+    "entity_id": "colombia",
+    "role": "hos",
+    "person": "Q137204778",
+    "name": "Abelardo de la Espriella",
+    "office": "President of Colombia",
+    "start": "2026-08-07",
+    "country": "Q739",
+    "via": "office"
+  },
+  {
+    "entity_id": "comoros",
+    "role": "hog",
+    "person": "Q515602",
+    "name": "Azali Assoumani",
+    "office": "President of Comoros",
+    "start": "2019-05-26",
+    "country": "Q970",
+    "via": "office"
+  },
+  {
+    "entity_id": "comoros",
+    "role": "hos",
+    "person": "Q515602",
+    "name": "Azali Assoumani",
+    "office": "President of Comoros",
+    "start": "2019-05-26",
+    "country": "Q970",
+    "via": "office"
+  },
+  {
+    "entity_id": "cook-islands",
+    "role": "hog",
+    "person": "Q6766871",
+    "name": "Mark Brown",
+    "office": "Prime Minister of the Cook Islands",
+    "start": "2020-10-01",
+    "country": "Q26988",
+    "via": "office"
+  },
+  {
+    "entity_id": "cook-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of New Zealand",
+    "start": "2022-09-08",
+    "country": "Q26988",
+    "via": "office"
+  },
+  {
+    "entity_id": "costa-rica",
+    "role": "hog",
+    "person": "Q114705150",
+    "name": "Laura Fernández Delgado",
+    "office": "President of Costa Rica",
+    "start": "2026-05-08",
+    "country": "Q800",
+    "via": "office"
+  },
+  {
+    "entity_id": "costa-rica",
+    "role": "hos",
+    "person": "Q114705150",
+    "name": "Laura Fernández Delgado",
+    "office": "President of Costa Rica",
+    "start": "2026-05-08",
+    "country": "Q800",
+    "via": "office"
+  },
+  {
+    "entity_id": "cote-divoire",
+    "role": "hog",
+    "person": "Q3434569",
+    "name": "Robert Beugré Mambé",
+    "office": "Prime Minister of Ivory Coast",
+    "start": "2023-10-16",
+    "country": "Q1008",
+    "via": "office"
+  },
+  {
+    "entity_id": "cote-divoire",
+    "role": "hos",
+    "person": "Q57413",
+    "name": "Alassane Ouattara",
+    "office": "President of the Ivory Coast",
+    "start": "2010-12-04",
+    "country": "Q1008",
+    "via": "office"
+  },
+  {
+    "entity_id": "croatia",
+    "role": "hog",
+    "person": "Q11685764",
+    "name": "Andrej Plenković",
+    "office": "Prime Minister of Croatia",
+    "start": "2016-10-19",
+    "country": "Q224",
+    "via": "office"
+  },
+  {
+    "entity_id": "croatia",
+    "role": "hos",
+    "person": "Q57687",
+    "name": "Zoran Milanović",
+    "office": "President of Croatia",
+    "start": "2020-02-19",
+    "country": "Q224",
+    "via": "office"
+  },
+  {
+    "entity_id": "cuba",
+    "role": "hog",
+    "person": "Q79358625",
+    "name": "Manuel Marrero Cruz",
+    "office": "Prime Minister of Cuba",
+    "start": "2019-12-21",
+    "country": "Q241",
+    "via": "office"
+  },
+  {
+    "entity_id": "cuba",
+    "role": "hos",
+    "person": "Q1932603",
+    "name": "Miguel Díaz-Canel",
+    "office": "President of Cuba",
+    "start": "2018-04-19",
+    "country": "Q241",
+    "via": "office"
+  },
+  {
+    "entity_id": "curacao",
+    "role": "hog",
+    "person": "Q29030093",
+    "name": "Gilmar Pisas",
+    "office": "Prime Minister of Curaçao",
+    "start": "2021-06-14",
+    "country": "Q25279",
+    "via": "office"
+  },
+  {
+    "entity_id": "curacao",
+    "role": "hos",
+    "person": "Q154952",
+    "name": "William Alexander of the Netherlands",
+    "office": "King of the Netherlands",
+    "start": "2013-04-30",
+    "country": "Q25279",
+    "via": "office"
+  },
+  {
+    "entity_id": "cyprus",
+    "role": "hog",
+    "person": "Q48905549",
+    "name": "Nicos Christodoulides",
+    "office": "Padre y esposo Coughlan",
+    "start": "2023-02-28",
+    "country": "Q229",
+    "via": "office"
+  },
+  {
+    "entity_id": "cyprus",
+    "role": "hos",
+    "person": "Q48905549",
+    "name": "Nicos Christodoulides",
+    "office": "Padre y esposo Coughlan",
+    "start": "2023-02-28",
+    "country": "Q229",
+    "via": "office"
+  },
+  {
+    "entity_id": "czechia",
+    "role": "hog",
+    "person": "Q10819807",
+    "name": "Andrej Babiš",
+    "office": "Prime Minister of the Czech Republic",
+    "start": "2025-12-09",
+    "country": "Q213",
+    "via": "office"
+  },
+  {
+    "entity_id": "czechia",
+    "role": "hos",
+    "person": "Q2080040",
+    "name": "Petr Pavel",
+    "office": "President of the Czech Republic",
+    "start": "2023-03-09",
+    "country": "Q213",
+    "via": "office"
+  },
+  {
+    "entity_id": "democratic-republic-of-the-congo",
+    "role": "hog",
+    "person": "Q117472023",
+    "name": "Judith Suminwa",
+    "office": "Prime Minister of the Democratic Republic of the Congo",
+    "start": "2024-06-12",
+    "country": "Q974",
+    "via": "office"
+  },
+  {
+    "entity_id": "democratic-republic-of-the-congo",
+    "role": "hos",
+    "person": "Q29032770",
+    "name": "Félix Tshisekedi",
+    "office": "President of the Democratic Republic of the Congo",
+    "start": "2019-01-25",
+    "country": "Q974",
+    "via": "office"
+  },
+  {
+    "entity_id": "denmark",
+    "role": "hog",
+    "person": "Q5015",
+    "name": "Mette Frederiksen",
+    "office": "Prime Minister of Denmark",
+    "start": "2019-06-27",
+    "country": "Q35",
+    "via": "office"
+  },
+  {
+    "entity_id": "denmark",
+    "role": "hos",
+    "person": "Q1004037",
+    "name": "Frederik X of Denmark",
+    "office": "Monarch of Denmark",
+    "start": "2024-01-14",
+    "country": "Q35",
+    "via": "office"
+  },
+  {
+    "entity_id": "djibouti",
+    "role": "hog",
+    "person": "Q10522744",
+    "name": "Abdoulkader Kamil Mohamed",
+    "office": "Prime Minister of Djibouti",
+    "start": "2013-04-01",
+    "country": "Q977",
+    "via": "office"
+  },
+  {
+    "entity_id": "djibouti",
+    "role": "hos",
+    "person": "Q57390",
+    "name": "Ismail Omar Guelleh",
+    "office": "President of Djibouti",
+    "start": "1999-05-08",
+    "country": "Q977",
+    "via": "office"
+  },
+  {
+    "entity_id": "dominica",
+    "role": "hog",
+    "person": "Q57823",
+    "name": "Roosevelt Skerrit",
+    "office": "Prime Minister of Dominica",
+    "start": "2004-01-08",
+    "country": "Q784",
+    "via": "office"
+  },
+  {
+    "entity_id": "dominica",
+    "role": "hos",
+    "person": "Q122208779",
+    "name": "Sylvanie Burton",
+    "office": "president of Dominica",
+    "start": "2023-10-02",
+    "country": "Q784",
+    "via": "office"
+  },
+  {
+    "entity_id": "dominican-republic",
+    "role": "hog",
+    "person": "Q16594097",
+    "name": "Luis Abinader",
+    "office": "President of the Dominican Republic",
+    "start": "2020-08-16",
+    "country": "Q786",
+    "via": "office"
+  },
+  {
+    "entity_id": "dominican-republic",
+    "role": "hos",
+    "person": "Q16594097",
+    "name": "Luis Abinader",
+    "office": "President of the Dominican Republic",
+    "start": "2020-08-16",
+    "country": "Q786",
+    "via": "office"
+  },
+  {
+    "entity_id": "ecuador",
+    "role": "hog",
+    "person": "Q112075625",
+    "name": "Daniel Noboa",
+    "office": "President of Ecuador",
+    "start": "2023-11-23",
+    "country": "Q736",
+    "via": "office"
+  },
+  {
+    "entity_id": "ecuador",
+    "role": "hos",
+    "person": "Q112075625",
+    "name": "Daniel Noboa",
+    "office": "President of Ecuador",
+    "start": "2023-11-23",
+    "country": "Q736",
+    "via": "office"
+  },
+  {
+    "entity_id": "egypt",
+    "role": "hog",
+    "person": "Q54901515",
+    "name": "Mostafa Madbouly",
+    "office": "Prime Minister of Egypt",
+    "start": "2018-06-14",
+    "country": "Q79",
+    "via": "office"
+  },
+  {
+    "entity_id": "egypt",
+    "role": "hos",
+    "person": "Q307871",
+    "name": "Abdel Fattah el-Sisi",
+    "office": "President of Egypt",
+    "start": "2014-06-08",
+    "country": "Q79",
+    "via": "office"
+  },
+  {
+    "entity_id": "el-salvador",
+    "role": "hog",
+    "person": "Q17712353",
+    "name": "Nayib Bukele",
+    "office": "President of El Salvador",
+    "start": "2019-06-01",
+    "country": "Q792",
+    "via": "office"
+  },
+  {
+    "entity_id": "el-salvador",
+    "role": "hos",
+    "person": "Q17712353",
+    "name": "Nayib Bukele",
+    "office": "President of El Salvador",
+    "start": "2019-06-01",
+    "country": "Q792",
+    "via": "office"
+  },
+  {
+    "entity_id": "equatorial-guinea",
+    "role": "hog",
+    "person": "Q129263796",
+    "name": "Manuel Osa Nsue Nsua",
+    "office": "Prime Minister of Equatorial Guinea",
+    "start": "2024-08-17",
+    "country": "Q983",
+    "via": "office"
+  },
+  {
+    "entity_id": "equatorial-guinea",
+    "role": "hos",
+    "person": "Q57385",
+    "name": "Teodoro Obiang",
+    "office": "President of Equatorial Guinea",
+    "start": "1979-08-03",
+    "country": "Q983",
+    "via": "office"
+  },
+  {
+    "entity_id": "eritrea",
+    "role": "hog",
+    "person": "Q57348",
+    "name": "Isaias Afwerki",
+    "office": "President of Eritrea",
+    "start": "1993-05-19",
+    "country": "Q986",
+    "via": "office"
+  },
+  {
+    "entity_id": "eritrea",
+    "role": "hos",
+    "person": "Q57348",
+    "name": "Isaias Afwerki",
+    "office": "President of Eritrea",
+    "start": "1993-05-19",
+    "country": "Q986",
+    "via": "office"
+  },
+  {
+    "entity_id": "estonia",
+    "role": "hog",
+    "person": "Q1789192",
+    "name": "Kristen Michal",
+    "office": "Prime Minister of Estonia",
+    "start": "2024-07-22",
+    "country": "Q191",
+    "via": "office"
+  },
+  {
+    "entity_id": "estonia",
+    "role": "hos",
+    "person": "Q16407395",
+    "name": "Ülle Madise",
+    "office": "President of Estonia",
+    "start": "2026-10-12",
+    "country": "Q191",
+    "via": "office"
+  },
+  {
+    "entity_id": "eswatini",
+    "role": "hog",
+    "person": "Q123342092",
+    "name": "Edeupa Yerimin",
+    "office": "Prime Minister of Eswatini",
+    "start": "2023-11-04",
+    "country": "Q1050",
+    "via": "office"
+  },
+  {
+    "entity_id": "eswatini",
+    "role": "hos",
+    "person": "Q57340",
+    "name": "Mswati III",
+    "office": "King of Swaziland",
+    "start": "1986-04-25",
+    "country": "Q1050",
+    "via": "office"
+  },
+  {
+    "entity_id": "ethiopia",
+    "role": "hog",
+    "person": "Q50365049",
+    "name": "Abiy Ahmed",
+    "office": "Prime Minister of Ethiopia",
+    "start": "2018-04-02",
+    "country": "Q115",
+    "via": "office"
+  },
+  {
+    "entity_id": "ethiopia",
+    "role": "hos",
+    "person": "Q124831090",
+    "name": "Taye Atske Selassie",
+    "office": "President of Ethiopia",
+    "start": "2024-10-07",
+    "country": "Q115",
+    "via": "office"
+  },
+  {
+    "entity_id": "falkland-islands",
+    "role": "hos",
+    "person": "Q135494387",
+    "name": "Colin Martin-Reynolds",
+    "office": "Governor of the Falkland Islands",
+    "start": "2025-07-29",
+    "country": "Q9648",
+    "via": "office"
+  },
+  {
+    "entity_id": "faroe-islands",
+    "role": "hog",
+    "person": "Q69304565",
+    "name": "Beinir Johannesen",
+    "office": "Prime Minister of the Faroe Islands",
+    "start": "2026-04-13",
+    "country": "Q4628",
+    "via": "office"
+  },
+  {
+    "entity_id": "faroe-islands",
+    "role": "hos",
+    "person": "Q1004037",
+    "name": "Frederik X of Denmark",
+    "office": null,
+    "start": "2024-01-14",
+    "country": "Q4628",
+    "via": "direct"
+  },
+  {
+    "entity_id": "fiji",
+    "role": "hog",
+    "person": "Q981549",
+    "name": "Sitiveni Rabuka",
+    "office": "Prime Minister of Fiji",
+    "start": "2022-12-24",
+    "country": "Q712",
+    "via": "office"
+  },
+  {
+    "entity_id": "fiji",
+    "role": "hos",
+    "person": "Q6959729",
+    "name": "Naiqama Lalabalavu",
+    "office": "President of Fiji",
+    "start": "2024-11-12",
+    "country": "Q712",
+    "via": "office"
+  },
+  {
+    "entity_id": "finland",
+    "role": "hog",
+    "person": "Q6029546",
+    "name": "Petteri Orpo",
+    "office": "Prime Minister of Finland",
+    "start": "2023-06-20",
+    "country": "Q33",
+    "via": "office"
+  },
+  {
+    "entity_id": "finland",
+    "role": "hos",
+    "person": "Q503143",
+    "name": "Alexander Stubb",
+    "office": "President of Finland",
+    "start": "2024-03-01",
+    "country": "Q33",
+    "via": "office"
+  },
+  {
+    "entity_id": "france",
+    "role": "hog",
+    "person": "Q20089181",
+    "name": "Sébastien Lecornu",
+    "office": "Prime Minister of France",
+    "start": "2025-09-09",
+    "country": "Q142",
+    "via": "office"
+  },
+  {
+    "entity_id": "france",
+    "role": "hos",
+    "person": "Q3052772",
+    "name": "Emmanuel Macron",
+    "office": "President of the French Republic",
+    "start": "2017-05-14",
+    "country": "Q142",
+    "via": "office"
+  },
+  {
+    "entity_id": "french-polynesia",
+    "role": "hog",
+    "person": "Q1106890",
+    "name": "Édouard Fritch",
+    "office": null,
+    "start": null,
+    "country": "Q30971",
+    "via": "direct"
+  },
+  {
+    "entity_id": "gabon",
+    "role": "hog",
+    "person": "Q57856",
+    "name": "Raymond Ndong Sima",
+    "office": "Prime Minister of Gabon",
+    "start": "2023-09-08",
+    "country": "Q1000",
+    "via": "office"
+  },
+  {
+    "entity_id": "gabon",
+    "role": "hos",
+    "person": "Q122067521",
+    "name": "Brice Clotaire Oligui Nguema",
+    "office": "President of Gabon",
+    "start": "2023-08-30",
+    "country": "Q1000",
+    "via": "office"
+  },
+  {
+    "entity_id": "georgia",
+    "role": "hog",
+    "person": "Q27885302",
+    "name": "Irakli Kobakhidze",
+    "office": "Prime Minister of Georgia",
+    "start": "2024-02-08",
+    "country": "Q230",
+    "via": "office"
+  },
+  {
+    "entity_id": "georgia",
+    "role": "hos",
+    "person": "Q711893",
+    "name": "Mikheil Kavelashvili",
+    "office": "President of Georgia",
+    "start": "2024-12-29",
+    "country": "Q230",
+    "via": "office"
+  },
+  {
+    "entity_id": "germany",
+    "role": "hog",
+    "person": "Q566257",
+    "name": "Friedrich Merz",
+    "office": "Federal Chancellor of Germany",
+    "start": "2025-05-06",
+    "country": "Q183",
+    "via": "office"
+  },
+  {
+    "entity_id": "germany",
+    "role": "hos",
+    "person": "Q76658",
+    "name": "Frank-Walter Steinmeier",
+    "office": "president of Germany",
+    "start": "2017-03-19",
+    "country": "Q183",
+    "via": "office"
+  },
+  {
+    "entity_id": "ghana",
+    "role": "hog",
+    "person": "Q50678",
+    "name": "John Mahama",
+    "office": "President of Ghana",
+    "start": "2025-01-07",
+    "country": "Q117",
+    "via": "office"
+  },
+  {
+    "entity_id": "ghana",
+    "role": "hos",
+    "person": "Q50678",
+    "name": "John Mahama",
+    "office": "President of Ghana",
+    "start": "2025-01-07",
+    "country": "Q117",
+    "via": "office"
+  },
+  {
+    "entity_id": "gibraltar",
+    "role": "hog",
+    "person": "Q1442437",
+    "name": "Joseph Garcia",
+    "office": "Deputy Chief Minister of Gibraltar",
+    "start": "2011-12-09",
+    "country": "Q1410",
+    "via": "office"
+  },
+  {
+    "entity_id": "gibraltar",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q1410",
+    "via": "office"
+  },
+  {
+    "entity_id": "greece",
+    "role": "hog",
+    "person": "Q552751",
+    "name": "Kyriakos Mitsotakis",
+    "office": "Prime Minister of Greece",
+    "start": "2023-06-26",
+    "country": "Q41",
+    "via": "office"
+  },
+  {
+    "entity_id": "greece",
+    "role": "hos",
+    "person": "Q20995518",
+    "name": "Konstantinos Tasoulas",
+    "office": "President of Greece",
+    "start": "2025-03-13",
+    "country": "Q41",
+    "via": "office"
+  },
+  {
+    "entity_id": "greenland",
+    "role": "hog",
+    "person": "Q16262782",
+    "name": "Jens-Frederik Nielsen",
+    "office": "Prime Minister of Greenland",
+    "start": "2025-03-28",
+    "country": "Q223",
+    "via": "office"
+  },
+  {
+    "entity_id": "greenland",
+    "role": "hos",
+    "person": "Q1004037",
+    "name": "Frederik X of Denmark",
+    "office": null,
+    "start": "2024-01-14",
+    "country": "Q223",
+    "via": "direct"
+  },
+  {
+    "entity_id": "grenada",
+    "role": "hog",
+    "person": "Q112679881",
+    "name": "Dickon Mitchell",
+    "office": "Prime Minister of Grenada",
+    "start": "2022-06-24",
+    "country": "Q769",
+    "via": "office"
+  },
+  {
+    "entity_id": "grenada",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Grenada",
+    "start": "2022-09-08",
+    "country": "Q769",
+    "via": "office"
+  },
+  {
+    "entity_id": "guam",
+    "role": "hog",
+    "person": "Q21066675",
+    "name": "Lou Leon Guerrero",
+    "office": "Governor of Guam",
+    "start": "2019-01-07",
+    "country": "Q16635",
+    "via": "office"
+  },
+  {
+    "entity_id": "guatemala",
+    "role": "hog",
+    "person": "Q107254030",
+    "name": "Bernardo Arévalo de León",
+    "office": "president of Guatemala",
+    "start": "2024-01-15",
+    "country": "Q774",
+    "via": "office"
+  },
+  {
+    "entity_id": "guatemala",
+    "role": "hos",
+    "person": "Q107254030",
+    "name": "Bernardo Arévalo de León",
+    "office": "president of Guatemala",
+    "start": "2024-01-15",
+    "country": "Q774",
+    "via": "office"
+  },
+  {
+    "entity_id": "guernsey",
+    "role": "hog",
+    "person": "Q135400747",
+    "name": "Lindsay de Sausmarez",
+    "office": null,
+    "start": "2025-07-01",
+    "country": "Q25230",
+    "via": "direct"
+  },
+  {
+    "entity_id": "guernsey",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q25230",
+    "via": "office"
+  },
+  {
+    "entity_id": "guinea",
+    "role": "hog",
+    "person": "Q22209348",
+    "name": "Bah Oury",
+    "office": "Prime Minister of Guinea",
+    "start": "2024-02-27",
+    "country": "Q1006",
+    "via": "office"
+  },
+  {
+    "entity_id": "guinea",
+    "role": "hos",
+    "person": "Q108418519",
+    "name": "Mamadi Doumbouya",
+    "office": "President of Guinea",
+    "start": "2021-10-01",
+    "country": "Q1006",
+    "via": "office"
+  },
+  {
+    "entity_id": "guinea-bissau",
+    "role": "hog",
+    "person": "Q627337",
+    "name": "Rui Duarte de Barros",
+    "office": "Prime Minister of Guinea-Bissau",
+    "start": "2023-12-21",
+    "country": "Q1007",
+    "via": "office"
+  },
+  {
+    "entity_id": "guinea-bissau",
+    "role": "hos",
+    "person": "Q137049690",
+    "name": "Horta Inta-A Na Man",
+    "office": "President of Guinea-Bissau",
+    "start": "2025-11-27",
+    "country": "Q1007",
+    "via": "office"
+  },
+  {
+    "entity_id": "guyana",
+    "role": "hog",
+    "person": "Q98053664",
+    "name": "Hugo Chávez",
+    "office": "Prime Minister of Guyana",
+    "start": "2020-08-03",
+    "country": "Q734",
+    "via": "office"
+  },
+  {
+    "entity_id": "guyana",
+    "role": "hos",
+    "person": "Q64840184",
+    "name": "Irfaan Ali",
+    "office": "President of Guyana",
+    "start": "2020-08-02",
+    "country": "Q734",
+    "via": "office"
+  },
+  {
+    "entity_id": "haiti",
+    "role": "hog",
+    "person": "Q131140314",
+    "name": "Alix Didier Fils-Aimé",
+    "office": "Prime Minister of Haiti",
+    "start": "2024-11-11",
+    "country": "Q790",
+    "via": "office"
+  },
+  {
+    "entity_id": "haiti",
+    "role": "hos",
+    "person": "Q124846311",
+    "name": "Transitional Presidential Council",
+    "office": null,
+    "start": "2024-04-25",
+    "country": "Q790",
+    "via": "direct"
+  },
+  {
+    "entity_id": "holy-see",
+    "role": "hog",
+    "person": "Q109385659",
+    "name": "Raffaella Petrini",
+    "office": "President of the Pontifical Commission for the Vatican City State",
+    "start": "2025-03-01",
+    "country": "Q237",
+    "via": "office"
+  },
+  {
+    "entity_id": "holy-see",
+    "role": "hos",
+    "person": "Q6109517",
+    "name": "Leo XIV",
+    "office": "Pope",
+    "start": "2025-05-08",
+    "country": "Q237",
+    "via": "office"
+  },
+  {
+    "entity_id": "honduras",
+    "role": "hog",
+    "person": "Q16146159",
+    "name": "Nasry Asfura",
+    "office": "President of Honduras",
+    "start": "2026-01-27",
+    "country": "Q783",
+    "via": "office"
+  },
+  {
+    "entity_id": "honduras",
+    "role": "hos",
+    "person": "Q16146159",
+    "name": "Nasry Asfura",
+    "office": "President of Honduras",
+    "start": "2026-01-27",
+    "country": "Q783",
+    "via": "office"
+  },
+  {
+    "entity_id": "hong-kong",
+    "role": "hog",
+    "person": "Q9051824",
+    "name": "John Lee",
+    "office": "Chief Executive of Hong Kong",
+    "start": "2022-07-01",
+    "country": "Q8646",
+    "via": "office"
+  },
+  {
+    "entity_id": "hungary",
+    "role": "hog",
+    "person": "Q124488292",
+    "name": "Péter Magyar",
+    "office": "Prime Minister of Hungary",
+    "start": "2026-05-09",
+    "country": "Q28",
+    "via": "office"
+  },
+  {
+    "entity_id": "hungary",
+    "role": "hos",
+    "person": "Q788903",
+    "name": "András Baka",
+    "office": "President of Hungary",
+    "start": "2026-08-19",
+    "country": "Q28",
+    "via": "office"
+  },
+  {
+    "entity_id": "iceland",
+    "role": "hog",
+    "person": "Q108856371",
+    "name": "Kristrún Mjöll Frostadóttir",
+    "office": "Prime Minister of Iceland",
+    "start": "2024-12-21",
+    "country": "Q189",
+    "via": "office"
+  },
+  {
+    "entity_id": "iceland",
+    "role": "hos",
+    "person": "Q24494577",
+    "name": "Halla Tómasdóttir",
+    "office": "President of Iceland",
+    "start": "2024-08-01",
+    "country": "Q189",
+    "via": "office"
+  },
+  {
+    "entity_id": "india",
+    "role": "hog",
+    "person": "Q1058",
+    "name": "Narendra Modi",
+    "office": "Prime Minister of India",
+    "start": "2014-05-26",
+    "country": "Q668",
+    "via": "office"
+  },
+  {
+    "entity_id": "india",
+    "role": "hos",
+    "person": "Q19901232",
+    "name": "Droupadi Murmu",
+    "office": "President of India",
+    "start": "2022-07-25",
+    "country": "Q668",
+    "via": "office"
+  },
+  {
+    "entity_id": "indonesia",
+    "role": "hog",
+    "person": "Q2107268",
+    "name": "Prabowo Subianto",
+    "office": "President of Indonesia",
+    "start": "2024-10-20",
+    "country": "Q252",
+    "via": "office"
+  },
+  {
+    "entity_id": "indonesia",
+    "role": "hos",
+    "person": "Q2107268",
+    "name": "Prabowo Subianto",
+    "office": "President of Indonesia",
+    "start": "2024-10-20",
+    "country": "Q252",
+    "via": "office"
+  },
+  {
+    "entity_id": "iran",
+    "role": "hog",
+    "person": "Q5933752",
+    "name": "Masoud Pezeshkian",
+    "office": "President of Iran",
+    "start": "2024-07-28",
+    "country": "Q794",
+    "via": "office"
+  },
+  {
+    "entity_id": "iran",
+    "role": "hos",
+    "person": "Q5933752",
+    "name": "Masoud Pezeshkian",
+    "office": "President of Iran",
+    "start": "2024-07-28",
+    "country": "Q794",
+    "via": "office"
+  },
+  {
+    "entity_id": "iraq",
+    "role": "hog",
+    "person": "Q139573306",
+    "name": "Ali Falih Al-Zaidi",
+    "office": "Prime Minister of Iraq",
+    "start": "2026-04-27",
+    "country": "Q796",
+    "via": "office"
+  },
+  {
+    "entity_id": "iraq",
+    "role": "hos",
+    "person": "Q115579547",
+    "name": "Nizar Amidi",
+    "office": "President of Iraq",
+    "start": "2026-04-12",
+    "country": "Q796",
+    "via": "office"
+  },
+  {
+    "entity_id": "ireland",
+    "role": "hog",
+    "person": "Q920403",
+    "name": "Micheál Martin",
+    "office": "Taoiseach",
+    "start": "2025-01-23",
+    "country": "Q27",
+    "via": "office"
+  },
+  {
+    "entity_id": "ireland",
+    "role": "hos",
+    "person": "Q5052598",
+    "name": "Catherine Connolly",
+    "office": "president of Ireland",
+    "start": "2025-11-11",
+    "country": "Q27",
+    "via": "office"
+  },
+  {
+    "entity_id": "isle-of-man",
+    "role": "hog",
+    "person": "Q25752002",
+    "name": "Alfred Cannan",
+    "office": "Chief Minister of the Isle of Man",
+    "start": "2021-10-12",
+    "country": "Q9676",
+    "via": "office"
+  },
+  {
+    "entity_id": "isle-of-man",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Lord of Mann",
+    "start": "2022-09-08",
+    "country": "Q9676",
+    "via": "office"
+  },
+  {
+    "entity_id": "israel",
+    "role": "hog",
+    "person": "Q43723",
+    "name": "Benjamin Netanyahu",
+    "office": "Prime Minister of Israel",
+    "start": "2022-12-29",
+    "country": "Q801",
+    "via": "office"
+  },
+  {
+    "entity_id": "israel",
+    "role": "hos",
+    "person": "Q983258",
+    "name": "Isaac Herzog",
+    "office": "President of Israel",
+    "start": "2021-06-02",
+    "country": "Q801",
+    "via": "office"
+  },
+  {
+    "entity_id": "italy",
+    "role": "hog",
+    "person": "Q451791",
+    "name": "Giorgia Meloni",
+    "office": "Prime Minister of Italy",
+    "start": "2022-10-22",
+    "country": "Q38",
+    "via": "office"
+  },
+  {
+    "entity_id": "italy",
+    "role": "hos",
+    "person": "Q3956186",
+    "name": "Sergio Mattarella",
+    "office": "President of Italy",
+    "start": "2015-02-03",
+    "country": "Q38",
+    "via": "office"
+  },
+  {
+    "entity_id": "jamaica",
+    "role": "hog",
+    "person": "Q505200",
+    "name": "Andrew Holness",
+    "office": "Prime Minister of Jamaica",
+    "start": "2016-03-03",
+    "country": "Q766",
+    "via": "office"
+  },
+  {
+    "entity_id": "jamaica",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Jamaica",
+    "start": "2022-09-08",
+    "country": "Q766",
+    "via": "office"
+  },
+  {
+    "entity_id": "japan",
+    "role": "hog",
+    "person": "Q1705028",
+    "name": "Sanae Takaichi",
+    "office": "Prime Minister of Japan",
+    "start": "2025-10-21",
+    "country": "Q17",
+    "via": "office"
+  },
+  {
+    "entity_id": "japan",
+    "role": "hos",
+    "person": "Q217096",
+    "name": "Naruhito",
+    "office": "Emperor of Japan",
+    "start": "2019-05-01",
+    "country": "Q17",
+    "via": "office"
+  },
+  {
+    "entity_id": "jersey",
+    "role": "hog",
+    "person": "Q16196549",
+    "name": "John Le Fondré",
+    "office": null,
+    "start": null,
+    "country": "Q785",
+    "via": "direct"
+  },
+  {
+    "entity_id": "jersey",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q785",
+    "via": "office"
+  },
+  {
+    "entity_id": "jordan",
+    "role": "hog",
+    "person": "Q97011032",
+    "name": "Jafar Hassan",
+    "office": "Prime Minister of Jordan",
+    "start": "2024-09-18",
+    "country": "Q810",
+    "via": "office"
+  },
+  {
+    "entity_id": "jordan",
+    "role": "hos",
+    "person": "Q57464",
+    "name": "Abdullah II of Jordan",
+    "office": "King of Jordan",
+    "start": "1999-02-07",
+    "country": "Q810",
+    "via": "office"
+  },
+  {
+    "entity_id": "kazakhstan",
+    "role": "hog",
+    "person": "Q124436646",
+    "name": "Olzhas Bektenov",
+    "office": "Prime Minister of Kazakhstan",
+    "start": "2024-02-06",
+    "country": "Q232",
+    "via": "office"
+  },
+  {
+    "entity_id": "kazakhstan",
+    "role": "hos",
+    "person": "Q200881",
+    "name": "Kassym-Jomart Tokayev",
+    "office": "President of Kazakhstan",
+    "start": "2019-03-20",
+    "country": "Q232",
+    "via": "office"
+  },
+  {
+    "entity_id": "kenya",
+    "role": "hog",
+    "person": "Q195725",
+    "name": "William Ruto",
+    "office": "President of Kenya",
+    "start": "2022-09-13",
+    "country": "Q114",
+    "via": "office"
+  },
+  {
+    "entity_id": "kenya",
+    "role": "hos",
+    "person": "Q195725",
+    "name": "William Ruto",
+    "office": "President of Kenya",
+    "start": "2022-09-13",
+    "country": "Q114",
+    "via": "office"
+  },
+  {
+    "entity_id": "kiribati",
+    "role": "hog",
+    "person": "Q23034482",
+    "name": "Taneti Maamau",
+    "office": "President of Kiribati",
+    "start": "2016-03-11",
+    "country": "Q710",
+    "via": "office"
+  },
+  {
+    "entity_id": "kiribati",
+    "role": "hos",
+    "person": "Q23034482",
+    "name": "Taneti Maamau",
+    "office": "President of Kiribati",
+    "start": "2016-03-11",
+    "country": "Q710",
+    "via": "office"
+  },
+  {
+    "entity_id": "kuwait",
+    "role": "hog",
+    "person": "Q16151955",
+    "name": "Ahmad Al Abdullah Al Sabah",
+    "office": "Prime Minister of Kuwait",
+    "start": "2024-05-15",
+    "country": "Q817",
+    "via": "office"
+  },
+  {
+    "entity_id": "kuwait",
+    "role": "hos",
+    "person": "Q12243161",
+    "name": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+    "office": "emir of Kuwait",
+    "start": "2023-12-16",
+    "country": "Q817",
+    "via": "office"
+  },
+  {
+    "entity_id": "kyrgyzstan",
+    "role": "hog",
+    "person": "Q112703041",
+    "name": "Adylbek Kasymaliev",
+    "office": "Prime Minister of Kyrgyzstan",
+    "start": "2024-12-18",
+    "country": "Q813",
+    "via": "office"
+  },
+  {
+    "entity_id": "kyrgyzstan",
+    "role": "hos",
+    "person": "Q25597826",
+    "name": "Sadyr Japarov",
+    "office": "President of Kyrgyzstan",
+    "start": "2021-01-28",
+    "country": "Q813",
+    "via": "office"
+  },
+  {
+    "entity_id": "laos",
+    "role": "hog",
+    "person": "Q104914585",
+    "name": "Sonexay Siphandone",
+    "office": "Prime Minister of Laos",
+    "start": "2022-12-30",
+    "country": "Q819",
+    "via": "office"
+  },
+  {
+    "entity_id": "laos",
+    "role": "hos",
+    "person": "Q58323",
+    "name": "Thongloun Sisoulith",
+    "office": "President of Laos",
+    "start": "2021-03-22",
+    "country": "Q819",
+    "via": "office"
+  },
+  {
+    "entity_id": "latvia",
+    "role": "hog",
+    "person": "Q115604300",
+    "name": "Andris Kulbergs",
+    "office": "Prime Minister of Latvia",
+    "start": "2026-05-28",
+    "country": "Q211",
+    "via": "office"
+  },
+  {
+    "entity_id": "latvia",
+    "role": "hos",
+    "person": "Q3047551",
+    "name": "Edgars Rinkēvičs",
+    "office": "President of Latvia",
+    "start": "2023-07-08",
+    "country": "Q211",
+    "via": "office"
+  },
+  {
+    "entity_id": "lebanon",
+    "role": "hog",
+    "person": "Q638463",
+    "name": "Nawaf Salam",
+    "office": "Prime Minister of Lebanon",
+    "start": "2025-02-08",
+    "country": "Q822",
+    "via": "office"
+  },
+  {
+    "entity_id": "lebanon",
+    "role": "hos",
+    "person": "Q29033962",
+    "name": "Joseph Aoun",
+    "office": "President of Lebanon",
+    "start": "2025-01-09",
+    "country": "Q822",
+    "via": "office"
+  },
+  {
+    "entity_id": "lesotho",
+    "role": "hog",
+    "person": "Q114588964",
+    "name": "Sam Matekane",
+    "office": "Prime Minister of Lesotho",
+    "start": "2022-10-28",
+    "country": "Q1013",
+    "via": "office"
+  },
+  {
+    "entity_id": "lesotho",
+    "role": "hos",
+    "person": "Q57537",
+    "name": "Letsie III of Lesotho",
+    "office": "King of Lesotho",
+    "start": "1996-01-15",
+    "country": "Q1013",
+    "via": "office"
+  },
+  {
+    "entity_id": "liberia",
+    "role": "hog",
+    "person": "Q2630483",
+    "name": "Joseph Boakai",
+    "office": "President of Liberia",
+    "start": "2024-01-22",
+    "country": "Q1014",
+    "via": "office"
+  },
+  {
+    "entity_id": "liberia",
+    "role": "hos",
+    "person": "Q2630483",
+    "name": "Joseph Boakai",
+    "office": "President of Liberia",
+    "start": "2024-01-22",
+    "country": "Q1014",
+    "via": "office"
+  },
+  {
+    "entity_id": "libya",
+    "role": "hog",
+    "person": "Q63285566",
+    "name": "Fathi Bashagha",
+    "office": "Prime Minister of Libya",
+    "start": "2022-03-03",
+    "country": "Q1016",
+    "via": "office"
+  },
+  {
+    "entity_id": "libya",
+    "role": "hos",
+    "person": "Q105319610",
+    "name": "Mohamed al-Menfi",
+    "office": "Chairman of the Presidential Council",
+    "start": "2021-03-15",
+    "country": "Q1016",
+    "via": "office"
+  },
+  {
+    "entity_id": "liechtenstein",
+    "role": "hog",
+    "person": "Q129676165",
+    "name": "Brigitte Haas",
+    "office": null,
+    "start": "2025-04-10",
+    "country": "Q347",
+    "via": "direct"
+  },
+  {
+    "entity_id": "liechtenstein",
+    "role": "hos",
+    "person": "Q57454",
+    "name": "Hans-Adam II, Prince of Liechtenstein",
+    "office": "Prince of Lichtenstein",
+    "start": "1989-11-13",
+    "country": "Q347",
+    "via": "office"
+  },
+  {
+    "entity_id": "lithuania",
+    "role": "hog",
+    "person": "Q1936326",
+    "name": "Mindaugas Sinkevičius",
+    "office": "Prime Minister of Lithuania",
+    "start": "2026-07-07",
+    "country": "Q37",
+    "via": "office"
+  },
+  {
+    "entity_id": "lithuania",
+    "role": "hos",
+    "person": "Q9268379",
+    "name": "Gitanas Nausėda",
+    "office": "President of the Republic of Lithuania",
+    "start": "2019-07-12",
+    "country": "Q37",
+    "via": "office"
+  },
+  {
+    "entity_id": "luxembourg",
+    "role": "hog",
+    "person": "Q592101",
+    "name": "Luc Frieden",
+    "office": "Prime Minister of Luxembourg",
+    "start": "2023-11-17",
+    "country": "Q32",
+    "via": "office"
+  },
+  {
+    "entity_id": "luxembourg",
+    "role": "hos",
+    "person": "Q161319",
+    "name": "Guillaume V, Grand Duke of Luxembourg",
+    "office": null,
+    "start": "2025-10-03",
+    "country": "Q32",
+    "via": "direct"
+  },
+  {
+    "entity_id": "macau",
+    "role": "hog",
+    "person": "Q7407632",
+    "name": "Sam Hou Fai",
+    "office": "Chief Executive of Macau",
+    "start": "2024-12-20",
+    "country": "Q14773",
+    "via": "office"
+  },
+  {
+    "entity_id": "madagascar",
+    "role": "hog",
+    "person": "Q136542212",
+    "name": "Herintsalama Rajaonarivelo",
+    "office": "Prime Minister of Madagascar",
+    "start": "2025-10-20",
+    "country": "Q1019",
+    "via": "office"
+  },
+  {
+    "entity_id": "madagascar",
+    "role": "hos",
+    "person": "Q136500275",
+    "name": "Michael Randrianirina",
+    "office": "President of Madagascar",
+    "start": "2025-10-14",
+    "country": "Q1019",
+    "via": "office"
+  },
+  {
+    "entity_id": "malawi",
+    "role": "hog",
+    "person": "Q7176020",
+    "name": "Peter Mutharika",
+    "office": "President of Malawi",
+    "start": "2025-10-04",
+    "country": "Q1020",
+    "via": "office"
+  },
+  {
+    "entity_id": "malawi",
+    "role": "hos",
+    "person": "Q7176020",
+    "name": "Peter Mutharika",
+    "office": "President of Malawi",
+    "start": "2025-10-04",
+    "country": "Q1020",
+    "via": "office"
+  },
+  {
+    "entity_id": "malaysia",
+    "role": "hog",
+    "person": "Q299574",
+    "name": "Anwar Ibrahim",
+    "office": "Prime Minister of Malaysia",
+    "start": "2022-11-24",
+    "country": "Q833",
+    "via": "office"
+  },
+  {
+    "entity_id": "malaysia",
+    "role": "hos",
+    "person": "Q2657043",
+    "name": "Ibrahim Iskandar of Johor",
+    "office": "Yang di-Pertuan Agong",
+    "start": "2024-01-31",
+    "country": "Q833",
+    "via": "office"
+  },
+  {
+    "entity_id": "maldives",
+    "role": "hog",
+    "person": "Q116293030",
+    "name": "Mohamed Muizzu",
+    "office": "President of the Maldives",
+    "start": "2023-11-17",
+    "country": "Q826",
+    "via": "office"
+  },
+  {
+    "entity_id": "maldives",
+    "role": "hos",
+    "person": "Q116293030",
+    "name": "Mohamed Muizzu",
+    "office": "President of the Maldives",
+    "start": "2023-11-17",
+    "country": "Q826",
+    "via": "office"
+  },
+  {
+    "entity_id": "mali",
+    "role": "hog",
+    "person": "Q113577661",
+    "name": "Abdoulaye Maïga",
+    "office": "Prime Minister of Mali",
+    "start": "2024-11-21",
+    "country": "Q912",
+    "via": "office"
+  },
+  {
+    "entity_id": "mali",
+    "role": "hos",
+    "person": "Q98497406",
+    "name": "Assimi Goïta",
+    "office": "President of Mali",
+    "start": "2021-05-24",
+    "country": "Q912",
+    "via": "office"
+  },
+  {
+    "entity_id": "malta",
+    "role": "hog",
+    "person": "Q37860840",
+    "name": "Robert Abela",
+    "office": "Prime Minister of Malta",
+    "start": "2020-01-13",
+    "country": "Q233",
+    "via": "office"
+  },
+  {
+    "entity_id": "malta",
+    "role": "hos",
+    "person": "Q1647394",
+    "name": "Myriam Spiteri Debono",
+    "office": "President of Malta",
+    "start": "2024-04-04",
+    "country": "Q233",
+    "via": "office"
+  },
+  {
+    "entity_id": "marshall-islands",
+    "role": "hog",
+    "person": "Q20090884",
+    "name": "Hilda Heine",
+    "office": "President of the Marshall Islands",
+    "start": "2024-01-04",
+    "country": "Q709",
+    "via": "office"
+  },
+  {
+    "entity_id": "marshall-islands",
+    "role": "hos",
+    "person": "Q20090884",
+    "name": "Hilda Heine",
+    "office": "President of the Marshall Islands",
+    "start": "2024-01-04",
+    "country": "Q709",
+    "via": "office"
+  },
+  {
+    "entity_id": "mauritania",
+    "role": "hog",
+    "person": "Q66793577",
+    "name": "Moctar Ould Djay",
+    "office": "Prime Minister of Mauritania",
+    "start": "2024-08-02",
+    "country": "Q1025",
+    "via": "office"
+  },
+  {
+    "entity_id": "mauritania",
+    "role": "hos",
+    "person": "Q12241106",
+    "name": "Mohamed Ould Ghazouani",
+    "office": "President of Mauritania",
+    "start": "2019-08-01",
+    "country": "Q1025",
+    "via": "office"
+  },
+  {
+    "entity_id": "mauritius",
+    "role": "hog",
+    "person": "Q3401447",
+    "name": "Pravind Jugnauth",
+    "office": null,
+    "start": "2017-01-23",
+    "country": "Q1027",
+    "via": "direct"
+  },
+  {
+    "entity_id": "mauritius",
+    "role": "hos",
+    "person": "Q131403499",
+    "name": "Dharam Gokhool",
+    "office": "President of Mauritius",
+    "start": "2024-12-07",
+    "country": "Q1027",
+    "via": "office"
+  },
+  {
+    "entity_id": "mexico",
+    "role": "hog",
+    "person": "Q466819",
+    "name": "Josefina Vázquez Mota",
+    "office": "President of Mexico",
+    "start": null,
+    "country": "Q96",
+    "via": "office"
+  },
+  {
+    "entity_id": "mexico",
+    "role": "hos",
+    "person": "Q466819",
+    "name": "Josefina Vázquez Mota",
+    "office": "President of Mexico",
+    "start": null,
+    "country": "Q96",
+    "via": "office"
+  },
+  {
+    "entity_id": "micronesia",
+    "role": "hog",
+    "person": "Q7984081",
+    "name": "Wesley Simina",
+    "office": "President of the Federated States of Micronesia",
+    "start": "2023-05-11",
+    "country": "Q702",
+    "via": "office"
+  },
+  {
+    "entity_id": "micronesia",
+    "role": "hos",
+    "person": "Q7984081",
+    "name": "Wesley Simina",
+    "office": "President of the Federated States of Micronesia",
+    "start": "2023-05-11",
+    "country": "Q702",
+    "via": "office"
+  },
+  {
+    "entity_id": "moldova",
+    "role": "hog",
+    "person": "Q140480413",
+    "name": "Vasile Tofan",
+    "office": "Prime Minister of Moldova",
+    "start": "2026-07-22",
+    "country": "Q217",
+    "via": "office"
+  },
+  {
+    "entity_id": "moldova",
+    "role": "hos",
+    "person": "Q15071069",
+    "name": "Maia Sandu",
+    "office": "President of Moldova",
+    "start": "2020-12-24",
+    "country": "Q217",
+    "via": "office"
+  },
+  {
+    "entity_id": "monaco",
+    "role": "hog",
+    "person": "Q29934395",
+    "name": "Christophe Mirmand",
+    "office": null,
+    "start": "2025-07-21",
+    "country": "Q235",
+    "via": "direct"
+  },
+  {
+    "entity_id": "monaco",
+    "role": "hos",
+    "person": "Q3910",
+    "name": "Albert II, Prince of Monaco",
+    "office": "Prince of Monaco",
+    "start": "2005-04-06",
+    "country": "Q235",
+    "via": "office"
+  },
+  {
+    "entity_id": "mongolia",
+    "role": "hog",
+    "person": "Q110962738",
+    "name": "Uchral Nyam-Osor",
+    "office": "Prime Minister of Mongolia",
+    "start": "2026-03-30",
+    "country": "Q711",
+    "via": "office"
+  },
+  {
+    "entity_id": "mongolia",
+    "role": "hos",
+    "person": "Q27058418",
+    "name": "Khurelsukh Ukhnaa",
+    "office": null,
+    "start": "2021-06-25",
+    "country": "Q711",
+    "via": "direct"
+  },
+  {
+    "entity_id": "montenegro",
+    "role": "hog",
+    "person": "Q101225458",
+    "name": "Milojko Spajić",
+    "office": "Prime Minister of Montenegro",
+    "start": "2023-10-31",
+    "country": "Q236",
+    "via": "office"
+  },
+  {
+    "entity_id": "montenegro",
+    "role": "hos",
+    "person": "Q104417661",
+    "name": "Jakov Milatović",
+    "office": "President of Montenegro",
+    "start": "2023-05-20",
+    "country": "Q236",
+    "via": "office"
+  },
+  {
+    "entity_id": "montserrat",
+    "role": "hog",
+    "person": "Q1862326",
+    "name": "Reuben Meade",
+    "office": "Premier of Montserrat",
+    "start": "2024-10-25",
+    "country": "Q13353",
+    "via": "office"
+  },
+  {
+    "entity_id": "montserrat",
+    "role": "hos",
+    "person": "Q98425237",
+    "name": "Harriet Cross",
+    "office": "Governor of Montserrat",
+    "start": "2025-04-23",
+    "country": "Q13353",
+    "via": "office"
+  },
+  {
+    "entity_id": "morocco",
+    "role": "hog",
+    "person": "Q3067221",
+    "name": "Fatima Ezzahra El Mansouri",
+    "office": "Prime Minister of Morocco",
+    "start": "2026-09-29",
+    "country": "Q1028",
+    "via": "office"
+  },
+  {
+    "entity_id": "morocco",
+    "role": "hos",
+    "person": "Q57553",
+    "name": "Mohammed VI of Morocco",
+    "office": "King of Morocco",
+    "start": "1999-07-23",
+    "country": "Q1028",
+    "via": "office"
+  },
+  {
+    "entity_id": "mozambique",
+    "role": "hog",
+    "person": "Q6761049",
+    "name": "Maria Benvinda Levy",
+    "office": "Prime Minister of Mozambique",
+    "start": "2025-01-01",
+    "country": "Q1029",
+    "via": "office"
+  },
+  {
+    "entity_id": "mozambique",
+    "role": "hos",
+    "person": "Q97058466",
+    "name": "Daniel Chapo",
+    "office": "President of Mozambique",
+    "start": "2025-01-15",
+    "country": "Q1029",
+    "via": "office"
+  },
+  {
+    "entity_id": "namibia",
+    "role": "hog",
+    "person": "Q5360975",
+    "name": "Elijah Ngurare",
+    "office": "Prime Minister of the Republic of Namibia",
+    "start": "2025-03-21",
+    "country": "Q1030",
+    "via": "office"
+  },
+  {
+    "entity_id": "namibia",
+    "role": "hos",
+    "person": "Q527020",
+    "name": "Netumbo Nandi-Ndaitwah",
+    "office": "President of the Republic of Namibia",
+    "start": "2025-03-21",
+    "country": "Q1030",
+    "via": "office"
+  },
+  {
+    "entity_id": "nauru",
+    "role": "hog",
+    "person": "Q58096",
+    "name": "David Adeang",
+    "office": "President of Nauru",
+    "start": "2023-10-30",
+    "country": "Q697",
+    "via": "office"
+  },
+  {
+    "entity_id": "nauru",
+    "role": "hos",
+    "person": "Q58096",
+    "name": "David Adeang",
+    "office": "President of Nauru",
+    "start": "2023-10-30",
+    "country": "Q697",
+    "via": "office"
+  },
+  {
+    "entity_id": "nepal",
+    "role": "hog",
+    "person": "Q111772343",
+    "name": "Balendra Shah",
+    "office": "Prime Minister of Nepal",
+    "start": "2026-03-27",
+    "country": "Q837",
+    "via": "office"
+  },
+  {
+    "entity_id": "nepal",
+    "role": "hos",
+    "person": "Q3183124",
+    "name": "Ram Chandra Poudel",
+    "office": "President of Nepal",
+    "start": "2023-03-13",
+    "country": "Q837",
+    "via": "office"
+  },
+  {
+    "entity_id": "netherlands",
+    "role": "hog",
+    "person": "Q28860866",
+    "name": "Rob Jetten",
+    "office": "Prime Minister of the Netherlands",
+    "start": "2026-02-23",
+    "country": "Q29999",
+    "via": "office"
+  },
+  {
+    "entity_id": "netherlands",
+    "role": "hos",
+    "person": "Q154952",
+    "name": "William Alexander of the Netherlands",
+    "office": "King of the Netherlands",
+    "start": "2013-04-30",
+    "country": "Q29999",
+    "via": "office"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "role": "hog",
+    "person": "Q65743450",
+    "name": "Milakulo Tukumuli",
+    "office": null,
+    "start": "2026-07-31",
+    "country": "Q33788",
+    "via": "direct"
+  },
+  {
+    "entity_id": "new-zealand",
+    "role": "hog",
+    "person": "Q74370310",
+    "name": "Christopher Luxon",
+    "office": "Prime Minister of New Zealand",
+    "start": "2023-11-27",
+    "country": "Q664",
+    "via": "office"
+  },
+  {
+    "entity_id": "new-zealand",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of New Zealand",
+    "start": "2022-09-08",
+    "country": "Q664",
+    "via": "office"
+  },
+  {
+    "entity_id": "nicaragua",
+    "role": "hog",
+    "person": "Q3034382",
+    "name": "Rosario Murillo",
+    "office": "Presidency of Nicaragua",
+    "start": "2025-02-18",
+    "country": "Q811",
+    "via": "office"
+  },
+  {
+    "entity_id": "nicaragua",
+    "role": "hos",
+    "person": "Q3034382",
+    "name": "Rosario Murillo",
+    "office": "Presidency of Nicaragua",
+    "start": "2025-02-18",
+    "country": "Q811",
+    "via": "office"
+  },
+  {
+    "entity_id": "niger",
+    "role": "hog",
+    "person": "Q2646711",
+    "name": "Ali Lamine Zeine",
+    "office": "Prime Minister of Niger",
+    "start": "2023-08-08",
+    "country": "Q1032",
+    "via": "office"
+  },
+  {
+    "entity_id": "niger",
+    "role": "hos",
+    "person": "Q120965176",
+    "name": "Abdourahamane Tiani",
+    "office": null,
+    "start": "2023-07-28",
+    "country": "Q1032",
+    "via": "direct"
+  },
+  {
+    "entity_id": "nigeria",
+    "role": "hog",
+    "person": "Q3510872",
+    "name": "Bola Tinubu",
+    "office": "President of Nigeria",
+    "start": "2023-05-29",
+    "country": "Q1033",
+    "via": "office"
+  },
+  {
+    "entity_id": "nigeria",
+    "role": "hos",
+    "person": "Q3510872",
+    "name": "Bola Tinubu",
+    "office": "President of Nigeria",
+    "start": "2023-05-29",
+    "country": "Q1033",
+    "via": "office"
+  },
+  {
+    "entity_id": "niue",
+    "role": "hog",
+    "person": "Q19876617",
+    "name": "Dalton Tagelagi",
+    "office": "Premier of Niue",
+    "start": "2020-06-11",
+    "country": "Q34020",
+    "via": "office"
+  },
+  {
+    "entity_id": "niue",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of New Zealand",
+    "start": "2022-09-08",
+    "country": "Q34020",
+    "via": "office"
+  },
+  {
+    "entity_id": "north-korea",
+    "role": "hog",
+    "person": "Q25035961",
+    "name": "Kim Tok-hun",
+    "office": "Premier of North Korea",
+    "start": "2020-08-13",
+    "country": "Q423",
+    "via": "office"
+  },
+  {
+    "entity_id": "north-korea",
+    "role": "hos",
+    "person": "Q56226",
+    "name": "Kim Jong-un",
+    "office": "Supreme Leader of North Korea",
+    "start": "2011-12-17",
+    "country": "Q423",
+    "via": "office"
+  },
+  {
+    "entity_id": "north-macedonia",
+    "role": "hog",
+    "person": "Q46675558",
+    "name": "Hristijan Mickoski",
+    "office": "Prime Minister of North Macedonia",
+    "start": "2024-06-23",
+    "country": "Q221",
+    "via": "office"
+  },
+  {
+    "entity_id": "north-macedonia",
+    "role": "hos",
+    "person": "Q12277168",
+    "name": "Gordana Siljanovska-Davkova",
+    "office": "President of North Macedonia",
+    "start": "2024-05-12",
+    "country": "Q221",
+    "via": "office"
+  },
+  {
+    "entity_id": "northern-mariana-islands",
+    "role": "hog",
+    "person": "Q108413751",
+    "name": "David M. Apatang",
+    "office": "Governor of the Northern Mariana Islands",
+    "start": "2025-07-23",
+    "country": "Q16644",
+    "via": "office"
+  },
+  {
+    "entity_id": "norway",
+    "role": "hog",
+    "person": "Q467948",
+    "name": "Jonas Gahr Støre",
+    "office": "Prime Minister of Norway",
+    "start": "2021-10-14",
+    "country": "Q20",
+    "via": "office"
+  },
+  {
+    "entity_id": "norway",
+    "role": "hos",
+    "person": "Q165241",
+    "name": "Haakon VIII of Norway",
+    "office": "Monarch of Norway",
+    "start": "2026-08-28",
+    "country": "Q20",
+    "via": "office"
+  },
+  {
+    "entity_id": "oman",
+    "role": "hog",
+    "person": "Q12250314",
+    "name": "Haitham bin Tarik Al Said",
+    "office": "Sultan of Oman",
+    "start": "2020-01-11",
+    "country": "Q842",
+    "via": "office"
+  },
+  {
+    "entity_id": "oman",
+    "role": "hos",
+    "person": "Q12250314",
+    "name": "Haitham bin Tarik Al Said",
+    "office": "Sultan of Oman",
+    "start": "2020-01-11",
+    "country": "Q842",
+    "via": "office"
+  },
+  {
+    "entity_id": "pakistan",
+    "role": "hog",
+    "person": "Q2096387",
+    "name": "Shehbaz Sharif",
+    "office": "Prime Minister of Pakistan",
+    "start": "2024-03-03",
+    "country": "Q843",
+    "via": "office"
+  },
+  {
+    "entity_id": "pakistan",
+    "role": "hos",
+    "person": "Q57373",
+    "name": "Asif Ali Zardari",
+    "office": "President of Pakistan",
+    "start": "2024-03-10",
+    "country": "Q843",
+    "via": "office"
+  },
+  {
+    "entity_id": "palau",
+    "role": "hog",
+    "person": "Q26703072",
+    "name": "Surangel Whipps Jr.",
+    "office": "President of Palau",
+    "start": "2021-01-21",
+    "country": "Q695",
+    "via": "office"
+  },
+  {
+    "entity_id": "palau",
+    "role": "hos",
+    "person": "Q26703072",
+    "name": "Surangel Whipps Jr.",
+    "office": "President of Palau",
+    "start": "2021-01-21",
+    "country": "Q695",
+    "via": "office"
+  },
+  {
+    "entity_id": "panama",
+    "role": "hog",
+    "person": "Q108454869",
+    "name": "José Raúl Mulino",
+    "office": "President of Panama",
+    "start": "2024-07-01",
+    "country": "Q804",
+    "via": "office"
+  },
+  {
+    "entity_id": "panama",
+    "role": "hos",
+    "person": "Q108454869",
+    "name": "José Raúl Mulino",
+    "office": "President of Panama",
+    "start": "2024-07-01",
+    "country": "Q804",
+    "via": "office"
+  },
+  {
+    "entity_id": "papua-new-guinea",
+    "role": "hog",
+    "person": "Q6138903",
+    "name": "James Marape",
+    "office": "Prime Minister of Papua New Guinea",
+    "start": "2019-05-30",
+    "country": "Q691",
+    "via": "office"
+  },
+  {
+    "entity_id": "papua-new-guinea",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Papua New Guinea",
+    "start": "2022-09-08",
+    "country": "Q691",
+    "via": "office"
+  },
+  {
+    "entity_id": "paraguay",
+    "role": "hog",
+    "person": "Q51885479",
+    "name": "Pedro Alliana",
+    "office": "President of Paraguay",
+    "start": "2026-11-06",
+    "country": "Q733",
+    "via": "office"
+  },
+  {
+    "entity_id": "paraguay",
+    "role": "hos",
+    "person": "Q51885479",
+    "name": "Pedro Alliana",
+    "office": "President of Paraguay",
+    "start": "2026-11-06",
+    "country": "Q733",
+    "via": "office"
+  },
+  {
+    "entity_id": "peru",
+    "role": "hog",
+    "person": "Q235137",
+    "name": "Keiko Fujimori",
+    "office": "President of Peru",
+    "start": "2026-07-28",
+    "country": "Q419",
+    "via": "office"
+  },
+  {
+    "entity_id": "peru",
+    "role": "hos",
+    "person": "Q235137",
+    "name": "Keiko Fujimori",
+    "office": "President of Peru",
+    "start": "2026-07-28",
+    "country": "Q419",
+    "via": "office"
+  },
+  {
+    "entity_id": "philippines",
+    "role": "hog",
+    "person": "Q983324",
+    "name": "Bongbong Marcos",
+    "office": "President of the Philippines",
+    "start": "2022-06-30",
+    "country": "Q928",
+    "via": "office"
+  },
+  {
+    "entity_id": "philippines",
+    "role": "hos",
+    "person": "Q983324",
+    "name": "Bongbong Marcos",
+    "office": "President of the Philippines",
+    "start": "2022-06-30",
+    "country": "Q928",
+    "via": "office"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "role": "hog",
+    "person": "Q115917098",
+    "name": "Simon Young",
+    "office": "Mayor of the Pitcairn Islands",
+    "start": "2023-01-01",
+    "country": "Q35672",
+    "via": "office"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q35672",
+    "via": "office"
+  },
+  {
+    "entity_id": "poland",
+    "role": "hog",
+    "person": "Q946",
+    "name": "Donald Tusk",
+    "office": "Prime Minister of Poland",
+    "start": "2023-12-13",
+    "country": "Q36",
+    "via": "office"
+  },
+  {
+    "entity_id": "poland",
+    "role": "hos",
+    "person": "Q17704749",
+    "name": "Karol Nawrocki",
+    "office": "President of the Republic of Poland",
+    "start": "2025-08-06",
+    "country": "Q36",
+    "via": "office"
+  },
+  {
+    "entity_id": "portugal",
+    "role": "hog",
+    "person": "Q11764394",
+    "name": "Luís Montenegro",
+    "office": "Prime Minister of Portugal",
+    "start": "2024-04-02",
+    "country": "Q45",
+    "via": "office"
+  },
+  {
+    "entity_id": "portugal",
+    "role": "hos",
+    "person": "Q1580316",
+    "name": "António José Seguro",
+    "office": "President of Portugal",
+    "start": "2026-03-09",
+    "country": "Q45",
+    "via": "office"
+  },
+  {
+    "entity_id": "puerto-rico",
+    "role": "hog",
+    "person": "Q16215793",
+    "name": "Jenniffer González",
+    "office": "Governor of Puerto Rico",
+    "start": "2025-01-02",
+    "country": "Q1183",
+    "via": "office"
+  },
+  {
+    "entity_id": "qatar",
+    "role": "hog",
+    "person": "Q23020336",
+    "name": "Mohammed bin Abdulrahman Al Thani",
+    "office": "Prime Minister of Qatar",
+    "start": "2023-03-07",
+    "country": "Q846",
+    "via": "office"
+  },
+  {
+    "entity_id": "qatar",
+    "role": "hos",
+    "person": "Q1855372",
+    "name": "Tamim bin Hamad Al Thani",
+    "office": "Emir of the State of Qatar",
+    "start": "2013-06-25",
+    "country": "Q846",
+    "via": "office"
+  },
+  {
+    "entity_id": "republic-of-the-congo",
+    "role": "hog",
+    "person": "Q339964",
+    "name": "Louis Sylvain Goma",
+    "office": "Prime Minister of the Republic of the Congo",
+    "start": null,
+    "country": "Q971",
+    "via": "office"
+  },
+  {
+    "entity_id": "republic-of-the-congo",
+    "role": "hos",
+    "person": "Q57418",
+    "name": "Denis Sassou-Nguesso",
+    "office": "President of the Republic of the Congo",
+    "start": "1997-10-25",
+    "country": "Q971",
+    "via": "office"
+  },
+  {
+    "entity_id": "romania",
+    "role": "hog",
+    "person": "Q121140873",
+    "name": "Luca Niculescu",
+    "office": "Prime Minister of Romania",
+    "start": "2026-10-20",
+    "country": "Q218",
+    "via": "office"
+  },
+  {
+    "entity_id": "romania",
+    "role": "hos",
+    "person": "Q11163124",
+    "name": "Nicușor Dan",
+    "office": "president of Romania",
+    "start": "2025-05-26",
+    "country": "Q218",
+    "via": "office"
+  },
+  {
+    "entity_id": "russia",
+    "role": "hog",
+    "person": "Q4298520",
+    "name": "Mikhail Mishustin",
+    "office": "Prime Minister of Russia",
+    "start": "2020-01-16",
+    "country": "Q159",
+    "via": "office"
+  },
+  {
+    "entity_id": "russia",
+    "role": "hos",
+    "person": "Q7747",
+    "name": "Vladimir Putin",
+    "office": "President of Russia",
+    "start": "2012-05-07",
+    "country": "Q159",
+    "via": "office"
+  },
+  {
+    "entity_id": "rwanda",
+    "role": "hog",
+    "person": "Q135454730",
+    "name": "Justin Nsengiyumva",
+    "office": "Prime Minister of Rwanda",
+    "start": "2025-07-25",
+    "country": "Q1037",
+    "via": "office"
+  },
+  {
+    "entity_id": "rwanda",
+    "role": "hos",
+    "person": "Q1231345",
+    "name": "Paul Kagame",
+    "office": "President of Rwanda",
+    "start": "2000-04-22",
+    "country": "Q1037",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
+    "role": "hog",
+    "person": "Q59638933",
+    "name": "Philip Rushbrook",
+    "office": null,
+    "start": null,
+    "country": "Q192184",
+    "via": "direct"
+  },
+  {
+    "entity_id": "saint-kitts-and-nevis",
+    "role": "hog",
+    "person": "Q113443525",
+    "name": "Terrance Drew",
+    "office": "Prime Minister of St Kitts and Nevis",
+    "start": "2022-08-06",
+    "country": "Q763",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-kitts-and-nevis",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Saint Kitts and Nevis",
+    "start": "2022-09-08",
+    "country": "Q763",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-lucia",
+    "role": "hog",
+    "person": "Q7184214",
+    "name": "Philip J. Pierre",
+    "office": "Prime Minister of Saint Lucia",
+    "start": "2021-07-28",
+    "country": "Q760",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-lucia",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Saint Lucia",
+    "start": "2022-09-08",
+    "country": "Q760",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-pierre-and-miquelon",
+    "role": "hog",
+    "person": "Q3501568",
+    "name": "Stéphane Artano",
+    "office": null,
+    "start": null,
+    "country": "Q34617",
+    "via": "direct"
+  },
+  {
+    "entity_id": "saint-vincent-and-the-grenadines",
+    "role": "hog",
+    "person": "Q57800",
+    "name": "Ralph Gonsalves",
+    "office": "Prime Minister of Saint Vincent and the Grenadines",
+    "start": "2001-03-28",
+    "country": "Q757",
+    "via": "office"
+  },
+  {
+    "entity_id": "saint-vincent-and-the-grenadines",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Saint Vincent and the Grenadines",
+    "start": "2022-09-08",
+    "country": "Q757",
+    "via": "office"
+  },
+  {
+    "entity_id": "samoa",
+    "role": "hog",
+    "person": "Q16734600",
+    "name": "Laʻauli Leuatea Schmidt",
+    "office": "Prime Minister of Samoa",
+    "start": "2025-09-16",
+    "country": "Q683",
+    "via": "office"
+  },
+  {
+    "entity_id": "samoa",
+    "role": "hos",
+    "person": "Q32014514",
+    "name": "Va'aletoa Sualauvi II",
+    "office": "O le Ao o le Malo",
+    "start": "2017-07-21",
+    "country": "Q683",
+    "via": "office"
+  },
+  {
+    "entity_id": "san-marino",
+    "role": "hos",
+    "person": "Q141531158",
+    "name": "William Casali",
+    "office": "Captain Regent of San Marino",
+    "start": "2026-10-01",
+    "country": "Q238",
+    "via": "office"
+  },
+  {
+    "entity_id": "sao-tome-and-principe",
+    "role": "hog",
+    "person": "Q131749390",
+    "name": "Américo Ramos",
+    "office": "Prime Minister of São Tomé and Príncipe",
+    "start": "2025-01-12",
+    "country": "Q1039",
+    "via": "office"
+  },
+  {
+    "entity_id": "sao-tome-and-principe",
+    "role": "hos",
+    "person": "Q27982047",
+    "name": "Carlos Vila Nova",
+    "office": "President of São Tomé and Príncipe",
+    "start": "2021-10-02",
+    "country": "Q1039",
+    "via": "office"
+  },
+  {
+    "entity_id": "saudi-arabia",
+    "role": "hog",
+    "person": "Q6892571",
+    "name": "Mohammed bin Salman Al Saud",
+    "office": "Prime Minister of Saudi Arabia",
+    "start": "2022-09-27",
+    "country": "Q851",
+    "via": "office"
+  },
+  {
+    "entity_id": "saudi-arabia",
+    "role": "hos",
+    "person": "Q367825",
+    "name": "Salman bin Abdulaziz Al Saud",
+    "office": "King of Saudi Arabia",
+    "start": "2015-01-23",
+    "country": "Q851",
+    "via": "office"
+  },
+  {
+    "entity_id": "senegal",
+    "role": "hog",
+    "person": "Q124382437",
+    "name": "Bassirou Diomaye Faye",
+    "office": "President of Senegal",
+    "start": "2024-04-02",
+    "country": "Q1041",
+    "via": "office"
+  },
+  {
+    "entity_id": "senegal",
+    "role": "hos",
+    "person": "Q124382437",
+    "name": "Bassirou Diomaye Faye",
+    "office": "President of Senegal",
+    "start": "2024-04-02",
+    "country": "Q1041",
+    "via": "office"
+  },
+  {
+    "entity_id": "serbia",
+    "role": "hog",
+    "person": "Q42478807",
+    "name": "Đuro Macut",
+    "office": "Prime Minister of Serbia",
+    "start": "2025-04-16",
+    "country": "Q403",
+    "via": "office"
+  },
+  {
+    "entity_id": "seychelles",
+    "role": "hog",
+    "person": "Q16190544",
+    "name": "Patrick Herminie",
+    "office": "President of Seychelles",
+    "start": "2025-10-26",
+    "country": "Q1042",
+    "via": "office"
+  },
+  {
+    "entity_id": "seychelles",
+    "role": "hos",
+    "person": "Q16190544",
+    "name": "Patrick Herminie",
+    "office": "President of Seychelles",
+    "start": "2025-10-26",
+    "country": "Q1042",
+    "via": "office"
+  },
+  {
+    "entity_id": "sierra-leone",
+    "role": "hog",
+    "person": "Q23728768",
+    "name": "David Sengeh",
+    "office": null,
+    "start": "2023-01-01",
+    "country": "Q1044",
+    "via": "direct"
+  },
+  {
+    "entity_id": "sierra-leone",
+    "role": "hos",
+    "person": "Q283829",
+    "name": "Julius Maada Bio",
+    "office": "President of Sierra Leone",
+    "start": "2018-04-04",
+    "country": "Q1044",
+    "via": "office"
+  },
+  {
+    "entity_id": "singapore",
+    "role": "hog",
+    "person": "Q6504758",
+    "name": "Lawrence Wong",
+    "office": "Prime Minister of Singapore",
+    "start": "2024-05-15",
+    "country": "Q334",
+    "via": "office"
+  },
+  {
+    "entity_id": "singapore",
+    "role": "hos",
+    "person": "Q983752",
+    "name": "Tharman Shanmugaratnam",
+    "office": "President of Singapore",
+    "start": "2023-09-14",
+    "country": "Q334",
+    "via": "office"
+  },
+  {
+    "entity_id": "sint-maarten",
+    "role": "hog",
+    "person": "Q124343904",
+    "name": "Luc Mercelina",
+    "office": "Prime Minister of Sint Maarten",
+    "start": "2024-05-03",
+    "country": "Q26273",
+    "via": "office"
+  },
+  {
+    "entity_id": "sint-maarten",
+    "role": "hos",
+    "person": "Q2298739",
+    "name": "Eugene Holiday",
+    "office": null,
+    "start": null,
+    "country": "Q26273",
+    "via": "direct"
+  },
+  {
+    "entity_id": "slovakia",
+    "role": "hog",
+    "person": "Q57606",
+    "name": "Robert Fico",
+    "office": "Prime Minister of Slovakia",
+    "start": "2023-10-25",
+    "country": "Q214",
+    "via": "office"
+  },
+  {
+    "entity_id": "slovakia",
+    "role": "hos",
+    "person": "Q17330556",
+    "name": "Peter Pellegrini",
+    "office": "President of Slovakia",
+    "start": "2024-06-15",
+    "country": "Q214",
+    "via": "office"
+  },
+  {
+    "entity_id": "slovenia",
+    "role": "hog",
+    "person": "Q57627",
+    "name": "Janez Janša",
+    "office": "Prime Minister of Slovenia",
+    "start": "2026-05-22",
+    "country": "Q215",
+    "via": "office"
+  },
+  {
+    "entity_id": "slovenia",
+    "role": "hos",
+    "person": "Q12797332",
+    "name": "Nataša Pirc Musar",
+    "office": "President of Slovenia",
+    "start": "2022-12-22",
+    "country": "Q215",
+    "via": "office"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "role": "hog",
+    "person": "Q6791373",
+    "name": "Matthew Wale",
+    "office": "Prime Minister of the Solomon Islands",
+    "start": "2026-05-15",
+    "country": "Q685",
+    "via": "office"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of the Solomon Islands",
+    "start": "2022-09-08",
+    "country": "Q685",
+    "via": "office"
+  },
+  {
+    "entity_id": "somalia",
+    "role": "hog",
+    "person": "Q112598575",
+    "name": "Hamza Abdi Barre",
+    "office": "Prime Minister of Somalia",
+    "start": "2022-06-26",
+    "country": "Q1045",
+    "via": "office"
+  },
+  {
+    "entity_id": "somalia",
+    "role": "hos",
+    "person": "Q319153",
+    "name": "Hassan Sheikh Mohamud",
+    "office": "President of Somalia",
+    "start": "2022-05-15",
+    "country": "Q1045",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-africa",
+    "role": "hog",
+    "person": "Q1148669",
+    "name": "Cyril Ramaphosa",
+    "office": "President of South Africa",
+    "start": "2018-02-15",
+    "country": "Q258",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-africa",
+    "role": "hos",
+    "person": "Q1148669",
+    "name": "Cyril Ramaphosa",
+    "office": "President of South Africa",
+    "start": "2018-02-15",
+    "country": "Q258",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-georgia-and-south-sandwich-islands",
+    "role": "hog",
+    "person": "Q3341354",
+    "name": "Nigel Haywood",
+    "office": null,
+    "start": null,
+    "country": "Q35086",
+    "via": "direct"
+  },
+  {
+    "entity_id": "south-korea",
+    "role": "hog",
+    "person": "Q12612463",
+    "name": "Lee Jae Myung",
+    "office": "President of South Korea",
+    "start": "2025-06-04",
+    "country": "Q884",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-korea",
+    "role": "hos",
+    "person": "Q12612463",
+    "name": "Lee Jae Myung",
+    "office": "President of South Korea",
+    "start": "2025-06-04",
+    "country": "Q884",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-sudan",
+    "role": "hog",
+    "person": "Q57315",
+    "name": "Salva Kiir Mayardit",
+    "office": "President of South Sudan",
+    "start": "2005-07-09",
+    "country": "Q958",
+    "via": "office"
+  },
+  {
+    "entity_id": "south-sudan",
+    "role": "hos",
+    "person": "Q57315",
+    "name": "Salva Kiir Mayardit",
+    "office": "President of South Sudan",
+    "start": "2005-07-09",
+    "country": "Q958",
+    "via": "office"
+  },
+  {
+    "entity_id": "spain",
+    "role": "hog",
+    "person": "Q6070218",
+    "name": "Pedro Sánchez",
+    "office": "Prime Minister of Spain",
+    "start": "2023-11-17",
+    "country": "Q29",
+    "via": "office"
+  },
+  {
+    "entity_id": "spain",
+    "role": "hos",
+    "person": "Q191045",
+    "name": "Felipe VI of Spain",
+    "office": "Monarch of Spain",
+    "start": "2014-06-19",
+    "country": "Q29",
+    "via": "office"
+  },
+  {
+    "entity_id": "sri-lanka",
+    "role": "hog",
+    "person": "Q4777855",
+    "name": "Anura Kurankan Dissanayake",
+    "office": "President of Sri Lanka",
+    "start": "2024-09-23",
+    "country": "Q854",
+    "via": "office"
+  },
+  {
+    "entity_id": "sri-lanka",
+    "role": "hos",
+    "person": "Q4777855",
+    "name": "Anura Kurankan Dissanayake",
+    "office": "President of Sri Lanka",
+    "start": "2024-09-23",
+    "country": "Q854",
+    "via": "office"
+  },
+  {
+    "entity_id": "sudan",
+    "role": "hog",
+    "person": "Q6357939",
+    "name": "Kamil Idris",
+    "office": "Prime Minister of Sudan",
+    "start": "2025-05-19",
+    "country": "Q1049",
+    "via": "office"
+  },
+  {
+    "entity_id": "sudan",
+    "role": "hos",
+    "person": "Q63111184",
+    "name": "Abdel Fattah al-Burhan",
+    "office": null,
+    "start": "2019-04-12",
+    "country": "Q1049",
+    "via": "direct"
+  },
+  {
+    "entity_id": "suriname",
+    "role": "hog",
+    "person": "Q440403",
+    "name": "Jennifer Geerlings-Simons",
+    "office": "President of Suriname",
+    "start": "2025-07-06",
+    "country": "Q730",
+    "via": "office"
+  },
+  {
+    "entity_id": "suriname",
+    "role": "hos",
+    "person": "Q440403",
+    "name": "Jennifer Geerlings-Simons",
+    "office": "President of Suriname",
+    "start": "2025-07-06",
+    "country": "Q730",
+    "via": "office"
+  },
+  {
+    "entity_id": "sweden",
+    "role": "hog",
+    "person": "Q1780398",
+    "name": "Ulf Kristersson",
+    "office": "Prime Minister of Sweden",
+    "start": "2022-10-18",
+    "country": "Q34",
+    "via": "office"
+  },
+  {
+    "entity_id": "sweden",
+    "role": "hos",
+    "person": "Q45068",
+    "name": "Carl XVI Gustaf of Sweden",
+    "office": "Monarch of Sweden",
+    "start": "1973-09-15",
+    "country": "Q34",
+    "via": "office"
+  },
+  {
+    "entity_id": "switzerland",
+    "role": "hog",
+    "person": "Q121160",
+    "name": "Guy Parmelin",
+    "office": "President of the Swiss Confederation",
+    "start": "2026-01-01",
+    "country": "Q39",
+    "via": "office"
+  },
+  {
+    "entity_id": "switzerland",
+    "role": "hos",
+    "person": "Q47551476",
+    "name": "Martin Pfister",
+    "office": "Member of the Swiss Federal Council",
+    "start": "2025-04-01",
+    "country": "Q39",
+    "via": "office"
+  },
+  {
+    "entity_id": "syria",
+    "role": "hos",
+    "person": "Q7934206",
+    "name": "Ahmed al-Sharaa",
+    "office": "President of Syria",
+    "start": "2025-01-29",
+    "country": "Q858",
+    "via": "office"
+  },
+  {
+    "entity_id": "taiwan",
+    "role": "hog",
+    "person": "Q5116472",
+    "name": "Cho Jung-tai",
+    "office": "Premier of the Republic of China",
+    "start": "2024-05-20",
+    "country": "Q865",
+    "via": "office"
+  },
+  {
+    "entity_id": "taiwan",
+    "role": "hos",
+    "person": "Q3847080",
+    "name": "Lai Ching-te",
+    "office": "President of the Republic of China",
+    "start": "2024-05-20",
+    "country": "Q865",
+    "via": "office"
+  },
+  {
+    "entity_id": "tajikistan",
+    "role": "hog",
+    "person": "Q15222839",
+    "name": "Kokhir Rasulzoda",
+    "office": "Prime Minister of Tajikistan",
+    "start": "2013-11-23",
+    "country": "Q863",
+    "via": "office"
+  },
+  {
+    "entity_id": "tajikistan",
+    "role": "hos",
+    "person": "Q57366",
+    "name": "Emomali Rahmon",
+    "office": "president of Tajikistan",
+    "start": "1994-11-19",
+    "country": "Q863",
+    "via": "office"
+  },
+  {
+    "entity_id": "tanzania",
+    "role": "hog",
+    "person": "Q16193885",
+    "name": "Samia Suluhu Hassan",
+    "office": "President of Tanzania",
+    "start": "2021-03-19",
+    "country": "Q924",
+    "via": "office"
+  },
+  {
+    "entity_id": "tanzania",
+    "role": "hos",
+    "person": "Q16193885",
+    "name": "Samia Suluhu Hassan",
+    "office": "President of Tanzania",
+    "start": "2021-03-19",
+    "country": "Q924",
+    "via": "office"
+  },
+  {
+    "entity_id": "thailand",
+    "role": "hog",
+    "person": "Q16139757",
+    "name": "Anutin Charnvirakul",
+    "office": "Prime Minister of Thailand",
+    "start": "2025-09-07",
+    "country": "Q869",
+    "via": "office"
+  },
+  {
+    "entity_id": "thailand",
+    "role": "hos",
+    "person": "Q548733",
+    "name": "Rama X of Thailand",
+    "office": "King of Thailand",
+    "start": "2016-10-13",
+    "country": "Q869",
+    "via": "office"
+  },
+  {
+    "entity_id": "the-bahamas",
+    "role": "hog",
+    "person": "Q7183082",
+    "name": "Philip \"Brave\" Davis",
+    "office": "Prime Minister of the Bahamas",
+    "start": "2021-09-17",
+    "country": "Q778",
+    "via": "office"
+  },
+  {
+    "entity_id": "the-bahamas",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of the Bahamas",
+    "start": "2022-09-08",
+    "country": "Q778",
+    "via": "office"
+  },
+  {
+    "entity_id": "the-gambia",
+    "role": "hog",
+    "person": "Q27917049",
+    "name": "Adama Barrow",
+    "office": "President of the Gambia",
+    "start": "2017-01-19",
+    "country": "Q1005",
+    "via": "office"
+  },
+  {
+    "entity_id": "the-gambia",
+    "role": "hos",
+    "person": "Q27917049",
+    "name": "Adama Barrow",
+    "office": "President of the Gambia",
+    "start": "2017-01-19",
+    "country": "Q1005",
+    "via": "office"
+  },
+  {
+    "entity_id": "timor-leste",
+    "role": "hog",
+    "person": "Q11509",
+    "name": "Xanana Gusmão",
+    "office": "Prime Minister of East Timor",
+    "start": "2023-07-01",
+    "country": "Q574",
+    "via": "office"
+  },
+  {
+    "entity_id": "timor-leste",
+    "role": "hos",
+    "person": "Q11665",
+    "name": "José Ramos-Horta",
+    "office": "President of East Timor",
+    "start": "2022-05-20",
+    "country": "Q574",
+    "via": "office"
+  },
+  {
+    "entity_id": "togo",
+    "role": "hog",
+    "person": "Q4414",
+    "name": "Faure Essozimna Gnassingbé",
+    "office": "President of the Council of Ministers of Togo",
+    "start": "2025-05-03",
+    "country": "Q945",
+    "via": "office"
+  },
+  {
+    "entity_id": "togo",
+    "role": "hos",
+    "person": "Q6169516",
+    "name": "Jean-Lucien Savi de Tové",
+    "office": "President of Togo",
+    "start": "2025-05-03",
+    "country": "Q945",
+    "via": "office"
+  },
+  {
+    "entity_id": "tokelau",
+    "role": "hog",
+    "person": "Q125145901",
+    "name": "Alapati Tavite",
+    "office": "Head of Government of Tokelau",
+    "start": "2024-01-01",
+    "country": "Q36823",
+    "via": "office"
+  },
+  {
+    "entity_id": "tokelau",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of New Zealand",
+    "start": "2022-09-08",
+    "country": "Q36823",
+    "via": "office"
+  },
+  {
+    "entity_id": "tonga",
+    "role": "hog",
+    "person": "Q5437258",
+    "name": "Fatafehi Fakafānua, 8th Lord Fakafānua",
+    "office": "Prime Minister of Tonga",
+    "start": "2025-12-18",
+    "country": "Q678",
+    "via": "office"
+  },
+  {
+    "entity_id": "tonga",
+    "role": "hos",
+    "person": "Q208497",
+    "name": "Tupou VI of Tonga",
+    "office": "Monarch of Tonga",
+    "start": "2012-03-18",
+    "country": "Q678",
+    "via": "office"
+  },
+  {
+    "entity_id": "trinidad-and-tobago",
+    "role": "hog",
+    "person": "Q57712",
+    "name": "Kamla Persad-Bissessar",
+    "office": "Prime Minister of Trinidad and Tobago",
+    "start": "2025-05-01",
+    "country": "Q754",
+    "via": "office"
+  },
+  {
+    "entity_id": "trinidad-and-tobago",
+    "role": "hos",
+    "person": "Q97400315",
+    "name": "Christine Kangaloo",
+    "office": "President of Trinidad and Tobago",
+    "start": "2023-03-20",
+    "country": "Q754",
+    "via": "office"
+  },
+  {
+    "entity_id": "tunisia",
+    "role": "hog",
+    "person": "Q108892374",
+    "name": "Sarra Zaafrani",
+    "office": "Prime Minister of Tunisia",
+    "start": "2025-03-21",
+    "country": "Q948",
+    "via": "office"
+  },
+  {
+    "entity_id": "tunisia",
+    "role": "hos",
+    "person": "Q16120878",
+    "name": "Kais Saied",
+    "office": "President of Tunisia",
+    "start": "2019-10-23",
+    "country": "Q948",
+    "via": "office"
+  },
+  {
+    "entity_id": "turkey",
+    "role": "hog",
+    "person": "Q39259",
+    "name": "Recep Tayyip Erdoğan",
+    "office": "President of Turkey",
+    "start": "2014-08-28",
+    "country": "Q43",
+    "via": "office"
+  },
+  {
+    "entity_id": "turkey",
+    "role": "hos",
+    "person": "Q39259",
+    "name": "Recep Tayyip Erdoğan",
+    "office": "President of Turkey",
+    "start": "2014-08-28",
+    "country": "Q43",
+    "via": "office"
+  },
+  {
+    "entity_id": "turkmenistan",
+    "role": "hog",
+    "person": "Q51874548",
+    "name": "Serdar Berdimuhamedow",
+    "office": "President of Turkmenistan",
+    "start": "2022-03-19",
+    "country": "Q874",
+    "via": "office"
+  },
+  {
+    "entity_id": "turkmenistan",
+    "role": "hos",
+    "person": "Q51874548",
+    "name": "Serdar Berdimuhamedow",
+    "office": "President of Turkmenistan",
+    "start": "2022-03-19",
+    "country": "Q874",
+    "via": "office"
+  },
+  {
+    "entity_id": "turks-and-caicos-islands",
+    "role": "hog",
+    "person": "Q7972058",
+    "name": "Washington Misick",
+    "office": "Premier of the Turks and Caicos Islands",
+    "start": "2021-02-20",
+    "country": "Q18221",
+    "via": "office"
+  },
+  {
+    "entity_id": "turks-and-caicos-islands",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": null,
+    "start": null,
+    "country": "Q18221",
+    "via": "direct"
+  },
+  {
+    "entity_id": "tuvalu",
+    "role": "hog",
+    "person": "Q5441662",
+    "name": "Ben Do",
+    "office": "Prime Minister of Tuvalu",
+    "start": "2024-02-26",
+    "country": "Q672",
+    "via": "office"
+  },
+  {
+    "entity_id": "tuvalu",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "monarch of Tuvalu",
+    "start": "2022-09-08",
+    "country": "Q672",
+    "via": "office"
+  },
+  {
+    "entity_id": "uganda",
+    "role": "hog",
+    "person": "Q62481397",
+    "name": "Nabbanja Robinah",
+    "office": "Prime Minister of Uganda",
+    "start": "2021-06-21",
+    "country": "Q1036",
+    "via": "office"
+  },
+  {
+    "entity_id": "uganda",
+    "role": "hos",
+    "person": "Q57274",
+    "name": "Yoweri Museveni",
+    "office": "President of Uganda",
+    "start": "1986-01-29",
+    "country": "Q1036",
+    "via": "office"
+  },
+  {
+    "entity_id": "ukraine",
+    "role": "hog",
+    "person": "Q124101558",
+    "name": "Serhii Koretskyi",
+    "office": "Prime Minister of Ukraine",
+    "start": "2026-07-16",
+    "country": "Q212",
+    "via": "office"
+  },
+  {
+    "entity_id": "ukraine",
+    "role": "hos",
+    "person": "Q3874799",
+    "name": "Volodymyr Zelenskyy",
+    "office": "President of Ukraine",
+    "start": "2019-05-20",
+    "country": "Q212",
+    "via": "office"
+  },
+  {
+    "entity_id": "united-arab-emirates",
+    "role": "hog",
+    "person": "Q57655",
+    "name": "Mohammed bin Rashid Al Maktoum",
+    "office": "Prime Minister of the United Arab Emirates",
+    "start": "2006-02-11",
+    "country": "Q878",
+    "via": "office"
+  },
+  {
+    "entity_id": "united-arab-emirates",
+    "role": "hos",
+    "person": "Q1951896",
+    "name": "Mohammed Bin Zayed Al Nahyan",
+    "office": "President of the United Arab Emirates",
+    "start": "2022-05-14",
+    "country": "Q878",
+    "via": "office"
+  },
+  {
+    "entity_id": "united-kingdom",
+    "role": "hog",
+    "person": "Q269909",
+    "name": "Andy Burnham",
+    "office": "Prime Minister of the United Kingdom",
+    "start": "2026-07-20",
+    "country": "Q145",
+    "via": "office"
+  },
+  {
+    "entity_id": "united-kingdom",
+    "role": "hos",
+    "person": "Q43274",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "country": "Q145",
+    "via": "office"
+  },
+  {
+    "entity_id": "uruguay",
+    "role": "hog",
+    "person": "Q19946921",
+    "name": "Yamandú Orsi",
+    "office": "President of Uruguay",
+    "start": "2025-03-01",
+    "country": "Q77",
+    "via": "office"
+  },
+  {
+    "entity_id": "uruguay",
+    "role": "hos",
+    "person": "Q19946921",
+    "name": "Yamandú Orsi",
+    "office": "President of Uruguay",
+    "start": "2025-03-01",
+    "country": "Q77",
+    "via": "office"
+  },
+  {
+    "entity_id": "uzbekistan",
+    "role": "hog",
+    "person": "Q28002959",
+    "name": "Abdulla Aripov",
+    "office": "Prime Minister of Uzbekistan",
+    "start": "2016-12-14",
+    "country": "Q265",
+    "via": "office"
+  },
+  {
+    "entity_id": "uzbekistan",
+    "role": "hos",
+    "person": "Q57808",
+    "name": "Shavkat Mirziyoyev",
+    "office": "President of Uzbekistan",
+    "start": "2016-12-14",
+    "country": "Q265",
+    "via": "office"
+  },
+  {
+    "entity_id": "vanuatu",
+    "role": "hog",
+    "person": "Q16190741",
+    "name": "Bob Loughman",
+    "office": null,
+    "start": "2020-04-20",
+    "country": "Q686",
+    "via": "direct"
+  },
+  {
+    "entity_id": "vanuatu",
+    "role": "hos",
+    "person": "Q113239716",
+    "name": "Nikenike Vurobaravu",
+    "office": "President of Vanuatu",
+    "start": "2022-07-23",
+    "country": "Q686",
+    "via": "office"
+  },
+  {
+    "entity_id": "venezuela",
+    "role": "hog",
+    "person": "Q15081116",
+    "name": "Delcy Rodriguez",
+    "office": "President of Venezuela",
+    "start": "2026-01-05",
+    "country": "Q717",
+    "via": "office"
+  },
+  {
+    "entity_id": "venezuela",
+    "role": "hos",
+    "person": "Q15081116",
+    "name": "Delcy Rodriguez",
+    "office": "President of Venezuela",
+    "start": "2026-01-05",
+    "country": "Q717",
+    "via": "office"
+  },
+  {
+    "entity_id": "vietnam",
+    "role": "hog",
+    "person": "Q24254499",
+    "name": "Lê Minh Hưng",
+    "office": "Prime Minister of Vietnam",
+    "start": "2026-04-07",
+    "country": "Q881",
+    "via": "office"
+  },
+  {
+    "entity_id": "vietnam",
+    "role": "hos",
+    "person": "Q10831196",
+    "name": "Tô Lâm",
+    "office": "President of Vietnam",
+    "start": "2026-04-07",
+    "country": "Q881",
+    "via": "office"
+  },
+  {
+    "entity_id": "virgin-islands",
+    "role": "hog",
+    "person": "Q59302363",
+    "name": "Albert Bryan Jr.",
+    "office": "Governor of the United States Virgin Islands",
+    "start": "2019-01-07",
+    "country": "Q11703",
+    "via": "office"
+  },
+  {
+    "entity_id": "wallis-and-futuna",
+    "role": "hos",
+    "person": "Q3052772",
+    "name": "Emmanuel Macron",
+    "office": "President of the French Republic",
+    "start": "2017-05-14",
+    "country": "Q35555",
+    "via": "office"
+  },
+  {
+    "entity_id": "yemen",
+    "role": "hog",
+    "person": "Q7460973",
+    "name": "Shaya al-Zindani",
+    "office": "Prime Minister of Yemen",
+    "start": "2026-02-06",
+    "country": "Q805",
+    "via": "office"
+  },
+  {
+    "entity_id": "yemen",
+    "role": "hos",
+    "person": "Q12213376",
+    "name": "Rashad al-Alimi",
+    "office": "President of Yemen",
+    "start": "2022-04-07",
+    "country": "Q805",
+    "via": "office"
+  },
+  {
+    "entity_id": "zambia",
+    "role": "hog",
+    "person": "Q717185",
+    "name": "Hakainde Hichilema",
+    "office": "President of Zambia",
+    "start": "2021-08-24",
+    "country": "Q953",
+    "via": "office"
+  },
+  {
+    "entity_id": "zambia",
+    "role": "hos",
+    "person": "Q717185",
+    "name": "Hakainde Hichilema",
+    "office": "President of Zambia",
+    "start": "2021-08-24",
+    "country": "Q953",
+    "via": "office"
+  },
+  {
+    "entity_id": "zimbabwe",
+    "role": "hog",
+    "person": "Q510523",
+    "name": "Emmerson Mnangagwa",
+    "office": "President of Zimbabwe",
+    "start": "2017-11-24",
+    "country": "Q954",
+    "via": "office"
+  },
+  {
+    "entity_id": "zimbabwe",
+    "role": "hos",
+    "person": "Q510523",
+    "name": "Emmerson Mnangagwa",
+    "office": "President of Zimbabwe",
+    "start": "2017-11-24",
+    "country": "Q954",
+    "via": "office"
+  }
+]
