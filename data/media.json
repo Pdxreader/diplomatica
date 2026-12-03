@@ -93,6 +93,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "akrotiri",
+    "kind": "photo",
+    "path": "/media/photos/akrotiri-episkopi-bay.webp",
+    "path_small": "/media/photos/akrotiri-episkopi-bay-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Turquoise water and white cliffs of Episkopi Bay, Akrotiri, Cyprus",
+    "caption": "Episkopi Bay",
+    "creator": "Karpouzi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20061019_Episkopi_Bay.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "albania",
     "kind": "card",
     "path": "/media/cards/albania-country-facts.jpg",
@@ -786,6 +803,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "photo",
+    "path": "/media/photos/atlantic-ocean-atlantic-waves-at-porto-moniz-madeira.webp",
+    "path_small": "/media/photos/atlantic-ocean-atlantic-waves-at-porto-moniz-madeira-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "Atlantic waves breaking on black volcanic rocks near the islet of Ilhéu Mole, Madeira, Portugal",
+    "caption": "Atlantic waves at Porto Moniz, Madeira",
+    "creator": "Dietmar Rabich",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Porto_Moniz_(Madeira,_Portugal),_Ilh%C3%A9u_Mole_--_2025_--_1776.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "australia",
@@ -5789,6 +5823,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "indian-ocean",
+    "kind": "photo",
+    "path": "/media/photos/indian-ocean-a-sperm-whale-and-her-calf-off-mauritius.webp",
+    "path_small": "/media/photos/indian-ocean-a-sperm-whale-and-her-calf-off-mauritius-500.webp",
+    "width": 960,
+    "height": 681,
+    "alt": "A mother sperm whale and her calf swimming in deep blue water of the Indian Ocean off Mauritius",
+    "caption": "A sperm whale and her calf off Mauritius",
+    "creator": "Gabriel Barathieu",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale_(cropped).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "indonesia",
     "kind": "card",
     "path": "/media/cards/indonesia-country-facts.jpg",
@@ -6705,6 +6756,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "kuwait",
+    "kind": "photo",
+    "path": "/media/photos/kuwait-abbas-mirza-husain-mosque-in-kuwait-city.webp",
+    "path_small": "/media/photos/kuwait-abbas-mirza-husain-mosque-in-kuwait-city-500.webp",
+    "width": 960,
+    "height": 735,
+    "alt": "Mosque with a blue tiled dome and tall minaret in Kuwait City, Kuwait",
+    "caption": "Abbas Mirza Husain Mosque in Kuwait City",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mezquita_Abbas_Mirza_Husain,_ciudad_de_Kuwait,_Kuwait,_2024-08-12,_DD_56.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "kyrgyzstan",
@@ -8560,6 +8628,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "netherlands",
+    "kind": "photo",
+    "path": "/media/photos/netherlands-rotterdam-skyline-on-the-nieuwe-maas.webp",
+    "path_small": "/media/photos/netherlands-rotterdam-skyline-on-the-nieuwe-maas-500.webp",
+    "width": 960,
+    "height": 852,
+    "alt": "High-rise towers of Rotterdam reflected in the Nieuwe Maas river at dusk, Netherlands",
+    "caption": "Rotterdam skyline on the Nieuwe Maas",
+    "creator": "Denkrahm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nieuwe_Maas_-_Rotterdam_-_March_2026.jpg",
+    "license_id": "cc-by-4.0",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "new-caledonia",
     "kind": "card",
     "path": "/media/cards/new-caledonia-country-facts.jpg",
@@ -9229,6 +9314,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "pacific-ocean",
+    "kind": "photo",
+    "path": "/media/photos/pacific-ocean-the-hawaiian-islands-in-the-pacific-seen-from-the-internatio.webp",
+    "path_small": "/media/photos/pacific-ocean-the-hawaiian-islands-in-the-pacific-seen-from-the-internatio-500.webp",
+    "width": 960,
+    "height": 639,
+    "alt": "Astronaut photo of the Hawaiian Islands in the blue Pacific Ocean, with clouds and the curve of the Earth",
+    "caption": "The Hawaiian Islands in the Pacific, seen from the International Space Station",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ISS-38_Hawaiian_Island_chain.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "pakistan",
     "kind": "card",
     "path": "/media/cards/pakistan-country-facts.jpg",
@@ -9430,6 +9532,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "papua-new-guinea",
+    "kind": "photo",
+    "path": "/media/photos/papua-new-guinea-clown-anemonefish-on-a-reef.webp",
+    "path_small": "/media/photos/papua-new-guinea-clown-anemonefish-on-a-reef-500.webp",
+    "width": 960,
+    "height": 654,
+    "alt": "Two orange and white clown anemonefish among anemone tentacles on a coral reef, Papua New Guinea",
+    "caption": "Clown anemonefish on a reef",
+    "creator": "Nick Hobgood",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "paracel-islands",
@@ -9824,6 +9943,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "puerto-rico",
+    "kind": "photo",
+    "path": "/media/photos/puerto-rico-castillo-san-felipe-del-morro-in-old-san-juan.webp",
+    "path_small": "/media/photos/puerto-rico-castillo-san-felipe-del-morro-in-old-san-juan-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "Stone walls and a sentry box of Castillo San Felipe del Morro overlooking the sea, San Juan, Puerto Rico",
+    "caption": "Castillo San Felipe del Morro in Old San Juan",
+    "creator": "Godot13",
+    "source_url": "https://commons.wikimedia.org/wiki/File:USA-2016-Puerto_Rico-San_Juan-Castillo_San_Felipe_del_Morro_10.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "qatar",
