@@ -15,21 +15,20 @@ const SOURCE = 'wikidata-leaders';
 // Pages with their own official officeholder source.
 const SKIP = new Set(['united-states']);
 
-const QUERY = `
+// One query per role, limited to our ISO codes, so the public endpoint
+// answers well inside its 60-second limit.
+const query = (prop, officeProp, role, codes) => `
 SELECT ?iso3 ?country ?role ?person ?personLabel ?start ?officeLabel ?dissolved WHERE {
+  VALUES ?iso3 { ${codes.map((c) => `"${c}"`).join(' ')} }
   ?country wdt:P298 ?iso3 .
-  OPTIONAL { ?country wdt:P576 ?dissolved }
-  {
-    ?country p:P35 ?st . ?st ps:P35 ?person . BIND("hos" AS ?role)
-    OPTIONAL { ?country wdt:P1906 ?office }
-  } UNION {
-    ?country p:P6 ?st . ?st ps:P6 ?person . BIND("hog" AS ?role)
-    OPTIONAL { ?country wdt:P1313 ?office }
-  }
-  ?st wikibase:rank ?rank .
+  ?country p:${prop} ?st .
+  ?st ps:${prop} ?person ; wikibase:rank ?rank .
   FILTER(?rank != wikibase:DeprecatedRank)
   FILTER NOT EXISTS { ?st pq:P582 ?end }
   OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?country wdt:P576 ?dissolved }
+  OPTIONAL { ?country wdt:${officeProp} ?office }
+  BIND("${role}" AS ?role)
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }`;
 
@@ -87,9 +86,15 @@ export function leaderRows(bindings) {
 }
 
 async function main() {
-  const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(QUERY)}`;
-  const body = await getJson(url, { headers: { accept: 'application/sparql-results+json' } });
-  const rows = leaderRows(body.results.bindings);
+  const codes = [...entityByIso3.keys()];
+  const bindings = [];
+  for (const [prop, officeProp, role] of [['P35', 'P1906', 'hos'], ['P6', 'P1313', 'hog']]) {
+    const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query(prop, officeProp, role, codes))}`;
+    const body = await getJson(url, { headers: { accept: 'application/sparql-results+json' } });
+    console.log(`${prop}: ${body.results.bindings.length} statements`);
+    bindings.push(...body.results.bindings);
+  }
+  const rows = leaderRows(bindings);
   // Leaders are a snapshot: keep the old row (and its date) when nobody changed.
   const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key });
   writeJson(`datasets/${SOURCE}/source.json`, {
