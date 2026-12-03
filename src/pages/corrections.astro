@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { webPage, POLICY_DATE } from '../lib/seo.js';
+const description = 'How to report a wrong or outdated fact on the Diplomatica Factbook, how we check it, and how corrections are recorded.';
+const jsonld = [webPage('WebPage', '/corrections/', 'Corrections policy', description)];
+---
+<Base title="Corrections policy" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Corrections policy</h1>
+    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="lede">We want every fact to be right and traceable. If you see a mistake, please tell us, and we will fix it openly.</p>
+
+    <h2 id="report">How to report a mistake</h2>
+    <p>Email <Email subject="Correction" /> with:</p>
+    <ul>
+      <li>the link to the fact (each fact has its own link: click its name on a country page);</li>
+      <li>what you think is wrong; and</li>
+      <li>a source we can check, ideally an official statistics office, government or international organization.</li>
+    </ul>
+
+    <h2 id="what-counts">What we correct</h2>
+    <ul>
+      <li><strong>Our errors</strong>: a value copied, parsed, labeled or linked wrongly, or a calculation of ours that is off. We fix these as soon as we confirm them.</li>
+      <li><strong>Outdated values</strong>: a source has published a newer figure. We add the newer figure as a new record, with its own period and source.</li>
+      <li><strong>Source errors</strong>: the source itself is wrong. We keep the source's figure, because that is what it published, but add a better source if one exists, or a note.</li>
+      <li><strong>Changes of leader</strong>: we publish them once a news or official report confirms them. See <a href="/methodology/#leaders">how leaders are checked</a>.</li>
+    </ul>
+    <p>We don't change figures because they are disputed politically. Where reputable sources disagree, we show the source we used and its period, and may add the other.</p>
+
+    <h2 id="how">How corrections are recorded</h2>
+    <p>Data is never silently overwritten. A corrected or updated value is stored as a new record with its source and the date we retrieved it, and the page shows the date it last changed. Earlier values stay in our records. Corrections to our own text, like a wrong name or broken link, are fixed in place.</p>
+
+    <h2 id="ai">If an AI tool quoted the error</h2>
+    <p>Once we fix a fact, the page, its Markdown copy and the API all change together, and the page's update date moves, so search engines and AI tools pick up the fix on their next visit.</p>
+  </div>
+</Base>

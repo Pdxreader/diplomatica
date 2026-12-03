@@ -1,0 +1,8 @@
+---
+// The public contact address as a mailto link, with an optional subject line.
+// When CONTACT_EMAIL is empty, says an address is coming soon.
+import { CONTACT_EMAIL } from '../lib/seo.js';
+const { subject } = Astro.props;
+const href = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}` : null;
+---
+{href ? <a href={href}>{CONTACT_EMAIL}</a> : <span>our contact address (coming soon)</span>}

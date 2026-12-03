@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { webPage } from '../lib/seo.js';
+const description = 'How to reach the Diplomatica Factbook: corrections, data and API questions, licensing, privacy requests and press.';
+const jsonld = [webPage('ContactPage', '/contact/', 'Contact Diplomatica', description)];
+---
+<Base title="Contact" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Contact</h1>
+    <p class="lede">Email us at <Email />. We read every message. Putting one of the subjects below in your subject line helps it reach the right place.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">About</th><th scope="col">What helps us</th><th scope="col">Email</th></tr></thead>
+        <tbody>
+          <tr><td>A wrong or outdated fact</td><td>The page link, what is wrong, and a source we can check. See the <a href="/corrections/">corrections policy</a>.</td><td><Email subject="Correction" /></td></tr>
+          <tr><td>Data and API questions</td><td>The endpoint or field key, and what you expected to see.</td><td><Email subject="API" /></td></tr>
+          <tr><td>Licensing and commercial use</td><td>What you want to use and how. Read <a href="/terms/#reuse">reusing our data</a> first: most facts are free to reuse already.</td><td><Email subject="Licensing" /></td></tr>
+          <tr><td>Images</td><td>The image link. If you are the author of a photo and want it credited differently or removed, say so.</td><td><Email subject="Image" /></td></tr>
+          <tr><td>Privacy requests</td><td>What you are asking for. See the <a href="/privacy/">privacy policy</a>.</td><td><Email subject="Privacy" /></td></tr>
+          <tr><td>Accessibility problems</td><td>The page, what you were trying to do, and the browser or assistive technology you use.</td><td><Email subject="Accessibility" /></td></tr>
+          <tr><td>Press and partnerships</td><td>Who you are and your deadline, if any.</td><td><Email subject="Press" /></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Please don't send sensitive personal information. We can't give legal, financial, travel or immigration advice about a country, and we can't pass messages to any government.</p>
+  </div>
+</Base>

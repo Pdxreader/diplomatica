@@ -1,0 +1,69 @@
+---
+// TEMPLATE FOR LEGAL REVIEW. Have a lawyer check it, and add the operator's
+// legal name, governing law and dispute terms, before relying on it.
+// See docs/legal-pages.md for the open questions.
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { webPage, POLICY_DATE } from '../lib/seo.js';
+const description = 'Terms for using the Diplomatica Factbook website and free API: reusing and citing our data, image licenses, fair use of the API, and disclaimers.';
+const jsonld = [webPage('WebPage', '/terms/', 'Terms of use', description)];
+---
+<Base title="Terms of use" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Terms of use</h1>
+    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="lede">These terms cover your use of diplomatica.io, its pages, files and free API (together, "the service"), run by Diplomatica ("we"). By using the service you agree to them. If you don't agree, please don't use it.</p>
+
+    <h2 id="reuse">Reusing our data</h2>
+    <p>Most of what we publish is free to reuse. What you may do with a fact depends on the license of its source, which every fact shows on the page and in the API (<code>license.id</code>). The licenses are listed on <a href="/sources/#licenses">Sources and licenses</a>.</p>
+    <ul>
+      <li><strong>Public domain and CC0</strong> (the CIA World Factbook's final edition, U.S. government statistics, our derived values): use them for any purpose, including commercially, without asking.</li>
+      <li><strong>CC BY</strong> (for example World Bank and UN data): use them for any purpose if you credit the original publisher as the license requires. The <code>cite</code> string in the API does this for you.</li>
+      <li><strong>Marked "review" for commercial use</strong> (for example some third-party World Bank series, Wikidata-based leader names, facts restated from news reports): fine to read, quote and cite. Check the original publisher's terms before you reuse them commercially in bulk.</li>
+    </ul>
+    <p>When you use our data, please cite the Diplomatica Factbook and link to the fact's page, so readers can check it. For example: <em>"Diplomatica Factbook, France, Population (2025), from [source]. https://diplomatica.io/country/france/#people.population"</em>. Each fact's <code>cite</code> field gives a ready-made citation.</p>
+    <p>Our own text, page design, logo and the selection and arrangement of the site are ours. You may quote short passages with a link. Please don't copy whole pages or mirror the site, and don't present our data as if it were your own original research.</p>
+
+    <h2 id="images">Images</h2>
+    <ul>
+      <li><strong>Locator maps</strong> and share cards are made by Diplomatica and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit "Diplomatica, from Natural Earth" and link to the country page.</li>
+      <li><strong>Flags</strong> come from the flag-icons project under the MIT License. Keep its copyright notice if you reuse them.</li>
+      <li><strong>Photos</strong> belong to their authors and are used under the license shown in each caption. Reuse them under that license, crediting the author, not under these terms. See <a href="/image-credits/">image credits</a>.</li>
+    </ul>
+
+    <h2 id="api">Using the API</h2>
+    <ul>
+      <li>The API is free and needs no key. You may use it in apps, websites, research and AI tools, including commercial ones, subject to the data licenses above.</li>
+      <li>Please be reasonable: cache responses, and don't send more than a few requests a second or download the whole site repeatedly. For bulk data, ask us.</li>
+      <li>We may limit or block traffic that harms the service or other users.</li>
+      <li>Field keys and the <code>/v1/</code> paths are meant to stay stable. If we have to change one, we keep the old key working as an alias where we can. Anything else may change without notice.</li>
+      <li>We don't promise any level of uptime for the free API. Paid plans, when they launch, will have their own terms.</li>
+    </ul>
+
+    <h2 id="acceptable-use">Acceptable use</h2>
+    <p>Don't use the service to break the law, to attack or overload it, to get around limits we set, or to suggest that we, or any source we cite, endorse you or your product. Crawlers, search engines and AI agents are welcome; <a href="/robots.txt">robots.txt</a> and <a href="/llms.txt">llms.txt</a> say how to use the site.</p>
+
+    <h2 id="accuracy">Accuracy and no warranty</h2>
+    <p>We work hard to publish accurate figures and to show where each one comes from, but sources make mistakes, figures go out of date, and many values are estimates. The service is provided <strong>"as is" and "as available"</strong>, without warranties of any kind, express or implied, including accuracy, completeness, fitness for a particular purpose and non-infringement.</p>
+    <p>The service is general reference information. It is not legal, financial, investment, travel, immigration or safety advice, and it is not an official publication of any government. Check an official source before you rely on a figure for an important decision. Borders and names on our maps and pages follow common reference sources and do not imply any position on disputed territory or political status.</p>
+    <p>If you find an error, please tell us; see the <a href="/corrections/">corrections policy</a>.</p>
+
+    <h2 id="liability">Limitation of liability</h2>
+    <p>To the fullest extent the law allows, Diplomatica will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data, arising from your use of, or inability to use, the service. Because the service is free, our total liability for any claim is limited to US$100. Some places don't allow these limits, so they may not apply to you.</p>
+
+    <h2 id="links">Links to other sites</h2>
+    <p>We link to the sources we cite and to other sites. We don't control them and aren't responsible for their content or practices.</p>
+
+    <h2 id="trademarks">Names and trademarks</h2>
+    <p>"Diplomatica" and "Diplomatica Factbook" are names we use for this service. "The World Factbook" is a publication of the U.S. Central Intelligence Agency; we are not affiliated with or endorsed by the CIA. Other names belong to their owners.</p>
+
+    <h2 id="copyright">Copyright complaints</h2>
+    <p>If you believe something on the site infringes your copyright, for example a photo, email <Email subject="Copyright" /> with the page link, the work, and your contact details. We will review it promptly and remove material where appropriate.</p>
+
+    <h2 id="changes">Changes to these terms</h2>
+    <p>We may update these terms. We will change the date at the top when we do, and the new terms apply from then on. If you keep using the service after that, you accept them.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about these terms: <Email subject="Terms" />.</p>
+  </div>
+</Base>
