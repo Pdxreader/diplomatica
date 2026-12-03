@@ -20,6 +20,11 @@ const once = (fn) => { let v; let done = false; return () => (done ? v : ((done 
 export const getEntities = once(() => readJson('data/entities.json'));
 export const getLicenses = once(() => new Map(readJson('data/licenses.json').map((l) => [l.id, l])));
 
+// Country images (flag, locator map) from data/media.json, built by scripts/media/build-media.mjs.
+// Each row carries its creator, source and license, like a fact.
+const getMediaRows = once(() => (fs.existsSync(path.join(ROOT, 'data/media.json')) ? readJson('data/media.json') : []));
+export const getMedia = (entityId) => Object.fromEntries(getMediaRows().filter((m) => m.entity_id === entityId).map((m) => [m.kind, m]));
+
 const getDatasetDirs = once(() => fs.readdirSync(path.join(ROOT, 'datasets'), { withFileTypes: true })
   .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, 'datasets', d.name, 'source.json')))
   .map((d) => d.name));

@@ -43,5 +43,13 @@
     "commercial": "review",
     "attribution_template": "{entity}, {label} ({period}). {publisher}, via Diplomatica Factbook. CC0.",
     "note": "Wikidata releases its data under CC0, so reuse is allowed, but entries are edited by volunteers rather than a government. Shown on the site with that label; kept out of paid bulk files until spot-checked."
+  },
+  {
+    "id": "mit",
+    "name": "MIT License",
+    "url": "https://opensource.org/license/mit",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. MIT License.",
+    "note": "Used for flag artwork from the flag-icons project. Reuse is allowed, including commercially, if the copyright and license notice are kept."
   }
 ]

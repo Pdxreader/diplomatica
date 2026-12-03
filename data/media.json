@@ -1,0 +1,27 @@
+[
+  {
+    "entity_id": "united-states",
+    "kind": "flag",
+    "path": "/media/flags/united-states.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United States",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/us.svg",
+    "license_id": "mit",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "united-states",
+    "kind": "locator_map",
+    "path": "/media/maps/united-states.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "Map of the United States and its neighbors, with Washington, D.C. marked. A small world map shows where it is.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  }
+]
