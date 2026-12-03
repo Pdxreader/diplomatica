@@ -102,4 +102,6 @@ test('UN WPP rows: quoted CSV, thousands to people, no year after last year, pro
   assert.equal(pop.license_id, 'cc-by-3.0-igo');
   assert.ok(rows.get('anguilla').find((r) => r.field_key === 'people.median_age'));
   assert.ok(!rows.has('world'));
+  const onlyAge = rowsFor(recs, 2024, { skip: new Set(['anguilla']) }).get('anguilla');
+  assert.deepEqual([...new Set(onlyAge.map((r) => r.field_key))], ['people.median_age']);
 });

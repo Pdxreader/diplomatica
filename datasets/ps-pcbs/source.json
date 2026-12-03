@@ -1,0 +1,11 @@
+{
+  "id": "ps-pcbs",
+  "publisher": "Palestinian Central Bureau of Statistics (PCBS)",
+  "dataset": "Population estimates",
+  "url": "https://www.pcbs.gov.ps/",
+  "license_id": "pcbs-terms",
+  "cadence": "annual brief each December; refreshed by hand",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "PCBS"
+}
