@@ -115,5 +115,12 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 4.0.",
     "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
+  },
+  {
+    "id": "cc-by-3.0-igo",
+    "name": "Creative Commons Attribution 3.0 IGO",
+    "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. CC BY 3.0 IGO."
   }
 ]

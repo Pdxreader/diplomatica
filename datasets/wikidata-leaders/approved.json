@@ -432,5 +432,54 @@
     "start": "2026-03-09",
     "checked": "2026-12-03",
     "evidence": "https://portugal.gov.pt/en/gc25/communication/news/prime-minister-wishes-antonio-jose-seguro-greatest-success-at-the-start-of-his-presidential-term"
+  },
+  {
+    "entity_id": "iran",
+    "role": "hog",
+    "person": "Q5933752",
+    "name": "Masoud Pezeshkian",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "holy-see",
+    "role": "hog",
+    "person": "Q109385659",
+    "name": "Raffaella Petrini",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "the-gambia",
+    "role": "hog",
+    "person": "Q27917049",
+    "name": "Adama Barrow",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "zimbabwe",
+    "role": "hog",
+    "person": "Q510523",
+    "name": "Emmerson Mnangagwa",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "role": "hog",
+    "person": "Q65743450",
+    "name": "Milakulo Tukumuli",
+    "start": "2026-07-31",
+    "checked": "2026-12-03",
+    "evidence": "https://pina.com.fj/2026/08/03/kingmaker-candidate-elected-new-president-of-new-caledonias-government/"
+  },
+  {
+    "entity_id": "montserrat",
+    "role": "hog",
+    "person": "Q1862326",
+    "name": "Reuben Meade",
+    "checked": "2026-12-03",
+    "evidence": "https://www.gov.ms/government/ministries/office-of-the-premier/4/"
   }
 ]
