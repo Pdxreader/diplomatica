@@ -27,5 +27,21 @@
     "commercial": "review",
     "attribution_template": "{entity}, {label} ({period}). Reported by {publisher}, via Diplomatica Factbook.",
     "note": "Facts restated in our own words from a news report. Facts are not protected by copyright in the US, but the source is not a government work, so these rows stay out of paid bulk files until reviewed."
+  },
+  {
+    "id": "wdi-third-party",
+    "name": "World Bank data compiled by a third party (terms under review)",
+    "url": "https://datacatalog.worldbank.org/public-licenses",
+    "commercial": "review",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook.",
+    "note": "The World Bank publishes WDI under CC BY 4.0, but some series are compiled by other organizations (IMF, ITU, SIPRI, UN IGME) whose own terms limit commercial reuse. Shown free on the site; kept out of paid bulk files until each publisher's terms are cleared."
+  },
+  {
+    "id": "cc0-community",
+    "name": "CC0 1.0, community-edited (Wikidata)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": "review",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, via Diplomatica Factbook. CC0.",
+    "note": "Wikidata releases its data under CC0, so reuse is allowed, but entries are edited by volunteers rather than a government. Shown on the site with that label; kept out of paid bulk files until spot-checked."
   }
 ]
