@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "cote-divoire",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of the Ivory Coast (head of state)",
+     "text": "Alassane Ouattara, since 4 December 2010"
+    },
+    {
+     "label": "Prime Minister of Ivory Coast (head of government)",
+     "text": "Robert Beugré Mambé, since 16 October 2023"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1008"
+ }
+]

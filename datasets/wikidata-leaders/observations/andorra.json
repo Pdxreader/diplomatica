@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "andorra",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Episcopal Co-Prince (head of state)",
+     "text": "Josep-Lluís Serrano Pentinat, since 1 January 2025"
+    },
+    {
+     "label": "Prime Minister of Andorra (head of government)",
+     "text": "Xavier Espot Zamora, since 16 May 2019"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q228"
+ }
+]

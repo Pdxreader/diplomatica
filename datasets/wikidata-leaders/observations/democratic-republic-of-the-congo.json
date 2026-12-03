@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of the Democratic Republic of the Congo (head of state)",
+     "text": "Félix Tshisekedi, since 24 January 2019"
+    },
+    {
+     "label": "Prime Minister of the Democratic Republic of the Congo (head of government)",
+     "text": "Ilunga Ilunkamba Sylvestre, since 7 September 2019"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q974"
+ }
+]

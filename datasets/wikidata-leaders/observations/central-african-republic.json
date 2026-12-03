@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "central-african-republic",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of the Central African Republic (head of state)",
+     "text": "Faustin-Archange Touadéra, since 30 March 2016"
+    },
+    {
+     "label": "Prime Minister of the Central African Republic (head of government)",
+     "text": "Félix Moloua, since 7 February 2022"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q929"
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "mali",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Mali (head of state)",
+     "text": "Assimi Goïta, since 24 May 2021"
+    },
+    {
+     "label": "Prime Minister of Mali (head of government)",
+     "text": "Abdoulaye Maïga, since 21 August 2022"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q912"
+ }
+]

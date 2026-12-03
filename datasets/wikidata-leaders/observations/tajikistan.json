@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "tajikistan",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "president of Tajikistan (head of state)",
+     "text": "Emomali Rahmon"
+    },
+    {
+     "label": "Prime Minister of Tajikistan (head of government)",
+     "text": "Kokhir Rasulzoda, since 23 November 2013"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q863"
+ }
+]

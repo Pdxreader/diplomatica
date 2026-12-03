@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "iran",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Iran (head of state)",
+     "text": "Mojtaba Khamenei, since 8 March 2026"
+    },
+    {
+     "label": "President of Iran (head of government)",
+     "text": "Masoud Pezeshkian, since 28 July 2024"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q794"
+ }
+]

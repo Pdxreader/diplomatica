@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "jamaica",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Governor-General of Jamaica (head of state)",
+     "text": "Charles III, since 8 September 2022"
+    },
+    {
+     "label": "Prime Minister of Jamaica (head of government)",
+     "text": "Andrew Holness"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q766"
+ }
+]

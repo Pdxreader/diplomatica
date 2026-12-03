@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "yemen",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Yemen (head of state)",
+     "text": "Rashad al-Alimi, since 7 April 2022"
+    },
+    {
+     "label": "Prime Minister of Yemen (head of government)",
+     "text": "Salem Saleh bin Braik, since 3 May 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q805"
+ }
+]

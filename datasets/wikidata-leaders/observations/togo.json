@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "togo",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Togo (head of state)",
+     "text": "Jean-Lucien Savi de Tové, since 3 May 2025"
+    },
+    {
+     "label": "President of the Council of Ministers of Togo (head of government)",
+     "text": "Faure Essozimna Gnassingbé, since 3 May 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q945"
+ }
+]

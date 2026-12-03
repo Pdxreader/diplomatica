@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "rwanda",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Rwanda (head of state)",
+     "text": "Paul Kagame, since 24 March 2000"
+    },
+    {
+     "label": "Prime Minister of Rwanda (head of government)",
+     "text": "Justin Nsengiyumva, since 25 July 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1037"
+ }
+]

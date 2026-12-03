@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "nepal",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Nepal (head of state)",
+     "text": "Ram Chandra Poudel, since 1 January 2023"
+    },
+    {
+     "label": "Prime Minister of Nepal (head of government)",
+     "text": "Pushpa Kamal Dahal, since 26 December 2022"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q837"
+ }
+]

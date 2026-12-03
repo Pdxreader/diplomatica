@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "liechtenstein",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Prince of Lichtenstein (head of state)",
+     "text": "Hans-Adam II, Prince of Liechtenstein, since 13 November 1989"
+    },
+    {
+     "label": "Prime Minister of Liechtenstein (head of government)",
+     "text": "Brigitte Haas, since 10 April 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q347"
+ }
+]

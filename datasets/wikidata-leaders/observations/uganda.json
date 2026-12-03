@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "uganda",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Uganda (head of state)",
+     "text": "Yoweri Museveni, since 29 January 1986"
+    },
+    {
+     "label": "Prime Minister of Uganda (head of government)",
+     "text": "Nabbanja Robinah, since 1 June 2021"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1036"
+ }
+]

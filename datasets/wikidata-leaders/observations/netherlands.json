@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "netherlands",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "King of the Netherlands (head of state)",
+     "text": "William Alexander of the Netherlands, since 30 April 2013"
+    },
+    {
+     "label": "Prime Minister of the Netherlands (head of government)",
+     "text": "Rob Jetten, since 23 February 2026"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q29999"
+ }
+]

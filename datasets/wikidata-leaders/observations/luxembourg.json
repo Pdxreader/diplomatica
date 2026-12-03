@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "luxembourg",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Grand Duke of Luxembourg (head of state)",
+     "text": "Guillaume V, Grand Duke of Luxembourg, since 3 October 2025"
+    },
+    {
+     "label": "Prime Minister of Luxembourg (head of government)",
+     "text": "Luc Frieden, since 17 November 2023"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. Check an official government site before relying on it.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q32"
+ }
+]
