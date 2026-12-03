@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { licenseId } from '../scripts/refresh/commons-photos.mjs';
+import { licenseId } from '../scripts/media/commons-photos.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const licenses = new Set(read('data/licenses.json').map((l) => l.id));

@@ -20,7 +20,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { getJson, entities, entityByIso3, writeJson, TODAY, ROOT } from './lib.mjs';
+import { getJson, entities, entityByIso3, writeJson, TODAY, ROOT } from '../refresh/lib.mjs';
 
 const UA = { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' };
 const DIR = path.join(ROOT, 'data/photos');
