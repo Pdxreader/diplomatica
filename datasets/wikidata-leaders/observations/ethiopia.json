@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "ethiopia",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Ethiopia (head of state)",
+     "text": "Taye Atske Selassie, since 7 October 2024"
+    },
+    {
+     "label": "Prime Minister of Ethiopia (head of government)",
+     "text": "Abiy Ahmed, since 2 April 2018"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q115"
+ }
+]

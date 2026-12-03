@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "romania",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Romania (head of state)",
+     "text": "Nicușor Dan, since 26 May 2025"
+    },
+    {
+     "label": "Prime Minister of Romania (head of government)",
+     "text": "Luca Niculescu, since 21 October 2026"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q218"
+ }
+]

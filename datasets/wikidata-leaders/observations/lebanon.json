@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "lebanon",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Lebanon (head of state)",
+     "text": "Joseph Aoun, since 9 January 2025"
+    },
+    {
+     "label": "Prime Minister of Lebanon (head of government)",
+     "text": "Nawaf Salam, since 8 February 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q822"
+ }
+]

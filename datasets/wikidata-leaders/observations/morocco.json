@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "morocco",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "King of Morocco (head of state)",
+     "text": "Mohammed VI of Morocco, since 23 July 1999"
+    },
+    {
+     "label": "Prime Minister of Morocco (head of government)",
+     "text": "Fatima Ezzahra El Mansouri, since 29 September 2026"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1028"
+ }
+]

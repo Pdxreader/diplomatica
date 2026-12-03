@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "india",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of India (head of state)",
+     "text": "Droupadi Murmu, since 25 July 2022"
+    },
+    {
+     "label": "Prime Minister of India (head of government)",
+     "text": "Narendra Modi, since 26 May 2014"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q668"
+ }
+]

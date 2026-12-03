@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "lesotho",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "King of Lesotho (head of state)",
+     "text": "Letsie III of Lesotho, since 15 January 1996"
+    },
+    {
+     "label": "Prime Minister of Lesotho (head of government)",
+     "text": "Sam Matekane, since 28 October 2022"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1013"
+ }
+]

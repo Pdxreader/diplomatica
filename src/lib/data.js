@@ -222,6 +222,7 @@ export function formatNum(obs, f) {
   if (unit === 'people') return formatNumber(n, 0);
   if (unit === 'percent of GDP') return `${formatNumber(n)}% of GDP`;
   if (unit === 'percent' || unit === 'percent of population') return `${formatNumber(n)}%`;
+  if (unit === 'index') return formatNumber(n);
   if (unit === 'sq km') return `${formatNumber(n, 0)} sq km`;
   if (unit === 'bbl/day') return n >= 1e6 ? `${formatNumber(n / 1e6, 2)} million bbl/day` : `${formatNumber(n, 0)} bbl/day`;
   if (unit === 'Btu' || unit === 'metric tonnes') return n >= 1e6 ? `${formatNumber(n / 1e6, 1)} million ${unit}` : `${formatNumber(n)} ${unit}`;

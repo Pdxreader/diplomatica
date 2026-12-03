@@ -1,0 +1,25 @@
+[
+ {
+  "entity_id": "virgin-islands",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Governor of the United States Virgin Islands (head of government)",
+     "text": "Albert Bryan Jr., since 7 January 2019"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q11703"
+ }
+]
