@@ -18,8 +18,12 @@ for (const e of entities) {
   const rows = JSON.parse(fs.readFileSync(path.join(obsDir, `${e.id}.json`), 'utf8'));
   const get = (k) => rows.find((r) => r.field_key === k);
   // Freshest population: the World Bank's when it is as new as the Factbook's.
-  const wbFile = path.join(ROOT, 'datasets/wb-wdi/observations', `${e.id}.json`);
-  const wbPop = fs.existsSync(wbFile) ? JSON.parse(fs.readFileSync(wbFile, 'utf8')).filter((r) => r.field_key === 'people.population').sort((a, b) => b.period.localeCompare(a.period))[0] : null;
+  // (World Bank first, then UN WPP for places the World Bank skips.)
+  const latestPop = (dir) => {
+    const f = path.join(ROOT, 'datasets', dir, 'observations', `${e.id}.json`);
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).filter((r) => r.field_key === 'people.population').sort((a, b) => b.period.localeCompare(a.period))[0] ?? null : null;
+  };
+  const wbPop = latestPop('wb-wdi') ?? latestPop('un-wpp');
   const fbPop = get('people.population');
   const pop = wbPop && (!fbPop || wbPop.period >= String(fbPop.period)) ? wbPop : fbPop;
   const area = get('geography.area');
@@ -37,7 +41,7 @@ for (const e of entities) {
       license_id: 'cc0-1.0',
       method: 'derived',
       note: pop === wbPop
-        ? `Population (World Bank WDI, ${pop.period}) divided by total area (land and water, CIA World Factbook final edition).`
+        ? `Population (${pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}) divided by total area (land and water, CIA World Factbook final edition).`
         : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
       retrieved_at: RETRIEVED,
     });

@@ -141,11 +141,18 @@ shown free on the site but never ends up in files we sell.
 - `wb-wdi/`: World Bank World Development Indicators for every country (25 indicators, latest three
   years), built by `npm run refresh:wb`. CC BY 4.0, except series the World Bank republishes from
   IMF, ITU, SIPRI and UN IGME, which carry `wdi-third-party` (shown on the site, kept out of paid files).
+- `un-wpp/`: UN World Population Prospects (CC BY 3.0 IGO), built by `npm run refresh:wpp`. Median age
+  for every place, and population, growth, life expectancy, birth, death, fertility and infant
+  mortality for places the World Bank skips (Taiwan, the Holy See and most territories).
+- `tw-dgbas/`, `ps-pcbs/`: hand-entered releases from Taiwan's statistics office (DGBAS, Open
+  Government Data License) and the Palestinian Central Bureau of Statistics (attribution terms), each
+  row naming its release and URL. Refresh by adding a row for the new period.
 - `wikidata-leaders/`: current heads of state and government from Wikidata, built by
   `npm run refresh:leaders`. License `cc0-community`. Wikidata has stale and vandalised entries, so a
   leader is published only when the Factbook's final edition names the same person in the same role,
   or when the change is listed in `approved.json` with the news or official page it was checked
-  against. Everything else is listed in `review.json` and that page keeps the Factbook text. To
+  against. Where Wikidata is wrong, `corrections.json` names the checked officeholder; a correction
+  applies only while Wikidata still shows the person it replaced. Everything else is listed in `review.json` and that page keeps the Factbook text. To
   approve a change, add it to `approved.json` and run `npm run refresh:leaders -- --offline`.
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.
