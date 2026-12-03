@@ -67,6 +67,14 @@ async function imageInfo(titles, width) {
   return out;
 }
 
+// Files in Commons' reviewed "Quality images of X" and "Featured pictures of X"
+// categories; a category that doesn't exist just returns nothing.
+async function categoryFiles(cat, limit = 6) {
+  const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers'
+    + `&cmtype=file&cmlimit=${limit}&cmsort=timestamp&cmdir=desc&cmtitle=` + encodeURIComponent('Category:' + cat);
+  return ((await getJson(url, { headers: UA })).query?.categorymembers ?? []).map((m) => m.title);
+}
+
 async function download(url, file) {
   for (let i = 0; i < 4; i++) {
     const res = await fetch(url, { headers: UA });
@@ -123,7 +131,7 @@ SELECT ?country ?from ?label ?img WHERE {
   const byEntity = new Map();
   const add = (id, title, from) => {
     const list = byEntity.get(id) ?? [];
-    if (list.length < 10 && !list.some((c) => c.file === title)) list.push({ file: title, from });
+    if (list.length < (from.startsWith('commons') ? 16 : 10) && !list.some((c) => c.file === title)) list.push({ file: title, from });
     byEntity.set(id, list);
   };
   const order = { country: 0, capital: 1, 'world heritage site': 2, 'national park': 3 };
@@ -131,6 +139,16 @@ SELECT ?country ?from ?label ?img WHERE {
   for (const b of rows) {
     const id = idOfQid.get(b.country.value.split('/').pop());
     if (id) add(id, fileTitle(b.img.value), b.label?.value ? `${b.from.value}: ${b.label.value}` : b.from.value);
+  }
+  // Places with few Wikidata photos (or whose sites are filed under another state,
+  // like the Kingdom of the Netherlands) also get Commons' reviewed pictures.
+  for (const id of targets) {
+    const name = entities.find((e) => e.id === id).name;
+    for (const kind of ['Quality images', 'Featured pictures']) {
+      for (const cat of [`${kind} of ${name}`, `${kind} of the ${name}`]) {
+        for (const t of await categoryFiles(cat)) add(id, t, `commons: ${cat}`);
+      }
+    }
   }
   const titles = [...new Set([...byEntity.values()].flat().map((c) => c.file))];
   const info = await imageInfo(titles, 330);
