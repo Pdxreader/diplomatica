@@ -69,7 +69,17 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 
 /* Footer */
 .site-footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-3); font-size: .9rem; }
-.site-footer .cols { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+.site-footer .footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 24px 32px; }
+.site-footer h2 { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0 0 6px; }
+.site-footer .footer-legal { margin: 28px 0 0; font-size: .85rem; }
+@media (max-width: 760px) { .site-footer .footer-grid { grid-template-columns: 1fr 1fr; } .site-footer .footer-brand { grid-column: 1 / -1; } }
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 10; padding: 8px 14px; background: var(--ink); color: var(--bg, #fff); border-radius: 4px; text-decoration: none; }
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
+.updated { color: var(--ink-3); font-size: .92rem; }
+.prose table { font-size: .95rem; }
 .site-footer a { color: var(--ink-2); }
 
 /* Generic */

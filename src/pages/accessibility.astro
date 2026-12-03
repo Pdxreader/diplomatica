@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { webPage, POLICY_DATE } from '../lib/seo.js';
+const description = 'Accessibility of the Diplomatica Factbook: our WCAG 2.2 AA goal, what works today, known limitations, and how to report a barrier.';
+const jsonld = [webPage('WebPage', '/accessibility/', 'Accessibility statement', description)];
+---
+<Base title="Accessibility" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Accessibility statement</h1>
+    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="lede">Country facts should be easy for everyone to read. We aim to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a> at level AA.</p>
+
+    <h2 id="what-works">What we do</h2>
+    <ul>
+      <li>Pages are plain HTML with real headings, lists and tables, so screen readers can move by heading and table cell. Country pages are organized as questions with short answers.</li>
+      <li>Every flag, map and photo has a text alternative, and the facts a map shows (location, area, borders) are also written out next to it.</li>
+      <li>Everything works with a keyboard, focus is always visible, and a "Skip to content" link starts each page.</li>
+      <li>Text is real text, not images. Pages follow your browser's text size and switch to a dark theme when your system uses one.</li>
+      <li>The site uses no autoplaying media, pop-ups or cookie banners.</li>
+      <li>Every page is also available as Markdown and JSON, which work well with screen readers, text-to-speech and other tools.</li>
+    </ul>
+
+    <h2 id="limitations">Known limitations</h2>
+    <ul>
+      <li>Some tables, such as rankings and comparisons, are wide and scroll sideways on small screens.</li>
+      <li>Many facts come word for word from the CIA <em>World Factbook</em> and use its abbreviations, such as "est." and "sq km".</li>
+      <li>Photo captions and alternative text are written by us; the original descriptions on Wikimedia Commons may be in other languages.</li>
+      <li>Links to source websites lead to sites we don't control, which may be less accessible.</li>
+    </ul>
+
+    <h2 id="assessment">How we check</h2>
+    <p>We check pages ourselves with automated checks and by keyboard. The site has not yet been tested by an independent auditor or with every screen reader, so please tell us about anything that gets in your way.</p>
+
+    <h2 id="feedback">Tell us about a barrier</h2>
+    <p>If something is hard to use, email <Email subject="Accessibility" /> with the page, what you were trying to do, and the browser or assistive technology you use. We will try to give you the information in a form that works for you, and fix the problem.</p>
+  </div>
+</Base>
