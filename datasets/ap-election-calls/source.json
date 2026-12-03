@@ -1,0 +1,11 @@
+{
+  "id": "ap-election-calls",
+  "publisher": "Associated Press race calls, as reported by NPR",
+  "dataset": "2026 U.S. midterm election results",
+  "url": "https://www.npr.org/2026/11/03/g-s1-149526/2026-midterms-congress-balance-of-power",
+  "license_id": "facts-cited",
+  "priority": 40,
+  "cadence": "each election",
+  "last_checked": "2026-12-03",
+  "short_name": "AP via NPR"
+}

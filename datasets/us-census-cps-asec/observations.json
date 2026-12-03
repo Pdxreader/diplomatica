@@ -1,0 +1,79 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.median_household_income",
+    "value": {
+      "text": "$87,460 (2025)",
+      "items": [
+        {
+          "label": "change from 2024",
+          "text": "+2.6% in real terms (2024: $85,210); highest on record since 1967"
+        },
+        {
+          "label": "after taxes",
+          "text": "$76,060 (+3.1%)"
+        }
+      ]
+    },
+    "value_num": 87460,
+    "value_text": "$87,460 (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-09-15",
+    "source_id": "us-census-cps-asec",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Income, Poverty and Health Insurance Coverage in the United States: 2025, released 15 September 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/income-poverty-health-insurance-coverage.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.poverty_rate",
+    "value": {
+      "text": "10.2% (2025, official poverty measure)",
+      "items": [
+        {
+          "label": "people in poverty",
+          "text": "34.5 million"
+        },
+        {
+          "label": "Supplemental Poverty Measure",
+          "text": "13.1% (not statistically different from 2024)"
+        }
+      ]
+    },
+    "value_num": 10.2,
+    "value_text": "10.2% (2025, official poverty measure)",
+    "unit": "percent",
+    "period": "2025",
+    "as_of": "2026-09-15",
+    "source_id": "us-census-cps-asec",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Official poverty rate fell 0.5 percentage points from 2024.",
+    "retrieved_at": "2026-12-03",
+    "release": "Income, Poverty and Health Insurance Coverage in the United States: 2025, released 15 September 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/income-poverty-health-insurance-coverage.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.uninsured_rate",
+    "value": {
+      "text": "7.9% (26.7 million people uninsured for all of 2025)"
+    },
+    "value_num": 7.9,
+    "value_text": "7.9% (26.7 million people uninsured for all of 2025)",
+    "unit": "percent",
+    "period": "2025",
+    "as_of": "2026-09-15",
+    "source_id": "us-census-cps-asec",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Income, Poverty and Health Insurance Coverage in the United States: 2025, released 15 September 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/income-poverty-health-insurance-coverage.html"
+  }
+]

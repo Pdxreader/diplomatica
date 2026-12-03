@@ -1,0 +1,15 @@
+[
+  {
+    "key": "energy.electricity_generation_mix",
+    "category": "energy",
+    "label": "Electricity generation by source",
+    "description": "Share of utility-scale electricity generated from each source.",
+    "unit": null,
+    "value_type": "text",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 121.5
+  }
+]

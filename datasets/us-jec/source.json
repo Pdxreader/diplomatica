@@ -1,0 +1,11 @@
+{
+  "id": "us-jec",
+  "publisher": "U.S. Congress, Joint Economic Committee",
+  "dataset": "Monthly Debt Update (from Treasury Debt to the Penny)",
+  "url": "https://www.jec.senate.gov/public/vendor/_accounts/JEC-R/debt/Monthly%20Debt%20Update.html",
+  "cadence": "monthly",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "Joint Economic Committee"
+}

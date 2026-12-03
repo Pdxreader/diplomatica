@@ -1,0 +1,15 @@
+[
+  {
+    "key": "economy.labor_force_participation",
+    "category": "economy",
+    "label": "Labor force participation rate",
+    "description": "Share of the civilian population (16 and over in the US) that is working or looking for work.",
+    "unit": "percent",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 102.7
+  }
+]

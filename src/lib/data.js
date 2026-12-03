@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CATEGORIES } from '../../scripts/lib/fields.mjs';
+import { valueList } from './display.js';
 
 const ROOT = process.cwd();
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -144,10 +145,12 @@ export function plainValue(v) {
   if (typeof v !== 'object') return v;
   const strip = (s) => s?.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
   const conv = (n) => {
-    if (!n.items && !n.note) return strip(n.text) ?? null;
+    if (Array.isArray(n.list) && !n.text && !n.items && !n.note) return n.list.map(strip);
+    if (!n.items && !n.note && !n.list) return strip(n.text) ?? null;
     const o = {};
     if (n.text) o.text = strip(n.text);
     if (n.items) for (const it of n.items) o[it.label] = conv(it);
+    if (Array.isArray(n.list)) o.list = n.list.map(strip);
     if (n.note) o.note = strip(n.note);
     return o;
   };
@@ -157,7 +160,8 @@ export function plainValue(v) {
 export function cite(e, f, obs) {
   const src = getSources().get(obs.source_id);
   const period = obs.period ? ` (${obs.period})` : '';
-  return `Diplomatica Factbook, ${e.name}, ${f?.label || obs.field_key}${period}, from ${src?.publisher ?? obs.source_id}, ${src?.dataset ?? ''}, retrieved ${obs.retrieved_at}. ${pageUrl(e, obs.field_key)}`.replace(/, ,/g, ',');
+  const from = obs.release ? `${src?.publisher ?? obs.source_id}, ${obs.release}` : `${src?.publisher ?? obs.source_id}, ${src?.dataset ?? ''}`;
+  return `Diplomatica Factbook, ${e.name}, ${f?.label || obs.field_key}${period}, from ${from}, retrieved ${obs.retrieved_at}. ${pageUrl(e, obs.field_key)}`.replace(/, ,/g, ',');
 }
 
 // One fact in the API shape from the spec.
@@ -165,6 +169,7 @@ export function fact(e, obs) {
   const f = getField(obs.field_key);
   const src = getSources().get(obs.source_id);
   const lic = getLicenses().get(obs.license_id);
+  const list = valueList(obs.field_key, obs.value);
   return {
     entity: e.id,
     field: obs.field_key,
@@ -173,11 +178,15 @@ export function fact(e, obs) {
     value_num: obs.value_num ?? null,
     unit: obs.unit ?? f?.unit ?? null,
     period: obs.period ?? null,
+    ...(list ? { list } : {}),
     as_of: obs.as_of ?? null,
+    retrieved_at: obs.retrieved_at ?? null,
     method: obs.method ?? null,
     note: obs.note ?? null,
-    source: src ? { id: src.id, name: `${src.publisher}, ${src.dataset}`, url: src.url } : { id: obs.source_id },
-    license: lic ? { id: lic.id, commercial: lic.commercial } : { id: obs.license_id },
+    source: src
+      ? { id: src.id, name: `${src.publisher}, ${src.dataset}`, url: src.url, ...(obs.release ? { release: obs.release } : {}), ...(obs.url ? { release_url: obs.url } : {}) }
+      : { id: obs.source_id },
+    license: lic ? { id: lic.id, name: lic.name, url: lic.url, commercial: lic.commercial } : { id: obs.license_id },
     cite: cite(e, f, obs),
     url: pageUrl(e, obs.field_key),
   };
@@ -196,10 +205,11 @@ export function entitySummary(e) {
 
 export function formatUsd(n) {
   const a = Math.abs(n);
-  if (a >= 1e12) return `$${(n / 1e12).toFixed(2)} trillion`;
-  if (a >= 1e9) return `$${(n / 1e9).toFixed(1)} billion`;
-  if (a >= 1e6) return `$${(n / 1e6).toFixed(1)} million`;
-  return `$${Math.round(n).toLocaleString('en-US')}`;
+  const sign = n < 0 ? '-' : '';
+  if (a >= 1e12) return `${sign}$${(a / 1e12).toFixed(2)} trillion`;
+  if (a >= 1e9) return `${sign}$${(a / 1e9).toFixed(1)} billion`;
+  if (a >= 1e6) return `${sign}$${(a / 1e6).toFixed(1)} million`;
+  return `${sign}$${Math.round(a).toLocaleString('en-US')}`;
 }
 export const formatNumber = (n, digits = 2) => (n == null ? '' : n.toLocaleString('en-US', { maximumFractionDigits: digits }));
 
@@ -210,8 +220,10 @@ export function formatNum(obs, f) {
   const unit = obs.unit ?? f?.unit;
   if (unit === 'USD') return formatUsd(n);
   if (unit === 'people') return formatNumber(n, 0);
-  if (unit === 'percent' || unit === 'percent of GDP' || unit === 'percent of population') return `${formatNumber(n)}%`;
+  if (unit === 'percent of GDP') return `${formatNumber(n)}% of GDP`;
+  if (unit === 'percent' || unit === 'percent of population') return `${formatNumber(n)}%`;
   if (unit === 'sq km') return `${formatNumber(n, 0)} sq km`;
+  if (unit === 'bbl/day') return n >= 1e6 ? `${formatNumber(n / 1e6, 2)} million bbl/day` : `${formatNumber(n, 0)} bbl/day`;
   if (unit === 'Btu' || unit === 'metric tonnes') return n >= 1e6 ? `${formatNumber(n / 1e6, 1)} million ${unit}` : `${formatNumber(n)} ${unit}`;
   return `${formatNumber(n)}${unit ? ` ${unit}` : ''}`;
 }
@@ -221,16 +233,66 @@ export function flagEmoji(iso2) {
   return String.fromCodePoint(...[...iso2.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 }
 
+// The headline tiles on a country page, in order. Each tile shows the first key
+// in its list that has a value, so countries with fresher sources show those
+// (nominal GDP from a national statistics office) and the rest fall back to the
+// Factbook (GDP at PPP). Twelve tiles fill rows of 2, 3, 4 or 6 evenly.
 export const KEY_FACTS = [
-  { key: 'people.population', label: 'Population' },
-  { key: 'geography.area', label: 'Area' },
-  { key: 'government.capital', label: 'Capital', text: (e) => e.capital },
-  { key: 'economy.gdp_ppp', label: 'GDP (PPP)' },
-  { key: 'economy.gdp_per_capita_ppp', label: 'GDP per person (PPP)' },
-  { key: 'people.life_expectancy', label: 'Life expectancy' },
-  { key: 'people.median_age', label: 'Median age' },
-  { key: 'derived.population_density', label: 'Population density' },
+  { keys: ['people.population'], label: 'Population' },
+  { keys: ['government.capital'], label: 'Capital', text: (e) => e.capital },
+  { keys: ['geography.area'], label: 'Area' },
+  { keys: ['economy.gdp_nominal', 'economy.gdp_ppp'], label: 'GDP' },
+  { keys: ['economy.gdp_per_capita_nominal', 'economy.gdp_per_capita_ppp'], label: 'GDP per person' },
+  { keys: ['economy.gdp_growth_real'], label: 'Real GDP growth' },
+  { keys: ['economy.inflation_cpi'], label: 'Inflation' },
+  { keys: ['economy.unemployment_rate'], label: 'Unemployment' },
+  { keys: ['people.life_expectancy'], label: 'Life expectancy' },
+  { keys: ['people.median_age'], label: 'Median age' },
+  { keys: ['economy.currency', 'economy.exchange_rates'], label: 'Currency', noPeriod: true, text: (e, obs) => currencyText(obs) },
+  { keys: ['derived.population_density'], label: 'Population density' },
 ];
+
+// Currency name from the curated field, or the Factbook's "euros (EUR) per US dollar" line.
+function currencyText(obs) {
+  if (!obs?.value) return null;
+  if (obs.field_key === 'economy.currency') return obs.value.text ?? null;
+  const t = obs.value.items?.find((i) => /^currency$/i.test(i.label))?.text ?? '';
+  const m = t.replace(/<[^>]+>/g, '').match(/^(.{2,60}?) per US dollar/);
+  return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : null;
+}
+
+// Country names that read with "the" in a sentence ("the United States").
+const THE_NAMES = /^(United States|United Kingdom|United Arab Emirates|Netherlands|Philippines|Maldives|Comoros|Seychelles|Central African Republic|Dominican Republic|Democratic Republic|Republic of|Holy See|Gaza Strip|West Bank|European Union|World)|Islands$/;
+export const nameIn = (e) => (/^The /.test(e.name) ? e.name.replace(/^The /, 'the ') : THE_NAMES.test(e.name) ? `the ${e.name}` : e.name);
+export const NameIn = (e) => { const n = nameIn(e); return n.charAt(0).toUpperCase() + n.slice(1); };
+export const possessive = (s) => (s.endsWith('s') ? `${s}'` : `${s}'s`);
+
+// Numbered references for a page: one per distinct source and release, in the
+// order facts first cite them. Each fact links to its reference by number.
+export function references(obsList) {
+  const sources = getSources();
+  const licenses = getLicenses();
+  const refs = [];
+  const index = new Map();
+  for (const o of obsList) {
+    const id = `${o.source_id}|${o.url ?? ''}|${o.release ?? ''}`;
+    if (index.has(id)) continue;
+    const s = sources.get(o.source_id);
+    const ref = {
+      n: refs.length + 1,
+      id,
+      source: s,
+      license: licenses.get(o.license_id),
+      title: (o.release ?? s?.dataset ?? o.source_id).replace(/,\s*released \d{1,2} \w+ \d{4}$/, ''),
+      url: o.url ?? s?.url,
+      as_of: o.as_of,
+      retrieved_at: o.retrieved_at,
+    };
+    refs.push(ref);
+    index.set(id, ref);
+  }
+  return { refs, of: (o) => index.get(`${o.source_id}|${o.url ?? ''}|${o.release ?? ''}`) };
+}
 
 export const KIND_LABEL = {
   sovereign: 'Country', dependency: 'Dependency', disputed: 'Disputed territory',

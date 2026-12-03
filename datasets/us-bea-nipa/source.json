@@ -1,0 +1,11 @@
+{
+  "id": "us-bea-nipa",
+  "publisher": "U.S. Bureau of Economic Analysis",
+  "dataset": "National Income and Product Accounts (GDP)",
+  "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+  "cadence": "quarterly (advance, second and third estimates each quarter)",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "BEA"
+}

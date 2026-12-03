@@ -1,24 +1,40 @@
 // Each country as Markdown, for AI agents and LLM tools that prefer text to HTML.
-import { getEntities, getEntity, getField, getSources, currentValues, plainValue, formatNum, pageUrl, CATEGORIES, KIND_LABEL, SITE } from '../../lib/data.js';
+// Same structure as the HTML page: summary, latest figures, quick answers, every
+// field by category (lists as lists, prose as paragraphs), then numbered sources.
+import { getEntities, getEntity, getField, getSources, currentValues, formatNum, pageUrl, references, nameIn, CATEGORIES, KIND_LABEL, SITE } from '../../lib/data.js';
 import { quickAnswers } from '../../lib/answers.js';
+import { valueBlocks } from '../../lib/display.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
 }
 
-function lines(v, depth = 0) {
-  if (v == null) return [];
-  const paras = (t) => String(t).split(/\n+/).map((x) => x.trim()).filter(Boolean);
-  if (typeof v !== 'object') return depth ? [paras(v).join(' ')] : paras(v);
+const FACTBOOK = 'cia-factbook-final';
+const md = (html) => String(html ?? '')
+  .replace(/<br\s*\/?>/g, ' ')
+  .replace(/<\/?strong>/g, '**').replace(/<\/?em>/g, '_')
+  .replace(/<[^>]+>/g, '')
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/\*\*\s*\*\*/g, '').replace(/\s+/g, ' ').trim();
+
+// Display blocks to Markdown lines, indented for nesting.
+function blockLines(blocks, depth = 0) {
+  const pad = '  '.repeat(depth);
   const out = [];
-  if (v.text) out.push(...(depth ? [paras(v.text).join(' ')] : paras(v.text)));
-  for (const [k, x] of Object.entries(v)) {
-    if (k === 'text' || k === 'note') continue;
-    const sub = lines(x, depth + 1);
-    if (sub.length === 1) out.push(`${'  '.repeat(depth)}- ${k}: ${sub[0]}`);
-    else if (sub.length) out.push(`${'  '.repeat(depth)}- ${k}:`, ...sub.map((s) => (s.trimStart().startsWith('-') ? `  ${s}` : `${'  '.repeat(depth + 1)}- ${s}`)));
+  for (const b of blocks) {
+    if (b.type === 'p') out.push(depth ? `${pad}${md(b.html)}` : md(b.html), ...(depth ? [] : ['']));
+    else if (b.type === 'ul') out.push(...b.items.map((i) => `${pad}- ${md(i)}`), ...(depth ? [] : ['']));
+    else if (b.type === 'ol') out.push(...b.items.map((i, n) => `${pad}${n + 1}. ${md(i)}`), ...(depth ? [] : ['']));
+    else if (b.type === 'shares') out.push(...b.items.map((i) => `${pad}- ${md(i.label)}: ${i.shown}${i.extra ? ` ${md(i.extra)}` : ''}`), ...(depth ? [] : ['']));
+    else if (b.type === 'dl') {
+      for (const it of b.items) {
+        const sub = blockLines(it.blocks, depth + 1).filter((l) => l.trim());
+        if (sub.length === 1 && !/^\s*(-|\d+\.)\s/.test(sub[0])) out.push(`${pad}- ${it.label}: ${sub[0].trim()}`);
+        else out.push(`${pad}- ${it.label}:`, ...sub.map((l) => (/^\s*(-|\d+\.)\s/.test(l) ? `  ${l}` : `${pad}  - ${l.trim()}`)));
+      }
+      if (!depth) out.push('');
+    } else if (b.type === 'note') out.push(depth ? `${pad}- ${md(b.html)}` : `> ${md(b.html)}`, ...(depth ? [] : ['']));
   }
-  if (v.note) out.push(`${'  '.repeat(depth)}- note: ${v.note.replace(/\n+/g, ' ')}`);
   return out;
 }
 
@@ -26,32 +42,45 @@ export function GET({ params }) {
   const e = getEntity(params.id);
   const values = currentValues(e.id);
   const sources = getSources();
-  const md = [];
-  md.push(`# ${e.name}`, '');
-  md.push(`${KIND_LABEL[e.kind]}${e.region ? ` in ${e.region}` : ''}.${e.iso3 ? ` ISO codes ${e.iso2} / ${e.iso3}.` : ''} Source page: ${pageUrl(e)} · JSON: ${SITE}/v1/entities/${e.id}.json`, '');
-  md.push('From the Diplomatica Factbook. Every figure lists the year it describes and its source. Cite the page URL with the field anchor, for example ' + pageUrl(e, 'people.population') + '.', '');
+  const rows = CATEGORIES.flatMap((c) => [...values.values()].map((o) => ({ o, f: getField(o.field_key) })).filter((r) => r.f?.category === c.id)
+    .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6)));
+  const { refs, of: refOf } = references(rows.map((r) => r.o));
+  const out = [];
+  out.push(`# ${e.name}`, '');
+  out.push(`${KIND_LABEL[e.kind]}${e.region ? ` in ${e.region}` : ''}.${e.iso3 ? ` ISO codes ${e.iso2} / ${e.iso3}.` : ''} Source page: ${pageUrl(e)} · JSON: ${SITE}/v1/entities/${e.id}.json`, '');
+  out.push(`From the Diplomatica Factbook. Every figure lists the period it describes and a numbered source (see "Sources" at the end). Cite the page URL with the field anchor, for example ${pageUrl(e, 'people.population')}.`, '');
+
+  const fresh = rows.filter(({ o }) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null);
+  if (fresh.length) {
+    out.push('## Latest official figures', '', '| Indicator | Value | Period | Source |', '| --- | --- | --- | --- |');
+    for (const { o, f } of fresh) out.push(`| ${f.label} | ${formatNum(o, f)} | ${o.period ?? ''} | ${sources.get(o.source_id)?.short_name ?? sources.get(o.source_id)?.publisher} [${refOf(o).n}] |`);
+    out.push('');
+  }
+
   const answers = quickAnswers(e);
   if (answers.length) {
-    md.push('## In brief', '');
-    for (const a of answers) md.push(`- **${a.q}** ${a.a}`);
-    md.push('');
+    out.push(`## ${nameIn(e).charAt(0).toUpperCase() + nameIn(e).slice(1)} in brief`, '');
+    for (const a of answers) out.push(`- **${a.q}** ${a.a}`);
+    out.push('');
   }
   for (const c of CATEGORIES) {
-    const rows = [...values.values()].map((o) => ({ o, f: getField(o.field_key) })).filter((r) => r.f?.category === c.id)
-      .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6));
-    if (!rows.length) continue;
-    md.push(`## ${c.title}`, '');
-    for (const { o, f } of rows) {
-      const v = typeof o.value === 'object' && o.value ? plainValue(o.value) : formatNum(o, f);
-      const ls = lines(v);
+    const cr = rows.filter((r) => r.f.category === c.id);
+    if (!cr.length) continue;
+    out.push(`## ${c.title}`, '');
+    for (const { o, f } of cr) {
+      const blocks = typeof o.value === 'object' && o.value ? valueBlocks(f.key, o.value) : [{ type: 'p', html: formatNum(o, f) || String(o.value ?? '') }];
       const src = sources.get(o.source_id);
-      const meta = [o.period && `period ${o.period}`, src && `source: ${src.publisher}`].filter(Boolean).join('; ');
-      md.push(`### ${f.label}`, '');
-      // Paragraphs are separated by blank lines; list items stay together.
-      md.push(...(ls.length ? ls.flatMap((l, i) => (i && !l.startsWith('-') && !ls[i - 1].startsWith('-') ? ['', l] : [l])) : ['(no value)']));
-      if (o.note) md.push(`- note: ${o.note}`);
-      md.push(`- _${meta}${meta ? '; ' : ''}key \`${f.key}\`; ${pageUrl(e, f.key)}_`, '');
+      const meta = [o.period && `period ${o.period}`, o.method && o.method !== 'reported' && o.method !== 'factbook_final' && o.method, src && `source [${refOf(o).n}] ${src.short_name ?? src.publisher}`].filter(Boolean).join('; ');
+      out.push(`### ${f.label}`, '');
+      out.push(...blockLines(blocks));
+      if (o.note) out.push(`> ${o.note}`, '');
+      out.push(`_${meta}${meta ? '; ' : ''}key \`${f.key}\`; ${pageUrl(e, f.key)}_`, '');
     }
   }
-  return new Response(md.join('\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+  out.push('## Sources', '');
+  for (const r of refs) {
+    out.push(`${r.n}. ${r.source?.publisher ?? r.id}. ${r.title}.${r.url ? ` ${r.url}` : ''}${r.as_of ? ` Released ${r.as_of}.` : ''}${r.retrieved_at ? ` Checked ${r.retrieved_at}.` : ''}${r.license ? ` License: ${r.license.name}.` : ''}`);
+  }
+  out.push('');
+  return new Response(out.join('\n').replace(/\n{3,}/g, '\n\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 }

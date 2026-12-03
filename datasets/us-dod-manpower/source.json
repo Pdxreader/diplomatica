@@ -1,0 +1,11 @@
+{
+  "id": "us-dod-manpower",
+  "publisher": "U.S. Department of Defense (Department of War)",
+  "dataset": "Defense Manpower Profile Report",
+  "url": "https://prhome.war.gov/Portals/52/Documents/OED/FY2026%20Annual%20Defense%20Manpower%20Profile%20Report.pdf",
+  "cadence": "annual",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "Defense Department"
+}

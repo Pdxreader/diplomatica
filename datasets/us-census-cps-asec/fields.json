@@ -1,0 +1,28 @@
+[
+  {
+    "key": "economy.median_household_income",
+    "category": "economy",
+    "label": "Median household income",
+    "description": "Median money income of households, before taxes.",
+    "unit": "USD",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "better",
+    "order": 102.5
+  },
+  {
+    "key": "people.uninsured_rate",
+    "category": "people",
+    "label": "People without health insurance",
+    "description": "Share of the population without health insurance for the entire calendar year.",
+    "unit": "percent",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse",
+    "order": 42.5
+  }
+]

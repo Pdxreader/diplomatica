@@ -1,0 +1,15 @@
+[
+  {
+    "key": "economy.public_debt_total",
+    "category": "economy",
+    "label": "Total public debt outstanding",
+    "description": "Gross federal debt: debt held by the public plus intragovernmental holdings.",
+    "unit": "USD",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse",
+    "order": 108.6
+  }
+]

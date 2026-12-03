@@ -1,0 +1,54 @@
+[
+  {
+    "key": "people.births",
+    "category": "people",
+    "label": "Births",
+    "description": "Registered live births in the year.",
+    "unit": "people",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 29.5
+  },
+  {
+    "key": "people.general_fertility_rate",
+    "category": "people",
+    "label": "General fertility rate",
+    "description": "Births per 1,000 women aged 15 to 44.",
+    "unit": "births per 1,000 women aged 15-44",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 39.5
+  },
+  {
+    "key": "people.death_rate_age_adjusted",
+    "category": "people",
+    "label": "Age-adjusted death rate",
+    "description": "Deaths per 100,000 people, standardized to a fixed age structure so years can be compared.",
+    "unit": "deaths per 100,000 people",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse",
+    "order": 30.5
+  },
+  {
+    "key": "people.leading_causes_of_death",
+    "category": "people",
+    "label": "Leading causes of death",
+    "description": "Causes of death ranked by number of deaths.",
+    "unit": null,
+    "value_type": "list",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 38.5
+  }
+]

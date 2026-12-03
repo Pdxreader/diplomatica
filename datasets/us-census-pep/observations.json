@@ -1,0 +1,105 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "people.population",
+    "value": {
+      "text": "341,784,857 (resident population, July 1, 2025)"
+    },
+    "value_num": 341784857,
+    "value_text": "341,784,857 (resident population, July 1, 2025)",
+    "unit": "people",
+    "period": "2025",
+    "as_of": "2026-01-27",
+    "source_id": "us-census-pep",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.population_growth",
+    "value": {
+      "text": "0.52% (July 1, 2024 to July 1, 2025)"
+    },
+    "value_num": 0.52,
+    "value_text": "0.52% (July 1, 2024 to July 1, 2025)",
+    "unit": "percent",
+    "period": "2025",
+    "as_of": "2026-01-27",
+    "source_id": "us-census-pep",
+    "license_id": "public-domain-us-gov",
+    "method": "derived",
+    "note": "Calculated from the July 1 estimates for 2024 (340,003,797) and 2025 (341,784,857). The Census Bureau rounds this to 0.5%.",
+    "retrieved_at": "2026-12-03",
+    "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.population_change",
+    "value": {
+      "items": [
+        {
+          "label": "total change",
+          "text": "+1,781,060 (July 1, 2024 to July 1, 2025)"
+        },
+        {
+          "label": "net international migration",
+          "text": "about 1.3 million (July 2024 to June 2025), down 53.8% from about 2.7 million a year earlier"
+        },
+        {
+          "label": "natural increase (births minus deaths)",
+          "text": "about 519,000"
+        }
+      ],
+      "note": "The Census Bureau projects net international migration of about 321,000 for the year to July 2026."
+    },
+    "value_num": 1781060,
+    "value_text": null,
+    "unit": "people",
+    "period": "2025",
+    "as_of": "2026-01-27",
+    "source_id": "us-census-pep",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.largest_subdivisions",
+    "value": {
+      "list": [
+        "California: 39,355,309",
+        "Texas: 31,709,821",
+        "Florida: 23,462,518",
+        "New York: 20,002,427",
+        "Pennsylvania: 13,059,432",
+        "Illinois: 12,719,141",
+        "Ohio: 11,900,510",
+        "Georgia: 11,302,748",
+        "North Carolina: 11,197,968",
+        "Michigan: 10,127,884"
+      ],
+      "ordered": true,
+      "note": "Fastest-growing state: South Carolina (+1.5%). Largest numeric gain: Texas (+391,243). Five states lost population: California, Hawaii, New Mexico, Vermont and West Virginia."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2025",
+    "as_of": "2026-01-27",
+    "source_id": "us-census-pep",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+    "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  }
+]

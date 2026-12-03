@@ -4,7 +4,7 @@
     "name": "Public domain (US government work)",
     "url": "https://www.usa.gov/government-copyright",
     "commercial": "yes",
-    "attribution_template": "{entity}, {label} ({period}). CIA World Factbook, final edition, via Diplomatica Factbook."
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Public domain (U.S. government work)."
   },
   {
     "id": "cc0-1.0",
@@ -19,5 +19,13 @@
     "url": "https://creativecommons.org/licenses/by/4.0/",
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. CC BY 4.0."
+  },
+  {
+    "id": "facts-cited",
+    "name": "Facts from a cited report (no text reproduced)",
+    "url": "https://diplomatica.io/sources/#facts-cited",
+    "commercial": "review",
+    "attribution_template": "{entity}, {label} ({period}). Reported by {publisher}, via Diplomatica Factbook.",
+    "note": "Facts restated in our own words from a news report. Facts are not protected by copyright in the US, but the source is not a government work, so these rows stay out of paid bulk files until reviewed."
   }
 ]

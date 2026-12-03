@@ -1,0 +1,15 @@
+[
+  {
+    "key": "government.recent_elections",
+    "category": "government",
+    "label": "Recent elections",
+    "description": "The most recent national elections and their outcome.",
+    "unit": null,
+    "value_type": "object",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 79.5
+  }
+]

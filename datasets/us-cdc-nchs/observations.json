@@ -1,0 +1,166 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "people.life_expectancy",
+    "value": {
+      "items": [
+        {
+          "label": "total population",
+          "text": "79.0 years (2024)"
+        },
+        {
+          "label": "male",
+          "text": "76.5 years"
+        },
+        {
+          "label": "female",
+          "text": "81.4 years"
+        }
+      ],
+      "note": "Up from 78.4 years in 2023, a record high."
+    },
+    "value_num": 79.0,
+    "value_text": null,
+    "unit": "years",
+    "period": "2024",
+    "as_of": "2026-01-29",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Mortality in the United States, 2024 (NCHS Data Brief No. 548), released 29 January 2026",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db548.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.infant_mortality",
+    "value": {
+      "text": "5.53 deaths per 1,000 live births (2024)"
+    },
+    "value_num": 5.53,
+    "value_text": "5.53 deaths per 1,000 live births (2024)",
+    "unit": "deaths per 1,000 live births",
+    "period": "2024",
+    "as_of": "2026-01-29",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "552.5 infant deaths per 100,000 live births; 20,050 infant deaths.",
+    "retrieved_at": "2026-12-03",
+    "release": "Mortality in the United States, 2024 (NCHS Data Brief No. 548), released 29 January 2026",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db548.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.death_rate_age_adjusted",
+    "value": {
+      "text": "689.2 per 100,000 (2025, provisional)",
+      "items": [
+        {
+          "label": "deaths",
+          "text": "about 3,094,593 (provisional)"
+        },
+        {
+          "label": "male",
+          "text": "811.1"
+        },
+        {
+          "label": "female",
+          "text": "582.9"
+        }
+      ],
+      "note": "A record low, down 4.6% from 722.1 in 2024."
+    },
+    "value_num": 689.2,
+    "value_text": "689.2 per 100,000 (2025, provisional)",
+    "unit": "deaths per 100,000 people",
+    "period": "2025",
+    "as_of": "2026-07-02",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "estimate",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Mortality in the United States: Provisional Data, 2025 (VSRR No. 44), July 2026",
+    "url": "https://www.cdc.gov/nchs/data/vsrr/vsrr044.pdf"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.leading_causes_of_death",
+    "value": {
+      "list": [
+        "Heart disease: 683,491 deaths (22.2%)",
+        "Cancer: 619,876 (20.2%)",
+        "Unintentional injuries: 197,449 (6.4%)",
+        "Stroke: 166,852 (5.4%)",
+        "Chronic lower respiratory diseases: 145,643 (4.7%)",
+        "Alzheimer disease: 116,022 (3.8%)",
+        "Diabetes: 94,445 (3.1%)",
+        "Kidney disease: 55,081 (1.8%)",
+        "Chronic liver disease and cirrhosis: 52,274 (1.7%)",
+        "Suicide: 48,824 (1.6%)"
+      ],
+      "ordered": true,
+      "note": "Final 2024 data. Provisional 2025 data keep heart disease, cancer and unintentional injuries as the top three."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2024",
+    "as_of": "2026-01-29",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Mortality in the United States, 2024 (NCHS Data Brief No. 548), released 29 January 2026",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db548.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.births",
+    "value": {
+      "text": "3,612,012 (2025)",
+      "note": "Down less than 1% from 3,628,934 in 2024."
+    },
+    "value_num": 3612012,
+    "value_text": "3,612,012 (2025)",
+    "unit": "people",
+    "period": "2025",
+    "as_of": "2026-10-21",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Births in the United States, 2025 (NCHS Data Brief No. 571), released 21 October 2026",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db571.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "people.general_fertility_rate",
+    "value": {
+      "text": "53.2 births per 1,000 women aged 15-44 (2025)",
+      "items": [
+        {
+          "label": "teen birth rate (15-19)",
+          "text": "11.7 per 1,000 (down 7%)"
+        }
+      ],
+      "note": "A record low, down 1% from 53.8 in 2024."
+    },
+    "value_num": 53.2,
+    "value_text": "53.2 births per 1,000 women aged 15-44 (2025)",
+    "unit": "births per 1,000 women aged 15-44",
+    "period": "2025",
+    "as_of": "2026-10-21",
+    "source_id": "us-cdc-nchs",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Births in the United States, 2025 (NCHS Data Brief No. 571), released 21 October 2026",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db571.htm"
+  }
+]
