@@ -1,0 +1,40 @@
+[
+  {
+    "entity_id": "west-bank",
+    "field_key": "people.population",
+    "value": {
+      "text": "about 3.43 million (end of 2025)"
+    },
+    "value_num": 3430000,
+    "value_text": "about 3.43 million (end of 2025)",
+    "unit": "people",
+    "period": "2025-12",
+    "as_of": "2025-12-31",
+    "source_id": "ps-pcbs",
+    "license_id": "pcbs-terms",
+    "method": "estimate",
+    "note": "PCBS estimate, rounded to the nearest 10,000 as published.",
+    "retrieved_at": "2026-12-03",
+    "release": "A brief on the status of the Palestinian people at the end of 2025, released 31 December 2025",
+    "url": "https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PalPeopleEnd2025E.pdf"
+  },
+  {
+    "entity_id": "gaza-strip",
+    "field_key": "people.population",
+    "value": {
+      "text": "about 2.13 million (end of 2025)"
+    },
+    "value_num": 2130000,
+    "value_text": "about 2.13 million (end of 2025)",
+    "unit": "people",
+    "period": "2025-12",
+    "as_of": "2025-12-31",
+    "source_id": "ps-pcbs",
+    "license_id": "pcbs-terms",
+    "method": "estimate",
+    "note": "PCBS estimate. PCBS reports a fall of about 254,000 people (10.6%) from its pre-war estimate, from deaths, displacement and living conditions; it does not publish the method.",
+    "retrieved_at": "2026-12-03",
+    "release": "A brief on the status of the Palestinian people at the end of 2025, released 31 December 2025",
+    "url": "https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PalPeopleEnd2025E.pdf"
+  }
+]

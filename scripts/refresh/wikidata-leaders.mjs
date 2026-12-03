@@ -83,7 +83,7 @@ export function pickCandidates(bindings) {
 }
 
 // Office labels are shown only when they read like a title (labels get vandalised too).
-const TITLE = /\b(president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|prince|co-prince|grand duke|pope|governor|chief minister|chief executive|captain regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
+const TITLE = /\b(co-presidents|president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|prince|co-prince|grand duke|pope|governor|chief minister|chief executive|captain regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
 const officeLabel = (c, role) => (c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? `${c.office.charAt(0).toUpperCase() + c.office.slice(1)} (${role})` : role.charAt(0).toUpperCase() + role.slice(1));
 
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -101,7 +101,24 @@ const namedIn = (name, text) => norm(name).split(/[\s\-.]+/).filter((p) => p.len
 // same person (still in office, now with a start date), or when a person checked
 // the change and listed it in approved.json. Everything else waits in review.json,
 // and that entity keeps showing the Factbook's executive-branch text.
-export function gate(candidates, approved, factbookText = factbookLeaders) {
+// corrections.json: where Wikidata is wrong or out of date, a person checked the
+// current officeholder against an official or news page. A correction applies only
+// while Wikidata still shows the person it replaced (`replaces`, or null when
+// Wikidata had nobody); once Wikidata changes, the role goes back to review.
+export function applyCorrections(candidates, corrections) {
+  const out = candidates.map((c) => ({ ...c }));
+  for (const k of corrections) {
+    const i = out.findIndex((c) => c.entity_id === k.entity_id && c.role === k.role);
+    const cur = i >= 0 ? out[i] : null;
+    if ((cur?.person ?? null) !== (k.replaces ?? null)) continue;
+    const fixed = { entity_id: k.entity_id, role: k.role, person: `checked:${k.name}`, name: k.name, office: k.office, start: k.start ?? null, country: cur?.country ?? k.country, via: 'checked', evidence: k.evidence };
+    if (i >= 0) out[i] = fixed; else out.push(fixed);
+  }
+  return out;
+}
+
+export function gate(rawCandidates, approved, factbookText = factbookLeaders, corrections = []) {
+  const candidates = applyCorrections(rawCandidates, corrections);
   const ok = new Map(approved.map((a) => [`${a.entity_id}|${a.role}|${a.person}`, a]));
   const byEntity = new Map();
   for (const c of candidates) {
@@ -113,7 +130,7 @@ export function gate(candidates, approved, factbookText = factbookLeaders) {
   for (const [entityId, cs] of byEntity) {
     const fb = factbookText(entityId);
     // Compared role by role, so a president who became prime minister still needs a check.
-    const status = (c) => (ok.has(`${entityId}|${c.role}|${c.person}`) ? 'approved' : fb[c.role] && namedIn(c.name, fb[c.role]) ? 'matches_factbook' : null);
+    const status = (c) => (c.via === 'checked' ? 'corrected' : ok.has(`${entityId}|${c.role}|${c.person}`) ? 'approved' : fb[c.role] && namedIn(c.name, fb[c.role]) ? 'matches_factbook' : null);
     const pending = cs.filter((c) => !status(c));
     if (pending.length) {
       review.push(...pending.map((c) => ({ ...c, reason: fb[c.role] ? 'differs from the Factbook final edition (Feb 2026)' : 'no Factbook leader to compare' })));
@@ -125,13 +142,16 @@ export function gate(candidates, approved, factbookText = factbookLeaders) {
     const hog = cs.find((c) => c.role === 'hog');
     const since = (c) => (c.start ? `, since ${longDate(c.start)}` : '');
     const items = [];
-    if (hos && hog && hos.person === hog.person) {
+    if (hos && hog && (hos.person === hog.person || hos.name === hog.name)) {
       items.push({ label: officeLabel(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
     } else {
       if (hos) items.push({ label: officeLabel(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
       if (hog) items.push({ label: officeLabel(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
     }
     const checked = cs.some((c) => status(c) === 'approved');
+    const fix = cs.find((c) => c.via === 'checked');
+    // Names we corrected come from the cited page, not Wikidata: label them as cited facts.
+    const fixNote = fix ? ` Wikidata was out of date for ${cs.filter((c) => c.via === 'checked').map((c) => c.name).join(' and ')}; that entry was checked against the linked page on ${longDate(TODAY)}.` : '';
     rows.set(entityId, [{
       entity_id: entityId,
       field_key: 'government.leaders',
@@ -141,14 +161,14 @@ export function gate(candidates, approved, factbookText = factbookLeaders) {
       period: TODAY.slice(0, 7),
       as_of: TODAY,
       source_id: SOURCE,
-      license_id: 'cc0-community',
+      license_id: fix ? 'facts-cited' : 'cc0-community',
       method: 'reported',
-      note: checked
+      note: (checked || fix
         ? 'From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.'
-        : 'From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).',
+        : 'From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).') + fixNote,
       retrieved_at: TODAY,
-      release: `Wikidata, heads of state and government, queried ${longDate(TODAY)}`,
-      url: `https://www.wikidata.org/wiki/${cs[0].country}`,
+      release: fix ? `Wikidata, heads of state and government, queried ${longDate(TODAY)}, with corrections checked by Diplomatica` : `Wikidata, heads of state and government, queried ${longDate(TODAY)}`,
+      url: fix ? fix.evidence : `https://www.wikidata.org/wiki/${cs[0].country}`,
     }]);
   }
   return { rows, review };
@@ -170,7 +190,7 @@ async function main() {
     }
     writeJson(`${DIR}/candidates.json`, pickCandidates(bindings));
   }
-  const { rows, review } = gate(readIf(`${DIR}/candidates.json`, []), readIf(`${DIR}/approved.json`, []));
+  const { rows, review } = gate(readIf(`${DIR}/candidates.json`, []), readIf(`${DIR}/approved.json`, []), factbookLeaders, readIf(`${DIR}/corrections.json`, []));
   writeJson(`${DIR}/review.json`, review);
   // Leaders are a snapshot: keep the old row (and its date) when nobody changed.
   const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key, preserve: ['period', 'as_of', 'retrieved_at', 'release'] });

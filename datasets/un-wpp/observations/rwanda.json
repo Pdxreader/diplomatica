@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "rwanda",
+  "field_key": "people.median_age",
+  "value": 19.9,
+  "value_num": 19.9,
+  "unit": "years",
+  "period": "2025",
+  "as_of": "2024-07-11",
+  "source_id": "un-wpp",
+  "license_id": "cc-by-3.0-igo",
+  "method": "estimate",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "retrieved_at": "2026-12-03",
+  "release": "World Population Prospects 2024, released 11 July 2024",
+  "url": "https://population.un.org/wpp/downloads"
+ },
+ {
+  "entity_id": "rwanda",
+  "field_key": "people.median_age",
+  "value": 19.7,
+  "value_num": 19.7,
+  "unit": "years",
+  "period": "2024",
+  "as_of": "2024-07-11",
+  "source_id": "un-wpp",
+  "license_id": "cc-by-3.0-igo",
+  "method": "estimate",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2024 (the revision's estimates run to 2023; later years are projected from them).",
+  "retrieved_at": "2026-12-03",
+  "release": "World Population Prospects 2024, released 11 July 2024",
+  "url": "https://population.un.org/wpp/downloads"
+ },
+ {
+  "entity_id": "rwanda",
+  "field_key": "people.median_age",
+  "value": 19.4,
+  "value_num": 19.4,
+  "unit": "years",
+  "period": "2023",
+  "as_of": "2024-07-11",
+  "source_id": "un-wpp",
+  "license_id": "cc-by-3.0-igo",
+  "method": "estimate",
+  "note": "UN World Population Prospects 2024 estimate.",
+  "retrieved_at": "2026-12-03",
+  "release": "World Population Prospects 2024, released 11 July 2024",
+  "url": "https://population.un.org/wpp/downloads"
+ }
+]
