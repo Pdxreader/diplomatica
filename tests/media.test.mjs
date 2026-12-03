@@ -15,6 +15,7 @@ test('media rows carry creator, source, license and alt text, and their files ex
     for (const k of ['kind', 'path', 'alt', 'creator', 'source_url', 'license_id']) assert.ok(m[k], `${m.entity_id} ${m.kind} missing ${k}`);
     assert.ok(licenses.has(m.license_id), `${m.entity_id} ${m.kind}: unknown license ${m.license_id}`);
     assert.ok(fs.existsSync(`public${m.path}`), `missing file public${m.path}`);
+    if (m.license_id.startsWith('cc-by')) assert.ok(!/^unknown/i.test(m.creator), `${m.entity_id} ${m.kind}: CC BY needs a named author`);
     if (m.path_small) assert.ok(fs.existsSync(`public${m.path_small}`), `missing file public${m.path_small}`);
   }
 });

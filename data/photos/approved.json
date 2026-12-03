@@ -46,7 +46,8 @@
     "caption": "Wallblake House in The Valley",
     "alt": "Wallblake House in The Valley, Anguilla",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Josveek Huligar"
   },
   "antarctica": {
     "file": "File:Antarctica 6400px from Blue Marble.jpg",
@@ -60,7 +61,8 @@
     "caption": "Downtown St. John's",
     "alt": "Downtown St. John's, Antigua and Barbuda",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Matt H. Wade"
   },
   "argentina": {
     "file": "File:Vista aérea de la Plaza del Congreso 10.jpg",
@@ -396,7 +398,8 @@
     "caption": "Joya de Cerén, a Maya village buried by a volcanic eruption",
     "alt": "Joya de Cerén, a Maya village buried by a volcanic eruption, El Salvador",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Mario Roberto Durán Ortiz"
   },
   "eritrea": {
     "file": "File:Fiat tagliero, 09.JPG",
@@ -423,13 +426,6 @@
     "file": "File:AddisView.jpg",
     "caption": "Addis Ababa from Sheger Park",
     "alt": "Addis Ababa from Sheger Park, Ethiopia",
-    "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
-  },
-  "falkland-islands": {
-    "file": "File:Aerial photo Port Stanley.jpg",
-    "caption": "Stanley from the air",
-    "alt": "Stanley from the air, Falkland Islands",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
@@ -550,7 +546,8 @@
     "caption": "Haiti from the International Space Station",
     "alt": "Haiti from the International Space Station",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "NASA Johnson Space Center"
   },
   "heard-island-and-mcdonald-islands": {
     "file": "File:Heard Island.jpg",
@@ -676,7 +673,8 @@
     "caption": "South Tarawa from the air",
     "alt": "South Tarawa from the air, Kiribati",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Government of Kiribati"
   },
   "kyrgyzstan": {
     "file": "File:Kichi Ak Suu Sanctuary, Issyk Kul Region, Kyrgyzstan 001.jpg",
@@ -760,7 +758,8 @@
     "caption": "Madagascar from space",
     "alt": "Madagascar from space",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "NASA Visible Earth"
   },
   "malawi": {
     "file": "File:Lilongwe Area 2.jpg",
@@ -1061,7 +1060,8 @@
     "caption": "Marigot",
     "alt": "Marigot, Saint Martin",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Darwinek"
   },
   "saint-vincent-and-the-grenadines": {
     "file": "File:St. Vincent, Karibik - Kingstown City - panoramio.jpg",
@@ -1355,7 +1355,8 @@
     "caption": "Temple of Literature, Hanoi",
     "alt": "Temple of Literature, Hanoi, Vietnam",
     "checked": "2026-12-03",
-    "by": "Claude (first pass from preview; awaiting Jed)"
+    "by": "Claude (first pass from preview; awaiting Jed)",
+    "creator": "Chuoibk"
   },
   "virgin-islands": {
     "file": "File:View of St. Thomas.jpg",

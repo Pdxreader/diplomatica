@@ -148,6 +148,9 @@ async function publish() {
     const m = meta(i);
     const lic = licenseId(m.license_code);
     if (!lic) { console.warn(`photo: ${id} license changed to ${m.license_name}; not published`); continue; }
+    const creator = a.creator ?? m.artist ?? m.credit;
+    // CC BY and CC BY-SA need a named author; set "creator" in approved.json if Commons lacks one.
+    if (!creator && lic.startsWith('cc-by')) { console.warn(`photo: ${id} has no author to credit; not published`); continue; }
     for (const [suffix, info] of [['', i], ['-500', s]]) {
       const name = `${id}${suffix}.jpg`;
       keepFiles.add(name);
@@ -157,7 +160,7 @@ async function publish() {
     manifest.push({
       entity_id: id, kind: 'photo', path: `/media/photos/${id}.jpg`, path_small: `/media/photos/${id}-500.jpg`,
       width: i.thumbwidth, height: i.thumbheight, alt: a.alt, caption: a.caption,
-      creator: m.artist ?? m.credit ?? 'Unknown', source_url: i.descriptionurl,
+      creator: creator ?? 'Unknown author', source_url: i.descriptionurl,
       license_id: lic, license_name: m.license_name, license_url: m.license_url,
       retrieved: TODAY, checked: a.checked,
     });
