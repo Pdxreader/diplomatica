@@ -232,17 +232,6 @@
   },
   {
     "entity_id": "nicaragua",
-    "role": "hog",
-    "person": "Q3034382",
-    "name": "Rosario Murillo",
-    "office": "Presidency of Nicaragua",
-    "start": "2025-02-18",
-    "country": "Q811",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "nicaragua",
     "role": "hos",
     "person": "Q3034382",
     "name": "Rosario Murillo",
