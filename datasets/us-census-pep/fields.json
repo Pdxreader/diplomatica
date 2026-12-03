@@ -1,0 +1,28 @@
+[
+  {
+    "key": "people.population_change",
+    "category": "people",
+    "label": "Annual population change",
+    "description": "Change in resident population over the year, with its main components.",
+    "unit": "people",
+    "value_type": "object",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 28.5
+  },
+  {
+    "key": "people.largest_subdivisions",
+    "category": "people",
+    "label": "Largest states or provinces by population",
+    "description": "First-level administrative divisions ranked by resident population.",
+    "unit": null,
+    "value_type": "list",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 34.5
+  }
+]

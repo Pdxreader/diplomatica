@@ -1,0 +1,28 @@
+[
+  {
+    "key": "government.leaders",
+    "category": "government",
+    "label": "Current leaders",
+    "description": "Heads of state and government and other top officeholders, with the date each took office.",
+    "unit": null,
+    "value_type": "object",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 74.5
+  },
+  {
+    "key": "government.legislature_seats",
+    "category": "government",
+    "label": "Seats by party",
+    "description": "Current party breakdown of the national legislature.",
+    "unit": null,
+    "value_type": "object",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 76.5
+  }
+]

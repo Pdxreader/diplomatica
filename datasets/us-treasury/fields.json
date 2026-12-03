@@ -1,0 +1,15 @@
+[
+  {
+    "key": "economy.currency",
+    "category": "economy",
+    "label": "Currency",
+    "description": "Official currency and its ISO 4217 code.",
+    "unit": null,
+    "value_type": "text",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 117.5
+  }
+]

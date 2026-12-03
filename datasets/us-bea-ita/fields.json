@@ -1,0 +1,28 @@
+[
+  {
+    "key": "economy.trade_balance",
+    "category": "economy",
+    "label": "Trade balance (goods and services)",
+    "description": "Exports minus imports of goods and services, balance of payments basis.",
+    "unit": "USD",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "better",
+    "order": 113.5
+  },
+  {
+    "key": "economy.trade_deficits_by_partner",
+    "category": "economy",
+    "label": "Largest goods trade deficits, by partner",
+    "description": "Partners with the largest goods trade deficits, Census basis.",
+    "unit": null,
+    "value_type": "list",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral",
+    "order": 114.5
+  }
+]

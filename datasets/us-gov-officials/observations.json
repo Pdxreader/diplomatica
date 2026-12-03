@@ -1,0 +1,72 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "government.leaders",
+    "value": {
+      "items": [
+        {
+          "label": "President (head of state and government)",
+          "text": "Donald J. Trump (Republican), since 20 January 2025"
+        },
+        {
+          "label": "Vice President",
+          "text": "JD Vance (Republican), since 20 January 2025"
+        },
+        {
+          "label": "Speaker of the House",
+          "text": "Mike Johnson (Republican, Louisiana), since 25 October 2023"
+        },
+        {
+          "label": "Senate Majority Leader",
+          "text": "John Thune (Republican, South Dakota), since 3 January 2025"
+        },
+        {
+          "label": "Chief Justice of the United States",
+          "text": "John G. Roberts Jr., since 29 September 2005"
+        }
+      ],
+      "note": "Congressional leaders change when the 120th Congress convenes on 3 January 2027, after Democrats won majorities in both chambers in the November 2026 elections."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026-12",
+    "as_of": "2026-12-03",
+    "source_id": "us-gov-officials",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Checked against whitehouse.gov, house.gov, senate.gov and supremecourt.gov, 3 December 2026",
+    "url": "https://www.whitehouse.gov/administration/"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "government.legislature_seats",
+    "value": {
+      "items": [
+        {
+          "label": "House of Representatives (119th Congress)",
+          "text": "218 Republicans, 214 Democrats, 1 independent, 2 vacant (435 seats)"
+        },
+        {
+          "label": "Senate (119th Congress)",
+          "text": "53 Republicans, 47 Democrats (including 2 independents who caucus with Democrats)"
+        }
+      ],
+      "note": "The 120th Congress, elected 3 November 2026, takes office 3 January 2027."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026-10",
+    "as_of": "2026-11-01",
+    "source_id": "us-gov-officials",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "House Press Gallery party breakdown (autumn 2026); Senate party division",
+    "url": "https://pressgallery.house.gov/member-data/party-breakdown"
+  }
+]

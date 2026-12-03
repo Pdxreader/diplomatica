@@ -1,0 +1,11 @@
+{
+  "id": "us-gov-officials",
+  "publisher": "U.S. government (White House, U.S. House of Representatives, U.S. Senate, Supreme Court)",
+  "dataset": "Official officeholder and membership pages",
+  "url": "https://pressgallery.house.gov/member-data/party-breakdown",
+  "cadence": "as offices change",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "Official U.S. government sites"
+}

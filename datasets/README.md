@@ -89,6 +89,32 @@ Instead of `entity_id` you can give `iso3` (e.g. `"FRA"`) or `gec` (the CIA code
 are stored but never shown as the current value, so a projection can't beat an actual.
 Give each period its own row: values for 2023, 2024 and 2025 are three rows.
 
+### Optional columns for fresh sources
+
+Rows from a specific release (a monthly jobs report, an annual data brief) should also say
+which release they came from, so pages and the API can cite it exactly:
+
+- `release`: the release's title and date, e.g. `"The Employment Situation, October 2026, released 6 November 2026"`.
+- `url`: the release page or table the value was read from (the source's `url` stays the dataset's home page).
+
+`source.json` may set `short_name` (e.g. `"BLS"`), used in tables and tiles where the full
+publisher name is too long.
+
+### Value shapes
+
+`value` is a number, or an object with any of:
+
+- `text`: the value as written (may hold `<strong>`, `<em>` and `<br>`).
+- `items`: labelled sub-values, `[{ "label": "male", "text": "76.5 years" }]`.
+- `list`: an array of strings for list-type values (leaders, largest states, causes of death);
+  set `"ordered": true` when the order is a ranking.
+- `note`: a note shown under the value.
+
+Long Factbook text that is really a list (parties, member organizations, natural resources)
+or a set of shares (religions, export partners) is split for display by the rules in
+`src/lib/display.js`; the stored text is not changed. Add a key there to give a new text
+field the same treatment.
+
 ## Licensing gate
 
 Every row needs a `license_id`. `npm run export:bulk` (the paid bulk files) refuses any row
@@ -98,5 +124,11 @@ shown free on the site but never ends up in files we sell.
 ## Current sources
 
 - `cia-factbook/`: the final CIA World Factbook edition, built by `npm run import:factbook`.
+- `us-*` (Census Bureau, BEA, BLS, CDC/NCHS, CBO, Joint Economic Committee, EIA, Defense
+  Department, Treasury, official officeholder pages): 2025 and 2026 releases for the United
+  States, the reference country page. All are US government works in the public domain. Each
+  row names its release and URL. To refresh one, add a row with the new period; older rows stay.
+- `ap-election-calls/`: election outcomes restated from Associated Press race calls (as reported
+  by NPR). License `facts-cited`: shown on the site, kept out of paid files until reviewed.
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.

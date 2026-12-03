@@ -1,0 +1,11 @@
+{
+  "id": "us-cbo",
+  "publisher": "Congressional Budget Office",
+  "dataset": "Monthly Budget Review",
+  "url": "https://www.cbo.gov/topics/budget/monthly-budget-review",
+  "cadence": "monthly",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "CBO"
+}

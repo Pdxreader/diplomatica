@@ -1,0 +1,11 @@
+{
+  "id": "us-bea-ita",
+  "publisher": "U.S. Bureau of Economic Analysis and U.S. Census Bureau",
+  "dataset": "U.S. International Trade in Goods and Services",
+  "url": "https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services",
+  "cadence": "monthly",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "BEA and Census Bureau"
+}

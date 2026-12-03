@@ -1,0 +1,75 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.unemployment_rate",
+    "value": {
+      "text": "4.1% (October 2026, seasonally adjusted)",
+      "items": [
+        {
+          "label": "unemployed people",
+          "text": "7.1 million"
+        },
+        {
+          "label": "nonfarm payroll jobs added in October",
+          "text": "+165,000 (preliminary)"
+        }
+      ]
+    },
+    "value_num": 4.1,
+    "value_text": "4.1% (October 2026, seasonally adjusted)",
+    "unit": "percent",
+    "period": "2026-10",
+    "as_of": "2026-11-06",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Monthly rate. The rate has stayed between 4.1% and 4.3% since March 2026. November 2026 data are due 4 December 2026.",
+    "retrieved_at": "2026-12-03",
+    "release": "The Employment Situation, October 2026, released 6 November 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.labor_force",
+    "value": {
+      "text": "170.683 million (October 2026, ages 16 and over)"
+    },
+    "value_num": 170683000,
+    "value_text": "170.683 million (October 2026, ages 16 and over)",
+    "unit": "people",
+    "period": "2026-10",
+    "as_of": "2026-11-06",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Civilian labor force, seasonally adjusted. BLS counts people 16 and over, so this is not directly comparable with the Factbook figure for ages 15 and over.",
+    "retrieved_at": "2026-12-03",
+    "release": "The Employment Situation, October 2026, released 6 November 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.labor_force_participation",
+    "value": {
+      "text": "61.9% (October 2026)",
+      "items": [
+        {
+          "label": "employment-population ratio",
+          "text": "59.3%"
+        }
+      ]
+    },
+    "value_num": 61.9,
+    "value_text": "61.9% (October 2026)",
+    "unit": "percent",
+    "period": "2026-10",
+    "as_of": "2026-11-06",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "The Employment Situation, October 2026, released 6 November 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  }
+]

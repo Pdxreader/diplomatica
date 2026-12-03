@@ -26,7 +26,7 @@ for (const d of fs.readdirSync(path.join(ROOT, 'datasets'), { withFileTypes: tru
 const { kept, refused } = exportable(rows, licenses);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'observations.jsonl'), kept.map((r) => JSON.stringify(r)).join('\n') + '\n');
-const cols = ['entity_id', 'field_key', 'value_num', 'value_text', 'unit', 'period', 'as_of', 'source_id', 'license_id', 'method', 'note', 'retrieved_at'];
+const cols = ['entity_id', 'field_key', 'value_num', 'value_text', 'unit', 'period', 'as_of', 'source_id', 'license_id', 'method', 'note', 'retrieved_at', 'release', 'url'];
 const esc = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 fs.writeFileSync(path.join(OUT, 'observations.csv'), [cols.join(','), ...kept.map((r) => cols.map((c) => esc(c === 'value_text' ? r.value_text ?? (typeof r.value === 'object' ? null : r.value) : r[c])).join(','))].join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({ built: new Date().toISOString(), rows: kept.length, refused_by_license: refused }, null, 2) + '\n');
