@@ -1,0 +1,31 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.public_debt_total",
+    "value": {
+      "text": "$40.55 trillion (4 November 2026)",
+      "items": [
+        {
+          "label": "held by the public",
+          "text": "$32.77 trillion"
+        },
+        {
+          "label": "intragovernmental holdings",
+          "text": "$7.79 trillion"
+        }
+      ]
+    },
+    "value_num": 40550000000000,
+    "value_text": "$40.55 trillion (4 November 2026)",
+    "unit": "USD",
+    "period": "2026-11-04",
+    "as_of": "2026-11-06",
+    "source_id": "us-jec",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Treasury publishes the daily figure at fiscaldata.treasury.gov (Debt to the Penny).",
+    "retrieved_at": "2026-12-03",
+    "release": "Monthly Debt Update, released 6 November 2026 (data from Treasury Debt to the Penny)",
+    "url": "https://www.jec.senate.gov/public/vendor/_accounts/JEC-R/debt/Monthly%20Debt%20Update.html"
+  }
+]

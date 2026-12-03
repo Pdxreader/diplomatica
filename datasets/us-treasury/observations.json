@@ -1,0 +1,21 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.currency",
+    "value": {
+      "text": "US dollar (USD)"
+    },
+    "value_num": null,
+    "value_text": "US dollar (USD)",
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-03",
+    "source_id": "us-treasury",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. Treasury: currency and coins",
+    "url": "https://home.treasury.gov/services/currency-and-coins"
+  }
+]

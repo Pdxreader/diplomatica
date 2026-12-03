@@ -1,0 +1,11 @@
+{
+  "id": "us-census-pep",
+  "publisher": "U.S. Census Bureau",
+  "dataset": "Population Estimates Program (Vintage 2025)",
+  "url": "https://www.census.gov/programs-surveys/popest.html",
+  "cadence": "annual (national and state estimates each December or January)",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "Census Bureau"
+}

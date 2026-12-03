@@ -1,0 +1,11 @@
+{
+  "id": "us-treasury",
+  "publisher": "U.S. Department of the Treasury",
+  "dataset": "U.S. currency",
+  "url": "https://home.treasury.gov/services/currency-and-coins",
+  "cadence": "static",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "U.S. Treasury"
+}

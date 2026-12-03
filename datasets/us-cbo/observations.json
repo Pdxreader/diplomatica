@@ -1,0 +1,80 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.budget",
+    "value": {
+      "items": [
+        {
+          "label": "revenues",
+          "text": "$5.403 trillion (FY2026; 16.8% of GDP)"
+        },
+        {
+          "label": "expenditures",
+          "text": "$7.396 trillion (FY2026; 22.9% of GDP)"
+        },
+        {
+          "label": "net interest on the public debt",
+          "text": "$1.142 trillion (up 11.1%)"
+        }
+      ],
+      "note": "Federal fiscal year 2026 ran from 1 October 2025 to 30 September 2026. Figures reflect the September 2026 Monthly Treasury Statement."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-11-09",
+    "source_id": "us-cbo",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Monthly Budget Review: Summary for Fiscal Year 2026, released 9 November 2026",
+    "url": "https://www.cbo.gov/publication/61986"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.budget_balance",
+    "value": {
+      "text": "-6.2% of GDP (FY2026)",
+      "items": [
+        {
+          "label": "deficit",
+          "text": "$1.992 trillion, up $217 billion (12%) from FY2025"
+        }
+      ]
+    },
+    "value_num": -6.2,
+    "value_text": "-6.2% of GDP (FY2026)",
+    "unit": "percent of GDP",
+    "period": "2026",
+    "as_of": "2026-11-09",
+    "source_id": "us-cbo",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Monthly Budget Review: Summary for Fiscal Year 2026, released 9 November 2026",
+    "url": "https://www.cbo.gov/publication/61986"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.debt_held_by_public",
+    "value": {
+      "text": "100% of GDP (end of FY2026)",
+      "note": "The highest share since 1946, up from 99.0% at the end of FY2025."
+    },
+    "value_num": 100,
+    "value_text": "100% of GDP (end of FY2026)",
+    "unit": "percent of GDP",
+    "period": "2026",
+    "as_of": "2026-11-09",
+    "source_id": "us-cbo",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Monthly Budget Review: Summary for Fiscal Year 2026, released 9 November 2026",
+    "url": "https://www.cbo.gov/publication/61986"
+  }
+]

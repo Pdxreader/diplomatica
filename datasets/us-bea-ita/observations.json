@@ -1,0 +1,91 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.exports",
+    "value": {
+      "text": "$3.432 trillion (2025)",
+      "note": "goods and services, balance of payments basis; up $199.8 billion from 2024"
+    },
+    "value_num": 3432300000000,
+    "value_text": "$3.432 trillion (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-02-19",
+    "source_id": "us-bea-ita",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+    "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.imports",
+    "value": {
+      "text": "$4.334 trillion (2025)",
+      "note": "goods and services, balance of payments basis; up $197.8 billion from 2024"
+    },
+    "value_num": 4333800000000,
+    "value_text": "$4.334 trillion (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-02-19",
+    "source_id": "us-bea-ita",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+    "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.trade_balance",
+    "value": {
+      "text": "-$901.5 billion (2025)",
+      "note": "deficit narrowed by $2.1 billion from $903.5 billion in 2024"
+    },
+    "value_num": -901500000000,
+    "value_text": "-$901.5 billion (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-02-19",
+    "source_id": "us-bea-ita",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+    "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.trade_deficits_by_partner",
+    "value": {
+      "list": [
+        "European Union: $218.8 billion",
+        "China: $202.1 billion",
+        "Mexico: $196.9 billion",
+        "Vietnam: $178.2 billion",
+        "Taiwan: $146.8 billion",
+        "Ireland: $114.2 billion",
+        "Germany: $73.0 billion"
+      ],
+      "ordered": true,
+      "note": "Goods only, Census basis, 2025. Ireland and Germany are also part of the European Union total."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2025",
+    "as_of": "2026-02-19",
+    "source_id": "us-bea-ita",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+    "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.gdp_nominal",
+    "value": {
+      "text": "$30.861 trillion (2025)",
+      "items": [
+        {
+          "label": "2024",
+          "text": "$29.381 trillion"
+        },
+        {
+          "label": "latest quarter (Q3 2026, annual rate)",
+          "text": "$33.056 trillion"
+        }
+      ]
+    },
+    "value_num": 30861292000000,
+    "value_text": "$30.861 trillion (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-09-30",
+    "source_id": "us-bea-nipa",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Current dollars. Q3 2026 level is a seasonally adjusted annual rate.",
+    "retrieved_at": "2026-12-03",
+    "release": "GDP annual series (BEA NIPA Table 1.1.5, read via FRED), as updated 30 September 2026; Q3 2026 level from the second estimate, 25 November 2026",
+    "url": "https://fred.stlouisfed.org/series/GDPA"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.gdp_growth_real",
+    "value": {
+      "text": "2.1% (2025)"
+    },
+    "value_num": 2.1,
+    "value_text": "2.1% (2025)",
+    "unit": "percent",
+    "period": "2025",
+    "as_of": "2026-04-09",
+    "source_id": "us-bea-nipa",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Change from the 2024 annual level to the 2025 annual level, in chained 2017 dollars.",
+    "retrieved_at": "2026-12-03",
+    "release": "GDP (Third Estimate), 4th Quarter and Year 2025, released 9 April 2026",
+    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-4th"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.gdp_growth_quarterly",
+    "value": {
+      "text": "4.3% (Q3 2026, annual rate)",
+      "items": [
+        {
+          "label": "advance estimate (29 Oct 2026)",
+          "text": "3.4%"
+        },
+        {
+          "label": "second estimate (25 Nov 2026)",
+          "text": "4.3%"
+        },
+        {
+          "label": "Q2 2026",
+          "text": "2.2%"
+        }
+      ],
+      "note": "BEA publishes its third estimate for Q3 2026 on 23 December 2026."
+    },
+    "value_num": 4.3,
+    "value_text": "4.3% (Q3 2026, annual rate)",
+    "unit": "percent",
+    "period": "2026-Q3",
+    "as_of": "2026-11-25",
+    "source_id": "us-bea-nipa",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026, released 25 November 2026",
+    "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.gdp_per_capita_nominal",
+    "value": {
+      "text": "$90,294 (2025)"
+    },
+    "value_num": 90294,
+    "value_text": "$90,294 (2025)",
+    "unit": "USD",
+    "period": "2025",
+    "as_of": "2026-09-30",
+    "source_id": "us-bea-nipa",
+    "license_id": "public-domain-us-gov",
+    "method": "derived",
+    "note": "Diplomatica calculation: $30,861.292 billion / 341,784,857 people.",
+    "retrieved_at": "2026-12-03",
+    "release": "2025 nominal GDP (BEA) divided by the July 1, 2025 resident population (Census Bureau)",
+    "url": "https://fred.stlouisfed.org/series/GDPA"
+  }
+]

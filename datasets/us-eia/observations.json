@@ -1,0 +1,62 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "energy.crude_oil_production",
+    "value": {
+      "text": "13.6 million bbl/day (2025)",
+      "note": "A record high, up 3% (about 350,000 bbl/day) from 2024. Includes lease condensate."
+    },
+    "value_num": 13600000,
+    "value_text": "13.6 million bbl/day (2025)",
+    "unit": "bbl/day",
+    "period": "2025",
+    "as_of": "2026-07-09",
+    "source_id": "us-eia",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Today in Energy, 9 July 2026",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=67844"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "energy.electricity_generation_mix",
+    "value": {
+      "text": "natural gas 41%, nuclear 18%, coal 17%, wind 11%, solar 7%, hydropower 6%, biomass 1%, petroleum 0.7%, geothermal <1%, other 0.2% (2025)",
+      "note": "Total utility-scale generation was about 4.43 trillion kWh. Renewables together supplied about 24%."
+    },
+    "value_num": null,
+    "value_text": "natural gas 41%, nuclear 18%, coal 17%, wind 11%, solar 7%, hydropower 6%, biomass 1%, petroleum 0.7%, geothermal <1%, other 0.2% (2025)",
+    "unit": null,
+    "period": "2025",
+    "as_of": "2026-12-03",
+    "source_id": "us-eia",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Electricity explained: Electricity in the United States (2025 data)",
+    "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us.php"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "environment.co2_emissions",
+    "value": {
+      "text": "4.904 billion metric tonnes of CO2 (2025, energy-related)",
+      "note": "Up 2% (about 115 million metric tons) from 4.789 billion in 2024. Preliminary."
+    },
+    "value_num": 4904000000,
+    "value_text": "4.904 billion metric tonnes of CO2 (2025, energy-related)",
+    "unit": "metric tonnes",
+    "period": "2025",
+    "as_of": "2026-07-21",
+    "source_id": "us-eia",
+    "license_id": "public-domain-us-gov",
+    "method": "estimate",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "U.S. Energy-Related Carbon Dioxide Emissions, 2025, released 21 July 2026",
+    "url": "https://www.eia.gov/environment/emissions/carbon/"
+  }
+]

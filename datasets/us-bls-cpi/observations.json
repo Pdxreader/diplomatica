@@ -1,0 +1,32 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.inflation_cpi",
+    "value": {
+      "text": "3.7% (12 months to September 2026)",
+      "items": [
+        {
+          "label": "core (less food and energy)",
+          "text": "2.6%"
+        },
+        {
+          "label": "October 2026, month on month",
+          "text": "+0.4% (seasonally adjusted)"
+        }
+      ],
+      "note": "BLS did not publish 12-month changes for October 2026: no prices were collected in October 2025 because of the federal government shutdown. The November 2026 CPI is due 10 December 2026."
+    },
+    "value_num": 3.7,
+    "value_text": "3.7% (12 months to September 2026)",
+    "unit": "percent",
+    "period": "2026-09",
+    "as_of": "2026-10-14",
+    "source_id": "us-bls-cpi",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "12-month change in CPI-U, not seasonally adjusted.",
+    "retrieved_at": "2026-12-03",
+    "release": "Consumer Price Index, September 2026, released 14 October 2026",
+    "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+  }
+]

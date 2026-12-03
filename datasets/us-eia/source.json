@@ -1,0 +1,11 @@
+{
+  "id": "us-eia",
+  "publisher": "U.S. Energy Information Administration",
+  "dataset": "Energy statistics (Today in Energy, Electric Power, Energy-Related CO2 Emissions)",
+  "url": "https://www.eia.gov/",
+  "cadence": "monthly and annual",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "EIA"
+}
