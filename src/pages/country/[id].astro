@@ -286,7 +286,7 @@ const jsonld = {
         )}
         <h2 id="where">Where {the} is</h2>
         {whereRows.map(({ label, obs }) => (
-          <p><span class="where-label">{label}</span> {firstText(obs.value).replace(/^./, (c) => c.toUpperCase())}. <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></p>
+          <p><span class="where-label">{label}</span> {firstText(obs.value).replace(/^./, (c) => c.toUpperCase()).replace(/([^.])$/, '$1.')} <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></p>
         ))}
         <p><a href="#geography">All geography facts</a></p>
       </div>
