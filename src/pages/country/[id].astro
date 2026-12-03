@@ -235,7 +235,7 @@ const jsonld = {
       ...(updated ? { dateModified: updated } : {}),
       ...(answers.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
       ...(primaryImage ? { primaryImageOfPage: { '@id': `${SITE}${primaryImage.path}` } } : {}),
-      isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
+      isBasedOn: usedSources.map((s) => ({ '@type': 'CreativeWork', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
   ],

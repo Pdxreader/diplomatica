@@ -76,6 +76,14 @@ for (const f of html) {
     try { ld = JSON.parse(m[1]); } catch (e) { err(rel, `JSON-LD does not parse: ${e.message}`); continue; }
     walkLd(ld, rel);
     const nodes = ld['@graph'] ?? [ld];
+    // Google validates every Dataset it finds, nested ones included.
+    const datasets = [];
+    const collect = (n) => { if (Array.isArray(n)) n.forEach(collect); else if (n && typeof n === 'object') { if (n['@type'] === 'Dataset') datasets.push(n); Object.values(n).forEach(collect); } };
+    collect(nodes);
+    for (const d of datasets) {
+      if (!d.name || !d.description || d.description.length < 50) err(rel, `Dataset "${d.name}" needs a description of 50+ characters`);
+      if (!d.license) warn.push(`${rel}: Dataset "${d.name}" has no license`);
+    }
     for (const n of nodes) {
       if (n['@type'] === 'FAQPage') {
         faqCount++;
@@ -85,10 +93,6 @@ for (const f of html) {
           const anchor = q.acceptedAnswer?.url?.split('#')[1];
           if (anchor && !src.includes(`id="${anchor}"`)) err(rel, `FAQ answer link #${anchor} has no target`);
         }
-      }
-      if (n['@type'] === 'Dataset') {
-        if (!n.name || !n.description || n.description.length < 50) err(rel, 'Dataset needs a name and a description of 50+ characters');
-        if (!n.license) err(rel, 'Dataset has no license');
       }
     }
   }

@@ -75,7 +75,7 @@ export function dataset({ path, name, description, keywords = [], sourceIds = []
     creator: { '@id': `${SITE}/#org` },
     publisher: { '@id': `${SITE}/#org` },
     includedInDataCatalog: { '@type': 'DataCatalog', name: 'Diplomatica Factbook', url: `${SITE}/data/` },
-    isBasedOn: sources.map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, url: s.url })),
+    isBasedOn: sources.map((s) => ({ '@type': 'CreativeWork', name: `${s.publisher}, ${s.dataset}`, url: s.url })),
     dateModified: modified ?? BUILD_DATE,
     ...(temporal ? { temporalCoverage: temporal } : {}),
     ...(spatial ? { spatialCoverage: spatial } : {}),
