@@ -29,7 +29,7 @@ test('World Bank third-party series carry the review license; CO2 is scaled to t
 });
 
 test('Wikidata leaders: current statements, latest start wins, joint role merged, US skipped', () => {
-  const b = (iso3, role, person, name, start, office) => ({
+  const b = (iso3, role, person, name, start, office, kind = 'office') => ({ kind: { value: kind },
     iso3: { value: iso3 }, country: { value: `http://www.wikidata.org/entity/Q-${iso3}` }, role: { value: role },
     person: { value: person }, personLabel: { value: name }, ...(start ? { start: { value: start } } : {}), ...(office ? { officeLabel: { value: office } } : {}),
   });
@@ -41,6 +41,9 @@ test('Wikidata leaders: current statements, latest start wins, joint role merged
     b('BRA', 'hog', 'p4', 'Lula', '2023-01-01T00:00:00Z', 'President of Brazil'),
     b('USA', 'hos', 'p5', 'Someone', '2025-01-20T00:00:00Z'),
     b('DEU', 'hog', 'p6', 'Q12345', '2025-05-06T00:00:00Z'),
+    b('ITA', 'hog', 'p7', 'Office Holder', '2022-10-22T00:00:00Z', 'Prime Minister of Italy'),
+    b('ITA', 'hog', 'p8', 'Newer Direct Statement', '2026-01-01T00:00:00Z', undefined, 'direct'),
+    b('CAN', 'hos', 'p9', 'Charles III', '2022-09-08T00:00:00Z', 'monarch of Canada'),
   ]);
   const fr = rows.get('france')[0];
   assert.deepEqual(fr.value.items.map((i) => i.text), ['Emmanuel Macron, since 14 May 2017', 'New PM, since 10 September 2025']);
@@ -50,4 +53,6 @@ test('Wikidata leaders: current statements, latest start wins, joint role merged
   assert.match(rows.get('brazil')[0].value.items[0].label, /head of state and government/);
   assert.ok(!rows.has('united-states'));
   assert.ok(!rows.has('germany'));
+  assert.equal(rows.get('italy')[0].value.items[0].text, 'Office Holder, since 22 October 2022');
+  assert.equal(rows.get('canada')[0].value.items[0].label, 'Monarch of Canada (head of state)');
 });

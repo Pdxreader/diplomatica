@@ -15,22 +15,36 @@ const SOURCE = 'wikidata-leaders';
 // Pages with their own official officeholder source.
 const SKIP = new Set(['united-states']);
 
-// One query per role, limited to our ISO codes, so the public endpoint
-// answers well inside its 60-second limit.
-const query = (prop, officeProp, role, codes) => `
-SELECT ?iso3 ?country ?role ?person ?personLabel ?start ?officeLabel ?dissolved WHERE {
+// Two ways to find each role, one query each, limited to our ISO codes so the
+// public endpoint answers inside its 60-second limit:
+//  - "office": who holds the country's head-of-state office (P1906) or
+//    head-of-government office (P1313), read from the person's "position held"
+//    (P39) statement. Wikidata editors keep these most current, and the office
+//    label ("Prime Minister of France") comes with it.
+//  - "direct": the country's own head of state (P35) / head of government (P6)
+//    statement, used only when no office holder is found.
+// Either way: no end date, not deprecated, and the person is alive.
+const query = (kind, role, codes) => {
+  const prop = role === 'hos' ? (kind === 'office' ? 'P1906' : 'P35') : (kind === 'office' ? 'P1313' : 'P6');
+  const holder = kind === 'office'
+    ? `?country wdt:${prop} ?office . ?person p:P39 ?st . ?st ps:P39 ?office .`
+    : `?country p:${prop} ?st . ?st ps:${prop} ?person .`;
+  return `
+SELECT ?iso3 ?country ?person ?personLabel ?start ?office ?officeLabel ?kind ?role WHERE {
   VALUES ?iso3 { ${codes.map((c) => `"${c}"`).join(' ')} }
   ?country wdt:P298 ?iso3 .
-  ?country p:${prop} ?st .
-  ?st ps:${prop} ?person ; wikibase:rank ?rank .
+  FILTER NOT EXISTS { ?country wdt:P576 ?dissolved }
+  ${holder}
+  ?st wikibase:rank ?rank .
   FILTER(?rank != wikibase:DeprecatedRank)
   FILTER NOT EXISTS { ?st pq:P582 ?end }
+  FILTER NOT EXISTS { ?person wdt:P570 ?died }
   OPTIONAL { ?st pq:P580 ?start }
-  OPTIONAL { ?country wdt:P576 ?dissolved }
-  OPTIONAL { ?country wdt:${officeProp} ?office }
+  BIND("${kind}" AS ?kind)
   BIND("${role}" AS ?role)
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }`;
+};
 
 const qid = (uri) => uri.split('/').pop();
 
@@ -38,7 +52,6 @@ export function leaderRows(bindings) {
   // entity -> role -> best binding
   const best = new Map();
   for (const b of bindings) {
-    if (b.dissolved) continue;
     const entityId = entityByIso3.get(b.iso3.value);
     if (!entityId || SKIP.has(entityId)) continue;
     const name = b.personLabel?.value;
@@ -47,15 +60,18 @@ export function leaderRows(bindings) {
     if (!best.has(entityId)) best.set(entityId, {});
     const slot = best.get(entityId);
     const cur = slot[role];
-    const start = b.start?.value ?? '';
-    if (!cur || start > (cur.start?.value ?? '')) slot[role] = b;
+    const rank = (x) => [x.kind?.value === 'office' ? 1 : 0, x.start?.value ?? ''];
+    const [ka, sa] = rank(b);
+    const [kb, sb] = cur ? rank(cur) : [-1, ''];
+    // An office holder beats a direct statement; then the latest start date wins.
+    if (!cur || ka > kb || (ka === kb && sa > sb)) slot[role] = b;
   }
 
   const rows = new Map();
   for (const [entityId, slot] of best) {
     const items = [];
     const since = (b) => (b.start ? `, since ${longDate(b.start.value)}` : '');
-    const office = (b, fallback) => b.officeLabel?.value && !/^Q\d+$/.test(b.officeLabel.value) ? b.officeLabel.value : fallback;
+    const office = (b, fallback) => b.officeLabel?.value && !/^Q\d+$/.test(b.officeLabel.value) ? b.officeLabel.value.charAt(0).toUpperCase() + b.officeLabel.value.slice(1) : fallback;
     const { hos, hog } = slot;
     if (hos && hog && hos.person.value === hog.person.value) {
       items.push({ label: `${office(hos, 'Head of state')} (head of state and government)`, text: `${hos.personLabel.value}${since(hos)}` });
@@ -88,10 +104,10 @@ export function leaderRows(bindings) {
 async function main() {
   const codes = [...entityByIso3.keys()];
   const bindings = [];
-  for (const [prop, officeProp, role] of [['P35', 'P1906', 'hos'], ['P6', 'P1313', 'hog']]) {
-    const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query(prop, officeProp, role, codes))}`;
+  for (const [kind, role] of [['office', 'hos'], ['office', 'hog'], ['direct', 'hos'], ['direct', 'hog']]) {
+    const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query(kind, role, codes))}`;
     const body = await getJson(url, { headers: { accept: 'application/sparql-results+json' } });
-    console.log(`${prop}: ${body.results.bindings.length} statements`);
+    console.log(`${kind} ${role}: ${body.results.bindings.length} statements`);
     bindings.push(...body.results.bindings);
   }
   const rows = leaderRows(bindings);
