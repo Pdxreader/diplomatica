@@ -12,7 +12,8 @@ const jsonld = [{
   license: licenseUrl('public-domain-us-gov'),
   isAccessibleForFree: true,
   dateModified: BUILD_DATE,
-  dataset: [...getSources().values()].map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, description: `${s.dataset}, published by ${s.publisher}. Diplomatica republishes its figures per country, each with its period, source and license.`, url: s.url, license: licenseUrl(s.license_id) })),
+  // Each source is a Dataset of its own, so Google checks it too: it needs a description, license and creator.
+  dataset: [...getSources().values()].map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, description: `${s.dataset}, published by ${s.publisher}. Diplomatica republishes its figures per country, each with its period, source and license.`, url: s.url, license: licenseUrl(s.license_id), creator: { '@type': 'Organization', name: s.publisher } })),
 }];
 const example = `{
   "entity": "france",

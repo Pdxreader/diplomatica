@@ -184,7 +184,12 @@ const jsonld = {
         distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
         temporal: yearSpan(shown),
         modified: updated,
-        spatial: { '@id': `${url}#entity` },
+        // An inline Place: Google Dataset Search rejects a reference to the Country node here.
+        spatial: {
+          '@type': 'Place',
+          name: e.name,
+          ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
+        },
         variables: facts.filter((k) => k.obs?.value_num != null).map((k) => ({
           '@type': 'PropertyValue',
           name: getField(k.key)?.label ?? k.label,
