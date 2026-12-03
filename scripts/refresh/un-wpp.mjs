@@ -10,8 +10,10 @@
 //
 //   npm run refresh:wpp
 
+import fs from 'node:fs';
+import path from 'node:path';
 import zlib from 'node:zlib';
-import { entityByIso3, writeObservations, writeJson, TODAY } from './lib.mjs';
+import { entityByIso3, writeObservations, writeJson, TODAY, ROOT } from './lib.mjs';
 
 const SOURCE = 'un-wpp';
 const LAST_YEAR = new Date().getUTCFullYear() - 1;
@@ -20,11 +22,13 @@ const YEARS = 3;
 const REVISIONS = [2026, 2024];
 const url = (rev) => `https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP${rev}_Demographic_Indicators_Medium.csv.gz`;
 
-// column -> field. scale converts thousands to people.
+// column -> field. scale converts thousands to people. Only median age (which the
+// World Bank doesn't publish) is written for every place; the rest fills in places
+// the World Bank skips, so a UN projection never displaces a national figure.
 export const COLUMNS = [
   { col: 'TPopulation1July', key: 'people.population', unit: 'people', scale: 1000, digits: 0 },
   { col: 'PopGrowthRate', key: 'people.population_growth', unit: 'percent', digits: 2 },
-  { col: 'MedianAgePop', key: 'people.median_age', unit: 'years', digits: 1 },
+  { col: 'MedianAgePop', key: 'people.median_age', unit: 'years', digits: 1, everywhere: true },
   { col: 'LEx', key: 'people.life_expectancy', unit: 'years', digits: 1 },
   { col: 'CBR', key: 'people.birth_rate', unit: 'births per 1,000 people', digits: 1 },
   { col: 'CDR', key: 'people.death_rate', unit: 'deaths per 1,000 people', digits: 1 },
@@ -58,7 +62,7 @@ export function parseCsv(text) {
 
 const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
 
-export function rowsFor(records, rev) {
+export function rowsFor(records, rev, { skip = new Set() } = {}) {
   const estimatesTo = rev - 1; // WPP 2024: estimates to 2023, projections from 2024
   const byEntity = new Map();
   for (const r of records) {
@@ -74,6 +78,7 @@ export function rowsFor(records, rev) {
     recs.sort((a, b) => Number(b.Time) - Number(a.Time));
     const rows = [];
     for (const c of COLUMNS) {
+      if (!c.everywhere && skip.has(entityId)) continue;
       for (const r of recs.filter((x) => x[c.col] !== '' && x[c.col] != null).slice(0, YEARS)) {
         const year = Number(r.Time);
         const v = round(Number(r[c.col]) * (c.scale ?? 1), c.digits);
@@ -117,7 +122,10 @@ async function download() {
 async function main() {
   const { rev, text } = await download();
   const records = parseCsv(text);
-  const rows = rowsFor(records, rev);
+  // Places with World Bank rows get median age only.
+  const wbDir = path.join(ROOT, 'datasets/wb-wdi/observations');
+  const skip = new Set(fs.existsSync(wbDir) ? fs.readdirSync(wbDir).map((f) => f.replace(/\.json$/, '')) : []);
+  const rows = rowsFor(records, rev, { skip });
   const res = writeObservations(SOURCE, rows);
   writeJson(`datasets/${SOURCE}/source.json`, {
     id: SOURCE,
