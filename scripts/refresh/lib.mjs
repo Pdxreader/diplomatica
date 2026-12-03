@@ -1,8 +1,9 @@
 // Shared helpers for the refresh scripts in scripts/refresh/.
 // Each script fetches one open source, maps it to observation rows (data scope
 // spec, Part 4) and writes datasets/<source-id>/observations/<entity>.json.
-// A row whose value has not changed keeps its old retrieved_at and as_of, so a
-// refresh only shows up in git when a number actually moved.
+// A row whose value has not changed keeps its old retrieved_at (and any other
+// fields named in `preserve`), so a monthly run only shows up in git when a
+// number moved or the publisher put out a new release.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +51,7 @@ const rowKey = (r) => `${r.field_key}|${r.period}`;
 // except that unchanged values keep their first retrieved_at/as_of.
 // keyOf decides which old row a new one replaces: field and period by default;
 // snapshot fields (leaders) pass r => r.field_key so an unchanged value keeps its first date.
-export function writeObservations(sourceId, rowsByEntity, { keyOf = rowKey } = {}) {
+export function writeObservations(sourceId, rowsByEntity, { keyOf = rowKey, preserve = ['retrieved_at'] } = {}) {
   const dir = path.join(ROOT, 'datasets', sourceId, 'observations');
   fs.mkdirSync(dir, { recursive: true });
   let changed = 0, total = 0;
@@ -63,7 +64,7 @@ export function writeObservations(sourceId, rowsByEntity, { keyOf = rowKey } = {
     const out = rows
       .map((r) => {
         const prev = old.get(keyOf(r));
-        if (prev && sameValue(prev, r)) return { ...r, period: prev.period, as_of: prev.as_of, retrieved_at: prev.retrieved_at, release: prev.release ?? r.release };
+        if (prev && sameValue(prev, r)) return { ...r, ...Object.fromEntries(preserve.filter((k) => k in prev).map((k) => [k, prev[k]])) };
         changed++;
         return r;
       })

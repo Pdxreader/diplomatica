@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "sudan",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Head of state",
+     "text": "Abdel Fattah al-Burhan, since 12 April 2019"
+    },
+    {
+     "label": "Prime Minister of Sudan (head of government)",
+     "text": "Kamil Idris, since 19 May 2025"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q1049"
+ }
+]

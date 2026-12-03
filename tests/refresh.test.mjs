@@ -16,7 +16,7 @@ test('World Bank rows: latest three years, mapped entities only, rounded, cited'
   assert.equal(r.entity_id, 'france');
   assert.equal(r.value, Math.round(3.1e12 + 2025.4));
   assert.equal(r.license_id, 'cc-by-4.0');
-  assert.match(r.release, /updated 28 October 2026/);
+  assert.equal(r.release, 'World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 28 October 2026');
   assert.equal(r.url, 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD');
 });
 
@@ -46,22 +46,29 @@ test('Wikidata leaders: office holder beats direct statement, latest start wins,
 });
 
 test('Wikidata leaders gate: Factbook match or approval publishes; anything else waits for review', () => {
-  const fb = { france: 'president emmanuel macron (since 14 may 2017) sebastien lecornu (since 10 september 2025)', brazil: 'president luiz inacio lula da silva', guyana: 'president mohamed irfaan ali prime minister mark phillips', hungary: 'president tamas sulyok prime minister viktor orban' };
+  const fb = {
+    france: { hos: 'president emmanuel macron (since 14 may 2017)', hog: 'prime minister sebastien lecornu (since 10 september 2025)' },
+    brazil: { hos: 'president luiz inacio lula da silva', hog: 'president luiz inacio lula da silva' },
+    guyana: { hos: 'president mohamed irfaan ali', hog: 'prime minister mark phillips' },
+    hungary: { hos: 'president tamas sulyok', hog: 'prime minister viktor orban' },
+    bulgaria: { hos: 'president rumen radev', hog: 'prime minister rosen zhelyazkov' },
+  };
   const c = (entity_id, role, person, name, office, start = '2020-01-01') => ({ entity_id, role, person, name, office, start, country: 'Q1', via: 'office' });
   const { rows, review } = gate([
     c('france', 'hos', 'Q1', 'Emmanuel Macron', 'President of the French Republic'),
     c('france', 'hog', 'Q2', 'Sébastien Lecornu', 'Padre y esposo'),
     c('brazil', 'hos', 'Q3', 'Lula', 'President of Brazil'), c('brazil', 'hog', 'Q3', 'Luiz Inácio Lula da Silva', 'President of Brazil'),
     c('guyana', 'hog', 'Q4', 'Hugo Chávez', 'Prime Minister of Guyana'),
-    c('hungary', 'hog', 'Q5', 'Péter Magyar', 'Prime Minister of Hungary', '2026-05-09'),
-  ], [{ entity_id: 'hungary', role: 'hog', person: 'Q5' }], (id) => fb[id] ?? '');
+    c('hungary', 'hog', 'Q5', 'Péter Magyar', 'Prime Minister of Hungary', '2026-04-30'),
+    c('bulgaria', 'hog', 'Q6', 'Rumen Radev', 'Prime Minister of Bulgaria'),
+  ], [{ entity_id: 'hungary', role: 'hog', person: 'Q5', start: '2026-05-09' }], (id) => fb[id] ?? {});
   const fr = rows.get('france')[0];
   assert.equal(fr.value.items[0].label, 'President of the French Republic (head of state)');
-  assert.equal(fr.value.items[1].label, 'Head of government (head of government)'); // vandalised office label dropped
+  assert.equal(fr.value.items[1].label, 'Head of government'); // vandalised office label dropped
   assert.equal(fr.license_id, 'cc0-community');
   assert.match(rows.get('brazil')[0].value.items[0].label, /head of state and government/);
   assert.ok(!rows.has('guyana'));
-  assert.deepEqual(review.map((r) => r.name), ['Hugo Chávez']);
+  assert.deepEqual(review.map((r) => r.name), ['Hugo Chávez', 'Rumen Radev']); // a former president as new PM still needs a check
   assert.equal(rows.get('hungary')[0].value.items[0].text, 'Péter Magyar, since 9 May 2026');
   assert.match(rows.get('hungary')[0].note, /checked/);
 });

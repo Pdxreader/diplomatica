@@ -17,7 +17,11 @@ const observations = [];
 for (const e of entities) {
   const rows = JSON.parse(fs.readFileSync(path.join(obsDir, `${e.id}.json`), 'utf8'));
   const get = (k) => rows.find((r) => r.field_key === k);
-  const pop = get('people.population');
+  // Freshest population: the World Bank's when it is as new as the Factbook's.
+  const wbFile = path.join(ROOT, 'datasets/wb-wdi/observations', `${e.id}.json`);
+  const wbPop = fs.existsSync(wbFile) ? JSON.parse(fs.readFileSync(wbFile, 'utf8')).filter((r) => r.field_key === 'people.population').sort((a, b) => b.period.localeCompare(a.period))[0] : null;
+  const fbPop = get('people.population');
+  const pop = wbPop && (!fbPop || wbPop.period >= String(fbPop.period)) ? wbPop : fbPop;
   const area = get('geography.area');
   if (pop?.value_num && area?.value_num) {
     const density = Math.round((pop.value_num / area.value_num) * 10) / 10;
@@ -32,7 +36,9 @@ for (const e of entities) {
       source_id: 'diplomatica-derived',
       license_id: 'cc0-1.0',
       method: 'derived',
-      note: 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
+      note: pop === wbPop
+        ? `Population (World Bank WDI, ${pop.period}) divided by total area (land and water, CIA World Factbook final edition).`
+        : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
       retrieved_at: RETRIEVED,
     });
   }

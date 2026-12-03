@@ -84,15 +84,16 @@ export function pickCandidates(bindings) {
 
 // Office labels are shown only when they read like a title (labels get vandalised too).
 const TITLE = /\b(president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|prince|co-prince|grand duke|pope|governor|chief minister|chief executive|captain regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
-const officeLabel = (c, fallback) => (c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? c.office.charAt(0).toUpperCase() + c.office.slice(1) : fallback);
+const officeLabel = (c, role) => (c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? `${c.office.charAt(0).toUpperCase() + c.office.slice(1)} (${role})` : role.charAt(0).toUpperCase() + role.slice(1));
 
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-// The Factbook's final chief of state / head of government text (February 2026).
+// The Factbook's final chief-of-state and head-of-government text (February 2026), by role.
 export function factbookLeaders(entityId) {
   const file = path.join(ROOT, 'datasets/cia-factbook/observations', `${entityId}.json`);
-  if (!fs.existsSync(file)) return '';
+  if (!fs.existsSync(file)) return {};
   const row = JSON.parse(fs.readFileSync(file, 'utf8')).find((r) => r.field_key === 'government.executive_branch');
-  return norm((row?.value?.items ?? []).filter((i) => /chief of state|head of government/i.test(i.label)).map((i) => i.text).join(' '));
+  const text = (re) => norm((row?.value?.items ?? []).filter((i) => re.test(i.label)).map((i) => i.text).join(' '));
+  return { hos: text(/chief of state/i), hog: text(/head of government/i) };
 }
 const namedIn = (name, text) => norm(name).split(/[\s\-.]+/).filter((p) => p.length > 3 && !/^(of|the)$/.test(p)).some((p) => text.includes(p));
 
@@ -101,7 +102,7 @@ const namedIn = (name, text) => norm(name).split(/[\s\-.]+/).filter((p) => p.len
 // the change and listed it in approved.json. Everything else waits in review.json,
 // and that entity keeps showing the Factbook's executive-branch text.
 export function gate(candidates, approved, factbookText = factbookLeaders) {
-  const ok = new Set(approved.map((a) => `${a.entity_id}|${a.role}|${a.person}`));
+  const ok = new Map(approved.map((a) => [`${a.entity_id}|${a.role}|${a.person}`, a]));
   const byEntity = new Map();
   for (const c of candidates) {
     if (!byEntity.has(c.entity_id)) byEntity.set(c.entity_id, []);
@@ -111,21 +112,24 @@ export function gate(candidates, approved, factbookText = factbookLeaders) {
   const review = [];
   for (const [entityId, cs] of byEntity) {
     const fb = factbookText(entityId);
-    const status = (c) => (ok.has(`${entityId}|${c.role}|${c.person}`) ? 'approved' : fb && namedIn(c.name, fb) ? 'matches_factbook' : null);
+    // Compared role by role, so a president who became prime minister still needs a check.
+    const status = (c) => (ok.has(`${entityId}|${c.role}|${c.person}`) ? 'approved' : fb[c.role] && namedIn(c.name, fb[c.role]) ? 'matches_factbook' : null);
     const pending = cs.filter((c) => !status(c));
     if (pending.length) {
-      review.push(...pending.map((c) => ({ ...c, reason: fb ? 'differs from the Factbook final edition (Feb 2026)' : 'no Factbook leader to compare' })));
+      review.push(...pending.map((c) => ({ ...c, reason: fb[c.role] ? 'differs from the Factbook final edition (Feb 2026)' : 'no Factbook leader to compare' })));
       continue;
     }
+    // An approval may correct the start date (Wikidata sometimes has the nomination date).
+    for (const c of cs) { const a = ok.get(`${entityId}|${c.role}|${c.person}`); if (a?.start) c.start = a.start; }
     const hos = cs.find((c) => c.role === 'hos');
     const hog = cs.find((c) => c.role === 'hog');
     const since = (c) => (c.start ? `, since ${longDate(c.start)}` : '');
     const items = [];
     if (hos && hog && hos.person === hog.person) {
-      items.push({ label: `${officeLabel(hos, 'Head of state')} (head of state and government)`, text: `${hos.name}${since(hos)}` });
+      items.push({ label: officeLabel(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
     } else {
-      if (hos) items.push({ label: `${officeLabel(hos, 'Head of state')} (head of state)`, text: `${hos.name}${since(hos)}` });
-      if (hog) items.push({ label: `${officeLabel(hog, 'Head of government')} (head of government)`, text: `${hog.name}${since(hog)}` });
+      if (hos) items.push({ label: officeLabel(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
+      if (hog) items.push({ label: officeLabel(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
     }
     const checked = cs.some((c) => status(c) === 'approved');
     rows.set(entityId, [{
@@ -169,7 +173,7 @@ async function main() {
   const { rows, review } = gate(readIf(`${DIR}/candidates.json`, []), readIf(`${DIR}/approved.json`, []));
   writeJson(`${DIR}/review.json`, review);
   // Leaders are a snapshot: keep the old row (and its date) when nobody changed.
-  const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key });
+  const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key, preserve: ['period', 'as_of', 'retrieved_at', 'release'] });
   writeJson(`${DIR}/source.json`, {
     id: SOURCE,
     publisher: 'Wikidata (Wikimedia Foundation, community-edited)',

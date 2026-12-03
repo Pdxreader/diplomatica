@@ -1,12 +1,12 @@
 [
  {
-  "entity_id": "south-korea",
+  "entity_id": "chile",
   "field_key": "government.leaders",
   "value": {
    "items": [
     {
-     "label": "President of South Korea (head of state and government)",
-     "text": "Lee Jae Myung, since 4 June 2025"
+     "label": "President of Chile (head of state and government)",
+     "text": "José Antonio Kast, since 11 March 2026"
     }
    ]
   },
@@ -17,9 +17,9 @@
   "source_id": "wikidata-leaders",
   "license_id": "cc0-community",
   "method": "reported",
-  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
   "retrieved_at": "2026-12-03",
   "release": "Wikidata, heads of state and government, queried 3 December 2026",
-  "url": "https://www.wikidata.org/wiki/Q884"
+  "url": "https://www.wikidata.org/wiki/Q298"
  }
 ]

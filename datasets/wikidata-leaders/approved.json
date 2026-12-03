@@ -1,1 +1,436 @@
-[]
+[
+  {
+    "entity_id": "united-kingdom",
+    "role": "hog",
+    "person": "Q269909",
+    "name": "Andy Burnham",
+    "checked": "2026-12-03",
+    "evidence": "https://www.opb.org/article/2026/07/20/andy-burnham-succeeds-keir-starmer-as-the-u-k-s-7th-prime-minister-in-10-years/"
+  },
+  {
+    "entity_id": "norway",
+    "role": "hos",
+    "person": "Q165241",
+    "name": "Haakon VIII of Norway",
+    "checked": "2026-12-03",
+    "evidence": "https://www.opb.org/article/2026/08/28/norway-s-king-harald-v-dies-at-89-and-his-son-becomes-king-haakon-viii/"
+  },
+  {
+    "entity_id": "paraguay",
+    "role": "hos",
+    "person": "Q51885479",
+    "name": "Pedro Alliana",
+    "checked": "2026-12-03",
+    "evidence": "https://www.thestar.com.my/news/world/2026/11/07/paraguay039s-alliana-sworn-in-as-president-after-pea-impeachment"
+  },
+  {
+    "entity_id": "paraguay",
+    "role": "hog",
+    "person": "Q51885479",
+    "name": "Pedro Alliana",
+    "checked": "2026-12-03",
+    "evidence": "https://www.thestar.com.my/news/world/2026/11/07/paraguay039s-alliana-sworn-in-as-president-after-pea-impeachment"
+  },
+  {
+    "entity_id": "hungary",
+    "role": "hos",
+    "person": "Q788903",
+    "name": "András Baka",
+    "checked": "2026-12-03",
+    "evidence": "https://www.euronews.com/2026/08/11/hungarys-parliament-approves-orban-critic-and-former-judge-andras-baka-as-president"
+  },
+  {
+    "entity_id": "hungary",
+    "role": "hog",
+    "person": "Q124488292",
+    "name": "Péter Magyar",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/5/9/peter-magyar-sworn-in-as-hungarys-pm-ending-orbans-16-years-in-power"
+  },
+  {
+    "entity_id": "ukraine",
+    "role": "hog",
+    "person": "Q124101558",
+    "name": "Serhii Koretskyi",
+    "checked": "2026-12-03",
+    "evidence": "https://www.kmu.gov.ua/en/news/verkhovna-rada-pryznachyla-serhiia-koretskoho-premier-ministrom-ukrainy"
+  },
+  {
+    "entity_id": "romania",
+    "role": "hog",
+    "person": "Q121140873",
+    "name": "Luca Niculescu",
+    "start": "2026-10-21",
+    "checked": "2026-12-03",
+    "evidence": "https://www.euronews.com/2026/10/21/new-romanian-prime-minister-luca-niculescu-and-cabinet-members-sworn-in"
+  },
+  {
+    "entity_id": "morocco",
+    "role": "hog",
+    "person": "Q3067221",
+    "name": "Fatima Ezzahra El Mansouri",
+    "checked": "2026-12-03",
+    "evidence": "https://maroc.ma/en/news/hm-king-appoints-fatima-ezzahra-el-mansouri-head-government-entrusts-her-forming-new-govt"
+  },
+  {
+    "entity_id": "estonia",
+    "role": "hos",
+    "person": "Q16407395",
+    "name": "Ülle Madise",
+    "checked": "2026-12-03",
+    "evidence": "https://www.thestar.com.my/news/world/2026/09/02/estonia-elects-human-rights-ombudsman-madise-as-its-next-president"
+  },
+  {
+    "entity_id": "bangladesh",
+    "role": "hos",
+    "person": "Q6874839",
+    "name": "Mirza Fakhrul Islam Alamgir",
+    "checked": "2026-12-03",
+    "evidence": "https://en.prothomalo.com/bangladesh/government/whhn66sqaq"
+  },
+  {
+    "entity_id": "bangladesh",
+    "role": "hog",
+    "person": "Q7686199",
+    "name": "Tarique Rahman",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/2/17/incoming-bangladesh-pm-tarique-rahman-lawmakers-sworn-into-parliament"
+  },
+  {
+    "entity_id": "iraq",
+    "role": "hos",
+    "person": "Q115579547",
+    "name": "Nizar Amidi",
+    "checked": "2026-12-03",
+    "evidence": "https://wtop.com/world/2026/04/iraq-elects-kurdish-politician-nizar-amidi-as-president-amid-war-fallout/"
+  },
+  {
+    "entity_id": "iraq",
+    "role": "hog",
+    "person": "Q139573306",
+    "name": "Ali Falih Al-Zaidi",
+    "start": "2026-05-14",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/5/14/iraqs-parliament-approves-new-ali-al-zaidi-government"
+  },
+  {
+    "entity_id": "latvia",
+    "role": "hog",
+    "person": "Q115604300",
+    "name": "Andris Kulbergs",
+    "checked": "2026-12-03",
+    "evidence": "https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office"
+  },
+  {
+    "entity_id": "lithuania",
+    "role": "hog",
+    "person": "Q1936326",
+    "name": "Mindaugas Sinkevičius",
+    "checked": "2026-12-03",
+    "evidence": "https://lrv.lt/en/news/the-21st-government-of-the-republic-of-lithuania-was-sworn-in-wDGt/"
+  },
+  {
+    "entity_id": "moldova",
+    "role": "hog",
+    "person": "Q140480413",
+    "name": "Vasile Tofan",
+    "checked": "2026-12-03",
+    "evidence": "https://www.thestar.com.my/news/world/2026/07/22/moldova-approves-new-government-led-by-vasile-tofan"
+  },
+  {
+    "entity_id": "mongolia",
+    "role": "hog",
+    "person": "Q110962738",
+    "name": "Uchral Nyam-Osor",
+    "checked": "2026-12-03",
+    "evidence": "https://www.bloomberg.com/news/articles/2026-03-30/mongolia-appoints-uchral-as-third-prime-minister-within-a-year"
+  },
+  {
+    "entity_id": "nepal",
+    "role": "hog",
+    "person": "Q111772343",
+    "name": "Balendra Shah",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/3/27/nepals-youngest-premier-sworn-in-after-releasing-new-rap-song-about-unity"
+  },
+  {
+    "entity_id": "slovenia",
+    "role": "hog",
+    "person": "Q57627",
+    "name": "Janez Janša",
+    "checked": "2026-12-03",
+    "evidence": "https://www.gov.si/en/state-authorities/prime-minister/janez-jansa/"
+  },
+  {
+    "entity_id": "peru",
+    "role": "hos",
+    "person": "Q235137",
+    "name": "Keiko Fujimori",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/7/28/keiko-fujimori-sworn-in-as-peru-president-after-narrow-election-win"
+  },
+  {
+    "entity_id": "peru",
+    "role": "hog",
+    "person": "Q235137",
+    "name": "Keiko Fujimori",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/7/28/keiko-fujimori-sworn-in-as-peru-president-after-narrow-election-win"
+  },
+  {
+    "entity_id": "colombia",
+    "role": "hos",
+    "person": "Q137204778",
+    "name": "Abelardo de la Espriella",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups"
+  },
+  {
+    "entity_id": "colombia",
+    "role": "hog",
+    "person": "Q137204778",
+    "name": "Abelardo de la Espriella",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups"
+  },
+  {
+    "entity_id": "benin",
+    "role": "hos",
+    "person": "Q24951128",
+    "name": "Romuald Wadagni",
+    "checked": "2026-12-03",
+    "evidence": "https://www.africanews.com/2026/05/24/former-finance-minister-romuald-wadagni-sworn-is-as-benins-new-president/"
+  },
+  {
+    "entity_id": "benin",
+    "role": "hog",
+    "person": "Q24951128",
+    "name": "Romuald Wadagni",
+    "checked": "2026-12-03",
+    "evidence": "https://www.africanews.com/2026/05/24/former-finance-minister-romuald-wadagni-sworn-is-as-benins-new-president/"
+  },
+  {
+    "entity_id": "bulgaria",
+    "role": "hos",
+    "person": "Q433338",
+    "name": "Iliana Iotova",
+    "checked": "2026-12-03",
+    "evidence": "https://www.bta.bg/en/news/1049637-iliana-iotova-becomes-bulgaria-s-president-after-constitutional-court-ruling"
+  },
+  {
+    "entity_id": "bulgaria",
+    "role": "hog",
+    "person": "Q26257557",
+    "name": "Rumen Radev",
+    "checked": "2026-12-03",
+    "evidence": "https://www.bta.bg/en/news/1121595-parliament-elects-rumen-radev-as-prime-minister"
+  },
+  {
+    "entity_id": "cabo-verde",
+    "role": "hog",
+    "person": "Q139594211",
+    "name": "Francisco Carvalho",
+    "checked": "2026-12-03",
+    "evidence": "https://www.rtp.pt/noticias/mundo/novo-primeiro-ministro-de-cabo-verde-promete-resultados-sem-desculpas_n1748248"
+  },
+  {
+    "entity_id": "costa-rica",
+    "role": "hos",
+    "person": "Q114705150",
+    "name": "Laura Fernández Delgado",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/5/8/laura-fernandez-sworn-in-as-costa-ricas-new-president"
+  },
+  {
+    "entity_id": "costa-rica",
+    "role": "hog",
+    "person": "Q114705150",
+    "name": "Laura Fernández Delgado",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/5/8/laura-fernandez-sworn-in-as-costa-ricas-new-president"
+  },
+  {
+    "entity_id": "vietnam",
+    "role": "hos",
+    "person": "Q10831196",
+    "name": "Tô Lâm",
+    "checked": "2026-12-03",
+    "evidence": "https://vietnamnews.vn/politics-laws/1778909/party-general-secretary-to-lam-elected-state-president.html"
+  },
+  {
+    "entity_id": "vietnam",
+    "role": "hog",
+    "person": "Q24254499",
+    "name": "Lê Minh Hưng",
+    "checked": "2026-12-03",
+    "evidence": "https://thevietnamese.org/2026/04/to-lam-becomes-state-president-as-le-minh-hung-named-prime-minister-and-new-cabinet-takes-shape/"
+  },
+  {
+    "entity_id": "yemen",
+    "role": "hog",
+    "person": "Q7460973",
+    "name": "Shaya al-Zindani",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/2/6/new-yemen-government-formed-with-shaya-mohsin-al-zindani-as-prime-minister"
+  },
+  {
+    "entity_id": "netherlands",
+    "role": "hog",
+    "person": "Q28860866",
+    "name": "Rob Jetten",
+    "checked": "2026-12-03",
+    "evidence": "https://www.business-standard.com/world-news/rob-jetten-38-sworn-in-as-netherlands-youngest-prime-minister-126022300545_1.html"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "role": "hog",
+    "person": "Q6791373",
+    "name": "Matthew Wale",
+    "checked": "2026-12-03",
+    "evidence": "https://pina.com.fj/2026/05/15/matthew-wale-elected-solomon-islands-prime-minister-after-26-22-vote/"
+  },
+  {
+    "entity_id": "chile",
+    "role": "hos",
+    "person": "Q5937916",
+    "name": "José Antonio Kast",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q5937916",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "chile",
+    "role": "hog",
+    "person": "Q5937916",
+    "name": "José Antonio Kast",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q5937916",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "honduras",
+    "role": "hos",
+    "person": "Q16146159",
+    "name": "Nasry Asfura",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q16146159",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "honduras",
+    "role": "hog",
+    "person": "Q16146159",
+    "name": "Nasry Asfura",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q16146159",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "holy-see",
+    "role": "hos",
+    "person": "Q6109517",
+    "name": "Leo XIV",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q6109517",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "jordan",
+    "role": "hos",
+    "person": "Q57464",
+    "name": "Abdullah II of Jordan",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q57464",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "thailand",
+    "role": "hos",
+    "person": "Q548733",
+    "name": "Rama X of Thailand",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q548733",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "united-arab-emirates",
+    "role": "hos",
+    "person": "Q1951896",
+    "name": "Mohammed Bin Zayed Al Nahyan",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q1951896",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "syria",
+    "role": "hos",
+    "person": "Q7934206",
+    "name": "Ahmed al-Sharaa",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q7934206",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "namibia",
+    "role": "hog",
+    "person": "Q5360975",
+    "name": "Elijah Ngurare",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q5360975",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "sudan",
+    "role": "hog",
+    "person": "Q6357939",
+    "name": "Kamil Idris",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q6357939",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "macau",
+    "role": "hog",
+    "person": "Q7407632",
+    "name": "Sam Hou Fai",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q7407632",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "andorra",
+    "role": "hos",
+    "person": "Q93244592",
+    "name": "Josep-Lluís Serrano Pentinat",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q93244592",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "cyprus",
+    "role": "hos",
+    "person": "Q48905549",
+    "name": "Nicos Christodoulides",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q48905549",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "cyprus",
+    "role": "hog",
+    "person": "Q48905549",
+    "name": "Nicos Christodoulides",
+    "checked": "2026-12-03",
+    "evidence": "https://www.wikidata.org/wiki/Q48905549",
+    "note": "Same person as the Factbook, spelled differently, or a well-documented change before February 2026."
+  },
+  {
+    "entity_id": "portugal",
+    "role": "hos",
+    "person": "Q1580316",
+    "name": "António José Seguro",
+    "start": "2026-03-09",
+    "checked": "2026-12-03",
+    "evidence": "https://portugal.gov.pt/en/gc25/communication/news/prime-minister-wishes-antonio-jose-seguro-greatest-success-at-the-start-of-his-presidential-term"
+  }
+]

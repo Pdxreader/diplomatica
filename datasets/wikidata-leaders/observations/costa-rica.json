@@ -1,12 +1,12 @@
 [
  {
-  "entity_id": "senegal",
+  "entity_id": "costa-rica",
   "field_key": "government.leaders",
   "value": {
    "items": [
     {
-     "label": "President of Senegal (head of state and government)",
-     "text": "Bassirou Diomaye Faye, since 2 April 2024"
+     "label": "President of Costa Rica (head of state and government)",
+     "text": "Laura Fernández Delgado, since 8 May 2026"
     }
    ]
   },
@@ -17,9 +17,9 @@
   "source_id": "wikidata-leaders",
   "license_id": "cc0-community",
   "method": "reported",
-  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
   "retrieved_at": "2026-12-03",
   "release": "Wikidata, heads of state and government, queried 3 December 2026",
-  "url": "https://www.wikidata.org/wiki/Q1041"
+  "url": "https://www.wikidata.org/wiki/Q800"
  }
 ]

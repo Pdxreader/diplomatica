@@ -31,6 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run refresh:wb
+      - run: npm run build:derived
       - run: npm run refresh:leaders
         # One source being down should not block the others.
         continue-on-error: true
