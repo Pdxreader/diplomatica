@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntities, getMedia, getLicenses } from '../lib/data.js';
+import { webPage } from '../lib/seo.js';
+const description = 'Who made every photo, flag and map on the Diplomatica Factbook, and the license each is used under.';
+const jsonld = [webPage('WebPage', '/image-credits/', 'Image credits', description)];
+const licenses = getLicenses();
+const rows = getEntities().map((e) => ({ e, m: getMedia(e.id) }));
+const photos = rows.filter((r) => r.m.photo).sort((a, b) => a.e.name.localeCompare(b.e.name));
+const flags = rows.filter((r) => r.m.flag).length;
+const maps = rows.filter((r) => r.m.locator_map).length;
+const byLicense = Object.entries(photos.reduce((n, { m }) => ({ ...n, [m.photo.license_name ?? m.photo.license_id]: (n[m.photo.license_name ?? m.photo.license_id] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
+---
+<Base title="Image credits" description={description} jsonld={jsonld}>
+  <h1 style="margin-top:40px">Image credits</h1>
+  <p class="lede">Thank you to the photographers and projects whose work illustrates this site. Every image here can be reused under the license shown, crediting its author.</p>
+
+  <div class="prose">
+    <h2 id="maps">Locator maps and share cards ({maps})</h2>
+    <p>Drawn by Diplomatica from <a href="https://www.naturalearthdata.com/">Natural Earth</a> 5.1.2 boundary data (public domain). Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "Diplomatica, from Natural Earth" and link to the country page. Boundaries are de facto and imply no position on disputed territory.</p>
+    <h2 id="flags">Flags ({flags})</h2>
+    <p>From <a href="https://github.com/lipis/flag-icons">flag-icons</a> v7.5.0 by Panayiotis Lipiridis and contributors, MIT License. The copyright notice is at <a href="/media/flags/LICENSE.txt">/media/flags/LICENSE.txt</a>. Territories without a flag of their own in that set show the flag of the country that administers them.</p>
+    <h2 id="photos">Photos ({photos.length})</h2>
+    <p>All photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>. We use only files that are public domain or under CC0, CC BY or CC BY-SA, and a person checks each one before it appears. We resize and convert them to WebP; we don't otherwise alter them. Licenses: {byLicense.map(([l, n], i) => <>{i ? ', ' : ''}{l} ({n})</>)}.</p>
+    <p>If you are the author of a photo and want it credited differently or removed, see <a href="/contact/">contact</a>.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Place</th><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">License</th><th scope="col">Original</th></tr></thead>
+      <tbody>
+        {photos.map(({ e, m: { photo: p } }) => (
+          <tr id={`photo-${e.id}`}>
+            <td><a href={`/country/${e.id}/`}>{e.name}</a></td>
+            <td>{p.caption}</td>
+            <td>{p.creator}</td>
+            <td><a href={p.license_url ?? licenses.get(p.license_id)?.url}>{p.license_name ?? licenses.get(p.license_id)?.name}</a></td>
+            <td><a href={p.source_url}>Commons file page</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

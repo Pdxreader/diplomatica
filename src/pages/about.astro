@@ -1,22 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getEntities, publicFields, getSources } from '../lib/data.js';
+import { webPage, CONTACT_EMAIL } from '../lib/seo.js';
+const description = 'Why the Diplomatica Factbook exists, where its data comes from, how it stays trustworthy, and who it is for.';
+const jsonld = [webPage('AboutPage', '/about/', 'About the Diplomatica Factbook', description)];
 ---
-<Base title="About" description="Why the Diplomatica Factbook exists, where its data comes from, and how it stays trustworthy." nav="about">
+<Base title="About" description={description} nav="about" jsonld={jsonld}>
   <div class="prose">
     <h1 style="margin-top:40px">About the Diplomatica Factbook</h1>
     <p class="lede">For more than sixty years, <em>The World Factbook</em> was where students, journalists, travelers and analysts went for quick, reliable facts about every country. The CIA shut it down on 4 February 2026.</p>
-    <p>The Diplomatica Factbook keeps that resource alive and builds on it. We start from the Factbook's final edition, which is in the public domain, and add fresher figures from open official sources over time. We are independent and not affiliated with, or endorsed by, the CIA or any government.</p>
-    <h2>How we keep it trustworthy</h2>
+    <p>The Diplomatica Factbook keeps that resource alive and builds on it. We start from the Factbook's final edition, which is in the public domain, and add fresher figures from open official sources over time. Today it covers {getEntities().length} countries, territories and oceans across {publicFields().length} fields, from {getSources().size} sources.</p>
+
+    <h2 id="independence">Independent</h2>
+    <p>Diplomatica is independent. We are not affiliated with, or endorsed by, the CIA, the U.S. government, the World Bank, the United Nations or any other government or publisher whose data we use. Naming a source means we took a figure from it, not that it reviewed our work.</p>
+
+    <h2 id="trust">How we keep it trustworthy</h2>
     <ul>
       <li>Every figure names its source, its license, and the period it describes.</li>
       <li>Nothing is overwritten. When a source publishes a new value, it is added as a new record and the old one is kept.</li>
       <li>When sources disagree, we show the most recent period first, and list where it came from.</li>
       <li>Values we calculate ourselves, like population density, are labeled as derived and explain how.</li>
+      <li>Changes of leader from community-edited sources are checked against news or official reports before they appear.</li>
     </ul>
-    <h2>Made for people and AI</h2>
+    <p>The <a href="/methodology/">methodology</a> explains each rule in detail, and the <a href="/corrections/">corrections policy</a> explains how to tell us about a mistake.</p>
+
+    <h2 id="people-and-ai">Made for people and AI</h2>
     <p>Pages are plain and fast. Every fact has a permanent link, every page has a <a href="/data/">JSON version</a>, and <a href="/llms.txt">llms.txt</a> tells AI assistants how to cite us.</p>
-    <p>See <a href="/sources/">sources and licenses</a> for details.</p>
-    <h2 id="privacy">Privacy</h2>
-    <p>We use Google Analytics to count visits and see which pages are useful. It is set so it does not store cookies for visitors in the European Economic Area, the UK or Switzerland, and it is never used for advertising. The API and Markdown files carry no tracking at all. We don't sell or share personal data.</p>
+
+    <h2 id="funding">How it is paid for</h2>
+    <p>The website and the API are free, with no account and no ads. We plan to offer paid data products later, such as bulk downloads, history and change alerts. The free site will stay free, and paid plans will never change what a fact says.</p>
+
+    <h2 id="more">More</h2>
+    <ul>
+      <li><a href="/sources/">Sources and licenses</a> and <a href="/image-credits/">image credits</a></li>
+      <li><a href="/privacy/">Privacy</a> and <a href="/terms/">terms of use</a></li>
+      <li><a href="/accessibility/">Accessibility</a></li>
+      <li><a href="/contact/">Contact us</a>{CONTACT_EMAIL && <> at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></>}</li>
+    </ul>
   </div>
 </Base>

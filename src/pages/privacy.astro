@@ -1,0 +1,84 @@
+---
+// TEMPLATE FOR LEGAL REVIEW. Written to match what the site actually does on
+// 2026-12-03 (see docs/legal-pages.md). Have a lawyer check it, and fill in the
+// operator's legal name and address, before relying on it.
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { webPage, POLICY_DATE, GA_ID } from '../lib/seo.js';
+const description = 'What the Diplomatica Factbook collects when you visit (very little), the cookies it uses, who processes the data, and your choices.';
+const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
+---
+<Base title="Privacy policy" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Privacy policy</h1>
+    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="lede">We don't have accounts, sign-ups, comments or ads, so we collect very little. We count visits to learn which pages are useful, and our host processes basic request data to deliver the site and keep it secure. We don't sell personal data or use it for advertising.</p>
+
+    <h2 id="summary">The short version</h2>
+    <ul>
+      <li>You can read every page and use the API without telling us who you are.</li>
+      <li>We use Google Analytics and Cloudflare Web Analytics to count visits. Neither is used for advertising.</li>
+      <li>Visitors in the European Economic Area, the UK and Switzerland, and anyone whose browser sends Global Privacy Control, get no analytics cookies.</li>
+      <li>The API, Markdown files and llms.txt contain no tracking code.</li>
+      <li>If you email us, we use your message only to reply and to fix what you reported.</li>
+    </ul>
+
+    <h2 id="who">Who we are</h2>
+    <p>This site, diplomatica.io, is run by Diplomatica ("we"). For anything in this policy, email <Email subject="Privacy" />.</p>
+
+    <h2 id="collect">What we collect and why</h2>
+    <h3>When you visit a page</h3>
+    <p>Our host, Cloudflare, receives the technical details every web request carries: your IP address, the page you asked for, the time, the referring page, and your browser's user agent. Cloudflare uses them to deliver the page and to block attacks and abuse. We don't see a log of individual IP addresses for normal visits.</p>
+    {GA_ID && <>
+      <h3 id="google-analytics">Google Analytics</h3>
+      <p>Our pages load Google Analytics 4 so we can count visits, see which pages and countries people read, and where visitors come from. It records the page, the referring site, your approximate location (country and city, worked out from your IP address), device type, browser, operating system, screen size and language. Google Analytics 4 does not log or store IP addresses. We have turned off Google signals and ad personalization, and no advertising data is collected.</p>
+      <p>Outside the European Economic Area, the UK and Switzerland, Google Analytics sets two first-party cookies (listed below) holding a random ID, so it can tell a returning visitor from a new one. Inside those regions, and anywhere your browser sends <a href="https://globalprivacycontrol.org/">Global Privacy Control</a>, it sets no cookies and sends only a cookieless signal that a page was viewed, which cannot link your visits together.</p>
+    </>}
+    <h3 id="cloudflare-analytics">Cloudflare Web Analytics</h3>
+    <p>Cloudflare also measures page views and page load speed with a small script. It uses no cookies or local storage and does not fingerprint visitors. It records the page, the referring site, the browser and device type, the country, and load times.</p>
+    <h3>When you use the API or Markdown files</h3>
+    <p>JSON, Markdown and text files contain no analytics code. Cloudflare still receives the request details described above, which it uses to deliver files and to protect the site from abuse. We may use aggregate request counts to plan capacity.</p>
+    <h3>When you email us</h3>
+    <p>We receive your email address, name if you include it, and your message. We use them only to reply and act on what you sent, for example to correct a fact. We keep messages as long as needed for that and for our records of corrections.</p>
+
+    <h2 id="cookies">Cookies</h2>
+    <p>We set no cookies of our own. The only cookies are Google Analytics', and only outside the regions named above.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Lasts</th></tr></thead>
+        <tbody>
+          <tr><td><code>_ga</code></td><td>Google Analytics</td><td>A random ID to tell visitors apart</td><td>2 years</td></tr>
+          <tr><td><code>_ga_{GA_ID.replace(/^G-/, '')}</code></td><td>Google Analytics</td><td>Keeps the state of your current visit</td><td>2 years</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>You can delete or block these cookies in your browser settings, turn on Global Privacy Control, or install Google's <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out add-on</a>. The site works the same either way.</p>
+
+    <h2 id="processors">Who processes data for us</h2>
+    <ul>
+      <li><strong>Cloudflare, Inc.</strong> hosts the site and provides Web Analytics. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+      {GA_ID && <li><strong>Google LLC</strong> provides Google Analytics. <a href="https://policies.google.com/privacy">Google privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</li>}
+    </ul>
+    <p>Both companies are based in the United States and process data there and elsewhere. Both take part in the EU-U.S. Data Privacy Framework and its UK and Swiss extensions. We don't share personal data with anyone else, except where the law requires it.</p>
+    <p>Photos, flags and maps are served from our own site, so viewing them sends nothing to Wikimedia or other image sources. Links to sources take you to other sites with their own privacy policies.</p>
+
+    <h2 id="retention">How long we keep it</h2>
+    <p>Google Analytics keeps visit-level data for no more than 14 months, then keeps only aggregate reports. Cloudflare keeps request logs for a short period under its own policy. Emails are kept as described above.</p>
+
+    <h2 id="legal-basis">Legal basis (EEA, UK and Switzerland)</h2>
+    <p>We rely on our legitimate interest in running a secure, working website and understanding, in aggregate, how it is used. Because we set no analytics cookies for visitors in these regions, we do not ask for cookie consent.</p>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Depending on where you live, you may have the right to ask what personal data we hold about you, to have it corrected or deleted, to object to or restrict how we use it, and to receive a copy. Because we don't link analytics data to names or emails, we usually can't find a particular visitor's analytics records, but we will help where we can. Email <Email subject="Privacy" /> and we will answer within the time the law allows. You can also complain to your local data protection authority.</p>
+    <p><strong>California and other U.S. states:</strong> we do not sell personal information or share it for cross-context behavioral advertising, and we honor Global Privacy Control signals. In the past 12 months we have collected only online identifiers (a cookie ID, and IP addresses handled by our host) and internet activity (pages viewed), for the purposes above.</p>
+
+    <h2 id="children">Children</h2>
+    <p>The site is for a general audience and is safe for students. We don't knowingly collect personal information from children under 13, and nothing on the site asks for it.</p>
+
+    <h2 id="security">Security</h2>
+    <p>The site is served only over HTTPS. It has no logins and stores no personal data in a database of its own.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>If we change what we collect, for example by adding accounts for paid data plans, we will update this page before the change takes effect and change the date at the top.</p>
+  </div>
+</Base>

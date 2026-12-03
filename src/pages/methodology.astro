@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntities, publicFields, getSources } from '../lib/data.js';
+import { webPage, POLICY_DATE } from '../lib/seo.js';
+const description = 'How the Diplomatica Factbook chooses, checks, updates and labels its facts: sources, periods, priorities, derived values, leaders and rankings.';
+const jsonld = [webPage('WebPage', '/methodology/', 'Methodology', description)];
+const PLURAL = { sovereign: 'sovereign countries', dependency: 'dependencies and territories', disputed: 'disputed territories', ocean: 'oceans', world: 'world summary', other: 'others (Antarctica and the European Union)' };
+const kinds = Object.entries(getEntities().reduce((n, e) => ({ ...n, [e.kind]: (n[e.kind] ?? 0) + 1 }), {}));
+const sources = [...getSources().values()].sort((a, b) => b.priority - a.priority || a.dataset.localeCompare(b.dataset));
+---
+<Base title="Methodology" description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">Methodology</h1>
+    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="lede">The short version: every fact is a record with a source, a license and a period. We never overwrite a record, we show the newest period, and we say plainly when we calculated something ourselves.</p>
+
+    <h2 id="coverage">What we cover</h2>
+    <p>{getEntities().length} places in {publicFields().length} fields: {kinds.map(([k, n], i) => <>{i ? (i === kinds.length - 1 ? ' and ' : ', ') : ''}{n} {PLURAL[k] ?? k}</>)}. The list of places and their codes follows the final edition of the CIA <em>World Factbook</em>, so a place being listed does not mean we take a view on its status.</p>
+
+    <h2 id="model">How a fact is stored</h2>
+    <p>Each fact is an <strong>observation</strong>: one value, for one place and one field, for one period, from one source, under one license. It also records when the source published it (<code>as_of</code>), when we retrieved it, and how it was made (<code>method</code>: reported by the source, from the Factbook's final edition, or derived by us). Field keys like <code>people.population</code> never change once published.</p>
+
+    <h2 id="current">Which value a page shows</h2>
+    <ol>
+      <li>The value for the <strong>most recent period</strong> wins. A 2025 World Bank figure replaces a 2024 Factbook estimate on the page.</li>
+      <li>If two sources cover the same period, the one with the higher <strong>priority</strong> wins. National statistics offices rank above international compilations, which rank above the Factbook's final edition.</li>
+      <li>The older values are kept. Nothing is deleted when a newer figure arrives.</li>
+    </ol>
+    <p>The "period" is the time a figure describes, for example "2025" or "2026 Q3". It is often a year or more earlier than the date it was published, and many figures, especially from the Factbook, are estimates. Each page shows both.</p>
+
+    <h2 id="sources">Sources and their priority</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Source</th><th scope="col">Priority</th><th scope="col">Updates</th></tr></thead>
+        <tbody>
+          {sources.map((s) => <tr><td><a href={`/sources/#${s.id}`}>{s.publisher}, {s.dataset}</a></td><td>{s.priority}</td><td>{s.cadence}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="updates">How data is updated</h2>
+    <p>An automated job checks the World Bank, the UN and Wikidata each month and proposes the changes as a reviewable update. A person reviews it before it goes live. Some national figures, such as U.S. federal statistics and Taiwan's and Palestine's official figures, are entered by hand from the publisher's release, with a link to that release. The Factbook's final edition is frozen and does not change.</p>
+
+    <h2 id="leaders">Heads of state and government</h2>
+    <p>Leader names come from the Factbook's final edition, updated from Wikidata. Because anyone can edit Wikidata, a new name only appears if the Factbook already names the same person in the same role, or if we have checked the change against a news or official report and recorded that link. Unconfirmed changes wait for review, and the page keeps the last confirmed name.</p>
+
+    <h2 id="derived">Values we calculate</h2>
+    <p>Some fields are derived by us, for example population density (latest population divided by total area). These are labeled "derived", name the inputs they use, and are released under CC0. We don't adjust, smooth or fill in values that sources did not publish.</p>
+
+    <h2 id="numbers">Numbers, units and rounding</h2>
+    <p>We show figures as the source published them, in the source's units, and we don't convert currencies. Money is in U.S. dollars where the source gives it that way. Factbook text values are kept word for word. Numbers used for rankings and comparisons are read from that text and may lose qualifiers like "est.", which the page still shows.</p>
+
+    <h2 id="rankings">Rankings</h2>
+    <p>Rankings list sovereign countries only, by each country's current value. Countries' values can describe different years, so each row shows its period. A country is left out of a ranking when no source has a value for it.</p>
+
+    <h2 id="borders">Borders, names and disputed places</h2>
+    <p>Place names follow the Factbook's final edition. Our locator maps use Natural Earth's de facto boundaries. Neither implies any position on disputed territory or political status.</p>
+
+    <h2 id="licenses">Licenses</h2>
+    <p>Every fact carries its source's license. Facts whose commercial reuse needs checking are labeled "review" and kept out of any paid bulk files until cleared. See <a href="/sources/#licenses">licenses</a> and <a href="/terms/#reuse">reusing our data</a>.</p>
+
+    <h2 id="mistakes">Mistakes</h2>
+    <p>If something is wrong, please tell us. The <a href="/corrections/">corrections policy</a> explains what happens next.</p>
+  </div>
+</Base>
