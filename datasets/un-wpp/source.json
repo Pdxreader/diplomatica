@@ -1,0 +1,12 @@
+{
+  "id": "un-wpp",
+  "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+  "dataset": "World Population Prospects 2024",
+  "url": "https://population.un.org/wpp/",
+  "license_id": "cc-by-3.0-igo",
+  "cadence": "every two years; checked monthly by the Refresh data workflow",
+  "priority": 45,
+  "last_checked": "2026-12-03",
+  "short_name": "UN Population Division",
+  "refresh": "npm run refresh:wpp"
+}

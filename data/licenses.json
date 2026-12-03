@@ -115,5 +115,27 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 4.0.",
     "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
+  },
+  {
+    "id": "cc-by-3.0-igo",
+    "name": "Creative Commons Attribution 3.0 IGO",
+    "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. CC BY 3.0 IGO."
+  },
+  {
+    "id": "tw-ogdl-1.0",
+    "name": "Open Government Data License, version 1.0 (Taiwan)",
+    "url": "https://data.gov.tw/license",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Open Government Data License v1.0 (Taiwan)."
+  },
+  {
+    "id": "pcbs-terms",
+    "name": "PCBS terms of use (attribution, modelled on Creative Commons Attribution)",
+    "url": "https://pcbs.gov.ps/en/reference/terms-of-use/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Palestinian Central Bureau of Statistics, via Diplomatica Factbook.",
+    "note": "PCBS allows copying, reuse and commercial use of its published statistics on condition that PCBS is named as the source."
   }
 ]

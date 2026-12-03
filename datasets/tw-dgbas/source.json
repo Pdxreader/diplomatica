@@ -1,0 +1,11 @@
+{
+  "id": "tw-dgbas",
+  "publisher": "Directorate-General of Budget, Accounting and Statistics (DGBAS), Executive Yuan, Taiwan",
+  "dataset": "National accounts, consumer prices and labour force releases",
+  "url": "https://eng.dgbas.gov.tw/",
+  "license_id": "tw-ogdl-1.0",
+  "cadence": "quarterly (GDP), monthly (prices, labour); refreshed by hand",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "DGBAS"
+}

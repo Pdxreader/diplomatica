@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "senegal",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Senegal (head of state)",
+     "text": "Bassirou Diomaye Faye, since 2 April 2024"
+    },
+    {
+     "label": "Prime Minister of Senegal (head of government)",
+     "text": "Ahmadou Al Aminou Lo, since 25 May 2026"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing. Wikidata was out of date for Ahmadou Al Aminou Lo; that entry was checked against the linked page on 3 December 2026.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026, with corrections checked by Diplomatica",
+  "url": "https://primature.sn/publications/actualites/ahmadou-al-aminou-mohamed-lo-nouveau-premier-ministre-du-senegal"
+ }
+]
