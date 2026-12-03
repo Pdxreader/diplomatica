@@ -102,10 +102,34 @@ const getCurrent = once(() => {
       const qa = sources.get(r.source_id)?.priority ?? 0, qb = sources.get(prev.source_id)?.priority ?? 0;
       if (pa > pb || (pa === pb && qa > qb)) best.set(r.field_key, r);
     }
+    supersedeLeaders(best);
     out.set(id, best);
   }
   return out;
 });
+
+// The Factbook's executive-branch text names the chief of state and head of
+// government as of February 2026. When a newer, checked leaders entry exists,
+// those two lines are dropped from the view (the stored row is unchanged), so a
+// page never names two different prime ministers.
+const LEADER_LINE = /^(chief of state|head of government)$/i;
+function supersedeLeaders(best) {
+  const leaders = best.get('government.leaders');
+  const exec = best.get('government.executive_branch');
+  if (!leaders || !exec || leaders.source_id === exec.source_id || !Array.isArray(exec.value?.items)) return;
+  if (!exec.value.items.some((i) => LEADER_LINE.test(i.label))) return;
+  const src = getSources().get(leaders.source_id);
+  const m = String(leaders.period ?? '').match(/^(\d{4})-(\d{2})/);
+  const when = m ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1]} ${m[1]}` : leaders.period;
+  best.set('government.executive_branch', {
+    ...exec,
+    value: {
+      ...exec.value,
+      items: exec.value.items.filter((i) => !LEADER_LINE.test(i.label)),
+    },
+    note: [exec.note, `The Factbook's February 2026 chief of state and head of government are left out here; see Current leaders (${src?.short_name ?? src?.publisher ?? leaders.source_id}, ${when}).`].filter(Boolean).join(' '),
+  });
+}
 
 export function currentValues(entityId, { includePremium = false } = {}) {
   const m = getCurrent().get(entityId) || new Map();
