@@ -232,9 +232,9 @@ async function main() {
       const r = await fetch(FLAGS + e.iso2.toLowerCase() + '.svg');
       if (r.ok) {
         fs.mkdirSync(path.join(ROOT, 'public/media/flags'), { recursive: true });
-        fs.writeFileSync(path.join(ROOT, `public/media/flags/${id}.svg`), await r.text());
+        fs.writeFileSync(path.join(ROOT, `public/media/flags/flag-of-${id}.svg`), await r.text());
         keep.push({
-          entity_id: id, kind: 'flag', path: `/media/flags/${id}.svg`, width: 640, height: 480,
+          entity_id: id, kind: 'flag', path: `/media/flags/flag-of-${id}.svg`, width: 640, height: 480,
           alt: `Flag of ${nameIn(e)}`,
           creator: 'flag-icons contributors', source_url: `https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/${e.iso2.toLowerCase()}.svg`,
           license_id: 'mit', retrieved: today,
@@ -249,9 +249,9 @@ async function main() {
     const capF = f && places.features.find((p) => p.properties.adm0cap === 1 && p.properties.adm0_a3 === f.properties.ADM0_A3);
     const capital = capF ? { name: e.capital || capF.properties.name, coords: capF.geometry.coordinates } : null;
     fs.mkdirSync(path.join(ROOT, 'public/media/maps'), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, `public/media/maps/${id}.svg`), locatorMap(e, f, world50, world110, capital));
+    fs.writeFileSync(path.join(ROOT, `public/media/maps/map-of-${id}.svg`), locatorMap(e, f, world50, world110, capital));
     keep.push({
-      entity_id: id, kind: 'locator_map', path: `/media/maps/${id}.svg`, width: W, height: H,
+      entity_id: id, kind: 'locator_map', path: `/media/maps/map-of-${id}.svg`, width: W, height: H,
       alt: `Map of ${nameIn(e)} and its neighbors${capital ? `, with ${capital.name} marked` : ''}. A small world map shows where it is.`,
       creator: 'Diplomatica', source_url: 'https://www.naturalearthdata.com/', based_on: 'Natural Earth 5.1.2 (public domain)',
       license_id: 'cc-by-4.0', retrieved: today,
