@@ -115,6 +115,14 @@ or a set of shares (religions, export partners) is split for display by the rule
 `src/lib/display.js`; the stored text is not changed. Add a key there to give a new text
 field the same treatment.
 
+## Refreshing
+
+`scripts/refresh/` holds one script per open source. The **Refresh data** GitHub Action runs them
+(monthly on the 6th, by hand from the Actions tab, or on a `claude/**` or `data/**` branch that changes
+the scripts), runs the tests and commits the result; on main it opens a pull request instead.
+GitHub's runners can reach the source APIs; the build never calls them. An unchanged value keeps its
+first `retrieved_at`, so a run only shows up in git when a number moved or a new release came out.
+
 ## Licensing gate
 
 Every row needs a `license_id`. `npm run export:bulk` (the paid bulk files) refuses any row
@@ -130,5 +138,14 @@ shown free on the site but never ends up in files we sell.
   row names its release and URL. To refresh one, add a row with the new period; older rows stay.
 - `ap-election-calls/`: election outcomes restated from Associated Press race calls (as reported
   by NPR). License `facts-cited`: shown on the site, kept out of paid files until reviewed.
+- `wb-wdi/`: World Bank World Development Indicators for every country (25 indicators, latest three
+  years), built by `npm run refresh:wb`. CC BY 4.0, except series the World Bank republishes from
+  IMF, ITU, SIPRI and UN IGME, which carry `wdi-third-party` (shown on the site, kept out of paid files).
+- `wikidata-leaders/`: current heads of state and government from Wikidata, built by
+  `npm run refresh:leaders`. License `cc0-community`. Wikidata has stale and vandalised entries, so a
+  leader is published only when the Factbook's final edition names the same person in the same role,
+  or when the change is listed in `approved.json` with the news or official page it was checked
+  against. Everything else is listed in `review.json` and that page keeps the Factbook text. To
+  approve a change, add it to `approved.json` and run `npm run refresh:leaders -- --offline`.
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.
