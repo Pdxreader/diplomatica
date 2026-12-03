@@ -276,7 +276,7 @@ const jsonld = {
       <div class="where-text">
         {media.photo && (
           <figure class="photo">
-            <img src={media.photo.path} srcset={`${media.photo.path_small} 640w, ${media.photo.path} 1280w`} sizes="(max-width: 760px) 100vw, 440px"
+            <img src={media.photo.path} srcset={`${media.photo.path_small} 500w, ${media.photo.path} 960w`} sizes="(max-width: 760px) 100vw, 440px"
               width={media.photo.width} height={media.photo.height} alt={media.photo.alt} loading="lazy" decoding="async" />
             <figcaption>
               {media.photo.caption}. Photo: <a href={media.photo.source_url}>{media.photo.creator}</a>,
