@@ -1,0 +1,11 @@
+{
+  "id": "us-cdc-nchs",
+  "publisher": "Centers for Disease Control and Prevention, National Center for Health Statistics",
+  "dataset": "National Vital Statistics System",
+  "url": "https://www.cdc.gov/nchs/nvss/",
+  "cadence": "annual final data; quarterly provisional data",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "CDC/NCHS"
+}

@@ -15,4 +15,13 @@ const licenses = getLicenses();
       <p style="margin:0;font-size:.92rem">License: <a href={licenses.get(s.license_id)?.url}>{licenses.get(s.license_id)?.name}</a> · Commercial use: {licenses.get(s.license_id)?.commercial} · Updates: {s.cadence} · Last checked {s.last_checked}{s.mirror_commit && <> · Mirror commit <code>{s.mirror_commit.slice(0, 7)}</code></>}</p>
     </section>
   ))}
+  <h2 id="licenses">Licenses</h2>
+  <p>Each fact carries one of these license ids in the API. Only licenses marked commercial "yes" go into paid bulk files.</p>
+  {[...licenses.values()].map((l) => (
+    <section id={l.id} class="card" style="padding:14px 18px;margin:12px 0">
+      <h3 style="margin:0 0 4px">{l.name} <code style="font-weight:400">{l.id}</code></h3>
+      <p style="margin:0;font-size:.92rem">Commercial use: {l.commercial}{l.url && !l.url.includes('diplomatica.io') && <> · <a href={l.url}>License text</a></>}</p>
+      {l.note && <p style="margin:6px 0 0;font-size:.92rem" class="muted">{l.note}</p>}
+    </section>
+  ))}
 </Base>

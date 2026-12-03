@@ -1,46 +1,114 @@
 ---
+// Country page template. Every country uses it; the United States page is the
+// reference example (it has the most fresh, non-Factbook sources).
+//
+// Order: header and summary, headline figures, latest official figures (a table of
+// every value newer than the Factbook), leaders, quick answers, then every field by
+// category, then numbered references. Lists render as lists, prose as paragraphs,
+// and every value carries its period and a numbered link to its source.
 import Base from '../../layouts/Base.astro';
-import FieldValue from '../../components/FieldValue.astro';
+import Blocks from '../../components/Blocks.astro';
 import {
   getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, getAliasMap,
-  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE,
+  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
 } from '../../lib/data.js';
-import { breadcrumbs, dataset, yearSpan } from '../../lib/seo.js';
-import { quickAnswers } from '../../lib/answers.js';
+import { breadcrumbs, dataset, yearSpan, licenseUrl } from '../../lib/seo.js';
+import { quickAnswers, firstText } from '../../lib/answers.js';
+import { valueBlocks, PROSE_FIELDS, fingerprint, nameCase } from '../../lib/display.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
 }
 
+const FACTBOOK = 'cia-factbook-final';
 const e = getEntity(Astro.params.id);
 const values = currentValues(e.id);
 const url = pageUrl(e);
 const sources = getSources();
 const licenses = getLicenses();
+const the = nameIn(e), The = NameIn(e);
+const sovereign = e.kind === 'sovereign';
 
-// Group current values by category, in catalog order.
+// Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const showPeriod = (p) => {
+  if (!p) return null;
+  const s = String(p);
+  let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}`;
+  if ((m = s.match(/^(\d{4})-(\d{2})$/))) return `${MON[+m[2] - 1]} ${m[1]}`;
+  if ((m = s.match(/^(\d{4})-Q(\d)$/))) return `Q${m[2]} ${m[1]}`;
+  return s;
+};
+const METHOD_NOTE = { estimate: 'estimate', forecast: 'forecast', derived: 'calculated' };
+
+// Fields grouped by category in catalog order. Values the Factbook prints twice
+// (climate, land use, urbanization) are shown once, in their first section.
+const seen = new Set();
 const groups = CATEGORIES.map((c) => ({
   ...c,
   rows: [...values.values()]
     .map((obs) => ({ obs, f: getField(obs.field_key) }))
     .filter((r) => r.f?.category === c.id)
-    .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6)),
+    .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6))
+    .filter(({ obs }) => {
+      const fp = fingerprint(obs.value);
+      if (fp.length > 40 && seen.has(fp)) return false;
+      seen.add(fp);
+      return true;
+    }),
 })).filter((g) => g.rows.length);
+const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
+
+// Numbered references, in the order facts appear on the page.
+const { refs, of: refOf } = references(shown);
+const shortSource = (obs) => (obs.source_id === FACTBOOK ? 'CIA World Factbook' : sources.get(obs.source_id)?.short_name ?? sources.get(obs.source_id)?.publisher ?? obs.source_id);
 
 const facts = KEY_FACTS.map((k) => {
-  const obs = values.get(k.key);
-  const text = k.text ? k.text(e) : obs?.value_num != null ? formatNum(obs, getField(k.key)) : null;
-  return text ? { ...k, obs, text, rank: getField(k.key)?.rankable && e.kind === 'sovereign' ? rankOf(e.id, k.key) : null } : null;
+  const key = k.keys.find((x) => values.get(x) && (k.text || values.get(x).value_num != null)) ?? k.keys[0];
+  const obs = values.get(key);
+  const text = k.text ? k.text(e, obs) : obs?.value_num != null ? formatNum(obs, getField(key)) : null;
+  const f = getField(key);
+  if (!text) return null;
+  return {
+    ...k, key, obs, text,
+    label: key.endsWith('_ppp') && k.label.startsWith('GDP') ? `${k.label} (PPP)` : k.label,
+    rank: f?.rankable && sovereign ? rankOf(e.id, key) : null,
+  };
 }).filter(Boolean);
 
-const background = values.get('intro.background')?.value?.text?.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') ?? '';
-const firstSentence = background.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
+// Every value newer than the Factbook's final edition, for the "Latest figures" table.
+const fresh = shown
+  .filter((o) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived')
+  .map((o) => ({ obs: o, f: getField(o.field_key) }));
+const freshTable = fresh.filter(({ obs }) => obs.value_num != null);
+
+// Leaders: a curated field, else the Factbook's executive branch.
+const leaderObs = values.get('government.leaders') ?? values.get('government.executive_branch');
+const leaderItems = leaderObs?.value?.items?.filter((i) => /president|minister|chief|monarch|king|queen|speaker|leader|chancellor|head/i.test(i.label)) ?? [];
+
+// Background as prose: first paragraph up top, the rest in the Introduction section.
+const background = values.get('intro.background');
+const bgText = (background?.value?.text ?? '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
+const firstSentence = bgText.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
+
 const answers = quickAnswers(e);
-// Lead the snippet with the numbers people search for, then what the page covers.
+const num = (k) => (values.get(k)?.value_num != null ? formatNum(values.get(k), getField(k)) : null);
+const per = (k) => (values.get(k)?.period ? ` (${showPeriod(values.get(k).period)})` : '');
+const gdpKey = values.get('economy.gdp_nominal')?.value_num != null ? 'economy.gdp_nominal' : 'economy.gdp_ppp';
+const govType = firstText(values.get('government.government_type')?.value);
+
+// One-paragraph summary that reads well and quotes well.
+const summary = [
+  govType && e.region ? `${The} is ${/^[aeiou]/i.test(govType) ? 'an' : 'a'} ${govType} in ${e.region}.` : `${The} is in ${e.region}.`,
+  num('people.population') && `It has a population of ${num('people.population')}${per('people.population')}${e.capital ? ` and its capital is ${e.capital.replace(/\.$/, '')}` : ''}.`,
+  num(gdpKey) && `Its GDP${gdpKey.endsWith('ppp') ? ' at purchasing power parity' : ''} is ${num(gdpKey)}${per(gdpKey)}${num('economy.gdp_growth_real') ? `, with real growth of ${num('economy.gdp_growth_real')}${per('economy.gdp_growth_real')}` : ''}.`,
+].filter(Boolean).join(' ');
+
 const lead = [
-  values.get('people.population')?.value_num != null && `population ${formatNum(values.get('people.population'), getField('people.population'))}${values.get('people.population').period ? ` (${values.get('people.population').period})` : ''}`,
-  e.capital && `capital ${e.capital}`,
-  values.get('economy.gdp_ppp')?.value_num != null && `GDP (PPP) ${formatNum(values.get('economy.gdp_ppp'), getField('economy.gdp_ppp'))}`,
+  num('people.population') && `population ${num('people.population')}${per('people.population')}`,
+  e.capital && `capital ${e.capital.replace(/\.$/, '')}`,
+  num(gdpKey) && `GDP ${num(gdpKey)}${per(gdpKey)}`,
 ].filter(Boolean).join(', ');
 const description = (lead
   ? `${e.name} facts: ${lead}. Economy, government, people and geography, each figure with its source and year.`
@@ -48,39 +116,66 @@ const description = (lead
 const pageTitle = e.kind === 'ocean' || e.kind === 'world'
   ? `${e.name}: facts, figures and data`
   : `${e.name}: population, GDP, capital and key facts`;
-const usedSources = [...new Set([...values.values()].map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
+
+// Freshest dates on the page: when facts were last checked, and the newest release.
+const updated = shown.map((o) => o.retrieved_at).filter(Boolean).sort().at(-1) ?? null;
+const showDate = (d) => (d ? showPeriod(d) : '');
+const usedSources = [...new Set(shown.map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
 const pageCitation = `Diplomatica Factbook, "${e.name}." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
-const srcLabel = (obs) => {
-  const s = sources.get(obs.source_id);
-  return s?.id === 'cia-factbook-final' ? null : `${s?.publisher ?? obs.source_id}${obs.period ? `, ${obs.period}` : ''}`;
+const keyFor = (obs) => obs.field_key;
+const metaFor = (obs) => {
+  const bits = [];
+  if (obs.period) bits.push(showPeriod(obs.period));
+  if (METHOD_NOTE[obs.method]) bits.push(METHOD_NOTE[obs.method]);
+  return bits.join(', ');
 };
 
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    dataset({
-      path: `/country/${e.id}/`,
-      name: `${e.name}: country data from the Diplomatica Factbook`,
-      description: `${values.size} current facts about ${e.name} (population, economy, government, geography, energy, military and more), each with its source, license and the period it describes.`,
-      keywords: [e.name, e.iso3, 'country data', 'population', 'GDP', 'World Factbook'].filter(Boolean),
-      sourceIds: [...values.values()].map((o) => o.source_id),
-      distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
-      temporal: yearSpan([...values.values()]),
-      spatial: { '@id': `${url}#entity` },
-    }),
+    {
+      ...dataset({
+        path: `/country/${e.id}/`,
+        name: `${e.name}: country data from the Diplomatica Factbook`,
+        description: `${shown.length} current facts about ${the} (population, economy, government, geography, energy, military and more), each with its source, license and the period it describes.`,
+        keywords: [e.name, e.iso3, 'country data', 'population', 'GDP', 'World Factbook'].filter(Boolean),
+        sourceIds: shown.map((o) => o.source_id),
+        distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
+        temporal: yearSpan(shown),
+        spatial: { '@id': `${url}#entity` },
+        variables: facts.filter((k) => k.obs?.value_num != null).map((k) => ({
+          '@type': 'PropertyValue',
+          name: getField(k.key)?.label ?? k.label,
+          propertyID: k.key,
+          value: k.obs.value_num,
+          unitText: k.obs.unit ?? getField(k.key)?.unit ?? undefined,
+          ...(k.obs.period ? { description: `Period: ${k.obs.period}. Source: ${sources.get(k.obs.source_id)?.publisher ?? k.obs.source_id}.` } : {}),
+          url: pageUrl(e, k.key),
+        })),
+      }),
+      citation: refs.map((r) => ({
+        '@type': 'CreativeWork',
+        name: r.title,
+        url: r.url,
+        publisher: { '@type': 'Organization', name: r.source?.publisher ?? r.id },
+        ...(r.as_of ? { datePublished: r.as_of } : {}),
+        ...(r.license ? { license: licenseUrl(r.license.id) } : {}),
+      })),
+    },
     ...(answers.length ? [{
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
       mainEntity: answers.map((a) => ({ '@type': 'Question', name: a.q, acceptedAnswer: { '@type': 'Answer', text: a.a, url: `${url}#${a.key}` } })),
     }] : []),
     {
-      '@type': e.kind === 'sovereign' ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
+      '@type': sovereign ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
       '@id': `${url}#entity`,
       name: e.name,
       alternateName: [e.name_official, e.name_local].filter((x) => x && x !== e.name),
       identifier: [e.iso2, e.iso3].filter(Boolean),
       url,
-      description: firstSentence,
+      description: summary || firstSentence,
+      ...(e.capital && sovereign ? { containsPlace: { '@type': 'City', name: e.capital } } : {}),
       ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
     },
     {
@@ -92,7 +187,7 @@ const jsonld = {
       isPartOf: { '@id': `${SITE}/#website` },
       about: { '@id': `${url}#entity` },
       mainEntity: { '@id': `${url}#dataset` },
-      dateModified: new Date().toISOString().slice(0, 10),
+      ...(updated ? { dateModified: updated } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
@@ -101,84 +196,176 @@ const jsonld = {
 ---
 <Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
+  {updated && <meta slot="head" property="article:modified_time" content={updated} />}
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / {e.name}</nav>
 
-  <div class="country-head">
+  <header class="country-head">
     {flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
-    <div>
+    <div class="country-title">
       <h1>{e.name}</h1>
-      <div class="codes">
+      <p class="codes">
         <span class="badge">{KIND_LABEL[e.kind]}</span>
         {e.name_official && e.name_official !== e.name && <> · {e.name_official}</>}
         {e.iso2 && <> · ISO <code>{e.iso2}</code> / <code>{e.iso3}</code></>}
         {' '}· CIA code <code>{e.gec}</code>
+      </p>
+    </div>
+  </header>
+
+  <div class="summary-row">
+    {summary && <p class="lede summary">{summary}</p>}
+    <div class="page-meta">
+      {updated && <div>Facts checked <time datetime={updated}>{showDate(updated)}</time></div>}
+      <div>{shown.length} facts · <a href="#references">{refs.length} sources</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
+      <div class="row">
+        <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
+        <a class="btn btn-sm" href={`/country/${e.id}.md`}>Markdown</a>
+        <a class="btn btn-sm" href="#cite">Cite</a>
       </div>
     </div>
   </div>
 
   {facts.length > 0 && (
-    <dl class="facts" aria-label="Key facts">
-      {facts.map((k) => (
-        <div class="fact">
-          <dt>{k.label}</dt>
-          <dd>
-            <a href={`#${k.key}`}>{k.text}</a>
-            <span class="yr">
-              {k.obs?.period && <>{k.obs.period}</>}
-              {k.rank && <>{k.obs?.period ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
-            </span>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <section aria-labelledby="key-figures">
+      <h2 id="key-figures" class="visually-hidden">Key figures</h2>
+      <dl class="facts">
+        {facts.map((k) => (
+          <div class="fact">
+            <dt>{k.label}</dt>
+            <dd>
+              <a class="fact-val" href={`#${k.key}`}>{k.text}</a>
+              <span class="yr">
+                {[!k.noPeriod && k.obs?.period && showPeriod(k.obs.period), k.obs && k.obs.source_id !== FACTBOOK && k.key !== 'government.capital' && shortSource(k.obs)].filter(Boolean).join(' · ')}
+                {k.rank && <>{k.obs?.period ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {leaderItems.length > 0 && (
+    <section class="leaders" aria-labelledby="leaders">
+      <div class="section-head">
+        <h2 id="leaders">Who leads {the}</h2>
+        <p class="src">
+          {showPeriod(leaderObs.period) ?? ''}{leaderObs.period ? ' · ' : ''}{shortSource(leaderObs)}
+          {refOf(leaderObs) && <> <a class="ref" href={`#ref-${refOf(leaderObs).n}`}>[{refOf(leaderObs).n}]</a></>}
+          {' '}· <a href={`#${leaderObs.field_key}`}>Details</a>
+        </p>
+      </div>
+      <ul class="leader-list">
+        {leaderItems.map((i) => (
+          <li><span class="role">{i.label.charAt(0).toUpperCase() + i.label.slice(1)}</span><span class="who" set:html={leaderObs.source_id === FACTBOOK ? nameCase(i.text) : i.text} /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {freshTable.length > 0 && (
+    <section class="latest" aria-labelledby="latest">
+      <div class="section-head">
+        <h2 id="latest">Latest official figures</h2>
+        <p class="src">Newer than the final CIA World Factbook. Numbers in brackets link to each release.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Latest official figures for {the}, with period and source</caption>
+          <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Value</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {freshTable.map(({ obs, f }, i) => (
+              <>
+              {(i === 0 || freshTable[i - 1].f.category !== f.category) && (
+                <tr class="cat"><th scope="rowgroup" colspan="4">{CATEGORIES.find((c) => c.id === f.category)?.title}</th></tr>
+              )}
+              <tr>
+                <th scope="row"><a href={`#${f.key}`}>{f.label}</a></th>
+                <td class="num">{formatNum(obs, f)}</td>
+                <td>{showPeriod(obs.period)}{METHOD_NOTE[obs.method] && <span class="muted"> ({METHOD_NOTE[obs.method]})</span>}</td>
+                <td>{shortSource(obs)} <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></td>
+              </tr>
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   )}
 
   {answers.length > 0 && (
     <section class="answers" aria-labelledby="quick-answers">
-      <h2 id="quick-answers">{e.name} in brief</h2>
+      <h2 id="quick-answers">{The} in brief</h2>
       <dl>
         {answers.map((a) => (
-          <div><dt>{a.q}</dt><dd>{a.a} <a class="muted" href={`#${a.key}`}>Details</a></dd></div>
+          <div><dt>{a.q}</dt><dd>{a.a.length > 260 ? `${a.a.slice(0, 250).replace(/\s\S*$/, '')}…` : a.a} <a class="muted" href={`#${a.key}`}>Details</a></dd></div>
         ))}
       </dl>
     </section>
   )}
 
   <div class="country-grid">
-    <aside class="toc" aria-label="On this page">
+    <nav class="toc" aria-label="On this page">
       <div class="eyebrow">On this page</div>
       <ol>
+        {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        <li><a href="#references">Sources</a></li>
         <li><a href="#cite">Cite and reuse</a></li>
       </ol>
-    </aside>
+    </nav>
 
     <article>
       {groups.map((g) => (
-        <section class="section" id={g.id}>
-          <h2>{g.title}</h2>
+        <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
+          <h2 id={`h-${g.id}`}>{g.title}</h2>
           <dl class="fields">
-            {g.rows.map(({ obs, f }) => (
-              <div class="field" id={f.key}>
-                <dt>
-                  <a class="anchor" href={`#${f.key}`}>{f.label}</a>
-                  {f.rankable && e.kind === 'sovereign' && rankOf(e.id, f.key) && (
-                    <div class="muted" style="font-weight:400;font-size:.85rem"><a href={`/rank/${f.key}/`}>Rank {rankOf(e.id, f.key).rank} of {rankOf(e.id, f.key).of}</a></div>
-                  )}
-                </dt>
-                <dd>
-                  {typeof obs.value === 'object' && obs.value !== null ? <FieldValue field={obs.value} /> : <div>{formatNum(obs, f)}</div>}
-                  {obs.note && <div class="note">{obs.note}</div>}
-                  {srcLabel(obs) && <div class="src">Source: {srcLabel(obs)}</div>}
-                </dd>
-              </div>
-            ))}
+            {g.rows.map(({ obs, f }) => {
+              const blocks = typeof obs.value === 'object' && obs.value !== null ? valueBlocks(keyFor(obs), obs.value) : [{ type: 'p', html: formatNum(obs, f) || String(obs.value ?? '') }];
+              const r = f.rankable && sovereign ? rankOf(e.id, f.key) : null;
+              const ref = refOf(obs);
+              return (
+                <div class:list={['field', { wide: PROSE_FIELDS.has(f.key) }]} id={f.key}>
+                  <dt>
+                    <a class="anchor" href={`#${f.key}`}>{f.label}</a>
+                    {r && <span class="rank"><a href={`/rank/${f.key}/`}>Rank {r.rank} of {r.of}</a></span>}
+                  </dt>
+                  <dd>
+                    <Blocks blocks={blocks} />
+                    {obs.note && <p class="note">{obs.note}</p>}
+                    <p class="src">
+                      {metaFor(obs) && <>{metaFor(obs)} · </>}
+                      {shortSource(obs)}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>}
+                    </p>
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </section>
       ))}
 
-      <section class="section" id="cite">
-        <h2>Cite and reuse</h2>
+      <section class="section" id="references" aria-labelledby="h-references">
+        <h2 id="h-references">Sources</h2>
+        <p class="muted small">Numbered as cited above. Release dates are when the publisher released the figure; "checked" is when Diplomatica last read it.</p>
+        <ol class="refs">
+          {refs.map((r) => (
+            <li id={`ref-${r.n}`}>
+              <span class="ref-pub">{r.source?.publisher ?? r.id}</span>.{' '}
+              {r.url ? <a href={r.url} rel="external">{r.title}</a> : r.title}.
+              <span class="muted">
+                {r.as_of && <> Released <time datetime={r.as_of}>{showDate(r.as_of)}</time>.</>}
+                {r.retrieved_at && <> Checked <time datetime={r.retrieved_at}>{showDate(r.retrieved_at)}</time>.</>}
+                {r.license && <> License: <a href={r.license.url}>{r.license.name}</a>.</>}
+                {' '}<a href={`/sources/#${r.source?.id}`}>About this source</a>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="section" id="cite" aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite and reuse</h2>
         <div class="card cite">
           <div class="eyebrow">Cite this page</div>
           <p data-citation>{pageCitation}</p>
@@ -188,12 +375,7 @@ const jsonld = {
             <a class="btn" href={`/country/${e.id}.md`}>Markdown</a>
           </div>
         </div>
-        <p class="muted" style="font-size:.9rem">Every fact on this page has its own link (click a label) and a ready-made citation in the JSON. Sources:</p>
-        <ul class="muted" style="font-size:.9rem">
-          {usedSources.map((s) => (
-            <li><a href={`/sources/#${s.id}`}>{s.publisher}, {s.dataset}</a> ({licenses.get(s.license_id)?.name}). {s.note}</li>
-          ))}
-        </ul>
+        <p class="muted small">Every fact has its own link (click its label) and a ready-made citation, source, license and period in the JSON. Public-domain and CC0 facts may be reused freely; see each source's license above.</p>
       </section>
     </article>
   </div>

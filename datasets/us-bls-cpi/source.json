@@ -1,0 +1,11 @@
+{
+  "id": "us-bls-cpi",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "dataset": "Consumer Price Index (CPI-U)",
+  "url": "https://www.bls.gov/cpi/",
+  "cadence": "monthly",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "BLS"
+}

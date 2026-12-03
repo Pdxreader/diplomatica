@@ -1,0 +1,35 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "government.recent_elections",
+    "value": {
+      "items": [
+        {
+          "label": "midterm elections, 3 November 2026",
+          "text": "Democrats won majorities in both the House of Representatives and the Senate, according to Associated Press race calls. As of 4 November, Democrats had 228 House seats (218 needed) and 54 Senate seats, with some races still uncalled."
+        },
+        {
+          "label": "next Congress",
+          "text": "The 120th Congress convenes on 3 January 2027, ending unified Republican control."
+        },
+        {
+          "label": "next presidential election",
+          "text": "7 November 2028"
+        }
+      ],
+      "note": "Seat counts are unofficial until certified by the states."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026-11",
+    "as_of": "2026-11-04",
+    "source_id": "ap-election-calls",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "NPR analysis of Associated Press race calls, 4 November 2026",
+    "url": "https://www.npr.org/2026/11/03/g-s1-149526/2026-midterms-congress-balance-of-power"
+  }
+]

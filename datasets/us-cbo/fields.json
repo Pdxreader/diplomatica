@@ -1,0 +1,28 @@
+[
+  {
+    "key": "economy.budget_balance",
+    "category": "economy",
+    "label": "Budget balance",
+    "description": "Federal or central government budget surplus (+) or deficit (-), as a share of GDP.",
+    "unit": "percent of GDP",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "better",
+    "order": 107.5
+  },
+  {
+    "key": "economy.debt_held_by_public",
+    "category": "economy",
+    "label": "Debt held by the public",
+    "description": "Federal debt held by the public (excludes debt one part of government owes another), as a share of GDP.",
+    "unit": "percent of GDP",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse",
+    "order": 108.5
+  }
+]

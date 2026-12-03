@@ -1,0 +1,44 @@
+[
+  {
+    "entity_id": "united-states",
+    "field_key": "military.personnel_strengths",
+    "value": {
+      "text": "about 1.30 million active-duty personnel (FY2026 planned end strength)",
+      "items": [
+        {
+          "label": "Army",
+          "text": "454,000"
+        },
+        {
+          "label": "Navy",
+          "text": "344,600"
+        },
+        {
+          "label": "Air Force",
+          "text": "321,500"
+        },
+        {
+          "label": "Marine Corps",
+          "text": "172,300"
+        },
+        {
+          "label": "Space Force",
+          "text": "10,400"
+        }
+      ],
+      "note": "FY2024 actual: 1,280,624 active-duty personnel."
+    },
+    "value_num": 1302800,
+    "value_text": "about 1.30 million active-duty personnel (FY2026 planned end strength)",
+    "unit": "people",
+    "period": "2026",
+    "as_of": "2026-01",
+    "source_id": "us-dod-manpower",
+    "license_id": "public-domain-us-gov",
+    "method": "estimate",
+    "note": null,
+    "retrieved_at": "2026-12-03",
+    "release": "Defense Manpower Profile Report, FY2026 (prepared January 2026), Table 1-1",
+    "url": "https://prhome.war.gov/Portals/52/Documents/OED/FY2026%20Annual%20Defense%20Manpower%20Profile%20Report.pdf"
+  }
+]

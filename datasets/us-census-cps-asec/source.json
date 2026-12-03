@@ -1,0 +1,11 @@
+{
+  "id": "us-census-cps-asec",
+  "publisher": "U.S. Census Bureau",
+  "dataset": "Current Population Survey, Annual Social and Economic Supplement (income, poverty and health insurance)",
+  "url": "https://www.census.gov/topics/income-poverty.html",
+  "cadence": "annual (September)",
+  "license_id": "public-domain-us-gov",
+  "priority": 60,
+  "last_checked": "2026-12-03",
+  "short_name": "Census Bureau"
+}

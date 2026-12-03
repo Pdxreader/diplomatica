@@ -1,0 +1,28 @@
+[
+  {
+    "key": "economy.gdp_growth_quarterly",
+    "category": "economy",
+    "label": "Real GDP growth, latest quarter",
+    "description": "Change in real GDP from the previous quarter, at a seasonally adjusted annual rate.",
+    "unit": "percent",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "better",
+    "order": 93.5
+  },
+  {
+    "key": "economy.gdp_per_capita_nominal",
+    "category": "economy",
+    "label": "GDP per person (current dollars)",
+    "description": "Nominal GDP divided by resident population for the same year.",
+    "unit": "USD",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "better",
+    "order": 94.5
+  }
+]
