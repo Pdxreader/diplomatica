@@ -80,9 +80,13 @@ for (const f of html) {
     const datasets = [];
     const collect = (n) => { if (Array.isArray(n)) n.forEach(collect); else if (n && typeof n === 'object') { if (n['@type'] === 'Dataset') datasets.push(n); Object.values(n).forEach(collect); } };
     collect(nodes);
+    // Search Console flags each of these (Dec 2026: description, license, creator, spatialCoverage).
     for (const d of datasets) {
       if (!d.name || !d.description || d.description.length < 50) err(rel, `Dataset "${d.name}" needs a description of 50+ characters`);
-      if (!d.license) warn.push(`${rel}: Dataset "${d.name}" has no license`);
+      if (!d.license) err(rel, `Dataset "${d.name}" has no license`);
+      if (!['Organization', 'Person'].includes(d.creator?.['@type']) || !d.creator?.name) err(rel, `Dataset "${d.name}" needs a creator with a type and name, not only an @id`);
+      const sc = d.spatialCoverage;
+      if (sc !== undefined && typeof sc !== 'string' && !(sc?.['@type'] === 'Place' && sc.name)) err(rel, `Dataset "${d.name}" spatialCoverage must be text or an inline Place with a name`);
     }
     for (const n of nodes) {
       if (n['@type'] === 'FAQPage') {

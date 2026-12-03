@@ -99,7 +99,8 @@ export function dataset({ path, name, description, keywords = [], sourceIds = []
     isAccessibleForFree: true,
     // Most rows are public domain; derived values are CC0. Both allow any use.
     license: licenseUrl(lic.includes('public-domain-us-gov') ? 'public-domain-us-gov' : lic[0] ?? 'cc0-1.0'),
-    creator: { '@id': `${SITE}/#org` },
+    // Spelled out, not only an @id, so Dataset Search sees the creator's type and name.
+    creator: { '@type': 'Organization', '@id': ORG['@id'], name: ORG.name, url: ORG.url },
     publisher: { '@id': `${SITE}/#org` },
     includedInDataCatalog: { '@type': 'DataCatalog', name: 'Diplomatica Factbook', url: `${SITE}/data/` },
     isBasedOn: sources.map((s) => ({ '@type': 'CreativeWork', name: `${s.publisher}, ${s.dataset}`, url: s.url })),
