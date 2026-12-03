@@ -5,7 +5,7 @@
 // is worse than none, so nothing goes live unchecked:
 //   1. fetch    -> data/photos/candidates.json: for each country, the photo on its
 //                  Wikidata item (P18) and the photo of its capital, keeping only
-//                  JPEGs at least 1200 px wide under a license that allows commercial
+//                  JPEGs at least 1000 px wide under a license that allows commercial
 //                  reuse (public domain, CC0, CC BY, CC BY-SA). A 400 px preview of
 //                  each goes to media-review/ (not deployed) so a person can look.
 //   2. publish  -> every country listed in data/photos/approved.json (after a person
@@ -26,6 +26,13 @@ const UA = { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatic
 const DIR = path.join(ROOT, 'data/photos');
 const REVIEW = path.join(ROOT, 'media-review/photos');
 const OUT = path.join(ROOT, 'public/media/photos');
+// Places whose ISO code is shared or missing, by Wikidata item.
+const EXTRA_QID = {
+  svalbard: 'Q25231', 'jan-mayen': 'Q14056', 'west-bank': 'Q36678', 'gaza-strip': 'Q39760', kosovo: 'Q1246',
+  akrotiri: 'Q37362', dhekelia: 'Q37362', 'clipperton-island': 'Q161258', 'navassa-island': 'Q25359', 'wake-island': 'Q43296',
+  'ashmore-and-cartier-islands': 'Q133888', 'coral-sea-islands': 'Q172216', 'spratly-islands': 'Q215664', 'paracel-islands': 'Q274388',
+  'european-union': 'Q458', 'pacific-ocean': 'Q98', 'atlantic-ocean': 'Q97', 'indian-ocean': 'Q1239', 'arctic-ocean': 'Q788', 'southern-ocean': 'Q7354',
+};
 const readJson = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d);
 
 // Commons license code -> our license id. Ported versions (cc-by-sa-3.0-de) map to
@@ -60,6 +67,14 @@ async function imageInfo(titles, width) {
   return out;
 }
 
+// Files in Commons' reviewed "Quality images of X" and "Featured pictures of X"
+// categories; a category that doesn't exist just returns nothing.
+async function categoryFiles(cat, limit = 6) {
+  const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers'
+    + `&cmtype=file&cmlimit=${limit}&cmsort=timestamp&cmdir=desc&cmtitle=` + encodeURIComponent('Category:' + cat);
+  return ((await getJson(url, { headers: UA })).query?.categorymembers ?? []).map((m) => m.title);
+}
+
 async function download(url, file) {
   for (let i = 0; i < 4; i++) {
     const res = await fetch(url, { headers: UA });
@@ -83,30 +98,57 @@ const meta = (info) => {
 };
 
 async function fetchCandidates() {
-  const codes = [...entityByIso3.keys()];
-  const rows = [];
+  // Only places without an approved photo are looked up (pass --all to look up every place).
+  const approved = readJson(path.join(DIR, 'approved.json'), {});
+  const targets = new Set(entities.map((e) => e.id).filter((id) => process.argv.includes('--all') || !approved[id]));
+  const qidOf = new Map(Object.entries(EXTRA_QID).filter(([id]) => targets.has(id)));
+  const codes = [...entityByIso3].filter(([, id]) => targets.has(id)).map(([c]) => c);
   for (let i = 0; i < codes.length; i += 60) {
+    for (const b of await sparql(`SELECT ?iso3 ?country WHERE { VALUES ?iso3 { ${codes.slice(i, i + 60).map((c) => `"${c}"`).join(' ')} } ?country wdt:P298 ?iso3 . FILTER NOT EXISTS { ?country wdt:P576 ?d } }`)) {
+      qidOf.set(entityByIso3.get(b.iso3.value), b.country.value.split('/').pop());
+    }
+  }
+  const idOfQid = new Map([...qidOf].map(([id, q]) => [q, id]));
+  const qids = [...idOfQid.keys()];
+  const rows = [];
+  // Candidates: the place's own photo, its capital's, and photos of its UNESCO World
+  // Heritage sites (Q9259) and national parks (Q46169).
+  for (let i = 0; i < qids.length; i += 30) {
     rows.push(...await sparql(`
-SELECT ?iso3 ?img ?capitalLabel ?capImg WHERE {
-  VALUES ?iso3 { ${codes.slice(i, i + 60).map((c) => `"${c}"`).join(' ')} }
-  ?country wdt:P298 ?iso3 .
-  FILTER NOT EXISTS { ?country wdt:P576 ?dissolved }
-  OPTIONAL { ?country wdt:P18 ?img }
-  OPTIONAL { ?country wdt:P36 ?capital . ?capital wdt:P18 ?capImg }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+SELECT ?country ?from ?label ?img WHERE {
+  VALUES ?country { ${qids.slice(i, i + 30).map((q) => `wd:${q}`).join(' ')} }
+  {
+    ?country wdt:P18 ?img . BIND("country" AS ?from) BIND("" AS ?label)
+  } UNION {
+    ?country wdt:P36 ?cap . ?cap wdt:P18 ?img . ?cap rdfs:label ?label . FILTER(LANG(?label) = "en") BIND("capital" AS ?from)
+  } UNION {
+    ?site wdt:P17 ?country ; wdt:P1435 wd:Q9259 ; wdt:P18 ?img ; rdfs:label ?label . FILTER(LANG(?label) = "en") BIND("world heritage site" AS ?from)
+  } UNION {
+    ?site wdt:P17 ?country ; wdt:P31 wd:Q46169 ; wdt:P18 ?img ; rdfs:label ?label . FILTER(LANG(?label) = "en") BIND("national park" AS ?from)
+  }
 }`));
   }
   const byEntity = new Map();
   const add = (id, title, from) => {
     const list = byEntity.get(id) ?? [];
-    if (!list.some((c) => c.file === title)) list.push({ file: title, from });
+    if (list.length < (from.startsWith('commons') ? 16 : 10) && !list.some((c) => c.file === title)) list.push({ file: title, from });
     byEntity.set(id, list);
   };
+  const order = { country: 0, capital: 1, 'world heritage site': 2, 'national park': 3 };
+  rows.sort((a, b) => order[a.from.value] - order[b.from.value]);
   for (const b of rows) {
-    const id = entityByIso3.get(b.iso3.value);
-    if (!id) continue;
-    if (b.img) add(id, fileTitle(b.img.value), 'country');
-    if (b.capImg) add(id, fileTitle(b.capImg.value), `capital: ${b.capitalLabel?.value ?? ''}`);
+    const id = idOfQid.get(b.country.value.split('/').pop());
+    if (id) add(id, fileTitle(b.img.value), b.label?.value ? `${b.from.value}: ${b.label.value}` : b.from.value);
+  }
+  // Places with few Wikidata photos (or whose sites are filed under another state,
+  // like the Kingdom of the Netherlands) also get Commons' reviewed pictures.
+  for (const id of targets) {
+    const name = entities.find((e) => e.id === id).name;
+    for (const kind of ['Quality images', 'Featured pictures']) {
+      for (const cat of [`${kind} of ${name}`, `${kind} of the ${name}`]) {
+        for (const t of await categoryFiles(cat)) add(id, t, `commons: ${cat}`);
+      }
+    }
   }
   const titles = [...new Set([...byEntity.values()].flat().map((c) => c.file))];
   const info = await imageInfo(titles, 330);
@@ -120,7 +162,7 @@ SELECT ?iso3 ?img ?capitalLabel ?capImg WHERE {
       if (!i) continue;
       const m = meta(i);
       const lic = licenseId(m.license_code);
-      const why = i.mime !== 'image/jpeg' ? `not a photo (${i.mime})` : i.width < 1200 ? `too small (${i.width}px)` : !lic ? `license not cleared (${m.license_name ?? m.license_code ?? 'none'})` : null;
+      const why = i.mime !== 'image/jpeg' ? `not a photo (${i.mime})` : i.width < 1000 ? `too small (${i.width}px)` : !lic ? `license not cleared (${m.license_name ?? m.license_code ?? 'none'})` : null;
       if (why) { ok.push({ ...c, rejected: why }); continue; }
       const preview = `media-review/photos/${id}--${slug(c.file.slice(5))}.jpg`;
       await download(i.thumburl, path.join(ROOT, preview));

@@ -4,8 +4,8 @@
 .sea{fill:#dfe9ea}.land{fill:#efebe1;stroke:#fff;stroke-width:.8}.self{fill:#0e5a63;stroke:#0e5a63;stroke-width:.8}
 .lab{font:500 13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#6f747c;text-anchor:middle}
 .cap{fill:#fff;stroke:#1a1d21;stroke-width:2}.capl{font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#1a1d21;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.ibg{fill:#fff;stroke:#c9c3b5}.iw{fill:#d9d4c7}.is{fill:#0e5a63}.ip{fill:none;stroke:#a5772a;stroke-width:1.5}.ring{fill:none;stroke:#0e5a63;stroke-width:3}
-@media (prefers-color-scheme:dark){.sea{fill:#1b2428}.land{fill:#2b3035;stroke:#1b2428}.self{fill:#6cc3c9;stroke:#6cc3c9}.lab{fill:#8e9399}.cap{fill:#1a1d21;stroke:#ecebe6}.capl{fill:#ecebe6;stroke:#1a1d21}.ibg{fill:#1a1d21;stroke:#2f343a}.iw{fill:#3a4047}.is{fill:#6cc3c9}.ip{stroke:#d7aa5c}.ring{stroke:#6cc3c9}}
+.ibg{fill:#fff;stroke:#c9c3b5}.iw{fill:#d9d4c7}.is{fill:#0e5a63}.ip{fill:none;stroke:#a5772a;stroke-width:1.5}.ring{fill:none;stroke:#0e5a63;stroke-width:3}.members{stroke:#fff}
+@media (prefers-color-scheme:dark){.sea{fill:#1b2428}.land{fill:#2b3035;stroke:#1b2428}.self{fill:#6cc3c9;stroke:#6cc3c9}.lab{fill:#8e9399}.cap{fill:#1a1d21;stroke:#ecebe6}.capl{fill:#ecebe6;stroke:#1a1d21}.ibg{fill:#1a1d21;stroke:#2f343a}.iw{fill:#3a4047}.is{fill:#6cc3c9}.ip{stroke:#d7aa5c}.ring{stroke:#6cc3c9}.members{stroke:#1b2428}}
 </style>
 <rect class="sea" width="800" height="560"/>
 <path class="land" d=""/>

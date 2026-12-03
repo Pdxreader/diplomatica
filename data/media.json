@@ -60,11 +60,23 @@
     "path": "/media/cards/akrotiri-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Akrotiri on the Diplomatica Factbook: map",
+    "alt": "Akrotiri on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "akrotiri",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-akrotiri.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United Kingdom, flown in Akrotiri",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/gb.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -79,6 +91,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "akrotiri",
+    "kind": "photo",
+    "path": "/media/photos/akrotiri-episkopi-bay.webp",
+    "path_small": "/media/photos/akrotiri-episkopi-bay-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Turquoise water and white cliffs of Episkopi Bay, Akrotiri, Cyprus",
+    "caption": "Episkopi Bay",
+    "creator": "Karpouzi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20061019_Episkopi_Bay.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "albania",
@@ -521,6 +550,32 @@
     "checked": "2026-12-03"
   },
   {
+    "entity_id": "arctic-ocean",
+    "kind": "card",
+    "path": "/media/cards/arctic-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Arctic Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "arctic-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-arctic-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Arctic Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
     "entity_id": "argentina",
     "kind": "card",
     "path": "/media/cards/argentina-country-facts.jpg",
@@ -669,16 +724,45 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "aruba",
+    "kind": "photo",
+    "path": "/media/photos/aruba-cacti-and-dry-hills-in-arikok-national-park.webp",
+    "path_small": "/media/photos/aruba-cacti-and-dry-hills-in-arikok-national-park-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Columnar cacti and dry scrub on low hills in Arikok National Park, Aruba",
+    "caption": "Cacti and dry hills in Arikok National Park",
+    "creator": "$Mathe94$",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arikok_NP.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "ashmore-and-cartier-islands",
     "kind": "card",
     "path": "/media/cards/ashmore-and-cartier-islands-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Ashmore and Cartier Islands on the Diplomatica Factbook: map",
+    "alt": "Ashmore and Cartier Islands on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "ashmore-and-cartier-islands",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-ashmore-and-cartier-islands.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of Australia, flown in the Ashmore and Cartier Islands",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/au.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -693,6 +777,49 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "card",
+    "path": "/media/cards/atlantic-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Atlantic Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-atlantic-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Atlantic Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "photo",
+    "path": "/media/photos/atlantic-ocean-atlantic-waves-at-porto-moniz-madeira.webp",
+    "path_small": "/media/photos/atlantic-ocean-atlantic-waves-at-porto-moniz-madeira-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "Atlantic waves breaking on black volcanic rocks near the islet of Ilhéu Mole, Madeira, Portugal",
+    "caption": "Atlantic waves at Porto Moniz, Madeira",
+    "creator": "Dietmar Rabich",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Porto_Moniz_(Madeira,_Portugal),_Ilh%C3%A9u_Mole_--_2025_--_1776.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "australia",
@@ -953,6 +1080,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "bangladesh",
+    "kind": "photo",
+    "path": "/media/photos/bangladesh-rivers-winding-through-the-sundarbans-mangrove-forest.webp",
+    "path_small": "/media/photos/bangladesh-rivers-winding-through-the-sundarbans-mangrove-forest-500.webp",
+    "width": 960,
+    "height": 604,
+    "alt": "Aerial view of a boat on a river winding through dense mangrove forest in the Sundarbans, Bangladesh",
+    "caption": "Rivers winding through the Sundarbans mangrove forest",
+    "creator": "Touhid biplob",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boat_in_the_middle_of_a_jungle.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "barbados",
     "kind": "card",
     "path": "/media/cards/barbados-country-facts.jpg",
@@ -1209,6 +1353,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "benin",
+    "kind": "photo",
+    "path": "/media/photos/benin-the-royal-palaces-of-abomey-a-world-heritage-site.webp",
+    "path_small": "/media/photos/benin-the-royal-palaces-of-abomey-a-world-heritage-site-500.webp",
+    "width": 960,
+    "height": 638,
+    "alt": "Red earth courtyard and palace buildings of the Royal Palaces of Abomey, Benin",
+    "caption": "The Royal Palaces of Abomey, a World Heritage site",
+    "creator": "Joachim Huber",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Abomey_2006_1.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "bermuda",
@@ -2167,6 +2328,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "canada",
+    "kind": "photo",
+    "path": "/media/photos/canada-western-brook-pond-in-gros-morne-national-park-newfoundland.webp",
+    "path_small": "/media/photos/canada-western-brook-pond-in-gros-morne-national-park-newfoundland-500.webp",
+    "width": 960,
+    "height": 627,
+    "alt": "Western Brook Pond between steep cliffs in Gros Morne National Park, Newfoundland, Canada",
+    "caption": "Western Brook Pond in Gros Morne National Park, Newfoundland",
+    "creator": "Adavyd",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Western_Brook_Pond_Newfoundland_Canada_DSC_6405.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cayman-islands",
     "kind": "card",
     "path": "/media/cards/cayman-islands-country-facts.jpg",
@@ -2502,11 +2680,23 @@
     "path": "/media/cards/clipperton-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Clipperton Island on the Diplomatica Factbook: map",
+    "alt": "Clipperton Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "clipperton-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-clipperton-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of France, flown in Clipperton Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/fr.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -2748,11 +2938,23 @@
     "path": "/media/cards/coral-sea-islands-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Coral Sea Islands on the Diplomatica Factbook: map",
+    "alt": "Coral Sea Islands on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "coral-sea-islands",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-coral-sea-islands.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of Australia, flown in the Coral Sea Islands",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/au.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -3082,6 +3284,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cyprus",
+    "kind": "photo",
+    "path": "/media/photos/cyprus-reconstructed-round-houses-at-the-neolithic-site-of-khirokit.webp",
+    "path_small": "/media/photos/cyprus-reconstructed-round-houses-at-the-neolithic-site-of-khirokit-500.webp",
+    "width": 960,
+    "height": 638,
+    "alt": "Reconstructed circular stone houses at Khirokitia, a Neolithic World Heritage site in Cyprus",
+    "caption": "Reconstructed round houses at the Neolithic site of Khirokitia",
+    "creator": "Ophelia2",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Khirokitia2.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "czechia",
     "kind": "card",
     "path": "/media/cards/czechia-country-facts.jpg",
@@ -3175,6 +3394,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "democratic-republic-of-the-congo",
+    "kind": "photo",
+    "path": "/media/photos/democratic-republic-of-the-congo-a-waterfall-in-kahuzi-bi-ga-national-park.webp",
+    "path_small": "/media/photos/democratic-republic-of-the-congo-a-waterfall-in-kahuzi-bi-ga-national-park-500.webp",
+    "width": 960,
+    "height": 540,
+    "alt": "Aerial view of a waterfall in the rainforest of Kahuzi-Biéga National Park, Democratic Republic of the Congo",
+    "caption": "A waterfall in Kahuzi-Biéga National Park",
+    "creator": "Forest Service, USDA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kahuzi-Biega_National_Park_(39423247252).jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "denmark",
     "kind": "card",
     "path": "/media/cards/denmark-country-facts.jpg",
@@ -3235,11 +3471,23 @@
     "path": "/media/cards/dhekelia-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Dhekelia on the Diplomatica Factbook: map",
+    "alt": "Dhekelia on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "dhekelia",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-dhekelia.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United Kingdom, flown in Dhekelia",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/gb.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -3292,6 +3540,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "djibouti",
+    "kind": "photo",
+    "path": "/media/photos/djibouti-the-goda-mountains-in-day-forest-national-park.webp",
+    "path_small": "/media/photos/djibouti-the-goda-mountains-in-day-forest-national-park-500.webp",
+    "width": 960,
+    "height": 1440,
+    "alt": "Forested valley in the Goda Mountains, Day Forest National Park, Djibouti",
+    "caption": "The Goda Mountains in Day Forest National Park",
+    "creator": "Singlab",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "dominica",
@@ -3607,6 +3872,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "equatorial-guinea",
+    "kind": "photo",
+    "path": "/media/photos/equatorial-guinea-pico-basil-on-bioko-island.webp",
+    "path_small": "/media/photos/equatorial-guinea-pico-basil-on-bioko-island-500.webp",
+    "width": 960,
+    "height": 540,
+    "alt": "Pico Basilé volcano rising above forest on Bioko island, Equatorial Guinea",
+    "caption": "Pico Basilé on Bioko island",
+    "creator": "Serge Moons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pico_Basil%C3%A9.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "eritrea",
     "kind": "card",
     "path": "/media/cards/eritrea-country-facts.jpg",
@@ -3827,6 +4109,61 @@
     "checked": "2026-12-03"
   },
   {
+    "entity_id": "european-union",
+    "kind": "card",
+    "path": "/media/cards/european-union-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "European Union on the Diplomatica Factbook: map and flag",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-european-union.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the European Union",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/eu.svg",
+    "license_id": "mit",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-european-union.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "Map of the 27 member states of the European Union, with Brussels marked. A small world map shows where they are.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "photo",
+    "path": "/media/photos/european-union-brussels-home-to-most-eu-institutions-seen-from-the-mont-des.webp",
+    "path_small": "/media/photos/european-union-brussels-home-to-most-eu-institutions-seen-from-the-mont-des-500.webp",
+    "width": 960,
+    "height": 576,
+    "alt": "Brussels city centre with the town hall spire, seen from the Mont des Arts, Belgium",
+    "caption": "Brussels, home to most EU institutions, seen from the Mont des Arts",
+    "creator": "Ank Kumar",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brussels_view_from_Mont_des_Arts,_Brussels,_Belgium_(cropped).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "falkland-islands",
     "kind": "card",
     "path": "/media/cards/falkland-islands-country-facts.jpg",
@@ -3863,6 +4200,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "falkland-islands",
+    "kind": "photo",
+    "path": "/media/photos/falkland-islands-the-falkland-islands-from-orbit.webp",
+    "path_small": "/media/photos/falkland-islands-the-falkland-islands-from-orbit-500.webp",
+    "width": 960,
+    "height": 686,
+    "alt": "Satellite view of the Falkland Islands in the South Atlantic Ocean",
+    "caption": "The Falkland Islands from orbit",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Falkland-Islands-Terra-2011-01-23-250m.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "faroe-islands",
@@ -3956,6 +4310,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "fiji",
+    "kind": "photo",
+    "path": "/media/photos/fiji-view-from-mount-batilamu-in-koroyanitu-national-heritage-par.webp",
+    "path_small": "/media/photos/fiji-view-from-mount-batilamu-in-koroyanitu-national-heritage-par-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Green ridges and valleys seen from Mount Batilamu on Viti Levu, Fiji",
+    "caption": "View from Mount Batilamu in Koroyanitu National Heritage Park",
+    "creator": "Rickard Törnblad",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Batilamu,_Koroyanitu_National_Heritage_Park,_Viti_Levu,_Fiji_-_August_2016.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "finland",
@@ -4216,6 +4587,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "gabon",
+    "kind": "photo",
+    "path": "/media/photos/gabon-elephants-in-loango-national-park.webp",
+    "path_small": "/media/photos/gabon-elephants-in-loango-national-park-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "An African forest elephant and its calf on grassland in Loango National Park, Gabon",
+    "caption": "Elephants in Loango National Park",
+    "creator": "Kurt Dundy at English Wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gabon_Loango_National_Park_Elephant_with_offspring.jpeg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "gaza-strip",
     "kind": "card",
     "path": "/media/cards/gaza-strip-country-facts.jpg",
@@ -4402,6 +4790,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "ghana",
+    "kind": "photo",
+    "path": "/media/photos/ghana-cape-coast-castle-on-the-atlantic-coast.webp",
+    "path_small": "/media/photos/ghana-cape-coast-castle-on-the-atlantic-coast-500.webp",
+    "width": 960,
+    "height": 721,
+    "alt": "Whitewashed walls and cannons of Cape Coast Castle facing the Atlantic Ocean, Ghana",
+    "caption": "Cape Coast Castle on the Atlantic coast",
+    "creator": "Rjruiziii",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cape_Coast_Castle,_Cape_Coast,_Ghana.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "gibraltar",
     "kind": "card",
     "path": "/media/cards/gibraltar-country-facts.jpg",
@@ -4438,6 +4843,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "gibraltar",
+    "kind": "photo",
+    "path": "/media/photos/gibraltar-gibraltar-and-the-rock-from-the-air.webp",
+    "path_small": "/media/photos/gibraltar-gibraltar-and-the-rock-from-the-air-500.webp",
+    "width": 960,
+    "height": 768,
+    "alt": "Aerial view of the Rock of Gibraltar, the town and harbour, looking north-west",
+    "caption": "Gibraltar and the Rock from the air",
+    "creator": "Steve",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gibraltar_aerial_view_looking_northwest.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "greece",
@@ -5375,6 +5797,49 @@
     "checked": "2026-12-03"
   },
   {
+    "entity_id": "indian-ocean",
+    "kind": "card",
+    "path": "/media/cards/indian-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Indian Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-indian-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Indian Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "kind": "photo",
+    "path": "/media/photos/indian-ocean-a-sperm-whale-and-her-calf-off-mauritius.webp",
+    "path_small": "/media/photos/indian-ocean-a-sperm-whale-and-her-calf-off-mauritius-500.webp",
+    "width": 960,
+    "height": 681,
+    "alt": "A mother sperm whale and her calf swimming in deep blue water of the Indian Ocean off Mauritius",
+    "caption": "A sperm whale and her calf off Mauritius",
+    "creator": "Gabriel Barathieu",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale_(cropped).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "indonesia",
     "kind": "card",
     "path": "/media/cards/indonesia-country-facts.jpg",
@@ -5411,6 +5876,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "indonesia",
+    "kind": "photo",
+    "path": "/media/photos/indonesia-borobudur-temple-in-central-java.webp",
+    "path_small": "/media/photos/indonesia-borobudur-temple-in-central-java-500.webp",
+    "width": 960,
+    "height": 378,
+    "alt": "The stepped stone Buddhist temple of Borobudur on a green lawn, Central Java, Indonesia",
+    "caption": "Borobudur temple in Central Java",
+    "creator": "Gunawan Kartapranata",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "iran",
@@ -5671,6 +6153,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "israel",
+    "kind": "photo",
+    "path": "/media/photos/israel-the-old-city-of-acre-on-haifa-bay.webp",
+    "path_small": "/media/photos/israel-the-old-city-of-acre-on-haifa-bay-500.webp",
+    "width": 960,
+    "height": 654,
+    "alt": "Aerial view of the walled old city of Acre on the Mediterranean coast, Israel",
+    "caption": "The old city of Acre on Haifa Bay",
+    "creator": "israeltourism from Israel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Acre_1.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "italy",
     "kind": "card",
     "path": "/media/cards/italy-country-facts.jpg",
@@ -5764,6 +6263,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "jamaica",
+    "kind": "photo",
+    "path": "/media/photos/jamaica-the-blue-mountains.webp",
+    "path_small": "/media/photos/jamaica-the-blue-mountains-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Misty forested slopes of the Blue Mountains with a bare tree in the foreground, Jamaica",
+    "caption": "The Blue Mountains",
+    "creator": "Wolmadrian",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blue_Mountains,_Jamaica.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "jan-mayen",
     "kind": "card",
     "path": "/media/cards/jan-mayen-country-facts.jpg",
@@ -5800,6 +6316,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "jan-mayen",
+    "kind": "photo",
+    "path": "/media/photos/jan-mayen-beerenberg-volcano-on-jan-mayen.webp",
+    "path_small": "/media/photos/jan-mayen-beerenberg-volcano-on-jan-mayen-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Snow-capped Beerenberg volcano across the sea on Jan Mayen",
+    "caption": "Beerenberg volcano on Jan Mayen",
+    "creator": "Gernot Hecker",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beerenberg_JanMayen.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "japan",
@@ -6170,6 +6703,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "kosovo",
+    "kind": "photo",
+    "path": "/media/photos/kosovo-a-lake-in-bjeshk-t-e-nemuna-national-park-rugova.webp",
+    "path_small": "/media/photos/kosovo-a-lake-in-bjeshk-t-e-nemuna-national-park-rugova-500.webp",
+    "width": 960,
+    "height": 621,
+    "alt": "Green mountain lake with pine forest and peaks in Bjeshkët e Nemuna National Park, Kosovo",
+    "caption": "A lake in Bjeshkët e Nemuna National Park, Rugova",
+    "creator": "Gashi Bujar",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Parku_Komb%C3%ABtar_Bjeshk%C3%ABt_Nemuna,_Liqeni_i_madh_ne_Liqenat,_Rugove.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "kuwait",
     "kind": "card",
     "path": "/media/cards/kuwait-country-facts.jpg",
@@ -6206,6 +6756,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "kuwait",
+    "kind": "photo",
+    "path": "/media/photos/kuwait-abbas-mirza-husain-mosque-in-kuwait-city.webp",
+    "path_small": "/media/photos/kuwait-abbas-mirza-husain-mosque-in-kuwait-city-500.webp",
+    "width": 960,
+    "height": 735,
+    "alt": "Mosque with a blue tiled dome and tall minaret in Kuwait City, Kuwait",
+    "caption": "Abbas Mirza Husain Mosque in Kuwait City",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mezquita_Abbas_Mirza_Husain,_ciudad_de_Kuwait,_Kuwait,_2024-08-12,_DD_56.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "kyrgyzstan",
@@ -7181,6 +7748,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "marshall-islands",
+    "kind": "photo",
+    "path": "/media/photos/marshall-islands-the-main-road-through-majuro.webp",
+    "path_small": "/media/photos/marshall-islands-the-main-road-through-majuro-500.webp",
+    "width": 960,
+    "height": 637,
+    "alt": "The main road in Majuro lined with low buildings and palm trees, Marshall Islands",
+    "caption": "The main road through Majuro",
+    "creator": "mrlins",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Majuro_main_road.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "mauritania",
     "kind": "card",
     "path": "/media/cards/mauritania-country-facts.jpg",
@@ -7879,16 +8463,45 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "nauru",
+    "kind": "photo",
+    "path": "/media/photos/nauru-coral-pinnacles-on-the-shore-of-nauru.webp",
+    "path_small": "/media/photos/nauru-coral-pinnacles-on-the-shore-of-nauru-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Limestone coral pinnacles on the reef flat along the coast of Nauru",
+    "caption": "Coral pinnacles on the shore of Nauru",
+    "creator": "d-online",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Coral_reef_on_Nauru.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "navassa-island",
     "kind": "card",
     "path": "/media/cards/navassa-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Navassa Island on the Diplomatica Factbook: map",
+    "alt": "Navassa Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "navassa-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-navassa-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United States, flown in Navassa Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/us.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -7903,6 +8516,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "navassa-island",
+    "kind": "photo",
+    "path": "/media/photos/navassa-island-navassa-island-from-the-international-space-station.webp",
+    "path_small": "/media/photos/navassa-island-navassa-island-from-the-international-space-station-500.webp",
+    "width": 960,
+    "height": 650,
+    "alt": "Astronaut photo of Navassa Island, a small triangular island in the Caribbean Sea",
+    "caption": "Navassa Island from the International Space Station",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Navassa_ISS014.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "nepal",
@@ -7996,6 +8626,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "netherlands",
+    "kind": "photo",
+    "path": "/media/photos/netherlands-rotterdam-skyline-on-the-nieuwe-maas.webp",
+    "path_small": "/media/photos/netherlands-rotterdam-skyline-on-the-nieuwe-maas-500.webp",
+    "width": 960,
+    "height": 852,
+    "alt": "High-rise towers of Rotterdam reflected in the Nieuwe Maas river at dusk, Netherlands",
+    "caption": "Rotterdam skyline on the Nieuwe Maas",
+    "creator": "Denkrahm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nieuwe_Maas_-_Rotterdam_-_March_2026.jpg",
+    "license_id": "cc-by-4.0",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "new-caledonia",
@@ -8144,6 +8791,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "nicaragua",
+    "kind": "photo",
+    "path": "/media/photos/nicaragua-le-n-cathedral-a-world-heritage-site.webp",
+    "path_small": "/media/photos/nicaragua-le-n-cathedral-a-world-heritage-site-500.webp",
+    "width": 960,
+    "height": 598,
+    "alt": "The white facade of León Cathedral under a blue sky, Nicaragua",
+    "caption": "León Cathedral, a World Heritage site",
+    "creator": "Guillaume Baviere from Uppsala, Sweden",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nicaragua_2017-03-13_(32976253324).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "niger",
@@ -8552,6 +9216,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "norway",
+    "kind": "photo",
+    "path": "/media/photos/norway-bakka-village-on-the-n-r-yfjord.webp",
+    "path_small": "/media/photos/norway-bakka-village-on-the-n-r-yfjord-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Small village of Bakka reflected in the still water of the Nærøyfjord below steep green slopes, Norway",
+    "caption": "Bakka village on the Nærøyfjord",
+    "creator": "Yorian",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Village_in_Norway.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "oman",
     "kind": "card",
     "path": "/media/cards/oman-country-facts.jpg",
@@ -8603,6 +9284,49 @@
     "license_id": "cc-by-sa-4.0",
     "license_name": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "kind": "card",
+    "path": "/media/cards/pacific-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Pacific Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-pacific-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Pacific Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "kind": "photo",
+    "path": "/media/photos/pacific-ocean-the-hawaiian-islands-in-the-pacific-seen-from-the-internatio.webp",
+    "path_small": "/media/photos/pacific-ocean-the-hawaiian-islands-in-the-pacific-seen-from-the-internatio-500.webp",
+    "width": 960,
+    "height": 639,
+    "alt": "Astronaut photo of the Hawaiian Islands in the blue Pacific Ocean, with clouds and the curve of the Earth",
+    "caption": "The Hawaiian Islands in the Pacific, seen from the International Space Station",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ISS-38_Hawaiian_Island_chain.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
   },
@@ -8700,6 +9424,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "palau",
+    "kind": "photo",
+    "path": "/media/photos/palau-the-rock-islands-of-the-southern-lagoon.webp",
+    "path_small": "/media/photos/palau-the-rock-islands-of-the-southern-lagoon-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "Aerial view of small forested Rock Islands in turquoise water, Palau",
+    "caption": "The Rock Islands of the Southern Lagoon",
+    "creator": "Luka Peternel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "panama",
     "kind": "card",
     "path": "/media/cards/panama-country-facts.jpg",
@@ -8793,6 +9534,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "papua-new-guinea",
+    "kind": "photo",
+    "path": "/media/photos/papua-new-guinea-clown-anemonefish-on-a-reef.webp",
+    "path_small": "/media/photos/papua-new-guinea-clown-anemonefish-on-a-reef-500.webp",
+    "width": 960,
+    "height": 654,
+    "alt": "Two orange and white clown anemonefish among anemone tentacles on a coral reef, Papua New Guinea",
+    "caption": "Clown anemonefish on a reef",
+    "creator": "Nick Hobgood",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "paracel-islands",
     "kind": "card",
     "path": "/media/cards/paracel-islands-country-facts.jpg",
@@ -8855,6 +9613,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "paraguay",
+    "kind": "photo",
+    "path": "/media/photos/paraguay-ruins-of-the-jesuit-mission-of-jes-s-de-tavarang.webp",
+    "path_small": "/media/photos/paraguay-ruins-of-the-jesuit-mission-of-jes-s-de-tavarang-500.webp",
+    "width": 960,
+    "height": 655,
+    "alt": "Red sandstone ruins of the Jesuit mission of Jesús de Tavarangüé, Paraguay",
+    "caption": "Ruins of the Jesuit mission of Jesús de Tavarangüé",
+    "creator": "Falk2",
+    "source_url": "https://commons.wikimedia.org/wiki/File:J37_730_Jes%C3%BAs_de_Tavarang%C3%BCe,_colegio.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "peru",
@@ -9115,6 +9890,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "portugal",
+    "kind": "photo",
+    "path": "/media/photos/portugal-the-douro-valley-wine-region.webp",
+    "path_small": "/media/photos/portugal-the-douro-valley-wine-region-500.webp",
+    "width": 960,
+    "height": 643,
+    "alt": "Terraced vineyards along the Douro river, Portugal",
+    "caption": "The Douro valley wine region",
+    "creator": "Aires Almeida from Portimão, Portugal",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Douro_(do_Museu_do_C%C3%B4a)_2_(4928227584)_(3).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "puerto-rico",
     "kind": "card",
     "path": "/media/cards/puerto-rico-country-facts.jpg",
@@ -9151,6 +9943,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "puerto-rico",
+    "kind": "photo",
+    "path": "/media/photos/puerto-rico-castillo-san-felipe-del-morro-in-old-san-juan.webp",
+    "path_small": "/media/photos/puerto-rico-castillo-san-felipe-del-morro-in-old-san-juan-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "Stone walls and a sentry box of Castillo San Felipe del Morro overlooking the sea, San Juan, Puerto Rico",
+    "caption": "Castillo San Felipe del Morro in Old San Juan",
+    "creator": "Godot13",
+    "source_url": "https://commons.wikimedia.org/wiki/File:USA-2016-Puerto_Rico-San_Juan-Castillo_San_Felipe_del_Morro_10.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "qatar",
@@ -9741,6 +10550,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "saint-pierre-and-miquelon",
+    "kind": "photo",
+    "path": "/media/photos/saint-pierre-and-miquelon-saint-pierre-and-miquelon-from-the-international-space-stati.webp",
+    "path_small": "/media/photos/saint-pierre-and-miquelon-saint-pierre-and-miquelon-from-the-international-space-stati-500.webp",
+    "width": 960,
+    "height": 637,
+    "alt": "Astronaut photo of the snow-covered islands of Saint Pierre and Miquelon off Newfoundland",
+    "caption": "Saint Pierre and Miquelon from the International Space Station",
+    "creator": "NASA/Chris Hadfield",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Saint-PierreEtMiquelonFromTheISS.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "saint-vincent-and-the-grenadines",
     "kind": "card",
     "path": "/media/cards/saint-vincent-and-the-grenadines-country-facts.jpg",
@@ -10109,6 +10935,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "serbia",
+    "kind": "photo",
+    "path": "/media/photos/serbia-studenica-monastery-a-world-heritage-site.webp",
+    "path_small": "/media/photos/serbia-studenica-monastery-a-world-heritage-site-500.webp",
+    "width": 960,
+    "height": 457,
+    "alt": "White marble church of Studenica monastery surrounded by lawns and trees, Serbia",
+    "caption": "Studenica monastery, a World Heritage site",
+    "creator": "Pudelek (Marcin Szala)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Studenica_monastery_(Manastir_Studenica)_-_by_Pudelek.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "seychelles",
     "kind": "card",
     "path": "/media/cards/seychelles-country-facts.jpg",
@@ -10145,6 +10988,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "seychelles",
+    "kind": "photo",
+    "path": "/media/photos/seychelles-the-beach-at-baie-ternay-marine-national-park-on-mah.webp",
+    "path_small": "/media/photos/seychelles-the-beach-at-baie-ternay-marine-national-park-on-mah-500.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "White sand beach and clear water at Baie Ternay on Mahé, Seychelles",
+    "caption": "The beach at Baie Ternay Marine National Park on Mahé",
+    "creator": "So Seychelles",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baie_Ternay,_Mahe,_Seychelles_-_17358250958.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "sierra-leone",
@@ -10701,6 +11561,49 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "south-sudan",
+    "kind": "photo",
+    "path": "/media/photos/south-sudan-juba-the-capital.webp",
+    "path_small": "/media/photos/south-sudan-juba-the-capital-500.webp",
+    "width": 960,
+    "height": 540,
+    "alt": "Panorama of Juba with low-rise buildings and hills behind, South Sudan",
+    "caption": "Juba, the capital",
+    "creator": "Rigan123",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Juba_City.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "southern-ocean",
+    "kind": "card",
+    "path": "/media/cards/southern-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Southern Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "southern-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-southern-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Southern Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
     "entity_id": "spain",
     "kind": "card",
     "path": "/media/cards/spain-country-facts.jpg",
@@ -10985,6 +11888,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "svalbard",
+    "kind": "photo",
+    "path": "/media/photos/svalbard-the-svalbard-archipelago-from-orbit.webp",
+    "path_small": "/media/photos/svalbard-the-svalbard-archipelago-from-orbit-500.webp",
+    "width": 960,
+    "height": 729,
+    "alt": "Satellite view of the snow and glacier-covered islands of Svalbard in the Arctic Ocean",
+    "caption": "The Svalbard archipelago from orbit",
+    "creator": "MODIS Land Rapid Response Team, NASA GSFC",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Svalbard_(MODIS).jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "sweden",
     "kind": "card",
     "path": "/media/cards/sweden-country-facts.jpg",
@@ -11023,6 +11943,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "sweden",
+    "kind": "photo",
+    "path": "/media/photos/sweden-drottningholm-palace-near-stockholm.webp",
+    "path_small": "/media/photos/sweden-drottningholm-palace-near-stockholm-500.webp",
+    "width": 960,
+    "height": 593,
+    "alt": "Drottningholm Palace and its formal garden, Sweden",
+    "caption": "Drottningholm Palace near Stockholm",
+    "creator": "Pudelek",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Drottningholm_Palace_(by_Pudelek)_3.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "switzerland",
     "kind": "card",
     "path": "/media/cards/switzerland-country-facts.jpg",
@@ -11059,6 +11996,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "switzerland",
+    "kind": "photo",
+    "path": "/media/photos/switzerland-vineyard-terraces-of-lavaux-above-lake-geneva.webp",
+    "path_small": "/media/photos/switzerland-vineyard-terraces-of-lavaux-above-lake-geneva-500.webp",
+    "width": 960,
+    "height": 540,
+    "alt": "Terraced vineyards and villages of Lavaux sloping down to Lake Geneva, Switzerland",
+    "caption": "Vineyard terraces of Lavaux above Lake Geneva",
+    "creator": "Lorenz Poffet",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lavaux_Switzerland.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "syria",
@@ -11262,6 +12216,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "tanzania",
+    "kind": "photo",
+    "path": "/media/photos/tanzania-zebras-and-wildebeest-in-lake-manyara-national-park.webp",
+    "path_small": "/media/photos/tanzania-zebras-and-wildebeest-in-lake-manyara-national-park-500.webp",
+    "width": 960,
+    "height": 685,
+    "alt": "Zebras and wildebeest grazing among dead trees in Lake Manyara National Park, Tanzania",
+    "caption": "Zebras and wildebeest in Lake Manyara National Park",
+    "creator": "Gaurav Pandit",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Manyara_Wildlife.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "thailand",
@@ -12385,6 +13356,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "uzbekistan",
+    "kind": "photo",
+    "path": "/media/photos/uzbekistan-the-registan-in-samarkand.webp",
+    "path_small": "/media/photos/uzbekistan-the-registan-in-samarkand-500.webp",
+    "width": 960,
+    "height": 647,
+    "alt": "The three madrasas of the Registan square in Samarkand at sunrise, Uzbekistan",
+    "caption": "The Registan in Samarkand",
+    "creator": "Ekrem Canli",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Registan_square_Samarkand.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "vanuatu",
     "kind": "card",
     "path": "/media/cards/vanuatu-country-facts.jpg",
@@ -12421,6 +13409,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "vanuatu",
+    "kind": "photo",
+    "path": "/media/photos/vanuatu-port-vila-and-its-harbour-from-the-air.webp",
+    "path_small": "/media/photos/vanuatu-port-vila-and-its-harbour-from-the-air-500.webp",
+    "width": 960,
+    "height": 642,
+    "alt": "Aerial view of Port Vila, its harbour and nearby islands, Vanuatu",
+    "caption": "Port Vila and its harbour from the air",
+    "creator": "Phillip Capper from Wellington, New Zealand",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Port_Vila_aerial.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "venezuela",
@@ -12593,11 +13598,23 @@
     "path": "/media/cards/wake-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Wake Island on the Diplomatica Factbook: map",
+    "alt": "Wake Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "wake-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-wake-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United States, flown in Wake Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/us.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -12612,6 +13629,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "wake-island",
+    "kind": "photo",
+    "path": "/media/photos/wake-island-wake-island-from-the-air.webp",
+    "path_small": "/media/photos/wake-island-wake-island-from-the-air-500.webp",
+    "width": 960,
+    "height": 716,
+    "alt": "Aerial view of the V-shaped atoll of Wake Island and its lagoon in the Pacific Ocean",
+    "caption": "Wake Island from the air",
+    "creator": "U.S. Air Force photo by Senior Airman Alexander W. Riedel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Wake_Island_in_July_2014.JPG",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "wallis-and-futuna",
@@ -12690,6 +13724,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "west-bank",
+    "kind": "photo",
+    "path": "/media/photos/west-bank-ramallah.webp",
+    "path_small": "/media/photos/west-bank-ramallah-500.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Hillside apartment buildings in Ramallah, West Bank",
+    "caption": "Ramallah",
+    "creator": "أمين",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ramallah_2024.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "western-sahara",
     "kind": "card",
     "path": "/media/cards/western-sahara-country-facts.jpg",
@@ -12743,6 +13794,32 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "world",
+    "kind": "card",
+    "path": "/media/cards/world-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "World on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "world",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-world.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "Map of the world.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
   },
   {
     "entity_id": "yemen",
@@ -12891,5 +13968,22 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "zimbabwe",
+    "kind": "photo",
+    "path": "/media/photos/zimbabwe-victoria-falls-on-the-zambezi-river.webp",
+    "path_small": "/media/photos/zimbabwe-victoria-falls-on-the-zambezi-river-500.webp",
+    "width": 960,
+    "height": 548,
+    "alt": "Aerial view of Victoria Falls with its spray cloud, on the Zambezi river between Zimbabwe and Zambia",
+    "caption": "Victoria Falls on the Zambezi river",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   }
 ]
