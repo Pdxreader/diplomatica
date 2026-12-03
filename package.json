@@ -15,7 +15,9 @@
     "export:bulk": "node scripts/export-bulk.mjs",
     "refresh:wb": "node scripts/refresh/worldbank.mjs",
     "refresh:leaders": "node scripts/refresh/wikidata-leaders.mjs",
-    "refresh": "npm run refresh:wb && npm run build:derived && npm run refresh:leaders"
+    "refresh": "npm run refresh:wb && npm run build:derived && npm run refresh:leaders",
+    "refresh:photos": "node scripts/media/commons-photos.mjs",
+    "build:media": "node scripts/media/build-media.mjs --all"
   },
   "dependencies": {
     "astro": "^7.4.14"
