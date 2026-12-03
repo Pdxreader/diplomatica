@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getFields, getField, ranking, flagEmoji, formatNum } from '../../lib/data.js';
-import { breadcrumbs, dataset, commonYear, yearSpan } from '../../lib/seo.js';
+import { getFields, getField, ranking, flagEmoji, formatNum, getSources, nameIn } from '../../lib/data.js';
+import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE, fitDescription } from '../../lib/seo.js';
 import { SITE } from '../../lib/data.js';
 
 export function getStaticPaths() {
@@ -13,7 +13,23 @@ const dir = { better: 'Higher is better.', worse: 'Lower is better.', neutral: '
 const yr = commonYear(rows.map((r) => r.obs));
 const title = `${f.label} by country: ranking of ${rows.length} countries${yr ? ` (${yr})` : ''}`;
 const top = rows.slice(0, 3).map((r) => `${r.entity.name} (${formatNum(r.obs, f)})`).join(', ');
-const description = `${rows.length} countries ranked by ${f.label.toLowerCase()}${yr ? `, mostly ${yr} figures` : ''}. Highest: ${top}. Every figure shows its year and source.`;
+const description = fitDescription([
+  `${rows.length} countries ranked by ${f.label.toLowerCase()}${yr ? `, mostly ${yr} figures` : ''}.`,
+  `Highest: ${top}.`.length <= 110 ? `Highest: ${top}.` : `Highest: ${rows[0] ? `${rows[0].entity.name} (${formatNum(rows[0].obs, f)})` : ''}.`,
+  'Every figure shows its year and source.',
+]);
+// The two questions this page answers first: who is highest, and who is lowest.
+const LARGEST = { 'people.population': 'population', 'geography.area': 'area', 'economy.gdp_nominal': 'GDP', 'economy.gdp_ppp': 'GDP at purchasing power parity', 'environment.co2_emissions': 'carbon dioxide emissions' };
+const what = LARGEST[f.key] ? `largest ${LARGEST[f.key]}` : `highest ${/^[A-Z]{2}/.test(f.label) ? f.label : f.label.charAt(0).toLowerCase() + f.label.slice(1)}`;
+const lowWhat = what.replace(/^largest/, 'smallest').replace(/^highest/, 'lowest');
+const srcOf = (o) => { const s = getSources().get(o.source_id); return s ? (s.id === 'cia-factbook-final' ? 'CIA World Factbook' : s.short_name ?? s.publisher) : o.source_id; };
+const stampOf = (o) => ` (${[o.period, srcOf(o)].filter(Boolean).join(', ')})`;
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const lastUpdated = rows.map((r) => r.obs.retrieved_at).filter(Boolean).sort().at(-1) ?? BUILD_DATE;
+const qa = rows.length >= 3 ? [
+  { id: 'highest', q: `Which country has the ${what}?`, a: `${cap(nameIn(rows[0].entity))} has the ${what}: ${formatNum(rows[0].obs, f)}${stampOf(rows[0].obs)}. ${cap(nameIn(rows[1].entity))} is second and ${nameIn(rows[2].entity)} third.` },
+  { id: 'lowest', q: `Which country has the ${lowWhat}?`, a: `${cap(nameIn(rows.at(-1).entity))} has the ${lowWhat}: ${formatNum(rows.at(-1).obs, f)}${stampOf(rows.at(-1).obs)}. Next lowest are ${nameIn(rows.at(-2).entity)} and ${nameIn(rows.at(-3).entity)}.` },
+] : [];
 const jsonld = [
   {
     '@type': 'ItemList',
@@ -35,6 +51,12 @@ const jsonld = [
     variables: [{ '@type': 'PropertyValue', name: f.label, propertyID: f.key, ...(f.unit ? { unitText: f.unit } : {}) }],
   }),
   breadcrumbs([['Rankings', '/rank/'], [f.label, `/rank/${f.key}/`]]),
+  ...(qa.length ? [{
+    '@type': 'FAQPage',
+    '@id': `${SITE}/rank/${f.key}/#faq`,
+    dateModified: lastUpdated,
+    mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/rank/${f.key}/#${x.id}` } })),
+  }] : []),
 ];
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="rank">
@@ -42,6 +64,15 @@ const jsonld = [
   <nav class="breadcrumb"><a href="/rank/">Rankings</a> / {f.label}</nav>
   <h1>Countries ranked by {f.label}</h1>
   <p class="lede">{rows.length} sovereign countries{f.unit ? `, in ${f.unit}` : ''}. {dir} Years differ by country, so check the year column before comparing close values. <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
+  <p class="muted small">Last updated <time datetime={lastUpdated}>{new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>. Figures come from each country's page, with the same sources.</p>
+  {qa.length > 0 && (
+    <section class="answers" aria-label="Questions and answers">
+      <div class="qa-grid">
+        {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+      </div>
+    </section>
+  )}
+  <h2 class="visually-hidden">Full ranking</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th class="num">#</th><th>Country</th><th class="num">{f.label}</th><th class="num">Year</th></tr></thead>
