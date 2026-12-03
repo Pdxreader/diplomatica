@@ -9,7 +9,7 @@
 //                  reuse (public domain, CC0, CC BY, CC BY-SA). A 400 px preview of
 //                  each goes to media-review/ (not deployed) so a person can look.
 //   2. publish  -> every country listed in data/photos/approved.json (after a person
-//                  looked at the preview) gets 1280 and 640 px copies in
+//                  looked at the preview) gets 960 and 500 px copies (Wikimedia's standard thumbnail sizes) in
 //                  public/media/photos/ and a row in data/media.json with the
 //                  author, license and Commons link for the credit line.
 //
@@ -109,7 +109,7 @@ SELECT ?iso3 ?img ?capitalLabel ?capImg WHERE {
     if (b.capImg) add(id, fileTitle(b.capImg.value), `capital: ${b.capitalLabel?.value ?? ''}`);
   }
   const titles = [...new Set([...byEntity.values()].flat().map((c) => c.file))];
-  const info = await imageInfo(titles, 400);
+  const info = await imageInfo(titles, 330);
 
   const candidates = {};
   fs.rmSync(REVIEW, { recursive: true, force: true });
@@ -139,8 +139,8 @@ async function publish() {
   const manifest = readJson(manifestFile, []).filter((m) => m.kind !== 'photo');
   const byId = new Map(entities.map((e) => [e.id, e]));
   const titles = Object.values(approved).map((a) => a.file);
-  const big = await imageInfo(titles, 1280);
-  const small = await imageInfo(titles, 640);
+  const big = await imageInfo(titles, 960);
+  const small = await imageInfo(titles, 500);
   const keepFiles = new Set();
   for (const [id, a] of Object.entries(approved)) {
     const i = big.get(a.file), s = small.get(a.file);
@@ -148,14 +148,14 @@ async function publish() {
     const m = meta(i);
     const lic = licenseId(m.license_code);
     if (!lic) { console.warn(`photo: ${id} license changed to ${m.license_name}; not published`); continue; }
-    for (const [suffix, info] of [['', i], ['-640', s]]) {
+    for (const [suffix, info] of [['', i], ['-500', s]]) {
       const name = `${id}${suffix}.jpg`;
       keepFiles.add(name);
       const file = path.join(OUT, name);
       if (!fs.existsSync(file) || a.file !== readJson(path.join(DIR, 'published.json'), {})[id]) await download(info.thumburl, file);
     }
     manifest.push({
-      entity_id: id, kind: 'photo', path: `/media/photos/${id}.jpg`, path_small: `/media/photos/${id}-640.jpg`,
+      entity_id: id, kind: 'photo', path: `/media/photos/${id}.jpg`, path_small: `/media/photos/${id}-500.jpg`,
       width: i.thumbwidth, height: i.thumbheight, alt: a.alt, caption: a.caption,
       creator: m.artist ?? m.credit ?? 'Unknown', source_url: i.descriptionurl,
       license_id: lic, license_name: m.license_name, license_url: m.license_url,
