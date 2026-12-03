@@ -5,8 +5,12 @@
   "value": {
    "items": [
     {
-     "label": "President of Uzbekistan (head of state and government)",
-     "text": "Shavkat Mirziyoyev, since 8 September 2016"
+     "label": "President of Uzbekistan (head of state)",
+     "text": "Shavkat Mirziyoyev, since 14 December 2016"
+    },
+    {
+     "label": "Prime Minister of Uzbekistan (head of government)",
+     "text": "Abdulla Aripov, since 14 December 2016"
     }
    ]
   },

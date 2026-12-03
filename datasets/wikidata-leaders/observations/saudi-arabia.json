@@ -5,8 +5,12 @@
   "value": {
    "items": [
     {
-     "label": "King of Saudi Arabia (head of state and government)",
+     "label": "King of Saudi Arabia (head of state)",
      "text": "Salman bin Abdulaziz Al Saud, since 23 January 2015"
+    },
+    {
+     "label": "Prime Minister of Saudi Arabia (head of government)",
+     "text": "Mohammed bin Salman Al Saud, since 27 September 2022"
     }
    ]
   },
