@@ -145,7 +145,7 @@ function locatorMap(e, feature, world50, world110, capital) {
 
   const others = [], labels = [];
   for (const f of world50.features) {
-    if (f === feature) continue;
+    if (f === feature || feature?.properties.members?.has(f.properties.ADM0_A3)) continue;
     const proj2 = (c) => proj(c);
     const rings = polys(f.geometry).flatMap((p) => p).filter((r) => {
       const pts = r.map(proj2);
@@ -172,8 +172,8 @@ function locatorMap(e, feature, world50, world110, capital) {
   const IW = 170, IH = 83, IX = 12, IY = H - IH - 12, ik = IW / (2 * 2.7066);
   const itf = ([x, y]) => [IX + IW / 2 + x * ik, IY + IH / 2 + y * ik];
   const world = world110.features.map((f) => pathOf(polys(f.geometry).flatMap((p) => p), equalEarth, itf, 2, 3)).join('');
-  const f110 = feature && world110.features.find((f) => f.properties.ADM0_A3 === feature.properties.ADM0_A3);
-  const insetSelf = f110 ? pathOf(polys(f110.geometry).flatMap((p) => p), equalEarth, itf, 0.5, 0) : '';
+  const f110 = feature ? world110.features.filter((f) => f.properties.ADM0_A3 === feature.properties.ADM0_A3 || feature.properties.members?.has(f.properties.ADM0_A3)) : [];
+  const insetSelf = f110.map((f) => pathOf(polys(f.geometry).flatMap((p) => p), equalEarth, itf, 0.5, 0)).join('');
   const [ix, iy] = itf(equalEarth(center));
 
   let cap = '', capBox = null;
@@ -187,19 +187,21 @@ function locatorMap(e, feature, world50, world110, capital) {
     }
   }
 
-  const title = `Map of ${nameIn(e)}${capital ? ` with its capital, ${capital.name}` : ''}, and its location in the world`;
+  const title = feature?.properties.members
+    ? `Map of the ${feature.properties.members.size} member states of ${nameIn(e)}, and their location in the world`
+    : `Map of ${nameIn(e)}${capital ? ` with its capital, ${capital.name}` : ''}, and its location in the world`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
 <title id="t">${esc(title)}</title>
 <style>
 .sea{fill:#dfe9ea}.land{fill:#efebe1;stroke:#fff;stroke-width:.8}.self{fill:#0e5a63;stroke:#0e5a63;stroke-width:.8}
 .lab{font:500 13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#6f747c;text-anchor:middle}
 .cap{fill:#fff;stroke:#1a1d21;stroke-width:2}.capl{font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#1a1d21;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.ibg{fill:#fff;stroke:#c9c3b5}.iw{fill:#d9d4c7}.is{fill:#0e5a63}.ip{fill:none;stroke:#a5772a;stroke-width:1.5}.ring{fill:none;stroke:#0e5a63;stroke-width:3}
-@media (prefers-color-scheme:dark){.sea{fill:#1b2428}.land{fill:#2b3035;stroke:#1b2428}.self{fill:#6cc3c9;stroke:#6cc3c9}.lab{fill:#8e9399}.cap{fill:#1a1d21;stroke:#ecebe6}.capl{fill:#ecebe6;stroke:#1a1d21}.ibg{fill:#1a1d21;stroke:#2f343a}.iw{fill:#3a4047}.is{fill:#6cc3c9}.ip{stroke:#d7aa5c}.ring{stroke:#6cc3c9}}
+.ibg{fill:#fff;stroke:#c9c3b5}.iw{fill:#d9d4c7}.is{fill:#0e5a63}.ip{fill:none;stroke:#a5772a;stroke-width:1.5}.ring{fill:none;stroke:#0e5a63;stroke-width:3}.members{stroke:#fff}
+@media (prefers-color-scheme:dark){.sea{fill:#1b2428}.land{fill:#2b3035;stroke:#1b2428}.self{fill:#6cc3c9;stroke:#6cc3c9}.lab{fill:#8e9399}.cap{fill:#1a1d21;stroke:#ecebe6}.capl{fill:#ecebe6;stroke:#1a1d21}.ibg{fill:#1a1d21;stroke:#2f343a}.iw{fill:#3a4047}.is{fill:#6cc3c9}.ip{stroke:#d7aa5c}.ring{stroke:#6cc3c9}.members{stroke:#1b2428}}
 </style>
 <rect class="sea" width="${W}" height="${H}"/>
 <path class="land" d="${others.join('')}"/>
-<path class="self" d="${self}"/>${marker}
+<path class="self${feature?.properties.members ? ' members' : ''}" d="${self}"/>${marker}
 ${placed(labels, [[IX - 4, IY - 4, IX + IW + 4, IY + IH + 4], ...(capBox ? [capBox] : [])]).map((l) => `<text class="lab" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}">${esc(l.t)}</text>`).join('')}
 ${cap}
 <rect class="ibg" x="${IX - 4}" y="${IY - 4}" width="${IW + 8}" height="${IH + 8}" rx="6"/>
@@ -208,6 +210,60 @@ ${cap}
 </svg>
 `;
 }
+
+// Whole-world map (Equal Earth, 1:110m) for the World page and the five oceans, with
+// the ocean's Natural Earth marine polygons highlighted.
+function worldMap(e, world110, oceans) {
+  const k = W / (2 * 2.7066 * 1.04), oy = H / 2;
+  const tf = ([x, y]) => [W / 2 + x * k, oy + y * k];
+  const land = world110.features.map((f) => pathOf(polys(f.geometry).flatMap((p) => p), equalEarth, tf, 1.5, 2)).join('');
+  // Ocean outlines follow parallels and meridians with few vertices: add one every degree so
+  // they curve with the projection.
+  const dense = (ring) => ring.flatMap((a, i) => {
+    const b = ring[(i + 1) % ring.length], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])));
+    return Array.from({ length: Math.max(n, 1) }, (_, j) => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]);
+  });
+  const sea = oceans.map((f) => pathOf(polys(f.geometry).flatMap((p) => p).map(dense), equalEarth, tf, 1.5, 0)).join('');
+  const globe = [];
+  for (let lat = -90; lat <= 90; lat += 2) globe.push(tf(equalEarth([180, lat])));
+  for (let lat = 90; lat >= -90; lat -= 2) globe.push(tf(equalEarth([-180, lat])));
+  const outline = 'M' + globe.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L') + 'Z';
+  const labels = oceans.map((f) => {
+    const [x, y] = tf(equalEarth([f.properties.label_x ?? centroidOf(polys(f.geometry)[0][0])[0], f.properties.label_y ?? centroidOf(polys(f.geometry)[0][0])[1]]));
+    return `<text class="olab" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(f.properties.name.replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase()))}</text>`;
+  }).join('');
+  const title = oceans.length ? `World map with ${nameIn(e)} highlighted` : 'Map of the world';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
+<title id="t">${esc(title)}</title>
+<style>
+.bg{fill:#f8f6f1}.sea{fill:#dfe9ea}.hi{fill:#0e5a63;fill-opacity:.55}.land{fill:#efebe1;stroke:#fff;stroke-width:.6}
+.olab{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#0b4a52;text-anchor:middle;paint-order:stroke;stroke:#dfe9ea;stroke-width:4px}
+@media (prefers-color-scheme:dark){.bg{fill:#121417}.sea{fill:#1b2428}.hi{fill:#6cc3c9;fill-opacity:.45}.land{fill:#2b3035;stroke:#1b2428}.olab{fill:#8fd6db;stroke:#1b2428}}
+</style>
+<rect class="bg" width="${W}" height="${H}"/>
+<path class="sea" d="${outline}"/>
+<path class="hi" d="${sea}"/>
+<path class="land" d="${land}"/>
+${labels}
+</svg>
+`;
+}
+
+// Flags for places without their own ISO code: the flag flown there.
+const FLAG_OF = {
+  akrotiri: ['gb', 'the United Kingdom'], dhekelia: ['gb', 'the United Kingdom'],
+  'ashmore-and-cartier-islands': ['au', 'Australia'], 'coral-sea-islands': ['au', 'Australia'],
+  'clipperton-island': ['fr', 'France'], 'navassa-island': ['us', 'the United States'], 'wake-island': ['us', 'the United States'],
+  'european-union': ['eu', 'the European Union'],
+};
+const EU_MEMBERS = new Set(['AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE']);
+// Polar oceans as latitude bands (north of 66.5 N; south of 60 S, the Antarctic Treaty line).
+const band = (name, lat0, lat1) => ({ properties: { name, label_x: 0, label_y: (lat0 + lat1) / 2 }, geometry: { type: 'Polygon', coordinates: [[[-180, lat0], [180, lat0], [180, lat1], [-180, lat1], [-180, lat0]]] } });
+const OCEAN_BANDS = { 'arctic-ocean': band('Arctic Ocean', 66.5, 90), 'southern-ocean': band('Southern Ocean', -90, -60) };
+const OCEANS = {
+  'atlantic-ocean': ['North Atlantic Ocean', 'South Atlantic Ocean'],
+  'indian-ocean': ['INDIAN OCEAN'], 'pacific-ocean': ['North Pacific Ocean', 'South Pacific Ocean'],
+};
 
 async function main() {
   const args = process.argv.slice(2);
@@ -218,6 +274,7 @@ async function main() {
   const world50 = JSON.parse(await cached(NE + 'ne_50m_admin_0_countries.geojson', 'natural-earth-5.1.2/ne_50m_admin_0_countries.geojson'));
   const world110 = JSON.parse(await cached(NE + 'ne_110m_admin_0_countries.geojson', 'natural-earth-5.1.2/ne_110m_admin_0_countries.geojson'));
   const places = JSON.parse(await cached(NE + 'ne_50m_populated_places_simple.geojson', 'natural-earth-5.1.2/ne_50m_populated_places_simple.geojson'));
+  const marine = JSON.parse(await cached(NE + 'ne_110m_geography_marine_polys.geojson', 'natural-earth-5.1.2/ne_110m_geography_marine_polys.geojson'));
 
   const manifestFile = path.join(ROOT, 'data/media.json');
   const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
@@ -228,18 +285,38 @@ async function main() {
     const e = entities.find((x) => x.id === id);
     if (!e) throw new Error(`Unknown entity ${id}`);
 
-    if (e.iso2) {
-      const r = await fetch(FLAGS + e.iso2.toLowerCase() + '.svg');
+    const flagCode = e.iso2?.toLowerCase() ?? FLAG_OF[id]?.[0];
+    if (flagCode) {
+      const r = await fetch(FLAGS + flagCode + '.svg');
       if (r.ok) {
         fs.mkdirSync(path.join(ROOT, 'public/media/flags'), { recursive: true });
         fs.writeFileSync(path.join(ROOT, `public/media/flags/flag-of-${id}.svg`), await r.text());
         keep.push({
           entity_id: id, kind: 'flag', path: `/media/flags/flag-of-${id}.svg`, width: 640, height: 480,
-          alt: `Flag of ${nameIn(e)}`,
-          creator: 'flag-icons contributors', source_url: `https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/${e.iso2.toLowerCase()}.svg`,
+          alt: e.iso2 || id === 'european-union' ? `Flag of ${nameIn(e)}` : `Flag of ${FLAG_OF[id][1]}, flown in ${nameIn(e)}`,
+          creator: 'flag-icons contributors', source_url: `https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/${flagCode}.svg`,
           license_id: 'mit', retrieved: today,
         });
-      } else console.warn(`no flag for ${id} (${e.iso2})`);
+      } else console.warn(`no flag for ${id} (${flagCode})`);
+    }
+
+    const MAP_ROW = { creator: 'Diplomatica', source_url: 'https://www.naturalearthdata.com/', based_on: 'Natural Earth 5.1.2 (public domain)', license_id: 'cc-by-4.0', retrieved: today };
+    fs.mkdirSync(path.join(ROOT, 'public/media/maps'), { recursive: true });
+    if (e.kind === 'world' || OCEANS[id] || OCEAN_BANDS[id]) {
+      const oceans = OCEAN_BANDS[id] ? [OCEAN_BANDS[id]] : (OCEANS[id] ?? []).map((n) => marine.features.find((m) => m.properties.name === n)).filter(Boolean);
+      fs.writeFileSync(path.join(ROOT, `public/media/maps/map-of-${id}.svg`), worldMap(e, world110, oceans));
+      keep.push({ entity_id: id, kind: 'locator_map', path: `/media/maps/map-of-${id}.svg`, width: W, height: H,
+        alt: oceans.length ? `World map with ${nameIn(e)} highlighted.` : 'Map of the world.', ...MAP_ROW });
+      continue;
+    }
+    if (id === 'european-union') {
+      const members = world50.features.filter((x) => EU_MEMBERS.has(x.properties.ADM0_A3));
+      const eu = { properties: { ADM0_A3: 'EU', members: EU_MEMBERS }, geometry: { type: 'MultiPolygon', coordinates: members.flatMap((m) => polys(m.geometry)) } };
+      const bxl = places.features.find((p) => p.properties.adm0cap === 1 && p.properties.adm0_a3 === 'BEL');
+      fs.writeFileSync(path.join(ROOT, `public/media/maps/map-of-${id}.svg`), locatorMap(e, eu, world50, world110, bxl && { name: 'Brussels', coords: bxl.geometry.coordinates }));
+      keep.push({ entity_id: id, kind: 'locator_map', path: `/media/maps/map-of-${id}.svg`, width: W, height: H,
+        alt: `Map of the ${EU_MEMBERS.size} member states of the European Union, with Brussels marked. A small world map shows where they are.`, ...MAP_ROW });
+      continue;
     }
 
     const a3 = NE_A3[id] ?? e.iso3;
