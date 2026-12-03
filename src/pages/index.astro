@@ -8,7 +8,7 @@ const sovereign = all.filter((e) => e.kind === 'sovereign');
 const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine']
   .map(getEntity).filter(Boolean);
 const ranks = getFields().filter((f) => f.rankable).slice(0, 12);
-const description = `The successor to the CIA World Factbook: population, GDP, government, geography and more for ${all.length} countries and territories. Every figure cited with its source and year, plus a free JSON API.`;
+const description = `The successor to the CIA World Factbook: population, GDP, leaders and geography for ${all.length} countries and territories, every figure cited with its source and year.`;
 const jsonld = [{
   '@type': 'WebPage',
   '@id': `${SITE}/`,

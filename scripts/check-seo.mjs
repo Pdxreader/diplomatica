@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+// Checks the built site (dist/) the way a search engine or AI crawler would read it:
+//   - every page has one <h1>, a title, a meta description and a canonical URL
+//   - JSON-LD parses and carries no empty or "undefined" values
+//   - FAQPage questions are visible headings and their answers are visible text
+//     (structured data must match what readers see)
+//   - Dataset nodes have the fields Google Dataset Search requires
+//   - internal links and sitemap URLs point at pages that exist
+// Run after `npm run build`: `npm run check:seo`. Exits 1 on any error.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIST = path.join(process.cwd(), 'dist');
+const SITE = 'https://diplomatica.io';
+const errors = [];
+const warn = [];
+const err = (file, msg) => errors.push(`${file}: ${msg}`);
+
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
+const files = walk(DIST);
+const html = files.filter((f) => f.endsWith('.html'));
+const exists = new Set(files.map((f) => '/' + path.relative(DIST, f).split(path.sep).join('/')));
+
+const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const text = (s) => decode(s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+
+// Does a link target exist in the build? Mirrors the rewrites in scripts/write-redirects.mjs.
+function resolves(href) {
+  const p = decodeURI(href.split('#')[0].split('?')[0]);
+  if (!p || p === '/') return true;
+  if (/^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/.test(p)) return true;
+  if (/^\/(v1|rankings)\//.test(p) && !p.endsWith('.json')) return true;
+  return exists.has(p) || exists.has(p.replace(/\/?$/, '/index.html')) || exists.has(`${p}.html`);
+}
+
+function walkLd(node, file, where = '') {
+  if (node === undefined || node === null || node === '' || (typeof node === 'string' && /\bundefined\b|\bNaN\b|\[object Object\]/.test(node))) {
+    err(file, `JSON-LD has an empty or invalid value at ${where || '(root)'}`);
+    return;
+  }
+  if (Array.isArray(node)) node.forEach((n, i) => walkLd(n, file, `${where}[${i}]`));
+  else if (typeof node === 'object') for (const [k, v] of Object.entries(node)) walkLd(v, file, `${where}.${k}`);
+}
+
+let faqCount = 0, pages = 0;
+for (const f of html) {
+  const rel = '/' + path.relative(DIST, f).split(path.sep).join('/');
+  const src = fs.readFileSync(f, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(src)) continue;
+  pages++;
+  const h1 = src.match(/<h1[\s>]/g)?.length ?? 0;
+  if (h1 !== 1) err(rel, `${h1} <h1> elements`);
+  const title = src.match(/<title>([\s\S]*?)<\/title>/)?.[1];
+  if (!title) err(rel, 'no <title>');
+  else if (decode(title).length > 80) warn.push(`${rel}: title is ${decode(title).length} characters`);
+  const desc = src.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  if (!desc) err(rel, 'no meta description');
+  else if (decode(desc).length > 170) err(rel, `meta description is ${decode(desc).length} characters (keep it to about 160)`);
+  if (!/<link rel="canonical" href="https:\/\/diplomatica\.io\//.test(src)) err(rel, 'no canonical URL');
+
+  // Heading levels never skip (h2 then h4).
+  let last = 1;
+  for (const m of src.matchAll(/<h([1-6])[\s>]/g)) {
+    const n = +m[1];
+    if (n > last + 1) { err(rel, `heading jumps from h${last} to h${n}`); break; }
+    last = n;
+  }
+
+  const visible = norm(text(src.replace(/<head>[\s\S]*?<\/head>/, ' ')));
+  const headings = [...src.matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/g)].map((m) => norm(text(m[1])));
+
+  for (const m of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let ld;
+    try { ld = JSON.parse(m[1]); } catch (e) { err(rel, `JSON-LD does not parse: ${e.message}`); continue; }
+    walkLd(ld, rel);
+    const nodes = ld['@graph'] ?? [ld];
+    // Google validates every Dataset it finds, nested ones included.
+    const datasets = [];
+    const collect = (n) => { if (Array.isArray(n)) n.forEach(collect); else if (n && typeof n === 'object') { if (n['@type'] === 'Dataset') datasets.push(n); Object.values(n).forEach(collect); } };
+    collect(nodes);
+    for (const d of datasets) {
+      if (!d.name || !d.description || d.description.length < 50) err(rel, `Dataset "${d.name}" needs a description of 50+ characters`);
+      if (!d.license) warn.push(`${rel}: Dataset "${d.name}" has no license`);
+    }
+    for (const n of nodes) {
+      if (n['@type'] === 'FAQPage') {
+        faqCount++;
+        for (const q of n.mainEntity ?? []) {
+          if (!headings.includes(norm(q.name))) err(rel, `FAQ question is not a visible heading: "${q.name}"`);
+          if (!visible.includes(norm(q.acceptedAnswer?.text ?? ''))) err(rel, `FAQ answer is not visible on the page: "${q.acceptedAnswer?.text?.slice(0, 80)}"`);
+          const anchor = q.acceptedAnswer?.url?.split('#')[1];
+          if (anchor && !src.includes(`id="${anchor}"`)) err(rel, `FAQ answer link #${anchor} has no target`);
+        }
+      }
+    }
+  }
+
+  for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<a [^>]*href="([^"]+)"/g)) {
+    let href = decode(m[1]);
+    if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+    if (!href.startsWith('/') || href.startsWith('//')) continue;
+    if (!resolves(href)) err(rel, `broken internal link ${href}`);
+  }
+}
+
+// Every sitemap URL must be a built page.
+for (const sm of files.filter((f) => /sitemap-[a-z]+\.xml$/.test(f))) {
+  const xml = fs.readFileSync(sm, 'utf8');
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const p = m[1].replace(SITE, '');
+    if (!m[1].startsWith(SITE) || !resolves(p)) err(path.basename(sm), `sitemap lists a missing page ${m[1]}`);
+  }
+}
+const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+if (/^Disallow:\s*\/\s*$/m.test(robots)) err('robots.txt', 'blocks the whole site');
+if (!/Sitemap: https:\/\/diplomatica\.io\/sitemap\.xml/.test(robots)) err('robots.txt', 'does not name the sitemap');
+
+const unique = [...new Set(errors)];
+for (const w of [...new Set(warn)].slice(0, 20)) console.warn(`warning: ${w}`);
+for (const e of unique.slice(0, 60)) console.error(e);
+console.log(`${pages} indexable pages checked, ${faqCount} FAQ blocks, ${unique.length} errors${warn.length ? `, ${new Set(warn).size} warnings` : ''}.`);
+process.exit(unique.length ? 1 : 0);

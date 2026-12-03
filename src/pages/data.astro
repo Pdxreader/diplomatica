@@ -12,7 +12,7 @@ const jsonld = [{
   license: licenseUrl('public-domain-us-gov'),
   isAccessibleForFree: true,
   dateModified: BUILD_DATE,
-  dataset: [...getSources().values()].map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, url: s.url, license: licenseUrl(s.license_id) })),
+  dataset: [...getSources().values()].map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, description: `${s.dataset}, published by ${s.publisher}. Diplomatica republishes its figures per country, each with its period, source and license.`, url: s.url, license: licenseUrl(s.license_id) })),
 }];
 const example = `{
   "entity": "france",
