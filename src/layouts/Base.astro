@@ -59,14 +59,18 @@ const ogImage = new URL(image.path, Astro.site).href;
           // No cookies for visitors in the EEA, UK and Switzerland unless they consent (no banner yet, so never).
           gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
             region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
-          gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          // Browsers that send Global Privacy Control get no analytics cookies anywhere.
+          const gpc = navigator.globalPrivacyControl === true;
+          gtag('consent', 'default', { analytics_storage: gpc ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           gtag('js', new Date());
-          gtag('config', GA_ID, { anonymize_ip: true });
+          // Google signals and ad personalization stay off; see /privacy/.
+          gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
         </script>
       </>
     )}
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">
@@ -82,19 +86,54 @@ const ogImage = new URL(image.path, Astro.site).href;
         </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap cols">
-        <div>
-          <strong style="color:var(--ink)">Diplomatica Factbook</strong><br />
-          Country facts you can trust and cite.
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <strong style="color:var(--ink)">Diplomatica Factbook</strong><br />
+            Country facts you can trust and cite.<br />
+            <span class="muted">Base data: CIA <em>World Factbook</em>, final edition (public domain). Independent; not affiliated with any government.</span>
+          </div>
+          <nav aria-label="Explore">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/countries/">Countries</a></li>
+              <li><a href="/rank/">Rankings</a></li>
+              <li><a href="/compare/">Compare</a></li>
+              <li><a href="/fields/">All fields</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Data">
+            <h2>Data</h2>
+            <ul>
+              <li><a href="/data/">API</a></li>
+              <li><a href="/methodology/">Methodology</a></li>
+              <li><a href="/sources/">Sources and licenses</a></li>
+              <li><a href="/image-credits/">Image credits</a></li>
+              <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="About">
+            <h2>About</h2>
+            <ul>
+              <li><a href="/about/">About us</a></li>
+              <li><a href="/contact/">Contact</a></li>
+              <li><a href="/corrections/">Corrections</a></li>
+              <li><a href="/accessibility/">Accessibility</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Legal">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy</a></li>
+              <li><a href="/terms/">Terms of use</a></li>
+            </ul>
+          </nav>
         </div>
-        <div>
-          Base data: CIA <em>World Factbook</em>, final edition (public domain).<br />
-          <a href="/sources/">Sources and licenses</a> · <a href="/fields/">All fields</a> · <a href="/data/">API</a> · <a href="/llms.txt">llms.txt</a> · <a href="/about/#privacy">Privacy</a>
-        </div>
+        <p class="footer-legal">© {new Date().getFullYear()} Diplomatica. Facts carry their own source licenses; see <a href="/terms/#reuse">reusing our data</a>.</p>
       </div>
     </footer>
   </body>

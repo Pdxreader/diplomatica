@@ -22,13 +22,40 @@ export function countryUpdated(entityId) {
   return d.slice(0, 10);
 }
 
+// Public contact address, shown on Contact, Privacy, Terms, Corrections and in JSON-LD.
+// Empty hides every mention and the pages say an address is coming soon.
+export const CONTACT_EMAIL = 'hello@diplomatica.io';
+
+// When the policy pages (privacy, terms, accessibility, corrections) last changed.
+// Bump it with any change to their wording; it is shown on each page.
+export const POLICY_DATE = '2026-12-03';
+
 export const ORG = {
   '@type': 'Organization',
   '@id': `${SITE}/#org`,
   name: 'Diplomatica',
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
+  description: 'Diplomatica publishes the Diplomatica Factbook: clear, cited facts about every country, for people and AI agents.',
+  foundingDate: '2026',
+  publishingPrinciples: `${SITE}/methodology/`,
+  ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, url: `${SITE}/contact/`, availableLanguage: 'en' } } : {}),
 };
+
+// A schema.org WebPage node for the site's standard pages (AboutPage, ContactPage, ...).
+export function webPage(type, path, name, description, modified = POLICY_DATE) {
+  return {
+    '@type': type,
+    '@id': `${SITE}${path}#page`,
+    url: `${SITE}${path}`,
+    name,
+    description,
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': `${SITE}/#org` },
+    inLanguage: 'en',
+    dateModified: modified,
+  };
+}
 
 export const WEBSITE = {
   '@type': 'WebSite',
