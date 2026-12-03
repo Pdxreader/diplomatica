@@ -25,6 +25,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "afghanistan",
+    "kind": "photo",
+    "path": "/media/photos/afghanistan.jpg",
+    "path_small": "/media/photos/afghanistan-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Kabul seen from TV Hill, Afghanistan",
+    "caption": "Kabul seen from TV Hill",
+    "creator": "Sven Dirks, Wien",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kabul_TV_Hill_view.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "akrotiri",
     "kind": "locator_map",
     "path": "/media/maps/akrotiri.svg",
@@ -63,6 +80,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "albania",
+    "kind": "photo",
+    "path": "/media/photos/albania.jpg",
+    "path_small": "/media/photos/albania-500.jpg",
+    "width": 960,
+    "height": 619,
+    "alt": "Tirana from the south, with the Grand Park and its lake, Albania",
+    "caption": "Tirana from the south, with the Grand Park and its lake",
+    "creator": "Albinfo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tirana_from_South.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "algeria",
     "kind": "flag",
     "path": "/media/flags/algeria.svg",
@@ -86,6 +120,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "algeria",
+    "kind": "photo",
+    "path": "/media/photos/algeria.jpg",
+    "path_small": "/media/photos/algeria-500.jpg",
+    "width": 960,
+    "height": 610,
+    "alt": "Aerial view of Algiers, Algeria",
+    "caption": "Aerial view of Algiers",
+    "creator": "LBM1948",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Argel_3.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "american-samoa",
@@ -113,6 +164,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "american-samoa",
+    "kind": "photo",
+    "path": "/media/photos/american-samoa.jpg",
+    "path_small": "/media/photos/american-samoa-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "Coast near Pago Pago, Tutuila, American Samoa",
+    "caption": "Coast near Pago Pago, Tutuila",
+    "creator": "NOAA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AmericanSamoa.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "andorra",
     "kind": "flag",
     "path": "/media/flags/andorra.svg",
@@ -136,6 +204,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "andorra",
+    "kind": "photo",
+    "path": "/media/photos/andorra.jpg",
+    "path_small": "/media/photos/andorra-500.jpg",
+    "width": 960,
+    "height": 395,
+    "alt": "Andorra la Vella from the north",
+    "caption": "Andorra la Vella from the north",
+    "creator": "Tiia Monto",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view2.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "angola",
@@ -163,6 +248,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "angola",
+    "kind": "photo",
+    "path": "/media/photos/angola.jpg",
+    "path_small": "/media/photos/angola-500.jpg",
+    "width": 960,
+    "height": 637,
+    "alt": "Luanda, the capital, Angola",
+    "caption": "Luanda, the capital",
+    "creator": "Lars Rohwer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luanda_feb09_ost01.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "anguilla",
     "kind": "flag",
     "path": "/media/flags/anguilla.svg",
@@ -186,6 +288,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "anguilla",
+    "kind": "photo",
+    "path": "/media/photos/anguilla.jpg",
+    "path_small": "/media/photos/anguilla-500.jpg",
+    "width": 960,
+    "height": 413,
+    "alt": "Wallblake House in The Valley, Anguilla",
+    "caption": "Wallblake House in The Valley",
+    "creator": "Josveek Huligar (permission given in e-mail)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wallblake_House,_The_Valley.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "antarctica",
@@ -213,6 +332,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "antarctica",
+    "kind": "photo",
+    "path": "/media/photos/antarctica.jpg",
+    "path_small": "/media/photos/antarctica-500.jpg",
+    "width": 960,
+    "height": 960,
+    "alt": "Antarctica from space (NASA Blue Marble)",
+    "caption": "Antarctica from space (NASA Blue Marble)",
+    "creator": "Dave Pape",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Antarctica_6400px_from_Blue_Marble.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "antigua-and-barbuda",
     "kind": "flag",
     "path": "/media/flags/antigua-and-barbuda.svg",
@@ -236,6 +372,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "antigua-and-barbuda",
+    "kind": "photo",
+    "path": "/media/photos/antigua-and-barbuda.jpg",
+    "path_small": "/media/photos/antigua-and-barbuda-500.jpg",
+    "width": 960,
+    "height": 580,
+    "alt": "Downtown St. John's, Antigua and Barbuda",
+    "caption": "Downtown St. John's",
+    "creator": "This image or media was taken or created by Matt H. Wade . To see his entire portfolio, click here . @ thatmattwade This image is protected by copyright ! If you would like to use it, please read this first.",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St_Johns_Antigua_2012.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "argentina",
@@ -263,6 +416,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "argentina",
+    "kind": "photo",
+    "path": "/media/photos/argentina.jpg",
+    "path_small": "/media/photos/argentina-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Congress Square, Buenos Aires, from the air, Argentina",
+    "caption": "Congress Square, Buenos Aires, from the air",
+    "creator": "ProtoplasmaKid",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Plaza_del_Congreso_10.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "armenia",
     "kind": "flag",
     "path": "/media/flags/armenia.svg",
@@ -286,6 +456,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "armenia",
+    "kind": "photo",
+    "path": "/media/photos/armenia.jpg",
+    "path_small": "/media/photos/armenia-500.jpg",
+    "width": 960,
+    "height": 342,
+    "alt": "Noravank monastery in Vayots Dzor, Armenia",
+    "caption": "Noravank monastery in Vayots Dzor",
+    "creator": "Alexander Naumov",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Noravank_panorama.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "aruba",
@@ -351,6 +538,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "australia",
+    "kind": "photo",
+    "path": "/media/photos/australia.jpg",
+    "path_small": "/media/photos/australia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Canberra from Mount Ainslie, Australia",
+    "caption": "Canberra from Mount Ainslie",
+    "creator": "Tim J Keegan from Lake Macquarie, Australia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Canberra_from_Mt_Ainslie_(5642431515).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "austria",
     "kind": "flag",
     "path": "/media/flags/austria.svg",
@@ -374,6 +578,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "austria",
+    "kind": "photo",
+    "path": "/media/photos/austria.jpg",
+    "path_small": "/media/photos/austria-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Vienna from the tower of St. Stephen's Cathedral, Austria",
+    "caption": "Vienna from the tower of St. Stephen's Cathedral",
+    "creator": "Andrzej Otrębski",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "azerbaijan",
@@ -401,6 +622,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "azerbaijan",
+    "kind": "photo",
+    "path": "/media/photos/azerbaijan.jpg",
+    "path_small": "/media/photos/azerbaijan-500.jpg",
+    "width": 960,
+    "height": 1151,
+    "alt": "Baku from the seaside boulevard, Azerbaijan",
+    "caption": "Baku from the seaside boulevard",
+    "creator": "Ludvig14",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baku_004_1953c.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "bahrain",
     "kind": "flag",
     "path": "/media/flags/bahrain.svg",
@@ -424,6 +662,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "bahrain",
+    "kind": "photo",
+    "path": "/media/photos/bahrain.jpg",
+    "path_small": "/media/photos/bahrain-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Bahrain World Trade Center, Manama",
+    "caption": "Bahrain World Trade Center, Manama",
+    "creator": "B.alotaby",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bahrain_World_trade_Center_.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "bangladesh",
@@ -476,6 +731,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "barbados",
+    "kind": "photo",
+    "path": "/media/photos/barbados.jpg",
+    "path_small": "/media/photos/barbados-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Crane Beach, Barbados",
+    "caption": "Crane Beach",
+    "creator": "Patdoy at en.wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Barbados_(50).jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "belarus",
     "kind": "flag",
     "path": "/media/flags/belarus.svg",
@@ -499,6 +771,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "belarus",
+    "kind": "photo",
+    "path": "/media/photos/belarus.jpg",
+    "path_small": "/media/photos/belarus-500.jpg",
+    "width": 960,
+    "height": 604,
+    "alt": "Independence Square, Minsk, Belarus",
+    "caption": "Independence Square, Minsk",
+    "creator": "Zedlik",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%96%D0%BD%D1%81%D0%BA._%D0%A1%D0%BA%D0%B2%D0%B5%D1%80_%D0%BF%D0%B0_%D0%BF%D0%BB%D0%BE%D1%88%D1%87%D1%8B_%D0%9D%D0%B5%D0%B7%D0%B0%D0%BB%D0%B5%D0%B6%D0%BD%D0%B0%D1%81%D1%86%D1%96.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "belgium",
@@ -526,6 +815,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "belgium",
+    "kind": "photo",
+    "path": "/media/photos/belgium.jpg",
+    "path_small": "/media/photos/belgium-500.jpg",
+    "width": 960,
+    "height": 641,
+    "alt": "Grand-Place, Brussels, Belgium",
+    "caption": "Grand-Place, Brussels",
+    "creator": "EmDee",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Grand-Place_-_C%C3%B4t%C3%A9_nord-est.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "belize",
     "kind": "flag",
     "path": "/media/flags/belize.svg",
@@ -549,6 +855,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "belize",
+    "kind": "photo",
+    "path": "/media/photos/belize.jpg",
+    "path_small": "/media/photos/belize-500.jpg",
+    "width": 960,
+    "height": 711,
+    "alt": "National Assembly building, Belmopan, Belize",
+    "caption": "National Assembly building, Belmopan",
+    "creator": "Haakon S. Krohn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Belmopan_Parliament.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "benin",
@@ -601,6 +924,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "bermuda",
+    "kind": "photo",
+    "path": "/media/photos/bermuda.jpg",
+    "path_small": "/media/photos/bermuda-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Front Street, Hamilton, Bermuda",
+    "caption": "Front Street, Hamilton",
+    "creator": "JoeyBagODonuts",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Front_Street,_Hamilton,_Bermuda.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "bhutan",
     "kind": "flag",
     "path": "/media/flags/bhutan.svg",
@@ -624,6 +964,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "bhutan",
+    "kind": "photo",
+    "path": "/media/photos/bhutan.jpg",
+    "path_small": "/media/photos/bhutan-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Thimphu from the Buddha Dordenma statue, Bhutan",
+    "caption": "Thimphu from the Buddha Dordenma statue",
+    "creator": "Gerd Eichmann",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Thimphu-12-vom_Buddha_Dordenma-2015-gje.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "bolivia",
@@ -651,6 +1008,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "bolivia",
+    "kind": "photo",
+    "path": "/media/photos/bolivia.jpg",
+    "path_small": "/media/photos/bolivia-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Laguna Chiar Khota in the Cordillera Real, Bolivia",
+    "caption": "Laguna Chiar Khota in the Cordillera Real",
+    "creator": "Albert Backer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:LagunaChiarKhota2013.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "bosnia-and-herzegovina",
     "kind": "flag",
     "path": "/media/flags/bosnia-and-herzegovina.svg",
@@ -674,6 +1048,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "bosnia-and-herzegovina",
+    "kind": "photo",
+    "path": "/media/photos/bosnia-and-herzegovina.jpg",
+    "path_small": "/media/photos/bosnia-and-herzegovina-500.jpg",
+    "width": 960,
+    "height": 574,
+    "alt": "Sarajevo from the east, Bosnia and Herzegovina",
+    "caption": "Sarajevo from the east",
+    "creator": "Julian Nyča",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "botswana",
@@ -701,6 +1092,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "botswana",
+    "kind": "photo",
+    "path": "/media/photos/botswana.jpg",
+    "path_small": "/media/photos/botswana-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "Okavango Delta, Botswana",
+    "caption": "Okavango Delta",
+    "creator": "Joachim Huber from Switzerland",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Okavango_Delta,_Botswana_(2674364913).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "bouvet-island",
     "kind": "flag",
     "path": "/media/flags/bouvet-island.svg",
@@ -726,6 +1134,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "bouvet-island",
+    "kind": "photo",
+    "path": "/media/photos/bouvet-island.jpg",
+    "path_small": "/media/photos/bouvet-island-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Bouvet Island at sunrise",
+    "caption": "Bouvet Island at sunrise",
+    "creator": "Carl Chun",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bouvet_island_0.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "brazil",
     "kind": "flag",
     "path": "/media/flags/brazil.svg",
@@ -749,6 +1174,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "brazil",
+    "kind": "photo",
+    "path": "/media/photos/brazil.jpg",
+    "path_small": "/media/photos/brazil-500.jpg",
+    "width": 960,
+    "height": 513,
+    "alt": "Rio de Janeiro from above Corcovado, Brazil",
+    "caption": "Rio de Janeiro from above Corcovado",
+    "creator": "Rafael Rabello de Barros",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cidade_Maravilhosa.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "british-indian-ocean-territory",
@@ -801,6 +1243,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "british-virgin-islands",
+    "kind": "photo",
+    "path": "/media/photos/british-virgin-islands.jpg",
+    "path_small": "/media/photos/british-virgin-islands-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Tortola and neighbouring islands from space, British Virgin Islands",
+    "caption": "Tortola and neighbouring islands from space",
+    "creator": "Jesse Allen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:British_Virgin_Islands.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "brunei",
     "kind": "flag",
     "path": "/media/flags/brunei.svg",
@@ -824,6 +1283,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "brunei",
+    "kind": "photo",
+    "path": "/media/photos/brunei.jpg",
+    "path_small": "/media/photos/brunei-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Jame' Asr Hassanil Bolkiah Mosque, Bandar Seri Begawan, Brunei",
+    "caption": "Jame' Asr Hassanil Bolkiah Mosque, Bandar Seri Begawan",
+    "creator": "Balou46",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BN-bsb-jame-asr-hassanil-m-2.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "bulgaria",
@@ -851,6 +1327,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "bulgaria",
+    "kind": "photo",
+    "path": "/media/photos/bulgaria.jpg",
+    "path_small": "/media/photos/bulgaria-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Rila Monastery, Bulgaria",
+    "caption": "Rila Monastery",
+    "creator": "Raggatt2000",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rila_Monastery,_August_2013.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "burkina-faso",
     "kind": "flag",
     "path": "/media/flags/burkina-faso.svg",
@@ -874,6 +1367,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "burkina-faso",
+    "kind": "photo",
+    "path": "/media/photos/burkina-faso.jpg",
+    "path_small": "/media/photos/burkina-faso-500.jpg",
+    "width": 960,
+    "height": 584,
+    "alt": "Monument to the National Heroes, Ouagadougou, Burkina Faso",
+    "caption": "Monument to the National Heroes, Ouagadougou",
+    "creator": "The black photographer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monument_aux_h%C3%A9ros_nationaux_-_Ouagadougou_-_2024.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "burma",
@@ -901,6 +1411,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "burma",
+    "kind": "photo",
+    "path": "/media/photos/burma.jpg",
+    "path_small": "/media/photos/burma-500.jpg",
+    "width": 960,
+    "height": 530,
+    "alt": "Water Fountain Garden, Nay Pyi Taw, Burma",
+    "caption": "Water Fountain Garden, Nay Pyi Taw",
+    "creator": "Hybernator",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Naypyidaw_--_Water_Fountain_Garden.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "burundi",
     "kind": "flag",
     "path": "/media/flags/burundi.svg",
@@ -924,6 +1451,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "burundi",
+    "kind": "photo",
+    "path": "/media/photos/burundi.jpg",
+    "path_small": "/media/photos/burundi-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Centre of Gitega, Burundi",
+    "caption": "Centre of Gitega",
+    "creator": "NIHEREWENIMANA Richard",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Centre_ville_de_Gitega.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "cabo-verde",
@@ -951,6 +1495,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cabo-verde",
+    "kind": "photo",
+    "path": "/media/photos/cabo-verde.jpg",
+    "path_small": "/media/photos/cabo-verde-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Praia harbour, Cabo Verde",
+    "caption": "Praia harbour",
+    "creator": "Xandu",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Praia_Harbor.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cambodia",
     "kind": "flag",
     "path": "/media/flags/cambodia.svg",
@@ -976,6 +1537,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cambodia",
+    "kind": "photo",
+    "path": "/media/photos/cambodia.jpg",
+    "path_small": "/media/photos/cambodia-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "Phnom Penh from the air, Cambodia",
+    "caption": "Phnom Penh from the air",
+    "creator": "KY Geologist",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phnom_Penh_aerial.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cameroon",
     "kind": "flag",
     "path": "/media/flags/cameroon.svg",
@@ -999,6 +1577,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "cameroon",
+    "kind": "photo",
+    "path": "/media/photos/cameroon.jpg",
+    "path_small": "/media/photos/cameroon-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Central Yaoundé from the Central Market roof, Cameroon",
+    "caption": "Central Yaoundé from the Central Market roof",
+    "creator": "Bdx",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yaound%C3%A9_view_from_central_market_(2014).JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "canada",
@@ -1051,6 +1646,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cayman-islands",
+    "kind": "photo",
+    "path": "/media/photos/cayman-islands.jpg",
+    "path_small": "/media/photos/cayman-islands-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "George Town, Grand Cayman, Cayman Islands",
+    "caption": "George Town, Grand Cayman",
+    "creator": "rh43",
+    "source_url": "https://commons.wikimedia.org/wiki/File:George_Town,_Cayman_Islands_-_panoramio_(1).jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "central-african-republic",
     "kind": "flag",
     "path": "/media/flags/central-african-republic.svg",
@@ -1074,6 +1686,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "central-african-republic",
+    "kind": "photo",
+    "path": "/media/photos/central-african-republic.jpg",
+    "path_small": "/media/photos/central-african-republic-500.jpg",
+    "width": 960,
+    "height": 534,
+    "alt": "Central Bangui at the PK0 roundabout, Central African Republic",
+    "caption": "Central Bangui at the PK0 roundabout",
+    "creator": "Alllexxxis",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bangui_City_Centre.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "chad",
@@ -1101,6 +1730,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "chad",
+    "kind": "photo",
+    "path": "/media/photos/chad.jpg",
+    "path_small": "/media/photos/chad-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Place de la Nation, N'Djamena, Chad",
+    "caption": "Place de la Nation, N'Djamena",
+    "creator": "Yacoub",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Place_de_la_nation4_(Tchad).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "chile",
     "kind": "flag",
     "path": "/media/flags/chile.svg",
@@ -1124,6 +1770,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "chile",
+    "kind": "photo",
+    "path": "/media/photos/chile.jpg",
+    "path_small": "/media/photos/chile-500.jpg",
+    "width": 960,
+    "height": 392,
+    "alt": "Paine massif at sunrise, Torres del Paine National Park, Chile",
+    "caption": "Paine massif at sunrise, Torres del Paine National Park",
+    "creator": "Natalia Reyes Escobar",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Macizo_Paine_al_Amanecer_Torres_del_Paine.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "china",
@@ -1151,6 +1814,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "china",
+    "kind": "photo",
+    "path": "/media/photos/china.jpg",
+    "path_small": "/media/photos/china-500.jpg",
+    "width": 960,
+    "height": 615,
+    "alt": "The Great Wall at Badaling, China",
+    "caption": "The Great Wall at Badaling",
+    "creator": "CEphoto, Uwe Aranas",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Badaling_China_Great-Wall-of-China-01.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "christmas-island",
     "kind": "flag",
     "path": "/media/flags/christmas-island.svg",
@@ -1174,6 +1854,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "christmas-island",
+    "kind": "photo",
+    "path": "/media/photos/christmas-island.jpg",
+    "path_small": "/media/photos/christmas-island-500.jpg",
+    "width": 960,
+    "height": 431,
+    "alt": "Flying Fish Cove, Christmas Island",
+    "caption": "Flying Fish Cove",
+    "creator": "Paul McFarlane",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flying_Fish_Cove.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "clipperton-island",
@@ -1214,6 +1911,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cocos-keeling-islands",
+    "kind": "photo",
+    "path": "/media/photos/cocos-keeling-islands.jpg",
+    "path_small": "/media/photos/cocos-keeling-islands-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Lagoon of the Cocos (Keeling) Islands",
+    "caption": "Lagoon of the Cocos (Keeling) Islands",
+    "creator": "paullymac",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cocos_(Keeling)_Islands_(32206670676).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "colombia",
     "kind": "flag",
     "path": "/media/flags/colombia.svg",
@@ -1237,6 +1951,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "colombia",
+    "kind": "photo",
+    "path": "/media/photos/colombia.jpg",
+    "path_small": "/media/photos/colombia-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Bogotá at dusk, Colombia",
+    "caption": "Bogotá at dusk",
+    "creator": "Felipe Restrepo Acosta",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Centro_internacional.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "comoros",
@@ -1264,6 +1995,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "comoros",
+    "kind": "photo",
+    "path": "/media/photos/comoros.jpg",
+    "path_small": "/media/photos/comoros-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Moroni harbour, Grande Comore, Comoros",
+    "caption": "Moroni harbour, Grande Comore",
+    "creator": "Woodlouse",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moroni_harbour_(2).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cook-islands",
     "kind": "flag",
     "path": "/media/flags/cook-islands.svg",
@@ -1287,6 +2035,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "cook-islands",
+    "kind": "photo",
+    "path": "/media/photos/cook-islands.jpg",
+    "path_small": "/media/photos/cook-islands-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Para o Tane Palace, Rarotonga, Cook Islands",
+    "caption": "Para o Tane Palace, Rarotonga",
+    "creator": "Nurg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Para_o_Tane_Palace.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "coral-sea-islands",
@@ -1327,6 +2092,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "costa-rica",
+    "kind": "photo",
+    "path": "/media/photos/costa-rica.jpg",
+    "path_small": "/media/photos/costa-rica-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "San José at dusk, Costa Rica",
+    "caption": "San José at dusk",
+    "creator": "Xlionheartx",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cityscape_of_San_Jos%C3%A9,_Costa_Rica_(253552473).jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cote-divoire",
     "kind": "flag",
     "path": "/media/flags/cote-divoire.svg",
@@ -1350,6 +2132,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "cote-divoire",
+    "kind": "photo",
+    "path": "/media/photos/cote-divoire.jpg",
+    "path_small": "/media/photos/cote-divoire-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Félix Houphouët-Boigny National Polytechnic Institute, Yamoussoukro, Côte d'Ivoire",
+    "caption": "Félix Houphouët-Boigny National Polytechnic Institute, Yamoussoukro",
+    "creator": "HONORE BOSSON",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Inphb_de_Yamoussoukro_(Bosson).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "croatia",
@@ -1377,6 +2176,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "croatia",
+    "kind": "photo",
+    "path": "/media/photos/croatia.jpg",
+    "path_small": "/media/photos/croatia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Old town of Dubrovnik and its walls, Croatia",
+    "caption": "Old town of Dubrovnik and its walls",
+    "creator": "Bracodbk",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dubrovnik_june_2011..JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "cuba",
     "kind": "flag",
     "path": "/media/flags/cuba.svg",
@@ -1402,6 +2218,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "cuba",
+    "kind": "photo",
+    "path": "/media/photos/cuba.jpg",
+    "path_small": "/media/photos/cuba-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Havana rooftops, Cuba",
+    "caption": "Havana rooftops",
+    "creator": "Christopher Michel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cuba_libre_(6941395159).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "curacao",
     "kind": "flag",
     "path": "/media/flags/curacao.svg",
@@ -1425,6 +2258,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "curacao",
+    "kind": "photo",
+    "path": "/media/photos/curacao.jpg",
+    "path_small": "/media/photos/curacao-500.jpg",
+    "width": 960,
+    "height": 443,
+    "alt": "Handelskade waterfront, Willemstad, Curacao",
+    "caption": "Handelskade waterfront, Willemstad",
+    "creator": "Martin Falbisoner",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "cyprus",
@@ -1477,6 +2327,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "czechia",
+    "kind": "photo",
+    "path": "/media/photos/czechia.jpg",
+    "path_small": "/media/photos/czechia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Prague from Petřín, Czechia",
+    "caption": "Prague from Petřín",
+    "creator": "Deror_avi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "democratic-republic-of-the-congo",
     "kind": "flag",
     "path": "/media/flags/democratic-republic-of-the-congo.svg",
@@ -1525,6 +2392,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "denmark",
+    "kind": "photo",
+    "path": "/media/photos/denmark.jpg",
+    "path_small": "/media/photos/denmark-500.jpg",
+    "width": 960,
+    "height": 583,
+    "alt": "Copenhagen from Christiansborg Palace, Denmark",
+    "caption": "Copenhagen from Christiansborg Palace",
+    "creator": "Pudelek",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_view_from_Christiansborg_castle.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "dhekelia",
@@ -1590,6 +2474,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "dominica",
+    "kind": "photo",
+    "path": "/media/photos/dominica.jpg",
+    "path_small": "/media/photos/dominica-500.jpg",
+    "width": 960,
+    "height": 282,
+    "alt": "Roseau from the harbour, Dominica",
+    "caption": "Roseau from the harbour",
+    "creator": "Ted Rufus Ross",
+    "source_url": "https://commons.wikimedia.org/wiki/File:RoseauWide..jpg",
+    "license_id": "cc-by-2.5",
+    "license_name": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "dominican-republic",
     "kind": "flag",
     "path": "/media/flags/dominican-republic.svg",
@@ -1613,6 +2514,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "dominican-republic",
+    "kind": "photo",
+    "path": "/media/photos/dominican-republic.jpg",
+    "path_small": "/media/photos/dominican-republic-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Santo Domingo from Novocentro tower, Dominican Republic",
+    "caption": "Santo Domingo from Novocentro tower",
+    "creator": "Jjc09",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Santo_Domingo_(Dominican_Republic)_taken_atop_Novocentro_tower_viewing_the_city_to_the_southwest_2010.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "ecuador",
@@ -1640,6 +2558,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "ecuador",
+    "kind": "photo",
+    "path": "/media/photos/ecuador.jpg",
+    "path_small": "/media/photos/ecuador-500.jpg",
+    "width": 960,
+    "height": 468,
+    "alt": "National Assembly building, Quito, Ecuador",
+    "caption": "National Assembly building, Quito",
+    "creator": "Asamblea Nacional del Ecuador",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FACHADA_ASAMBLEA_NACIONAL._QUITO,_20_DE_FEBRERO_2020._01.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "egypt",
     "kind": "flag",
     "path": "/media/flags/egypt.svg",
@@ -1665,6 +2600,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "egypt",
+    "kind": "photo",
+    "path": "/media/photos/egypt.jpg",
+    "path_small": "/media/photos/egypt-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "The pyramids of Giza, Egypt",
+    "caption": "The pyramids of Giza",
+    "creator": "Ricardo Liberato",
+    "source_url": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "el-salvador",
     "kind": "flag",
     "path": "/media/flags/el-salvador.svg",
@@ -1688,6 +2640,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "el-salvador",
+    "kind": "photo",
+    "path": "/media/photos/el-salvador.jpg",
+    "path_small": "/media/photos/el-salvador-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Joya de Cerén, a Maya village buried by a volcanic eruption, El Salvador",
+    "caption": "Joya de Cerén, a Maya village buried by a volcanic eruption",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ES_JoyadeCeren_06_2011_Estructura_9_Area_2_Tamazcal_2106_zoom_out.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "equatorial-guinea",
@@ -1740,6 +2709,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "eritrea",
+    "kind": "photo",
+    "path": "/media/photos/eritrea.jpg",
+    "path_small": "/media/photos/eritrea-500.jpg",
+    "width": 960,
+    "height": 506,
+    "alt": "Fiat Tagliero building, Asmara, Eritrea",
+    "caption": "Fiat Tagliero building, Asmara",
+    "creator": "sailko",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fiat_tagliero,_09.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "estonia",
     "kind": "flag",
     "path": "/media/flags/estonia.svg",
@@ -1763,6 +2749,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "estonia",
+    "kind": "photo",
+    "path": "/media/photos/estonia.jpg",
+    "path_small": "/media/photos/estonia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Tallinn Old Town from the air, Estonia",
+    "caption": "Tallinn Old Town from the air",
+    "creator": "Hiiumaamudeliklubi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tallinna_vanalinn_2015.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "eswatini",
@@ -1790,6 +2793,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "eswatini",
+    "kind": "photo",
+    "path": "/media/photos/eswatini.jpg",
+    "path_small": "/media/photos/eswatini-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Hills around Mbabane, Eswatini",
+    "caption": "Hills around Mbabane",
+    "creator": "Athena Lao from Bulgaria",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mbabane_(6035476964).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "ethiopia",
     "kind": "flag",
     "path": "/media/flags/ethiopia.svg",
@@ -1813,6 +2833,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "ethiopia",
+    "kind": "photo",
+    "path": "/media/photos/ethiopia.jpg",
+    "path_small": "/media/photos/ethiopia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Addis Ababa from Sheger Park, Ethiopia",
+    "caption": "Addis Ababa from Sheger Park",
+    "creator": "DaneyWiki",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AddisView.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "falkland-islands",
@@ -1840,6 +2877,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "falkland-islands",
+    "kind": "photo",
+    "path": "/media/photos/falkland-islands.jpg",
+    "path_small": "/media/photos/falkland-islands-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Stanley from the air, Falkland Islands",
+    "caption": "Stanley from the air",
+    "creator": "Unknown",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_photo_Port_Stanley.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "faroe-islands",
     "kind": "flag",
     "path": "/media/flags/faroe-islands.svg",
@@ -1863,6 +2917,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "faroe-islands",
+    "kind": "photo",
+    "path": "/media/photos/faroe-islands.jpg",
+    "path_small": "/media/photos/faroe-islands-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Tinganes, Tórshavn, Faroe Islands",
+    "caption": "Tinganes, Tórshavn",
+    "creator": "Stig Nygaard from Copenhagen, Denmark",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tinganes_57.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "fiji",
@@ -1915,6 +2986,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "finland",
+    "kind": "photo",
+    "path": "/media/photos/finland.jpg",
+    "path_small": "/media/photos/finland-500.jpg",
+    "width": 960,
+    "height": 630,
+    "alt": "Helsinki Cathedral from the sea, Finland",
+    "caption": "Helsinki Cathedral from the sea",
+    "creator": "Old Pionear",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Helsinki_Lutheran_Cathedral_(panoraaman%C3%A4k%C3%B6ala)-2_(s%C3%A4%C3%A4t%C3%B6).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "france",
     "kind": "flag",
     "path": "/media/flags/france.svg",
@@ -1938,6 +3026,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "france",
+    "kind": "photo",
+    "path": "/media/photos/france.jpg",
+    "path_small": "/media/photos/france-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Paris from the Arc de Triomphe, France",
+    "caption": "Paris from the Arc de Triomphe",
+    "creator": "Pierre Blaché from Paris, France",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Paris_from_the_Arc_de_Triomphe,_17_October_2019.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "french-polynesia",
@@ -1965,6 +3070,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "french-polynesia",
+    "kind": "photo",
+    "path": "/media/photos/french-polynesia.jpg",
+    "path_small": "/media/photos/french-polynesia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Marina Taina, Papeete, Tahiti, French Polynesia",
+    "caption": "Marina Taina, Papeete, Tahiti",
+    "creator": "Remi Jouan",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Papeete_-_Marina_Taina.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "french-southern-and-antarctic-lands",
     "kind": "flag",
     "path": "/media/flags/french-southern-and-antarctic-lands.svg",
@@ -1988,6 +3110,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "french-southern-and-antarctic-lands",
+    "kind": "photo",
+    "path": "/media/photos/french-southern-and-antarctic-lands.jpg",
+    "path_small": "/media/photos/french-southern-and-antarctic-lands-500.jpg",
+    "width": 960,
+    "height": 588,
+    "alt": "Port-aux-Français research station, Kerguelen, French Southern and Antarctic Lands",
+    "caption": "Port-aux-Français research station, Kerguelen",
+    "creator": "Daniel Delille",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Port_aux_Fran%C3%A7ais.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "gabon",
@@ -2065,6 +3204,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "georgia",
+    "kind": "photo",
+    "path": "/media/photos/georgia.jpg",
+    "path_small": "/media/photos/georgia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Tbilisi from Tabori Church, Georgia",
+    "caption": "Tbilisi from Tabori Church",
+    "creator": "Alexey Komarov",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "germany",
     "kind": "flag",
     "path": "/media/flags/germany.svg",
@@ -2088,6 +3244,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "germany",
+    "kind": "photo",
+    "path": "/media/photos/germany.jpg",
+    "path_small": "/media/photos/germany-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Berlin from the air, Germany",
+    "caption": "Berlin from the air",
+    "creator": "dronepicr",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Berlin_(32881394137).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "ghana",
@@ -2165,6 +3338,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "greece",
+    "kind": "photo",
+    "path": "/media/photos/greece.jpg",
+    "path_small": "/media/photos/greece-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "The Acropolis and Mount Hymettus, Athens, Greece",
+    "caption": "The Acropolis and Mount Hymettus, Athens",
+    "creator": "George E. Koronaios",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Acropolis_and_Mount_Hymettus_from_Philopappos_Hill_on_July_18,_2019.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "greenland",
     "kind": "flag",
     "path": "/media/flags/greenland.svg",
@@ -2188,6 +3378,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "greenland",
+    "kind": "photo",
+    "path": "/media/photos/greenland.jpg",
+    "path_small": "/media/photos/greenland-500.jpg",
+    "width": 960,
+    "height": 536,
+    "alt": "Nuuk, Greenland",
+    "caption": "Nuuk",
+    "creator": "patano",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nuuk_-_capital_of_Greenland_-_panoramio.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "grenada",
@@ -2215,6 +3422,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "grenada",
+    "kind": "photo",
+    "path": "/media/photos/grenada.jpg",
+    "path_small": "/media/photos/grenada-500.jpg",
+    "width": 960,
+    "height": 707,
+    "alt": "St. George's, Grenada",
+    "caption": "St. George's",
+    "creator": "P. Hughes",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grenada_-_St._George.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "guam",
     "kind": "flag",
     "path": "/media/flags/guam.svg",
@@ -2238,6 +3462,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "guam",
+    "kind": "photo",
+    "path": "/media/photos/guam.jpg",
+    "path_small": "/media/photos/guam-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Hagåtña from Fort Santa Agueda, Guam",
+    "caption": "Hagåtña from Fort Santa Agueda",
+    "creator": "Abasaa",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hagatna_from_Fort_Santa_Agueda.JPG",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "guatemala",
@@ -2265,6 +3506,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "guatemala",
+    "kind": "photo",
+    "path": "/media/photos/guatemala.jpg",
+    "path_small": "/media/photos/guatemala-500.jpg",
+    "width": 960,
+    "height": 511,
+    "alt": "Guatemala City",
+    "caption": "Guatemala City",
+    "creator": "BladimiroAlvarado",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Buildings_in_Guatemala_City.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "guernsey",
     "kind": "flag",
     "path": "/media/flags/guernsey.svg",
@@ -2288,6 +3546,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "guernsey",
+    "kind": "photo",
+    "path": "/media/photos/guernsey.jpg",
+    "path_small": "/media/photos/guernsey-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "St Peter Port from the south, Guernsey",
+    "caption": "St Peter Port from the south",
+    "creator": "AlanFord at English Wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:StPeterPortSouth.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "guinea",
@@ -2315,6 +3590,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "guinea",
+    "kind": "photo",
+    "path": "/media/photos/guinea.jpg",
+    "path_small": "/media/photos/guinea-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Conakry from above, Guinea",
+    "caption": "Conakry from above",
+    "creator": "Alpha hmd",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Un_aper%C3%A7u_de_la_ville_de_conakry.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "guinea-bissau",
     "kind": "flag",
     "path": "/media/flags/guinea-bissau.svg",
@@ -2338,6 +3630,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "guinea-bissau",
+    "kind": "photo",
+    "path": "/media/photos/guinea-bissau.jpg",
+    "path_small": "/media/photos/guinea-bissau-500.jpg",
+    "width": 960,
+    "height": 636,
+    "alt": "Monument to the Heroes of Independence, Bissau, Guinea-Bissau",
+    "caption": "Monument to the Heroes of Independence, Bissau",
+    "creator": "jbdodane",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20130610_-_Monumento_aos_Her%C3%B3is_da_Independ%C3%AAncia.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "guyana",
@@ -2365,6 +3674,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "guyana",
+    "kind": "photo",
+    "path": "/media/photos/guyana.jpg",
+    "path_small": "/media/photos/guyana-500.jpg",
+    "width": 960,
+    "height": 235,
+    "alt": "Georgetown and St. George's Cathedral, Guyana",
+    "caption": "Georgetown and St. George's Cathedral",
+    "creator": "Johnldasilva",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St_George%27s_Cathedral.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "haiti",
     "kind": "flag",
     "path": "/media/flags/haiti.svg",
@@ -2388,6 +3714,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "haiti",
+    "kind": "photo",
+    "path": "/media/photos/haiti.jpg",
+    "path_small": "/media/photos/haiti-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Haiti from the International Space Station",
+    "caption": "Haiti from the International Space Station",
+    "creator": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ISS020-E-43300_-_View_of_Haiti.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "heard-island-and-mcdonald-islands",
@@ -2415,6 +3758,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "heard-island-and-mcdonald-islands",
+    "kind": "photo",
+    "path": "/media/photos/heard-island-and-mcdonald-islands.jpg",
+    "path_small": "/media/photos/heard-island-and-mcdonald-islands-500.jpg",
+    "width": 960,
+    "height": 496,
+    "alt": "Heard Island, Heard Island and McDonald Islands",
+    "caption": "Heard Island",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heard_Island.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "holy-see",
     "kind": "flag",
     "path": "/media/flags/holy-see.svg",
@@ -2438,6 +3798,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "holy-see",
+    "kind": "photo",
+    "path": "/media/photos/holy-see.jpg",
+    "path_small": "/media/photos/holy-see-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "St. Peter's Basilica, Holy See",
+    "caption": "St. Peter's Basilica",
+    "creator": "Jean-Pol GRANDMONT",
+    "source_url": "https://commons.wikimedia.org/wiki/File:0_Basilique_Saint-Pierre_-_Rome_(1).JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "honduras",
@@ -2465,6 +3842,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "honduras",
+    "kind": "photo",
+    "path": "/media/photos/honduras.jpg",
+    "path_small": "/media/photos/honduras-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Sculpture at the Maya site of Copán, Honduras",
+    "caption": "Sculpture at the Maya site of Copán",
+    "creator": "Adalberto Hernandez Vega from Copan Ruinas, Honduras",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Copan_sculpture.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "hong-kong",
     "kind": "flag",
     "path": "/media/flags/hong-kong.svg",
@@ -2488,6 +3882,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "hong-kong",
+    "kind": "photo",
+    "path": "/media/photos/hong-kong.jpg",
+    "path_small": "/media/photos/hong-kong-500.jpg",
+    "width": 960,
+    "height": 460,
+    "alt": "Hong Kong from Victoria Peak",
+    "caption": "Hong Kong from Victoria Peak",
+    "creator": "Mustang Joe",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_from_Victoria_Peak1.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "hungary",
@@ -2515,6 +3926,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "hungary",
+    "kind": "photo",
+    "path": "/media/photos/hungary.jpg",
+    "path_small": "/media/photos/hungary-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Budapest, the Chain Bridge and the Danube, Hungary",
+    "caption": "Budapest, the Chain Bridge and the Danube",
+    "creator": "Thomas Depenbusch (Depi) from Cologne, Germany",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Budapest,_Hungary_(explored)_(14995308504).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "iceland",
     "kind": "flag",
     "path": "/media/flags/iceland.svg",
@@ -2540,6 +3968,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "iceland",
+    "kind": "photo",
+    "path": "/media/photos/iceland.jpg",
+    "path_small": "/media/photos/iceland-500.jpg",
+    "width": 960,
+    "height": 478,
+    "alt": "Reykjavík and Faxaflói bay, Iceland",
+    "caption": "Reykjavík and Faxaflói bay",
+    "creator": "Hedwig Storch",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_5545_(cropped).JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "india",
     "kind": "flag",
     "path": "/media/flags/india.svg",
@@ -2563,6 +4008,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "india",
+    "kind": "photo",
+    "path": "/media/photos/india.jpg",
+    "path_small": "/media/photos/india-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "India Gate, New Delhi",
+    "caption": "India Gate, New Delhi",
+    "creator": "Navonildutta4",
+    "source_url": "https://commons.wikimedia.org/wiki/File:India_Gate_Legendary_Saga_Of_Supreme_Sacrifice.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "indonesia",
@@ -2615,6 +4077,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "iran",
+    "kind": "photo",
+    "path": "/media/photos/iran.jpg",
+    "path_small": "/media/photos/iran-500.jpg",
+    "width": 960,
+    "height": 380,
+    "alt": "Northern Tehran and the Alborz mountains, Iran",
+    "caption": "Northern Tehran and the Alborz mountains",
+    "creator": "Amir Pashaei",
+    "source_url": "https://commons.wikimedia.org/wiki/File:North_of_tehran.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "iraq",
     "kind": "flag",
     "path": "/media/flags/iraq.svg",
@@ -2638,6 +4117,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "iraq",
+    "kind": "photo",
+    "path": "/media/photos/iraq.jpg",
+    "path_small": "/media/photos/iraq-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Sulaymaniyah in winter, Iraq",
+    "caption": "Sulaymaniyah in winter",
+    "creator": "Diyar Muhammed",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Sulaymaniyah_(Slemani)_City_in_Winter_-_Snow_2015.JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "ireland",
@@ -2665,6 +4161,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "ireland",
+    "kind": "photo",
+    "path": "/media/photos/ireland.jpg",
+    "path_small": "/media/photos/ireland-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Dublin and the River Liffey from the air, Ireland",
+    "caption": "Dublin and the River Liffey from the air",
+    "creator": "瑞丽江的河水",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_2025-07-07_01.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "isle-of-man",
     "kind": "flag",
     "path": "/media/flags/isle-of-man.svg",
@@ -2688,6 +4201,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "isle-of-man",
+    "kind": "photo",
+    "path": "/media/photos/isle-of-man.jpg",
+    "path_small": "/media/photos/isle-of-man-500.jpg",
+    "width": 960,
+    "height": 615,
+    "alt": "Douglas from Douglas Head, Isle of Man",
+    "caption": "Douglas from Douglas Head",
+    "creator": "Jim Linwood",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_View_From_Douglas_Head,_Isle_Of_Man..jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "israel",
@@ -2738,6 +4268,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "italy",
+    "kind": "photo",
+    "path": "/media/photos/italy.jpg",
+    "path_small": "/media/photos/italy-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Rome rooftops, Italy",
+    "caption": "Rome rooftops",
+    "creator": "Bert Kaufmann from Roermond, Netherlands",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rome_Skyline_(8012016319).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "jamaica",
@@ -2815,6 +4362,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "japan",
+    "kind": "photo",
+    "path": "/media/photos/japan.jpg",
+    "path_small": "/media/photos/japan-500.jpg",
+    "width": 960,
+    "height": 525,
+    "alt": "Shinjuku skyscrapers and Mount Fuji, Tokyo, Japan",
+    "caption": "Shinjuku skyscrapers and Mount Fuji, Tokyo",
+    "creator": "Morio",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January_(revised).jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "jersey",
     "kind": "flag",
     "path": "/media/flags/jersey.svg",
@@ -2838,6 +4402,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "jersey",
+    "kind": "photo",
+    "path": "/media/photos/jersey.jpg",
+    "path_small": "/media/photos/jersey-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "St Helier from Fort Regent, Jersey",
+    "caption": "St Helier from Fort Regent",
+    "creator": "Danrok",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St_Helier_from_Fort_Regent_2013.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "jordan",
@@ -2865,6 +4446,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "jordan",
+    "kind": "photo",
+    "path": "/media/photos/jordan.jpg",
+    "path_small": "/media/photos/jordan-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Amman, Jordan",
+    "caption": "Amman",
+    "creator": "David Bjorgen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amman.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "kazakhstan",
     "kind": "flag",
     "path": "/media/flags/kazakhstan.svg",
@@ -2888,6 +4486,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "kazakhstan",
+    "kind": "photo",
+    "path": "/media/photos/kazakhstan.jpg",
+    "path_small": "/media/photos/kazakhstan-500.jpg",
+    "width": 960,
+    "height": 606,
+    "alt": "Astana, Kazakhstan",
+    "caption": "Astana",
+    "creator": "Денис Гришкин",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Trip_to_Astana_(2015-10-24)_01.jpg",
+    "license_id": "cc-by-4.0",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "kenya",
@@ -2915,6 +4530,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "kenya",
+    "kind": "photo",
+    "path": "/media/photos/kenya.jpg",
+    "path_small": "/media/photos/kenya-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Nairobi from the Kenyatta International Conference Centre",
+    "caption": "Nairobi from the Kenyatta International Conference Centre",
+    "creator": "Daryona",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nairobi,_view_from_KICC.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "kiribati",
     "kind": "flag",
     "path": "/media/flags/kiribati.svg",
@@ -2938,6 +4570,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "kiribati",
+    "kind": "photo",
+    "path": "/media/photos/kiribati.jpg",
+    "path_small": "/media/photos/kiribati-500.jpg",
+    "width": 960,
+    "height": 502,
+    "alt": "South Tarawa from the air, Kiribati",
+    "caption": "South Tarawa from the air",
+    "creator": "Photo taken by Government of Kiribati employee in the course of their work",
+    "source_url": "https://commons.wikimedia.org/wiki/File:South_Tarawa_from_the_air.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "kosovo",
@@ -3015,6 +4664,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "kyrgyzstan",
+    "kind": "photo",
+    "path": "/media/photos/kyrgyzstan.jpg",
+    "path_small": "/media/photos/kyrgyzstan-500.jpg",
+    "width": 960,
+    "height": 667,
+    "alt": "Kichi Ak-Suu valley, Issyk-Kul Region, Kyrgyzstan",
+    "caption": "Kichi Ak-Suu valley, Issyk-Kul Region",
+    "creator": "Vilya Shoni",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kichi_Ak_Suu_Sanctuary,_Issyk_Kul_Region,_Kyrgyzstan_001.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "laos",
     "kind": "flag",
     "path": "/media/flags/laos.svg",
@@ -3038,6 +4704,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "laos",
+    "kind": "photo",
+    "path": "/media/photos/laos.jpg",
+    "path_small": "/media/photos/laos-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Karst peaks and rice fields near Vang Vieng, Laos",
+    "caption": "Karst peaks and rice fields near Vang Vieng",
+    "creator": "Basile Morin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Karst_peaks_and_green_paddy_fields_under_a_stormy_sky,_South_view_from_Mount_Nam_Xay,_Vang_Vieng,_Laos.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "latvia",
@@ -3065,6 +4748,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "latvia",
+    "kind": "photo",
+    "path": "/media/photos/latvia.jpg",
+    "path_small": "/media/photos/latvia-500.jpg",
+    "width": 960,
+    "height": 623,
+    "alt": "Riga from St. Peter's Church, Latvia",
+    "caption": "Riga from St. Peter's Church",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vistas_desde_la_iglesia_de_San_Pedro,_Riga,_Letonia,_2012-08-07,_DD_12.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "lebanon",
     "kind": "flag",
     "path": "/media/flags/lebanon.svg",
@@ -3088,6 +4788,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "lebanon",
+    "kind": "photo",
+    "path": "/media/photos/lebanon.jpg",
+    "path_small": "/media/photos/lebanon-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Beirut, Lebanon",
+    "caption": "Beirut",
+    "creator": "Vyacheslav Argenberg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beirut_skyline,_Beirut,_Lebanon.jpg",
+    "license_id": "cc-by-4.0",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "lesotho",
@@ -3115,6 +4832,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "lesotho",
+    "kind": "photo",
+    "path": "/media/photos/lesotho.jpg",
+    "path_small": "/media/photos/lesotho-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Maseru from Parliament Hill, Lesotho",
+    "caption": "Maseru from Parliament Hill",
+    "creator": "OER Africa",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maseru_from_Parliament_Hill.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "liberia",
     "kind": "flag",
     "path": "/media/flags/liberia.svg",
@@ -3138,6 +4872,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "liberia",
+    "kind": "photo",
+    "path": "/media/photos/liberia.jpg",
+    "path_small": "/media/photos/liberia-500.jpg",
+    "width": 960,
+    "height": 636,
+    "alt": "Monrovia, Liberia",
+    "caption": "Monrovia",
+    "creator": "blk24ga",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Liberia,_Africa_-_panoramio_(256).jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "libya",
@@ -3165,6 +4916,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "libya",
+    "kind": "photo",
+    "path": "/media/photos/libya.jpg",
+    "path_small": "/media/photos/libya-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Arch of Marcus Aurelius, Tripoli, Libya",
+    "caption": "Arch of Marcus Aurelius, Tripoli",
+    "creator": "Daniel and Kate Pett",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Arch_Tripoli_Libya.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "liechtenstein",
     "kind": "flag",
     "path": "/media/flags/liechtenstein.svg",
@@ -3188,6 +4956,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "liechtenstein",
+    "kind": "photo",
+    "path": "/media/photos/liechtenstein.jpg",
+    "path_small": "/media/photos/liechtenstein-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Vaduz, Liechtenstein",
+    "caption": "Vaduz",
+    "creator": "Lucas Kendall",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Vaduz.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "lithuania",
@@ -3215,6 +5000,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "lithuania",
+    "kind": "photo",
+    "path": "/media/photos/lithuania.jpg",
+    "path_small": "/media/photos/lithuania-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Gediminas Tower, Vilnius, Lithuania",
+    "caption": "Gediminas Tower, Vilnius",
+    "creator": "BigHead",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "luxembourg",
     "kind": "flag",
     "path": "/media/flags/luxembourg.svg",
@@ -3238,6 +5040,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "luxembourg",
+    "kind": "photo",
+    "path": "/media/photos/luxembourg.jpg",
+    "path_small": "/media/photos/luxembourg-500.jpg",
+    "width": 960,
+    "height": 723,
+    "alt": "Luxembourg City and its valleys",
+    "caption": "Luxembourg City and its valleys",
+    "creator": "Streppel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luxemburg.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "macau",
@@ -3265,6 +5084,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "macau",
+    "kind": "photo",
+    "path": "/media/photos/macau.jpg",
+    "path_small": "/media/photos/macau-500.jpg",
+    "width": 960,
+    "height": 405,
+    "alt": "Macau Peninsula at dusk",
+    "caption": "Macau Peninsula at dusk",
+    "creator": "Charlie fong",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panorama_of_Macau_Peninsula2021.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "madagascar",
     "kind": "flag",
     "path": "/media/flags/madagascar.svg",
@@ -3288,6 +5124,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "madagascar",
+    "kind": "photo",
+    "path": "/media/photos/madagascar.jpg",
+    "path_small": "/media/photos/madagascar-500.jpg",
+    "width": 960,
+    "height": 1841,
+    "alt": "Madagascar from space",
+    "caption": "Madagascar from space",
+    "creator": "Unknown author Unknown author",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Madagascar_in_September_2003.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "malawi",
@@ -3315,6 +5168,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "malawi",
+    "kind": "photo",
+    "path": "/media/photos/malawi.jpg",
+    "path_small": "/media/photos/malawi-500.jpg",
+    "width": 960,
+    "height": 671,
+    "alt": "Old Town, Lilongwe, Malawi",
+    "caption": "Old Town, Lilongwe",
+    "creator": "Brian Dell",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lilongwe_Area_2.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "malaysia",
     "kind": "flag",
     "path": "/media/flags/malaysia.svg",
@@ -3338,6 +5208,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "malaysia",
+    "kind": "photo",
+    "path": "/media/photos/malaysia.jpg",
+    "path_small": "/media/photos/malaysia-500.jpg",
+    "width": 960,
+    "height": 330,
+    "alt": "Kuala Lumpur at night, Malaysia",
+    "caption": "Kuala Lumpur at night",
+    "creator": "Shahee Ilyas",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kl-skyline-at-night-2022.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "maldives",
@@ -3365,6 +5252,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "maldives",
+    "kind": "photo",
+    "path": "/media/photos/maldives.jpg",
+    "path_small": "/media/photos/maldives-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Malé from the air, Maldives",
+    "caption": "Malé from the air",
+    "creator": "Shahee Ilyas",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Male-total.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "mali",
     "kind": "flag",
     "path": "/media/flags/mali.svg",
@@ -3390,6 +5294,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "mali",
+    "kind": "photo",
+    "path": "/media/photos/mali.jpg",
+    "path_small": "/media/photos/mali-500.jpg",
+    "width": 960,
+    "height": 539,
+    "alt": "Bamako from the air, Mali",
+    "caption": "Bamako from the air",
+    "creator": "Mark Fischer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bamako_ACI_2000_Aeriel.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "malta",
     "kind": "flag",
     "path": "/media/flags/malta.svg",
@@ -3413,6 +5334,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "malta",
+    "kind": "photo",
+    "path": "/media/photos/malta.jpg",
+    "path_small": "/media/photos/malta-500.jpg",
+    "width": 960,
+    "height": 480,
+    "alt": "Valletta from the sea, Malta",
+    "caption": "Valletta from the sea",
+    "creator": "Bengt Nyman",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Malta,_2010_-_panoramio_-_Bengt_Nyman_(23).jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "marshall-islands",
@@ -3465,6 +5403,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "mauritania",
+    "kind": "photo",
+    "path": "/media/photos/mauritania.jpg",
+    "path_small": "/media/photos/mauritania-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Central Nouakchott from the air, Mauritania",
+    "caption": "Central Nouakchott from the air",
+    "creator": "Laminesall96",
+    "source_url": "https://commons.wikimedia.org/wiki/File:15-Nouakchott-eH-R0058185.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "mauritius",
     "kind": "flag",
     "path": "/media/flags/mauritius.svg",
@@ -3488,6 +5443,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "mauritius",
+    "kind": "photo",
+    "path": "/media/photos/mauritius.jpg",
+    "path_small": "/media/photos/mauritius-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "Grand Port coast, Mauritius",
+    "caption": "Grand Port coast",
+    "creator": "Simisa ( talk · contribs )",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mauritius_23.08.2009_11-42-31.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "mexico",
@@ -3515,6 +5487,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "mexico",
+    "kind": "photo",
+    "path": "/media/photos/mexico.jpg",
+    "path_small": "/media/photos/mexico-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Paseo de la Reforma, Mexico City",
+    "caption": "Paseo de la Reforma, Mexico City",
+    "creator": "Alejandro Islas Photograph AC",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ciudad.de.Mexico.City.Distrito.Federal.DF.Paseo.Reforma.Skyline.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "micronesia",
     "kind": "flag",
     "path": "/media/flags/micronesia.svg",
@@ -3538,6 +5527,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "micronesia",
+    "kind": "photo",
+    "path": "/media/photos/micronesia.jpg",
+    "path_small": "/media/photos/micronesia-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Congress and Supreme Court buildings, Palikir, Micronesia",
+    "caption": "Congress and Supreme Court buildings, Palikir",
+    "creator": "MaxMonaco",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Palikir_Government_Buildings.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "moldova",
@@ -3565,6 +5571,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "moldova",
+    "kind": "photo",
+    "path": "/media/photos/moldova.jpg",
+    "path_small": "/media/photos/moldova-500.jpg",
+    "width": 960,
+    "height": 565,
+    "alt": "Arch of Triumph, Chișinău, Moldova",
+    "caption": "Arch of Triumph, Chișinău",
+    "creator": "Photobank MD from Chisinau, Moldova",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arch_of_Triumph,_Chisinau,_Republic_of_Moldova_(51160304626_cropped).jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "monaco",
     "kind": "flag",
     "path": "/media/flags/monaco.svg",
@@ -3588,6 +5611,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "monaco",
+    "kind": "photo",
+    "path": "/media/photos/monaco.jpg",
+    "path_small": "/media/photos/monaco-500.jpg",
+    "width": 960,
+    "height": 491,
+    "alt": "Monaco from La Turbie",
+    "caption": "Monaco from La Turbie",
+    "creator": "Tobi 87",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panorama_von_Monaco-La_Turbie.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "mongolia",
@@ -3615,6 +5655,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "mongolia",
+    "kind": "photo",
+    "path": "/media/photos/mongolia.jpg",
+    "path_small": "/media/photos/mongolia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Downtown Ulaanbaatar, Mongolia",
+    "caption": "Downtown Ulaanbaatar",
+    "creator": "Zazaa Mongolia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:UB_downtown.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "montenegro",
     "kind": "flag",
     "path": "/media/flags/montenegro.svg",
@@ -3638,6 +5695,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "montenegro",
+    "kind": "photo",
+    "path": "/media/photos/montenegro.jpg",
+    "path_small": "/media/photos/montenegro-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Bay of Kotor, Montenegro",
+    "caption": "Bay of Kotor",
+    "creator": "Milica Buha",
+    "source_url": "https://commons.wikimedia.org/wiki/File:R-1_regional_road_(Montenegro)_07.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "montserrat",
@@ -3665,6 +5739,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "montserrat",
+    "kind": "photo",
+    "path": "/media/photos/montserrat.jpg",
+    "path_small": "/media/photos/montserrat-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "Plymouth, abandoned after the Soufrière Hills eruptions, Montserrat",
+    "caption": "Plymouth, abandoned after the Soufrière Hills eruptions",
+    "creator": "Xb-70 at English Wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Plymouth_Montserrat_Heli.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "morocco",
     "kind": "flag",
     "path": "/media/flags/morocco.svg",
@@ -3688,6 +5779,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "morocco",
+    "kind": "photo",
+    "path": "/media/photos/morocco.jpg",
+    "path_small": "/media/photos/morocco-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Roman ruins of Volubilis, Morocco",
+    "caption": "Roman ruins of Volubilis",
+    "creator": "Subhros",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Volubilis_Longshot_II.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "mozambique",
@@ -3715,6 +5823,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "mozambique",
+    "kind": "photo",
+    "path": "/media/photos/mozambique.jpg",
+    "path_small": "/media/photos/mozambique-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Maputo from the air, Mozambique",
+    "caption": "Maputo from the air",
+    "creator": "AmigoDia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maputo_seen_from_southeast_-_October_2006.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "namibia",
     "kind": "flag",
     "path": "/media/flags/namibia.svg",
@@ -3738,6 +5863,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "namibia",
+    "kind": "photo",
+    "path": "/media/photos/namibia.jpg",
+    "path_small": "/media/photos/namibia-500.jpg",
+    "width": 960,
+    "height": 536,
+    "alt": "Dunes at Sossusvlei, Namibia",
+    "caption": "Dunes at Sossusvlei",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Duna_en_Sossusvlei,_Namibia,_2018-08-06,_DD_002.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "nauru",
@@ -3803,6 +5945,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "nepal",
+    "kind": "photo",
+    "path": "/media/photos/nepal.jpg",
+    "path_small": "/media/photos/nepal-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Kathmandu from the air, Nepal",
+    "caption": "Kathmandu from the air",
+    "creator": "Royonx",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kathmandu_Avion_01.JPG",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "netherlands",
     "kind": "flag",
     "path": "/media/flags/netherlands.svg",
@@ -3853,6 +6012,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "new-caledonia",
+    "kind": "photo",
+    "path": "/media/photos/new-caledonia.jpg",
+    "path_small": "/media/photos/new-caledonia-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Central Nouméa, New Caledonia",
+    "caption": "Central Nouméa",
+    "creator": "Torbenbrinker",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Noum%C3%A9aCentre.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "new-zealand",
     "kind": "flag",
     "path": "/media/flags/new-zealand.svg",
@@ -3876,6 +6052,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "new-zealand",
+    "kind": "photo",
+    "path": "/media/photos/new-zealand.jpg",
+    "path_small": "/media/photos/new-zealand-500.jpg",
+    "width": 960,
+    "height": 1237,
+    "alt": "New Zealand's relief from NASA radar data",
+    "caption": "New Zealand's relief from NASA radar data",
+    "creator": "NASA/JPL/NIMA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:New_Zealand_Topography.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "nicaragua",
@@ -3928,6 +6121,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "niger",
+    "kind": "photo",
+    "path": "/media/photos/niger.jpg",
+    "path_small": "/media/photos/niger-500.jpg",
+    "width": 960,
+    "height": 740,
+    "alt": "Niamey from the Grand Mosque, Niger",
+    "caption": "Niamey from the Grand Mosque",
+    "creator": "Roland Huziaker",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Niamey_from_grand_mosque_theatre_2006.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "nigeria",
     "kind": "flag",
     "path": "/media/flags/nigeria.svg",
@@ -3951,6 +6161,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "nigeria",
+    "kind": "photo",
+    "path": "/media/photos/nigeria.jpg",
+    "path_small": "/media/photos/nigeria-500.jpg",
+    "width": 960,
+    "height": 633,
+    "alt": "City Gate, Abuja, Nigeria",
+    "caption": "City Gate, Abuja",
+    "creator": "Wang-gp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_City_Gate_of_Abuja.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "niue",
@@ -3978,6 +6205,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "niue",
+    "kind": "photo",
+    "path": "/media/photos/niue.jpg",
+    "path_small": "/media/photos/niue-500.jpg",
+    "width": 960,
+    "height": 1200,
+    "alt": "Niue from the International Space Station",
+    "caption": "Niue from the International Space Station",
+    "creator": "NASA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Niue_ISS004.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "norfolk-island",
     "kind": "flag",
     "path": "/media/flags/norfolk-island.svg",
@@ -4001,6 +6245,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "norfolk-island",
+    "kind": "photo",
+    "path": "/media/photos/norfolk-island.jpg",
+    "path_small": "/media/photos/norfolk-island-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Dusk over Norfolk Island pines",
+    "caption": "Dusk over Norfolk Island pines",
+    "creator": "Peter James McNally",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dusk_on_Norfolk_Island.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "north-korea",
@@ -4028,6 +6289,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "north-korea",
+    "kind": "photo",
+    "path": "/media/photos/north-korea.jpg",
+    "path_small": "/media/photos/north-korea-500.jpg",
+    "width": 960,
+    "height": 445,
+    "alt": "Pyongyang from the Juche Tower, North Korea",
+    "caption": "Pyongyang from the Juche Tower",
+    "creator": "Christophe95",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panoramic_view_from_Juche_Tower.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "north-macedonia",
     "kind": "flag",
     "path": "/media/flags/north-macedonia.svg",
@@ -4051,6 +6329,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "north-macedonia",
+    "kind": "photo",
+    "path": "/media/photos/north-macedonia.jpg",
+    "path_small": "/media/photos/north-macedonia-500.jpg",
+    "width": 960,
+    "height": 635,
+    "alt": "Macedonia Square, Skopje, North Macedonia",
+    "caption": "Macedonia Square, Skopje",
+    "creator": "kallerna",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stone_Bridge_Skopje_4.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "northern-mariana-islands",
@@ -4128,6 +6423,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "oman",
+    "kind": "photo",
+    "path": "/media/photos/oman.jpg",
+    "path_small": "/media/photos/oman-500.jpg",
+    "width": 960,
+    "height": 718,
+    "alt": "Nakhal Fort and the Hajar Mountains, Oman",
+    "caption": "Nakhal Fort and the Hajar Mountains",
+    "creator": "Sakralamn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nakhal_Fort_Sultanate_of_Oman_001.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "pakistan",
     "kind": "flag",
     "path": "/media/flags/pakistan.svg",
@@ -4151,6 +6463,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "pakistan",
+    "kind": "photo",
+    "path": "/media/photos/pakistan.jpg",
+    "path_small": "/media/photos/pakistan-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Pakistan Monument, Islamabad, at dusk",
+    "caption": "Pakistan Monument, Islamabad, at dusk",
+    "creator": "Muhammad Ashar",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blue_Hour_at_Pakistan_Monument.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "palau",
@@ -4201,6 +6530,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "panama",
+    "kind": "photo",
+    "path": "/media/photos/panama.jpg",
+    "path_small": "/media/photos/panama-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Panama City skyline",
+    "caption": "Panama City skyline",
+    "creator": "Dr. Thomas Liptak",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panama_City_Skyline_1.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "papua-new-guinea",
@@ -4291,6 +6637,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "peru",
+    "kind": "photo",
+    "path": "/media/photos/peru.jpg",
+    "path_small": "/media/photos/peru-500.jpg",
+    "width": 960,
+    "height": 536,
+    "alt": "Plaza Mayor, Lima, Peru",
+    "caption": "Plaza Mayor, Lima",
+    "creator": "JulioKuLu",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Lima-1.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "philippines",
     "kind": "flag",
     "path": "/media/flags/philippines.svg",
@@ -4314,6 +6677,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "philippines",
+    "kind": "photo",
+    "path": "/media/photos/philippines.jpg",
+    "path_small": "/media/photos/philippines-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Manila from Manila Bay, Philippines",
+    "caption": "Manila from Manila Bay",
+    "creator": "Patrick Roque",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Manila_Bay,_Roxas_Boulevard_buildings_with_navy_fleet_(Ermita_and_Malate,_Manila)(2017-12-31).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "pitcairn-islands",
@@ -4341,6 +6721,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "pitcairn-islands",
+    "kind": "photo",
+    "path": "/media/photos/pitcairn-islands.jpg",
+    "path_small": "/media/photos/pitcairn-islands-500.jpg",
+    "width": 960,
+    "height": 621,
+    "alt": "St. Paul's Point, Pitcairn Island, Pitcairn Islands",
+    "caption": "St. Paul's Point, Pitcairn Island",
+    "creator": "Makemake at German Wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stpaulspoint.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "poland",
     "kind": "flag",
     "path": "/media/flags/poland.svg",
@@ -4364,6 +6761,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "poland",
+    "kind": "photo",
+    "path": "/media/photos/poland.jpg",
+    "path_small": "/media/photos/poland-500.jpg",
+    "width": 960,
+    "height": 756,
+    "alt": "Castle Square, Warsaw, Poland",
+    "caption": "Castle Square, Warsaw",
+    "creator": "Rhododendrites",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Castle_Square_(22346p).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "portugal",
@@ -4441,6 +6855,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "qatar",
+    "kind": "photo",
+    "path": "/media/photos/qatar.jpg",
+    "path_small": "/media/photos/qatar-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "West Bay, Doha, Qatar",
+    "caption": "West Bay, Doha",
+    "creator": "Ceslou",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Doha_West_Bay.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "republic-of-the-congo",
     "kind": "flag",
     "path": "/media/flags/republic-of-the-congo.svg",
@@ -4464,6 +6895,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "republic-of-the-congo",
+    "kind": "photo",
+    "path": "/media/photos/republic-of-the-congo.jpg",
+    "path_small": "/media/photos/republic-of-the-congo-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Brazzaville, Republic of the Congo",
+    "caption": "Brazzaville",
+    "creator": "Prével EPOTA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Quartier_OCH.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "romania",
@@ -4491,6 +6939,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "romania",
+    "kind": "photo",
+    "path": "/media/photos/romania.jpg",
+    "path_small": "/media/photos/romania-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Bucharest from above University Square, Romania",
+    "caption": "Bucharest from above University Square",
+    "creator": "seisdeagosto",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bucharest-Skyline-01.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "russia",
     "kind": "flag",
     "path": "/media/flags/russia.svg",
@@ -4514,6 +6979,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "russia",
+    "kind": "photo",
+    "path": "/media/photos/russia.jpg",
+    "path_small": "/media/photos/russia-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Kremlin and St. Basil's Cathedral, Moscow, Russia",
+    "caption": "Kremlin and St. Basil's Cathedral, Moscow",
+    "creator": "U.S. Department of State",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "rwanda",
@@ -4541,6 +7023,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "rwanda",
+    "kind": "photo",
+    "path": "/media/photos/rwanda.jpg",
+    "path_small": "/media/photos/rwanda-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Kigali Convention Centre from the air, Rwanda",
+    "caption": "Kigali Convention Centre from the air",
+    "creator": "Emmanuelkwizera",
+    "source_url": "https://commons.wikimedia.org/wiki/File:An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "saint-barthelemy",
     "kind": "flag",
     "path": "/media/flags/saint-barthelemy.svg",
@@ -4564,6 +7063,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "saint-barthelemy",
+    "kind": "photo",
+    "path": "/media/photos/saint-barthelemy.jpg",
+    "path_small": "/media/photos/saint-barthelemy-500.jpg",
+    "width": 960,
+    "height": 472,
+    "alt": "Gustavia and the coast of Saint Barthélemy, Saint Barthelemy",
+    "caption": "Gustavia and the coast of Saint Barthélemy",
+    "creator": "Starus",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Barth_-_Vue_panoramique_-_Octobre_2009.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
@@ -4591,6 +7107,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
+    "kind": "photo",
+    "path": "/media/photos/saint-helena-ascension-and-tristan-da-cunha.jpg",
+    "path_small": "/media/photos/saint-helena-ascension-and-tristan-da-cunha-500.jpg",
+    "width": 960,
+    "height": 501,
+    "alt": "Jamestown, Saint Helena",
+    "caption": "Jamestown, Saint Helena",
+    "creator": "Andrew Neaum",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St-Helena-Jamestown.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "saint-kitts-and-nevis",
     "kind": "flag",
     "path": "/media/flags/saint-kitts-and-nevis.svg",
@@ -4614,6 +7147,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "saint-kitts-and-nevis",
+    "kind": "photo",
+    "path": "/media/photos/saint-kitts-and-nevis.jpg",
+    "path_small": "/media/photos/saint-kitts-and-nevis-500.jpg",
+    "width": 960,
+    "height": 596,
+    "alt": "Southern tip of St. Kitts, Saint Kitts and Nevis",
+    "caption": "Southern tip of St. Kitts",
+    "creator": "David Broad",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Approaching_St_Kitts_and_Nevis_-_southern_tip_of_St._Kitts_-_panoramio.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "saint-lucia",
@@ -4641,6 +7191,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "saint-lucia",
+    "kind": "photo",
+    "path": "/media/photos/saint-lucia.jpg",
+    "path_small": "/media/photos/saint-lucia-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Castries harbour, Saint Lucia",
+    "caption": "Castries harbour",
+    "creator": "UpstateNYer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CastriesStLucia.JPG",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "saint-martin",
     "kind": "flag",
     "path": "/media/flags/saint-martin.svg",
@@ -4664,6 +7231,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "saint-martin",
+    "kind": "photo",
+    "path": "/media/photos/saint-martin.jpg",
+    "path_small": "/media/photos/saint-martin-500.jpg",
+    "width": 960,
+    "height": 718,
+    "alt": "Marigot, Saint Martin",
+    "caption": "Marigot",
+    "creator": "Original uploader was Darwinek at en.wikipedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marigot_2.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "saint-pierre-and-miquelon",
@@ -4716,6 +7300,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "saint-vincent-and-the-grenadines",
+    "kind": "photo",
+    "path": "/media/photos/saint-vincent-and-the-grenadines.jpg",
+    "path_small": "/media/photos/saint-vincent-and-the-grenadines-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Kingstown, St. Vincent, Saint Vincent and the Grenadines",
+    "caption": "Kingstown, St. Vincent",
+    "creator": "giggel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St._Vincent,_Karibik_-_Kingstown_City_-_panoramio.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "samoa",
     "kind": "flag",
     "path": "/media/flags/samoa.svg",
@@ -4739,6 +7340,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "samoa",
+    "kind": "photo",
+    "path": "/media/photos/samoa.jpg",
+    "path_small": "/media/photos/samoa-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Beach on Upolu, Samoa",
+    "caption": "Beach on Upolu",
+    "creator": "Stephen Glauser",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beach_on_Upolu_Island,_Samoa,_2009.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "san-marino",
@@ -4766,6 +7384,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "san-marino",
+    "kind": "photo",
+    "path": "/media/photos/san-marino.jpg",
+    "path_small": "/media/photos/san-marino-500.jpg",
+    "width": 960,
+    "height": 665,
+    "alt": "Mount Titano and its towers, San Marino",
+    "caption": "Mount Titano and its towers",
+    "creator": "Commonists",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Titano_-_San_Marino.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "sao-tome-and-principe",
     "kind": "flag",
     "path": "/media/flags/sao-tome-and-principe.svg",
@@ -4789,6 +7424,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "sao-tome-and-principe",
+    "kind": "photo",
+    "path": "/media/photos/sao-tome-and-principe.jpg",
+    "path_small": "/media/photos/sao-tome-and-principe-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Ana Chaves Bay, São Tomé, Sao Tome and Principe",
+    "caption": "Ana Chaves Bay, São Tomé",
+    "creator": "wsrolim",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Org_4cd8129a56d8fa1d_1582100284000.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "saudi-arabia",
@@ -4816,6 +7468,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "saudi-arabia",
+    "kind": "photo",
+    "path": "/media/photos/saudi-arabia.jpg",
+    "path_small": "/media/photos/saudi-arabia-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Riyadh skyline, Saudi Arabia",
+    "caption": "Riyadh skyline",
+    "creator": "B.alotaby",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "senegal",
     "kind": "flag",
     "path": "/media/flags/senegal.svg",
@@ -4839,6 +7508,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "senegal",
+    "kind": "photo",
+    "path": "/media/photos/senegal.jpg",
+    "path_small": "/media/photos/senegal-500.jpg",
+    "width": 960,
+    "height": 717,
+    "alt": "Pointe des Almadies, Dakar, Africa's westernmost point, Senegal",
+    "caption": "Pointe des Almadies, Dakar, Africa's westernmost point",
+    "creator": "Jeff Attaway",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pointe_des_Almadies_-_Senegal.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "serbia",
@@ -4916,6 +7602,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "sierra-leone",
+    "kind": "photo",
+    "path": "/media/photos/sierra-leone.jpg",
+    "path_small": "/media/photos/sierra-leone-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Freetown from the air, Sierra Leone",
+    "caption": "Freetown from the air",
+    "creator": "David Hond",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Freetown-aerialview.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "singapore",
     "kind": "flag",
     "path": "/media/flags/singapore.svg",
@@ -4939,6 +7642,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "singapore",
+    "kind": "photo",
+    "path": "/media/photos/singapore.jpg",
+    "path_small": "/media/photos/singapore-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Raffles Place, Singapore",
+    "caption": "Raffles Place",
+    "creator": "Ramir Borja .",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Raffles_Place.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "sint-maarten",
@@ -4966,6 +7686,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "sint-maarten",
+    "kind": "photo",
+    "path": "/media/photos/sint-maarten.jpg",
+    "path_small": "/media/photos/sint-maarten-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Great Bay Beach, Philipsburg, Sint Maarten",
+    "caption": "Great Bay Beach, Philipsburg",
+    "creator": "Dr. Thomas Liptak",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St._Maarten_Philipsburg_Great_Bay_Beach.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "slovakia",
     "kind": "flag",
     "path": "/media/flags/slovakia.svg",
@@ -4991,6 +7728,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "slovakia",
+    "kind": "photo",
+    "path": "/media/photos/slovakia.jpg",
+    "path_small": "/media/photos/slovakia-500.jpg",
+    "width": 960,
+    "height": 661,
+    "alt": "Main Square, Bratislava, and the castle, Slovakia",
+    "caption": "Main Square, Bratislava, and the castle",
+    "creator": "Rob Hurson from Kentstown, Ireland",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hlavn%C3%A9_Namestie_(35096533142).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "slovenia",
     "kind": "flag",
     "path": "/media/flags/slovenia.svg",
@@ -5014,6 +7768,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "slovenia",
+    "kind": "photo",
+    "path": "/media/photos/slovenia.jpg",
+    "path_small": "/media/photos/slovenia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Ljubljana old town and castle, Slovenia",
+    "caption": "Ljubljana old town and castle",
+    "creator": "Sieglinde Hankele",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2021-07-28_Ljubljana-0881.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "solomon-islands",
@@ -5091,6 +7862,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "south-africa",
+    "kind": "photo",
+    "path": "/media/photos/south-africa.jpg",
+    "path_small": "/media/photos/south-africa-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Cape Town from Lion's Head, South Africa",
+    "caption": "Cape Town from Lion's Head",
+    "creator": "Diego Delso",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n,_Sud%C3%A1frica,_2018-07-22,_DD_34.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "south-georgia-and-south-sandwich-islands",
     "kind": "flag",
     "path": "/media/flags/south-georgia-and-south-sandwich-islands.svg",
@@ -5116,6 +7904,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "south-georgia-and-south-sandwich-islands",
+    "kind": "photo",
+    "path": "/media/photos/south-georgia-and-south-sandwich-islands.jpg",
+    "path_small": "/media/photos/south-georgia-and-south-sandwich-islands-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "King Edward Point, South Georgia, South Georgia and South Sandwich Islands",
+    "caption": "King Edward Point, South Georgia",
+    "creator": "Liam Quinn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:King_Edward_Point_on_South_Georgia_1.jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "south-korea",
     "kind": "flag",
     "path": "/media/flags/south-korea.svg",
@@ -5139,6 +7944,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "south-korea",
+    "kind": "photo",
+    "path": "/media/photos/south-korea.jpg",
+    "path_small": "/media/photos/south-korea-500.jpg",
+    "width": 960,
+    "height": 641,
+    "alt": "Deoksugung Palace in autumn, Seoul, South Korea",
+    "caption": "Deoksugung Palace in autumn, Seoul",
+    "creator": "라성민",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "south-sudan",
@@ -5191,6 +8013,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "spain",
+    "kind": "photo",
+    "path": "/media/photos/spain.jpg",
+    "path_small": "/media/photos/spain-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Madrid rooftops, Spain",
+    "caption": "Madrid rooftops",
+    "creator": "Dmitry Dzhus from London",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Madrid_(38624991251).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "spratly-islands",
     "kind": "locator_map",
     "path": "/media/maps/spratly-islands.svg",
@@ -5229,6 +8068,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "sri-lanka",
+    "kind": "photo",
+    "path": "/media/photos/sri-lanka.jpg",
+    "path_small": "/media/photos/sri-lanka-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Colombo skyline, Sri Lanka",
+    "caption": "Colombo skyline",
+    "creator": "T Chamika",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Colombo_skyline_2024.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "sudan",
     "kind": "flag",
     "path": "/media/flags/sudan.svg",
@@ -5254,6 +8110,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "sudan",
+    "kind": "photo",
+    "path": "/media/photos/sudan.jpg",
+    "path_small": "/media/photos/sudan-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Western Deffufa temple, Kerma, Sudan",
+    "caption": "Western Deffufa temple, Kerma",
+    "creator": "walter callens",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Western_Deffufa_-_Kerma.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "suriname",
     "kind": "flag",
     "path": "/media/flags/suriname.svg",
@@ -5277,6 +8150,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "suriname",
+    "kind": "photo",
+    "path": "/media/photos/suriname.jpg",
+    "path_small": "/media/photos/suriname-500.jpg",
+    "width": 960,
+    "height": 419,
+    "alt": "Waterfront of Paramaribo, Suriname",
+    "caption": "Waterfront of Paramaribo",
+    "creator": "Rafaeljantz",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Waterkant_Paramaribo_with_the_Unesco_Heritage_Buildings.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "svalbard",
@@ -5379,6 +8269,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "syria",
+    "kind": "photo",
+    "path": "/media/photos/syria.jpg",
+    "path_small": "/media/photos/syria-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Damascus, Syria",
+    "caption": "Damascus",
+    "creator": "Vyacheslav Argenberg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Damascus,_Syria,_Panoramic_view_of_Damascus.jpg",
+    "license_id": "cc-by-4.0",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "taiwan",
     "kind": "flag",
     "path": "/media/flags/taiwan.svg",
@@ -5404,6 +8311,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "taiwan",
+    "kind": "photo",
+    "path": "/media/photos/taiwan.jpg",
+    "path_small": "/media/photos/taiwan-500.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "Taipei from Elephant Mountain, Taiwan",
+    "caption": "Taipei from Elephant Mountain",
+    "creator": "Heeheemalu",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20260204_Taipei,_Taiwan_Skyline.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "tajikistan",
     "kind": "flag",
     "path": "/media/flags/tajikistan.svg",
@@ -5427,6 +8351,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "tajikistan",
+    "kind": "photo",
+    "path": "/media/photos/tajikistan.jpg",
+    "path_small": "/media/photos/tajikistan-500.jpg",
+    "width": 960,
+    "height": 639,
+    "alt": "Dushanbe, Tajikistan",
+    "caption": "Dushanbe",
+    "creator": "Kondephy",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tehron_Street_Dushanbe.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "tanzania",
@@ -5479,6 +8420,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "thailand",
+    "kind": "photo",
+    "path": "/media/photos/thailand.jpg",
+    "path_small": "/media/photos/thailand-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Wat Phra Kaew, Bangkok, Thailand",
+    "caption": "Wat Phra Kaew, Bangkok",
+    "creator": "Preecha.MJ",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_(cropped).jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "the-bahamas",
     "kind": "flag",
     "path": "/media/flags/the-bahamas.svg",
@@ -5502,6 +8460,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "the-bahamas",
+    "kind": "photo",
+    "path": "/media/photos/the-bahamas.jpg",
+    "path_small": "/media/photos/the-bahamas-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Paradise Island, Nassau, The Bahamas",
+    "caption": "Paradise Island, Nassau",
+    "creator": "Der-wuppertaler",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BHA_Nassau,_Paradise_Island,_Atlantis_Bridge_001.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "the-gambia",
@@ -5529,6 +8504,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "the-gambia",
+    "kind": "photo",
+    "path": "/media/photos/the-gambia.jpg",
+    "path_small": "/media/photos/the-gambia-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Banjul, The Gambia",
+    "caption": "Banjul",
+    "creator": "IsaacTuray",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Banjul_Gambia_skyline.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "timor-leste",
     "kind": "flag",
     "path": "/media/flags/timor-leste.svg",
@@ -5552,6 +8544,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "timor-leste",
+    "kind": "photo",
+    "path": "/media/photos/timor-leste.jpg",
+    "path_small": "/media/photos/timor-leste-500.jpg",
+    "width": 960,
+    "height": 1398,
+    "alt": "Traditional house in Lospalos, Timor-Leste",
+    "caption": "Traditional house in Lospalos",
+    "creator": "J. Patrick Fischer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lospalos_klein.jpg",
+    "license_id": "cc-by-2.5",
+    "license_name": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "togo",
@@ -5579,6 +8588,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "togo",
+    "kind": "photo",
+    "path": "/media/photos/togo.jpg",
+    "path_small": "/media/photos/togo-500.jpg",
+    "width": 960,
+    "height": 442,
+    "alt": "Independence Monument, Lomé, Togo",
+    "caption": "Independence Monument, Lomé",
+    "creator": "Hermannkass",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monuments_de_l%27ind%C3%A9pendance_et_Palais_des_congr%C3%A8s_de_Lom%C3%A9.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "tokelau",
     "kind": "flag",
     "path": "/media/flags/tokelau.svg",
@@ -5602,6 +8628,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "tokelau",
+    "kind": "photo",
+    "path": "/media/photos/tokelau.jpg",
+    "path_small": "/media/photos/tokelau-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Atoll islet, Tokelau",
+    "caption": "Atoll islet, Tokelau",
+    "creator": "New Zealand Ministry of Foreign Affairs and Trade",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Landscape-tokelau-2011-photo-new-zealand-ministry-of-foreign-affairs-and-trade_12779814375_o.jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "tonga",
@@ -5629,6 +8672,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "tonga",
+    "kind": "photo",
+    "path": "/media/photos/tonga.jpg",
+    "path_small": "/media/photos/tonga-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Royal Palace, Nuku'alofa, Tonga",
+    "caption": "Royal Palace, Nuku'alofa",
+    "creator": "Uhooep",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Royal_Palace,_Nuku%27alofa,_Nov_18.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "trinidad-and-tobago",
     "kind": "flag",
     "path": "/media/flags/trinidad-and-tobago.svg",
@@ -5652,6 +8712,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "trinidad-and-tobago",
+    "kind": "photo",
+    "path": "/media/photos/trinidad-and-tobago.jpg",
+    "path_small": "/media/photos/trinidad-and-tobago-500.jpg",
+    "width": 960,
+    "height": 539,
+    "alt": "Pigeon Point, Tobago, Trinidad and Tobago",
+    "caption": "Pigeon Point, Tobago",
+    "creator": "Kp93",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pigeon_Point_beach.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "tunisia",
@@ -5679,6 +8756,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "tunisia",
+    "kind": "photo",
+    "path": "/media/photos/tunisia.jpg",
+    "path_small": "/media/photos/tunisia-500.jpg",
+    "width": 960,
+    "height": 559,
+    "alt": "Central Tunis, Tunisia",
+    "caption": "Central Tunis",
+    "creator": "Citizen59 from Tunis, Tunisie",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panoramique_du_centre_de_Tunis_(3197369985)_(cropped).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "turkey",
     "kind": "flag",
     "path": "/media/flags/turkey.svg",
@@ -5702,6 +8796,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "turkey",
+    "kind": "photo",
+    "path": "/media/photos/turkey.jpg",
+    "path_small": "/media/photos/turkey-500.jpg",
+    "width": 960,
+    "height": 464,
+    "alt": "Istanbul's historic peninsula and skyline, Turkey",
+    "caption": "Istanbul's historic peninsula and skyline",
+    "creator": "Hunanuk",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
+    "license_id": "cc0-1.0",
+    "license_name": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "turkmenistan",
@@ -5729,6 +8840,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "turkmenistan",
+    "kind": "photo",
+    "path": "/media/photos/turkmenistan.jpg",
+    "path_small": "/media/photos/turkmenistan-500.jpg",
+    "width": 960,
+    "height": 706,
+    "alt": "Neutrality Road, Ashgabat, Turkmenistan",
+    "caption": "Neutrality Road, Ashgabat",
+    "creator": "Bjørn Christian Tørrissen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Neutrality-Road-Ashgabat-2015.JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "turks-and-caicos-islands",
     "kind": "flag",
     "path": "/media/flags/turks-and-caicos-islands.svg",
@@ -5752,6 +8880,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "turks-and-caicos-islands",
+    "kind": "photo",
+    "path": "/media/photos/turks-and-caicos-islands.jpg",
+    "path_small": "/media/photos/turks-and-caicos-islands-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Beach in the Turks and Caicos, Turks and Caicos Islands",
+    "caption": "Beach in the Turks and Caicos",
+    "creator": "Jonathan Palombo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Turks_%26_Caicos_(12173672765).jpg",
+    "license_id": "cc-by-2.0",
+    "license_name": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "tuvalu",
@@ -5779,6 +8924,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "tuvalu",
+    "kind": "photo",
+    "path": "/media/photos/tuvalu.jpg",
+    "path_small": "/media/photos/tuvalu-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Main road, Funafuti, Tuvalu",
+    "caption": "Main road, Funafuti",
+    "creator": "Davidarfonjones",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Funafuti_township.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "uganda",
     "kind": "flag",
     "path": "/media/flags/uganda.svg",
@@ -5802,6 +8964,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "uganda",
+    "kind": "photo",
+    "path": "/media/photos/uganda.jpg",
+    "path_small": "/media/photos/uganda-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Kampala Road, Kampala, Uganda",
+    "caption": "Kampala Road, Kampala",
+    "creator": "kousek_cz",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_from_7th_floor_on_Crane_Chambers_at_Kampala_road_-_panoramio.jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "ukraine",
@@ -5829,6 +9008,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "ukraine",
+    "kind": "photo",
+    "path": "/media/photos/ukraine.jpg",
+    "path_small": "/media/photos/ukraine-500.jpg",
+    "width": 960,
+    "height": 638,
+    "alt": "St. Sophia's Cathedral, Kyiv, Ukraine",
+    "caption": "St. Sophia's Cathedral, Kyiv",
+    "creator": "Francisco Anzola",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kyiv_(234807751).jpeg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "united-arab-emirates",
     "kind": "flag",
     "path": "/media/flags/united-arab-emirates.svg",
@@ -5852,6 +9048,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "united-arab-emirates",
+    "kind": "photo",
+    "path": "/media/photos/united-arab-emirates.jpg",
+    "path_small": "/media/photos/united-arab-emirates-500.jpg",
+    "width": 960,
+    "height": 554,
+    "alt": "Abu Dhabi at night, United Arab Emirates",
+    "caption": "Abu Dhabi at night",
+    "creator": "Валерий Дед",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B1%D1%83-%D0%94%D0%B0%D0%B1%D0%B8_(Abu_Dhabi)_-_panoramio_(1).jpg",
+    "license_id": "cc-by-3.0",
+    "license_name": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "united-kingdom",
@@ -5879,6 +9092,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "united-kingdom",
+    "kind": "photo",
+    "path": "/media/photos/united-kingdom.jpg",
+    "path_small": "/media/photos/united-kingdom-500.jpg",
+    "width": 960,
+    "height": 640,
+    "alt": "Palace of Westminster, London, United Kingdom",
+    "caption": "Palace of Westminster, London",
+    "creator": "Colin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "united-states",
     "kind": "flag",
     "path": "/media/flags/united-states.svg",
@@ -5902,6 +9132,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "united-states",
+    "kind": "photo",
+    "path": "/media/photos/united-states.jpg",
+    "path_small": "/media/photos/united-states-500.jpg",
+    "width": 960,
+    "height": 507,
+    "alt": "The White House and downtown Washington, D.C., United States",
+    "caption": "The White House and downtown Washington, D.C.",
+    "creator": "Carol M. Highsmith",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_White_House_and_downtown,_Washington,_D.C_LCCN2010630891.jpg",
+    "license_id": "public-domain",
+    "license_name": "Public domain",
+    "license_url": null,
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "united-states-pacific-island-wildlife-refuges",
@@ -5952,6 +9199,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "uruguay",
+    "kind": "photo",
+    "path": "/media/photos/uruguay.jpg",
+    "path_small": "/media/photos/uruguay-500.jpg",
+    "width": 960,
+    "height": 539,
+    "alt": "Montevideo, Uruguay",
+    "caption": "Montevideo",
+    "creator": "Marcelo Campi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_City_(198895997).jpeg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "uzbekistan",
@@ -6029,6 +9293,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "venezuela",
+    "kind": "photo",
+    "path": "/media/photos/venezuela.jpg",
+    "path_small": "/media/photos/venezuela-500.jpg",
+    "width": 960,
+    "height": 600,
+    "alt": "La Honda Reservoir, Táchira, Venezuela",
+    "caption": "La Honda Reservoir, Táchira",
+    "creator": "Davevzla",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Embalse_la_Vueltosa_2022.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "vietnam",
     "kind": "flag",
     "path": "/media/flags/vietnam.svg",
@@ -6054,6 +9335,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "vietnam",
+    "kind": "photo",
+    "path": "/media/photos/vietnam.jpg",
+    "path_small": "/media/photos/vietnam-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Temple of Literature, Hanoi, Vietnam",
+    "caption": "Temple of Literature, Hanoi",
+    "creator": "The original uploader was Chuoibk at English Wikipedia .",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "virgin-islands",
     "kind": "flag",
     "path": "/media/flags/virgin-islands.svg",
@@ -6077,6 +9375,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "virgin-islands",
+    "kind": "photo",
+    "path": "/media/photos/virgin-islands.jpg",
+    "path_small": "/media/photos/virgin-islands-500.jpg",
+    "width": 960,
+    "height": 636,
+    "alt": "Charlotte Amalie, St. Thomas, Virgin Islands",
+    "caption": "Charlotte Amalie, St. Thomas",
+    "creator": "Sunil Pereira",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_St._Thomas.jpg",
+    "license_id": "cc-by-sa-3.0",
+    "license_name": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "wake-island",
@@ -6167,6 +9482,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "western-sahara",
+    "kind": "photo",
+    "path": "/media/photos/western-sahara.jpg",
+    "path_small": "/media/photos/western-sahara-500.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "Atlantic coast near Boujdour, Western Sahara",
+    "caption": "Atlantic coast near Boujdour",
+    "creator": "Darymaister",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Atlantic_Ocean_in_Western_Sahara.jpg",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "yemen",
     "kind": "flag",
     "path": "/media/flags/yemen.svg",
@@ -6192,6 +9524,23 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "yemen",
+    "kind": "photo",
+    "path": "/media/photos/yemen.jpg",
+    "path_small": "/media/photos/yemen-500.jpg",
+    "width": 960,
+    "height": 592,
+    "alt": "Sanaa, Yemen",
+    "caption": "Sanaa",
+    "creator": "المصور أنس الحاج",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sanaa_HDR_(16482367935).jpg",
+    "license_id": "cc-by-sa-2.0",
+    "license_name": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
+  },
+  {
     "entity_id": "zambia",
     "kind": "flag",
     "path": "/media/flags/zambia.svg",
@@ -6215,6 +9564,23 @@
     "based_on": "Natural Earth 5.1.2 (public domain)",
     "license_id": "cc-by-4.0",
     "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "zambia",
+    "kind": "photo",
+    "path": "/media/photos/zambia.jpg",
+    "path_small": "/media/photos/zambia-500.jpg",
+    "width": 960,
+    "height": 723,
+    "alt": "Downtown Lusaka, Zambia",
+    "caption": "Downtown Lusaka",
+    "creator": "Matthew Grollnek",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Lusaka.JPG",
+    "license_id": "cc-by-sa-4.0",
+    "license_name": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retrieved": "2026-12-03",
+    "checked": "2026-12-03"
   },
   {
     "entity_id": "zimbabwe",
