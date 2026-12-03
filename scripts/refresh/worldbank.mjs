@@ -19,7 +19,7 @@ const FIRST_YEAR = 2015;
 const LAST_YEAR = new Date().getUTCFullYear();
 
 // key: field key (reused from the Factbook catalog where it measures the same thing).
-// scale: multiply the API value. digits: rounding. method: reported | estimate.
+// scale: multiply the API value. skipZero: drop values that round to 0. digits: rounding. method: reported | estimate.
 // license: cc-by-4.0 unless the series comes from a third party with its own terms.
 export const INDICATORS = [
   { code: 'SP.POP.TOTL', key: 'people.population', unit: 'people', digits: 0, method: 'estimate', from: 'World Bank staff estimates from UN World Population Prospects and national statistical offices' },
@@ -43,7 +43,7 @@ export const INDICATORS = [
   { code: 'NE.EXP.GNFS.CD', key: 'economy.exports', unit: 'USD', digits: 0, method: 'reported', from: 'World Bank and OECD national accounts data', note: 'Exports of goods and services, current US dollars.' },
   { code: 'NE.IMP.GNFS.CD', key: 'economy.imports', unit: 'USD', digits: 0, method: 'reported', from: 'World Bank and OECD national accounts data', note: 'Imports of goods and services, current US dollars.' },
   { code: 'FI.RES.TOTL.CD', key: 'economy.fx_reserves', unit: 'USD', digits: 0, method: 'reported', license: 'wdi-third-party', from: 'International Monetary Fund, International Financial Statistics', note: 'Total reserves including gold, current US dollars.' },
-  { code: 'EN.GHG.CO2.MT.CE.AR5', key: 'environment.co2_emissions', unit: 'metric tonnes', scale: 1e6, digits: 0, method: 'estimate', from: 'European Commission JRC, EDGAR (Emissions Database for Global Atmospheric Research)', note: 'Total CO2 emissions excluding land use, land-use change and forestry.' },
+  { code: 'EN.GHG.CO2.MT.CE.AR5', key: 'environment.co2_emissions', unit: 'metric tonnes', scale: 1e6, digits: 0, skipZero: true, method: 'estimate', from: 'European Commission JRC, EDGAR (Emissions Database for Global Atmospheric Research)', note: 'Total CO2 emissions excluding land use, land-use change and forestry.' },
   { code: 'EG.ELC.ACCS.ZS', key: 'energy.electricity_access', unit: 'percent of population', digits: 1, method: 'estimate', from: 'World Bank, Sustainable Energy for All (SDG 7 tracking)' },
   { code: 'IT.NET.USER.ZS', key: 'communications.internet_users', unit: 'percent of population', digits: 1, method: 'estimate', license: 'wdi-third-party', from: 'International Telecommunication Union, World Telecommunication/ICT Indicators Database' },
   { code: 'MS.MIL.XPND.GD.ZS', key: 'military.expenditures', unit: 'percent of GDP', digits: 1, method: 'estimate', license: 'wdi-third-party', from: 'Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database' },
@@ -65,6 +65,7 @@ export function rowsFor(ind, apiRows, lastUpdated) {
     rows.sort((a, b) => Number(b.date) - Number(a.date));
     for (const r of rows.slice(0, YEARS)) {
       const v = round(r.value * (ind.scale ?? 1), ind.digits);
+      if (v === 0 && ind.skipZero) continue; // below the series' precision (tiny islands), not a real zero
       out.push({
         entity_id: entityId,
         field_key: ind.key,

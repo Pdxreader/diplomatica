@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rowsFor, INDICATORS } from '../scripts/refresh/worldbank.mjs';
-import { leaderRows } from '../scripts/refresh/wikidata-leaders.mjs';
+import { pickCandidates, gate } from '../scripts/refresh/wikidata-leaders.mjs';
 
 test('World Bank rows: latest three years, mapped entities only, rounded, cited', () => {
   const ind = INDICATORS.find((i) => i.code === 'NY.GDP.MKTP.CD');
@@ -28,31 +28,40 @@ test('World Bank third-party series carry the review license; CO2 is scaled to t
   assert.equal(co2[0].value, 950500000);
 });
 
-test('Wikidata leaders: current statements, latest start wins, joint role merged, US skipped', () => {
-  const b = (iso3, role, person, name, start, office, kind = 'office') => ({ kind: { value: kind },
-    iso3: { value: iso3 }, country: { value: `http://www.wikidata.org/entity/Q-${iso3}` }, role: { value: role },
-    person: { value: person }, personLabel: { value: name }, ...(start ? { start: { value: start } } : {}), ...(office ? { officeLabel: { value: office } } : {}),
+test('Wikidata leaders: office holder beats direct statement, latest start wins, US skipped', () => {
+  const b = (iso3, role, person, name, start, office, kind = 'office') => ({
+    kind: { value: kind }, iso3: { value: iso3 }, country: { value: `http://www.wikidata.org/entity/Q-${iso3}` }, role: { value: role },
+    person: { value: `http://www.wikidata.org/entity/${person}` }, personLabel: { value: name }, ...(start ? { start: { value: start } } : {}), ...(office ? { officeLabel: { value: office } } : {}),
   });
-  const rows = leaderRows([
-    b('FRA', 'hos', 'p1', 'Emmanuel Macron', '2017-05-14T00:00:00Z', 'President of France'),
-    b('FRA', 'hog', 'p2', 'Old PM', '2024-01-09T00:00:00Z', 'Prime Minister of France'),
-    b('FRA', 'hog', 'p3', 'New PM', '2025-09-10T00:00:00Z', 'Prime Minister of France'),
-    b('BRA', 'hos', 'p4', 'Lula', '2023-01-01T00:00:00Z', 'President of Brazil'),
-    b('BRA', 'hog', 'p4', 'Lula', '2023-01-01T00:00:00Z', 'President of Brazil'),
-    b('USA', 'hos', 'p5', 'Someone', '2025-01-20T00:00:00Z'),
-    b('DEU', 'hog', 'p6', 'Q12345', '2025-05-06T00:00:00Z'),
-    b('ITA', 'hog', 'p7', 'Office Holder', '2022-10-22T00:00:00Z', 'Prime Minister of Italy'),
-    b('ITA', 'hog', 'p8', 'Newer Direct Statement', '2026-01-01T00:00:00Z', undefined, 'direct'),
-    b('CAN', 'hos', 'p9', 'Charles III', '2022-09-08T00:00:00Z', 'monarch of Canada'),
+  const c = pickCandidates([
+    b('FRA', 'hog', 'Q1', 'Old PM', '2024-01-09T00:00:00Z', 'Prime Minister of France'),
+    b('FRA', 'hog', 'Q2', 'New PM', '2025-09-10T00:00:00Z', 'Prime Minister of France'),
+    b('ITA', 'hog', 'Q3', 'Office Holder', '2022-10-22T00:00:00Z', 'Prime Minister of Italy'),
+    b('ITA', 'hog', 'Q4', 'Newer Direct Statement', '2026-01-01T00:00:00Z', undefined, 'direct'),
+    b('USA', 'hos', 'Q5', 'Someone', '2025-01-20T00:00:00Z'),
+    b('DEU', 'hog', 'Q6', 'Q12345', '2025-05-06T00:00:00Z'),
   ]);
+  assert.deepEqual(c.map((x) => `${x.entity_id}:${x.person}`), ['france:Q2', 'italy:Q3']);
+  assert.equal(c[0].start, '2025-09-10');
+});
+
+test('Wikidata leaders gate: Factbook match or approval publishes; anything else waits for review', () => {
+  const fb = { france: 'president emmanuel macron (since 14 may 2017) sebastien lecornu (since 10 september 2025)', brazil: 'president luiz inacio lula da silva', guyana: 'president mohamed irfaan ali prime minister mark phillips', hungary: 'president tamas sulyok prime minister viktor orban' };
+  const c = (entity_id, role, person, name, office, start = '2020-01-01') => ({ entity_id, role, person, name, office, start, country: 'Q1', via: 'office' });
+  const { rows, review } = gate([
+    c('france', 'hos', 'Q1', 'Emmanuel Macron', 'President of the French Republic'),
+    c('france', 'hog', 'Q2', 'Sébastien Lecornu', 'Padre y esposo'),
+    c('brazil', 'hos', 'Q3', 'Lula', 'President of Brazil'), c('brazil', 'hog', 'Q3', 'Luiz Inácio Lula da Silva', 'President of Brazil'),
+    c('guyana', 'hog', 'Q4', 'Hugo Chávez', 'Prime Minister of Guyana'),
+    c('hungary', 'hog', 'Q5', 'Péter Magyar', 'Prime Minister of Hungary', '2026-05-09'),
+  ], [{ entity_id: 'hungary', role: 'hog', person: 'Q5' }], (id) => fb[id] ?? '');
   const fr = rows.get('france')[0];
-  assert.deepEqual(fr.value.items.map((i) => i.text), ['Emmanuel Macron, since 14 May 2017', 'New PM, since 10 September 2025']);
-  assert.equal(fr.value.items[0].label, 'President of France (head of state)');
+  assert.equal(fr.value.items[0].label, 'President of the French Republic (head of state)');
+  assert.equal(fr.value.items[1].label, 'Head of government (head of government)'); // vandalised office label dropped
   assert.equal(fr.license_id, 'cc0-community');
-  assert.equal(rows.get('brazil')[0].value.items.length, 1);
   assert.match(rows.get('brazil')[0].value.items[0].label, /head of state and government/);
-  assert.ok(!rows.has('united-states'));
-  assert.ok(!rows.has('germany'));
-  assert.equal(rows.get('italy')[0].value.items[0].text, 'Office Holder, since 22 October 2022');
-  assert.equal(rows.get('canada')[0].value.items[0].label, 'Monarch of Canada (head of state)');
+  assert.ok(!rows.has('guyana'));
+  assert.deepEqual(review.map((r) => r.name), ['Hugo Chávez']);
+  assert.equal(rows.get('hungary')[0].value.items[0].text, 'Péter Magyar, since 9 May 2026');
+  assert.match(rows.get('hungary')[0].note, /checked/);
 });
