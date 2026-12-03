@@ -60,11 +60,23 @@
     "path": "/media/cards/akrotiri-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Akrotiri on the Diplomatica Factbook: map",
+    "alt": "Akrotiri on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "akrotiri",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-akrotiri.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United Kingdom, flown in Akrotiri",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/gb.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -521,6 +533,32 @@
     "checked": "2026-12-03"
   },
   {
+    "entity_id": "arctic-ocean",
+    "kind": "card",
+    "path": "/media/cards/arctic-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Arctic Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "arctic-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-arctic-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Arctic Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
     "entity_id": "argentina",
     "kind": "card",
     "path": "/media/cards/argentina-country-facts.jpg",
@@ -674,11 +712,23 @@
     "path": "/media/cards/ashmore-and-cartier-islands-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Ashmore and Cartier Islands on the Diplomatica Factbook: map",
+    "alt": "Ashmore and Cartier Islands on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "ashmore-and-cartier-islands",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-ashmore-and-cartier-islands.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of Australia, flown in the Ashmore and Cartier Islands",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/au.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -688,6 +738,32 @@
     "width": 800,
     "height": 560,
     "alt": "Map of the Ashmore and Cartier Islands and its neighbors. A small world map shows where it is.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "card",
+    "path": "/media/cards/atlantic-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Atlantic Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-atlantic-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Atlantic Ocean highlighted.",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Natural Earth 5.1.2 (public domain)",
@@ -2502,11 +2578,23 @@
     "path": "/media/cards/clipperton-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Clipperton Island on the Diplomatica Factbook: map",
+    "alt": "Clipperton Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "clipperton-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-clipperton-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of France, flown in Clipperton Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/fr.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -2748,11 +2836,23 @@
     "path": "/media/cards/coral-sea-islands-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Coral Sea Islands on the Diplomatica Factbook: map",
+    "alt": "Coral Sea Islands on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "coral-sea-islands",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-coral-sea-islands.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of Australia, flown in the Coral Sea Islands",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/au.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -3235,11 +3335,23 @@
     "path": "/media/cards/dhekelia-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Dhekelia on the Diplomatica Factbook: map",
+    "alt": "Dhekelia on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "dhekelia",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-dhekelia.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United Kingdom, flown in Dhekelia",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/gb.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -3825,6 +3937,44 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "card",
+    "path": "/media/cards/european-union-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "European Union on the Diplomatica Factbook: map and flag",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-european-union.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the European Union",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/eu.svg",
+    "license_id": "mit",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "european-union",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-european-union.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "Map of the 27 member states of the European Union, with Brussels marked. A small world map shows where they are.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
   },
   {
     "entity_id": "falkland-islands",
@@ -5373,6 +5523,32 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "kind": "card",
+    "path": "/media/cards/indian-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Indian Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-indian-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Indian Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
   },
   {
     "entity_id": "indonesia",
@@ -7884,11 +8060,23 @@
     "path": "/media/cards/navassa-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Navassa Island on the Diplomatica Factbook: map",
+    "alt": "Navassa Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "navassa-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-navassa-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United States, flown in Navassa Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/us.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -8605,6 +8793,32 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "kind": "card",
+    "path": "/media/cards/pacific-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Pacific Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-pacific-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Pacific Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
   },
   {
     "entity_id": "pakistan",
@@ -10701,6 +10915,32 @@
     "retrieved": "2026-12-03"
   },
   {
+    "entity_id": "southern-ocean",
+    "kind": "card",
+    "path": "/media/cards/southern-ocean-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Southern Ocean on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "southern-ocean",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-southern-ocean.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "World map with Southern Ocean highlighted.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
     "entity_id": "spain",
     "kind": "card",
     "path": "/media/cards/spain-country-facts.jpg",
@@ -12593,11 +12833,23 @@
     "path": "/media/cards/wake-island-country-facts.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Wake Island on the Diplomatica Factbook: map",
+    "alt": "Wake Island on the Diplomatica Factbook: map and flag",
     "creator": "Diplomatica",
     "source_url": "https://www.naturalearthdata.com/",
     "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
     "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "wake-island",
+    "kind": "flag",
+    "path": "/media/flags/flag-of-wake-island.svg",
+    "width": 640,
+    "height": 480,
+    "alt": "Flag of the United States, flown in Wake Island",
+    "creator": "flag-icons contributors",
+    "source_url": "https://github.com/lipis/flag-icons/blob/v7.5.0/flags/4x3/us.svg",
+    "license_id": "mit",
     "retrieved": "2026-12-03"
   },
   {
@@ -12743,6 +12995,32 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "retrieved": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "entity_id": "world",
+    "kind": "card",
+    "path": "/media/cards/world-country-facts.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "World on the Diplomatica Factbook: map",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Diplomatica locator map (Natural Earth) and flag-icons (MIT)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "entity_id": "world",
+    "kind": "locator_map",
+    "path": "/media/maps/map-of-world.svg",
+    "width": 800,
+    "height": 560,
+    "alt": "Map of the world.",
+    "creator": "Diplomatica",
+    "source_url": "https://www.naturalearthdata.com/",
+    "based_on": "Natural Earth 5.1.2 (public domain)",
+    "license_id": "cc-by-4.0",
+    "retrieved": "2026-12-03"
   },
   {
     "entity_id": "yemen",
