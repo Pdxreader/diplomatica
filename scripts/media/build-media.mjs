@@ -221,7 +221,7 @@ async function main() {
 
   const manifestFile = path.join(ROOT, 'data/media.json');
   const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
-  const keep = manifest.filter((m) => !ids.includes(m.entity_id));
+  const keep = manifest.filter((m) => !ids.includes(m.entity_id) || !['flag', 'locator_map'].includes(m.kind));
   const today = new Date().toISOString().slice(0, 10);
 
   for (const id of ids) {

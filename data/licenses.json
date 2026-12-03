@@ -51,5 +51,69 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. MIT License.",
     "note": "Used for flag artwork from the flag-icons project. Reuse is allowed, including commercially, if the copyright and license notice are kept."
+  },
+  {
+    "id": "public-domain",
+    "name": "Public domain (as marked on Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags/Public_domain",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Public domain (as marked on Wikimedia Commons).",
+    "note": "Used for photos whose Commons page marks them public domain. The reason (age, government work, release by the author) is on each file page."
+  },
+  {
+    "id": "cc-by-2.0",
+    "name": "Creative Commons Attribution 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution 2.0.",
+    "note": "Used for photos from Wikimedia Commons. Each photo shows its author and license."
+  },
+  {
+    "id": "cc-by-2.5",
+    "name": "Creative Commons Attribution 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution 2.5.",
+    "note": "Used for photos from Wikimedia Commons. Each photo shows its author and license."
+  },
+  {
+    "id": "cc-by-3.0",
+    "name": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution 3.0.",
+    "note": "Used for photos from Wikimedia Commons. Each photo shows its author and license."
+  },
+  {
+    "id": "cc-by-sa-2.0",
+    "name": "Creative Commons Attribution-ShareAlike 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 2.0.",
+    "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
+  },
+  {
+    "id": "cc-by-sa-2.5",
+    "name": "Creative Commons Attribution-ShareAlike 2.5",
+    "url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 2.5.",
+    "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
+  },
+  {
+    "id": "cc-by-sa-3.0",
+    "name": "Creative Commons Attribution-ShareAlike 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 3.0.",
+    "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
+  },
+  {
+    "id": "cc-by-sa-4.0",
+    "name": "Creative Commons Attribution-ShareAlike 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label}. {publisher}, via Diplomatica Factbook. Creative Commons Attribution-ShareAlike 4.0.",
+    "note": "Used for photos from Wikimedia Commons. Commercial use is allowed; a changed copy of the photo itself must keep the same license. This does not extend to the facts on the page."
   }
 ]
