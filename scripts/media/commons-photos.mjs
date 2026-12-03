@@ -142,6 +142,7 @@ async function publish() {
   const big = await imageInfo(titles, 960);
   const small = await imageInfo(titles, 500);
   const keepFiles = new Set();
+  const published = readJson(path.join(DIR, 'published.json'), {});
   for (const [id, a] of Object.entries(approved)) {
     const i = big.get(a.file), s = small.get(a.file);
     if (!byId.has(id) || !i || !s) { console.warn(`photo: skipped ${id} (${a.file})`); continue; }
@@ -151,14 +152,20 @@ async function publish() {
     const creator = a.creator ?? m.artist ?? m.credit;
     // CC BY and CC BY-SA need a named author; set "creator" in approved.json if Commons lacks one.
     if (!creator && lic.startsWith('cc-by')) { console.warn(`photo: ${id} has no author to credit; not published`); continue; }
+    // Descriptive file names for image search: <country>-<caption>.webp. The Action
+    // downloads JPEGs; scripts/media/optimize-photos.py turns them into WebP.
+    const base = `${id}-${slug(a.caption ?? '')}`.replace(/-+$/, '');
+    const unchanged = a.file === published[id];
+    let ext = 'webp';
     for (const [suffix, info] of [['', i], ['-500', s]]) {
-      const name = `${id}${suffix}.jpg`;
-      keepFiles.add(name);
-      const file = path.join(OUT, name);
-      if (!fs.existsSync(file) || a.file !== readJson(path.join(DIR, 'published.json'), {})[id]) await download(info.thumburl, file);
+      const webp = `${base}${suffix}.webp`, jpg = `${base}${suffix}.jpg`;
+      if (unchanged && fs.existsSync(path.join(OUT, webp))) { keepFiles.add(webp); continue; }
+      await download(info.thumburl, path.join(OUT, jpg));
+      keepFiles.add(jpg);
+      ext = 'jpg';
     }
     manifest.push({
-      entity_id: id, kind: 'photo', path: `/media/photos/${id}.jpg`, path_small: `/media/photos/${id}-500.jpg`,
+      entity_id: id, kind: 'photo', path: `/media/photos/${base}.${ext}`, path_small: `/media/photos/${base}-500.${ext}`,
       width: i.thumbwidth, height: i.thumbheight, alt: a.alt, caption: a.caption,
       creator: creator ?? 'Unknown author', source_url: i.descriptionurl,
       license_id: lic, license_name: m.license_name, license_url: m.license_url,

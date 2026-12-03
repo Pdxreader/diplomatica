@@ -29,17 +29,28 @@ const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
 const media = getMedia(e.id);
+const CREDIT = { flag: 'flag-icons (MIT)', locator_map: 'Diplomatica, from Natural Earth', card: 'Diplomatica, from Natural Earth and flag-icons' };
 const imageObject = (m) => ({
   '@type': 'ImageObject',
+  '@id': `${SITE}${m.path}`,
   contentUrl: `${SITE}${m.path}`,
+  url: `${SITE}${m.path}`,
+  ...(m.path_small ? { thumbnailUrl: `${SITE}${m.path_small}` } : {}),
+  encodingFormat: m.path.endsWith('.svg') ? 'image/svg+xml' : m.path.endsWith('.webp') ? 'image/webp' : 'image/jpeg',
   width: m.width, height: m.height,
-  caption: m.alt,
-  creator: { '@type': 'Organization', name: m.creator },
-  creditText: m.kind === 'flag' ? 'flag-icons (MIT)' : m.kind === 'photo' ? `${m.creator}, ${m.license_name}, via Wikimedia Commons` : 'Diplomatica, from Natural Earth',
+  name: m.kind === 'photo' ? m.caption : m.alt,
+  caption: m.kind === 'photo' ? `${m.caption}, ${e.name}` : m.alt,
+  description: m.alt,
+  contentLocation: { '@id': `${url}#entity` },
+  ...(m.kind === 'photo' ? { representativeOfPage: true } : {}),
+  creator: { '@type': m.kind === 'photo' ? 'Person' : 'Organization', name: m.creator },
+  creditText: m.kind === 'photo' ? `${m.creator}, ${m.license_name}, via Wikimedia Commons` : CREDIT[m.kind],
   copyrightNotice: m.kind === 'flag' ? 'flag-icons contributors' : m.kind === 'photo' ? m.creator : 'Diplomatica',
   license: m.license_url ?? licenses.get(m.license_id)?.url,
   acquireLicensePage: m.kind === 'photo' ? m.source_url : `${SITE}/sources/#images`,
 });
+const shareImage = media.card ? { path: media.card.path, width: media.card.width, height: media.card.height, alt: media.card.alt } : undefined;
+const primaryImage = media.photo ?? media.locator_map ?? media.card;
 
 // Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -205,13 +216,14 @@ const jsonld = {
       about: { '@id': `${url}#entity` },
       mainEntity: { '@id': `${url}#dataset` },
       ...(updated ? { dateModified: updated } : {}),
+      ...(primaryImage ? { primaryImageOfPage: { '@id': `${SITE}${primaryImage.path}` } } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
   ],
 };
 ---
-<Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`}>
+<Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
   {updated && <meta slot="head" property="article:modified_time" content={updated} />}
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / {e.name}</nav>
