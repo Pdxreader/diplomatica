@@ -35,10 +35,10 @@ const imageObject = (m) => ({
   width: m.width, height: m.height,
   caption: m.alt,
   creator: { '@type': 'Organization', name: m.creator },
-  creditText: m.kind === 'flag' ? 'flag-icons (MIT)' : 'Diplomatica, from Natural Earth',
-  copyrightNotice: m.kind === 'flag' ? 'flag-icons contributors' : 'Diplomatica',
-  license: licenses.get(m.license_id)?.url,
-  acquireLicensePage: `${SITE}/sources/#images`,
+  creditText: m.kind === 'flag' ? 'flag-icons (MIT)' : m.kind === 'photo' ? `${m.creator}, ${m.license_name}, via Wikimedia Commons` : 'Diplomatica, from Natural Earth',
+  copyrightNotice: m.kind === 'flag' ? 'flag-icons contributors' : m.kind === 'photo' ? m.creator : 'Diplomatica',
+  license: m.license_url ?? licenses.get(m.license_id)?.url,
+  acquireLicensePage: m.kind === 'photo' ? m.source_url : `${SITE}/sources/#images`,
 });
 
 // Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
@@ -274,6 +274,16 @@ const jsonld = {
         </figcaption>
       </figure>
       <div class="where-text">
+        {media.photo && (
+          <figure class="photo">
+            <img src={media.photo.path} srcset={`${media.photo.path_small} 640w, ${media.photo.path} 1280w`} sizes="(max-width: 760px) 100vw, 440px"
+              width={media.photo.width} height={media.photo.height} alt={media.photo.alt} loading="lazy" decoding="async" />
+            <figcaption>
+              {media.photo.caption}. Photo: <a href={media.photo.source_url}>{media.photo.creator}</a>,
+              {' '}{media.photo.license_url ? <a href={media.photo.license_url}>{media.photo.license_name}</a> : media.photo.license_name}, via Wikimedia Commons
+            </figcaption>
+          </figure>
+        )}
         <h2 id="where">Where {the} is</h2>
         {whereRows.map(({ label, obs }) => (
           <p><span class="where-label">{label}</span> {firstText(obs.value).replace(/^./, (c) => c.toUpperCase())}. <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></p>

@@ -130,6 +130,9 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .where-label { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 @media (max-width: 760px) { .where { grid-template-columns: 1fr; } }
 .locator { margin: 0; }
+.photo { margin: 0 0 18px; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--surface-2); }
+.photo figcaption { font-size: .8rem; color: var(--ink-3); margin-top: 6px; }
 .locator img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); }
 .locator figcaption { font-size: .8rem; color: var(--ink-3); margin-top: 6px; }
 @media (max-width: 480px) { .country-head .flag-img { width: 56px; } }
