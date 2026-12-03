@@ -5,6 +5,8 @@ import { ORG, WEBSITE, GA_ID } from '../lib/seo.js';
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
   jsonld, nav = '', noindex = false, ogType = 'website', markdown,
+  // Share image: a path under public/, with its size and alt text.
+  image = { path: '/og.png', width: 1200, height: 630, alt: 'Diplomatica Factbook: every country, in plain facts you can cite' },
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title ? `${title} | Diplomatica` : 'Diplomatica Factbook: country facts you can cite';
@@ -14,7 +16,7 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [ORG, WEBSITE, ...pageNodes.map(({ '@context': _, ...n }) => n)],
 };
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(image.path, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -36,13 +38,15 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta property="og:site_name" content="Diplomatica Factbook" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Diplomatica Factbook: every country, in plain facts you can cite" />
+    <meta property="og:image:type" content={image.path.endsWith('.png') ? 'image/png' : 'image/jpeg'} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={image.alt} />
     <meta name="theme-color" content="#0e5a63" />
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />

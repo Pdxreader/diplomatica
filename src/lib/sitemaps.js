@@ -1,12 +1,16 @@
 // The site's URL list, grouped for the sitemap index and IndexNow.
-import { getEntities, publicFields } from './data.js';
+import { getEntities, publicFields, getMedia } from './data.js';
+
+// Images listed for each country page in the image sitemap: photo, map, flag.
+const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
+const imagesOf = (id) => { const m = getMedia(id); return IMAGE_KINDS.filter((k) => m[k]).map((k) => m[k].path); };
 
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8],
     ['/compare/', 0.5], ['/sources/', 0.5], ['/about/', 0.4],
   ],
-  countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7]),
+  countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, imagesOf(e.id)]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
   fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
 };

@@ -9,8 +9,8 @@ export function getStaticPaths() {
 export function GET({ params }) {
   const urls = SITEMAPS[params.kind]();
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(([p, pr, images = []]) => `  <url><loc>${SITE}${p}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${pr.toFixed(1)}</priority>${images.map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
