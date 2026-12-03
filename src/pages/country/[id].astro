@@ -9,7 +9,7 @@
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import {
-  getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, getAliasMap,
+  getEntities, getEntity, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
 } from '../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl } from '../../lib/seo.js';
@@ -28,6 +28,18 @@ const sources = getSources();
 const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
+const media = getMedia(e.id);
+const imageObject = (m) => ({
+  '@type': 'ImageObject',
+  contentUrl: `${SITE}${m.path}`,
+  width: m.width, height: m.height,
+  caption: m.alt,
+  creator: { '@type': 'Organization', name: m.creator },
+  creditText: m.kind === 'flag' ? 'flag-icons (MIT)' : 'Diplomatica, from Natural Earth',
+  copyrightNotice: m.kind === 'flag' ? 'flag-icons contributors' : 'Diplomatica',
+  license: licenses.get(m.license_id)?.url,
+  acquireLicensePage: `${SITE}/sources/#images`,
+});
 
 // Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -62,6 +74,10 @@ const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
 
 // Numbered references, in the order facts appear on the page.
 const { refs, of: refOf } = references(shown);
+// Short geography notes beside the locator map; each keeps its numbered reference.
+const whereRows = [['Location', 'geography.location'], ['Size', 'geography.area_comparative'], ['Coastline', 'geography.coastline']]
+  .map(([label, key]) => ({ label, obs: values.get(key) }))
+  .filter((r) => r.obs && firstText(r.obs.value) && refOf(r.obs));
 const shortSource = (obs) => (obs.source_id === FACTBOOK ? 'CIA World Factbook' : sources.get(obs.source_id)?.short_name ?? sources.get(obs.source_id)?.publisher ?? obs.source_id);
 
 const facts = KEY_FACTS.map((k) => {
@@ -177,6 +193,7 @@ const jsonld = {
       description: summary || firstSentence,
       ...(e.capital && sovereign ? { containsPlace: { '@type': 'City', name: e.capital } } : {}),
       ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
+      ...(Object.keys(media).length ? { image: Object.values(media).map(imageObject) } : {}),
     },
     {
       '@type': 'WebPage',
@@ -200,7 +217,9 @@ const jsonld = {
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / {e.name}</nav>
 
   <header class="country-head">
-    {flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
+    {media.flag
+      ? <img class="flag-img" src={media.flag.path} width="72" height="54" alt={`Flag of ${the}`} />
+      : flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
     <div class="country-title">
       <h1>{e.name}</h1>
       <p class="codes">
@@ -242,6 +261,25 @@ const jsonld = {
           </div>
         ))}
       </dl>
+    </section>
+  )}
+
+  {media.locator_map && (
+    <section class="where" aria-labelledby="where">
+      <figure class="locator">
+        <img src={media.locator_map.path} width={media.locator_map.width} height={media.locator_map.height} alt={media.locator_map.alt} loading="lazy" decoding="async" />
+        <figcaption>
+          Map: Diplomatica, drawn from <a href={media.locator_map.source_url}>Natural Earth</a> (public domain) · <a href="/sources/#images">CC BY 4.0</a>
+          {media.flag && <> · Flag: <a href={media.flag.source_url}>flag-icons</a> (MIT)</>}
+        </figcaption>
+      </figure>
+      <div class="where-text">
+        <h2 id="where">Where {the} is</h2>
+        {whereRows.map(({ label, obs }) => (
+          <p><span class="where-label">{label}</span> {firstText(obs.value).replace(/^./, (c) => c.toUpperCase())}. <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></p>
+        ))}
+        <p><a href="#geography">All geography facts</a></p>
+      </div>
     </section>
   )}
 
