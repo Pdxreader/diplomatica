@@ -78,6 +78,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "aruba": {
+    "file": "File:Arikok NP.jpg",
+    "caption": "Cacti and dry hills in Arikok National Park",
+    "alt": "Columnar cacti and dry scrub on low hills in Arikok National Park, Aruba",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "australia": {
     "file": "File:Canberra from Mt Ainslie (5642431515).jpg",
     "caption": "Canberra from Mount Ainslie",
@@ -106,6 +113,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "bangladesh": {
+    "file": "File:Boat in the middle of a jungle.jpg",
+    "caption": "Rivers winding through the Sundarbans mangrove forest",
+    "alt": "Aerial view of a boat on a river winding through dense mangrove forest in the Sundarbans, Bangladesh",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "barbados": {
     "file": "File:Barbados (50).jpg",
     "caption": "Crane Beach",
@@ -133,6 +147,13 @@
     "alt": "National Assembly building, Belmopan, Belize",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "benin": {
+    "file": "File:Abomey 2006 1.jpg",
+    "caption": "The Royal Palaces of Abomey, a World Heritage site",
+    "alt": "Red earth courtyard and palace buildings of the Royal Palaces of Abomey, Benin",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "bermuda": {
     "file": "File:Front Street, Hamilton, Bermuda.jpg",
@@ -246,6 +267,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "canada": {
+    "file": "File:Western Brook Pond Newfoundland Canada DSC 6405.jpg",
+    "caption": "Western Brook Pond in Gros Morne National Park, Newfoundland",
+    "alt": "Western Brook Pond between steep cliffs in Gros Morne National Park, Newfoundland, Canada",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "cayman-islands": {
     "file": "File:George Town, Cayman Islands - panoramio (1).jpg",
     "caption": "George Town, Grand Cayman",
@@ -351,6 +379,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "cyprus": {
+    "file": "File:Khirokitia2.jpg",
+    "caption": "Reconstructed round houses at the Neolithic site of Khirokitia",
+    "alt": "Reconstructed circular stone houses at Khirokitia, a Neolithic World Heritage site in Cyprus",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "czechia": {
     "file": "File:Petřín Tower View IMG 3020.JPG",
     "caption": "Prague from Petřín",
@@ -358,12 +393,26 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "democratic-republic-of-the-congo": {
+    "file": "File:Kahuzi-Biega National Park (39423247252).jpg",
+    "caption": "A waterfall in Kahuzi-Biéga National Park",
+    "alt": "Aerial view of a waterfall in the rainforest of Kahuzi-Biéga National Park, Democratic Republic of the Congo",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "denmark": {
     "file": "File:Copenhagen - view from Christiansborg castle.jpg",
     "caption": "Copenhagen from Christiansborg Palace",
     "alt": "Copenhagen from Christiansborg Palace, Denmark",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "djibouti": {
+    "file": "File:Goda Mountains - National Park of Forêt du Day.jpg",
+    "caption": "The Goda Mountains in Day Forest National Park",
+    "alt": "Forested valley in the Goda Mountains, Day Forest National Park, Djibouti",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "dominica": {
     "file": "File:RoseauWide..jpg",
@@ -401,6 +450,13 @@
     "by": "Claude (first pass from preview; awaiting Jed)",
     "creator": "Mario Roberto Durán Ortiz"
   },
+  "equatorial-guinea": {
+    "file": "File:Pico Basilé.jpg",
+    "caption": "Pico Basilé on Bioko island",
+    "alt": "Pico Basilé volcano rising above forest on Bioko island, Equatorial Guinea",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "eritrea": {
     "file": "File:Fiat tagliero, 09.JPG",
     "caption": "Fiat Tagliero building, Asmara",
@@ -429,12 +485,33 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "european-union": {
+    "file": "File:Brussels view from Mont des Arts, Brussels, Belgium (cropped).jpg",
+    "caption": "Brussels, home to most EU institutions, seen from the Mont des Arts",
+    "alt": "Brussels city centre with the town hall spire, seen from the Mont des Arts, Belgium",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "falkland-islands": {
+    "file": "File:Falkland-Islands-Terra-2011-01-23-250m.jpg",
+    "caption": "The Falkland Islands from orbit",
+    "alt": "Satellite view of the Falkland Islands in the South Atlantic Ocean",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "faroe-islands": {
     "file": "File:Tinganes 57.jpg",
     "caption": "Tinganes, Tórshavn",
     "alt": "Tinganes, Tórshavn, Faroe Islands",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "fiji": {
+    "file": "File:View from Mount Batilamu, Koroyanitu National Heritage Park, Viti Levu, Fiji - August 2016.jpg",
+    "caption": "View from Mount Batilamu in Koroyanitu National Heritage Park",
+    "alt": "Green ridges and valleys seen from Mount Batilamu on Viti Levu, Fiji",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "finland": {
     "file": "File:Helsinki Lutheran Cathedral (panoraamanäköala)-2 (säätö).jpg",
@@ -464,6 +541,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "gabon": {
+    "file": "File:Gabon Loango National Park Elephant with offspring.jpeg",
+    "caption": "Elephants in Loango National Park",
+    "alt": "An African forest elephant and its calf on grassland in Loango National Park, Gabon",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "georgia": {
     "file": "File:View of Tbilisi from Tabori Church 2023-10-08-2.jpg",
     "caption": "Tbilisi from Tabori Church",
@@ -477,6 +561,20 @@
     "alt": "Berlin from the air, Germany",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "ghana": {
+    "file": "File:Cape Coast Castle, Cape Coast, Ghana.JPG",
+    "caption": "Cape Coast Castle on the Atlantic coast",
+    "alt": "Whitewashed walls and cannons of Cape Coast Castle facing the Atlantic Ocean, Ghana",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "gibraltar": {
+    "file": "File:Gibraltar aerial view looking northwest.jpg",
+    "caption": "Gibraltar and the Rock from the air",
+    "alt": "Aerial view of the Rock of Gibraltar, the town and harbour, looking north-west",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "greece": {
     "file": "File:The Acropolis and Mount Hymettus from Philopappos Hill on July 18, 2019.jpg",
@@ -598,6 +696,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "indonesia": {
+    "file": "File:Borobudur-Nothwest-view.jpg",
+    "caption": "Borobudur temple in Central Java",
+    "alt": "The stepped stone Buddhist temple of Borobudur on a green lawn, Central Java, Indonesia",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "iran": {
     "file": "File:North of tehran.jpg",
     "caption": "Northern Tehran and the Alborz mountains",
@@ -626,12 +731,33 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "israel": {
+    "file": "File:Aerial view of Acre 1.jpg",
+    "caption": "The old city of Acre on Haifa Bay",
+    "alt": "Aerial view of the walled old city of Acre on the Mediterranean coast, Israel",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "italy": {
     "file": "File:Rome Skyline (8012016319).jpg",
     "caption": "Rome rooftops",
     "alt": "Rome rooftops, Italy",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "jamaica": {
+    "file": "File:Blue Mountains, Jamaica.jpg",
+    "caption": "The Blue Mountains",
+    "alt": "Misty forested slopes of the Blue Mountains with a bare tree in the foreground, Jamaica",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "jan-mayen": {
+    "file": "File:Beerenberg JanMayen.JPG",
+    "caption": "Beerenberg volcano on Jan Mayen",
+    "alt": "Snow-capped Beerenberg volcano across the sea on Jan Mayen",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "japan": {
     "file": "File:Skyscrapers of Shinjuku 2009 January (revised).jpg",
@@ -675,6 +801,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)",
     "creator": "Government of Kiribati"
+  },
+  "kosovo": {
+    "file": "File:Parku Kombëtar Bjeshkët Nemuna, Liqeni i madh ne Liqenat, Rugove.jpg",
+    "caption": "A lake in Bjeshkët e Nemuna National Park, Rugova",
+    "alt": "Green mountain lake with pine forest and peaks in Bjeshkët e Nemuna National Park, Kosovo",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "kyrgyzstan": {
     "file": "File:Kichi Ak Suu Sanctuary, Issyk Kul Region, Kyrgyzstan 001.jpg",
@@ -796,6 +929,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "marshall-islands": {
+    "file": "File:Majuro main road.jpg",
+    "caption": "The main road through Majuro",
+    "alt": "The main road in Majuro lined with low buildings and palm trees, Marshall Islands",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "mauritania": {
     "file": "File:15-Nouakchott-eH-R0058185.jpg",
     "caption": "Central Nouakchott from the air",
@@ -880,6 +1020,20 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "nauru": {
+    "file": "File:Coral reef on Nauru.jpg",
+    "caption": "Coral pinnacles on the shore of Nauru",
+    "alt": "Limestone coral pinnacles on the reef flat along the coast of Nauru",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "navassa-island": {
+    "file": "File:Navassa ISS014.jpg",
+    "caption": "Navassa Island from the International Space Station",
+    "alt": "Astronaut photo of Navassa Island, a small triangular island in the Caribbean Sea",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "nepal": {
     "file": "File:Kathmandu Avion 01.JPG",
     "caption": "Kathmandu from the air",
@@ -900,6 +1054,13 @@
     "alt": "New Zealand's relief from NASA radar data",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "nicaragua": {
+    "file": "File:Nicaragua 2017-03-13 (32976253324).jpg",
+    "caption": "León Cathedral, a World Heritage site",
+    "alt": "The white facade of León Cathedral under a blue sky, Nicaragua",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "niger": {
     "file": "File:Niamey from grand mosque theatre 2006.jpg",
@@ -943,6 +1104,14 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "norway": {
+    "file": "File:Village in Norway.jpg",
+    "caption": "Bakka village on the Nærøyfjord",
+    "alt": "Small village of Bakka reflected in the still water of the Nærøyfjord below steep green slopes, Norway",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)",
+    "creator": "Yorian"
+  },
   "oman": {
     "file": "File:Nakhal Fort Sultanate of Oman 001.jpg",
     "caption": "Nakhal Fort and the Hajar Mountains",
@@ -957,12 +1126,26 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "palau": {
+    "file": "File:Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+    "caption": "The Rock Islands of the Southern Lagoon",
+    "alt": "Aerial view of small forested Rock Islands in turquoise water, Palau",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "panama": {
     "file": "File:Panama City Skyline 1.jpg",
     "caption": "Panama City skyline",
     "alt": "Panama City skyline",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "paraguay": {
+    "file": "File:J37 730 Jesús de Tavarangüe, colegio.jpg",
+    "caption": "Ruins of the Jesuit mission of Jesús de Tavarangüé",
+    "alt": "Red sandstone ruins of the Jesuit mission of Jesús de Tavarangüé, Paraguay",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "peru": {
     "file": "File:Plaza Mayor de Lima-1.jpg",
@@ -991,6 +1174,13 @@
     "alt": "Castle Square, Warsaw, Poland",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "portugal": {
+    "file": "File:Douro (do Museu do Côa) 2 (4928227584) (3).jpg",
+    "caption": "The Douro valley wine region",
+    "alt": "Terraced vineyards along the Douro river, Portugal",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "qatar": {
     "file": "File:Skyline of Doha West Bay.jpg",
@@ -1063,6 +1253,13 @@
     "by": "Claude (first pass from preview; awaiting Jed)",
     "creator": "Darwinek"
   },
+  "saint-pierre-and-miquelon": {
+    "file": "File:Saint-PierreEtMiquelonFromTheISS.jpg",
+    "caption": "Saint Pierre and Miquelon from the International Space Station",
+    "alt": "Astronaut photo of the snow-covered islands of Saint Pierre and Miquelon off Newfoundland",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "saint-vincent-and-the-grenadines": {
     "file": "File:St. Vincent, Karibik - Kingstown City - panoramio.jpg",
     "caption": "Kingstown, St. Vincent",
@@ -1104,6 +1301,20 @@
     "alt": "Pointe des Almadies, Dakar, Africa's westernmost point, Senegal",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "serbia": {
+    "file": "File:Studenica monastery (Manastir Studenica) - by Pudelek.jpg",
+    "caption": "Studenica monastery, a World Heritage site",
+    "alt": "White marble church of Studenica monastery surrounded by lawns and trees, Serbia",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "seychelles": {
+    "file": "File:Baie Ternay, Mahe, Seychelles - 17358250958.jpg",
+    "caption": "The beach at Baie Ternay Marine National Park on Mahé",
+    "alt": "White sand beach and clear water at Baie Ternay on Mahé, Seychelles",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "sierra-leone": {
     "file": "File:Freetown-aerialview.jpg",
@@ -1161,6 +1372,13 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "south-sudan": {
+    "file": "File:Juba City.jpg",
+    "caption": "Juba, the capital",
+    "alt": "Panorama of Juba with low-rise buildings and hills behind, South Sudan",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "spain": {
     "file": "File:Madrid (38624991251).jpg",
     "caption": "Madrid rooftops",
@@ -1189,6 +1407,27 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "svalbard": {
+    "file": "File:Svalbard (MODIS).jpg",
+    "caption": "The Svalbard archipelago from orbit",
+    "alt": "Satellite view of the snow and glacier-covered islands of Svalbard in the Arctic Ocean",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "sweden": {
+    "file": "File:Drottningholm Palace (by Pudelek) 3.jpg",
+    "caption": "Drottningholm Palace near Stockholm",
+    "alt": "Drottningholm Palace and its formal garden, Sweden",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "switzerland": {
+    "file": "File:Lavaux Switzerland.jpg",
+    "caption": "Vineyard terraces of Lavaux above Lake Geneva",
+    "alt": "Terraced vineyards and villages of Lavaux sloping down to Lake Geneva, Switzerland",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "syria": {
     "file": "File:Damascus, Syria, Panoramic view of Damascus.jpg",
     "caption": "Damascus",
@@ -1209,6 +1448,13 @@
     "alt": "Dushanbe, Tajikistan",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "tanzania": {
+    "file": "File:Lake Manyara Wildlife.jpg",
+    "caption": "Zebras and wildebeest in Lake Manyara National Park",
+    "alt": "Zebras and wildebeest grazing among dead trees in Lake Manyara National Park, Tanzania",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   },
   "thailand": {
     "file": "File:Temple of the Emerald of buddha or Wat Phra Kaew (cropped).jpg",
@@ -1343,6 +1589,20 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "uzbekistan": {
+    "file": "File:Registan square Samarkand.jpg",
+    "caption": "The Registan in Samarkand",
+    "alt": "The three madrasas of the Registan square in Samarkand at sunrise, Uzbekistan",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "vanuatu": {
+    "file": "File:Port Vila aerial.jpg",
+    "caption": "Port Vila and its harbour from the air",
+    "alt": "Aerial view of Port Vila, its harbour and nearby islands, Vanuatu",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "venezuela": {
     "file": "File:Embalse la Vueltosa 2022.jpg",
     "caption": "La Honda Reservoir, Táchira",
@@ -1365,6 +1625,20 @@
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
   },
+  "wake-island": {
+    "file": "File:Aerial view of Wake Island in July 2014.JPG",
+    "caption": "Wake Island from the air",
+    "alt": "Aerial view of the V-shaped atoll of Wake Island and its lagoon in the Pacific Ocean",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
+  "west-bank": {
+    "file": "File:Ramallah 2024.jpg",
+    "caption": "Ramallah",
+    "alt": "Hillside apartment buildings in Ramallah, West Bank",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
+  },
   "western-sahara": {
     "file": "File:Atlantic Ocean in Western Sahara.jpg",
     "caption": "Atlantic coast near Boujdour",
@@ -1385,5 +1659,12 @@
     "alt": "Downtown Lusaka, Zambia",
     "checked": "2026-12-03",
     "by": "Claude (first pass from preview; awaiting Jed)"
+  },
+  "zimbabwe": {
+    "file": "File:Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg",
+    "caption": "Victoria Falls on the Zambezi river",
+    "alt": "Aerial view of Victoria Falls with its spray cloud, on the Zambezi river between Zimbabwe and Zambia",
+    "checked": "2026-12-03",
+    "by": "Claude (second pass from preview; awaiting Jed)"
   }
 }
