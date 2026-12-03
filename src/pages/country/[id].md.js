@@ -1,7 +1,7 @@
 // Each country as Markdown, for AI agents and LLM tools that prefer text to HTML.
 // Same structure as the HTML page: summary, latest figures, questions and answers, rankings, every
 // field by category (lists as lists, prose as paragraphs), then numbered sources.
-import { getEntities, getEntity, getField, getSources, currentValues, formatNum, pageUrl, references, nameIn, CATEGORIES, KIND_LABEL, SITE } from '../../lib/data.js';
+import { getEntities, getEntity, getField, getSources, currentValues, formatNum, pageUrl, references, nameIn, CATEGORIES, KIND_LABEL, SITE, getMedia, getLicenses } from '../../lib/data.js';
 import { quickAnswers, TOPICS } from '../../lib/answers.js';
 import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
 import { valueBlocks } from '../../lib/display.js';
@@ -98,6 +98,16 @@ export function GET({ params }) {
     out.push('## Related places', '');
     if (borders.length) out.push(`Bordering: ${borders.map((x) => `[${x.name}](${SITE}/country/${x.id}.md)`).join(', ')}`, '');
     if (near.length) out.push(`Nearby: ${near.map((x) => `[${x.name}](${SITE}/country/${x.id}.md)`).join(', ')}`, '');
+  }
+  const media = getMedia(e.id);
+  const imgs = ['photo', 'locator_map', 'flag'].filter((k) => media[k]).map((k) => media[k]);
+  if (imgs.length) {
+    out.push('## Images', '');
+    for (const m of imgs) {
+      const lic = m.license_name ?? getLicenses().get(m.license_id)?.name;
+      out.push(`- ![${m.alt}](${SITE}${m.path}) ${m.kind === 'photo' ? `${m.caption}. ` : ''}Credit: ${m.creator}${m.based_on ? `, from ${m.based_on}` : ''}. License: ${lic}. Source: ${m.source_url}`);
+    }
+    out.push('');
   }
   out.push('## Sources', '');
   for (const r of refs) {

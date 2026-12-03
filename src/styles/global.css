@@ -123,6 +123,19 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 /* Country layout */
 .country-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .country-head .flag-lg { font-size: 2.6rem; line-height: 1; }
+.country-head .flag-img { width: 72px; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.where { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 32px; align-items: start; margin: 28px 0 8px; }
+.where h2 { margin: 0 0 10px; }
+.where-text p { margin: 0 0 10px; color: var(--ink-2); }
+.where-label { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+@media (max-width: 760px) { .where { grid-template-columns: 1fr; } }
+.locator { margin: 0; }
+.photo { margin: 0 0 18px; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--surface-2); }
+.photo figcaption { font-size: .8rem; color: var(--ink-3); margin-top: 6px; }
+.locator img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); }
+.locator figcaption { font-size: .8rem; color: var(--ink-3); margin-top: 6px; }
+@media (max-width: 480px) { .country-head .flag-img { width: 56px; } }
 .codes { font-size: .9rem; color: var(--ink-3); }
 .codes code { color: var(--ink-2); }
 .country-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }

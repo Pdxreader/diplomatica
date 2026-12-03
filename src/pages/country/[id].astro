@@ -10,7 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import {
-  getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, getAliasMap,
+  getEntities, getEntity, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
 } from '../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
@@ -31,6 +31,29 @@ const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
 const possessiveName = e.name.endsWith('s') ? `${e.name}'` : `${e.name}'s`;
+const media = getMedia(e.id);
+const CREDIT = { flag: 'flag-icons (MIT)', locator_map: 'Diplomatica, from Natural Earth', card: 'Diplomatica, from Natural Earth and flag-icons' };
+const imageObject = (m) => ({
+  '@type': 'ImageObject',
+  '@id': `${SITE}${m.path}`,
+  contentUrl: `${SITE}${m.path}`,
+  url: `${SITE}${m.path}`,
+  ...(m.path_small ? { thumbnailUrl: `${SITE}${m.path_small}` } : {}),
+  encodingFormat: m.path.endsWith('.svg') ? 'image/svg+xml' : m.path.endsWith('.webp') ? 'image/webp' : 'image/jpeg',
+  width: m.width, height: m.height,
+  name: m.kind === 'photo' ? m.caption : m.alt,
+  caption: m.kind === 'photo' ? `${m.caption}, ${e.name}` : m.alt,
+  description: m.alt,
+  contentLocation: { '@id': `${url}#entity` },
+  ...(m.kind === 'photo' ? { representativeOfPage: true } : {}),
+  creator: { '@type': m.kind === 'photo' ? 'Person' : 'Organization', name: m.creator },
+  creditText: m.kind === 'photo' ? `${m.creator}, ${m.license_name}, via Wikimedia Commons` : CREDIT[m.kind],
+  copyrightNotice: m.kind === 'flag' ? 'flag-icons contributors' : m.kind === 'photo' ? m.creator : 'Diplomatica',
+  license: m.license_url ?? licenses.get(m.license_id)?.url,
+  acquireLicensePage: m.kind === 'photo' ? m.source_url : `${SITE}/sources/#images`,
+});
+const shareImage = media.card ? { path: media.card.path, width: media.card.width, height: media.card.height, alt: media.card.alt } : undefined;
+const primaryImage = media.photo ?? media.locator_map ?? media.card;
 
 // Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -65,6 +88,10 @@ const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
 
 // Numbered references, in the order facts appear on the page.
 const { refs, of: refOf } = references(shown);
+// Short geography notes beside the locator map; each keeps its numbered reference.
+const whereRows = [['Location', 'geography.location'], ['Size', 'geography.area_comparative'], ['Coastline', 'geography.coastline']]
+  .map(([label, key]) => ({ label, obs: values.get(key) }))
+  .filter((r) => r.obs && firstText(r.obs.value) && refOf(r.obs));
 const shortSource = (obs) => (obs.source_id === FACTBOOK ? 'CIA World Factbook' : sources.get(obs.source_id)?.short_name ?? sources.get(obs.source_id)?.publisher ?? obs.source_id);
 
 const facts = KEY_FACTS.map((k) => {
@@ -194,6 +221,7 @@ const jsonld = {
       description: summary || firstSentence,
       ...(e.capital && sovereign ? { containsPlace: { '@type': 'City', name: e.capital } } : {}),
       ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
+      ...(Object.keys(media).length ? { image: Object.values(media).map(imageObject) } : {}),
     },
     {
       '@type': 'WebPage',
@@ -206,19 +234,22 @@ const jsonld = {
       mainEntity: { '@id': `${url}#dataset` },
       ...(updated ? { dateModified: updated } : {}),
       ...(answers.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
+      ...(primaryImage ? { primaryImageOfPage: { '@id': `${SITE}${primaryImage.path}` } } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
   ],
 };
 ---
-<Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`}>
+<Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
   {updated && <meta slot="head" property="article:modified_time" content={updated} />}
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / {e.name}</nav>
 
   <header class="country-head">
-    {flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
+    {media.flag
+      ? <img class="flag-img" src={media.flag.path} width="72" height="54" alt={`Flag of ${the}`} />
+      : flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
     <div class="country-title">
       <h1>{e.name}</h1>
       <p class="codes">
@@ -260,6 +291,35 @@ const jsonld = {
           </div>
         ))}
       </dl>
+    </section>
+  )}
+
+  {media.locator_map && (
+    <section class="where" aria-labelledby="where">
+      <figure class="locator">
+        <img src={media.locator_map.path} width={media.locator_map.width} height={media.locator_map.height} alt={media.locator_map.alt} loading="lazy" decoding="async" />
+        <figcaption>
+          Map: Diplomatica, drawn from <a href={media.locator_map.source_url}>Natural Earth</a> (public domain) · <a href="/sources/#images">CC BY 4.0</a>
+          {media.flag && <> · Flag: <a href={media.flag.source_url}>flag-icons</a> (MIT)</>}
+        </figcaption>
+      </figure>
+      <div class="where-text">
+        {media.photo && (
+          <figure class="photo">
+            <img src={media.photo.path} srcset={`${media.photo.path_small} 500w, ${media.photo.path} 960w`} sizes="(max-width: 760px) 100vw, 440px"
+              width={media.photo.width} height={media.photo.height} alt={media.photo.alt} loading="lazy" decoding="async" />
+            <figcaption>
+              {media.photo.caption}. Photo: <a href={media.photo.source_url}>{media.photo.creator}</a>,
+              {' '}{media.photo.license_url ? <a href={media.photo.license_url}>{media.photo.license_name}</a> : media.photo.license_name}, via Wikimedia Commons
+            </figcaption>
+          </figure>
+        )}
+        <h2 id="where">Where {the} is</h2>
+        {whereRows.map(({ label, obs }) => (
+          <p><span class="where-label">{label}</span> {firstText(obs.value).replace(/^./, (c) => c.toUpperCase()).replace(/([^.])$/, '$1.')} <a class="ref" href={`#ref-${refOf(obs).n}`} aria-label={`Reference ${refOf(obs).n}`}>[{refOf(obs).n}]</a></p>
+        ))}
+        <p><a href="#geography">All geography facts</a></p>
+      </div>
     </section>
   )}
 
