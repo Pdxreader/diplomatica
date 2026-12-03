@@ -1,0 +1,24 @@
+name: Search Console sitemap
+# Resubmits the sitemap index to Google Search Console every day, and after each
+# deploy of main, so Google re-reads it promptly. Needs the GSC_SERVICE_ACCOUNT_JSON
+# secret (see docs/search-console.md); without it the job logs a note and passes.
+on:
+  schedule:
+    - cron: '17 11 * * *'   # daily, 11:17 UTC (3:17 AM Pacific)
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the Cloudflare Pages deploy
+        if: github.event_name == 'push'
+        run: sleep 300
+      - run: node scripts/search/gsc-submit-sitemap.mjs
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
