@@ -72,3 +72,34 @@ test('Wikidata leaders gate: Factbook match or approval publishes; anything else
   assert.equal(rows.get('hungary')[0].value.items[0].text, 'Péter Magyar, since 9 May 2026');
   assert.match(rows.get('hungary')[0].note, /checked/);
 });
+
+test('Leader corrections apply only while Wikidata still shows the person they replaced', async () => {
+  const { applyCorrections } = await import('../scripts/refresh/wikidata-leaders.mjs');
+  const cands = [{ entity_id: 'mexico', role: 'hog', person: 'Q1', name: 'Wrong Person', country: 'Q96' }];
+  const fix = { entity_id: 'mexico', role: 'hog', replaces: 'Q1', name: 'Claudia Sheinbaum', office: 'President of Mexico', start: '2024-10-01', evidence: 'https://example.org' };
+  assert.equal(applyCorrections(cands, [fix])[0].name, 'Claudia Sheinbaum');
+  // Wikidata has since been edited: the correction no longer applies and the role goes back to review.
+  assert.equal(applyCorrections([{ ...cands[0], person: 'Q2', name: 'Someone Else' }], [fix])[0].name, 'Someone Else');
+  const { rows } = gate(cands, [], () => ({}), [fix]);
+  const row = rows.get('mexico')[0];
+  assert.equal(row.license_id, 'facts-cited');
+  assert.equal(row.url, 'https://example.org');
+  assert.match(row.note, /checked against the linked page/);
+});
+
+test('UN WPP rows: quoted CSV, thousands to people, no year after last year, projections labelled', async () => {
+  const { parseCsv, rowsFor } = await import('../scripts/refresh/un-wpp.mjs');
+  const last = new Date().getUTCFullYear() - 1;
+  const csv = `ISO3_code,Location,Variant,Time,TPopulation1July,MedianAgePop,LEx\nTWN,"China, Taiwan Province of China",Medium,${last + 1},23000.1,46,81\nTWN,"China, Taiwan Province of China",Medium,${last},23112.793,45.5,80.9\nAIA,Anguilla,Medium,2023,15.8,38.2,77.1\nWLD,World,Medium,2023,8000000,30,73\n`;
+  const recs = parseCsv(csv);
+  assert.equal(recs[0].Location, 'China, Taiwan Province of China');
+  const rows = rowsFor(recs, 2024);
+  const tw = rows.get('taiwan');
+  const pop = tw.find((r) => r.field_key === 'people.population');
+  assert.equal(pop.value, 23112793);
+  assert.equal(pop.period, String(last));
+  assert.match(pop.note, /medium-variant figure/);
+  assert.equal(pop.license_id, 'cc-by-3.0-igo');
+  assert.ok(rows.get('anguilla').find((r) => r.field_key === 'people.median_age'));
+  assert.ok(!rows.has('world'));
+});

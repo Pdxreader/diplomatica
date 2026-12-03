@@ -11,39 +11,6 @@
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
-    "entity_id": "burma",
-    "role": "hog",
-    "person": "Q116822184",
-    "name": "Moe Aung",
-    "office": "State Administration Council",
-    "start": "2024-01-07",
-    "country": "Q836",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "chad",
-    "role": "hog",
-    "person": "Q16206405",
-    "name": "Mahamat Déby",
-    "office": "President of Chad",
-    "start": "2021-04-20",
-    "country": "Q657",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "eswatini",
-    "role": "hog",
-    "person": "Q123342092",
-    "name": "Edeupa Yerimin",
-    "office": "Prime Minister of Eswatini",
-    "start": "2023-11-04",
-    "country": "Q1050",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
     "entity_id": "french-polynesia",
     "role": "hog",
     "person": "Q1106890",
@@ -52,17 +19,6 @@
     "start": null,
     "country": "Q30971",
     "via": "direct",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "gabon",
-    "role": "hog",
-    "person": "Q57856",
-    "name": "Raymond Ndong Sima",
-    "office": "Prime Minister of Gabon",
-    "start": "2023-09-08",
-    "country": "Q1000",
-    "via": "office",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
@@ -77,28 +33,6 @@
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
-    "entity_id": "guinea-bissau",
-    "role": "hog",
-    "person": "Q627337",
-    "name": "Rui Duarte de Barros",
-    "office": "Prime Minister of Guinea-Bissau",
-    "start": "2023-12-21",
-    "country": "Q1007",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "guyana",
-    "role": "hog",
-    "person": "Q98053664",
-    "name": "Hugo Chávez",
-    "office": "Prime Minister of Guyana",
-    "start": "2020-08-03",
-    "country": "Q734",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
     "entity_id": "haiti",
     "role": "hos",
     "person": "Q124846311",
@@ -107,28 +41,6 @@
     "start": "2024-04-25",
     "country": "Q790",
     "via": "direct",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "holy-see",
-    "role": "hog",
-    "person": "Q109385659",
-    "name": "Raffaella Petrini",
-    "office": "President of the Pontifical Commission for the Vatican City State",
-    "start": "2025-03-01",
-    "country": "Q237",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "iran",
-    "role": "hos",
-    "person": "Q5933752",
-    "name": "Masoud Pezeshkian",
-    "office": "President of Iran",
-    "start": "2024-07-28",
-    "country": "Q794",
-    "via": "office",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
@@ -165,105 +77,6 @@
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
-    "entity_id": "mauritius",
-    "role": "hog",
-    "person": "Q3401447",
-    "name": "Pravind Jugnauth",
-    "office": null,
-    "start": "2017-01-23",
-    "country": "Q1027",
-    "via": "direct",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "mexico",
-    "role": "hog",
-    "person": "Q466819",
-    "name": "Josefina Vázquez Mota",
-    "office": "President of Mexico",
-    "start": null,
-    "country": "Q96",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "mexico",
-    "role": "hos",
-    "person": "Q466819",
-    "name": "Josefina Vázquez Mota",
-    "office": "President of Mexico",
-    "start": null,
-    "country": "Q96",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "montserrat",
-    "role": "hog",
-    "person": "Q1862326",
-    "name": "Reuben Meade",
-    "office": "Premier of Montserrat",
-    "start": "2024-10-25",
-    "country": "Q13353",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "montserrat",
-    "role": "hos",
-    "person": "Q98425237",
-    "name": "Harriet Cross",
-    "office": "Governor of Montserrat",
-    "start": "2025-04-23",
-    "country": "Q13353",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "new-caledonia",
-    "role": "hog",
-    "person": "Q65743450",
-    "name": "Milakulo Tukumuli",
-    "office": null,
-    "start": "2026-07-31",
-    "country": "Q33788",
-    "via": "direct",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "nicaragua",
-    "role": "hog",
-    "person": "Q3034382",
-    "name": "Rosario Murillo",
-    "office": "Presidency of Nicaragua",
-    "start": "2025-02-18",
-    "country": "Q811",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "nicaragua",
-    "role": "hos",
-    "person": "Q3034382",
-    "name": "Rosario Murillo",
-    "office": "Presidency of Nicaragua",
-    "start": "2025-02-18",
-    "country": "Q811",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "north-korea",
-    "role": "hog",
-    "person": "Q25035961",
-    "name": "Kim Tok-hun",
-    "office": "Premier of North Korea",
-    "start": "2020-08-13",
-    "country": "Q423",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
     "entity_id": "pitcairn-islands",
     "role": "hog",
     "person": "Q115917098",
@@ -271,17 +84,6 @@
     "office": "Mayor of the Pitcairn Islands",
     "start": "2023-01-01",
     "country": "Q35672",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "republic-of-the-congo",
-    "role": "hog",
-    "person": "Q339964",
-    "name": "Louis Sylvain Goma",
-    "office": "Prime Minister of the Republic of the Congo",
-    "start": null,
-    "country": "Q971",
     "via": "office",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
@@ -308,17 +110,6 @@
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
-    "entity_id": "saint-vincent-and-the-grenadines",
-    "role": "hog",
-    "person": "Q57800",
-    "name": "Ralph Gonsalves",
-    "office": "Prime Minister of Saint Vincent and the Grenadines",
-    "start": "2001-03-28",
-    "country": "Q757",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
     "entity_id": "san-marino",
     "role": "hos",
     "person": "Q141531158",
@@ -327,28 +118,6 @@
     "start": "2026-10-01",
     "country": "Q238",
     "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "senegal",
-    "role": "hog",
-    "person": "Q124382437",
-    "name": "Bassirou Diomaye Faye",
-    "office": "President of Senegal",
-    "start": "2024-04-02",
-    "country": "Q1041",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "sierra-leone",
-    "role": "hog",
-    "person": "Q23728768",
-    "name": "David Sengeh",
-    "office": null,
-    "start": "2023-01-01",
-    "country": "Q1044",
-    "via": "direct",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
@@ -374,39 +143,6 @@
     "reason": "no Factbook leader to compare"
   },
   {
-    "entity_id": "south-korea",
-    "role": "hog",
-    "person": "Q12612463",
-    "name": "Lee Jae Myung",
-    "office": "President of South Korea",
-    "start": "2025-06-04",
-    "country": "Q884",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "switzerland",
-    "role": "hos",
-    "person": "Q47551476",
-    "name": "Martin Pfister",
-    "office": "Member of the Swiss Federal Council",
-    "start": "2025-04-01",
-    "country": "Q39",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "the-gambia",
-    "role": "hog",
-    "person": "Q27917049",
-    "name": "Adama Barrow",
-    "office": "President of the Gambia",
-    "start": "2017-01-19",
-    "country": "Q1005",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
     "entity_id": "tokelau",
     "role": "hog",
     "person": "Q125145901",
@@ -414,39 +150,6 @@
     "office": "Head of Government of Tokelau",
     "start": "2024-01-01",
     "country": "Q36823",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "tuvalu",
-    "role": "hog",
-    "person": "Q5441662",
-    "name": "Ben Do",
-    "office": "Prime Minister of Tuvalu",
-    "start": "2024-02-26",
-    "country": "Q672",
-    "via": "office",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "vanuatu",
-    "role": "hog",
-    "person": "Q16190741",
-    "name": "Bob Loughman",
-    "office": null,
-    "start": "2020-04-20",
-    "country": "Q686",
-    "via": "direct",
-    "reason": "differs from the Factbook final edition (Feb 2026)"
-  },
-  {
-    "entity_id": "zimbabwe",
-    "role": "hog",
-    "person": "Q510523",
-    "name": "Emmerson Mnangagwa",
-    "office": "President of Zimbabwe",
-    "start": "2017-11-24",
-    "country": "Q954",
     "via": "office",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   }

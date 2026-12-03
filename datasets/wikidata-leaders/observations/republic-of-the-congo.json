@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "republic-of-the-congo",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of the Republic of the Congo (head of state)",
+     "text": "Denis Sassou-Nguesso, since 25 October 1997"
+    },
+    {
+     "label": "Prime Minister of the Republic of the Congo (head of government)",
+     "text": "Anatole Collinet Makosso, since 12 May 2021"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-03",
+  "source_id": "wikidata-leaders",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing. Wikidata was out of date for Anatole Collinet Makosso; that entry was checked against the linked page on 3 December 2026.",
+  "retrieved_at": "2026-12-03",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026, with corrections checked by Diplomatica",
+  "url": "https://www.lokmattimes.com/international/congo-forms-new-government-after-pm-makossos-reappointment/"
+ }
+]

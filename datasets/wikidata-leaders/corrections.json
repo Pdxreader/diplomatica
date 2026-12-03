@@ -1,0 +1,238 @@
+[
+  {
+    "entity_id": "mexico",
+    "role": "hos",
+    "replaces": "Q466819",
+    "name": "Claudia Sheinbaum",
+    "office": "President of Mexico",
+    "start": "2024-10-01",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "mexico",
+    "role": "hog",
+    "replaces": "Q466819",
+    "name": "Claudia Sheinbaum",
+    "office": "President of Mexico",
+    "start": "2024-10-01",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "guyana",
+    "role": "hog",
+    "replaces": "Q98053664",
+    "name": "Irfaan Ali",
+    "office": "President of Guyana",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "tuvalu",
+    "role": "hog",
+    "replaces": "Q5441662",
+    "name": "Feleti Teo",
+    "office": "Prime Minister of Tuvalu",
+    "start": "2024-02-27",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "eswatini",
+    "role": "hog",
+    "replaces": "Q123342092",
+    "name": "Russell Dlamini",
+    "office": "Prime Minister of Eswatini",
+    "start": "2023-11-06",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "vanuatu",
+    "role": "hog",
+    "replaces": "Q16190741",
+    "name": "Jotham Napat",
+    "office": "Prime Minister of Vanuatu",
+    "start": "2025-02-11",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "mauritius",
+    "role": "hog",
+    "replaces": "Q3401447",
+    "name": "Navin Ramgoolam",
+    "office": "Prime Minister of Mauritius",
+    "start": "2024-11-13",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "saint-vincent-and-the-grenadines",
+    "role": "hog",
+    "replaces": "Q57800",
+    "name": "Godwin Friday",
+    "office": "Prime Minister of Saint Vincent and the Grenadines",
+    "start": "2025-11-28",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "north-korea",
+    "role": "hog",
+    "replaces": "Q25035961",
+    "name": "Pak Thae-song",
+    "office": "Premier of North Korea",
+    "checked": "2026-12-03",
+    "evidence": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260710/n-koreas-premier-arrives-in-china-for-65th-anniv-of-friendship-treaty"
+  },
+  {
+    "entity_id": "senegal",
+    "role": "hog",
+    "replaces": "Q124382437",
+    "name": "Ahmadou Al Aminou Lo",
+    "office": "Prime Minister of Senegal",
+    "start": "2026-05-25",
+    "checked": "2026-12-03",
+    "evidence": "https://primature.sn/publications/actualites/ahmadou-al-aminou-mohamed-lo-nouveau-premier-ministre-du-senegal"
+  },
+  {
+    "entity_id": "iran",
+    "role": "hos",
+    "replaces": "Q5933752",
+    "name": "Mojtaba Khamenei",
+    "office": "Supreme Leader of Iran",
+    "start": "2026-03-08",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/3/8/iran-names-khameneis-son-as-new-supreme-leader-after-fathers-killing-2"
+  },
+  {
+    "entity_id": "burma",
+    "role": "hos",
+    "replaces": "Q3462649",
+    "name": "Min Aung Hlaing",
+    "office": "President of Myanmar",
+    "start": "2026-04-10",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/4/10/myanmars-coup-leader-min-aung-hlaing-sworn-in-as-president"
+  },
+  {
+    "entity_id": "burma",
+    "role": "hog",
+    "replaces": "Q116822184",
+    "name": "Min Aung Hlaing",
+    "office": "President of Myanmar",
+    "start": "2026-04-10",
+    "checked": "2026-12-03",
+    "evidence": "https://www.aljazeera.com/news/2026/4/10/myanmars-coup-leader-min-aung-hlaing-sworn-in-as-president"
+  },
+  {
+    "entity_id": "chad",
+    "role": "hog",
+    "replaces": "Q16206405",
+    "name": "Allamaye Halina",
+    "office": "Prime Minister of Chad",
+    "start": "2024-05-23",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "gabon",
+    "role": "hos",
+    "replaces": "Q122067521",
+    "name": "Brice Oligui Nguema",
+    "office": "President of Gabon",
+    "start": "2025-05-03",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "gabon",
+    "role": "hog",
+    "replaces": "Q57856",
+    "name": "Brice Oligui Nguema",
+    "office": "President of Gabon",
+    "start": "2025-05-03",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "guinea-bissau",
+    "role": "hog",
+    "replaces": "Q627337",
+    "name": "Ilídio Vieira Té",
+    "office": "Prime Minister of Guinea-Bissau",
+    "start": "2025-11-28",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "nicaragua",
+    "role": "hos",
+    "replaces": "Q3034382",
+    "name": "Daniel Ortega and Rosario Murillo",
+    "office": "Co-presidents of Nicaragua",
+    "start": "2025-02-18",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "nicaragua",
+    "role": "hog",
+    "replaces": "Q3034382",
+    "name": "Daniel Ortega and Rosario Murillo",
+    "office": "Co-presidents of Nicaragua",
+    "start": "2025-02-18",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "sierra-leone",
+    "role": "hog",
+    "replaces": "Q23728768",
+    "name": "Julius Maada Bio",
+    "office": "President of Sierra Leone",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "south-korea",
+    "role": "hog",
+    "replaces": "Q12612463",
+    "name": "Han Seong-sook",
+    "office": "Prime Minister of South Korea",
+    "checked": "2026-12-03",
+    "evidence": "https://en.sedaily.com/politics/2026/06/30/breaking-news-han-sung-sook-confirmed-as-prime-minister-23"
+  },
+  {
+    "entity_id": "switzerland",
+    "role": "hos",
+    "replaces": "Q47551476",
+    "name": "Guy Parmelin",
+    "office": "President of the Swiss Confederation (2026)",
+    "start": "2026-01-01",
+    "checked": "2026-12-03",
+    "evidence": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government"
+  },
+  {
+    "entity_id": "republic-of-the-congo",
+    "role": "hog",
+    "replaces": "Q339964",
+    "name": "Anatole Collinet Makosso",
+    "office": "Prime Minister of the Republic of the Congo",
+    "start": "2021-05-12",
+    "checked": "2026-12-03",
+    "evidence": "https://www.lokmattimes.com/international/congo-forms-new-government-after-pm-makossos-reappointment/"
+  },
+  {
+    "entity_id": "montserrat",
+    "role": "hos",
+    "replaces": "Q98425237",
+    "name": "Charles III",
+    "office": "Monarch of the United Kingdom",
+    "start": "2022-09-08",
+    "checked": "2026-12-03",
+    "evidence": "https://www.gov.uk/government/people/harriet-cross"
+  }
+]
