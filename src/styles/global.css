@@ -110,7 +110,7 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .fact dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
 
 /* Brief answers */
-.answers { margin: 8px 0 32px; }
+.answers { margin: 36px 0 32px; }
 .answers h2 { font-size: 1.2rem; margin: 0 0 10px; }
 .answers dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 28px; }
 .answers dl > div { padding: 10px 0; border-top: 1px solid var(--line); }
@@ -262,3 +262,22 @@ tr:last-child td { border-bottom: 0; }
 .latest td.num { white-space: normal; }
 .latest tr.cat th { background: var(--surface-2); color: var(--ink-2); font-size: .72rem; padding: 6px 14px; }
 @media (max-width: 560px) { .latest tr.cat { display: block; padding: 0; background: var(--surface-2); } .latest tr.cat th { display: block; padding: 6px 14px; } }
+
+/* Questions and answers: a question heading, then a one- or two-sentence answer */
+.answers .qa-group { margin: 6px 0 18px; }
+.answers .qa-group > .eyebrow { margin: 0 0 4px; }
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 28px; }
+.qa { padding: 10px 0; border-top: 1px solid var(--line); }
+.qa h3 { font-family: var(--sans); font-size: .98rem; font-weight: 600; margin: 0; line-height: 1.35; }
+.qa p { margin: 4px 0 0; color: var(--ink-2); font-size: .95rem; }
+.qa .more { font-size: .85rem; }
+.direct { margin: 4px 0 12px; color: var(--ink-2); max-width: 46em; }
+
+/* Rankings table and related places */
+.ranks table { font-size: .92rem; }
+.ranks th[scope="row"] { font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .92rem; background: none; }
+.ranks td { white-space: nowrap; color: var(--ink-2); }
+.related h3 { font-size: 1rem; margin: 18px 0 8px; }
+.related ul.chips { list-style: none; padding: 0; margin: 0; }
+.compare-links { columns: 2 220px; padding-left: 1.1em; margin: 0; }
+.qa .qa-h { font-family: var(--sans); font-size: 1.02rem; font-weight: 600; margin: 0; line-height: 1.35; }

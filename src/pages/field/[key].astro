@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FieldValue from '../../components/FieldValue.astro';
 import { publicFields, getField, getEntities, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
-import { breadcrumbs, dataset, commonYear, yearSpan } from '../../lib/seo.js';
+import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return publicFields().map((f) => ({ params: { key: f.key } }));
@@ -11,8 +11,12 @@ const f = getField(Astro.params.key);
 const cat = CATEGORIES.find((c) => c.id === f.category);
 const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).filter((r) => r.obs);
 const yr = commonYear(rows.map((r) => r.obs));
-const title = `${f.label} of every country and territory${yr ? ` (${yr})` : ''}`;
-const description = `${f.label} for ${rows.length} countries and territories${f.description ? `: ${f.description.replace(/\.$/, '')}` : ''}. Each value shows its year and source, free to cite and download as JSON.`;
+const title = `${f.label} by country${yr ? ` (${yr})` : ''}`;
+const description = fitDescription([
+  `${f.label} for ${rows.length} countries and territories.`,
+  f.description && `${f.description.replace(/\.$/, '')}.`.replace(/^./, (c) => c.toUpperCase()),
+  'Each value shows its year and source, free to cite and download as JSON.',
+]);
 const jsonld = [
   dataset({
     path: `/field/${f.key}/`,

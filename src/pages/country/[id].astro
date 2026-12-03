@@ -2,9 +2,10 @@
 // Country page template. Every country uses it; the United States page is the
 // reference example (it has the most fresh, non-Factbook sources).
 //
-// Order: header and summary, headline figures, latest official figures (a table of
-// every value newer than the Factbook), leaders, quick answers, then every field by
-// category, then numbered references. Lists render as lists, prose as paragraphs,
+// Order: header and summary, headline figures, leaders, questions and answers, latest
+// official figures (a table of every value newer than the Factbook), world rankings,
+// then every field by category, related places, and numbered references. Questions
+// are headings with a one- or two-sentence answer under each, drawn from the cited values. Lists render as lists, prose as paragraphs,
 // and every value carries its period and a numbered link to its source.
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
@@ -12,8 +13,9 @@ import {
   getEntities, getEntity, getField, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
 } from '../../lib/data.js';
-import { breadcrumbs, dataset, yearSpan, licenseUrl } from '../../lib/seo.js';
-import { quickAnswers, firstText } from '../../lib/answers.js';
+import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
+import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
+import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
 import { valueBlocks, PROSE_FIELDS, fingerprint, nameCase } from '../../lib/display.js';
 
 export function getStaticPaths() {
@@ -28,6 +30,7 @@ const sources = getSources();
 const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
+const possessiveName = e.name.endsWith('s') ? `${e.name}'` : `${e.name}'s`;
 
 // Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -92,7 +95,14 @@ const background = values.get('intro.background');
 const bgText = (background?.value?.text ?? '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
 const firstSentence = bgText.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
 
-const answers = quickAnswers(e);
+const answers = quickAnswers(e, getEntities());
+const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
+const answerGroups = TOPICS.map((t) => ({ ...t, items: answers.filter((a) => a.topic === t.id) })).filter((t) => t.items.length);
+const leaderAnswer = answers.find((a) => a.topic === 'basics' && /^Who leads/.test(a.q));
+const rankRows = rankingsFor(e);
+const { borders, near } = nearby(e);
+const region = sameRegion(e);
+const compareWith = [...borders, ...near].filter((x) => x.kind === 'sovereign' || e.kind !== 'sovereign').slice(0, 6);
 const num = (k) => (values.get(k)?.value_num != null ? formatNum(values.get(k), getField(k)) : null);
 const per = (k) => (values.get(k)?.period ? ` (${showPeriod(values.get(k).period)})` : '');
 const gdpKey = values.get('economy.gdp_nominal')?.value_num != null ? 'economy.gdp_nominal' : 'economy.gdp_ppp';
@@ -107,18 +117,22 @@ const summary = [
 
 const lead = [
   num('people.population') && `population ${num('people.population')}${per('people.population')}`,
-  e.capital && `capital ${e.capital.replace(/\.$/, '')}`,
+  e.capital && `capital ${e.capital.replace(/\s*\(.*\)/, '').replace(/\.$/, '')}`,
   num(gdpKey) && `GDP ${num(gdpKey)}${per(gdpKey)}`,
 ].filter(Boolean).join(', ');
-const description = (lead
-  ? `${e.name} facts: ${lead}. Economy, government, people and geography, each figure with its source and year.`
-  : `${e.name}: geography, people, economy and more, each fact with its source and year. ${firstSentence}`).slice(0, 300);
+// Meta description: the lead facts, then as much of a closing line as fits in ~160 characters.
+const description = (() => {
+  const head = lead ? `${e.name} facts: ${lead}.` : `${e.name}: geography, people, economy and more.`;
+  const tails = [' Leaders, economy, people and geography, each with its source and year.', ' Every figure cited with its source and year.', ' All cited.', ''];
+  return head + (tails.find((t) => (head + t).length <= 160) ?? '');
+})();
 const pageTitle = e.kind === 'ocean' || e.kind === 'world'
   ? `${e.name}: facts, figures and data`
-  : `${e.name}: population, GDP, capital and key facts`;
+  : [`${e.name}: population, GDP, capital, leaders and key facts`, `${e.name}: population, GDP, capital and key facts`, `${e.name}: key facts and figures`, e.name]
+    .find((t) => t.length <= 60) ?? e.name;
 
 // Freshest dates on the page: when facts were last checked, and the newest release.
-const updated = shown.map((o) => o.retrieved_at).filter(Boolean).sort().at(-1) ?? null;
+const updated = countryUpdated(e.id);
 const showDate = (d) => (d ? showPeriod(d) : '');
 const usedSources = [...new Set(shown.map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
 const pageCitation = `Diplomatica Factbook, "${e.name}." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
@@ -142,6 +156,7 @@ const jsonld = {
         sourceIds: shown.map((o) => o.source_id),
         distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
         temporal: yearSpan(shown),
+        modified: updated,
         spatial: { '@id': `${url}#entity` },
         variables: facts.filter((k) => k.obs?.value_num != null).map((k) => ({
           '@type': 'PropertyValue',
@@ -165,7 +180,9 @@ const jsonld = {
     ...(answers.length ? [{
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
-      mainEntity: answers.map((a) => ({ '@type': 'Question', name: a.q, acceptedAnswer: { '@type': 'Answer', text: a.a, url: `${url}#${a.key}` } })),
+      name: `${The}: questions and answers`,
+      ...(updated ? { dateModified: updated } : {}),
+      mainEntity: answers.map((a) => ({ '@type': 'Question', name: a.q, acceptedAnswer: { '@type': 'Answer', text: a.a, url: `${url}#${qid(a)}` } })),
     }] : []),
     {
       '@type': sovereign ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
@@ -188,6 +205,7 @@ const jsonld = {
       about: { '@id': `${url}#entity` },
       mainEntity: { '@id': `${url}#dataset` },
       ...(updated ? { dateModified: updated } : {}),
+      ...(answers.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'Dataset', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
@@ -215,7 +233,7 @@ const jsonld = {
   <div class="summary-row">
     {summary && <p class="lede summary">{summary}</p>}
     <div class="page-meta">
-      {updated && <div>Facts checked <time datetime={updated}>{showDate(updated)}</time></div>}
+      {updated && <div>Last updated <time datetime={updated}>{showDate(updated)}</time></div>}
       <div>{shown.length} facts · <a href="#references">{refs.length} sources</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
       <div class="row">
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
@@ -248,18 +266,44 @@ const jsonld = {
   {leaderItems.length > 0 && (
     <section class="leaders" aria-labelledby="leaders">
       <div class="section-head">
-        <h2 id="leaders">Who leads {the}</h2>
+        <h2 id="leaders">Who leads {the}?</h2>
         <p class="src">
           {showPeriod(leaderObs.period) ?? ''}{leaderObs.period ? ' · ' : ''}{shortSource(leaderObs)}
           {refOf(leaderObs) && <> <a class="ref" href={`#ref-${refOf(leaderObs).n}`}>[{refOf(leaderObs).n}]</a></>}
           {' '}· <a href={`#${leaderObs.field_key}`}>Details</a>
         </p>
       </div>
+      {leaderAnswer && <p class="direct">{leaderAnswer.a}</p>}
       <ul class="leader-list">
         {leaderItems.map((i) => (
           <li><span class="role">{i.label.charAt(0).toUpperCase() + i.label.slice(1)}</span><span class="who" set:html={leaderObs.source_id === FACTBOOK ? nameCase(i.text) : i.text} /></li>
         ))}
       </ul>
+    </section>
+  )}
+
+  {answerGroups.length > 0 && (
+    <section class="answers" aria-labelledby="questions">
+      <div class="section-head">
+        <h2 id="questions">{The}: questions and answers</h2>
+        <p class="src">Each answer quotes a figure on this page. Numbers in brackets link to its source.</p>
+      </div>
+      {answerGroups.map((t) => (
+        <div class="qa-group">
+          <p class="eyebrow">{t.title}</p>
+          <div class="qa-grid">
+            {t.items.map((a) => {
+              const ref = a.obs && refOf(a.obs);
+              return (
+                <div class="qa" id={qid(a)}>
+                  <h3>{a.q}</h3>
+                  <p>{a.a}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>} <a class="muted more" href={`#${a.key}`}>Details</a></p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </section>
   )}
 
@@ -293,14 +337,29 @@ const jsonld = {
     </section>
   )}
 
-  {answers.length > 0 && (
-    <section class="answers" aria-labelledby="quick-answers">
-      <h2 id="quick-answers">{The} in brief</h2>
-      <dl>
-        {answers.map((a) => (
-          <div><dt>{a.q}</dt><dd>{a.a.length > 260 ? `${a.a.slice(0, 250).replace(/\s\S*$/, '')}…` : a.a} <a class="muted" href={`#${a.key}`}>Details</a></dd></div>
-        ))}
-      </dl>
+  {rankRows.length > 0 && (
+    <section class="ranks" aria-labelledby="rankings">
+      <div class="section-head">
+        <h2 id="rankings">How does {the} rank among countries?</h2>
+        <p class="src">Out of the sovereign countries with data. Each ranking lists every country.</p>
+      </div>
+      <p class="direct">{rankingSummary(e, rankRows)}</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">{possessiveName} position in each country ranking</caption>
+          <thead><tr><th scope="col">Ranking</th><th scope="col" class="num">{e.name}</th><th scope="col" class="num">Rank</th><th scope="col">Period</th></tr></thead>
+          <tbody>
+            {rankRows.map(({ f, r, obs, text }) => (
+              <tr>
+                <th scope="row"><a href={`/rank/${f.key}/`}>{f.label}</a></th>
+                <td class="num">{text}</td>
+                <td class="num">{r.rank} of {r.of}</td>
+                <td>{showPeriod(obs.period) ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   )}
 
@@ -308,8 +367,11 @@ const jsonld = {
     <nav class="toc" aria-label="On this page">
       <div class="eyebrow">On this page</div>
       <ol>
+        {answerGroups.length > 0 && <li><a href="#questions">Questions</a></li>}
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
+        {rankRows.length > 0 && <li><a href="#rankings">Rankings</a></li>}
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        <li><a href="#related">Related</a></li>
         <li><a href="#references">Sources</a></li>
         <li><a href="#cite">Cite and reuse</a></li>
       </ol>
@@ -318,7 +380,7 @@ const jsonld = {
     <article>
       {groups.map((g) => (
         <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
-          <h2 id={`h-${g.id}`}>{g.title}</h2>
+          <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : `${g.title} of ${the}`}</h2>
           <dl class="fields">
             {g.rows.map(({ obs, f }) => {
               const blocks = typeof obs.value === 'object' && obs.value !== null ? valueBlocks(keyFor(obs), obs.value) : [{ type: 'p', html: formatNum(obs, f) || String(obs.value ?? '') }];
@@ -344,6 +406,34 @@ const jsonld = {
           </dl>
         </section>
       ))}
+
+      <section class="section related" id="related" aria-labelledby="h-related">
+        <h2 id="h-related">Countries near {the}</h2>
+        {borders.length > 0 && (
+          <>
+            <h3>Bordering {the}</h3>
+            <ul class="chips">{borders.map((x) => <li><a class="btn btn-sm" href={`/country/${x.id}/`}>{x.name}</a></li>)}</ul>
+          </>
+        )}
+        {near.length > 0 && (
+          <>
+            <h3>{borders.length ? 'Also nearby' : `Closest to ${the}`}</h3>
+            <ul class="chips">{near.map((x) => <li><a class="btn btn-sm" href={`/country/${x.id}/`}>{x.name}</a></li>)}</ul>
+          </>
+        )}
+        {region.length > 0 && (
+          <>
+            <h3>Other places in <a href={`/countries/#${e.region_id}`}>{e.region}</a></h3>
+            <ul class="chips">{region.map((x) => <li><a class="btn btn-sm" href={`/country/${x.id}/`}>{x.name}</a></li>)}</ul>
+          </>
+        )}
+        {compareWith.length > 0 && (
+          <>
+            <h3>Compare {the} side by side</h3>
+            <ul class="compare-links">{compareWith.map((x) => <li><a href={`/compare/${e.id}-vs-${x.id}/`}>{e.name} vs {x.name}</a></li>)}</ul>
+          </>
+        )}
+      </section>
 
       <section class="section" id="references" aria-labelledby="h-references">
         <h2 id="h-references">Sources</h2>

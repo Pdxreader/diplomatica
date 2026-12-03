@@ -23,6 +23,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 
 ## Rankings
+Each ranking page opens with which country is highest and lowest, then lists every sovereign country with its value, year and a link to the fact.
 ${rankable}
 
 ## Pages
@@ -32,7 +33,7 @@ ${rankable}
 - Sources: ${SITE}/sources/
 
 ## Every place as Markdown
-Each page below is a plain-text copy of the country page: a short "in brief" answer list, then every field with its period, source and citation URL. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).
+Each page below is a plain-text copy of the country page: common questions as headings (population, capital, leader, GDP, languages, borders and more) with a one- or two-sentence answer and a numbered source, the country's position in every ranking, then every field with its period, source and citation URL. Each answer is quoted from a cited figure, never written freehand, so it is safe to quote with its source. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).
 
 ${Object.entries(kinds).map(([k, title]) => {
   const list = getEntities().filter((e) => e.kind === k);

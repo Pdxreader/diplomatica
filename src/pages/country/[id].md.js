@@ -1,8 +1,9 @@
 // Each country as Markdown, for AI agents and LLM tools that prefer text to HTML.
-// Same structure as the HTML page: summary, latest figures, quick answers, every
+// Same structure as the HTML page: summary, latest figures, questions and answers, rankings, every
 // field by category (lists as lists, prose as paragraphs), then numbered sources.
 import { getEntities, getEntity, getField, getSources, currentValues, formatNum, pageUrl, references, nameIn, CATEGORIES, KIND_LABEL, SITE } from '../../lib/data.js';
-import { quickAnswers } from '../../lib/answers.js';
+import { quickAnswers, TOPICS } from '../../lib/answers.js';
+import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
 import { valueBlocks } from '../../lib/display.js';
 
 export function getStaticPaths() {
@@ -48,6 +49,8 @@ export function GET({ params }) {
   const out = [];
   out.push(`# ${e.name}`, '');
   out.push(`${KIND_LABEL[e.kind]}${e.region ? ` in ${e.region}` : ''}.${e.iso3 ? ` ISO codes ${e.iso2} / ${e.iso3}.` : ''} Source page: ${pageUrl(e)} · JSON: ${SITE}/v1/entities/${e.id}.json`, '');
+  const updated = rows.map((r) => r.o.retrieved_at).filter(Boolean).sort().at(-1);
+  if (updated) out.push(`Last updated: ${updated}.`, '');
   out.push(`From the Diplomatica Factbook. Every figure lists the period it describes and a numbered source (see "Sources" at the end). Cite the page URL with the field anchor, for example ${pageUrl(e, 'people.population')}.`, '');
 
   const fresh = rows.filter(({ o }) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null);
@@ -57,10 +60,23 @@ export function GET({ params }) {
     out.push('');
   }
 
-  const answers = quickAnswers(e);
+  // Questions as headings with a direct answer under each, as on the HTML page.
+  const answers = quickAnswers(e, getEntities());
   if (answers.length) {
-    out.push(`## ${nameIn(e).charAt(0).toUpperCase() + nameIn(e).slice(1)} in brief`, '');
-    for (const a of answers) out.push(`- **${a.q}** ${a.a}`);
+    out.push(`## ${nameIn(e).charAt(0).toUpperCase() + nameIn(e).slice(1)}: questions and answers`, '');
+    for (const t of TOPICS) {
+      const items = answers.filter((a) => a.topic === t.id);
+      if (!items.length) continue;
+      for (const a of items) {
+        const ref = a.obs && refOf(a.obs);
+        out.push(`### ${a.q}`, '', `${a.a}${ref ? ` [${ref.n}]` : ''}`, '');
+      }
+    }
+  }
+  const ranks = rankingsFor(e);
+  if (ranks.length) {
+    out.push(`## How ${nameIn(e)} ranks among countries`, '', rankingSummary(e, ranks), '', '| Ranking | Value | Rank | Period |', '| --- | --- | --- | --- |');
+    for (const { f, r, obs, text } of ranks) out.push(`| [${f.label}](${SITE}/rank/${f.key}/) | ${text} | ${r.rank} of ${r.of} | ${obs.period ?? ''} |`);
     out.push('');
   }
   for (const c of CATEGORIES) {
@@ -76,6 +92,12 @@ export function GET({ params }) {
       if (o.note) out.push(`> ${o.note}`, '');
       out.push(`_${meta}${meta ? '; ' : ''}key \`${f.key}\`; ${pageUrl(e, f.key)}_`, '');
     }
+  }
+  const { borders, near } = nearby(e);
+  if (borders.length || near.length) {
+    out.push('## Related places', '');
+    if (borders.length) out.push(`Bordering: ${borders.map((x) => `[${x.name}](${SITE}/country/${x.id}.md)`).join(', ')}`, '');
+    if (near.length) out.push(`Nearby: ${near.map((x) => `[${x.name}](${SITE}/country/${x.id}.md)`).join(', ')}`, '');
   }
   out.push('## Sources', '');
   for (const r of refs) {

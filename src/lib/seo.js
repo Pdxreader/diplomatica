@@ -1,7 +1,7 @@
 // Search and agent metadata shared by every page: site settings, schema.org
 // building blocks, and the most common period among a set of observations.
 
-import { SITE, getSources, getLicenses } from './data.js';
+import { SITE, getSources, getLicenses, currentValues } from './data.js';
 
 // Google Analytics 4 measurement ID. Empty disables the tag.
 export const GA_ID = 'G-56CD4602SP';
@@ -9,6 +9,18 @@ export const GA_ID = 'G-56CD4602SP';
 export const INDEXNOW_KEY = 'e1cdbb7ea9e76ebbb6beec10707cc1dd';
 
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+// The date the country page layout last changed in a way readers would notice.
+// Bump it with any change to the questions, sections or wording of country pages.
+export const COUNTRY_TEMPLATE_DATE = '2026-12-03';
+
+// When a country page last changed: its newest fact check or the layout date,
+// whichever is later. Shown on the page, in JSON-LD and as the sitemap lastmod.
+export function countryUpdated(entityId) {
+  let d = COUNTRY_TEMPLATE_DATE;
+  for (const o of currentValues(entityId).values()) if (o.retrieved_at && o.retrieved_at > d) d = o.retrieved_at;
+  return d.slice(0, 10);
+}
 
 export const ORG = {
   '@type': 'Organization',
@@ -47,7 +59,7 @@ const LICENSE_URL = {
 export const licenseUrl = (id) => LICENSE_URL[id] ?? getLicenses().get(id)?.url ?? undefined;
 
 // A schema.org Dataset for Google Dataset Search and AI indexers.
-export function dataset({ path, name, description, keywords = [], sourceIds = [], distribution = [], temporal, spatial, variables = [] }) {
+export function dataset({ path, name, description, keywords = [], sourceIds = [], distribution = [], temporal, spatial, variables = [], modified }) {
   const sources = [...new Set(sourceIds)].map((id) => getSources().get(id)).filter(Boolean);
   const lic = [...new Set(sources.map((s) => s.license_id))];
   return {
@@ -64,12 +76,23 @@ export function dataset({ path, name, description, keywords = [], sourceIds = []
     publisher: { '@id': `${SITE}/#org` },
     includedInDataCatalog: { '@type': 'DataCatalog', name: 'Diplomatica Factbook', url: `${SITE}/data/` },
     isBasedOn: sources.map((s) => ({ '@type': 'Dataset', name: `${s.publisher}, ${s.dataset}`, url: s.url })),
-    dateModified: BUILD_DATE,
+    dateModified: modified ?? BUILD_DATE,
     ...(temporal ? { temporalCoverage: temporal } : {}),
     ...(spatial ? { spatialCoverage: spatial } : {}),
     ...(variables.length ? { variableMeasured: variables } : {}),
     distribution: distribution.map(([format, p]) => ({ '@type': 'DataDownload', encodingFormat: format, contentUrl: `${SITE}${p}` })),
   };
+}
+
+// A meta description of about 160 characters at most: the first sentence always,
+// then each later sentence that still fits.
+export function fitDescription(sentences, max = 160) {
+  let out = '';
+  for (const s of sentences.filter(Boolean)) {
+    const next = out ? `${out} ${s}` : s;
+    if (!out || next.length <= max) out = next;
+  }
+  return out.length > max ? `${out.slice(0, max - 1).replace(/\s\S*$/, '')}…` : out;
 }
 
 // Most common year among observations, used in titles ("... (2025)").
