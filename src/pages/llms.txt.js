@@ -13,7 +13,13 @@ Diplomatica is independent and not affiliated with the CIA.
 ## How to cite
 Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
 
+## MCP server (for AI assistants and agents)
+- Endpoint (Streamable HTTP, no key): ${SITE}/mcp
+- Tools: search_countries, get_country, get_facts, rank_countries, list_fields. Every fact returned has source, license, period and a cite string.
+- Setup guide: ${SITE}/mcp-server/
+
 ## API (no key needed)
+- OpenAPI description: ${SITE}/v1/openapi.json
 - Index: ${SITE}/v1/index.json
 - All entities with ids and ISO codes: ${SITE}/v1/entities.json
 - One entity, all current facts grouped by category: ${SITE}/v1/entities/{id}.json (example: ${SITE}/v1/entities/japan.json)
@@ -34,6 +40,7 @@ ${rankable}
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Terms of use, including how to reuse and cite our data: ${SITE}/terms/
 - Corrections: ${SITE}/corrections/
+- What happened to the CIA World Factbook, and where each section lives now: ${SITE}/cia-world-factbook/
 
 ## Every place as Markdown
 Each page below is a plain-text copy of the country page: common questions as headings (population, capital, leader, GDP, languages, borders and more) with a one- or two-sentence answer and a numbered source, the country's position in every ranking, then every field with its period, source and citation URL. Each answer is quoted from a cited figure, never written freehand, so it is safe to quote with its source. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).

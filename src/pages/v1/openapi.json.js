@@ -1,0 +1,46 @@
+// OpenAPI 3.1 description of the static JSON API, for Custom GPT actions, API directories and code generators.
+import { SITE, getEntities, publicFields, CATEGORIES } from '../../lib/data.js';
+
+const fact = {
+  type: 'object',
+  description: 'One fact with its source, license, period and citation.',
+  properties: {
+    entity: { type: 'string' }, field: { type: 'string' }, label: { type: 'string' },
+    value: { description: 'Text, list or object as published by the source.' },
+    value_num: { type: ['number', 'null'] }, unit: { type: ['string', 'null'] }, period: { type: ['string', 'null'] },
+    as_of: { type: ['string', 'null'] }, retrieved_at: { type: ['string', 'null'] }, method: { type: ['string', 'null'] }, note: { type: ['string', 'null'] },
+    source: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, url: { type: 'string' } } },
+    license: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, url: { type: 'string' }, commercial: { type: 'string' } } },
+    cite: { type: 'string', description: 'Ready-made citation. Quote it, with the period, when using the fact.' },
+    url: { type: 'string', description: 'Permanent web address of the fact.' },
+  },
+};
+const ok = (description, schema) => ({ 200: { description, content: { 'application/json': { schema } } }, 404: { description: 'Unknown id or key' } });
+const idParam = { name: 'id', in: 'path', required: true, description: 'Entity id from /v1/entities.json, e.g. "france" or "united-states".', schema: { type: 'string' } };
+const keyParam = { name: 'key', in: 'path', required: true, description: 'Field key from /v1/fields.json, e.g. "people.population".', schema: { type: 'string' } };
+
+export function GET() {
+  const spec = {
+    openapi: '3.1.0',
+    info: {
+      title: 'Diplomatica Factbook API',
+      version: '1.0.0',
+      description: `Free, read-only JSON about ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, the open successor to the CIA World Factbook. No key. Every fact carries source, license, period and a citation. Files are static and cached for an hour.`,
+      contact: { url: `${SITE}/contact/` },
+      termsOfService: `${SITE}/terms/`,
+    },
+    servers: [{ url: SITE }],
+    externalDocs: { url: `${SITE}/data/` },
+    paths: {
+      '/v1/entities.json': { get: { operationId: 'listEntities', summary: 'List all countries, territories and oceans with ids, ISO codes, capital and population', responses: ok('Entity list', { type: 'object', properties: { count: { type: 'integer' }, data: { type: 'array', items: { type: 'object' } } } }) } },
+      '/v1/entities/{id}.json': { get: { operationId: 'getEntity', summary: 'All current facts about one country, grouped by category', parameters: [idParam], responses: ok('Entity with facts', { type: 'object', properties: { entity: { type: 'object' }, url: { type: 'string' }, facts: { type: 'object', description: `Keys are categories: ${CATEGORIES.map((c) => c.id).join(', ')}.`, additionalProperties: { type: 'array', items: { $ref: '#/components/schemas/Fact' } } }, sources: { type: 'array', items: { type: 'object' } } } }) } },
+      '/v1/fields.json': { get: { operationId: 'listFields', summary: 'The field catalog: keys, labels, units, categories, whether rankable', responses: ok('Field list', { type: 'object', properties: { count: { type: 'integer' }, data: { type: 'array', items: { type: 'object' } } } }) } },
+      '/v1/fields/{key}.json': { get: { operationId: 'getField', summary: 'One field for every country', parameters: [keyParam], responses: ok('Field values', { type: 'object', properties: { field: { type: 'object' }, data: { type: 'array', items: { $ref: '#/components/schemas/Fact' } } } }) } },
+      '/v1/fields/{key}/ranking.json': { get: { operationId: 'rankCountries', summary: 'Sovereign states ranked by a numeric field, highest first', parameters: [keyParam], responses: ok('Ranking', { type: 'object', properties: { field: { type: 'object' }, count: { type: 'integer' }, data: { type: 'array', items: { allOf: [{ $ref: '#/components/schemas/Fact' }, { type: 'object', properties: { rank: { type: 'integer' } } }] } } } }) } },
+      '/v1/sources.json': { get: { operationId: 'listSources', summary: 'Every source with publisher, dataset, URL and license', responses: ok('Sources', { type: 'object' }) } },
+      '/v1/licenses.json': { get: { operationId: 'listLicenses', summary: 'Licenses and whether commercial reuse is allowed', responses: ok('Licenses', { type: 'object' }) } },
+    },
+    components: { schemas: { Fact: fact } },
+  };
+  return new Response(JSON.stringify(spec, null, 2));
+}

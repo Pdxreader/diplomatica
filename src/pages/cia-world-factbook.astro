@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntities, publicFields, getSources, CATEGORIES } from '../lib/data.js';
+import { webPage, breadcrumbs } from '../lib/seo.js';
+const title = 'What happened to the CIA World Factbook?';
+const description = 'The CIA shut down The World Factbook on 4 February 2026. Here is what happened, where its data lives now, and how to find and cite each Factbook section on Diplomatica.';
+const MODIFIED = '2026-12-06';
+const jsonld = [
+  { ...webPage('WebPage', '/cia-world-factbook/', title, description, MODIFIED), about: { '@type': 'CreativeWork', name: 'The World Factbook', author: { '@type': 'GovernmentOrganization', name: 'Central Intelligence Agency' } } },
+  breadcrumbs([['Home', '/'], [title, '/cia-world-factbook/']]),
+];
+const sovereign = getEntities().filter((e) => e.kind === 'sovereign').length;
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">{title}</h1>
+    <p class="lede">The CIA ended <em>The World Factbook</em> on 4 February 2026 and took its website offline. The Diplomatica Factbook carries its final edition forward: every country, every section, with each fact's source and year, and newer figures added from open official sources.</p>
+
+    <h2 id="what-happened">The CIA discontinued the Factbook in February 2026</h2>
+    <p>The CIA announced on its website on Wednesday, 4 February 2026, that it would no longer publish <em>The World Factbook</em>. It gave no reason. Within days the site was gone, and links to it across the web stopped working.</p>
+    <p>The Factbook began in 1962 as a classified reference manual for intelligence officers. A public, unclassified edition followed within a decade, and it went online in 1997. For decades it was one of the most used free references on the web, by students, teachers, librarians, journalists, travelers and researchers.</p>
+
+    <h2 id="where-now">Where the Factbook's data lives now</h2>
+    <p>As a work of the U.S. government, the Factbook is in the public domain, so anyone may republish it. Diplomatica starts from the final edition and organizes it the same way: {getEntities().length} countries, territories and oceans ({sovereign} sovereign states), and {publicFields().length} fields from {getSources().size} sources.</p>
+    <p>Each Factbook section has the same name here. Open any <a href="/countries/">country page</a>, or browse a section across all countries:</p>
+    <ul>
+      {CATEGORIES.map((c) => <li><a href={`/fields/#${c.id}`}>{c.title}</a></li>)}
+    </ul>
+    <p>Numbers you can compare are on <a href="/rank/">ranking pages</a>, such as <a href="/rank/people.population/">population</a>, and any two countries can be put <a href="/compare/">side by side</a>.</p>
+
+    <h2 id="whats-different">How Diplomatica differs from the old Factbook</h2>
+    <ul>
+      <li><strong>Newer figures.</strong> Most final Factbook values were estimates for 2023 to 2025. Where an open official source has something newer, such as World Bank indicators, UN population estimates or current leaders, Diplomatica shows it and keeps the Factbook value as history.</li>
+      <li><strong>A source on every fact.</strong> Each value names its publisher, license and the year it describes, with a citation you can copy. See the <a href="/methodology/">methodology</a>.</li>
+      <li><strong>Built for reuse.</strong> A free <a href="/data/">JSON API</a> with no key, a Markdown copy of every country page, and an <a href="/mcp-server/">MCP server</a> so AI assistants can look facts up directly.</li>
+      <li><strong>Independent.</strong> Diplomatica is not affiliated with the CIA or the U.S. government.</li>
+    </ul>
+
+    <h2 id="old-copies">Can I still see the original Factbook?</h2>
+    <p>Snapshots of the old site are in the <a href="https://web.archive.org/web/2026/https://www.cia.gov/the-world-factbook/">Internet Archive</a>, though some pages were captured only in part. The final data is also kept as JSON in the open <a href="https://github.com/factbook/factbook.json">factbook.json</a> project, which is the copy Diplomatica imports.</p>
+
+    <h2 id="cite">How to cite Factbook facts now</h2>
+    <p>Link the fact's permanent address, for example <a href="/country/france/#people.population">diplomatica.io/country/france/#people.population</a>, and give the year the figure describes. Each fact on a country page and in the API includes a ready-made citation. Values that come from the CIA's final edition say so in their source.</p>
+
+    <h2 id="for-librarians">For librarians and teachers</h2>
+    <p>If your research guide or class page linked to the CIA World Factbook, you can point it here: diplomatica.io is free, has no ads and needs no account. Country pages keep the Factbook's section names, so existing assignments still work. Questions or corrections: see <a href="/contact/">contact</a>.</p>
+  </div>
+</Base>

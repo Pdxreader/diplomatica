@@ -52,6 +52,11 @@ const example = `{
     </div>
     <p>Entity ids are short names like <code>france</code> or <code>united-states</code>; the full list with ISO and CIA codes is in <code>/v1/entities.json</code>. Field keys look like <code>category.field_name</code> and never change once published. There are {getEntities().length} entities and {publicFields().length} fields.</p>
 
+    <p>An <a href="/v1/openapi.json">OpenAPI description</a> of these endpoints works with Custom GPT actions, Postman and code generators.</p>
+
+    <h2>For AI assistants: MCP server</h2>
+    <p>Connect Claude, ChatGPT, Cursor or any MCP client to <code>https://diplomatica.io/mcp</code>. It is free, needs no key and returns cited facts. See the <a href="/mcp-server/">setup guide</a>.</p>
+
     <h2>One fact</h2>
     <pre>{example}</pre>
 
