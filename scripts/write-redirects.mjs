@@ -10,9 +10,13 @@ const STATIC = `# Let the API also answer without ".json", matching the spec's G
 /v1/fields                /v1/fields.json                  200
 /v1/sources               /v1/sources.json                 200
 /v1/licenses              /v1/licenses.json                200
-/v1/entities/:id          /v1/entities/:id.json            200
 /v1/fields/:key/ranking   /v1/fields/:key/ranking.json     200
-/v1/fields/:key           /v1/fields/:key.json             200
+# Without ".json", one entity or field answers with a trailing slash. A rule without the
+# slash ("/v1/entities/:id") would also match "/v1/entities/japan.json" (Cloudflare applies
+# rewrites before static files) and send it to "japan.json.json", a 404. Per-id rules
+# don't work either: Pages stops applying rewrites after about 100.
+/v1/entities/:id/         /v1/entities/:id.json            200
+/v1/fields/:key/          /v1/fields/:key.json             200
 /compare/*                /compare/                        200
 /rankings/*               /rank/                           301
 `;
