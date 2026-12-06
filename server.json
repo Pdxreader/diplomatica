@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.diplomatica/factbook",
+  "title": "Diplomatica Factbook",
+  "description": "Cited facts on 261 countries and territories, the open successor to the CIA World Factbook.",
+  "version": "1.0.0",
+  "websiteUrl": "https://diplomatica.io/mcp-server/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://diplomatica.io/mcp"
+    }
+  ]
+}

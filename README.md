@@ -12,6 +12,9 @@ New datasets slot in beside it.
   `/v1/fields.json`, `/v1/fields/{key}.json`, `/v1/fields/{key}/ranking.json`,
   `/v1/sources.json`, `/v1/licenses.json`. Every fact carries source, license, period,
   `as_of`, a `cite` string and a permanent `url`.
+- **MCP server** at `/mcp` (Cloudflare Pages Function in `functions/mcp.js`, logic in `src/mcp/server.js`): read-only tools over the JSON API. Registry entry in `server.json`; setup guide at `/mcp-server/`.
+- **OpenAPI** description at `/v1/openapi.json`.
+- **Open snapshot** for Hugging Face, Kaggle and Zenodo: `npm run export:snapshot` writes `exports/open-snapshot/` (current values, unconditionally reusable licenses only).
 - **For AI agents**: `/llms.txt`, schema.org JSON-LD on every country page, `sitemap.xml`,
   permanent anchors per fact (`/country/france/#people.population`).
 

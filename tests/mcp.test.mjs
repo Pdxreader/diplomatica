@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { handleRequest, TOOLS } from '../src/mcp/server.js';
+
+// Reads the built API from dist/ (run `npm run build` first); skips when there is no build.
+const DIST = path.join(process.cwd(), 'dist');
+const built = fs.existsSync(path.join(DIST, 'v1/entities.json'));
+const loadJson = async (p) => JSON.parse(fs.readFileSync(path.join(DIST, p), 'utf8'));
+const call = async (body) => {
+  const res = await handleRequest(new Request('https://diplomatica.io/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), loadJson);
+  return { status: res.status, body: res.status === 202 ? null : await res.json() };
+};
+const tool = async (name, args) => (await call({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).body.result;
+
+test('initialize, tools/list and notifications follow the MCP handshake', async () => {
+  const init = await call({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
+  assert.equal(init.body.result.protocolVersion, '2025-06-18');
+  assert.equal(init.body.result.serverInfo.name, 'diplomatica-factbook');
+  assert.equal((await call({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
+  const list = await call({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  assert.deepEqual(list.body.result.tools.map((t) => t.name), TOOLS.map((t) => t.name));
+  assert.ok(TOOLS.every((t) => t.annotations.readOnlyHint));
+  assert.equal((await call({ jsonrpc: '2.0', id: 3, method: 'nope' })).body.error.code, -32601);
+});
+
+test('GET is refused with 405, as the spec allows for servers without SSE', async () => {
+  const res = await handleRequest(new Request('https://diplomatica.io/mcp'), loadJson);
+  assert.equal(res.status, 405);
+});
+
+test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () => {
+  const s = await tool('search_countries', { query: 'JPN' });
+  assert.equal(s.structuredContent.results[0].id, 'japan');
+  const c = await tool('get_country', { country: 'Japan' });
+  const pop = c.structuredContent.facts.find((f) => f.field === 'people.population');
+  assert.ok(pop.period && pop.source && pop.license && pop.cite && pop.url.includes('#people.population'));
+  const f = await tool('get_facts', { countries: ['france', 'DE'], fields: ['government.capital'] });
+  assert.deepEqual(f.structuredContent.results.map((r) => r.facts[0].value.name), ['Paris', 'Berlin']);
+  const r = await tool('rank_countries', { field: 'people.population', limit: 3 });
+  assert.equal(r.structuredContent.results.length, 3);
+  assert.equal(r.structuredContent.results[0].rank, 1);
+  const lf = await tool('list_fields', { query: 'gdp', rankable_only: true });
+  assert.ok(lf.structuredContent.count > 0);
+  const bad = await tool('get_country', { country: 'Atlantis' });
+  assert.equal(bad.isError, true);
+});
