@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, getEntities } from '../lib/data.js';
+import { webPage, breadcrumbs } from '../lib/seo.js';
+import { TOOLS } from '../mcp/server.js';
+const title = 'Diplomatica MCP server for AI assistants';
+const description = 'Connect Claude, ChatGPT, Cursor or any MCP client to the Diplomatica Factbook: free, no key, read-only, with a source and citation on every fact.';
+const URL_MCP = `${SITE}/mcp`;
+const jsonld = [
+  { ...webPage('WebPage', '/mcp-server/', title, description, '2026-12-06') },
+  { '@type': 'SoftwareApplication', '@id': `${SITE}/mcp-server/#app`, name: 'Diplomatica Factbook MCP server', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${SITE}/mcp-server/`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` }, description },
+  breadcrumbs([['Home', '/'], ['API', '/data/'], ['MCP server', '/mcp-server/']]),
+];
+const claudeCode = `claude mcp add --transport http diplomatica ${URL_MCP}`;
+const jsonConfig = `{
+  "mcpServers": {
+    "diplomatica": { "type": "http", "url": "${URL_MCP}" }
+  }
+}`;
+---
+<Base title={title} description={description} nav="data" jsonld={jsonld}>
+  <div class="prose">
+    <h1 style="margin-top:40px">{title}</h1>
+    <p class="lede">Give your AI assistant the Diplomatica Factbook. The MCP server answers questions about {getEntities().length} countries, territories and oceans from cited data, and every fact it returns carries its source, license, year and a link back here.</p>
+
+    <h2 id="connect">Connect</h2>
+    <p>Server URL (Streamable HTTP, no key, no sign-up):</p>
+    <pre><code>{URL_MCP}</code></pre>
+    <ul>
+      <li><strong>Claude</strong> (claude.ai or the desktop app): Settings, Connectors, Add custom connector, then paste the URL.</li>
+      <li><strong>Claude Code</strong>: <code>{claudeCode}</code></li>
+      <li><strong>ChatGPT</strong>: in developer mode, add a connector with the URL.</li>
+      <li><strong>Cursor, VS Code, Windsurf and other clients</strong> that read an <code>mcpServers</code> file:</li>
+    </ul>
+    <pre><code>{jsonConfig}</code></pre>
+
+    <h2 id="tools">Tools</h2>
+    <p>All tools are read-only.</p>
+    <dl>
+      {TOOLS.map((t) => <><dt><code>{t.name}</code></dt><dd>{t.description}</dd></>)}
+    </dl>
+
+    <h2 id="example">Try asking</h2>
+    <ul>
+      <li>"What is the population of Nigeria, and what year is that figure for?"</li>
+      <li>"Which five countries have the largest GDP? Cite your source."</li>
+      <li>"Compare the languages and government type of Belgium and Switzerland."</li>
+    </ul>
+
+    <h2 id="limits">Limits and reuse</h2>
+    <p>The server is free. Please cache answers where you can; heavy automated use may be rate limited. Prefer bulk access? The same data is in the <a href="/data/">JSON API</a>, and <a href="/llms.txt">llms.txt</a> describes it for agents. Reuse follows our <a href="/terms/">terms</a> and each fact's license.</p>
+  </div>
+</Base>

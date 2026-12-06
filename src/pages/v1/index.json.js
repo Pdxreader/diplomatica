@@ -5,6 +5,8 @@ export function GET() {
     name: 'Diplomatica Factbook API',
     version: 'v1',
     docs: `${SITE}/data/`,
+    openapi: `${SITE}/v1/openapi.json`,
+    mcp: `${SITE}/mcp`,
     entities: getEntities().length,
     fields: publicFields().length,
     endpoints: {
