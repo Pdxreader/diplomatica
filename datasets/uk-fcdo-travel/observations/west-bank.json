@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "west-bank",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-12-01",
+  "as_of": "2026-12-01",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country. The FCDO advises against all but essential travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (1 December 2026): Updated information about location of recent violent incidents (‘Regional risks’ page).",
+  "release": "FCDO travel advice: Palestine travel advice, updated 1 December 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/palestine"
+ }
+]

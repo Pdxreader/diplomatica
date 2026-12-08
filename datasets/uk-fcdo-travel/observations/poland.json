@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "poland",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-12-01",
+  "as_of": "2026-12-01",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (1 December 2026): New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page).",
+  "release": "FCDO travel advice: Poland travel advice, updated 1 December 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/poland"
+ }
+]
