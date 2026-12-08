@@ -156,3 +156,8 @@ shown free on the site but never ends up in files we sell.
   approve a change, add it to `approved.json` and run `npm run refresh:leaders -- --offline`.
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.
+- `iana-tz/`, `public-holidays/`: time zones, UTC offset, daylight saving (next clock changes), the capital's
+  IANA zone, weekend days and national public holidays for this year and next, built by `npm run refresh:time`
+  from two pinned Python packages (`pip install -r scripts/refresh/requirements.txt`): `tzdata` (the IANA tz
+  database, public domain) and `holidays` (MIT). Holiday year pages live at `/holidays/<id>/<year>/` with an
+  `.ics` calendar file.

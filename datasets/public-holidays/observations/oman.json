@@ -1,0 +1,121 @@
+[
+ {
+  "entity_id": "oman",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "oman",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "oman",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "5 January (Tuesday): Isra' and Mi'raj (estimated)",
+    "11 January (Monday): Sultan's Accession Day",
+    "8 March (Monday): Eid al-Fitr (estimated)",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "11 March (Thursday): Eid al-Fitr (estimated)",
+    "15 May (Saturday): Eid al-Adha (estimated)",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha (estimated)",
+    "18 May (Tuesday): Eid al-Adha (estimated)",
+    "6 June (Sunday): Islamic New Year (estimated)",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "20 November (Saturday): National Day",
+    "21 November (Sunday): National Day",
+    "25 December (Saturday): Isra' and Mi'raj (estimated)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "oman",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "15 January (Thursday): Sultan's Accession Day",
+    "18 January (Sunday): Isra' and Mi'raj",
+    "19 March (Thursday): Eid al-Fitr",
+    "20 March (Friday): Eid al-Fitr",
+    "21 March (Saturday): Eid al-Fitr",
+    "22 March (Sunday): Eid al-Fitr",
+    "26 May (Tuesday): Eid al-Adha",
+    "27 May (Wednesday): Eid al-Adha",
+    "28 May (Thursday): Eid al-Adha",
+    "29 May (Friday): Eid al-Adha",
+    "18 June (Thursday): Islamic New Year",
+    "27 August (Thursday): Prophet's Birthday",
+    "25 November (Wednesday): National Day",
+    "26 November (Thursday): National Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "oman",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Friday and Saturday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

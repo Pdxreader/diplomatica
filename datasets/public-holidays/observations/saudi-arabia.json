@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "saudi-arabia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "saudi-arabia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "saudi-arabia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "22 February (Monday): Founding Day Holiday",
+    "9 March (Tuesday): Eid al-Fitr Holiday",
+    "10 March (Wednesday): Eid al-Fitr Holiday",
+    "11 March (Thursday): Eid al-Fitr Holiday",
+    "12 March (Friday): Eid al-Fitr Holiday",
+    "14 March (Sunday): Eid al-Fitr Holiday (observed)",
+    "15 May (Saturday): Day of Arafah",
+    "16 May (Sunday): Eid al-Adha Holiday",
+    "17 May (Monday): Eid al-Adha Holiday",
+    "18 May (Tuesday): Eid al-Adha Holiday",
+    "19 May (Wednesday): Eid al-Adha Holiday (observed)",
+    "23 September (Thursday): National Day Holiday"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "saudi-arabia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "22 February (Sunday): Founding Day Holiday",
+    "19 March (Thursday): Eid al-Fitr Holiday",
+    "20 March (Friday): Eid al-Fitr Holiday",
+    "21 March (Saturday): Eid al-Fitr Holiday",
+    "22 March (Sunday): Eid al-Fitr Holiday",
+    "23 March (Monday): Eid al-Fitr Holiday (observed)",
+    "24 March (Tuesday): Eid al-Fitr Holiday (observed)",
+    "26 May (Tuesday): Day of Arafah",
+    "27 May (Wednesday): Eid al-Adha Holiday",
+    "28 May (Thursday): Eid al-Adha Holiday",
+    "29 May (Friday): Eid al-Adha Holiday",
+    "31 May (Sunday): Eid al-Adha Holiday (observed)",
+    "23 September (Wednesday): National Day Holiday"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "saudi-arabia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Friday and Saturday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

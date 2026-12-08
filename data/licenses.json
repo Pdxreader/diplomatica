@@ -137,5 +137,13 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). Palestinian Central Bureau of Statistics, via Diplomatica Factbook.",
     "note": "PCBS allows copying, reuse and commercial use of its published statistics on condition that PCBS is named as the source."
+  },
+  {
+    "id": "public-domain-iana-tz",
+    "name": "Public domain (IANA tz database)",
+    "url": "https://ftp.iana.org/tz/data/LICENSE",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Derived from the IANA tz database, via Diplomatica Factbook. Public domain.",
+    "note": "The tz database's LICENSE file puts its code and data in the public domain (a few code files are BSD-3-Clause)."
   }
 ]

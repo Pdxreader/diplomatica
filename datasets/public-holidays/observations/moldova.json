@@ -1,0 +1,118 @@
+[
+ {
+  "entity_id": "moldova",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "moldova",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "moldova",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "7 January (Thursday): Christmas Day (by old style)",
+    "8 January (Friday): Christmas Day (by old style)",
+    "8 March (Monday): International Women's Day",
+    "1 May (Saturday): International Workers' Solidarity Day",
+    "2 May (Sunday): Easter",
+    "3 May (Monday): Easter",
+    "9 May (Sunday): Europe Day; Victory Day and Commemoration of the heroes fallen for Independence of Fatherland",
+    "10 May (Monday): Day of Rejoicing",
+    "1 June (Tuesday): International Children's Day",
+    "27 August (Friday): Republic of Moldova Independence Day",
+    "31 August (Tuesday): National Language Day",
+    "25 December (Saturday): Christmas Day (by new style)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "moldova",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "7 January (Wednesday): Christmas Day (by old style)",
+    "8 January (Thursday): Christmas Day (by old style)",
+    "8 March (Sunday): International Women's Day",
+    "12 April (Sunday): Easter",
+    "13 April (Monday): Easter",
+    "20 April (Monday): Day of Rejoicing",
+    "1 May (Friday): International Workers' Solidarity Day",
+    "9 May (Saturday): Europe Day; Victory Day and Commemoration of the heroes fallen for Independence of Fatherland",
+    "1 June (Monday): International Children's Day",
+    "27 August (Thursday): Republic of Moldova Independence Day",
+    "31 August (Monday): National Language Day",
+    "25 December (Friday): Christmas Day (by new style)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "moldova",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

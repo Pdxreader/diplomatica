@@ -1,0 +1,92 @@
+[
+ {
+  "entity_id": "antigua-and-barbuda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/Antigua"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "antigua-and-barbuda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "No. Clocks stay on standard time all year."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "antigua-and-barbuda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 1,
+  "value_num": 1,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "antigua-and-barbuda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/Antigua: UTC−04:00"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "antigua-and-barbuda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−04:00"
+  },
+  "value_num": -4,
+  "unit": "hours from UTC",
+  "note": "Standard time (not summer time)."
+ }
+]

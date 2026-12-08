@@ -1,0 +1,121 @@
+[
+ {
+  "entity_id": "vietnam",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "vietnam",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "vietnam",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "4 February (Thursday): 29 of Lunar New Year",
+    "5 February (Friday): Lunar New Year's Eve",
+    "6 February (Saturday): Lunar New Year",
+    "7 February (Sunday): Second Day of Lunar New Year",
+    "8 February (Monday): Third Day of Lunar New Year",
+    "9 February (Tuesday): Fourth Day of Lunar New Year",
+    "10 February (Wednesday): Fifth Day of Lunar New Year",
+    "16 April (Friday): Hung Kings' Commemoration Day",
+    "30 April (Friday): Liberation Day/Reunification Day",
+    "1 May (Saturday): International Labor Day",
+    "3 May (Monday): International Labor Day (observed)",
+    "2 September (Thursday): National Day",
+    "3 September (Friday): National Day",
+    "24 November (Wednesday): Vietnam Cultural Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "vietnam",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "16 February (Monday): Lunar New Year's Eve",
+    "17 February (Tuesday): Lunar New Year",
+    "18 February (Wednesday): Second Day of Lunar New Year",
+    "19 February (Thursday): Third Day of Lunar New Year",
+    "20 February (Friday): Fourth Day of Lunar New Year",
+    "26 April (Sunday): Hung Kings' Commemoration Day",
+    "27 April (Monday): Hung Kings' Commemoration Day (observed)",
+    "30 April (Thursday): Liberation Day/Reunification Day",
+    "1 May (Friday): International Labor Day",
+    "31 August (Monday): Day off (substituted from 08/22/2026)",
+    "1 September (Tuesday): National Day",
+    "2 September (Wednesday): National Day",
+    "24 November (Tuesday): Vietnam Cultural Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "vietnam",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

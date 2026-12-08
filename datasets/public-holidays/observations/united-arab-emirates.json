@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "united-arab-emirates",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "united-arab-emirates",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "united-arab-emirates",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 March (Wednesday): Eid al-Fitr Holiday (estimated)",
+    "11 March (Thursday): Eid al-Fitr Holiday (estimated)",
+    "15 May (Saturday): Day of Arafah (estimated)",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha Holiday (estimated)",
+    "18 May (Tuesday): Eid al-Adha Holiday (estimated)",
+    "6 June (Sunday): Islamic New Year (estimated)",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "2 December (Thursday): National Day",
+    "3 December (Friday): National Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "united-arab-emirates",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "19 March (Thursday): Eid al-Fitr Holiday",
+    "20 March (Friday): Eid al-Fitr",
+    "21 March (Saturday): Eid al-Fitr Holiday",
+    "22 March (Sunday): Eid al-Fitr Holiday",
+    "26 May (Tuesday): Day of Arafah",
+    "27 May (Wednesday): Eid al-Adha",
+    "28 May (Thursday): Eid al-Adha Holiday",
+    "29 May (Friday): Eid al-Adha Holiday",
+    "15 June (Monday): Islamic New Year",
+    "28 August (Friday): Prophet's Birthday",
+    "2 December (Wednesday): National Day",
+    "3 December (Thursday): National Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "united-arab-emirates",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

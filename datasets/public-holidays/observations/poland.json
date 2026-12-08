@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "poland",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "poland",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "poland",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "6 January (Wednesday): Epiphany",
+    "28 March (Sunday): Easter Sunday",
+    "29 March (Monday): Easter Monday",
+    "1 May (Saturday): National Day",
+    "3 May (Monday): National Day of the Third of May",
+    "16 May (Sunday): Pentecost",
+    "27 May (Thursday): Corpus Christi",
+    "15 August (Sunday): Assumption Day",
+    "1 November (Monday): All Saints' Day",
+    "11 November (Thursday): National Independence Day",
+    "24 December (Friday): Christmas Eve",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Second Day of Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "poland",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "6 January (Tuesday): Epiphany",
+    "5 April (Sunday): Easter Sunday",
+    "6 April (Monday): Easter Monday",
+    "1 May (Friday): National Day",
+    "3 May (Sunday): National Day of the Third of May",
+    "24 May (Sunday): Pentecost",
+    "4 June (Thursday): Corpus Christi",
+    "15 August (Saturday): Assumption Day",
+    "1 November (Sunday): All Saints' Day",
+    "11 November (Wednesday): National Independence Day",
+    "24 December (Thursday): Christmas Eve",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Second Day of Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "poland",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "russia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "Europe/Moscow"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "russia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "No. Clocks stay on standard time all year."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "russia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "russia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "Europe/Moscow (MSK+00 - Moscow area): UTC+03:00",
+    "Europe/Kaliningrad (MSK-01 - Kaliningrad): UTC+02:00",
+    "Europe/Kirov (MSK+00 - Kirov): UTC+03:00",
+    "Europe/Volgograd (MSK+00 - Volgograd): UTC+03:00",
+    "Europe/Astrakhan (MSK+01 - Astrakhan): UTC+04:00",
+    "Europe/Saratov (MSK+01 - Saratov): UTC+04:00",
+    "Europe/Ulyanovsk (MSK+01 - Ulyanovsk): UTC+04:00",
+    "Europe/Samara (MSK+01 - Samara, Udmurtia): UTC+04:00",
+    "Asia/Yekaterinburg (MSK+02 - Urals): UTC+05:00",
+    "Asia/Omsk (MSK+03 - Omsk): UTC+06:00",
+    "Asia/Novosibirsk (MSK+04 - Novosibirsk): UTC+07:00",
+    "Asia/Barnaul (MSK+04 - Altai): UTC+07:00",
+    "Asia/Tomsk (MSK+04 - Tomsk): UTC+07:00",
+    "Asia/Novokuznetsk (MSK+04 - Kemerovo): UTC+07:00",
+    "Asia/Krasnoyarsk (MSK+04 - Krasnoyarsk area): UTC+07:00",
+    "Asia/Irkutsk (MSK+05 - Irkutsk, Buryatia): UTC+08:00",
+    "Asia/Chita (MSK+06 - Zabaykalsky): UTC+09:00",
+    "Asia/Yakutsk (MSK+06 - Lena River): UTC+09:00",
+    "Asia/Khandyga (MSK+06 - Tomponsky, Ust-Maysky): UTC+09:00",
+    "Asia/Vladivostok (MSK+07 - Amur River): UTC+10:00",
+    "Asia/Ust-Nera (MSK+07 - Oymyakonsky): UTC+10:00",
+    "Asia/Magadan (MSK+08 - Magadan): UTC+11:00",
+    "Asia/Sakhalin (MSK+08 - Sakhalin Island): UTC+11:00",
+    "Asia/Srednekolymsk (MSK+08 - Sakha (E), N Kuril Is): UTC+11:00",
+    "Asia/Kamchatka (MSK+09 - Kamchatka): UTC+12:00",
+    "Asia/Anadyr (MSK+09 - Bering Sea): UTC+12:00"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "russia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC+02:00 to UTC+12:00"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 11 time zones."
+ }
+]
