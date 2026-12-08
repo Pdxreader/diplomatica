@@ -23,17 +23,29 @@ export const FUELS = [
 
 const col = (row, ...names) => { for (const n of names) if (row[n] != null) return row[n]; return undefined; };
 
+// Two layouts: the 2026 file (one row per area, year and source, with a
+// "Share of generation (%)" column) and the older long format (Category/Variable/Unit/Value).
+const fuelKey = (name) => FUELS.find(([f]) => f.toLowerCase() === String(name ?? '').trim().toLowerCase())?.[0];
+
 export function rowsFrom(records) {
   const data = new Map(); // entity -> year -> fuel -> share
   for (const r of records) {
-    if (col(r, 'Category') !== 'Electricity generation' || col(r, 'Subcategory') !== 'Fuel' || col(r, 'Unit') !== '%') continue;
-    const id = entityByIso3.get(col(r, 'ISO 3 code', 'Country code', 'iso3', 'ISO3', 'country_code'));
-    const v = Number(col(r, 'Value'));
-    if (!id || !Number.isFinite(v)) continue;
+    let fuel, v;
+    if (r['Share of generation (%)'] !== undefined) {
+      if (/^true$/i.test(r['Is aggregated source'] ?? '')) continue;
+      fuel = fuelKey(r['Electricity source']);
+      v = r['Share of generation (%)'] === '' ? NaN : Number(r['Share of generation (%)']);
+    } else {
+      if (col(r, 'Category') !== 'Electricity generation' || col(r, 'Subcategory') !== 'Fuel' || col(r, 'Unit') !== '%') continue;
+      fuel = fuelKey(col(r, 'Variable'));
+      v = Number(col(r, 'Value'));
+    }
+    const id = entityByIso3.get(col(r, 'ISO 3 code', 'Country code'));
+    if (!id || !fuel || !Number.isFinite(v)) continue;
     const y = String(col(r, 'Year'));
     if (!data.has(id)) data.set(id, new Map());
     if (!data.get(id).has(y)) data.get(id).set(y, new Map());
-    data.get(id).get(y).set(col(r, 'Variable'), v);
+    data.get(id).get(y).set(fuel, v);
   }
   const out = new Map();
   for (const [id, years] of data) {
@@ -69,7 +81,7 @@ async function main() {
   if (rows.size < 150) {
     console.error(`Ember: ${text.length} bytes, ${records.length} records; first 400 chars:\n${text.slice(0, 400)}`);
     const seen = (k) => [...new Set(records.slice(0, 200000).map((r) => r[k]))].slice(0, 25).join(' | ');
-    for (const k of ['Category', 'Subcategory', 'Unit', 'Variable', 'Area type']) console.error(`${k}: ${seen(k)}`);
+    for (const k of ['Electricity source', 'Is aggregated source', 'Category', 'Variable', 'Area type']) console.error(`${k}: ${seen(k)}`);
     throw new Error(`Ember: only ${rows.size} places mapped; the file layout may have changed`);
   }
   const r = writeObservations(SOURCE, rows);
