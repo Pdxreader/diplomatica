@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2025-09-24",
+  "as_of": "2025-09-24",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (24 September 2025): This travel advice was reviewed for accuracy and there are no significant updates.",
+  "release": "FCDO travel advice: South Georgia and South Sandwich Islands (British Overseas Territory) travel advice, updated 24 September 2025",
+  "url": "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands"
+ }
+]
