@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "libya",
+  "field_key": "economy.minimum_wage_monthly_usd",
+  "value": 207,
+  "value_num": 207,
+  "unit": "USD per month",
+  "period": "2024",
+  "as_of": "2026-12-08",
+  "source_id": "ilo-ilostat",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Statutory monthly minimum wage, converted to US dollars by the ILO. Some countries set several minimum wages by sector or region; the ILO reports the main one.",
+  "retrieved_at": "2026-12-08",
+  "release": "ILOSTAT, indicator EAR_INEE_CUR_NB_A",
+  "url": "https://rshiny.ilo.org/dataexplorer/?lang=en&id=EAR_INEE_CUR_NB_A"
+ },
+ {
+  "entity_id": "libya",
+  "field_key": "economy.minimum_wage_monthly_usd",
+  "value": 208,
+  "value_num": 208,
+  "unit": "USD per month",
+  "period": "2023",
+  "as_of": "2026-12-08",
+  "source_id": "ilo-ilostat",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Statutory monthly minimum wage, converted to US dollars by the ILO. Some countries set several minimum wages by sector or region; the ILO reports the main one.",
+  "retrieved_at": "2026-12-08",
+  "release": "ILOSTAT, indicator EAR_INEE_CUR_NB_A",
+  "url": "https://rshiny.ilo.org/dataexplorer/?lang=en&id=EAR_INEE_CUR_NB_A"
+ },
+ {
+  "entity_id": "libya",
+  "field_key": "economy.minimum_wage_monthly_usd",
+  "value": 93,
+  "value_num": 93,
+  "unit": "USD per month",
+  "period": "2022",
+  "as_of": "2026-12-08",
+  "source_id": "ilo-ilostat",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Statutory monthly minimum wage, converted to US dollars by the ILO. Some countries set several minimum wages by sector or region; the ILO reports the main one.",
+  "retrieved_at": "2026-12-08",
+  "release": "ILOSTAT, indicator EAR_INEE_CUR_NB_A",
+  "url": "https://rshiny.ilo.org/dataexplorer/?lang=en&id=EAR_INEE_CUR_NB_A"
+ }
+]
