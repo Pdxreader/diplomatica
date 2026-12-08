@@ -6,7 +6,7 @@
   "license_id": "cc-by-4.0",
   "cadence": "several updates a year; checked monthly by the Refresh data workflow",
   "priority": 50,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-08",
   "short_name": "World Bank",
   "note": "Latest WDI update seen: 2026-11-11. Series compiled by third parties (IMF, ITU, SIPRI, UN IGME) carry the wdi-third-party license.",
   "refresh": "npm run refresh:wb"

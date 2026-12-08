@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "western-sahara",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-06-29",
+  "as_of": "2026-06-29",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (29 June 2026): FCDO now advises against all travel to areas in Western Sahara within 40km North and West of 'the Berm' boundary line, including the city of Es Semara ('Warnings and insurance' page).",
+  "release": "FCDO travel advice: Western Sahara travel advice, updated 29 June 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/western-sahara"
+ }
+]

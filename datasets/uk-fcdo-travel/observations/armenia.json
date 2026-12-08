@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "armenia",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-03-01",
+  "as_of": "2026-03-01",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (1 March 2026): New information about entering Armenia across the land border from Iran (‘Entry requirements’ page)",
+  "release": "FCDO travel advice: Armenia travel advice, updated 1 March 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/armenia"
+ }
+]

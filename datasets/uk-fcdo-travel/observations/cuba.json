@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "cuba",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-09-25",
+  "as_of": "2026-09-25",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all but essential travel to the whole country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (25 September 2026): This travel advice has been reviewed for accuracy with changes made throughout, including protests in Cuba, power outages and fuel and water shortages, travel disruption, international card transactions, travel insurance, visa requirements, travelling to the USA from Cuba, taking money into Cuba, crime, money, taxis, emergency medical numbers and healthcare in Cuba (‘Warnings and insurance’, ‘Entry requirements’, ‘Safety and security’ and ‘Health’ pages).",
+  "release": "FCDO travel advice: Cuba travel advice, updated 25 September 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+ }
+]
