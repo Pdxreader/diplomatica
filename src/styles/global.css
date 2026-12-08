@@ -352,3 +352,5 @@ tr:last-child td { border-bottom: 0; }
 .feature img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
 .feature span { display: block; padding: 10px 12px; font-weight: 600; }
 .feature:hover { border-color: var(--accent); }
+.field-overview { margin: 0 0 24px; max-width: 72ch; }
+.field-overview p { margin: 0 0 8px; }
