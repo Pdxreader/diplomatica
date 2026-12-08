@@ -24,6 +24,11 @@ const via = (s) => (s === 'Diplomatica' ? 'Diplomatica, from the CIA World Factb
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, follow" />
+  <script is:inline>
+    // Embeds sit on other people's pages, so they stay light unless the embedding site
+    // asks for ?theme=dark or ?theme=auto (follow the reader's system setting).
+    (() => { const t = new URLSearchParams(location.search).get('theme'); if (t !== 'dark' && t !== 'auto') document.documentElement.dataset.theme = 'light'; else if (t === 'dark') document.documentElement.dataset.theme = 'dark'; })();
+  </script>
   <link rel="canonical" href={`${SITE}/rank/${f.key}/`} />
   <title>{f.label} by country, top 10 | Diplomatica</title>
   <base target="_blank" />

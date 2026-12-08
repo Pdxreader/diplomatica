@@ -23,6 +23,11 @@ const ogImage = new URL(image.path, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Apply a saved light/dark choice before the first paint (no flash). With no
+      // saved choice, global.css follows the system setting.
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
@@ -85,6 +90,30 @@ const ogImage = new URL(image.path, Astro.site).href;
           <a href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>API</a>
           <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
         </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <script is:inline>
+          // Light/dark toggle. Runs inline so the button shows without a layout shift;
+          // it stays hidden for visitors without JS, who get their system setting.
+          (() => {
+            const btn = document.getElementById('theme-toggle');
+            const root = document.documentElement;
+            const sys = matchMedia('(prefers-color-scheme: dark)');
+            const current = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
+            const label = () => { const l = `Switch to ${current() === 'dark' ? 'light' : 'dark'} mode`; btn.setAttribute('aria-label', l); btn.title = l; };
+            btn.addEventListener('click', () => {
+              const next = current() === 'dark' ? 'light' : 'dark';
+              root.dataset.theme = next;
+              try { localStorage.setItem('theme', next); } catch {}
+              label();
+            });
+            sys.addEventListener('change', label);
+            label();
+            btn.hidden = false;
+          })();
+        </script>
       </div>
     </header>
     <main class="wrap" id="main" tabindex="-1">
