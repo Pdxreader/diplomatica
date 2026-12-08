@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 4: Do not travel (due to the risk of crime, kidnapping, terrorism, unrest, and limited health care )"
+   "text": "Level 4: Do not travel (due to the risk of crime, kidnapping, terrorism, unrest, and limited health care)"
   },
   "value_num": 4,
   "unit": "level (1-4)",

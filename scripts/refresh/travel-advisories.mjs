@@ -32,8 +32,8 @@ async function us() {
       const id = byGec.get(c);
       if (!id) continue;
       const base = { entity_id: id, period: date, as_of: date, source_id: 'us-state-travel', license_id: 'public-domain-us-gov', method: 'reported', retrieved_at: TODAY,
-        release: `Travel Advisory for ${String(it.Title).split(' - ')[0]}, issued or updated ${longDate(date)}`, url: it.Link };
-      rows.set(id, [{ ...base, field_key: 'travel.us_advisory_level', value: { text: `Level ${level}: ${LEVEL[level]}${why ? ` (due to ${why.replace(/\s+,/g, ',')})` : ''}` }, value_num: level, unit: 'level (1-4)',
+        release: `${String(it.Title).split(' - ')[0].replace(/\s*Travel Advisory\s*$/i, '')} travel advisory, issued or updated ${longDate(date)}`, url: it.Link };
+      rows.set(id, [{ ...base, field_key: 'travel.us_advisory_level', value: { text: `Level ${level}: ${LEVEL[level]}${why ? ` (due to ${why.trim().replace(/\s+,/g, ',')})` : ''}` }, value_num: level, unit: 'level (1-4)',
         note: 'US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole.' }]);
     }
   }
@@ -73,7 +73,9 @@ async function uk() {
     const page = await getJson(`https://www.gov.uk/api/content/foreign-travel-advice/${slug}`);
     const alerts = page.details?.alert_status ?? [];
     const hit = ALERT.filter(([k]) => alerts.includes(k));
-    const text = hit.length ? hit.map((h) => h[2]).join(' ') : 'No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.';
+    const text = hit.length === 2 && hit[0][0] === 'avoid_all_travel_to_parts' && hit[1][0] === 'avoid_all_but_essential_travel_to_parts'
+      ? 'The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts.'
+      : hit.length ? hit.map((h) => h[2]).join(' ') : 'No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.';
     const date = String(page.public_updated_at ?? child.public_updated_at ?? TODAY).slice(0, 10);
     const change = strip(page.details?.change_description ?? '');
     for (const id of targets) {

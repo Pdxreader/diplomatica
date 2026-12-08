@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.som.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 4: Do not travel (due to risk of crime, kidnapping, terrorism, unrest, health, landmines, systematic mistreatment of women, systematic mistreatment of gay and lesbian individuals, piracy, abuse of residents in rehabilitation centers, and confiscation of passports by family members )"
+   "text": "Level 4: Do not travel (due to risk of crime, kidnapping, terrorism, unrest, health, landmines, systematic mistreatment of women, systematic mistreatment of gay and lesbian individuals, piracy, abuse of residents in rehabilitation centers, and confiscation of passports by family members)"
   },
   "value_num": 4,
   "unit": "level (1-4)",

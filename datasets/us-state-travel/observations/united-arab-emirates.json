@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 3: Reconsider travel (due to terrorism and armed conflict )"
+   "text": "Level 3: Reconsider travel (due to terrorism and armed conflict)"
   },
   "value_num": 3,
   "unit": "level (1-4)",
