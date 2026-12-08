@@ -54,8 +54,15 @@ export function rowsFrom(records) {
 async function main() {
   const res = await fetch(CSV, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' } });
   if (!res.ok) throw new Error(`Ember: ${res.status} ${res.statusText} for ${CSV}`);
-  const rows = rowsFrom(parseCsv(await res.text()));
-  if (rows.size < 150) throw new Error(`Ember: only ${rows.size} places mapped; the file layout may have changed`);
+  const text = await res.text();
+  const records = parseCsv(text);
+  const rows = rowsFrom(records);
+  if (rows.size < 150) {
+    console.error(`Ember: ${text.length} bytes, ${records.length} records; first 400 chars:\n${text.slice(0, 400)}`);
+    const seen = (k) => [...new Set(records.slice(0, 200000).map((r) => r[k]))].slice(0, 25).join(' | ');
+    for (const k of ['Category', 'Subcategory', 'Unit', 'Variable', 'Area type']) console.error(`${k}: ${seen(k)}`);
+    throw new Error(`Ember: only ${rows.size} places mapped; the file layout may have changed`);
+  }
   const r = writeObservations(SOURCE, rows);
   writeJson(`datasets/${SOURCE}/source.json`, {
     id: SOURCE,
