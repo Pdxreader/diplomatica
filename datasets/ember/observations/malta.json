@@ -1,0 +1,107 @@
+[
+ {
+  "entity_id": "malta",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "natural gas",
+     "text": "82.7% of total generation (2025)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "0.8% of total generation (2025)"
+    },
+    {
+     "label": "solar",
+     "text": "15.9% of total generation (2025)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.5% of total generation (2025)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "malta",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "natural gas",
+     "text": "84% of total generation (2024)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "0.5% of total generation (2024)"
+    },
+    {
+     "label": "solar",
+     "text": "15.1% of total generation (2024)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.5% of total generation (2024)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2024",
+  "as_of": "2024-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "malta",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "natural gas",
+     "text": "85.5% of total generation (2023)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "0.9% of total generation (2023)"
+    },
+    {
+     "label": "solar",
+     "text": "13.2% of total generation (2023)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.4% of total generation (2023)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2023",
+  "as_of": "2023-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ }
+]

@@ -1,0 +1,241 @@
+{
+  "about": "License of each WDI series as read from the World Bank metadata API on the last refresh. Rows from series not marked CC BY 4.0 carry wdi-third-party.",
+  "checked": "2026-12-08",
+  "series": {
+    "SP.POP.TOTL": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.POP.GROW": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.DYN.LE00.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.DYN.CBRT.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.DYN.CDRT.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.DYN.TFRT.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.DYN.IMRT.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NY.GDP.MKTP.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NY.GDP.PCAP.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NY.GDP.MKTP.PP.KD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NY.GDP.PCAP.PP.KD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "FP.CPI.TOTL.ZG": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SL.UEM.TOTL.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SL.TLF.CACT.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SL.TLF.TOTL.IN": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SI.POV.GINI": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SI.POV.NAHC": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NE.EXP.GNFS.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NE.IMP.GNFS.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "FI.RES.TOTL.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "EG.ELC.ACCS.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "IT.NET.USER.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "wdi-third-party"
+    },
+    "MS.MIL.XPND.GD.ZS": {
+      "license_type": "SIPRI terms and conditions",
+      "license_url": "https://www.sipri.org/about/terms-and-conditions",
+      "license_id": "wdi-third-party"
+    },
+    "SM.POP.NETM": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SH.STA.MMRT": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SH.H2O.BASW.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SI.POV.DDAY": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "BN.CAB.XOKA.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "GC.DOD.TOTL.GD.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "DT.DOD.DECT.CD": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "AG.LND.FRST.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "EN.GHG.ALL.MT.CE.AR5": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.URB.TOTL.IN.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SP.URB.GROW": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SE.ADT.LITR.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SE.ADT.LITR.MA.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SE.ADT.LITR.FE.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SH.XPD.CHEX.GD.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "SE.XPD.TOTL.GD.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NV.AGR.TOTL.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NV.IND.TOTL.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "NV.SRV.TOTL.ZS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    },
+    "IT.CEL.SETS": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "wdi-third-party"
+    },
+    "IT.CEL.SETS.P2": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "wdi-third-party"
+    },
+    "PA.NUS.FCRF": {
+      "license_type": "CC BY-4.0",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "license_id": "cc-by-4.0"
+    }
+  }
+}
