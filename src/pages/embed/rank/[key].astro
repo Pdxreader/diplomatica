@@ -15,6 +15,7 @@ const rows = ranking(f.key);
 const yr = commonYear(rows.slice(0, 10).map((r) => r.obs));
 const allSame = rows.slice(0, 10).every((r) => String(r.obs.period ?? '').includes(yr ?? '-'));
 const srcs = [...new Set(rows.slice(0, 10).map((r) => { const s = getSources().get(r.obs.source_id); return s?.id === 'cia-factbook-final' ? 'CIA World Factbook' : s?.short_name ?? s?.publisher; }).filter(Boolean))];
+const levels = f.unit === 'level (1-4)';
 const via = (s) => (s === 'Diplomatica' ? 'Diplomatica, from the CIA World Factbook' : s);
 ---
 <!doctype html>
@@ -29,15 +30,17 @@ const via = (s) => (s === 'Diplomatica' ? 'Diplomatica, from the CIA World Factb
 </head>
 <body class="embed">
   <main>
-    <h1>{f.label}: top 10 countries{yr ? ` (${allSame ? '' : 'mostly '}${yr})` : ''}</h1>
+    <h1>{levels ? `${f.label}s around the world` : `${f.label}: top 10 countries${yr ? ` (${allSame ? '' : 'mostly '}${yr})` : ''}`}</h1>
     <RankChart f={f} rows={rows} top={10} showMap={false} compact />
-    <p class="foot">Source: {srcs.map(via).join(', ')}. <a href={`${SITE}/rank/${f.key}/`}>Full ranking of {rows.length} countries at diplomatica.io</a></p>
+    <p class="foot">Source: {srcs.map(via).join(', ')}{levels ? ', latest advice for each country' : ''}. <a href={`${SITE}/rank/${f.key}/`}>Full ranking of {rows.length} countries at diplomatica.io</a></p>
   </main>
   <style is:global>
     body.embed { margin: 0; background: var(--surface); }
     body.embed main { padding: 28px 36px 20px; max-width: 1200px; }
     body.embed h1 { font-size: 1.7rem; margin: 0 0 4px; }
     body.embed .rc-cap { display: none; }
+    body.embed .rank-map svg { max-height: 285px; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+    body.embed .rm-legend { font-size: .8rem; }
     body.embed .foot { color: var(--ink-3); font-size: .9rem; margin: 14px 0 0; }
   </style>
 </body>

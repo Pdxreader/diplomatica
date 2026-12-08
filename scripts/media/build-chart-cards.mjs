@@ -3,7 +3,9 @@
 // served locally:
 //
 //   npx astro preview --port 4321 &
-//   node scripts/media/build-chart-cards.mjs [http://localhost:4321]
+//   node scripts/media/build-chart-cards.mjs [http://localhost:4321] [field.key ...]
+//
+// With field keys after the address, only those cards are redrawn.
 //
 // Needs Playwright with Chromium (cloud dev container), like build-cards.mjs.
 import fs from 'node:fs';
@@ -14,7 +16,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const base = process.argv[2] ?? 'http://localhost:4321';
-const keys = fs.readdirSync(path.join(ROOT, 'dist/embed/rank'));
+const only = process.argv.slice(3);
+const keys = only.length ? only : fs.readdirSync(path.join(ROOT, 'dist/embed/rank'));
 const OUT = path.join(ROOT, 'public/media/charts');
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
