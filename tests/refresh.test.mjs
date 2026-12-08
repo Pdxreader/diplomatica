@@ -71,21 +71,29 @@ test('Exchange rates keep the Factbook currency line, so the currency answer sti
   assert.equal(rows[0].license_id, 'wdi-third-party');
 });
 
-test('Fresh values more than 25% off the Factbook for the same period are flagged, not hidden', () => {
-  const fb = new Map([['economy.public_debt|2023', { value_num: 98.5 }], ['economy.gdp_ppp|2024', { value_num: 100 }]]);
+test('Fresh values far off the Factbook are flagged, not hidden: 2 points for rates, 25% for levels, never for external debt', () => {
+  const fb = new Map([['economy.public_debt|2023', { value_num: 98.5 }], ['economy.gdp_ppp|2024', { value_num: 100 }], ['people.population_growth|2025', { value_num: 0.02 }],
+    ['economy.inflation_cpi|2024', { value_num: 2 }], ['economy.debt_external|2023', { value_num: 1e9 }]]);
   const rows = new Map([['france', [
-    { field_key: 'economy.public_debt', period: '2023', value_num: 116, note: 'n' },
-    { field_key: 'economy.gdp_ppp', period: '2024', value_num: 140, note: 'n' },
-    { field_key: 'economy.gdp_ppp', period: '2025', value_num: 500, note: 'n' },
+    { field_key: 'economy.public_debt', unit: 'percent of GDP', period: '2023', value_num: 116, note: 'n' },
+    { field_key: 'economy.gdp_ppp', unit: 'USD', period: '2024', value_num: 140, note: 'n' },
+    { field_key: 'economy.gdp_ppp', unit: 'USD', period: '2025', value_num: 500, note: 'n' },
+    { field_key: 'people.population_growth', unit: 'percent', period: '2025', value_num: 0.47, note: 'n' },
+    { field_key: 'economy.inflation_cpi', unit: 'percent', period: '2024', value_num: 4.5, note: 'n' },
+    { field_key: 'economy.debt_external', unit: 'USD', period: '2023', value_num: 9e9, note: 'n' },
   ]]]);
   const flagged = flagDisagreements(rows, { lookup: () => fb });
-  assert.deepEqual(flagged.map((f) => f.field_key), ['economy.gdp_ppp']);
-  const [, ppp, later] = rows.get('france');
+  assert.deepEqual(flagged.map((f) => f.field_key), ['economy.gdp_ppp', 'economy.inflation_cpi', 'economy.public_debt']);
+  const [debt, ppp, later, growth, cpi] = rows.get('france');
+  assert.match(debt.note, /17.5 percentage points/);
+  assert.match(cpi.note, /2.5 percentage points/);
+  assert.equal(growth.review, undefined, 'a near-zero growth rate moving 0.45 points is not flagged');
   assert.equal(ppp.review, 'factbook-disagreement');
   assert.match(ppp.note, /Differs by 40% from the CIA World Factbook figure for 2024/);
   assert.match(ppp.note, /benchmark years/);
   assert.equal(ppp.value_num, 140, 'the fresh value is kept');
   assert.equal(later.review, undefined, 'no Factbook value for that period, nothing to compare');
+  assert.equal(rows.get('france')[5].review, undefined, 'external debt is never compared');
 });
 
 test('UNHCR rows: hosted, displaced and fled counts in the Factbook shape', async () => {
