@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "suriname",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "suriname",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "suriname",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "6 February (Saturday): Chinese New Year",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "22 March (Monday): Holi",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "1 May (Saturday): Labor Day",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "1 July (Thursday): Day of Freedoms",
+    "9 August (Monday): Indigenous People Day",
+    "10 October (Sunday): Day of the Maroons",
+    "28 October (Thursday): Diwali",
+    "25 November (Thursday): Independence Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Second Day of Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "suriname",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "17 February (Tuesday): Chinese New Year",
+    "3 March (Tuesday): Holi",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "1 July (Wednesday): Day of Freedoms",
+    "9 August (Sunday): Indigenous People Day",
+    "10 October (Saturday): Day of the Maroons",
+    "8 November (Sunday): Diwali",
+    "25 November (Wednesday): Independence Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Second Day of Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "suriname",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

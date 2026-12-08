@@ -40,6 +40,7 @@ function currency(e, v) {
 // Topic groups for the questions, in page order.
 export const TOPICS = [
   { id: 'basics', title: 'Basics' },
+  { id: 'travel', title: 'Time, holidays and travel' },
   { id: 'people', title: 'People and society' },
   { id: 'economy', title: 'Economy' },
   { id: 'government', title: 'Government' },
@@ -120,6 +121,9 @@ export function quickAnswers(e, entities = []) {
   if (cur) add('basics', v.get('economy.currency') ? 'economy.currency' : 'economy.exchange_rates', `What currency does ${the} use?`, `${The} uses ${cur}.`);
 
   if (!place) return out;
+
+  // Time, holidays and travel
+  travelAnswers(e, v, add);
 
   // People and society
   const growth = num('people.population_growth');
@@ -223,4 +227,28 @@ export function quickAnswers(e, entities = []) {
   const res = txt('geography.natural_resources');
   if (plain(res, 400) && !/^none/i.test(res)) add('geography', 'geography.natural_resources', `What natural resources does ${the} have?`, `${possessive(The)} natural resources include ${joinAnd(topOf(res, 6))}.`);
   return out;
+}
+
+// Time zone, daylight saving, weekend and public holiday questions (datasets/iana-tz, datasets/public-holidays).
+function travelAnswers(e, v, add) {
+  const the = nameIn(e), The = NameIn(e);
+  const zones = v.get('travel.time_zones'), count = v.get('travel.time_zone_count'), off = v.get('travel.utc_offset');
+  const capZone = firstText(v.get('travel.capital_time_zone')?.value);
+  const dst = firstText(v.get('travel.daylight_saving')?.value);
+  const noDst = /^No\b/.test(dst);
+  if (off && count?.value_num === 1) {
+    add('travel', 'travel.utc_offset', `What time zone is ${the} in?`, `${The} is on ${firstText(off.value)}${capZone ? ` (IANA zone ${capZone})` : ''}${noDst ? ' all year, with no daylight saving time' : ', moving one hour ahead in summer'}.`, off);
+  } else if (off && count?.value_num > 1) {
+    add('travel', 'travel.time_zone_count', `How many time zones does ${the} have?`, `${The} has ${count.value_num} time zones, from ${firstText(off.value).replace(' to ', ' to ')}.${capZone ? ` The capital uses ${capZone.replace(/_/g, ' ')} time.` : ''}`, count);
+  }
+  if (dst && !(noDst && count?.value_num === 1)) add('travel', 'travel.daylight_saving', `Does ${the} use daylight saving time?`, dst);
+  const wk = firstText(v.get('travel.weekend_days')?.value);
+  if (wk && wk !== 'Saturday and Sunday') add('travel', 'travel.weekend_days', `What days are the weekend in ${the}?`, `The weekend in ${the} is ${wk}.`);
+  const hc = v.get('travel.public_holiday_count');
+  const hl = v.get('travel.public_holidays');
+  if (hc?.value_num && hl) {
+    const first = hl.value?.list?.[0];
+    const region = (hl.note ?? '').match(/^Holidays in ([^.;]+)\./)?.[1];
+    add('travel', 'travel.public_holidays', `How many public holidays does ${the} have in ${hc.period}?`, `${The} has ${hc.value_num} public holidays in ${hc.period}${region ? ` in ${region}` : ''}${first ? `, starting with ${first.split(': ')[1]} on ${first.split(' (')[0]}` : ''}${stamp(hc).replace(/^ \(\d{4}, /, ' (')}.`, hl);
+  }
 }

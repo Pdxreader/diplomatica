@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "paraguay",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "paraguay",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "paraguay",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "1 March (Monday): Patriots Day",
+    "25 March (Thursday): Maundy Thursday",
+    "26 March (Friday): Good Friday",
+    "28 March (Sunday): Easter Sunday",
+    "1 May (Saturday): Workers' Day",
+    "14 May (Friday): National Holiday",
+    "15 May (Saturday): National Independence Day",
+    "12 June (Saturday): Chaco Armistice Day",
+    "20 June (Sunday): Constitution Oath Day",
+    "15 August (Sunday): Asuncion Foundation's Day",
+    "29 September (Wednesday): Boqueron Battle Day",
+    "8 December (Wednesday): Caacupe Virgin Day",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "paraguay",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "1 March (Sunday): Patriots Day",
+    "2 April (Thursday): Maundy Thursday",
+    "3 April (Friday): Good Friday",
+    "5 April (Sunday): Easter Sunday",
+    "1 May (Friday): Workers' Day",
+    "14 May (Thursday): National Holiday",
+    "15 May (Friday): National Independence Day",
+    "12 June (Friday): Chaco Armistice Day",
+    "22 June (Monday): Constitution Oath Day",
+    "15 August (Saturday): Asuncion Foundation's Day",
+    "29 September (Tuesday): Boqueron Battle Day",
+    "8 December (Tuesday): Caacupe Virgin Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "paraguay",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

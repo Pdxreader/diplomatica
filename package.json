@@ -20,7 +20,8 @@
     "refresh:photos": "node scripts/media/commons-photos.mjs",
     "build:media": "node scripts/media/build-media.mjs --all",
     "refresh:wpp": "node scripts/refresh/un-wpp.mjs",
-    "export:snapshot": "node scripts/export-snapshot.mjs"
+    "export:snapshot": "node scripts/export-snapshot.mjs",
+    "refresh:time": "node scripts/refresh/time-holidays.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

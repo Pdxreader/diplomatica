@@ -1,0 +1,114 @@
+[
+ {
+  "entity_id": "western-sahara",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "western-sahara",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "western-sahara",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "27 February (Saturday): Proclamation of the SADR",
+    "8 March (Monday): First Martyr",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 May (Monday): Creation of the Polisario Front",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "20 May (Thursday): Commencement of the Armed Struggle",
+    "6 June (Sunday): Islamic New Year (estimated)",
+    "9 June (Wednesday): Martyrs' Day",
+    "17 June (Thursday): Uprising Day",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "12 October (Tuesday): National Unity Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "western-sahara",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "27 February (Friday): Proclamation of the SADR",
+    "8 March (Sunday): First Martyr",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "10 May (Sunday): Creation of the Polisario Front",
+    "20 May (Wednesday): Commencement of the Armed Struggle",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "9 June (Tuesday): Martyrs' Day",
+    "16 June (Tuesday): Islamic New Year (estimated)",
+    "17 June (Wednesday): Uprising Day",
+    "25 August (Tuesday): Prophet's Birthday (estimated)",
+    "12 October (Monday): National Unity Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "western-sahara",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

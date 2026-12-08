@@ -1,0 +1,118 @@
+[
+ {
+  "entity_id": "barbados",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "barbados",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "barbados",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "21 January (Thursday): Errol Barrow Day",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "28 April (Wednesday): National Heroes Day",
+    "1 May (Saturday): May Day",
+    "17 May (Monday): Pentecost Monday",
+    "1 August (Sunday): Emancipation Day",
+    "2 August (Monday): Kadooment Day",
+    "3 August (Tuesday): Emancipation Day (observed)",
+    "30 November (Tuesday): Independence Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "barbados",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "21 January (Wednesday): Errol Barrow Day",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "28 April (Tuesday): National Heroes Day",
+    "1 May (Friday): May Day",
+    "25 May (Monday): Pentecost Monday",
+    "1 August (Saturday): Emancipation Day",
+    "3 August (Monday): Kadooment Day",
+    "30 November (Monday): Independence Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "barbados",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

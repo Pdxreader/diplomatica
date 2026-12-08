@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "uganda",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "uganda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 16,
+  "value_num": 16,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "uganda",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "26 January (Tuesday): NRM Liberation Day",
+    "16 February (Tuesday): Archbishop Janani Luwum Day",
+    "8 March (Monday): Women's Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "1 May (Saturday): Labor Day",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "3 June (Thursday): Uganda Martyrs' Day",
+    "9 June (Wednesday): National Heroes' Day",
+    "9 October (Saturday): Independence Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "uganda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "15 January (Thursday): General Elections",
+    "16 January (Friday): General Elections",
+    "26 January (Monday): NRM Liberation Day",
+    "16 February (Monday): Archbishop Janani Luwum Day",
+    "8 March (Sunday): Women's Day",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "3 June (Wednesday): Uganda Martyrs' Day",
+    "9 June (Tuesday): National Heroes' Day",
+    "9 October (Friday): Independence Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "uganda",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

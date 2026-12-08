@@ -1,0 +1,103 @@
+[
+ {
+  "entity_id": "australia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "Australia/Sydney"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "australia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes in parts of the country (including Australia/Sydney: New South Wales (most areas)). Clocks next go back 1 hour on 4 April 2027 and go forward 1 hour on 3 October 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "australia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 5,
+  "value_num": 5,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "australia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "Australia/Sydney (New South Wales (most areas)): UTC+10:00, UTC+11:00 in summer",
+    "Australia/Lord Howe (Lord Howe Island): UTC+10:30, UTC+11:00 in summer",
+    "Antarctica/Macquarie (Macquarie Island): UTC+10:00, UTC+11:00 in summer",
+    "Australia/Hobart (Tasmania): UTC+10:00, UTC+11:00 in summer",
+    "Australia/Melbourne (Victoria): UTC+10:00, UTC+11:00 in summer",
+    "Australia/Broken Hill (New South Wales (Yancowinna)): UTC+09:30, UTC+10:30 in summer",
+    "Australia/Brisbane (Queensland (most areas)): UTC+10:00",
+    "Australia/Lindeman (Queensland (Whitsunday Islands)): UTC+10:00",
+    "Australia/Adelaide (South Australia): UTC+09:30, UTC+10:30 in summer",
+    "Australia/Darwin (Northern Territory): UTC+09:30",
+    "Australia/Perth (Western Australia (most areas)): UTC+08:00",
+    "Australia/Eucla (Western Australia (Eucla)): UTC+08:45"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "australia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC+08:00 to UTC+10:30"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 5 time zones."
+ }
+]
