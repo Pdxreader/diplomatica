@@ -70,6 +70,10 @@ for (const sm of SITEMAPS) {
     if (r.status === 403) {
       console.error(`${key.client_email} is not an owner of ${PROPERTY} yet. Trying DNS self-verification.`);
       if (await selfVerify()) {
+        // A verified owner still has to add the property to its own Search Console
+        // account (sites.add) before the Search Console API accepts it.
+        const add = await fetch(`${API}/sites/${site}`, { method: 'PUT', headers: auth });
+        console.log(`Add ${PROPERTY} to ${key.client_email}'s Search Console: HTTP ${add.status}${add.ok ? '' : ` ${(await add.text()).slice(0, 300)}`}`);
         const again = await fetch(`${API}/sites/${site}/sitemaps/${encodeURIComponent(sm)}`, { method: 'PUT', headers: auth });
         if (again.ok) { console.log(`Submitted ${sm} to ${PROPERTY}.`); continue; }
         console.error(`Retry after verification: HTTP ${again.status}. Google can take a few minutes to apply a new owner; the next run will submit.`);
