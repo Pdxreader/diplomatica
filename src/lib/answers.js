@@ -127,7 +127,7 @@ export function quickAnswers(e, entities = []) {
   const earn = num('economy.average_monthly_earnings_usd'), earnPpp = num('economy.average_monthly_earnings_ppp');
   if (earn) add('economy', 'economy.average_monthly_earnings_usd', `What is the average salary in ${the}?`, `Employees in ${the} earn on average ${earn.t}${stamp(earn.o)}.${earnPpp ? ` Adjusted for local prices that is ${earnPpp.t}.` : ''}${rankNote('economy.average_monthly_earnings_usd', 'average earnings')}`);
   const minw = num('economy.minimum_wage_monthly_usd');
-  if (minw) add('economy', 'economy.minimum_wage_monthly_usd', `What is the minimum wage in ${the}?`, `The monthly minimum wage in ${the} is about ${minw.t}${stamp(minw.o)}.`);
+  if (minw) add('economy', 'economy.minimum_wage_monthly_usd', `What is the minimum wage in ${the}?`, `The minimum wage in ${the} is about ${minw.t}${stamp(minw.o)}.`);
   const hours = num('people.average_weekly_hours');
   if (hours) add('economy', 'people.average_weekly_hours', `How many hours a week do people work in ${the}?`, `Employed people in ${the} work on average ${hours.t}${stamp(hours.o)}.${rankNote('people.average_weekly_hours', 'hours worked')}`);
 

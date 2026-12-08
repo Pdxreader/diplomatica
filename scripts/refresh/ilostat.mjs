@@ -2,7 +2,8 @@
 // Refreshes datasets/ilo-ilostat/: average monthly earnings, the monthly minimum wage
 // and average weekly hours worked, from the ILO's ILOSTAT API (CC BY 4.0 for
 // datasets published since 3 May 2023: https://www.ilo.org/rights-and-permissions).
-// Keeps the latest year per country (2015 or later) and the two years before it.
+// Keeps the latest year per country (2015 or later) and the two years before it. Values
+// under 1 (a zero reported where a country has no single national figure) are skipped.
 //
 //   npm run refresh:ilo
 import { entityByIso3, writeObservations, TODAY } from './lib.mjs';
@@ -29,7 +30,7 @@ for (const s of SERIES) {
   for (let i = 0; i < 4 && !text; i++) {
     try { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status}`); text = await r.text(); } catch (e) { if (i === 3) throw new Error(`${s.id}: ${e.message}`); await new Promise((r) => setTimeout(r, 3000 * 2 ** i)); }
   }
-  const data = parseCsv(text).filter((r) => (!s.cur || r.classif1 === s.cur) && r.obs_value !== '' && +r.time >= FIRST_YEAR);
+  const data = parseCsv(text).filter((r) => (!s.cur || r.classif1 === s.cur) && r.obs_value !== '' && +r.obs_value >= 1 && +r.time >= FIRST_YEAR);
   // One value per country and year: the first source listed (ILOSTAT lists its preferred source first).
   const by = new Map();
   for (const r of data) {

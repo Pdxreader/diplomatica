@@ -7,7 +7,7 @@ import RankChart from '../../components/RankChart.astro';
 import fs from 'node:fs';
 // Share image drawn from the embed chart (scripts/media/build-chart-cards.mjs), when one exists.
 const cardPath = `/media/charts/${Astro.params.key}.jpg`;
-const image = fs.existsSync(`public${cardPath}`) ? { path: cardPath, width: 1200, height: 630, alt: `Bar chart of the top 10 countries by ${getField(Astro.params.key).label}` } : undefined;
+const image = fs.existsSync(`public${cardPath}`) ? { path: cardPath, width: 1200, height: 630, alt: getField(Astro.params.key).unit === 'level (1-4)' ? `World map of ${getField(Astro.params.key).label}s` : `Bar chart of the top 10 countries by ${getField(Astro.params.key).label}` } : undefined;
 
 export function getStaticPaths() {
   return getFields().filter((f) => f.rankable && f.tier !== 'premium').map((f) => ({ params: { key: f.key } }));
