@@ -5,7 +5,7 @@
 // Runs as a Cloudflare Pages Function (functions/mcp.js). `loadJson(path)` reads a
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.0.0', websiteUrl: 'https://diplomatica.io' };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.0.1', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
@@ -20,7 +20,7 @@ export const TOOLS = [
     name: 'search_countries',
     title: 'Search countries',
     description: 'Find countries, territories and oceans by name, ISO code or region. Returns ids to use with the other tools, plus capital and population.',
-    inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Name, ISO 2 or 3 letter code, or region, e.g. "japan", "DE", "West Africa". Leave empty to list all.' }, limit: { type: 'integer', minimum: 1, maximum: 261, default: 10 } } },
+    inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Name, ISO 2 or 3 letter code, or region, e.g. "japan", "DE", "West Africa". Leave empty to list all.' }, limit: { type: 'integer', minimum: 1, maximum: 261, default: 10, description: 'Most places to return (1-261, default 10).' } } },
     annotations: { title: 'Search countries', ...READ_ONLY },
   },
   {
@@ -34,21 +34,21 @@ export const TOOLS = [
     name: 'get_facts',
     title: 'Get specific facts',
     description: 'One or more facts (by field key) for one or more countries, each with value, period, source, license and citation. Use it to compare countries.',
-    inputSchema: { type: 'object', required: ['countries', 'fields'], properties: { countries: { type: 'array', items: { type: 'string' }, maxItems: 20 }, fields: { type: 'array', items: { type: 'string' }, maxItems: 20, description: 'Field keys from list_fields, e.g. ["people.population", "government.capital"].' } } },
+    inputSchema: { type: 'object', required: ['countries', 'fields'], properties: { countries: { type: 'array', items: { type: 'string' }, maxItems: 20, description: 'Up to 20 country ids, names or ISO codes, e.g. ["japan", "DE"].' }, fields: { type: 'array', items: { type: 'string' }, maxItems: 20, description: 'Field keys from list_fields, e.g. ["people.population", "government.capital"].' } } },
     annotations: { title: 'Get specific facts', ...READ_ONLY },
   },
   {
     name: 'rank_countries',
     title: 'Rank countries',
     description: 'Rank sovereign states by a numeric field (highest first, or lowest first with order "asc"). Use list_fields with rankable_only to find fields.',
-    inputSchema: { type: 'object', required: ['field'], properties: { field: { type: 'string', description: 'Field key, e.g. "people.population".' }, order: { type: 'string', enum: ['desc', 'asc'], default: 'desc' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10 } } },
+    inputSchema: { type: 'object', required: ['field'], properties: { field: { type: 'string', description: 'Field key, e.g. "people.population".' }, order: { type: 'string', enum: ['desc', 'asc'], default: 'desc', description: '"desc" for highest first (default), "asc" for lowest first.' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10, description: 'How many countries to return (1-200, default 10).' } } },
     annotations: { title: 'Rank countries', ...READ_ONLY },
   },
   {
     name: 'list_fields',
     title: 'List fields',
     description: 'The field catalog: keys, labels, units and categories. Filter by category, by words in the label, or to rankable (numeric) fields.',
-    inputSchema: { type: 'object', properties: { category: { type: 'string' }, query: { type: 'string', description: 'Words to match in the label or key, e.g. "gdp".' }, rankable_only: { type: 'boolean', default: false } } },
+    inputSchema: { type: 'object', properties: { category: { type: 'string', description: 'Only fields in this category, e.g. "economy" or "people".' }, query: { type: 'string', description: 'Words to match in the label or key, e.g. "gdp".' }, rankable_only: { type: 'boolean', default: false, description: 'true to return only numeric fields that rank_countries can use.' } } },
     annotations: { title: 'List fields', ...READ_ONLY },
   },
 ];
