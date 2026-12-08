@@ -11,7 +11,9 @@ import { parseCsv } from './un-wpp.mjs';
 const SOURCE = 'ember';
 const KEY = 'energy.electricity_generation_sources';
 const YEARS = 3;
-const CSV = 'https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv';
+// Ember moved its yearly file in 2026; the old address now holds a notice with the new one,
+// which the script follows if this address moves again.
+const CSV = 'https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv';
 
 // Ember fuel -> label, in display order.
 export const FUELS = [
@@ -25,7 +27,7 @@ export function rowsFrom(records) {
   const data = new Map(); // entity -> year -> fuel -> share
   for (const r of records) {
     if (col(r, 'Category') !== 'Electricity generation' || col(r, 'Subcategory') !== 'Fuel' || col(r, 'Unit') !== '%') continue;
-    const id = entityByIso3.get(col(r, 'ISO 3 code', 'Country code'));
+    const id = entityByIso3.get(col(r, 'ISO 3 code', 'Country code', 'iso3', 'ISO3', 'country_code'));
     const v = Number(col(r, 'Value'));
     if (!id || !Number.isFinite(v)) continue;
     const y = String(col(r, 'Year'));
@@ -52,10 +54,17 @@ export function rowsFrom(records) {
 }
 
 async function main() {
-  const res = await fetch(CSV, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' } });
-  if (!res.ok) throw new Error(`Ember: ${res.status} ${res.statusText} for ${CSV}`);
-  const text = await res.text();
-  const records = parseCsv(text);
+  let url = CSV, text, records;
+  for (let hop = 0; hop < 3; hop++) {
+    const res = await fetch(url, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' } });
+    if (!res.ok) throw new Error(`Ember: ${res.status} ${res.statusText} for ${url}`);
+    text = await res.text();
+    records = parseCsv(text);
+    const moved = records.length === 1 && records[0].new_url;
+    if (!moved) break;
+    console.log(`Ember: ${url} moved to ${moved}`);
+    url = moved;
+  }
   const rows = rowsFrom(records);
   if (rows.size < 150) {
     console.error(`Ember: ${text.length} bytes, ${records.length} records; first 400 chars:\n${text.slice(0, 400)}`);
