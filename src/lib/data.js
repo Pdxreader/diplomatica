@@ -248,6 +248,7 @@ export function formatNum(obs, f) {
   if (n == null) return obs?.value_text ?? '';
   const unit = obs.unit ?? f?.unit;
   if (unit === 'USD') return formatUsd(n);
+  if (unit === 'level (1-4)') return `Level ${n}`;
   if (unit === 'people') return formatNumber(n, 0);
   if (unit === 'percent of GDP') return `${formatNumber(n)}% of GDP`;
   if (unit === 'percent' || unit === 'percent of population') return `${formatNumber(n)}%`;

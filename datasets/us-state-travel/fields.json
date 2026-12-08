@@ -1,0 +1,3 @@
+[
+ {"key": "travel.us_advisory_level", "aliases": [], "category": "travel", "label": "US travel advisory level", "description": "The US State Department's travel advisory for the country, from Level 1 (exercise normal precautions) to Level 4 (do not travel), with the reasons it gives.", "unit": "level (1-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": true, "higher_is": "worse"}
+]
