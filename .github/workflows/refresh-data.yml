@@ -41,6 +41,8 @@ jobs:
         continue-on-error: true
       - run: npm run refresh:travel
         continue-on-error: true
+      - run: npm run refresh:ilo
+        continue-on-error: true
       - run: npm run build:derived
       - run: npm run refresh:leaders
         # One source being down should not block the others.
