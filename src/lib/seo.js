@@ -12,7 +12,7 @@ export const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // The date the country page layout last changed in a way readers would notice.
 // Bump it with any change to the questions, sections or wording of country pages.
-export const COUNTRY_TEMPLATE_DATE = '2026-12-03';
+export const COUNTRY_TEMPLATE_DATE = '2026-12-08';
 
 // When a country page last changed: its newest fact check or the layout date,
 // whichever is later. Shown on the page, in JSON-LD and as the sitemap lastmod.

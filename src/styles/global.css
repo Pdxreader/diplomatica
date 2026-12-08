@@ -304,3 +304,5 @@ tr:last-child td { border-bottom: 0; }
 .related ul.chips { list-style: none; padding: 0; margin: 0; }
 .compare-links { columns: 2 220px; padding-left: 1.1em; margin: 0; }
 .qa .qa-h { font-family: var(--sans); font-size: 1.02rem; font-weight: 600; margin: 0; line-height: 1.35; }
+.field-overview { margin: 0 0 24px; max-width: 72ch; }
+.field-overview p { margin: 0 0 8px; }
