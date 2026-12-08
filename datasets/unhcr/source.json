@@ -1,0 +1,12 @@
+{
+  "id": "unhcr",
+  "publisher": "UNHCR, the UN Refugee Agency",
+  "dataset": "Refugee Data Finder: population statistics",
+  "url": "https://www.unhcr.org/refugee-statistics/",
+  "license_id": "cc-by-4.0",
+  "cadence": "yearly (end-year figures each June); checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "UNHCR",
+  "refresh": "npm run refresh:unhcr"
+}

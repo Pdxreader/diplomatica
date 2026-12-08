@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { entityByIso3, writeObservations, writeJson, TODAY, ROOT } from './lib.mjs';
+import { entityByIso3, writeObservations, writeJson, TODAY, ROOT, flagDisagreements, writeReview } from './lib.mjs';
 
 const SOURCE = 'un-wpp';
 const LAST_YEAR = new Date().getUTCFullYear() - 1;
@@ -126,6 +126,7 @@ async function main() {
   const wbDir = path.join(ROOT, 'datasets/wb-wdi/observations');
   const skip = new Set(fs.existsSync(wbDir) ? fs.readdirSync(wbDir).map((f) => f.replace(/\.json$/, '')) : []);
   const rows = rowsFor(records, rev, { skip });
+  writeReview(SOURCE, flagDisagreements(rows));
   const res = writeObservations(SOURCE, rows);
   writeJson(`datasets/${SOURCE}/source.json`, {
     id: SOURCE,

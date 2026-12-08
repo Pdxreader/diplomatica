@@ -1,0 +1,25 @@
+[
+ {
+  "entity_id": "maldives",
+  "field_key": "transnational.refugees_and_idps",
+  "value": {
+   "items": [
+    {
+     "label": "refugees from this country, living abroad",
+     "text": "62 (2025)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "people",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "unhcr",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "End-of-year figures. Refugees and asylum-seekers are counted in the country hosting them; IDPs are displaced inside their own country. Palestine refugees under UNRWA are not included.",
+  "retrieved_at": "2026-12-08",
+  "release": "UNHCR Refugee Data Finder, 2025 end-year population statistics",
+  "url": "https://www.unhcr.org/refugee-statistics/download/"
+ }
+]

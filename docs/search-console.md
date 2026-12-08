@@ -12,7 +12,8 @@ and free (the Search Console API has no charge).
 
 1. **Google Cloud project.** Open <https://console.cloud.google.com/projectcreate>,
    create a project named `diplomatica-search` (no billing account needed).
-2. **Turn on the API.** Open
+2. **Turn on the APIs.** Enable the Search Console API and the Site Verification API (<https://console.cloud.google.com/apis/library/siteverification.googleapis.com>).
+   Search Console API: Open
    <https://console.cloud.google.com/apis/library/searchconsole.googleapis.com>,
    check the new project is selected at the top, and click **Enable**.
 3. **Service account.** Open
@@ -29,6 +30,12 @@ and free (the Search Console API has no charge).
    <https://search.google.com/search-console/users?resource_id=sc-domain%3Adiplomatica.io>,
    **Add user**, paste the service account email, permission **Owner**.
    (Submitting sitemaps needs Owner; Full is not always enough.)
+   - If it says **"Failed to add user: email not found"** (a Google bug with new
+     service accounts since April 2026), skip this step. On its first run the
+     workflow has the service account verify the domain itself: the log prints a
+     `TXT diplomatica.io google-site-verification=...` record. Add it in Cloudflare
+     (DNS > Records > Add record, type TXT, name `@`, DNS only), run the workflow
+     again, and the service account becomes a verified owner.
 6. **GitHub secret.** Open
    <https://github.com/Pdxreader/diplomatica/settings/secrets/actions/new>, name
    `GSC_SERVICE_ACCOUNT_JSON`, paste the whole contents of the JSON file, **Add secret**.
