@@ -105,6 +105,9 @@ test('Ember rows: generation shares by fuel, latest years, zero shares left out'
   const rows = rowsFrom([rec('Nuclear', 67.33), rec('Coal', 0), rec('Wind', 9.1), rec('Nuclear', 500, '2025', 'TWh'), rec('Nuclear', 65, '2024')]).get('france');
   assert.deepEqual(rows.map((r) => r.period), ['2025', '2024']);
   assert.deepEqual(rows[0].value.items, [{ label: 'nuclear', text: '67.3% of total generation (2025)' }, { label: 'wind', text: '9.1% of total generation (2025)' }]);
+  const wide = (src, share, agg = 'False') => ({ Area: 'France', 'ISO 3 code': 'FRA', Year: '2025', 'Area type': 'Country or economy', 'Electricity source': src, 'Is aggregated source': agg, 'Share of generation (%)': String(share) });
+  const w = rowsFrom([wide('Nuclear', 67.33), wide('Clean', 95, 'True'), wide('Other fossil', 1.2), wide('Hydro', '')]).get('france');
+  assert.deepEqual(w[0].value.items.map((i) => i.label), ['other fossil fuels', 'nuclear']);
 });
 
 test('Wikidata leaders: office holder beats direct statement, latest start wins, US skipped', () => {
