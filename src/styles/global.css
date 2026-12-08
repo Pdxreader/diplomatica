@@ -15,11 +15,17 @@
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --max: 1160px;
+  --chart-bar: #2f8a91;
+  --q0: #d4e9ea; --q1: #9fcfd2; --q2: #5fadb2; --q3: #2b858c; --q4: #0c535b; --q-none: var(--line);
   color-scheme: light;
 }
 
+/* Theme. With no saved choice the site follows the visitor's system setting; the
+   header toggle saves "light" or "dark" in localStorage and an inline script in
+   Base.astro sets <html data-theme> before first paint. The dark values appear twice
+   (system preference, and explicit choice) so the site still works without JS. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #121417;
     --surface: #1a1d21;
     --surface-2: #22262b;
@@ -31,8 +37,28 @@
     --accent-ink: #8fd6db;
     --accent-soft: #1d3436;
     --gold: #d7aa5c;
+    /* Charts: in dark mode the map ramp runs dim to bright, so "more" still stands out. */
+    --chart-bar: #4fb0b7;
+    --q0: #275a5f; --q1: #3a8389; --q2: #5aaab0; --q3: #8fd0d4; --q4: #c9eef0; --q-none: #33383e;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #121417;
+  --surface: #1a1d21;
+  --surface-2: #22262b;
+  --ink: #ecebe6;
+  --ink-2: #c1c3c6;
+  --ink-3: #8e9399;
+  --line: #2f343a;
+  --accent: #6cc3c9;
+  --accent-ink: #8fd6db;
+  --accent-soft: #1d3436;
+  --gold: #d7aa5c;
+  /* Charts: in dark mode the map ramp runs dim to bright, so "more" still stands out. */
+  --chart-bar: #4fb0b7;
+  --q0: #275a5f; --q1: #3a8389; --q2: #5aaab0; --q3: #8fd0d4; --q4: #c9eef0; --q-none: #33383e;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -65,7 +91,19 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .nav { display: flex; gap: 18px; margin-left: auto; font-size: .95rem; }
 .nav a { color: var(--ink-2); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
-@media (max-width: 720px) { .brand small { display: none; } .nav { gap: 14px; font-size: .9rem; } .nav .optional { display: none; } }
+.theme-toggle { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; margin-left: -4px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--accent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+@media (max-width: 720px) { .brand small { display: none; } .nav { gap: 14px; font-size: .9rem; } .nav .optional { display: none; } .site-header .wrap { gap: 14px; } }
+@media (max-width: 380px) { .brand { font-size: 1.15rem; } .nav { gap: 11px; } .theme-toggle { width: 32px; height: 32px; } }
 
 /* Footer */
 .site-footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-3); font-size: .9rem; }
