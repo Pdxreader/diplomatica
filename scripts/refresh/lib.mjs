@@ -89,13 +89,19 @@ export function writeJson(rel, data) {
 // a definition note. The fresh value still shows meanwhile, and the Factbook row
 // is kept as history (it lives in its own dataset and is never touched here).
 export const DISAGREE = 0.25;
+// For percentages and rates (growth, inflation, unemployment ...), a relative test
+// flags tiny moves near zero, so these use an absolute gap in percentage points.
+export const DISAGREE_POINTS = 2;
+const isPercent = (unit) => /^percent/.test(unit ?? '');
+// Fields where the Factbook used a different measure: never flagged; the
+// definition note sits on every row instead (see the indicator's note).
+export const NOT_COMPARABLE = new Set(['economy.debt_external']);
 
 // Why the two usually differ, where we know. Anything else gets the general note.
 export const DEFINITION_NOTES = {
   'economy.gdp_ppp': 'The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ.',
   'economy.gdp_per_capita_ppp': 'The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ.',
   'economy.public_debt': 'The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger.',
-  'economy.debt_external': 'The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower.',
   'economy.poverty_rate': 'National poverty lines are revised from time to time, and the two sources may use different survey years or lines.',
   'people.literacy': 'Literacy figures come from censuses and surveys with different years and definitions of literacy.',
   'people.net_migration_rate': 'Migration is estimated as a residual, so revisions are large.',
@@ -114,29 +120,33 @@ function factbookRows(entityId) {
 }
 
 // Marks rows in place (note + review flag) and returns the list of flagged pairs.
-export function flagDisagreements(rowsByEntity, { threshold = DISAGREE, lookup = factbookRows } = {}) {
+export function flagDisagreements(rowsByEntity, { threshold = DISAGREE, points = DISAGREE_POINTS, lookup = factbookRows } = {}) {
   const flagged = [];
   for (const [entityId, rows] of rowsByEntity) {
     const fb = lookup(entityId);
     for (const r of rows) {
       if (typeof r.value_num !== 'number') continue;
+      if (NOT_COMPARABLE.has(r.field_key)) continue;
       const old = fb.get(`${r.field_key}|${r.period}`);
-      if (!old || old.value_num === 0) continue;
-      const diff = Math.abs(r.value_num - old.value_num) / Math.abs(old.value_num);
-      if (!(diff > threshold)) continue;
+      if (!old) continue;
+      const pct = isPercent(r.unit);
+      const gap = Math.abs(r.value_num - old.value_num);
+      if (pct ? !(gap > points) : old.value_num === 0 || !(gap / Math.abs(old.value_num) > threshold)) continue;
+      const diff = old.value_num === 0 ? null : gap / Math.abs(old.value_num);
+      const how = pct ? `${Math.round(gap * 10) / 10} percentage points` : `${Math.round(diff * 100)}%`;
       const why = DEFINITION_NOTES[r.field_key];
-      r.note = [r.note, `Differs by ${Math.round(diff * 100)}% from the CIA World Factbook figure for ${r.period} (${old.value_num.toLocaleString('en-US')}).`, why ? `${why} Under review; the fresh figure is shown meanwhile.` : GENERAL_NOTE].filter(Boolean).join(' ');
+      r.note = [r.note, `Differs by ${how} from the CIA World Factbook figure for ${r.period} (${old.value_num.toLocaleString('en-US')}).`, why ? `${why} Under review; the fresh figure is shown meanwhile.` : GENERAL_NOTE].filter(Boolean).join(' ');
       r.review = 'factbook-disagreement';
-      flagged.push({ entity_id: entityId, field_key: r.field_key, period: r.period, fresh: r.value_num, factbook: old.value_num, diff_pct: Math.round(diff * 1000) / 10, source_id: r.source_id, definition_note: why ?? null });
+      flagged.push({ entity_id: entityId, field_key: r.field_key, period: r.period, fresh: r.value_num, factbook: old.value_num, diff_pct: diff == null ? null : Math.round(diff * 1000) / 10, diff_points: pct ? Math.round(gap * 100) / 100 : null, source_id: r.source_id, definition_note: why ?? null });
     }
   }
-  return flagged.sort((a, b) => b.diff_pct - a.diff_pct);
+  return flagged.sort((a, b) => a.field_key.localeCompare(b.field_key) || (b.diff_pct ?? 0) - (a.diff_pct ?? 0));
 }
 
 // Writes datasets/<source>/review.json: the pairs a person should look at.
 export function writeReview(sourceId, flagged) {
   writeJson(`datasets/${sourceId}/review.json`, {
-    about: 'Fresh values that differ by more than 25% from the CIA World Factbook value for the same field and period. The fresh value is shown on the site; check the definition and either add a field note or report the source. Rewritten on every refresh.',
+    about: 'Fresh values that differ from the CIA World Factbook value for the same field and period: by more than 2 percentage points for percentages and rates, by more than 25% for levels. External debt is not compared (different measure). The fresh value is shown on the site; check the definition and either add a field note or report the source. Rewritten on every refresh.',
     generated: TODAY,
     count: flagged.length,
     pairs: flagged,
