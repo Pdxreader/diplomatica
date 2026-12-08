@@ -31,7 +31,13 @@ const srcOf = (o) => { const s = getSources().get(o.source_id); return s ? (s.id
 const stampOf = (o) => ` (${[o.period, srcOf(o)].filter(Boolean).join(', ')})`;
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const lastUpdated = rows.map((r) => r.obs.retrieved_at).filter(Boolean).sort().at(-1) ?? BUILD_DATE;
-const qa = rows.length >= 3 ? [
+const levels = f.unit === 'level (1-4)';
+const atLevel = (n) => rows.filter((r) => r.obs.value_num === n).map((r) => r.entity);
+const listOf = (es, max = 12) => es.length <= max ? es.map((e) => e.name).join(', ') : `${es.slice(0, max).map((e) => e.name).join(', ')} and ${es.length - max} more`;
+const qa = levels ? [
+  { id: 'highest', q: `Which countries does the US say not to travel to?`, a: `${atLevel(4).length} countries carry a Level 4 "do not travel" advisory from the US State Department: ${listOf(atLevel(4))}.` },
+  { id: 'lowest', q: `How many countries are at Level 1?`, a: `${atLevel(1).length} countries are at Level 1 (exercise normal precautions), ${atLevel(2).length} at Level 2 and ${atLevel(3).length} at Level 3 (reconsider travel).` },
+] : rows.length >= 3 ? [
   { id: 'highest', q: `Which country has the ${what}?`, a: `${cap(nameIn(rows[0].entity))} has the ${what}: ${formatNum(rows[0].obs, f)}${stampOf(rows[0].obs)}. ${cap(nameIn(rows[1].entity))} is second and ${nameIn(rows[2].entity)} third.` },
   { id: 'lowest', q: `Which country has the ${lowWhat}?`, a: `${cap(nameIn(rows.at(-1).entity))} has the ${lowWhat}: ${formatNum(rows.at(-1).obs, f)}${stampOf(rows.at(-1).obs)}. Next lowest are ${nameIn(rows.at(-2).entity)} and ${nameIn(rows.at(-3).entity)}.` },
 ] : [];
@@ -68,7 +74,7 @@ const jsonld = [
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}/ranking.json`} />
   <nav class="breadcrumb"><a href="/rank/">Rankings</a> / {f.label}</nav>
   <h1>Countries ranked by {f.label}</h1>
-  <p class="lede">{rows.length} sovereign countries{f.unit ? `, in ${f.unit}` : ''}. {dir} Years differ by country, so check the year column before comparing close values. <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
+  <p class="lede">{levels ? `${rows.length} sovereign countries, from Level 1 (exercise normal precautions) to Level 4 (do not travel). Each advisory shows the date it was last updated.` : `${rows.length} sovereign countries${f.unit ? `, in ${f.unit}` : ''}. ${dir} Years differ by country, so check the year column before comparing close values.`} <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
   <p class="muted small">Last updated <time datetime={lastUpdated}>{new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>. Figures come from each country's page, with the same sources.</p>
   {qa.length > 0 && (
     <section class="answers" aria-label="Questions and answers">

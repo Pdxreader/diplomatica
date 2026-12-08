@@ -12,9 +12,17 @@ const m = worldMap();
 const byId = new Map(rows.map((r) => [r.entity.id, r]));
 const tip = (id) => { const r = byId.get(id); return r ? `${r.entity.name}: ${barText(r)}${r.obs.period ? ` (${r.obs.period})` : ''}, #${r.rank} of ${rows.length}` : null; };
 const barText = (r) => barRows.find((b) => b.entity.id === r.entity.id)?.text ?? r.obs.value_num.toLocaleString('en-US');
-const label = f.label.charAt(0).toLowerCase() + f.label.slice(1);
+const label = /^[A-Z]{2}/.test(f.label) ? f.label : f.label.charAt(0).toLowerCase() + f.label.slice(1);
+// Advisory levels (1 to 4) are categories, not amounts: a bar chart of ties says nothing,
+// so they get a map with one colour per level instead.
+const levels = f.unit === 'level (1-4)';
+const LEVEL_CLASS = { 1: 0, 2: 1, 3: 3, 4: 4 };
+const LEVEL_NAME = { 1: 'Level 1: normal precautions', 2: 'Level 2: increased caution', 3: 'Level 3: reconsider travel', 4: 'Level 4: do not travel' };
+const mapClass = levels ? (id) => LEVEL_CLASS[byId.get(id)?.obs.value_num] ?? null : classOf;
+const mapLegend = levels ? [1, 2, 3, 4].map((n) => ({ cls: LEVEL_CLASS[n], text: `${LEVEL_NAME[n]} (${rows.filter((r) => r.obs.value_num === n).length})` }))
+  : legend.map((l, i) => ({ cls: i, text: `${l.from}–${l.to}` }));
 ---
-<figure class:list={['rank-chart', { compact }]} aria-label={`Top ${barRows.length} countries by ${label}`}>
+{!levels && <figure class:list={['rank-chart', { compact }]} aria-label={`Top ${barRows.length} countries by ${label}`}>
   <figcaption class="rc-cap">Top {barRows.length} countries by {label}{f.unit && !/^(people|USD|sq km)$/.test(f.unit) ? ` (${f.unit})` : ''}</figcaption>
   <ol class="rc-bars">
     {barRows.map((b) => (
@@ -24,18 +32,18 @@ const label = f.label.charAt(0).toLowerCase() + f.label.slice(1);
       </li>
     ))}
   </ol>
-</figure>
-{showMap && legend.length > 0 && (
+</figure>}
+{(showMap || levels) && mapLegend.length > 0 && (
   <figure class="rank-map" aria-label={`World map of ${label} by country`}>
-    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by ${label}, darker is higher`}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by ${label}, darker is ${levels ? 'a stronger warning' : 'higher'}`}>
       {Object.entries(m.paths).map(([id, d]) => {
-        const c = classOf(id);
+        const c = mapClass(id);
         const t = tip(id);
         return <path d={d} class={c == null ? 'q-none' : `q${c}`}>{t ? <title>{t}</title> : <title>{id.startsWith('_') ? 'No data' : 'No data'}</title>}</path>;
       })}
     </svg>
     <figcaption class="rm-legend">
-      {legend.map((l, i) => <span><i class={`q${i}`}></i>{l.from}–{l.to}</span>)}
+      {mapLegend.map((l) => <span><i class={`q${l.cls}`}></i>{l.text}</span>)}
       <span><i class="q-none"></i>No data</span>
     </figcaption>
   </figure>
