@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "kyrgyzstan",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-09-14",
+  "as_of": "2026-09-14",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (14 September 2026): Removal of information about the World Nomad Games ('Warnings and insurance' page).",
+  "release": "FCDO travel advice: Kyrgyzstan travel advice, updated 14 September 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/kyrgyzstan"
+ }
+]

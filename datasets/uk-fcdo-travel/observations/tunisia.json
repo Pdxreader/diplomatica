@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "tunisia",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-07-24",
+  "as_of": "2026-07-24",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (24 July 2026): This travel advice has been reviewed for accuracy with changes made throughout, including visa requirements, taking money into and out of Tunisia, electronic devices, drugs and illegal substances and power supply in summer months ('Entry requirements' and 'Safety and security') pages.",
+  "release": "FCDO travel advice: Tunisia travel advice, updated 24 July 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/tunisia"
+ }
+]

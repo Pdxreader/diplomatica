@@ -40,6 +40,7 @@ function currency(e, v) {
 // Topic groups for the questions, in page order.
 export const TOPICS = [
   { id: 'basics', title: 'Basics' },
+  { id: 'travel', title: 'Time, holidays and travel' },
   { id: 'people', title: 'People and society' },
   { id: 'economy', title: 'Economy' },
   { id: 'government', title: 'Government' },
@@ -120,6 +121,15 @@ export function quickAnswers(e, entities = []) {
   if (cur) add('basics', v.get('economy.currency') ? 'economy.currency' : 'economy.exchange_rates', `What currency does ${the} use?`, `${The} uses ${cur}.`);
 
   if (!place) return out;
+
+  // Time, holidays and travel
+  travelAnswers(e, v, add);
+  const earn = num('economy.average_monthly_earnings_usd'), earnPpp = num('economy.average_monthly_earnings_ppp');
+  if (earn) add('economy', 'economy.average_monthly_earnings_usd', `What is the average salary in ${the}?`, `Employees in ${the} earn on average ${earn.t}${stamp(earn.o)}.${earnPpp ? ` Adjusted for local prices that is ${earnPpp.t}.` : ''}${rankNote('economy.average_monthly_earnings_usd', 'average earnings')}`);
+  const minw = num('economy.minimum_wage_monthly_usd');
+  if (minw) add('economy', 'economy.minimum_wage_monthly_usd', `What is the minimum wage in ${the}?`, `The minimum wage in ${the} is about ${minw.t}${stamp(minw.o)}.`);
+  const hours = num('people.average_weekly_hours');
+  if (hours) add('economy', 'people.average_weekly_hours', `How many hours a week do people work in ${the}?`, `Employed people in ${the} work on average ${hours.t}${stamp(hours.o)}.${rankNote('people.average_weekly_hours', 'hours worked')}`);
 
   // People and society
   const growth = num('people.population_growth');
@@ -223,4 +233,43 @@ export function quickAnswers(e, entities = []) {
   const res = txt('geography.natural_resources');
   if (plain(res, 400) && !/^none/i.test(res)) add('geography', 'geography.natural_resources', `What natural resources does ${the} have?`, `${possessive(The)} natural resources include ${joinAnd(topOf(res, 6))}.`);
   return out;
+}
+
+// Time zone, daylight saving, weekend and public holiday questions (datasets/iana-tz, datasets/public-holidays).
+function travelAnswers(e, v, add) {
+  const the = nameIn(e), The = NameIn(e);
+  const zones = v.get('travel.time_zones'), count = v.get('travel.time_zone_count'), off = v.get('travel.utc_offset');
+  const capZone = firstText(v.get('travel.capital_time_zone')?.value);
+  const dst = firstText(v.get('travel.daylight_saving')?.value);
+  const noDst = /^No\b/.test(dst);
+  if (off && count?.value_num === 1) {
+    add('travel', 'travel.utc_offset', `What time zone is ${the} in?`, `${The} is on ${firstText(off.value)}${capZone ? ` (IANA zone ${capZone})` : ''}${noDst ? ' all year, with no daylight saving time' : ', moving one hour ahead in summer'}.`, off);
+  } else if (off && count?.value_num > 1) {
+    add('travel', 'travel.time_zone_count', `How many time zones does ${the} have?`, `${The} has ${count.value_num} time zones, from ${firstText(off.value).replace(' to ', ' to ')}.${capZone ? ` The capital uses ${capZone.replace(/_/g, ' ')} time.` : ''}`, count);
+  }
+  if (dst && !(noDst && count?.value_num === 1)) add('travel', 'travel.daylight_saving', `Does ${the} use daylight saving time?`, dst);
+  const wk = firstText(v.get('travel.weekend_days')?.value);
+  if (wk && wk !== 'Saturday and Sunday') add('travel', 'travel.weekend_days', `What days are the weekend in ${the}?`, `The weekend in ${the} is ${wk}.`);
+  const hc = v.get('travel.public_holiday_count');
+  const hl = v.get('travel.public_holidays');
+  if (hc?.value_num && hl) {
+    const first = hl.value?.list?.[0];
+    const region = (hl.note ?? '').match(/^Holidays in ([^.;]+)\./)?.[1];
+    add('travel', 'travel.public_holidays', `How many public holidays does ${the} have in ${hc.period}?`, `${The} has ${hc.value_num} public holidays in ${hc.period}${region ? ` in ${region}` : ''}${first ? `, starting with ${first.split(': ')[1]} on ${first.split(' (')[0]}` : ''}${stamp(hc).replace(/^ \(\d{4}, /, ' (')}.`, hl);
+  }
+  const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const us = v.get('travel.us_advisory_level');
+  if (us?.value_num) {
+    // Long lists of reasons are left to the full field; the answer keeps the level.
+    const lvl = firstText(us.value);
+    const usText = lvl.length > 150 ? lvl.replace(/\s*\(due to .*\)$/, '') : lvl;
+    add('travel', 'travel.us_advisory_level', `Is it safe to travel to ${the}?`, `The US State Department rates ${the} at ${usText}, in advice updated on ${day(us.period)}.${us.value_num > 1 ? ' Some areas may carry a higher level than the country as a whole.' : ''}`, us);
+  }
+  const uk = v.get('travel.uk_fcdo_advice');
+  if (uk) {
+    const t = firstText(uk.value);
+    add('travel', 'travel.uk_fcdo_advice', `What is the UK travel advice for ${the}?`, uk.value_num
+      ? `${t.replace(/^The FCDO/, 'The UK Foreign Office (FCDO)').replace(/the country/, the)} The advice was last updated on ${day(uk.period)}.`
+      : `The UK Foreign Office (FCDO) does not advise against travel to ${the}, but it publishes advice on local laws, entry requirements and risks, last updated on ${day(uk.period)}.`, uk);
+  }
 }

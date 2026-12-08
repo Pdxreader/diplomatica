@@ -1,0 +1,123 @@
+[
+ {
+  "entity_id": "malaysia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "malaysia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "malaysia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "6 February (Saturday): Chinese New Year",
+    "7 February (Sunday): Chinese New Year (Second Day)",
+    "8 February (Monday): Chinese New Year (Second Day) (observed)",
+    "10 March (Wednesday): Eid al-Fitr",
+    "11 March (Thursday): Eid al-Fitr (Second Day)",
+    "1 May (Saturday): Labor Day",
+    "17 May (Monday): Eid al-Adha",
+    "20 May (Thursday): Vesak Day",
+    "6 June (Sunday): Islamic New Year",
+    "7 June (Monday): Birthday of HM Yang di-Pertuan Agong",
+    "15 August (Sunday): Prophet Muhammad's Birthday",
+    "16 August (Monday): Prophet Muhammad's Birthday (observed)",
+    "31 August (Tuesday): National Day",
+    "16 September (Thursday): Malaysia Day",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "malaysia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "17 February (Tuesday): Chinese New Year",
+    "18 February (Wednesday): Chinese New Year (Second Day)",
+    "20 March (Friday): Eid al-Fitr (additional holiday)",
+    "21 March (Saturday): Eid al-Fitr",
+    "22 March (Sunday): Eid al-Fitr (Second Day)",
+    "23 March (Monday): Eid al-Fitr (Second Day) (observed)",
+    "1 May (Friday): Labor Day",
+    "27 May (Wednesday): Eid al-Adha",
+    "31 May (Sunday): Vesak Day",
+    "1 June (Monday): Birthday of HM Yang di-Pertuan Agong",
+    "2 June (Tuesday): Vesak Day (observed)",
+    "17 June (Wednesday): Islamic New Year",
+    "25 August (Tuesday): Prophet Muhammad's Birthday",
+    "31 August (Monday): National Day",
+    "16 September (Wednesday): Malaysia Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "malaysia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

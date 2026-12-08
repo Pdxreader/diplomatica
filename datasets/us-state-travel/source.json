@@ -1,0 +1,12 @@
+{
+  "id": "us-state-travel",
+  "publisher": "U.S. Department of State, Bureau of Consular Affairs",
+  "dataset": "Travel Advisories",
+  "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html",
+  "license_id": "public-domain-us-gov",
+  "cadence": "updated several times a week; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "US State Department",
+  "refresh": "npm run refresh:travel"
+}

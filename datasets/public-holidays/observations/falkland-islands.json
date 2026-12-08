@@ -1,0 +1,115 @@
+[
+ {
+  "entity_id": "falkland-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 8,
+  "value_num": 8,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "falkland-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 8,
+  "value_num": 8,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "falkland-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "26 March (Friday): Good Friday",
+    "14 June (Monday): Liberation Day",
+    "4 October (Monday): Peat Cutting Day",
+    "14 November (Sunday): King's Birthday",
+    "15 November (Monday): King's Birthday (observed)",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Christmas Holiday",
+    "28 December (Tuesday): Christmas Day (observed)",
+    "29 December (Wednesday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "falkland-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "3 April (Friday): Good Friday",
+    "14 June (Sunday): Liberation Day",
+    "15 June (Monday): Liberation Day (observed)",
+    "5 October (Monday): Peat Cutting Day",
+    "14 November (Saturday): King's Birthday",
+    "16 November (Monday): King's Birthday (observed)",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day",
+    "27 December (Sunday): Christmas Holiday",
+    "28 December (Monday): Boxing Day (observed)",
+    "29 December (Tuesday): Christmas Holiday (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "falkland-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

@@ -1,0 +1,118 @@
+[
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): Carnival Day",
+    "2 January (Saturday): Carnival Day - Last Lap",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "3 May (Monday): Labour Day",
+    "17 May (Monday): Whit Monday",
+    "2 August (Monday): Emancipation Day",
+    "3 August (Tuesday): Culturama Day - Last Lap",
+    "16 September (Thursday): National Heroes Day",
+    "19 September (Sunday): Independence Day",
+    "20 September (Monday): Independence Day (observed)",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): Carnival Day",
+    "2 January (Friday): Carnival Day - Last Lap",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "4 May (Monday): Labour Day",
+    "25 May (Monday): Whit Monday",
+    "3 August (Monday): Emancipation Day",
+    "4 August (Tuesday): Culturama Day - Last Lap",
+    "16 September (Wednesday): National Heroes Day",
+    "19 September (Saturday): Independence Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

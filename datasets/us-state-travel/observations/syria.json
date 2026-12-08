@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "syria",
+  "period": "2026-10-22",
+  "as_of": "2026-10-22",
+  "source_id": "us-state-travel",
+  "license_id": "public-domain-us-gov",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "release": "Syria travel advisory, issued or updated 22 October 2026",
+  "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syr.html",
+  "field_key": "travel.us_advisory_level",
+  "value": {
+   "text": "Level 4: Do not travel (due to the risk of terrorism, unrest, kidnapping, hostage taking, crime, and armed conflict)"
+  },
+  "value_num": 4,
+  "unit": "level (1-4)",
+  "note": "US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole."
+ }
+]

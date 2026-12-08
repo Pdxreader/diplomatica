@@ -1,0 +1,12 @@
+{
+  "id": "iana-tz",
+  "publisher": "Internet Assigned Numbers Authority (IANA), tz database",
+  "dataset": "Time Zone Database",
+  "url": "https://www.iana.org/time-zones",
+  "license_id": "public-domain-iana-tz",
+  "cadence": "several releases a year; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "IANA tz database",
+  "refresh": "npm run refresh:time"
+}

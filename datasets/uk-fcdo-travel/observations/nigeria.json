@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "nigeria",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-11-10",
+  "as_of": "2026-11-10",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (10 November 2026): This travel advice has been reviewed for accuracy with changes made throughout, including on land borders, street and vehicle crime, withdrawing and exchanging money, financial scams, terrorism in Nigeria, kidnapping for ransom, transport risks, dangers at road checkpoints, taxis and buses, sea travel, swimming safety, North West Nigeria and South East and South South Nigeria (See ‘Entry requirements’, ‘Safety and security’ and ‘Regional risks’ pages).",
+  "release": "FCDO travel advice: Nigeria travel advice, updated 10 November 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/nigeria"
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "key": "travel.public_holidays",
+  "aliases": [],
+  "category": "travel",
+  "label": "Public holidays",
+  "description": "National public holidays in the year, with dates and weekdays, including substitute days off.",
+  "unit": null,
+  "value_type": "list",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": false,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "travel.public_holiday_count",
+  "aliases": [],
+  "category": "travel",
+  "label": "Number of public holidays",
+  "description": "Dates in the year that are national public holidays, not counting substitute days for holidays that fall on a weekend.",
+  "unit": "days",
+  "value_type": "number",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": true,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "travel.weekend_days",
+  "aliases": [],
+  "category": "travel",
+  "label": "Weekend days",
+  "description": "The usual weekly days off, such as Saturday and Sunday, or Friday and Saturday.",
+  "unit": null,
+  "value_type": "text",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": false,
+  "higher_is": "neutral"
+ }
+]

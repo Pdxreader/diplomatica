@@ -1,0 +1,93 @@
+[
+ {
+  "entity_id": "gaza-strip",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "Asia/Gaza"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "gaza-strip",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes. Clocks next go forward 1 hour on 27 March 2027 and go back 1 hour on 30 October 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "gaza-strip",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 1,
+  "value_num": 1,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "gaza-strip",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "Asia/Gaza (Gaza Strip): UTC+02:00, UTC+03:00 in summer",
+    "Asia/Hebron (West Bank): UTC+02:00, UTC+03:00 in summer"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "gaza-strip",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC+02:00"
+  },
+  "value_num": 2,
+  "unit": "hours from UTC",
+  "note": "Standard time (not summer time)."
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "entity_id": "serbia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "serbia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 12,
+  "value_num": 12,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "serbia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "2 January (Saturday): New Year's Day",
+    "7 January (Thursday): Orthodox Christmas Day",
+    "15 February (Monday): Statehood Day",
+    "16 February (Tuesday): Statehood Day",
+    "30 April (Friday): Good Friday",
+    "1 May (Saturday): Holy Saturday; Labor Day",
+    "2 May (Sunday): Easter Sunday; Labor Day",
+    "3 May (Monday): Easter Monday",
+    "4 May (Tuesday): Labor Day (observed)",
+    "11 November (Thursday): Armistice Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "serbia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "2 January (Friday): New Year's Day",
+    "7 January (Wednesday): Orthodox Christmas Day",
+    "15 February (Sunday): Statehood Day",
+    "16 February (Monday): Statehood Day",
+    "17 February (Tuesday): Statehood Day (observed)",
+    "10 April (Friday): Good Friday",
+    "11 April (Saturday): Holy Saturday",
+    "12 April (Sunday): Easter Sunday",
+    "13 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "2 May (Saturday): Labor Day",
+    "11 November (Wednesday): Armistice Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "serbia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

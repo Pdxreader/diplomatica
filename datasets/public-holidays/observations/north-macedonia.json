@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "north-macedonia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "north-macedonia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "north-macedonia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "7 January (Thursday): Christmas Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "1 May (Saturday): Labor Day",
+    "3 May (Monday): Easter Monday",
+    "24 May (Monday): Saints Cyril and Methodius Day",
+    "2 August (Monday): Republic Day",
+    "8 September (Wednesday): Independence Day",
+    "11 October (Monday): National Uprising Day",
+    "23 October (Saturday): Macedonian Revolutionary Struggle Day",
+    "8 December (Wednesday): Saint Clement of Ohrid Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "north-macedonia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "7 January (Wednesday): Christmas Day",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "13 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "24 May (Sunday): Saints Cyril and Methodius Day",
+    "25 May (Monday): Saints Cyril and Methodius Day (observed)",
+    "2 August (Sunday): Republic Day",
+    "3 August (Monday): Republic Day (observed)",
+    "8 September (Tuesday): Independence Day",
+    "11 October (Sunday): National Uprising Day",
+    "12 October (Monday): National Uprising Day (observed)",
+    "23 October (Friday): Macedonian Revolutionary Struggle Day",
+    "8 December (Tuesday): Saint Clement of Ohrid Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "north-macedonia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

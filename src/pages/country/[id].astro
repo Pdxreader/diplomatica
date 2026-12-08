@@ -123,6 +123,9 @@ const bgText = (background?.value?.text ?? '').replace(/<br>/g, ' ').replace(/<[
 const firstSentence = bgText.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
 
 const answers = quickAnswers(e, getEntities());
+// Local time (filled in by the browser from the IANA zone) and the latest holiday year page.
+const capZone = firstText(values.get('travel.capital_time_zone')?.value);
+const holidayYear = values.get('travel.public_holidays')?.period;
 const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 const answerGroups = TOPICS.map((t) => ({ ...t, items: answers.filter((a) => a.topic === t.id) })).filter((t) => t.items.length);
 const leaderAnswer = answers.find((a) => a.topic === 'basics' && /^Who leads/.test(a.q));
@@ -270,11 +273,13 @@ const jsonld = {
     {summary && <p class="lede summary">{summary}</p>}
     <div class="page-meta">
       {updated && <div>Last updated <time datetime={updated}>{showDate(updated)}</time></div>}
+      {capZone && <div data-localtime={capZone} hidden></div>}
       <div>{shown.length} facts · <a href="#references">{refs.length} sources</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
       <div class="row">
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
         <a class="btn btn-sm" href={`/country/${e.id}.md`}>Markdown</a>
         <a class="btn btn-sm" href="#cite">Cite</a>
+        {holidayYear && <a class="btn btn-sm" href={`/holidays/${e.id}/${holidayYear}/`}>Holidays {holidayYear}</a>}
       </div>
     </div>
   </div>
@@ -541,6 +546,13 @@ const jsonld = {
   const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');
   const h = decodeURIComponent(location.hash.slice(1));
   if (aliases[h]) location.replace(`#${aliases[h]}`);
+  // "Local time: 14:05, Tuesday" in the capital's IANA time zone.
+  const lt = document.querySelector<HTMLElement>('[data-localtime]');
+  if (lt) {
+    const zone = lt.dataset.localtime!;
+    const tick = () => { lt.textContent = `Local time (${zone.split('/').pop()!.replace(/_/g, ' ')}): ${new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', weekday: 'long' }).format(new Date())}`; };
+    try { tick(); lt.hidden = false; setInterval(tick, 30000); } catch { /* unknown zone in an old browser */ }
+  }
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const t = document.querySelector('[data-citation]')?.textContent || '';
     try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy'; }

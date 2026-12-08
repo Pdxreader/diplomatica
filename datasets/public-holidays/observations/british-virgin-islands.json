@@ -1,0 +1,123 @@
+[
+ {
+  "entity_id": "british-virgin-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "british-virgin-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "british-virgin-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "1 March (Monday): Lavity Stoutt's Birthday",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "17 May (Monday): Pentecost Monday",
+    "11 June (Friday): Sovereign's Birthday",
+    "5 July (Monday): Virgin Islands Day",
+    "2 August (Monday): Emancipation Monday",
+    "3 August (Tuesday): Emancipation Tuesday",
+    "4 August (Wednesday): Emancipation Wednesday",
+    "18 October (Monday): Heroes and Foreparents Day",
+    "22 November (Monday): The Great March of 1949 and Restoration Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Christmas Day (observed)",
+    "28 December (Tuesday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "british-virgin-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "2 March (Monday): Lavity Stoutt's Birthday",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "25 May (Monday): Pentecost Monday",
+    "12 June (Friday): Sovereign's Birthday",
+    "6 July (Monday): Virgin Islands Day",
+    "3 August (Monday): Emancipation Monday",
+    "4 August (Tuesday): Emancipation Tuesday",
+    "5 August (Wednesday): Emancipation Wednesday",
+    "19 October (Monday): Heroes and Foreparents Day",
+    "23 November (Monday): The Great March of 1949 and Restoration Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day",
+    "28 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "british-virgin-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

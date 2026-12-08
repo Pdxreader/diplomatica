@@ -1,0 +1,110 @@
+---
+// One country's public holidays for one year: dates, weekdays, long weekends,
+// one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
+import Base from '../../../layouts/Base.astro';
+import { getEntity, currentValues, flagEmoji, nameIn, NameIn, possessive, SITE } from '../../../lib/data.js';
+import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate } from '../../../lib/holidays.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+
+export function getStaticPaths() {
+  return [...holidayYears()].flatMap(([id, years]) => [...years.keys()].filter((y) => years.get(y).rows.length).map((year) => ({ params: { id, year } })));
+}
+const { id, year } = Astro.params;
+const e = getEntity(id);
+const { obs, rows } = holidaysFor(id, year);
+const src = holidaySource();
+const values = currentValues(id);
+const weekend = values.get('travel.weekend_days')?.value?.text ?? 'Saturday and Sunday';
+const n = holidayCount(rows);
+const the = nameIn(e), The = NameIn(e);
+const { breaks, bridges } = longBreaks(rows, weekend);
+const years = [...holidayYears().get(id).keys()].sort();
+const onWeekend = rows.filter((r) => weekend.includes(r.day) && !r.names.every((x) => /observed/i.test(x)));
+const first = rows[0], last = rows.at(-1);
+const title = `${The} public holidays ${year}: all ${n} dates`;
+const description = fitDescription([
+  `${The} has ${n} public holidays in ${year}.`,
+  `First: ${first.names[0]} on ${first.day} ${first.label}.`,
+  breaks.length ? `${breaks.length} long weekend${breaks.length === 1 ? '' : 's'} of 3 days or more.` : '',
+  'Dates, weekdays and a calendar file.',
+]);
+const listText = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const qa = [
+  { id: 'how-many', q: `How many public holidays does ${the} have in ${year}?`, a: `${The} has ${n} public holidays in ${year}, from ${first.names[0]} on ${first.day} ${first.label} to ${last.names[0]} on ${last.day} ${last.label} (${src.short_name}).` },
+  breaks.length ? { id: 'long-weekends', q: `What are the long weekends in ${the} in ${year}?`, a: `${breaks.length === 1 ? 'There is one break' : `There are ${breaks.length} breaks`} of three days or more: ${listText(breaks.slice(0, 6).map((b) => `${shortDate(b.from)} to ${shortDate(b.to)} (${b.days} days, ${b.names[0]})`))}${breaks.length > 6 ? ', and more below' : ''}.` } : null,
+  { id: 'weekend', q: `Which ${year} holidays in ${the} fall on a weekend?`, a: onWeekend.length ? `${listText(onWeekend.map((r) => `${r.names[0]} (${r.day} ${r.label})`))}. Some countries give a substitute day off; where they do, it is listed as "observed".` : `None of ${possessive(the)} ${year} public holidays fall on a weekend (${weekend}).` },
+].filter(Boolean);
+const path = `/holidays/${id}/${year}/`;
+const jsonld = [
+  { '@type': 'ItemList', '@id': `${SITE}${path}#list`, name: `Public holidays in ${e.name}, ${year}`, numberOfItems: rows.length,
+    itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.names.join(' / ')}: ${r.day} ${r.label} ${year}` })) },
+  breadcrumbs([['Public holidays', '/holidays/'], [e.name, `/country/${id}/`], [year, path]]),
+  { '@type': 'FAQPage', '@id': `${SITE}${path}#faq`, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}${path}#${x.id}` } })) },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="holidays">
+  <nav class="breadcrumb"><a href="/holidays/">Public holidays</a> / <a href={`/country/${id}/`}>{e.name}</a> / {year}</nav>
+  <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {The} public holidays {year}</h1>
+  <p class="lede">{The} has <strong>{n} public holidays</strong> in {year}. The weekend is {weekend}. <span data-next hidden></span></p>
+  <p class="chips">
+    {years.map((y) => (y === year ? <span class="btn btn-sm" aria-current="page">{y}</span> : <a class="btn btn-sm" href={`/holidays/${id}/${y}/`}>{y}</a>))}
+    <a class="btn btn-sm" href={`/holidays/${id}/${year}.ics`} download>Add to calendar (.ics)</a>
+    <a class="btn btn-sm" href={`/country/${id}/#travel`}>Time zone and travel facts</a>
+  </p>
+  <div class="table-wrap">
+    <table data-holidays>
+      <thead><tr><th>Date</th><th>Day</th><th>Holiday</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-date={r.date} class={weekend.includes(r.day) ? 'muted' : undefined}>
+            <td><time datetime={r.date}>{r.label}</time></td>
+            <td>{r.day}</td>
+            <td>{r.names.join('; ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">{obs.note} Grey rows fall on the weekend.</p>
+
+  {breaks.length > 0 && (
+    <section>
+      <h2 id="long-weekends-list">Long weekends in {year}</h2>
+      <ul>
+        {breaks.map((b) => <li><strong>{shortDate(b.from)} to {shortDate(b.to)}</strong>: {b.days} days off ({b.names.join(', ')})</li>)}
+      </ul>
+    </section>
+  )}
+  {bridges.length > 0 && (
+    <section>
+      <h2 id="bridge-days">Take one day off, get a longer break</h2>
+      <ul>
+        {bridges.map((b) => <li>Take <strong>{b.weekday} {shortDate(b.day)}</strong> off for {b.days} days in a row ({shortDate(b.from)} to {shortDate(b.to)}), around {b.holiday}.</li>)}
+      </ul>
+      <p class="muted small">Assumes a {weekend} weekend and that only public holidays are days off.</p>
+    </section>
+  )}
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <h2>Source</h2>
+  <p class="small">Dates from the <a href={src.url}>{src.dataset}</a> ({obs.release}, MIT License), checked {obs.retrieved_at}. Holiday rules come from each country's laws and official announcements, collected by the python-holidays project. Spot an error? <a href="/corrections/">Tell us</a>. Also as <a href={`/v1/entities/${id}.json`}>JSON</a>.</p>
+</Base>
+<script>
+  // Highlight the next holiday (and today's, if any) in the visitor's own date.
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-holidays] tr[data-date]')];
+  const next = rows.find((r) => (r.dataset.date ?? '') >= today);
+  const box = document.querySelector<HTMLElement>('[data-next]');
+  if (next && box) {
+    next.style.fontWeight = '600';
+    const days = Math.round((Date.parse(next.dataset.date!) - Date.parse(today)) / 864e5);
+    const name = next.cells[2].textContent;
+    box.textContent = days === 0 ? `Today is ${name}.` : `Next: ${name} on ${next.cells[1].textContent} ${next.cells[0].textContent}, in ${days} day${days === 1 ? '' : 's'}.`;
+    box.hidden = false;
+  }
+</script>

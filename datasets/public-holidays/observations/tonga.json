@@ -1,0 +1,115 @@
+[
+ {
+  "entity_id": "tonga",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 8,
+  "value_num": 8,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "tonga",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 8,
+  "value_num": 8,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "tonga",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "25 April (Sunday): ANZAC Day",
+    "7 June (Monday): Emancipation Day (observed)",
+    "4 July (Sunday): Birthday of the Reigning Sovereign of Tonga",
+    "5 July (Monday): Birthday of the Reigning Sovereign of Tonga (observed)",
+    "17 September (Friday): Birthday of the Heir to the Crown of Tonga",
+    "8 November (Monday): Constitution Day (observed)",
+    "6 December (Monday): Anniversary of the Coronation of HM King George Tupou I (observed)",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "tonga",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "25 April (Saturday): ANZAC Day",
+    "8 June (Monday): Emancipation Day (observed)",
+    "4 July (Saturday): Birthday of the Reigning Sovereign of Tonga",
+    "17 September (Thursday): Birthday of the Heir to the Crown of Tonga",
+    "2 November (Monday): Constitution Day (observed)",
+    "7 December (Monday): Anniversary of the Coronation of HM King George Tupou I (observed)",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "tonga",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]
