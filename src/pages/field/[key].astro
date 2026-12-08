@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FieldValue from '../../components/FieldValue.astro';
-import { publicFields, getField, getEntities, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
+import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
+import { fieldSummary, relatedFields } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 
 export function getStaticPaths() {
@@ -11,6 +12,12 @@ const f = getField(Astro.params.key);
 const cat = CATEGORIES.find((c) => c.id === f.category);
 const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).filter((r) => r.obs);
 const yr = commonYear(rows.map((r) => r.obs));
+const sum = fieldSummary(f, rows);
+const related = relatedFields(f);
+const allSources = getSources();
+const sourceName = (id) => (id === 'cia-factbook-final' ? 'CIA World Factbook (final edition)' : allSources.get(id)?.short_name ?? allSources.get(id)?.publisher ?? allSources.get(id)?.name ?? id);
+const bySource = [...rows.reduce((m, r) => m.set(r.obs.source_id, (m.get(r.obs.source_id) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+const span = f.value_type === 'object' && !f.rankable ? null : yearSpan(rows.map((r) => r.obs));
 const title = `${f.label} by country${yr ? ` (${yr})` : ''}`;
 const description = fitDescription([
   `${f.label} for ${rows.length} countries and territories.`,
@@ -42,6 +49,24 @@ const jsonld = [
     {f.rankable && <> <a href={`/rank/${f.key}/`}>See the ranking</a>.</>}
     {' '}<a href={`/v1/fields/${f.key}.json`}>JSON</a>
   </p>
+  <section class="field-overview" aria-label="Overview">
+    {sum.top.length > 0 && (
+      <p>
+        Highest: {sum.top.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        Lowest: {sum.bottom.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        {sum.lines.map((l) => <> {l}</>)}
+      </p>
+    )}
+    {sum.common.length > 0 && (
+      <p>Most often listed: {sum.common.map((c, i) => <>{i > 0 && ', '}{c.item} ({c.count} {c.count === 1 ? 'country' : 'countries'})</>)}.</p>
+    )}
+    {sum.parts.length > 0 && <p>Entries usually cover: {sum.parts.join('; ')}.</p>}
+    <p>
+      {span && <>Values date from {span.replace('/', ' to ')}. </>}
+      Sources: {bySource.map(([id, n], i) => <>{i > 0 && '; '}{sourceName(id)} ({n})</>)}.
+      Each country entry links to its full profile with the citation.
+    </p>
+  </section>
   <dl class="fields">
     {rows.map(({ e, obs }) => (
       <div class="field" id={e.id}>
@@ -50,4 +75,10 @@ const jsonld = [
       </div>
     ))}
   </dl>
+  {related.length > 0 && (
+    <section class="section related" aria-labelledby="h-related">
+      <h2 id="h-related">More {cat?.title?.toLowerCase() ?? f.category} fields</h2>
+      <ul class="chips">{related.map((x) => <li><a class="btn btn-sm" href={`/field/${x.key}/`}>{x.label}</a></li>)}</ul>
+    </section>
+  )}
 </Base>
