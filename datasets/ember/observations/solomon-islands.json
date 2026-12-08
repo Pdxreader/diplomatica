@@ -1,0 +1,83 @@
+[
+ {
+  "entity_id": "solomon-islands",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "other fossil fuels",
+     "text": "87.3% of total generation (2024)"
+    },
+    {
+     "label": "solar",
+     "text": "13.1% of total generation (2024)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2024",
+  "as_of": "2024-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "solomon-islands",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "other fossil fuels",
+     "text": "89.3% of total generation (2023)"
+    },
+    {
+     "label": "solar",
+     "text": "10.7% of total generation (2023)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2023",
+  "as_of": "2023-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "solomon-islands",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "other fossil fuels",
+     "text": "91% of total generation (2022)"
+    },
+    {
+     "label": "solar",
+     "text": "9.1% of total generation (2022)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2022",
+  "as_of": "2022-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ }
+]

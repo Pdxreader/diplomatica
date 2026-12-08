@@ -1,0 +1,12 @@
+{
+  "id": "ember",
+  "publisher": "Ember",
+  "dataset": "Yearly Electricity Data",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/",
+  "license_id": "cc-by-4.0",
+  "cadence": "yearly, with monthly updates for large economies; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "Ember",
+  "refresh": "npm run refresh:ember"
+}
