@@ -1,0 +1,13 @@
+{
+  "id": "ilo-ilostat",
+  "publisher": "International Labour Organization (ILO)",
+  "dataset": "ILOSTAT",
+  "url": "https://ilostat.ilo.org/",
+  "license_id": "cc-by-4.0",
+  "cadence": "updated continuously as countries report; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "ILO",
+  "note": "ILOSTAT data published since 3 May 2023 are under CC BY 4.0 (https://www.ilo.org/rights-and-permissions).",
+  "refresh": "npm run refresh:ilo"
+}

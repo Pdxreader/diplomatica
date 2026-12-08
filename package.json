@@ -22,7 +22,8 @@
     "refresh:wpp": "node scripts/refresh/un-wpp.mjs",
     "export:snapshot": "node scripts/export-snapshot.mjs",
     "refresh:time": "node scripts/refresh/time-holidays.mjs",
-    "refresh:travel": "node scripts/refresh/travel-advisories.mjs"
+    "refresh:travel": "node scripts/refresh/travel-advisories.mjs",
+    "refresh:ilo": "node scripts/refresh/ilostat.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

@@ -161,3 +161,10 @@ shown free on the site but never ends up in files we sell.
   from two pinned Python packages (`pip install -r scripts/refresh/requirements.txt`): `tzdata` (the IANA tz
   database, public domain) and `holidays` (MIT). Holiday year pages live at `/holidays/<id>/<year>/` with an
   `.ics` calendar file.
+- `us-state-travel/`, `uk-fcdo-travel/`: the US State Department advisory level (1 to 4, with its reasons) and
+  the UK FCDO's travel advice (from "see our advice" to "advise against all travel"), built by
+  `npm run refresh:travel` and refreshed daily by the Travel advisories workflow. The UK data is under the
+  Open Government Licence v3.0. The script refuses to write if fewer than 150 places come back.
+- `ilo-ilostat/`: average monthly earnings (US$ and PPP), the monthly minimum wage and average weekly hours
+  worked, from the ILO's ILOSTAT API (CC BY 4.0), built by `npm run refresh:ilo`. Keeps each country's latest
+  three years from 2015 on. The ILO API is not reachable from every network; the Refresh data workflow runs it.
