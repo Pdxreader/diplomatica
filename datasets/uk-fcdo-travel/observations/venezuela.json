@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "venezuela",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-11-18",
+  "as_of": "2026-11-18",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (18 November 2026): Updated information about documents you must show to immigration authorities upon arrival and the ban on any vaping device, including those that do not contain nicotine (‘Entry requirements’ page).",
+  "release": "FCDO travel advice: Venezuela travel advice, updated 18 November 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/venezuela"
+ }
+]

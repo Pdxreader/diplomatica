@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "andorra",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "andorra",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "andorra",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "6 January (Wednesday): Epiphany",
+    "8 February (Monday): Carnival",
+    "14 March (Sunday): Constitution Day",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "1 May (Saturday): Labor Day",
+    "17 May (Monday): Pentecost Monday",
+    "15 August (Sunday): Assumption Day",
+    "8 September (Wednesday): Our Lady of Meritxell",
+    "1 November (Monday): All Saints' Day",
+    "8 December (Wednesday): Immaculate Conception",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Saint Stephen's Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "andorra",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "6 January (Tuesday): Epiphany",
+    "16 February (Monday): Carnival",
+    "14 March (Saturday): Constitution Day",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "25 May (Monday): Pentecost Monday",
+    "15 August (Saturday): Assumption Day",
+    "8 September (Tuesday): Our Lady of Meritxell",
+    "1 November (Sunday): All Saints' Day",
+    "8 December (Tuesday): Immaculate Conception",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Saint Stephen's Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "andorra",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

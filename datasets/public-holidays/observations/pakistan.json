@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "pakistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 16,
+  "value_num": 16,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "5 February (Friday): Kashmir Solidarity Day",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "11 March (Thursday): Eid al-Fitr (estimated)",
+    "12 March (Friday): Eid al-Fitr (estimated)",
+    "23 March (Tuesday): Pakistan Day",
+    "1 May (Saturday): Labor Day",
+    "17 May (Monday): Eid al-Adha (estimated)",
+    "18 May (Tuesday): Eid al-Adha (estimated)",
+    "19 May (Wednesday): Eid al-Adha (estimated)",
+    "28 May (Friday): Youm-e-Takbeer",
+    "15 June (Tuesday): Ashura (estimated)",
+    "16 June (Wednesday): Ashura (estimated)",
+    "14 August (Saturday): Independence Day",
+    "15 August (Sunday): Prophet's Birthday (estimated)",
+    "9 November (Tuesday): Iqbal Day",
+    "25 December (Saturday): Quaid-e-Azam Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "5 February (Thursday): Kashmir Solidarity Day",
+    "20 March (Friday): Eid al-Fitr",
+    "21 March (Saturday): Eid al-Fitr",
+    "23 March (Monday): Pakistan Day",
+    "1 May (Friday): Labor Day",
+    "26 May (Tuesday): Eid al-Adha",
+    "27 May (Wednesday): Eid al-Adha",
+    "28 May (Thursday): Eid al-Adha; Youm-e-Takbeer",
+    "25 June (Thursday): Ashura",
+    "26 June (Friday): Ashura",
+    "14 August (Friday): Independence Day",
+    "26 August (Wednesday): Prophet's Birthday",
+    "9 November (Monday): Iqbal Day",
+    "25 December (Friday): Quaid-e-Azam Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

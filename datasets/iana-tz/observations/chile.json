@@ -1,0 +1,95 @@
+[
+ {
+  "entity_id": "chile",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/Santiago"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "chile",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes in parts of the country (including America/Santiago: most of Chile). Clocks next go back 1 hour on 3 April 2027 and go forward 1 hour on 5 September 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "chile",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 3,
+  "value_num": 3,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "chile",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/Santiago (most of Chile): UTC−04:00, UTC−03:00 in summer",
+    "America/Coyhaique (Aysen Region): UTC−03:00",
+    "America/Punta Arenas (Magallanes Region): UTC−03:00",
+    "Pacific/Easter (Easter Island): UTC−06:00, UTC−05:00 in summer"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "chile",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−06:00 to UTC−03:00"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 3 time zones."
+ }
+]

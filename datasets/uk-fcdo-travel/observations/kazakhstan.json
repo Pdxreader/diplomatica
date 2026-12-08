@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "kazakhstan",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-10-30",
+  "as_of": "2026-10-30",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (30 October 2026): Updated information about Electronic Travel Authorisation (ETA) ('Entry requirements' page).",
+  "release": "FCDO travel advice: Kazakhstan travel advice, updated 30 October 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan"
+ }
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "4 January (Monday): Martyrs' Day",
+    "16 January (Saturday): National Hero Laurent Désiré Kabila Day; National Hero Patrice Emery Lumumba Day (observed)",
+    "17 January (Sunday): National Hero Patrice Emery Lumumba Day",
+    "6 April (Tuesday): Day of the Struggle of Simon Kimbangu and African Consciousness",
+    "1 May (Saturday): Labor Day",
+    "17 May (Monday): Revolution and Armed Forces Day",
+    "30 June (Wednesday): Independence Day",
+    "31 July (Saturday): Parents' Day (observed)",
+    "1 August (Sunday): Parents' Day",
+    "2 August (Monday): Congolese Genocide Memorial Day",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "3 January (Saturday): Martyrs' Day (observed)",
+    "4 January (Sunday): Martyrs' Day",
+    "16 January (Friday): National Hero Laurent Désiré Kabila Day",
+    "17 January (Saturday): National Hero Patrice Emery Lumumba Day",
+    "6 April (Monday): Day of the Struggle of Simon Kimbangu and African Consciousness",
+    "1 May (Friday): Labor Day",
+    "16 May (Saturday): Revolution and Armed Forces Day (observed)",
+    "17 May (Sunday): Revolution and Armed Forces Day",
+    "30 June (Tuesday): Independence Day",
+    "1 August (Saturday): Congolese Genocide Memorial Day (observed); Parents' Day",
+    "2 August (Sunday): Congolese Genocide Memorial Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "democratic-republic-of-the-congo",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

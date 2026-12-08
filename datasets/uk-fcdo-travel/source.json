@@ -1,0 +1,12 @@
+{
+  "id": "uk-fcdo-travel",
+  "publisher": "UK Foreign, Commonwealth & Development Office (FCDO)",
+  "dataset": "Foreign travel advice",
+  "url": "https://www.gov.uk/foreign-travel-advice",
+  "license_id": "ogl-uk-3.0",
+  "cadence": "updated several times a week; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "UK FCDO",
+  "refresh": "npm run refresh:travel"
+}

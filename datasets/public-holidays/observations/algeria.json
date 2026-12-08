@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "algeria",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "algeria",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "algeria",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "12 January (Tuesday): Amazigh New Year",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "11 March (Thursday): Eid al-Fitr (estimated)",
+    "1 May (Saturday): Labor Day",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha (estimated)",
+    "18 May (Tuesday): Eid al-Adha (estimated)",
+    "6 June (Sunday): Islamic New Year (estimated)",
+    "15 June (Tuesday): Ashura (estimated)",
+    "5 July (Monday): Independence Day",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "1 November (Monday): Revolution Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "algeria",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "12 January (Monday): Amazigh New Year",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "21 March (Saturday): Eid al-Fitr (estimated)",
+    "22 March (Sunday): Eid al-Fitr (estimated)",
+    "1 May (Friday): Labor Day",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "28 May (Thursday): Eid al-Adha (estimated)",
+    "29 May (Friday): Eid al-Adha (estimated)",
+    "16 June (Tuesday): Islamic New Year (estimated)",
+    "25 June (Thursday): Ashura (estimated)",
+    "5 July (Sunday): Independence Day",
+    "25 August (Tuesday): Prophet's Birthday (estimated)",
+    "1 November (Sunday): Revolution Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "algeria",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Friday and Saturday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

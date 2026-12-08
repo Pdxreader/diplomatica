@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "malta",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "malta",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "malta",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "10 February (Wednesday): Feast of Saint Paul's Shipwreck",
+    "19 March (Friday): Feast of Saint Joseph",
+    "26 March (Friday): Good Friday",
+    "31 March (Wednesday): Freedom Day",
+    "1 May (Saturday): Worker's Day",
+    "7 June (Monday): Sette Giugno",
+    "29 June (Tuesday): Feast of Saint Peter and Saint Paul",
+    "15 August (Sunday): Feast of the Assumption",
+    "8 September (Wednesday): Feast of Our Lady of Victories",
+    "21 September (Tuesday): Independence Day",
+    "8 December (Wednesday): Feast of the Immaculate Conception",
+    "13 December (Monday): Republic Day",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "malta",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "10 February (Tuesday): Feast of Saint Paul's Shipwreck",
+    "19 March (Thursday): Feast of Saint Joseph",
+    "31 March (Tuesday): Freedom Day",
+    "3 April (Friday): Good Friday",
+    "1 May (Friday): Worker's Day",
+    "7 June (Sunday): Sette Giugno",
+    "29 June (Monday): Feast of Saint Peter and Saint Paul",
+    "15 August (Saturday): Feast of the Assumption",
+    "8 September (Tuesday): Feast of Our Lady of Victories",
+    "21 September (Monday): Independence Day",
+    "8 December (Tuesday): Feast of the Immaculate Conception",
+    "13 December (Sunday): Republic Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "malta",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

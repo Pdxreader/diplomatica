@@ -1,0 +1,119 @@
+[
+ {
+  "entity_id": "turkey",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "turkey",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "turkey",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "9 March (Tuesday): Eid al-Fitr",
+    "10 March (Wednesday): Eid al-Fitr",
+    "11 March (Thursday): Eid al-Fitr",
+    "23 April (Friday): National Sovereignty and Children's Day",
+    "1 May (Saturday): Labor and Solidarity Day",
+    "16 May (Sunday): Eid al-Adha",
+    "17 May (Monday): Eid al-Adha",
+    "18 May (Tuesday): Eid al-Adha",
+    "19 May (Wednesday): Commemoration of Atatürk, Youth and Sports Day; Eid al-Adha",
+    "15 July (Thursday): Democracy and National Unity Day",
+    "30 August (Monday): Victory Day",
+    "29 October (Friday): Republic Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "turkey",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "20 March (Friday): Eid al-Fitr",
+    "21 March (Saturday): Eid al-Fitr",
+    "22 March (Sunday): Eid al-Fitr",
+    "23 April (Thursday): National Sovereignty and Children's Day",
+    "1 May (Friday): Labor and Solidarity Day",
+    "19 May (Tuesday): Commemoration of Atatürk, Youth and Sports Day",
+    "27 May (Wednesday): Eid al-Adha",
+    "28 May (Thursday): Eid al-Adha",
+    "29 May (Friday): Eid al-Adha",
+    "30 May (Saturday): Eid al-Adha",
+    "15 July (Wednesday): Democracy and National Unity Day",
+    "30 August (Sunday): Victory Day",
+    "29 October (Thursday): Republic Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "turkey",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

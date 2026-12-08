@@ -1,0 +1,103 @@
+[
+ {
+  "entity_id": "mexico",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/Mexico_City"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "mexico",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes in parts of the country (including America/Matamoros: Coahuila, Nuevo Leon, Tamaulipas (US border)). Clocks next go forward 1 hour on 14 March 2027 and go back 1 hour on 7 November 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "mexico",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 4,
+  "value_num": 4,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "mexico",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/Mexico City (Central Mexico): UTC−06:00",
+    "America/Cancun (Quintana Roo): UTC−05:00",
+    "America/Merida (Campeche, Yucatan): UTC−06:00",
+    "America/Monterrey (Durango; Coahuila, Nuevo Leon, Tamaulipas (most areas)): UTC−06:00",
+    "America/Matamoros (Coahuila, Nuevo Leon, Tamaulipas (US border)): UTC−06:00, UTC−05:00 in summer",
+    "America/Chihuahua (Chihuahua (most areas)): UTC−06:00",
+    "America/Ciudad Juarez (Chihuahua (US border - west)): UTC−07:00, UTC−06:00 in summer",
+    "America/Ojinaga (Chihuahua (US border - east)): UTC−06:00, UTC−05:00 in summer",
+    "America/Mazatlan (Baja California Sur, Nayarit (most areas), Sinaloa): UTC−07:00",
+    "America/Bahia Banderas (Bahia de Banderas): UTC−06:00",
+    "America/Hermosillo (Sonora): UTC−07:00",
+    "America/Tijuana (Baja California): UTC−08:00, UTC−07:00 in summer"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "mexico",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−08:00 to UTC−05:00"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 4 time zones."
+ }
+]

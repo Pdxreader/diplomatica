@@ -1,0 +1,123 @@
+[
+ {
+  "entity_id": "equatorial-guinea",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "equatorial-guinea",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "equatorial-guinea",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "8 March (Monday): International Women's Day",
+    "25 March (Thursday): Maundy Thursday",
+    "26 March (Friday): Good Friday",
+    "1 May (Saturday): International Labor Day",
+    "3 May (Monday): International Labor Day (observed)",
+    "25 May (Tuesday): African Liberation Day",
+    "27 May (Thursday): Corpus Christi",
+    "5 June (Saturday): President's Day",
+    "7 June (Monday): President's Day (observed)",
+    "3 August (Tuesday): Armed Forces Day",
+    "15 August (Sunday): Constitution Day",
+    "16 August (Monday): Constitution Day (observed)",
+    "12 October (Tuesday): National Independence Day",
+    "8 December (Wednesday): Immaculate Conception",
+    "25 December (Saturday): Christmas Day",
+    "27 December (Monday): Christmas Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "equatorial-guinea",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "8 March (Sunday): International Women's Day",
+    "2 April (Thursday): Maundy Thursday",
+    "3 April (Friday): Good Friday",
+    "1 May (Friday): International Labor Day",
+    "25 May (Monday): African Liberation Day",
+    "4 June (Thursday): Corpus Christi",
+    "5 June (Friday): President's Day",
+    "3 August (Monday): Armed Forces Day",
+    "15 August (Saturday): Constitution Day",
+    "17 August (Monday): Constitution Day (observed)",
+    "12 October (Monday): National Independence Day",
+    "8 December (Tuesday): Immaculate Conception",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "equatorial-guinea",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

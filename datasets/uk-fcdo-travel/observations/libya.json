@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "libya",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-07-21",
+  "as_of": "2026-07-21",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (21 July 2026): FCDO now advises against all but essential travel to the cities of Tripoli, Benghazi, Al-Bayda and Derna, and the surrounding area knows as Jebel Akhdar, either side of the coastal and desert roads between and including the towns of Al-Maqrun and Al-Tamimi, Misrata ('Warnings and insurance' and 'Regional risks' pages).",
+  "release": "FCDO travel advice: Libya travel advice, updated 21 July 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/libya"
+ }
+]

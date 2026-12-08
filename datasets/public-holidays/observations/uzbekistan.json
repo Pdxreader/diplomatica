@@ -1,0 +1,121 @@
+[
+ {
+  "entity_id": "uzbekistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 9,
+  "value_num": 9,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "uzbekistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "uzbekistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "8 March (Monday): Women's Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "21 March (Sunday): Nowruz",
+    "22 March (Monday): Nowruz (observed)",
+    "9 May (Sunday): Day of Memory and Honor",
+    "10 May (Monday): Day of Memory and Honor (observed)",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha (observed, estimated)",
+    "1 September (Wednesday): Independence Day",
+    "1 October (Friday): Teachers and Instructors Day",
+    "8 December (Wednesday): Constitution Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "uzbekistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "2 January (Friday): Additional day off by Presidential decree",
+    "8 March (Sunday): Women's Day",
+    "9 March (Monday): Women's Day (observed)",
+    "20 March (Friday): Eid al-Fitr",
+    "21 March (Saturday): Nowruz",
+    "23 March (Monday): Nowruz (observed)",
+    "9 May (Saturday): Day of Memory and Honor",
+    "11 May (Monday): Day of Memory and Honor (observed)",
+    "27 May (Wednesday): Eid al-Adha",
+    "28 May (Thursday): Additional day off by Presidential decree",
+    "29 May (Friday): Additional day off by Presidential decree",
+    "31 August (Monday): Additional day off by Presidential decree",
+    "1 September (Tuesday): Independence Day",
+    "1 October (Thursday): Teachers and Instructors Day",
+    "8 December (Tuesday): Constitution Day",
+    "31 December (Thursday): Day off (substituted from 12/12/2026)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "uzbekistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]
