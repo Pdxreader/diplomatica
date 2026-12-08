@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "cameroon",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-11-06",
+  "as_of": "2026-11-06",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country. The FCDO advises against all but essential travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (6 November 2026): New information about the introduction of health screening on arrival at Nsimalen International Airport and Douala International Airport ('Entry requirements' page).",
+  "release": "FCDO travel advice: Cameroon travel advice, updated 6 November 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/cameroon"
+ }
+]

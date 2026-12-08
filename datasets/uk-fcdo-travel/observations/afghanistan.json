@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "afghanistan",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-07-30",
+  "as_of": "2026-07-30",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to the whole country."
+  },
+  "value_num": 4,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (30 July 2026): Addition of information about UK Government support (see ‘Do not travel to Afghanistan’ on the ‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Afghanistan travel advice, updated 30 July 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/afghanistan"
+ }
+]

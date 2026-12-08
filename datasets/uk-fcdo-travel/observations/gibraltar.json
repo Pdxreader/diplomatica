@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "gibraltar",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-07-14",
+  "as_of": "2026-07-14",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (14 July 2026): New information that, from 15 July 2026, the UK-EU Agreement in respect of Gibraltar will provisionally apply, including new information about entry requirements for people travelling on a full British citizen passport ('Entry requirements' page).",
+  "release": "FCDO travel advice: Gibraltar (British Overseas Territory) travel advice, updated 14 July 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/gibraltar"
+ }
+]

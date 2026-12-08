@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "montserrat",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-07-03",
+  "as_of": "2026-07-03",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (3 July 2026): Updated information about travel to and from Montserrat including new information about completing an online immigration and customs form. New information about applying for a temporary visitors driving licence and updated information about healthcare in Montserrat ('Entry requirements', 'Safety and security' and 'Health' pages).",
+  "release": "FCDO travel advice: Montserrat travel advice, updated 3 July 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/montserrat"
+ }
+]
