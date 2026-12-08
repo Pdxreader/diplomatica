@@ -1,0 +1,143 @@
+[
+ {
+  "entity_id": "morocco",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "coal",
+     "text": "59.5% of total generation (2025)"
+    },
+    {
+     "label": "natural gas",
+     "text": "10.3% of total generation (2025)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "3.4% of total generation (2025)"
+    },
+    {
+     "label": "hydroelectricity",
+     "text": "2% of total generation (2025)"
+    },
+    {
+     "label": "wind",
+     "text": "14.5% of total generation (2025)"
+    },
+    {
+     "label": "solar",
+     "text": "10.2% of total generation (2025)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.1% of total generation (2025)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "morocco",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "coal",
+     "text": "60% of total generation (2024)"
+    },
+    {
+     "label": "natural gas",
+     "text": "9.9% of total generation (2024)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "3.5% of total generation (2024)"
+    },
+    {
+     "label": "hydroelectricity",
+     "text": "1.9% of total generation (2024)"
+    },
+    {
+     "label": "wind",
+     "text": "16.3% of total generation (2024)"
+    },
+    {
+     "label": "solar",
+     "text": "8.3% of total generation (2024)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.1% of total generation (2024)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2024",
+  "as_of": "2024-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ },
+ {
+  "entity_id": "morocco",
+  "field_key": "energy.electricity_generation_sources",
+  "value": {
+   "items": [
+    {
+     "label": "coal",
+     "text": "61.9% of total generation (2023)"
+    },
+    {
+     "label": "natural gas",
+     "text": "9.7% of total generation (2023)"
+    },
+    {
+     "label": "other fossil fuels",
+     "text": "4.2% of total generation (2023)"
+    },
+    {
+     "label": "hydroelectricity",
+     "text": "1.2% of total generation (2023)"
+    },
+    {
+     "label": "wind",
+     "text": "14.9% of total generation (2023)"
+    },
+    {
+     "label": "solar",
+     "text": "8% of total generation (2023)"
+    },
+    {
+     "label": "biomass and waste",
+     "text": "0.1% of total generation (2023)"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": "percent",
+  "period": "2023",
+  "as_of": "2023-12-31",
+  "source_id": "ember",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "note": "Share of electricity generated in the year by each source. Ember compiles national statistics and fills gaps with its own estimates.",
+  "retrieved_at": "2026-12-08",
+  "release": "Ember, Yearly Electricity Data (2026-12 download)",
+  "url": "https://ember-energy.org/data/yearly-electricity-data/"
+ }
+]
