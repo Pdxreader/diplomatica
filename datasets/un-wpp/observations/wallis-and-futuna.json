@@ -10,10 +10,11 @@
   "source_id": "un-wpp",
   "license_id": "cc-by-3.0-igo",
   "method": "estimate",
-  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them). Differs by 26% from the CIA World Factbook figure for 2025 (11.63). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "retrieved_at": "2026-12-03",
   "release": "World Population Prospects 2024, released 11 July 2024",
-  "url": "https://population.un.org/wpp/downloads"
+  "url": "https://population.un.org/wpp/downloads",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "wallis-and-futuna",
@@ -58,10 +59,11 @@
   "source_id": "un-wpp",
   "license_id": "cc-by-3.0-igo",
   "method": "estimate",
-  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them). Differs by 35% from the CIA World Factbook figure for 2025 (6.13). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "retrieved_at": "2026-12-03",
   "release": "World Population Prospects 2024, released 11 July 2024",
-  "url": "https://population.un.org/wpp/downloads"
+  "url": "https://population.un.org/wpp/downloads",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "wallis-and-futuna",
@@ -154,10 +156,11 @@
   "source_id": "un-wpp",
   "license_id": "cc-by-3.0-igo",
   "method": "estimate",
-  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them). Differs by 184% from the CIA World Factbook figure for 2025 (3.8). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "retrieved_at": "2026-12-03",
   "release": "World Population Prospects 2024, released 11 July 2024",
-  "url": "https://population.un.org/wpp/downloads"
+  "url": "https://population.un.org/wpp/downloads",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "wallis-and-futuna",
@@ -298,10 +301,11 @@
   "source_id": "un-wpp",
   "license_id": "cc-by-3.0-igo",
   "method": "estimate",
-  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them). Differs by 30% from the CIA World Factbook figure for 2025 (15,998). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "retrieved_at": "2026-12-03",
   "release": "World Population Prospects 2024, released 11 July 2024",
-  "url": "https://population.un.org/wpp/downloads"
+  "url": "https://population.un.org/wpp/downloads",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "wallis-and-futuna",
@@ -346,10 +350,11 @@
   "source_id": "un-wpp",
   "license_id": "cc-by-3.0-igo",
   "method": "estimate",
-  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them).",
+  "note": "UN World Population Prospects 2024, medium-variant figure for 2025 (the revision's estimates run to 2023; later years are projected from them). Differs by 484% from the CIA World Factbook figure for 2025 (0.19). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "retrieved_at": "2026-12-03",
   "release": "World Population Prospects 2024, released 11 July 2024",
-  "url": "https://population.un.org/wpp/downloads"
+  "url": "https://population.un.org/wpp/downloads",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "wallis-and-futuna",

@@ -1,0 +1,5157 @@
+{
+  "about": "Fresh values that differ by more than 25% from the CIA World Factbook value for the same field and period. The fresh value is shown on the site; check the definition and either add a field note or report the source. Rewritten on every refresh.",
+  "generated": "2026-12-08",
+  "count": 515,
+  "pairs": [
+    {
+      "entity_id": "suriname",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -570390395,
+      "factbook": 9306000,
+      "diff_pct": 6229.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.47,
+      "factbook": 0.02,
+      "diff_pct": 2250,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-martin",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -4.65,
+      "factbook": 0.29,
+      "diff_pct": 1703.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ukraine",
+      "field_key": "economy.poverty_rate",
+      "period": "2020",
+      "fresh": 23.2,
+      "factbook": 1.6,
+      "diff_pct": 1350,
+      "source_id": "wb-wdi",
+      "definition_note": "National poverty lines are revised from time to time, and the two sources may use different survey years or lines."
+    },
+    {
+      "entity_id": "dominica",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.51,
+      "factbook": -0.04,
+      "diff_pct": 1175,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "gibraltar",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.01,
+      "factbook": 0.16,
+      "diff_pct": 1156.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "andorra",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.17,
+      "factbook": -0.12,
+      "diff_pct": 1075,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "portugal",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.03,
+      "factbook": -0.11,
+      "diff_pct": 1036.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guam",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.73,
+      "factbook": 0.08,
+      "diff_pct": 812.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "georgia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 3.18,
+      "factbook": -0.45,
+      "diff_pct": 806.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "new-zealand",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.9,
+      "factbook": -0.1,
+      "diff_pct": 800,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "spain",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.03,
+      "factbook": 0.12,
+      "diff_pct": 758.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "czechia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.17,
+      "factbook": -0.02,
+      "diff_pct": 750,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mozambique",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 67952869183,
+      "factbook": 8273999999.999999,
+      "diff_pct": 721.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "netherlands",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -0.6,
+      "factbook": 0.1,
+      "diff_pct": 700,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "vanuatu",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 5.8,
+      "factbook": -1,
+      "diff_pct": 680,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "united-arab-emirates",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 4.68,
+      "factbook": 0.62,
+      "diff_pct": 654.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "liberia",
+      "field_key": "economy.current_account_balance",
+      "period": "2022",
+      "fresh": -348528995,
+      "factbook": 64806000,
+      "diff_pct": 637.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-lucia",
+      "field_key": "economy.inflation_cpi",
+      "period": "2024",
+      "fresh": -0.7,
+      "factbook": -0.1,
+      "diff_pct": 600,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "qatar",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 3.92,
+      "factbook": 0.57,
+      "diff_pct": 587.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nepal",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 1005873574,
+      "factbook": 146660000,
+      "diff_pct": 585.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "yemen",
+      "field_key": "economy.exports",
+      "period": "2017",
+      "fresh": 2600541607,
+      "factbook": 384500000,
+      "diff_pct": 576.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kazakhstan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 171512922933,
+      "factbook": 25765000000,
+      "diff_pct": 565.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "armenia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.74,
+      "factbook": -0.45,
+      "diff_pct": 486.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "hong-kong",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.34,
+      "factbook": 0.09,
+      "diff_pct": 477.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kosovo",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 4240846708,
+      "factbook": 785739000,
+      "diff_pct": 439.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "sri-lanka",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.73,
+      "factbook": 0.22,
+      "diff_pct": 431.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mauritius",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 19079313501,
+      "factbook": 3632000000,
+      "diff_pct": 425.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 194693030257,
+      "factbook": 37065000000,
+      "diff_pct": 425.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "libya",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 1.9,
+      "factbook": -0.6,
+      "diff_pct": 416.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "northern-mariana-islands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -1.68,
+      "factbook": -0.33,
+      "diff_pct": 409.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "china",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 2447537483873,
+      "factbook": 488114000000,
+      "diff_pct": 401.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "marshall-islands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -3.43,
+      "factbook": 1.22,
+      "diff_pct": 381.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "barbados",
+      "field_key": "economy.inflation_cpi",
+      "period": "2024",
+      "fresh": 1.4,
+      "factbook": -0.5,
+      "diff_pct": 380,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mauritius",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.16,
+      "factbook": 0.06,
+      "diff_pct": 366.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iceland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -1.3,
+      "factbook": 0.5,
+      "diff_pct": 360,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-vincent-and-the-grenadines",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.69,
+      "factbook": -0.15,
+      "diff_pct": 360,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malaysia",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 1.8,
+      "factbook": 0.4,
+      "diff_pct": 350,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "botswana",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 287319402,
+      "factbook": -116727000,
+      "diff_pct": 346.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "north-macedonia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.19,
+      "factbook": 0.08,
+      "diff_pct": 337.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malaysia",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 1.7,
+      "factbook": 0.4,
+      "diff_pct": 325,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mongolia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 35603280789,
+      "factbook": 8379000000,
+      "diff_pct": 324.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tuvalu",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -1.61,
+      "factbook": 0.75,
+      "diff_pct": 314.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "timor-leste",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -9.1,
+      "factbook": -2.2,
+      "diff_pct": 313.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "vietnam",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 141845082046,
+      "factbook": 34426000000,
+      "diff_pct": 312,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "moldova",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 10662682776,
+      "factbook": 2637000000,
+      "diff_pct": 304.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -1887672300,
+      "factbook": 930393000,
+      "diff_pct": 302.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.4,
+      "factbook": -0.2,
+      "diff_pct": 300,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "japan",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.2,
+      "factbook": 0.1,
+      "diff_pct": 300,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "norway",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.4,
+      "factbook": 0.1,
+      "diff_pct": 300,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bangladesh",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -7199979888,
+      "factbook": 4388000000,
+      "diff_pct": 264.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bangladesh",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -3013399294,
+      "factbook": 1870000000,
+      "diff_pct": 261.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iceland",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -439278081,
+      "factbook": 290603000,
+      "diff_pct": 251.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kosovo",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -1.1,
+      "factbook": 0.73,
+      "diff_pct": 250.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "maldives",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.35,
+      "factbook": -0.24,
+      "diff_pct": 245.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "slovakia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -4032065463,
+      "factbook": -1169000000,
+      "diff_pct": 244.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkey",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 498829162922,
+      "factbook": 149654000000,
+      "diff_pct": 233.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "bulgaria",
+      "field_key": "economy.debt_external",
+      "period": "2022",
+      "fresh": 47206483345,
+      "factbook": 14277000000,
+      "diff_pct": 230.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "micronesia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.3,
+      "factbook": 0.7,
+      "diff_pct": 228.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "south-sudan",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 6.5,
+      "factbook": 2,
+      "diff_pct": 225,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malta",
+      "field_key": "economy.current_account_balance",
+      "period": "2022",
+      "fresh": -535604204,
+      "factbook": -167611000,
+      "diff_pct": 219.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nauru",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -0.7,
+      "factbook": 0.6,
+      "diff_pct": 216.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "argentina",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 231621572703,
+      "factbook": 74362000000,
+      "diff_pct": 211.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "brazil",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 609664875245,
+      "factbook": 198582000000,
+      "diff_pct": 207,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "moldova",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -1.75,
+      "factbook": -0.57,
+      "diff_pct": 207,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "senegal",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 45967602441,
+      "factbook": 14985000000,
+      "diff_pct": 206.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "slovenia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.17,
+      "factbook": -0.16,
+      "diff_pct": 206.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iran",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.92,
+      "factbook": -0.87,
+      "diff_pct": 205.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "india",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 647854765556,
+      "factbook": 212728000000,
+      "diff_pct": 204.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "germany",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -0.9,
+      "factbook": -0.3,
+      "diff_pct": 200,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "moldova",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.3,
+      "factbook": 0.1,
+      "diff_pct": 200,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burkina-faso",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 10659151718,
+      "factbook": 3565000000,
+      "diff_pct": 199,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "monaco",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.75,
+      "factbook": 0.76,
+      "diff_pct": 198.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.75,
+      "factbook": -0.77,
+      "diff_pct": 197.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malta",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.89,
+      "factbook": 0.65,
+      "diff_pct": 190.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "solomon-islands",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 527817630,
+      "factbook": 184191000,
+      "diff_pct": 186.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "suriname",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -127969263,
+      "factbook": 148118000,
+      "diff_pct": 186.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belgium",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 4882125441,
+      "factbook": -5679000000,
+      "diff_pct": 186,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saudi-arabia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -16254059643,
+      "factbook": -5685000000,
+      "diff_pct": 185.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bermuda",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 4538654000,
+      "factbook": 1599000000,
+      "diff_pct": 183.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "france",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -10336880404,
+      "factbook": 12382000000,
+      "diff_pct": 183.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 126705868147,
+      "factbook": 45009000000,
+      "diff_pct": 181.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kyrgyzstan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 10168018290,
+      "factbook": 3617000000,
+      "diff_pct": 181.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "cambodia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 22527308334,
+      "factbook": 8019000000,
+      "diff_pct": 180.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "mexico",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -16790722578,
+      "factbook": -5986000000,
+      "diff_pct": 180.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bolivia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -1.1,
+      "factbook": 1.4,
+      "diff_pct": 178.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "russia",
+      "field_key": "economy.debt_external",
+      "period": "2022",
+      "fresh": 376117000822,
+      "factbook": 135300999999.99998,
+      "diff_pct": 178,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "bermuda",
+      "field_key": "economy.exports",
+      "period": "2022",
+      "fresh": 3960723000,
+      "factbook": 1425000000,
+      "diff_pct": 177.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 6.3,
+      "factbook": 2.3,
+      "diff_pct": 173.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "paraguay",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 122829690,
+      "factbook": -176597000,
+      "diff_pct": 169.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saudi-arabia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 4.63,
+      "factbook": 1.72,
+      "diff_pct": 169.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "armenia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 15873455193,
+      "factbook": 6002000000,
+      "diff_pct": 164.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kuwait",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.65,
+      "factbook": 1.07,
+      "diff_pct": 160.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "micronesia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.46,
+      "factbook": -0.77,
+      "diff_pct": 159.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bosnia-and-herzegovina",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 13868345420,
+      "factbook": 5359000000,
+      "diff_pct": 158.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.07,
+      "factbook": 0.13,
+      "diff_pct": 153.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belgium",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 2353270315,
+      "factbook": -4503000000,
+      "diff_pct": 152.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ghana",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -734496650,
+      "factbook": 1407000000,
+      "diff_pct": 152.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "honduras",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 19582293275,
+      "factbook": 7785000000,
+      "diff_pct": 151.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "germany",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.5,
+      "factbook": -0.2,
+      "diff_pct": 150,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "trinidad-and-tobago",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.04,
+      "factbook": 0.08,
+      "diff_pct": 150,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "croatia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.26,
+      "factbook": -0.53,
+      "diff_pct": 149.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bermuda",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.13,
+      "factbook": 0.27,
+      "diff_pct": 148.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "palau",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.18,
+      "factbook": 0.38,
+      "diff_pct": 147.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "peru",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 94029785068,
+      "factbook": 38102000000,
+      "diff_pct": 146.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "georgia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 22397580298,
+      "factbook": 9085000000,
+      "diff_pct": 146.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "fiji",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3352694716,
+      "factbook": 1397000000,
+      "diff_pct": 140,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "uzbekistan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 61569881481,
+      "factbook": 25714000000,
+      "diff_pct": 139.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "montenegro",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 8664556534,
+      "factbook": 3643000000,
+      "diff_pct": 137.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "lithuania",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 0.3,
+      "diff_pct": 133.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "oman",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 3.96,
+      "factbook": 1.7,
+      "diff_pct": 132.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "suriname",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 6143517088,
+      "factbook": 2645000000,
+      "diff_pct": 132.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "syria",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 3.77,
+      "factbook": 1.63,
+      "diff_pct": 131.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "latvia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -0.9,
+      "factbook": 2.9,
+      "diff_pct": 131,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nicaragua",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 15464452737,
+      "factbook": 6753000000,
+      "diff_pct": 129,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "syria",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2022",
+      "fresh": -0.2,
+      "factbook": 0.7,
+      "diff_pct": 128.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jamaica",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.07,
+      "factbook": 0.25,
+      "diff_pct": 128,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "serbia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 49177262533,
+      "factbook": 21726000000,
+      "diff_pct": 126.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "seychelles",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 5.2,
+      "factbook": 2.3,
+      "diff_pct": 126.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "macau",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.16,
+      "factbook": 0.64,
+      "diff_pct": 125,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "greece",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.08,
+      "factbook": -0.35,
+      "diff_pct": 122.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "north-macedonia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 12519612311,
+      "factbook": 5637000000,
+      "diff_pct": 122.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kyrgyzstan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.66,
+      "factbook": 0.75,
+      "diff_pct": 121.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "aruba",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 9.5,
+      "factbook": 4.3,
+      "diff_pct": 120.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "papua-new-guinea",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 15481203711,
+      "factbook": 7011000000,
+      "diff_pct": 120.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "micronesia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.1,
+      "factbook": 0.5,
+      "diff_pct": 120,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "yemen",
+      "field_key": "economy.imports",
+      "period": "2017",
+      "fresh": 8933538625,
+      "factbook": 4078999999.9999995,
+      "diff_pct": 119,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tajikistan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 6616242791,
+      "factbook": 3024000000,
+      "diff_pct": 118.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 14551313697,
+      "factbook": 6671000000,
+      "diff_pct": 118.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "ireland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.6,
+      "factbook": 1.2,
+      "diff_pct": 116.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jordan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.28,
+      "factbook": 1.68,
+      "diff_pct": 116.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nepal",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.11,
+      "factbook": 0.66,
+      "diff_pct": 116.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guatemala",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 25644850252,
+      "factbook": 11862000000,
+      "diff_pct": 116.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "barbados",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.06,
+      "factbook": -0.42,
+      "diff_pct": 114.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.1,
+      "factbook": -0.7,
+      "diff_pct": 114.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "slovakia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.15,
+      "factbook": -0.07,
+      "diff_pct": 114.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "seychelles",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.13,
+      "factbook": 0.53,
+      "diff_pct": 113.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "china",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.17,
+      "factbook": -0.08,
+      "diff_pct": 112.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jordan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 44710637064,
+      "factbook": 21058000000,
+      "diff_pct": 112.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "isle-of-man",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.05,
+      "factbook": 0.41,
+      "diff_pct": 112.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "albania",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 11290055853,
+      "factbook": 5363000000,
+      "diff_pct": 110.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "colombia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 224308524816,
+      "factbook": 108027000000,
+      "diff_pct": 107.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "liechtenstein",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.41,
+      "factbook": 0.68,
+      "diff_pct": 107.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "benin",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 13045393427,
+      "factbook": 6309000000,
+      "diff_pct": 106.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "rwanda",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 11383983692,
+      "factbook": 5531000000,
+      "diff_pct": 105.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tuvalu",
+      "field_key": "economy.current_account_balance",
+      "period": "2022",
+      "fresh": -146891,
+      "factbook": 2713000,
+      "diff_pct": 105.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belarus",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 36774534070,
+      "factbook": 18010000000,
+      "diff_pct": 104.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "ireland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.63,
+      "factbook": 0.8,
+      "diff_pct": 103.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lithuania",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.02,
+      "factbook": -0.71,
+      "diff_pct": 102.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "hungary",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -16999798,
+      "factbook": 751071000,
+      "diff_pct": 102.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tunisia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 42643496857,
+      "factbook": 21212000000,
+      "diff_pct": 101,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "costa-rica",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0,
+      "factbook": 0.6,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "costa-rica",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0,
+      "factbook": 0.6,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "czechia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0,
+      "factbook": -0.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "latvia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0,
+      "factbook": -0.4,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "norway",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 0.2,
+      "factbook": 0.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "norway",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 0.2,
+      "factbook": 0.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "panama",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0,
+      "factbook": 1.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "panama",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0,
+      "factbook": 1.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sweden",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -0.2,
+      "factbook": -0.1,
+      "diff_pct": 100,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ukraine",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 178988919079,
+      "factbook": 90003000000,
+      "diff_pct": 98.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tanzania",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 34679177039,
+      "factbook": 17513000000,
+      "diff_pct": 98,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "bolivia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -32684140,
+      "factbook": -1150000000,
+      "diff_pct": 97.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "philippines",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 124479495057,
+      "factbook": 63241000000,
+      "diff_pct": 96.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "mexico",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 598166784218,
+      "factbook": 306308000000,
+      "diff_pct": 95.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "uruguay",
+      "field_key": "economy.poverty_rate",
+      "period": "2023",
+      "fresh": 19.7,
+      "factbook": 10.1,
+      "diff_pct": 95,
+      "source_id": "wb-wdi",
+      "definition_note": "National poverty lines are revised from time to time, and the two sources may use different survey years or lines."
+    },
+    {
+      "entity_id": "uganda",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 20355835896,
+      "factbook": 10469000000,
+      "diff_pct": 94.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "dominica",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 583905586,
+      "factbook": 301191000,
+      "diff_pct": 93.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 3.37,
+      "factbook": 1.74,
+      "diff_pct": 93.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sao-tome-and-principe",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 2.9,
+      "factbook": 1.5,
+      "diff_pct": 93.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "paraguay",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 26602346037,
+      "factbook": 13783000000,
+      "diff_pct": 93,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "lesotho",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1780928839,
+      "factbook": 928019000,
+      "diff_pct": 91.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 1083603296,
+      "factbook": 12877000000,
+      "diff_pct": 91.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "laos",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 18357539648,
+      "factbook": 9619000000,
+      "diff_pct": 90.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "peru",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.04,
+      "factbook": 0.55,
+      "diff_pct": 89.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "greenland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.01,
+      "factbook": -0.08,
+      "diff_pct": 87.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.65,
+      "factbook": 0.88,
+      "diff_pct": 87.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "colombia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.01,
+      "factbook": 0.54,
+      "diff_pct": 87,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "montenegro",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.06,
+      "factbook": -0.46,
+      "diff_pct": 87,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mozambique",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 6.7,
+      "factbook": 3.6,
+      "diff_pct": 86.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mozambique",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 6.7,
+      "factbook": 3.6,
+      "diff_pct": 86.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "economy.inflation_cpi",
+      "period": "2023",
+      "fresh": 1.2,
+      "factbook": 8.5,
+      "diff_pct": 85.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lesotho",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 5.2,
+      "factbook": 2.8,
+      "diff_pct": 85.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "madagascar",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 6561172630,
+      "factbook": 3548000000,
+      "diff_pct": 84.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "croatia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -1930717314,
+      "factbook": -1048999999.9999999,
+      "diff_pct": 84.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iceland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.51,
+      "factbook": 0.82,
+      "diff_pct": 84.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "switzerland",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 86202865399,
+      "factbook": 47162000000,
+      "diff_pct": 82.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kazakhstan",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -6763937402,
+      "factbook": -3702000000,
+      "diff_pct": 82.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mexico",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -10232313218,
+      "factbook": -5611000000,
+      "diff_pct": 82.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "el-salvador",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 22861743175,
+      "factbook": 12668000000,
+      "diff_pct": 80.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "bulgaria",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.13,
+      "factbook": -0.66,
+      "diff_pct": 80.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "romania",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.17,
+      "factbook": -0.86,
+      "diff_pct": 80.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "togo",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3465477360,
+      "factbook": 1923000000,
+      "diff_pct": 80.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "indonesia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 403604591846,
+      "factbook": 225273000000,
+      "diff_pct": 79.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "italy",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 5836240095,
+      "factbook": 3261000000,
+      "diff_pct": 79,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cabo-verde",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 2459266284,
+      "factbook": 1385000000,
+      "diff_pct": 77.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "russia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.11,
+      "factbook": -0.49,
+      "diff_pct": 77.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-lucia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 3.9,
+      "factbook": 2.2,
+      "diff_pct": 77.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nepal",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 10134583163,
+      "factbook": 5719000000,
+      "diff_pct": 77.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "germany",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.03,
+      "factbook": -0.13,
+      "diff_pct": 76.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "south-africa",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 165924056156,
+      "factbook": 93879000000,
+      "diff_pct": 76.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 168026282,
+      "factbook": 717774000,
+      "diff_pct": 76.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "denmark",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.6,
+      "factbook": 2.5,
+      "diff_pct": 76,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "grenada",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 881513364,
+      "factbook": 501371000,
+      "diff_pct": 75.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "nauru",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.65,
+      "factbook": 0.37,
+      "diff_pct": 75.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "zambia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 29082652126,
+      "factbook": 16597000000.000002,
+      "diff_pct": 75.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "saint-kitts-and-nevis",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.3,
+      "factbook": 1.2,
+      "diff_pct": 75,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.exports",
+      "period": "2024",
+      "fresh": 210399923,
+      "factbook": 838409000,
+      "diff_pct": 74.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bangladesh",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 101379018346,
+      "factbook": 58020000000,
+      "diff_pct": 74.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "netherlands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.52,
+      "factbook": 0.3,
+      "diff_pct": 73.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -2733700906,
+      "factbook": -1580000000,
+      "diff_pct": 73,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "eritrea",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2,
+      "factbook": 1.16,
+      "diff_pct": 72.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "hungary",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.5,
+      "factbook": -0.29,
+      "diff_pct": 72.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "morocco",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -1529987450,
+      "factbook": -891222000,
+      "diff_pct": 71.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "economy.inflation_cpi",
+      "period": "2024",
+      "fresh": 0.4,
+      "factbook": 1.4,
+      "diff_pct": 71.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bulgaria",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -585330000,
+      "factbook": -2013999999.9999998,
+      "diff_pct": 70.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "haiti",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3158914927,
+      "factbook": 1865000000,
+      "diff_pct": 69.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "guyana",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.59,
+      "factbook": 0.35,
+      "diff_pct": 68.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "morocco",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 71001388848,
+      "factbook": 42262000000,
+      "diff_pct": 68,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "saint-kitts-and-nevis",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.17,
+      "factbook": 0.53,
+      "diff_pct": 67.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "marshall-islands",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 22.3,
+      "factbook": 13.3,
+      "diff_pct": 67.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "barbados",
+      "field_key": "economy.inflation_cpi",
+      "period": "2023",
+      "fresh": 3.2,
+      "factbook": 9.8,
+      "diff_pct": 67.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "slovakia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -6503081482,
+      "factbook": -3895000000,
+      "diff_pct": 67,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "estonia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.1,
+      "factbook": -0.3,
+      "diff_pct": 66.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "grenada",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.08,
+      "factbook": 0.24,
+      "diff_pct": 66.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sao-tome-and-principe",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 1.5,
+      "factbook": 0.9,
+      "diff_pct": 66.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "latvia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -1535479723,
+      "factbook": -923266000,
+      "diff_pct": 66.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sierra-leone",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 2412134938,
+      "factbook": 1451000000,
+      "diff_pct": 66.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "panama",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 568132122,
+      "factbook": 1672000000,
+      "diff_pct": 66,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "poland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.34,
+      "factbook": -0.98,
+      "diff_pct": 65.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "samoa",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 15.2,
+      "factbook": 9.2,
+      "diff_pct": 65.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "afghanistan",
+      "field_key": "military.expenditures",
+      "period": "2019",
+      "fresh": 1.2,
+      "factbook": 3.3,
+      "diff_pct": 63.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guyana",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 2952641717,
+      "factbook": 1805000000,
+      "diff_pct": 63.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "french-polynesia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.23,
+      "factbook": 0.63,
+      "diff_pct": 63.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "british-virgin-islands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.66,
+      "factbook": 1.78,
+      "diff_pct": 62.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "dominica",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -260426291,
+      "factbook": -160120000,
+      "diff_pct": 62.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "antigua-and-barbuda",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 3.9,
+      "factbook": 2.4,
+      "diff_pct": 62.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "qatar",
+      "field_key": "military.expenditures",
+      "period": "2021",
+      "fresh": 6.5,
+      "factbook": 4,
+      "diff_pct": 62.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "armenia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -1615203084,
+      "factbook": -997086000,
+      "diff_pct": 62,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jamaica",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 15571927849,
+      "factbook": 9636000000,
+      "diff_pct": 61.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tonga",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -34202154,
+      "factbook": -21165000,
+      "diff_pct": 61.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "liberia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 2153696718,
+      "factbook": 1335000000,
+      "diff_pct": 61.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kenya",
+      "field_key": "people.maternal_mortality",
+      "period": "2023",
+      "fresh": 149,
+      "factbook": 379,
+      "diff_pct": 60.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "yemen",
+      "field_key": "economy.exports",
+      "period": "2016",
+      "fresh": 1506137718,
+      "factbook": 938469000,
+      "diff_pct": 60.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guinea-bissau",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1438675158,
+      "factbook": 896812000,
+      "diff_pct": 60.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "mali",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 6545732827,
+      "factbook": 4085000000,
+      "diff_pct": 60.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "samoa",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 432534880,
+      "factbook": 269974000,
+      "diff_pct": 60.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "turks-and-caicos-islands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.69,
+      "factbook": 1.73,
+      "diff_pct": 60.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "argentina",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.8,
+      "factbook": 0.5,
+      "diff_pct": 60,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "benin",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.8,
+      "factbook": 0.5,
+      "diff_pct": 60,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kazakhstan",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.4,
+      "factbook": 1,
+      "diff_pct": 60,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.4,
+      "factbook": 1,
+      "diff_pct": 60,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tanzania",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 1.6,
+      "factbook": 1,
+      "diff_pct": 60,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-bahamas",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.44,
+      "factbook": 1.08,
+      "diff_pct": 59.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "el-salvador",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -584682906,
+      "factbook": -367831000,
+      "diff_pct": 59,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ecuador",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 62963612752,
+      "factbook": 39658000000,
+      "diff_pct": 58.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "malawi",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3604152683,
+      "factbook": 2269000000,
+      "diff_pct": 58.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "eritrea",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 729935264,
+      "factbook": 461376000,
+      "diff_pct": 58.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 66329049009,
+      "factbook": 41936000000,
+      "diff_pct": 58.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "cabo-verde",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.47,
+      "factbook": 1.12,
+      "diff_pct": 58,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "antigua-and-barbuda",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.46,
+      "factbook": 1.09,
+      "diff_pct": 57.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belize",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 3.5,
+      "factbook": 8.2,
+      "diff_pct": 57.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "vanuatu",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 470663727,
+      "factbook": 299746000,
+      "diff_pct": 57,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "syria",
+      "field_key": "people.health_expenditure",
+      "period": "2022",
+      "fresh": 3.4,
+      "factbook": 7.8,
+      "diff_pct": 56.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "poland",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 2795000000,
+      "factbook": 1789000000,
+      "diff_pct": 56.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "barbados",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.8,
+      "factbook": 4.1,
+      "diff_pct": 56.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "palau",
+      "field_key": "economy.exports",
+      "period": "2022",
+      "fresh": 38204285,
+      "factbook": 24480000,
+      "diff_pct": 56.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malta",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 10.6,
+      "factbook": 6.8,
+      "diff_pct": 55.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "venezuela",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.39,
+      "factbook": 0.88,
+      "diff_pct": 55.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belgium",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.7,
+      "factbook": 0.45,
+      "diff_pct": 55.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "equatorial-guinea",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.4,
+      "factbook": 0.9,
+      "diff_pct": 55.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "france",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.4,
+      "factbook": 0.9,
+      "diff_pct": 55.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kazakhstan",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0.4,
+      "factbook": 0.9,
+      "diff_pct": 55.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "south-sudan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.03,
+      "factbook": 4.52,
+      "diff_pct": 55.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "military.expenditures",
+      "period": "2025",
+      "fresh": 0.9,
+      "factbook": 2,
+      "diff_pct": 55,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belize",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.5,
+      "factbook": 1.1,
+      "diff_pct": 54.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ireland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -2.5,
+      "factbook": -5.5,
+      "diff_pct": 54.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "marshall-islands",
+      "field_key": "people.population",
+      "period": "2024",
+      "fresh": 37548,
+      "factbook": 82011,
+      "diff_pct": 54.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "armenia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -857301045,
+      "factbook": -556329000,
+      "diff_pct": 54.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "somalia",
+      "field_key": "economy.exports",
+      "period": "2024",
+      "fresh": 3735000000,
+      "factbook": 2424000000,
+      "diff_pct": 54.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "algeria",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 7315276932,
+      "factbook": 4764000000,
+      "diff_pct": 53.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "guatemala",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.52,
+      "factbook": 0.99,
+      "diff_pct": 53.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2023",
+      "fresh": 5218,
+      "factbook": 3400,
+      "diff_pct": 53.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "kuwait",
+      "field_key": "people.population",
+      "period": "2025",
+      "fresh": 4865298,
+      "factbook": 3172511,
+      "diff_pct": 53.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "japan",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 1.5,
+      "diff_pct": 53.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "niger",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 2.6,
+      "factbook": 1.7,
+      "diff_pct": 52.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-vincent-and-the-grenadines",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 698454746,
+      "factbook": 456971000,
+      "diff_pct": 52.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tunisia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.58,
+      "factbook": 0.38,
+      "diff_pct": 52.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "el-salvador",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -964417195,
+      "factbook": -632549000,
+      "diff_pct": 52.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mauritius",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 9715616542,
+      "factbook": 6381000000,
+      "diff_pct": 52.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "democratic-republic-of-the-congo",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 12040290394,
+      "factbook": 7926000000,
+      "diff_pct": 51.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "economy.gdp_ppp",
+      "period": "2023",
+      "fresh": 85267148879,
+      "factbook": 56249000000,
+      "diff_pct": 51.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1094276882,
+      "factbook": 724179000,
+      "diff_pct": 51.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "economy.gdp_ppp",
+      "period": "2024",
+      "fresh": 86696647982,
+      "factbook": 57391000000,
+      "diff_pct": 51.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "sweden",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.25,
+      "factbook": 0.51,
+      "diff_pct": 51,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lesotho",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.1,
+      "factbook": 0.73,
+      "diff_pct": 50.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cayman-islands",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 0.1,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "china",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 0.1,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "china",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 0.1,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 0.3,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "puerto-rico",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.55,
+      "factbook": -1.1,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "qatar",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 0.1,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "qatar",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 0.1,
+      "factbook": 0.2,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "samoa",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 4.7,
+      "factbook": 9.4,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "zambia",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 16.5,
+      "factbook": 33,
+      "diff_pct": 50,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burkina-faso",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 25.4,
+      "factbook": 17,
+      "diff_pct": 49.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "dominican-republic",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 52328264943,
+      "factbook": 35044000000,
+      "diff_pct": 49.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "uzbekistan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.88,
+      "factbook": 1.26,
+      "diff_pct": 49.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "niger",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 5649504034,
+      "factbook": 3793000000,
+      "diff_pct": 48.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2024",
+      "fresh": 5212,
+      "factbook": 3500,
+      "diff_pct": 48.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "burkina-faso",
+      "field_key": "economy.labor_force",
+      "period": "2024",
+      "fresh": 9601936,
+      "factbook": 6461000,
+      "diff_pct": 48.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.imports",
+      "period": "2024",
+      "fresh": 803756501,
+      "factbook": 1549000000,
+      "diff_pct": 48.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mauritania",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 4550563402,
+      "factbook": 3072000000,
+      "diff_pct": 48.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kiribati",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.45,
+      "factbook": 0.98,
+      "diff_pct": 48,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 6134302023,
+      "factbook": 11770000000,
+      "diff_pct": 47.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "vanuatu",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.23,
+      "factbook": 1.51,
+      "diff_pct": 47.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "trinidad-and-tobago",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.5,
+      "factbook": 1.7,
+      "diff_pct": 47.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "estonia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -719915329,
+      "factbook": -489659000,
+      "diff_pct": 47,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1326435842,
+      "factbook": 902421000,
+      "diff_pct": 47,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "pakistan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 131016989661,
+      "factbook": 89148000000,
+      "diff_pct": 47,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "comoros",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.85,
+      "factbook": 1.26,
+      "diff_pct": 46.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "comoros",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 392744226,
+      "factbook": 267652000,
+      "diff_pct": 46.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "iran",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 9903250056,
+      "factbook": 6759000000,
+      "diff_pct": 46.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "marshall-islands",
+      "field_key": "economy.remittances",
+      "period": "2022",
+      "fresh": 19.9,
+      "factbook": 13.6,
+      "diff_pct": 46.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "peru",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 1289099575,
+      "factbook": 881934000,
+      "diff_pct": 46.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bolivia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 16311872351,
+      "factbook": 11174000000,
+      "diff_pct": 46,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kazakhstan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.21,
+      "factbook": 0.83,
+      "diff_pct": 45.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "equatorial-guinea",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -7.4,
+      "factbook": -5.1,
+      "diff_pct": 45.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "solomon-islands",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.35,
+      "factbook": 1.62,
+      "diff_pct": 45.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "australia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -7511409934,
+      "factbook": -5186000000,
+      "diff_pct": 44.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "finland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -1.3,
+      "factbook": -0.9,
+      "diff_pct": 44.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "south-korea",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.13,
+      "factbook": -0.09,
+      "diff_pct": 44.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saudi-arabia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.6,
+      "factbook": 1.8,
+      "diff_pct": 44.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "latvia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -2397645425,
+      "factbook": -1663000000,
+      "diff_pct": 44.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "eritrea",
+      "field_key": "people.population",
+      "period": "2025",
+      "fresh": 3607003,
+      "factbook": 6416435,
+      "diff_pct": 43.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "zambia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -837683232,
+      "factbook": -582715000,
+      "diff_pct": 43.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "niger",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 13,
+      "factbook": 23,
+      "diff_pct": 43.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "singapore",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.22,
+      "factbook": 0.85,
+      "diff_pct": 43.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sri-lanka",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 60544707010,
+      "factbook": 42198000000,
+      "diff_pct": 43.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "egypt",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 168216435528,
+      "factbook": 117272000000,
+      "diff_pct": 43.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "grenada",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 3,
+      "factbook": 5.3,
+      "diff_pct": 43.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "brunei",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.78,
+      "factbook": 1.37,
+      "diff_pct": 43.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "haiti",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 626235384,
+      "factbook": 1095000000,
+      "diff_pct": 42.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nicaragua",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.31,
+      "factbook": 0.92,
+      "diff_pct": 42.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sao-tome-and-principe",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.98,
+      "factbook": 1.39,
+      "diff_pct": 42.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kenya",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 17966992983,
+      "factbook": 12626000000,
+      "diff_pct": 42.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kuwait",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -1.5,
+      "factbook": -2.6,
+      "diff_pct": 42.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "trinidad-and-tobago",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 645480398,
+      "factbook": 1117000000,
+      "diff_pct": 42.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 783973746,
+      "factbook": 1353000000,
+      "diff_pct": 42.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "antigua-and-barbuda",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.5,
+      "factbook": 4.3,
+      "diff_pct": 41.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "austria",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.7,
+      "factbook": -1.2,
+      "diff_pct": 41.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0.7,
+      "factbook": 1.2,
+      "diff_pct": 41.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "economy.exports",
+      "period": "2022",
+      "fresh": 7311404299,
+      "factbook": 12445000000,
+      "diff_pct": 41.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.gdp_ppp",
+      "period": "2024",
+      "fresh": 1860048483015,
+      "factbook": 1318000000000,
+      "diff_pct": 41.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 3037579858,
+      "factbook": 2162000000,
+      "diff_pct": 40.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.gdp_ppp",
+      "period": "2023",
+      "fresh": 1787286846905,
+      "factbook": 1275000000000,
+      "diff_pct": 40.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2024",
+      "fresh": 7994,
+      "factbook": 5700,
+      "diff_pct": 40.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "tajikistan",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 7,
+      "factbook": 11.7,
+      "diff_pct": 40.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2023",
+      "fresh": 7843,
+      "factbook": 5600,
+      "diff_pct": 40.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "chile",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 0.5,
+      "diff_pct": 40,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "costa-rica",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.45,
+      "factbook": 0.75,
+      "diff_pct": 40,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "hungary",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 0.7,
+      "factbook": 0.5,
+      "diff_pct": 40,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "puerto-rico",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 0.5,
+      "diff_pct": 40,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sierra-leone",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0.7,
+      "factbook": 0.5,
+      "diff_pct": 40,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "chad",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3195666587,
+      "factbook": 2286000000,
+      "diff_pct": 39.8,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "tajikistan",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 7,
+      "factbook": 11.6,
+      "diff_pct": 39.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "suriname",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 1.7,
+      "factbook": 2.8,
+      "diff_pct": 39.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cameroon",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 15466522892,
+      "factbook": 11112000000,
+      "diff_pct": 39.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "albania",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -390626990,
+      "factbook": -281700000,
+      "diff_pct": 38.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "democratic-republic-of-the-congo",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 19,
+      "factbook": 31,
+      "diff_pct": 38.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guinea",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 11584168920,
+      "factbook": 8365000000,
+      "diff_pct": 38.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "marshall-islands",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -5.4,
+      "factbook": -3.9,
+      "diff_pct": 38.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tanzania",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 1.6,
+      "factbook": 2.6,
+      "diff_pct": 38.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tanzania",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 1.6,
+      "factbook": 2.6,
+      "diff_pct": 38.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "oman",
+      "field_key": "people.population",
+      "period": "2025",
+      "fresh": 5494691,
+      "factbook": 3969824,
+      "diff_pct": 38.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 6083758088,
+      "factbook": 9861000000,
+      "diff_pct": 38.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guinea",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 5195796917,
+      "factbook": 3764000000,
+      "diff_pct": 38,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "uganda",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 9.3,
+      "factbook": 15,
+      "diff_pct": 38,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "uganda",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 5658032305,
+      "factbook": 9084000000,
+      "diff_pct": 37.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-lucia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -40033315,
+      "factbook": -64120999.99999999,
+      "diff_pct": 37.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malawi",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 1.1,
+      "factbook": 0.8,
+      "diff_pct": 37.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "mauritius",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 11015762508,
+      "factbook": 8026999999.999999,
+      "diff_pct": 37.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "palau",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.2,
+      "factbook": 1.9,
+      "diff_pct": 36.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cote-divoire",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 36341143492,
+      "factbook": 26576000000,
+      "diff_pct": 36.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "kenya",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 42976166339,
+      "factbook": 31451000000,
+      "diff_pct": 36.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 14788907443,
+      "factbook": 23313000000,
+      "diff_pct": 36.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "luxembourg",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 1.1,
+      "diff_pct": 36.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "namibia",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 0.7,
+      "factbook": 1.1,
+      "diff_pct": 36.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ghana",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 39753867119,
+      "factbook": 29241000000,
+      "diff_pct": 36,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "saint-lucia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -51760980,
+      "factbook": -38069000,
+      "diff_pct": 36,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burma",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 11890631153,
+      "factbook": 8748000000,
+      "diff_pct": 35.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "maldives",
+      "field_key": "people.population",
+      "period": "2024",
+      "fresh": 527799,
+      "factbook": 388858,
+      "diff_pct": 35.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "french-polynesia",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2022",
+      "fresh": 2.9,
+      "factbook": 4.5,
+      "diff_pct": 35.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 8457755752,
+      "factbook": 13111000000,
+      "diff_pct": 35.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 4879119716,
+      "factbook": 7563000000,
+      "diff_pct": 35.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belarus",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 2.3,
+      "factbook": 1.7,
+      "diff_pct": 35.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "djibouti",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3423784730,
+      "factbook": 2531000000,
+      "diff_pct": 35.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "austria",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 8187033601,
+      "factbook": 12642000000,
+      "diff_pct": 35.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "chad",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 5,
+      "factbook": 3.7,
+      "diff_pct": 35.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "grenada",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2.4,
+      "factbook": 3.7,
+      "diff_pct": 35.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "costa-rica",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -839431794,
+      "factbook": -1291000000,
+      "diff_pct": 35,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cuba",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": -0.39,
+      "factbook": -0.6,
+      "diff_pct": 35,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "gibraltar",
+      "field_key": "people.population",
+      "period": "2025",
+      "fresh": 40126,
+      "factbook": 29733,
+      "diff_pct": 35,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jamaica",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 3.2,
+      "factbook": 4.9,
+      "diff_pct": 34.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burkina-faso",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 3.4,
+      "factbook": 5.2,
+      "diff_pct": 34.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iceland",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -1137647111,
+      "factbook": -845319000,
+      "diff_pct": 34.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "brazil",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.38,
+      "factbook": 0.58,
+      "diff_pct": 34.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 7.2,
+      "factbook": 11,
+      "diff_pct": 34.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 252261880140,
+      "factbook": 187760000000,
+      "diff_pct": 34.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-gambia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -99793232,
+      "factbook": -74374000,
+      "diff_pct": 34.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bangladesh",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.22,
+      "factbook": 0.91,
+      "diff_pct": 34.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "honduras",
+      "field_key": "economy.exports",
+      "period": "2024",
+      "fresh": 12544270435,
+      "factbook": 9352000000,
+      "diff_pct": 34.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "israel",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 12279800000,
+      "factbook": 18604000000,
+      "diff_pct": 34,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "moldova",
+      "field_key": "people.population",
+      "period": "2025",
+      "fresh": 2360527,
+      "factbook": 3578930,
+      "diff_pct": 34,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bolivia",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.35,
+      "factbook": 1.01,
+      "diff_pct": 33.7,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "pakistan",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 464287630,
+      "factbook": 699220000,
+      "diff_pct": 33.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belarus",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 2.4,
+      "factbook": 1.8,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belgium",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.6,
+      "factbook": 1.2,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burkina-faso",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 3.6,
+      "factbook": 5.4,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "canada",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 2,
+      "factbook": 1.5,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "canada",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 2,
+      "factbook": 1.5,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 2.4,
+      "factbook": 1.8,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "new-zealand",
+      "field_key": "economy.remittances",
+      "period": "2021",
+      "fresh": 0.2,
+      "factbook": 0.3,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "norway",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 1.4,
+      "factbook": 2.1,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "papua-new-guinea",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.4,
+      "factbook": 0.3,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "solomon-islands",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 28.7,
+      "factbook": 43,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "sudan",
+      "field_key": "military.expenditures",
+      "period": "2019",
+      "fresh": 1.6,
+      "factbook": 2.4,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "switzerland",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.96,
+      "factbook": 0.72,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tonga",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 2.8,
+      "factbook": 2.1,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "zimbabwe",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 0.2,
+      "factbook": 0.3,
+      "diff_pct": 33.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "papua-new-guinea",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 2794167407,
+      "factbook": 4183000000,
+      "diff_pct": 33.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "eswatini",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1228148250,
+      "factbook": 923266000,
+      "diff_pct": 33,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "equatorial-guinea",
+      "field_key": "economy.exports",
+      "period": "2024",
+      "fresh": 5961375350,
+      "factbook": 4489000000,
+      "diff_pct": 32.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "north-korea",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.27,
+      "factbook": 0.4,
+      "diff_pct": 32.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "azerbaijan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 16377082726,
+      "factbook": 12378000000,
+      "diff_pct": 32.3,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "timor-leste",
+      "field_key": "economy.imports",
+      "period": "2024",
+      "fresh": 1583732800,
+      "factbook": 1197000000,
+      "diff_pct": 32.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "timor-leste",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 476747000,
+      "factbook": 701808000,
+      "diff_pct": 32.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "belarus",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -751312001,
+      "factbook": -1104000000,
+      "diff_pct": 31.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "lithuania",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 2771559348,
+      "factbook": 2101000000,
+      "diff_pct": 31.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bulgaria",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -1179380000,
+      "factbook": -894860000,
+      "diff_pct": 31.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cayman-islands",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 5.8,
+      "factbook": 4.4,
+      "diff_pct": 31.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jamaica",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 3,
+      "factbook": 4.4,
+      "diff_pct": 31.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "somalia",
+      "field_key": "economy.imports",
+      "period": "2024",
+      "fresh": 11861000000,
+      "factbook": 9002000000,
+      "diff_pct": 31.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "iraq",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 20514672783,
+      "factbook": 15580000000,
+      "diff_pct": 31.7,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "lebanon",
+      "field_key": "economy.imports",
+      "period": "2022",
+      "fresh": 16806427844,
+      "factbook": 24536000000,
+      "diff_pct": 31.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "south-africa",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -4209439168,
+      "factbook": -6143000000,
+      "diff_pct": 31.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "maldives",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 3.5,
+      "factbook": 5.1,
+      "diff_pct": 31.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 44249447717,
+      "factbook": 64239999999.99999,
+      "diff_pct": 31.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2024",
+      "fresh": 1048,
+      "factbook": 800,
+      "diff_pct": 31,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "ethiopia",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 33273672182,
+      "factbook": 25426000000,
+      "diff_pct": 30.9,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "honduras",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 12838311191,
+      "factbook": 9805000000,
+      "diff_pct": 30.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "argentina",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.34,
+      "factbook": 0.26,
+      "diff_pct": 30.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "botswana",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 1.8,
+      "factbook": 2.6,
+      "diff_pct": 30.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "solomon-islands",
+      "field_key": "economy.imports",
+      "period": "2024",
+      "fresh": 1121200955,
+      "factbook": 857128000,
+      "diff_pct": 30.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkey",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -13027000000,
+      "factbook": -9973000000,
+      "diff_pct": 30.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "aruba",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.73,
+      "factbook": 1.05,
+      "diff_pct": 30.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkmenistan",
+      "field_key": "people.population",
+      "period": "2024",
+      "fresh": 7494498,
+      "factbook": 5744151,
+      "diff_pct": 30.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "fiji",
+      "field_key": "economy.inflation_cpi",
+      "period": "2023",
+      "fresh": 3,
+      "factbook": 2.3,
+      "diff_pct": 30.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "saint-kitts-and-nevis",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 3,
+      "factbook": 4.3,
+      "diff_pct": 30.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "vietnam",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.6,
+      "factbook": 0.86,
+      "diff_pct": 30.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "yemen",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.89,
+      "factbook": 2.22,
+      "diff_pct": 30.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bhutan",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.65,
+      "factbook": 0.93,
+      "diff_pct": 30.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "liberia",
+      "field_key": "communications.internet_users",
+      "period": "2023",
+      "fresh": 31.2,
+      "factbook": 24,
+      "diff_pct": 30,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "namibia",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 0.7,
+      "factbook": 1,
+      "diff_pct": 30,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "qatar",
+      "field_key": "military.expenditures",
+      "period": "2022",
+      "fresh": 6.5,
+      "factbook": 5,
+      "diff_pct": 30,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kenya",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -3027238639,
+      "factbook": -4317000000,
+      "diff_pct": 29.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tunisia",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 28484270163,
+      "factbook": 21953000000,
+      "diff_pct": 29.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tunisia",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 25567813965,
+      "factbook": 19732000000,
+      "diff_pct": 29.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malaysia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 4414212006,
+      "factbook": 6257000000,
+      "diff_pct": 29.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 1041790052,
+      "factbook": 805174000,
+      "diff_pct": 29.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "paraguay",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 2.2,
+      "factbook": 1.7,
+      "diff_pct": 29.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "philippines",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 1.2,
+      "factbook": 1.7,
+      "diff_pct": 29.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "timor-leste",
+      "field_key": "economy.exports",
+      "period": "2024",
+      "fresh": 196962600,
+      "factbook": 278047000,
+      "diff_pct": 29.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2023",
+      "fresh": 1033,
+      "factbook": 800,
+      "diff_pct": 29.1,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "san-marino",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.39,
+      "factbook": 0.55,
+      "diff_pct": 29.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "honduras",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.65,
+      "factbook": 1.28,
+      "diff_pct": 28.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "canada",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.94,
+      "factbook": 0.73,
+      "diff_pct": 28.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "djibouti",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 1.31,
+      "factbook": 1.84,
+      "diff_pct": 28.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "panama",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 8.5,
+      "factbook": 6.6,
+      "diff_pct": 28.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "turkey",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.42,
+      "factbook": 0.59,
+      "diff_pct": 28.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cyprus",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 3.6,
+      "factbook": 2.8,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ethiopia",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0.5,
+      "factbook": 0.7,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "italy",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.9,
+      "factbook": 0.7,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "jamaica",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": -0.5,
+      "factbook": -0.7,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malta",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 1777923394,
+      "factbook": 1383000000,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "new-zealand",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 1.8,
+      "factbook": 1.4,
+      "diff_pct": 28.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "maldives",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 4001252712,
+      "factbook": 3113000000,
+      "diff_pct": 28.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "timor-leste",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 305742152,
+      "factbook": 238042000,
+      "diff_pct": 28.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "trinidad-and-tobago",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 3.3,
+      "factbook": 4.6,
+      "diff_pct": 28.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "angola",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 103080538044,
+      "factbook": 80397000000,
+      "diff_pct": 28.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "bosnia-and-herzegovina",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 3.2,
+      "factbook": 2.5,
+      "diff_pct": 28,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "faroe-islands",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 3.2,
+      "factbook": 2.5,
+      "diff_pct": 28,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "grenada",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 3.6,
+      "factbook": 5,
+      "diff_pct": 28,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "kyrgyzstan",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 11.5,
+      "factbook": 9,
+      "diff_pct": 27.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malawi",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -1643339288,
+      "factbook": -2276000000,
+      "diff_pct": 27.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tajikistan",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 1.3,
+      "factbook": 1.8,
+      "diff_pct": 27.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "chad",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 2.1,
+      "factbook": 2.9,
+      "diff_pct": 27.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nepal",
+      "field_key": "economy.exports",
+      "period": "2023",
+      "fresh": 2875902618,
+      "factbook": 2258000000,
+      "diff_pct": 27.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "liberia",
+      "field_key": "economy.remittances",
+      "period": "2022",
+      "fresh": 21.9,
+      "factbook": 17.2,
+      "diff_pct": 27.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ecuador",
+      "field_key": "economy.unemployment_rate",
+      "period": "2024",
+      "fresh": 3.5,
+      "factbook": 4.8,
+      "diff_pct": 27.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "syria",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 5787222876,
+      "factbook": 4573000000,
+      "diff_pct": 26.6,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "venezuela",
+      "field_key": "economy.gdp_nominal",
+      "period": "2023",
+      "fresh": 102377501186,
+      "factbook": 139395000000,
+      "diff_pct": 26.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "el-salvador",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.43,
+      "factbook": 0.34,
+      "diff_pct": 26.5,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "angola",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 57273249076,
+      "factbook": 45299000000,
+      "diff_pct": 26.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "benin",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 2.4,
+      "factbook": 3.26,
+      "diff_pct": 26.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "afghanistan",
+      "field_key": "economy.debt_external",
+      "period": "2023",
+      "fresh": 3428116976,
+      "factbook": 2717000000,
+      "diff_pct": 26.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower."
+    },
+    {
+      "entity_id": "saudi-arabia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 25948146193,
+      "factbook": 35133000000,
+      "diff_pct": 26.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tonga",
+      "field_key": "economy.unemployment_rate",
+      "period": "2023",
+      "fresh": 1.7,
+      "factbook": 2.3,
+      "diff_pct": 26.1,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "nigeria",
+      "field_key": "economy.remittances",
+      "period": "2023",
+      "fresh": 4,
+      "factbook": 5.4,
+      "diff_pct": 25.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "burundi",
+      "field_key": "economy.gdp_ppp",
+      "period": "2024",
+      "fresh": 14722860377,
+      "factbook": 11739000000,
+      "diff_pct": 25.4,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "fiji",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 9.4,
+      "factbook": 7.5,
+      "diff_pct": 25.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ghana",
+      "field_key": "military.expenditures",
+      "period": "2024",
+      "fresh": 0.3,
+      "factbook": 0.4,
+      "diff_pct": 25,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "spain",
+      "field_key": "military.expenditures",
+      "period": "2023",
+      "fresh": 1.5,
+      "factbook": 1.2,
+      "diff_pct": 25,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "united-kingdom",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 0.3,
+      "factbook": 0.4,
+      "diff_pct": 25,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "united-kingdom",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0.3,
+      "factbook": 0.4,
+      "diff_pct": 25,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    }
+  ]
+}
