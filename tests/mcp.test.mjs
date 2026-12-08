@@ -46,3 +46,11 @@ test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () 
   const bad = await tool('get_country', { country: 'Atlantis' });
   assert.equal(bad.isError, true);
 });
+
+test('every tool argument has a description', () => {
+  for (const tool of TOOLS) {
+    for (const [name, schema] of Object.entries(tool.inputSchema.properties ?? {})) {
+      assert.ok(schema.description, `${tool.name}.${name} has no description`);
+    }
+  }
+});
