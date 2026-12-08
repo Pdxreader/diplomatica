@@ -2,7 +2,8 @@
 // small fixtures, so they run offline.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rowsFor, INDICATORS } from '../scripts/refresh/worldbank.mjs';
+import { rowsFor, INDICATORS, COMPOSITES, compositeRows, exchangeRows, licenseFromMeta, findMeta } from '../scripts/refresh/worldbank.mjs';
+import { flagDisagreements } from '../scripts/refresh/lib.mjs';
 import { pickCandidates, gate } from '../scripts/refresh/wikidata-leaders.mjs';
 
 test('World Bank rows: latest three years, mapped entities only, rounded, cited', () => {
@@ -20,12 +21,90 @@ test('World Bank rows: latest three years, mapped entities only, rounded, cited'
   assert.equal(r.url, 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD');
 });
 
-test('World Bank third-party series carry the review license; CO2 is scaled to tonnes', () => {
-  const cpi = rowsFor(INDICATORS.find((i) => i.code === 'FP.CPI.TOTL.ZG'), [{ countryiso3code: 'JPN', date: '2025', value: 2.71 }], '2026-10-28');
-  assert.equal(cpi[0].license_id, 'wdi-third-party');
+test('World Bank third-party series carry the review license; total GHG replaces EDGAR CO2', () => {
+  const cpi = rowsFor(INDICATORS.find((i) => i.code === 'FP.CPI.TOTL.ZG'), [{ countryiso3code: 'JPN', date: '2025', value: 2.71 }], '2026-10-28', 'cc-by-4.0');
+  assert.equal(cpi[0].license_id, 'wdi-third-party', 'a known third-party series stays third-party even if metadata says CC BY');
   assert.equal(cpi[0].value, 2.7);
-  const co2 = rowsFor(INDICATORS.find((i) => i.key === 'environment.co2_emissions'), [{ countryiso3code: 'JPN', date: '2024', value: 950.5 }], '2026-10-28');
-  assert.equal(co2[0].value, 950500000);
+  assert.ok(!INDICATORS.some((i) => i.code.startsWith('EN.GHG.CO2')), 'IEA-EDGAR fossil CO2 is CC BY-NC-ND and must not be ingested');
+  const ghg = rowsFor(INDICATORS.find((i) => i.key === 'environment.ghg_emissions'), [{ countryiso3code: 'JPN', date: '2024', value: 1050.46 }], '2026-10-28');
+  assert.equal(ghg[0].value, 1050.5);
+  assert.equal(ghg[0].unit, 'million tonnes CO2e');
+});
+
+test('World Bank licenses come from series metadata; ITU and unreadable metadata are third-party', () => {
+  assert.equal(licenseFromMeta('SP.POP.TOTL', 'CC BY-4.0'), 'cc-by-4.0');
+  assert.equal(licenseFromMeta('SP.POP.TOTL', 'CC BY 4.0'), 'cc-by-4.0');
+  assert.equal(licenseFromMeta('FP.CPI.TOTL.ZG', 'Custom'), 'wdi-third-party');
+  assert.equal(licenseFromMeta('SH.STA.MMRT', null), 'wdi-third-party');
+  assert.equal(licenseFromMeta('IT.CEL.SETS.P2', 'CC BY-4.0'), 'wdi-third-party');
+  assert.equal(licenseFromMeta('X', 'CC BY-NC 4.0'), 'wdi-third-party');
+  const meta = { source: [{ concept: [{ variable: [{ id: 'SP.POP.TOTL', metatype: [{ id: 'Topic', value: 'Health' }, { id: 'License_Type', value: 'CC BY-4.0' }] }] }] }] };
+  assert.equal(findMeta(meta, 'License_Type'), 'CC BY-4.0');
+});
+
+test('World Bank composites keep the Factbook shape; a third-party part makes the row third-party', () => {
+  const s = (rows, license = 'cc-by-4.0') => ({ rows, lastUpdated: '2026-10-28', license });
+  const fr = (y, v) => ({ countryiso3code: 'FRA', date: String(y), value: v });
+  const lit = compositeRows(COMPOSITES.find((c) => c.key === 'people.literacy'), {
+    'SE.ADT.LITR.ZS': s([fr(2022, 99.04)]), 'SE.ADT.LITR.MA.ZS': s([fr(2022, 99.1)]), 'SE.ADT.LITR.FE.ZS': s([fr(2022, 98.97)]),
+  });
+  assert.deepEqual(lit[0].value.items, [{ label: 'total population', text: '99% (2022)' }, { label: 'male', text: '99.1% (2022)' }, { label: 'female', text: '99% (2022)' }]);
+  assert.equal(lit[0].value_num, 99);
+  const mob = compositeRows(COMPOSITES.find((c) => c.key === 'communications.mobile_phones'), {
+    'IT.CEL.SETS': s([fr(2024, 77512000)], 'wdi-third-party'), 'IT.CEL.SETS.P2': s([fr(2024, 117.4)], 'wdi-third-party'),
+  });
+  assert.equal(mob[0].value.items[0].text, '77.5 million (2024)');
+  assert.equal(mob[0].license_id, 'wdi-third-party');
+  const sec = compositeRows(COMPOSITES.find((c) => c.key === 'economy.gdp_by_sector'), {
+    'NV.AGR.TOTL.ZS': s([fr(2024, 1.44)]), 'NV.IND.TOTL.ZS': s([fr(2024, 17.5), fr(2023, 17)]), 'NV.SRV.TOTL.ZS': s([fr(2024, 70.4)]),
+  });
+  assert.equal(sec.length, 1, 'a year without agriculture is not a sector breakdown');
+  assert.equal(sec[0].value_num, null);
+  assert.equal(sec[0].license_id, 'cc-by-4.0');
+});
+
+test('Exchange rates keep the Factbook currency line, so the currency answer still reads', () => {
+  const rows = exchangeRows({ rows: [{ countryiso3code: 'FRA', date: '2025', value: 0.88541 }, { countryiso3code: 'DEU', date: '2025', value: 0.885 }], lastUpdated: '2026-10-28', license: 'wdi-third-party' },
+    (id) => (id === 'france' ? 'euros (EUR) per US dollar -' : null));
+  assert.equal(rows.length, 1, 'places without a Factbook currency line are skipped');
+  assert.deepEqual(rows[0].value.items, [{ label: 'Currency', text: 'euros (EUR) per US dollar -' }, { label: 'Exchange rates 2025', text: '0.885 (2025)' }]);
+  assert.equal(rows[0].license_id, 'wdi-third-party');
+});
+
+test('Fresh values more than 25% off the Factbook for the same period are flagged, not hidden', () => {
+  const fb = new Map([['economy.public_debt|2023', { value_num: 98.5 }], ['economy.gdp_ppp|2024', { value_num: 100 }]]);
+  const rows = new Map([['france', [
+    { field_key: 'economy.public_debt', period: '2023', value_num: 116, note: 'n' },
+    { field_key: 'economy.gdp_ppp', period: '2024', value_num: 140, note: 'n' },
+    { field_key: 'economy.gdp_ppp', period: '2025', value_num: 500, note: 'n' },
+  ]]]);
+  const flagged = flagDisagreements(rows, { lookup: () => fb });
+  assert.deepEqual(flagged.map((f) => f.field_key), ['economy.gdp_ppp']);
+  const [, ppp, later] = rows.get('france');
+  assert.equal(ppp.review, 'factbook-disagreement');
+  assert.match(ppp.note, /Differs by 40% from the CIA World Factbook figure for 2024/);
+  assert.match(ppp.note, /benchmark years/);
+  assert.equal(ppp.value_num, 140, 'the fresh value is kept');
+  assert.equal(later.review, undefined, 'no Factbook value for that period, nothing to compare');
+});
+
+test('UNHCR rows: hosted, displaced and fled counts in the Factbook shape', async () => {
+  const { rowsFrom } = await import('../scripts/refresh/unhcr.mjs');
+  const rows = rowsFrom(2025,
+    [{ coa_iso: 'FRA', refugees: '650,000', asylum_seekers: 140000, idps: 0, stateless: 2634 }, { coa_iso: 'XXX', refugees: 5 }],
+    [{ coo_iso: 'FRA', refugees: 81 }]);
+  const r = rows.get('france')[0];
+  assert.equal(r.license_id, 'cc-by-4.0');
+  assert.deepEqual(r.value.items.map((i) => i.label), ['refugees', 'asylum-seekers', 'stateless persons', 'refugees from this country, living abroad']);
+  assert.equal(r.value.items[0].text, '650,000 (2025)');
+});
+
+test('Ember rows: generation shares by fuel, latest years, zero shares left out', async () => {
+  const { rowsFrom } = await import('../scripts/refresh/ember.mjs');
+  const rec = (Variable, Value, Year = '2025', Unit = '%') => ({ 'ISO 3 code': 'FRA', Year, Category: 'Electricity generation', Subcategory: 'Fuel', Variable, Unit, Value: String(Value) });
+  const rows = rowsFrom([rec('Nuclear', 67.33), rec('Coal', 0), rec('Wind', 9.1), rec('Nuclear', 500, '2025', 'TWh'), rec('Nuclear', 65, '2024')]).get('france');
+  assert.deepEqual(rows.map((r) => r.period), ['2025', '2024']);
+  assert.deepEqual(rows[0].value.items, [{ label: 'nuclear', text: '67.3% of total generation (2025)' }, { label: 'wind', text: '9.1% of total generation (2025)' }]);
 });
 
 test('Wikidata leaders: office holder beats direct statement, latest start wins, US skipped', () => {
