@@ -1666,10 +1666,9 @@
   "value": 1.45,
   "value_num": 1.45,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 48% from the CIA World Factbook figure for 2025 (0.98). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "kiribati",

@@ -27,9 +27,10 @@
   "value": 63.5,
   "value_num": 63.5,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 3.5 percentage points from the CIA World Factbook figure for 2023 (60). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "equatorial-guinea",
@@ -140,7 +141,7 @@
   "value": 1103021100,
   "value_num": 1103021100,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -156,7 +157,7 @@
   "value": 1219531304,
   "value_num": 1219531304,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -172,7 +173,7 @@
   "value": 1365342729,
   "value_num": 1365342729,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -491,10 +492,9 @@
   "value": 0.4,
   "value_num": 0.4,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 56% from the CIA World Factbook figure for 2024 (0.9). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "equatorial-guinea",
@@ -508,7 +508,7 @@
   "value": -7.4,
   "value_num": -7.4,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 45% from the CIA World Factbook figure for 2023 (-5.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 2.3 percentage points from the CIA World Factbook figure for 2023 (-5.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"

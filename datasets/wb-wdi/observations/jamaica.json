@@ -27,9 +27,10 @@
   "value": 89.5,
   "value_num": 89.5,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 6.5 percentage points from the CIA World Factbook figure for 2023 (83). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "jamaica",
@@ -188,7 +189,7 @@
   "value": 15299939238,
   "value_num": 15299939238,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -204,7 +205,7 @@
   "value": 15032929078,
   "value_num": 15032929078,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -220,10 +221,9 @@
   "value": 15571927849,
   "value_num": 15571927849,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 62% from the CIA World Factbook figure for 2023 (9,636,000,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "jamaica",
@@ -507,10 +507,9 @@
   "value": -0.5,
   "value_num": -0.5,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 29% from the CIA World Factbook figure for 2024 (-0.7). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "jamaica",
@@ -956,9 +955,10 @@
   "value": 97.9,
   "value_num": 97.9,
   "unit": "percent of GDP",
-  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS.",
+  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS. Differs by 8.4 percentage points from the CIA World Factbook figure for 2020 (106.3). The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "jamaica",
@@ -1068,10 +1068,9 @@
   "value": 3.2,
   "value_num": 3.2,
   "unit": "percent",
-  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS. Differs by 35% from the CIA World Factbook figure for 2024 (4.9). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS.",
   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
  },
  {
   "entity_id": "jamaica",
@@ -1085,10 +1084,9 @@
   "value": 3,
   "value_num": 3,
   "unit": "percent",
-  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS. Differs by 32% from the CIA World Factbook figure for 2023 (4.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS.",
   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
  },
  {
   "entity_id": "jamaica",
@@ -1864,10 +1862,9 @@
   "value": -0.07,
   "value_num": -0.07,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 128% from the CIA World Factbook figure for 2025 (0.25). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "jamaica",

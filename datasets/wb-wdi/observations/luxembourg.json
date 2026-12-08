@@ -524,10 +524,9 @@
   "value": 0.4,
   "value_num": 0.4,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 60% from the CIA World Factbook figure for 2024 (1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "luxembourg",
@@ -541,10 +540,9 @@
   "value": 0.1,
   "value_num": 0.1,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 114% from the CIA World Factbook figure for 2023 (-0.7). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "luxembourg",
@@ -1246,10 +1244,9 @@
   "value": 0.9,
   "value_num": 0.9,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 55% from the CIA World Factbook figure for 2025 (2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "luxembourg",
@@ -1263,10 +1260,9 @@
   "value": 0.7,
   "value_num": 0.7,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 42% from the CIA World Factbook figure for 2024 (1.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "luxembourg",
@@ -1280,10 +1276,9 @@
   "value": 0.7,
   "value_num": 0.7,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 36% from the CIA World Factbook figure for 2023 (1.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "luxembourg",

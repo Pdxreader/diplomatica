@@ -27,9 +27,10 @@
   "value": 68.5,
   "value_num": 68.5,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 9.5 percentage points from the CIA World Factbook figure for 2023 (78). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "panama",
@@ -1099,10 +1100,9 @@
   "value": 8.5,
   "value_num": 8.5,
   "unit": "percent",
-  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS. Differs by 29% from the CIA World Factbook figure for 2024 (6.6). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS.",
   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
  },
  {
   "entity_id": "panama",
@@ -1292,10 +1292,9 @@
   "value": 0,
   "value_num": 0,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 100% from the CIA World Factbook figure for 2024 (1.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "panama",
@@ -1309,10 +1308,9 @@
   "value": 0,
   "value_num": 0,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 100% from the CIA World Factbook figure for 2023 (1.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "panama",

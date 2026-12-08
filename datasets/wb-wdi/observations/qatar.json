@@ -986,10 +986,9 @@
   "value": 0.1,
   "value_num": 0.1,
   "unit": "percent",
-  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS. Differs by 50% from the CIA World Factbook figure for 2024 (0.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS.",
   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
  },
  {
   "entity_id": "qatar",
@@ -1003,10 +1002,9 @@
   "value": 0.1,
   "value_num": 0.1,
   "unit": "percent",
-  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS. Differs by 50% from the CIA World Factbook figure for 2023 (0.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the labour force aged 15 and over, ILO modelled estimate. Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT). Indicator SL.UEM.TOTL.ZS.",
   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
  },
  {
   "entity_id": "qatar",
@@ -1164,10 +1162,9 @@
   "value": 6.5,
   "value_num": 6.5,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 30% from the CIA World Factbook figure for 2022 (5). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "qatar",
@@ -1181,7 +1178,7 @@
   "value": 6.5,
   "value_num": 6.5,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 63% from the CIA World Factbook figure for 2021 (4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 2.5 percentage points from the CIA World Factbook figure for 2021 (4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
   "review": "factbook-disagreement"
@@ -1768,7 +1765,7 @@
   "value": 3.92,
   "value_num": 3.92,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 588% from the CIA World Factbook figure for 2025 (0.57). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 3.4 percentage points from the CIA World Factbook figure for 2025 (0.57). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
   "review": "factbook-disagreement"

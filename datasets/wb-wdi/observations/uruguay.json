@@ -1002,7 +1002,7 @@
   "value": 19.7,
   "value_num": 19.7,
   "unit": "percent",
-  "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC. Differs by 95% from the CIA World Factbook figure for 2023 (10.1). National poverty lines are revised from time to time, and the two sources may use different survey years or lines. Under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC. Differs by 9.6 percentage points from the CIA World Factbook figure for 2023 (10.1). National poverty lines are revised from time to time, and the two sources may use different survey years or lines. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/SI.POV.NAHC",
   "review": "factbook-disagreement"

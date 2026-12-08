@@ -1002,9 +1002,10 @@
   "value": 48.6,
   "value_num": 48.6,
   "unit": "percent of GDP",
-  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS.",
+  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS. Differs by 3.7 percentage points from the CIA World Factbook figure for 2023 (52.3). The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "south-korea",
@@ -1892,10 +1893,9 @@
   "value": -0.13,
   "value_num": -0.13,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 44% from the CIA World Factbook figure for 2025 (-0.09). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "south-korea",
