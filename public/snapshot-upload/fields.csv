@@ -1,0 +1,249 @@
+key,label,category,unit,value_type,rankable
+intro.background,Background,intro,,text,false
+intro.preliminary_statement,Preliminary statement,intro,,text,false
+geography.location,Location,geography,,text,false
+geography.geographic_coordinates,Geographic coordinates,geography,,text,false
+geography.map_references,Map references,geography,,text,false
+geography.area,Area,geography,sq km,object,true
+geography.area_comparative,Area - comparative,geography,,text,false
+geography.land_boundaries,Land boundaries,geography,,object,false
+geography.coastline,Coastline,geography,,text,false
+geography.maritime_claims,Maritime claims,geography,,object,false
+geography.climate,Climate,geography,,object,false
+geography.terrain,Terrain,geography,,object,false
+geography.elevation,Elevation,geography,,object,false
+geography.natural_resources,Natural resources,geography,,text,false
+geography.land_use,Land use,geography,,object,false
+geography.irrigated_land,Irrigated land,geography,,text,false
+geography.major_watersheds,Major watersheds (area sq km),geography,,object,false
+geography.major_aquifers,Major aquifers,geography,,text,false
+geography.population_distribution,Population distribution,geography,,text,false
+geography.natural_hazards,Natural hazards,geography,,text,false
+geography.geography_note,Geography - note,geography,,text,false
+geography.major_rivers,Major rivers (by length in km),geography,,text,false
+geography.major_lakes,Major lakes (area sq km),geography,,object,false
+geography.environment_current_issues,Environment - current issues,geography,,text,false
+geography.ocean_volume,Ocean volume,geography,,object,false
+geography.major_ocean_currents,Major ocean currents,geography,,text,false
+geography.bathymetry,Bathymetry,geography,,object,false
+geography.geographic_overview,Geographic overview,geography,,text,false
+geography.area_rankings,Area - rankings,geography,,text,false
+geography.wonders_of_the_world,Wonders of the World,geography,,object,false
+people.population,Population,people,people,object,true
+people.nationality,Nationality,people,,object,false
+people.ethnic_groups,Ethnic groups,people,,text,false
+people.languages,Languages,people,,object,false
+people.religions,Religions,people,,text,false
+people.age_structure,Age structure,people,,object,false
+people.dependency_ratios,Dependency ratios,people,,object,false
+people.median_age,Median age,people,years,object,true
+people.population_growth,Population growth rate,people,percent,text,true
+people.population_change,Annual population change,people,people,object,false
+people.birth_rate,Birth rate,people,"births per 1,000 people",text,true
+people.births,Births,people,people,number,false
+people.death_rate,Death rate,people,"deaths per 1,000 people",text,true
+people.death_rate_age_adjusted,Age-adjusted death rate,people,"deaths per 100,000 people",number,false
+people.net_migration_rate,Net migration rate,people,,text,false
+people.population_distribution,Population distribution,people,,text,false
+people.urbanization,Urbanization,people,,object,false
+people.major_urban_areas_population,Major urban areas - population,people,,text,false
+people.largest_subdivisions,Largest states or provinces by population,people,,list,false
+people.sex_ratio,Sex ratio,people,,object,false
+people.maternal_mortality,Maternal mortality ratio,people,"deaths per 100,000 live births",text,true
+people.infant_mortality,Infant mortality rate,people,"deaths per 1,000 live births",object,true
+people.life_expectancy,Life expectancy at birth,people,years,object,true
+people.leading_causes_of_death,Leading causes of death,people,,list,false
+people.fertility_rate,Total fertility rate,people,children per woman,text,true
+people.general_fertility_rate,General fertility rate,people,"births per 1,000 women aged 15-44",number,false
+people.gross_reproduction_rate,Gross reproduction rate,people,,text,false
+people.drinking_water_source,Drinking water source,people,,object,false
+people.health_expenditure,Health expenditure,people,,object,false
+people.uninsured_rate,People without health insurance,people,percent,number,false
+people.physician_density,Physician density,people,"physicians per 1,000 people",text,true
+people.hospital_bed_density,Hospital bed density,people,,text,false
+people.sanitation_facility_access,Sanitation facility access,people,,object,false
+people.obesity_rate,Adult obesity rate,people,percent,text,true
+people.alcohol_consumption_per_capita,Alcohol consumption per capita,people,,object,false
+people.tobacco_use,Tobacco use,people,,object,false
+people.child_underweight,Children under the age of 5 years underweight,people,,text,false
+people.married_women,Currently married women (ages 15-49),people,,text,false
+people.child_marriage,Child marriage,people,,object,false
+people.education_expenditure,Education expenditure,people,,object,false
+people.literacy,Literacy,people,,object,false
+people.school_life_expectancy,School life expectancy (primary to tertiary education),people,,object,false
+people.mothers_mean_age_at_first_birth,Mother's mean age at first birth,people,,text,false
+people.demographic_profile,Demographic profile,people,,text,false
+people.hiv_aids_adult_prevalence_rate,HIV/AIDS - adult prevalence rate,people,,text,false
+people.hiv_living_with,HIV/AIDS - people living with HIV/AIDS,people,,text,false
+people.hiv_aids_deaths,HIV/AIDS - deaths,people,,text,false
+people.education_expenditures,Education expenditures,people,,text,false
+people.people_note,People - note,people,,text,false
+people.contraceptive_prevalence_rate,Contraceptive prevalence rate,people,,text,false
+people.current_health_expenditure,Current health expenditure,people,,text,false
+environment.environmental_issues,Environmental issues,environment,,text,false
+environment.intl_agreements,International environmental agreements,environment,,object,false
+environment.climate,Climate,environment,,object,false
+environment.land_use,Land use,environment,,object,false
+environment.urbanization,Urbanization,environment,,object,false
+environment.co2_emissions,Carbon dioxide emissions,environment,metric tonnes,object,true
+environment.particulate_matter_emissions,Particulate matter emissions,environment,,text,false
+environment.methane_emissions,Methane emissions,environment,,object,false
+environment.waste_and_recycling,Waste and recycling,environment,,object,false
+environment.total_water_withdrawal,Total water withdrawal,environment,,object,false
+environment.renewable_water,Total renewable water resources,environment,,text,false
+environment.geoparks,Geoparks,environment,,object,false
+environment.environment_current_issues,Environment - current issues,environment,,text,false
+environment.marine_fisheries,Marine fisheries,environment,,text,false
+environment.world_biomes,World biomes,environment,,object,false
+government.country_name,Country name,government,,object,false
+government.government_type,Government type,government,,text,false
+government.capital,Capital,government,,object,false
+government.administrative_divisions,Administrative divisions,government,,text,false
+government.legal_system,Legal system,government,,text,false
+government.constitution,Constitution,government,,object,false
+government.intl_law_participation,International law organization participation,government,,text,false
+government.citizenship,Citizenship,government,,object,false
+government.suffrage,Suffrage,government,,text,false
+government.leaders,Current leaders,government,,object,false
+government.executive_branch,Executive branch,government,,object,false
+government.legislative_branch,Legislative branch,government,,object,false
+government.legislature_seats,Seats by party,government,,object,false
+government.legislature_lower,Legislative branch - lower chamber,government,,object,false
+government.legislature_upper,Legislative branch - upper chamber,government,,object,false
+government.judicial_branch,Judicial branch,government,,object,false
+government.recent_elections,Recent elections,government,,object,false
+government.political_parties,Political parties,government,,text,false
+government.diplomats_in_us,Diplomatic representation in the US,government,,object,false
+government.diplomats_from_us,Diplomatic representation from the US,government,,object,false
+government.intl_org_participation,International organization participation,government,,text,false
+government.independence,Independence,government,,text,false
+government.national_holiday,National holiday,government,,text,false
+government.flag,Flag,government,,text,false
+government.national_symbol_s,National symbol(s),government,,text,false
+government.national_color_s,National color(s),government,,text,false
+government.national_anthem_s,National anthem(s),government,,object,false
+government.national_heritage,National heritage,government,,object,false
+government.national_coat_of_arms,National coat of arms,government,,text,false
+government.dependency_status,Dependency status,government,,text,false
+government.government_note,Government - note,government,,text,false
+government.dependent_areas,Dependent areas,government,,text,false
+government.flag_description,Flag description,government,,text,false
+government.national_anthem,National anthem,government,,text,false
+government.union_name,Union name,government,,object,false
+government.member_states,Member states,government,,text,false
+economy.economic_overview,Economic overview,economy,,text,false
+economy.gdp_ppp,GDP (purchasing power parity),economy,USD,object,true
+economy.gdp_growth_real,Real GDP growth rate,economy,percent,object,true
+economy.gdp_growth_quarterly,"Real GDP growth, latest quarter",economy,percent,number,false
+economy.gdp_per_capita_ppp,GDP per person (PPP),economy,USD,object,true
+economy.gdp_per_capita_nominal,GDP per person (current dollars),economy,USD,number,false
+economy.gdp_nominal,GDP (official exchange rate),economy,USD,text,true
+economy.inflation_cpi,Inflation rate (consumer prices),economy,percent,object,true
+economy.gdp_by_sector,"GDP - composition, by sector of origin",economy,,object,false
+economy.gdp_by_end_use,"GDP - composition, by end use",economy,,object,false
+economy.agricultural_products,Agricultural products,economy,,text,false
+economy.industries,Industries,economy,,text,false
+economy.industrial_growth,Industrial production growth rate,economy,,text,false
+economy.labor_force,Labor force,economy,,text,false
+economy.median_household_income,Median household income,economy,USD,number,false
+economy.labor_force_participation,Labor force participation rate,economy,percent,number,false
+economy.unemployment_rate,Unemployment rate,economy,percent,object,true
+economy.youth_unemployment_rate,Youth unemployment rate (ages 15-24),economy,,object,false
+economy.average_household_expenditures,Average household expenditures,economy,,object,false
+economy.remittances,Remittances,economy,,object,false
+economy.budget,Budget,economy,,object,false
+economy.budget_balance,Budget balance,economy,percent of GDP,number,false
+economy.public_debt,Public debt,economy,percent of GDP,object,true
+economy.debt_held_by_public,Debt held by the public,economy,percent of GDP,number,false
+economy.public_debt_total,Total public debt outstanding,economy,USD,number,false
+economy.current_account_balance,Current account balance,economy,,object,false
+economy.exports,Exports,economy,,object,false
+economy.exports_partners,Exports - partners,economy,,text,false
+economy.exports_commodities,Exports - commodities,economy,,text,false
+economy.imports,Imports,economy,,object,false
+economy.trade_balance,Trade balance (goods and services),economy,USD,number,false
+economy.imports_partners,Imports - partners,economy,,text,false
+economy.trade_deficits_by_partner,"Largest goods trade deficits, by partner",economy,,list,false
+economy.imports_commodities,Imports - commodities,economy,,text,false
+economy.fx_reserves,Reserves of foreign exchange and gold,economy,,object,false
+economy.debt_external,Debt - external,economy,,object,false
+economy.currency,Currency,economy,,text,false
+economy.exchange_rates,Exchange rates,economy,,object,false
+economy.poverty_rate,Population below poverty line,economy,percent,text,true
+economy.gini_index,Gini index,economy,index,object,true
+economy.household_income_shares,Household income or consumption by percentage share,economy,,object,false
+economy.taxes_and_other_revenues,Taxes and other revenues,economy,,text,false
+economy.gdp_real_growth_rate,GDP real growth rate,economy,,text,false
+economy.gdp_purchasing_power_parity_real,GDP (purchasing power parity) - real,economy,,text,false
+economy.ease_of_doing_business,Ease of Doing Business Index scores,economy,,text,false
+economy.agriculture_products,Agriculture - products,economy,,text,false
+economy.labor_force_by_occupation,Labor force - by occupation,economy,,object,false
+economy.budget_surplus_or_deficit,Budget surplus (+) or deficit (-),economy,,text,false
+economy.fiscal_year,Fiscal year,economy,,text,false
+energy.electricity_access,Electricity access,energy,,object,false
+energy.electricity,Electricity,energy,,object,false
+energy.electricity_generation_sources,Electricity generation sources,energy,,object,false
+energy.electricity_generation_mix,Electricity generation by source,energy,,text,false
+energy.coal,Coal,energy,,object,false
+energy.petroleum,Petroleum,energy,,object,false
+energy.natural_gas,Natural gas,energy,,object,false
+energy.consumption_per_capita,Energy consumption per person,energy,Btu,object,true
+energy.nuclear_energy,Nuclear energy,energy,,object,false
+energy.electricity_production,Electricity - production,energy,,text,false
+energy.electricity_consumption,Electricity - consumption,energy,,text,false
+energy.electricity_exports,Electricity - exports,energy,,text,false
+energy.electricity_imports,Electricity - imports,energy,,text,false
+energy.generating_capacity,Electricity - installed generating capacity,energy,,text,false
+energy.electricity_from_fossil_fuels,Electricity - from fossil fuels,energy,,text,false
+energy.electricity_from_nuclear_fuels,Electricity - from nuclear fuels,energy,,text,false
+energy.electricity_from_hydro,Electricity - from hydroelectric plants,energy,,text,false
+energy.electricity_from_other_renewables,Electricity - from other renewable sources,energy,,text,false
+energy.crude_oil_production,Crude oil - production,energy,,text,false
+energy.crude_oil_exports,Crude oil - exports,energy,,text,false
+energy.crude_oil_imports,Crude oil - imports,energy,,text,false
+energy.crude_oil_proved_reserves,Crude oil - proved reserves,energy,,text,false
+energy.refined_petroleum_production,Refined petroleum products - production,energy,,text,false
+energy.refined_petroleum_consumption,Refined petroleum products - consumption,energy,,text,false
+energy.refined_petroleum_exports,Refined petroleum products - exports,energy,,text,false
+energy.refined_petroleum_imports,Refined petroleum products - imports,energy,,text,false
+energy.natural_gas_production,Natural gas - production,energy,,text,false
+energy.natural_gas_consumption,Natural gas - consumption,energy,,text,false
+energy.natural_gas_exports,Natural gas - exports,energy,,text,false
+energy.natural_gas_imports,Natural gas - imports,energy,,text,false
+energy.natural_gas_proved_reserves,Natural gas - proved reserves,energy,,text,false
+energy.co2_emissions_from_energy,Carbon dioxide emissions from consumption of energy,energy,,text,false
+communications.fixed_phones,Telephones - fixed lines,communications,,object,false
+communications.mobile_phones,Telephones - mobile cellular,communications,,object,false
+communications.broadcast_media,Broadcast media,communications,,text,false
+communications.internet_country_code,Internet country code,communications,,text,false
+communications.internet_users,Internet users,communications,percent of population,object,true
+communications.broadband_subscriptions,Broadband - fixed subscriptions,communications,,object,false
+communications.telecommunication_systems,Telecommunication systems,communications,,object,false
+communications.communications_note,Communications - note,communications,,text,false
+transportation.aircraft_reg_prefix,Civil aircraft registration country code prefix,transportation,,text,false
+transportation.airports,Airports,transportation,,text,false
+transportation.heliports,Heliports,transportation,,text,false
+transportation.railways,Railways,transportation,,object,false
+transportation.merchant_marine,Merchant marine,transportation,,object,false
+transportation.ports,Ports,transportation,,object,false
+transportation.transportation_note,Transportation - note,transportation,,text,false
+transportation.airports_paved,Airports - with paved runways,transportation,,object,false
+transportation.airports_unpaved,Airports - with unpaved runways,transportation,,object,false
+transportation.ports_and_terminals,Ports and terminals,transportation,,object,false
+military.forces,Military and security forces,military,,text,false
+military.expenditures,Military spending,military,percent of GDP,object,true
+military.personnel_strengths,Military and security service personnel strengths,military,,text,false
+military.equipment_inventories,Military equipment inventories and acquisitions,military,,text,false
+military.service_age_and_obligation,Military service age and obligation,military,,text,false
+military.note,Military - note,military,,text,false
+military.deployments,Military deployments,military,,text,false
+space.space_agency_agencies,Space agency/agencies,space,,text,false
+space.space_launch_site_s,Space launch site(s),space,,text,false
+space.space_program_overview,Space program overview,space,,text,false
+space.key_space_program_milestones,Key space-program milestones,space,,text,false
+terrorism.terrorist_group_s,Terrorist group(s),terrorism,,text,false
+transnational.refugees_and_idps,Refugees and internally displaced persons,transnational,,object,false
+transnational.trafficking_in_persons,Trafficking in persons,transnational,,object,false
+transnational.illicit_drugs,Illicit drugs,transnational,,object,false
+transnational.disputes_international,Disputes - international,transnational,,text,false
+derived.population_density,Population density,derived,people per sq km,number,true

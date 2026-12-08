@@ -18,3 +18,7 @@
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
   Access-Control-Allow-Origin: *
+
+/snapshot-upload/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex

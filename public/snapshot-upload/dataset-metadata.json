@@ -1,0 +1,35 @@
+{
+  "title": "Diplomatica Factbook: Open Country Facts",
+  "subtitle": "Cited successor to the CIA World Factbook: 261 places, sourced facts",
+  "id": "KAGGLE_USERNAME/diplomatica-factbook",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "keywords": [
+    "countries",
+    "geography",
+    "demographics",
+    "economics"
+  ],
+  "description": "Current facts about 261 countries, territories and oceans across 248 fields, one row per fact, each with its period, source, license and citation. Starts from the final CIA World Factbook (public domain, discontinued February 2026) with newer figures from U.S. government and other open sources.\n\nWebsite: https://diplomatica.io. See README.md for files, licenses and citation.",
+  "resources": [
+    {
+      "path": "facts.csv",
+      "description": "One current fact per entity and field, with period, source, license and citation"
+    },
+    {
+      "path": "entities.csv",
+      "description": "Countries, territories and oceans"
+    },
+    {
+      "path": "fields.csv",
+      "description": "Field catalog"
+    },
+    {
+      "path": "sources.csv",
+      "description": "Sources"
+    }
+  ]
+}
