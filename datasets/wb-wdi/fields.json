@@ -1,0 +1,67 @@
+[
+  {
+    "key": "people.net_migration",
+    "category": "people",
+    "label": "Net migration",
+    "description": "People who moved into the country minus people who moved out, over the year. Negative means more people left than arrived.",
+    "unit": "people",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral",
+    "order": 31.5
+  },
+  {
+    "key": "people.drinking_water",
+    "category": "people",
+    "label": "Access to basic drinking water",
+    "description": "Share of people using at least a basic drinking water service: an improved source no more than 30 minutes away for a round trip. Stricter than the Factbook's \"improved source\" measure.",
+    "unit": "percent of population",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "better",
+    "order": 41.5
+  },
+  {
+    "key": "economy.extreme_poverty",
+    "category": "economy",
+    "label": "Extreme poverty rate (international line)",
+    "description": "Share of people living on less than the World Bank's international poverty line, in 2021 purchasing power parity dollars a day. Comparable across countries, unlike national poverty lines.",
+    "unit": "percent",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse",
+    "order": 153.5
+  },
+  {
+    "key": "environment.forest_area",
+    "category": "environment",
+    "label": "Forest area",
+    "description": "Land under trees at least 5 metres tall, as a share of land area (FAO definition).",
+    "unit": "percent of land area",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral",
+    "order": 59.5
+  },
+  {
+    "key": "environment.ghg_emissions",
+    "category": "environment",
+    "label": "Greenhouse gas emissions",
+    "description": "Total greenhouse gas emissions (CO2, methane, nitrous oxide and fluorinated gases) excluding land use, land-use change and forestry, in million tonnes of CO2 equivalent (AR5 weights). From the EU's EDGAR database.",
+    "unit": "million tonnes CO2e",
+    "value_type": "number",
+    "aliases": [],
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse",
+    "order": 60.5
+  }
+]
