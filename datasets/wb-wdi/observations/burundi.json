@@ -27,7 +27,7 @@
   "value": 7.2,
   "value_num": 7.2,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 35% from the CIA World Factbook figure for 2023 (11). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 3.8 percentage points from the CIA World Factbook figure for 2023 (11). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
   "review": "factbook-disagreement"
@@ -189,7 +189,7 @@
   "value": 1047847968,
   "value_num": 1047847968,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -205,7 +205,7 @@
   "value": 1023314537,
   "value_num": 1023314537,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -221,10 +221,9 @@
   "value": 1041790052,
   "value_num": 1041790052,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 29% from the CIA World Factbook figure for 2023 (805,174,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "burundi",

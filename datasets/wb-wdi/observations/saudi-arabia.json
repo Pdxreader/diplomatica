@@ -476,10 +476,9 @@
   "value": 2.6,
   "value_num": 2.6,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 44% from the CIA World Factbook figure for 2024 (1.8). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "saudi-arabia",
@@ -1798,7 +1797,7 @@
   "value": 4.63,
   "value_num": 4.63,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 169% from the CIA World Factbook figure for 2025 (1.72). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 2.9 percentage points from the CIA World Factbook figure for 2025 (1.72). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
   "review": "factbook-disagreement"

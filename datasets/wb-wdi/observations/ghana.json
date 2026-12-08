@@ -189,7 +189,7 @@
   "value": 38836680833,
   "value_num": 38836680833,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -205,7 +205,7 @@
   "value": 36101420932,
   "value_num": 36101420932,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -221,10 +221,9 @@
   "value": 39753867119,
   "value_num": 39753867119,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 36% from the CIA World Factbook figure for 2023 (29,241,000,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "ghana",
@@ -1244,10 +1243,9 @@
   "value": 0.3,
   "value_num": 0.3,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS. Differs by 25% from the CIA World Factbook figure for 2024 (0.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database. Indicator MS.MIL.XPND.GD.ZS.",
   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
  },
  {
   "entity_id": "ghana",

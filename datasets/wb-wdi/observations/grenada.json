@@ -27,9 +27,10 @@
   "value": 69.4,
   "value_num": 69.4,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 4.6 percentage points from the CIA World Factbook figure for 2023 (74). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "grenada",
@@ -188,7 +189,7 @@
   "value": 905830713,
   "value_num": 905830713,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -204,7 +205,7 @@
   "value": 863309628,
   "value_num": 863309628,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -220,10 +221,9 @@
   "value": 881513364,
   "value_num": 881513364,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 76% from the CIA World Factbook figure for 2023 (501,371,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "grenada",
@@ -491,10 +491,9 @@
   "value": 2.4,
   "value_num": 2.4,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 35% from the CIA World Factbook figure for 2024 (3.7). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "grenada",
@@ -812,10 +811,9 @@
   "value": 3.6,
   "value_num": 3.6,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 28% from the CIA World Factbook figure for 2024 (5). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
  },
  {
   "entity_id": "grenada",
@@ -829,7 +827,7 @@
   "value": 3,
   "value_num": 3,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 43% from the CIA World Factbook figure for 2023 (5.3). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 2.3 percentage points from the CIA World Factbook figure for 2023 (5.3). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
   "review": "factbook-disagreement"
@@ -1560,10 +1558,9 @@
   "value": 0.08,
   "value_num": 0.08,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 67% from the CIA World Factbook figure for 2025 (0.24). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "grenada",

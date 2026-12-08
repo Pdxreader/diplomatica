@@ -426,10 +426,9 @@
   "value": 0.3,
   "value_num": 0.3,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 75% from the CIA World Factbook figure for 2024 (1.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "saint-kitts-and-nevis",
@@ -443,10 +442,9 @@
   "value": 3,
   "value_num": 3,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 30% from the CIA World Factbook figure for 2023 (4.3). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
  },
  {
   "entity_id": "saint-kitts-and-nevis",
@@ -1462,10 +1460,9 @@
   "value": 0.17,
   "value_num": 0.17,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 68% from the CIA World Factbook figure for 2025 (0.53). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "saint-kitts-and-nevis",

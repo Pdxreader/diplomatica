@@ -188,7 +188,7 @@
   "value": 334994984,
   "value_num": 334994984,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -204,7 +204,7 @@
   "value": 296673869,
   "value_num": 296673869,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -220,10 +220,9 @@
   "value": 305742152,
   "value_num": 305742152,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 28% from the CIA World Factbook figure for 2023 (238,042,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "timor-leste",
@@ -444,7 +443,7 @@
   "value": -9.1,
   "value_num": -9.1,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 314% from the CIA World Factbook figure for 2024 (-2.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 6.9 percentage points from the CIA World Factbook figure for 2024 (-2.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"
@@ -1591,9 +1590,10 @@
   },
   "value_num": 69.4,
   "unit": "percent",
-  "note": "Adults aged 15 and over who can read and write. Compiled by the World Bank from UNESCO Institute for Statistics. Indicators SE.ADT.LITR.ZS, SE.ADT.LITR.MA.ZS, SE.ADT.LITR.FE.ZS.",
+  "note": "Adults aged 15 and over who can read and write. Compiled by the World Bank from UNESCO Institute for Statistics. Indicators SE.ADT.LITR.ZS, SE.ADT.LITR.MA.ZS, SE.ADT.LITR.FE.ZS. Differs by 3.1 percentage points from the CIA World Factbook figure for 2022 (72.5). Literacy figures come from censuses and surveys with different years and definitions of literacy. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators (SE.ADT.LITR.ZS, SE.ADT.LITR.MA.ZS, SE.ADT.LITR.FE.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS"
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "timor-leste",

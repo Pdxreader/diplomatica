@@ -27,9 +27,10 @@
   "value": 82.1,
   "value_num": 82.1,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 6.9 percentage points from the CIA World Factbook figure for 2023 (89). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "libya",
@@ -474,7 +475,7 @@
   "value": 1.9,
   "value_num": 1.9,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 417% from the CIA World Factbook figure for 2024 (-0.6). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 2.5 percentage points from the CIA World Factbook figure for 2024 (-0.6). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"

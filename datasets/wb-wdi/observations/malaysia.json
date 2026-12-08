@@ -1099,10 +1099,9 @@
   "value": 1.8,
   "value_num": 1.8,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 350% from the CIA World Factbook figure for 2024 (0.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
  },
  {
   "entity_id": "malaysia",
@@ -1116,10 +1115,9 @@
   "value": 1.7,
   "value_num": 1.7,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 325% from the CIA World Factbook figure for 2023 (0.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
  },
  {
   "entity_id": "malaysia",

@@ -140,7 +140,7 @@
   "value": 397791202,
   "value_num": 397791202,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -156,7 +156,7 @@
   "value": 395801378,
   "value_num": 395801378,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -172,10 +172,9 @@
   "value": 432534880,
   "value_num": 432534880,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 60% from the CIA World Factbook figure for 2023 (269,974,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "samoa",
@@ -475,7 +474,7 @@
   "value": 4.7,
   "value_num": 4.7,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 50% from the CIA World Factbook figure for 2024 (9.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 4.7 percentage points from the CIA World Factbook figure for 2024 (9.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"
@@ -492,7 +491,7 @@
   "value": 15.2,
   "value_num": 15.2,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 65% from the CIA World Factbook figure for 2023 (9.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 6 percentage points from the CIA World Factbook figure for 2023 (9.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"
@@ -925,9 +924,10 @@
   "value": 24,
   "value_num": 24,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 2.4 percentage points from the CIA World Factbook figure for 2024 (26.4). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "samoa",
@@ -941,9 +941,10 @@
   "value": 25.4,
   "value_num": 25.4,
   "unit": "percent of GDP",
-  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS.",
+  "note": "Compiled by the World Bank from World Bank staff estimates based on IMF balance of payments data. Indicator BX.TRF.PWKR.DT.GD.ZS. Differs by 2.8 percentage points from the CIA World Factbook figure for 2023 (28.2). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "samoa",

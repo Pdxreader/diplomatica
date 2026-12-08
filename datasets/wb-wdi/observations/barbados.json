@@ -27,9 +27,10 @@
   "value": 69.7,
   "value_num": 69.7,
   "unit": "percent of population",
-  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS.",
+  "note": "Compiled by the World Bank from International Telecommunication Union, World Telecommunication/ICT Indicators Database. Indicator IT.NET.USER.ZS. Differs by 10.3 percentage points from the CIA World Factbook figure for 2023 (80). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "barbados",
@@ -458,7 +459,7 @@
   "value": 1.8,
   "value_num": 1.8,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 56% from the CIA World Factbook figure for 2023 (4.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NY.GDP.MKTP.KD.ZG. Differs by 2.3 percentage points from the CIA World Factbook figure for 2023 (4.1). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
   "review": "factbook-disagreement"
@@ -699,10 +700,9 @@
   "value": 1.4,
   "value_num": 1.4,
   "unit": "percent",
-  "note": "Compiled by the World Bank from International Monetary Fund, International Financial Statistics. Indicator FP.CPI.TOTL.ZG. Differs by 380% from the CIA World Factbook figure for 2024 (-0.5). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from International Monetary Fund, International Financial Statistics. Indicator FP.CPI.TOTL.ZG.",
   "release": "World Development Indicators: Inflation, consumer prices (annual %) (FP.CPI.TOTL.ZG), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
  },
  {
   "entity_id": "barbados",
@@ -716,7 +716,7 @@
   "value": 3.2,
   "value_num": 3.2,
   "unit": "percent",
-  "note": "Compiled by the World Bank from International Monetary Fund, International Financial Statistics. Indicator FP.CPI.TOTL.ZG. Differs by 67% from the CIA World Factbook figure for 2023 (9.8). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from International Monetary Fund, International Financial Statistics. Indicator FP.CPI.TOTL.ZG. Differs by 6.6 percentage points from the CIA World Factbook figure for 2023 (9.8). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Inflation, consumer prices (annual %) (FP.CPI.TOTL.ZG), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
   "review": "factbook-disagreement"
@@ -845,9 +845,10 @@
   "value": 125,
   "value_num": 125,
   "unit": "percent of GDP",
-  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS.",
+  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS. Differs by 8.2 percentage points from the CIA World Factbook figure for 2016 (133.2). The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS",
+  "review": "factbook-disagreement"
  },
  {
   "entity_id": "barbados",
@@ -1687,10 +1688,9 @@
   "value": 0.06,
   "value_num": 0.06,
   "unit": "percent",
-  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW. Differs by 114% from the CIA World Factbook figure for 2025 (-0.42). This differs by more than 25% from the CIA World Factbook figure for the same period, usually because the two sources define, measure or revise it differently. It is under review; the fresh figure is shown meanwhile.",
+  "note": "Compiled by the World Bank from World Bank staff estimates from UN World Population Prospects. Indicator SP.POP.GROW.",
   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/SP.POP.GROW",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
  },
  {
   "entity_id": "barbados",

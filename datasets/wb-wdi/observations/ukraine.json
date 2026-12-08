@@ -188,7 +188,7 @@
   "value": 250256777249,
   "value_num": 250256777249,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -204,7 +204,7 @@
   "value": 193727072662,
   "value_num": 193727072662,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
@@ -220,10 +220,9 @@
   "value": 178988919079,
   "value_num": 178988919079,
   "unit": "USD",
-  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD. Differs by 99% from the CIA World Factbook figure for 2023 (90,003,000,000). The World Bank reports external debt stocks at face value; the CIA World Factbook often reported a present value, which is lower. Under review; the fresh figure is shown meanwhile.",
+  "note": "Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable. Compiled by the World Bank from World Bank International Debt Statistics. Indicator DT.DOD.DECT.CD.",
   "release": "World Development Indicators: External debt stocks, total (DOD, current US$) (DT.DOD.DECT.CD), released 11 November 2026",
-  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD",
-  "review": "factbook-disagreement"
+  "url": "https://data.worldbank.org/indicator/DT.DOD.DECT.CD"
  },
  {
   "entity_id": "ukraine",
@@ -1035,7 +1034,7 @@
   "value": 23.2,
   "value_num": 23.2,
   "unit": "percent",
-  "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC. Differs by 1350% from the CIA World Factbook figure for 2020 (1.6). National poverty lines are revised from time to time, and the two sources may use different survey years or lines. Under review; the fresh figure is shown meanwhile.",
+  "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC. Differs by 21.6 percentage points from the CIA World Factbook figure for 2020 (1.6). National poverty lines are revised from time to time, and the two sources may use different survey years or lines. Under review; the fresh figure is shown meanwhile.",
   "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 11 November 2026",
   "url": "https://data.worldbank.org/indicator/SI.POV.NAHC",
   "review": "factbook-disagreement"
