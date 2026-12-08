@@ -1,0 +1,53 @@
+// A short, data-derived overview for /field/{key}/ pages, so each page says
+// something of its own above the country list (top and bottom values, the most
+// common items in list fields, the parts each entry covers), plus related fields.
+import { publicFields, ranking, formatNum } from './data.js';
+
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+// "coal, grapes, tropical fruits (2023)" -> ['coal', 'grapes', 'tropical fruits']
+function listItems(text) {
+  return String(text)
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;]/)
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => s && s.length <= 40 && !/\d{3,}/.test(s));
+}
+
+export function fieldSummary(f, rows) {
+  const out = { lines: [], top: [], bottom: [], common: [], parts: [] };
+
+  if (f.rankable) {
+    const r = ranking(f.key);
+    if (r.length >= 10) {
+      out.top = r.slice(0, 3);
+      out.bottom = r.slice(-3).reverse();
+      const med = median(r.map((x) => x.obs.value_num));
+      out.lines.push(`Across ${r.length} sovereign states the median is ${formatNum({ ...r[0].obs, value: med, value_num: med }, f)}.`);
+    }
+    return out;
+  }
+
+  const texts = rows.map((r) => r.obs.value?.text ?? (typeof r.obs.value === 'string' ? r.obs.value : null)).filter(Boolean);
+  if (texts.length >= 20) {
+    const n = new Map();
+    for (const t of texts) for (const item of new Set(listItems(t))) n.set(item, (n.get(item) ?? 0) + 1);
+    const common = [...n].filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+    if (common.length >= 3) out.common = common.map(([item, count]) => ({ item, count }));
+  }
+
+  const labels = new Map();
+  for (const r of rows) for (const it of r.obs.value?.items ?? []) if (it.label) labels.set(it.label, (labels.get(it.label) ?? 0) + 1);
+  out.parts = [...labels].filter(([, c]) => c >= rows.length / 4).sort((a, b) => b[1] - a[1]).map(([l]) => l).slice(0, 6);
+  return out;
+}
+
+export function relatedFields(f, max = 12) {
+  const same = publicFields().filter((x) => x.category === f.category && x.key !== f.key);
+  const byDistance = same.sort((a, b) => Math.abs((a.order ?? 0) - (f.order ?? 0)) - Math.abs((b.order ?? 0) - (f.order ?? 0)));
+  return byDistance.slice(0, max).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
