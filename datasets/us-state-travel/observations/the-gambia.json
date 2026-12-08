@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gmb.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 2: Exercise increased caution (due to crime, unrest, and inadequate health infrastructure )"
+   "text": "Level 2: Exercise increased caution (due to crime, unrest, and inadequate health infrastructure)"
   },
   "value_num": 2,
   "unit": "level (1-4)",

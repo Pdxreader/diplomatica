@@ -9,7 +9,7 @@
   "method": "reported",
   "retrieved_at": "2026-12-08",
   "value": {
-   "text": "The FCDO advises against all travel to parts of the country. The FCDO advises against all but essential travel to parts of the country."
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
   },
   "value_num": 3,
   "unit": "warning level (0-4)",

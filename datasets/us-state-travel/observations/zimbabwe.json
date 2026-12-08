@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 2: Exercise increased caution (due to crime, unrest, health, and landmines )"
+   "text": "Level 2: Exercise increased caution (due to crime, unrest, health, and landmines)"
   },
   "value_num": 2,
   "unit": "level (1-4)",

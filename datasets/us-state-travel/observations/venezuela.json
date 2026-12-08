@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ven.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 3: Reconsider travel (due to risk of crime, kidnapping, terrorism, and poor health infrastructure and natural disaster )"
+   "text": "Level 3: Reconsider travel (due to risk of crime, kidnapping, terrorism, and poor health infrastructure and natural disaster)"
   },
   "value_num": 3,
   "unit": "level (1-4)",

@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grl.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 2: Exercise increased caution (due to environmental hazards posed by extreme weather conditions and limited emergency services )"
+   "text": "Level 2: Exercise increased caution (due to environmental hazards posed by extreme weather conditions and limited emergency services)"
   },
   "value_num": 2,
   "unit": "level (1-4)",

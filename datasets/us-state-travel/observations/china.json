@@ -11,7 +11,7 @@
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.chn.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 2: Exercise increased caution (due to the arbitrary enforcement of local laws, the use of exit bans without a fair and transparent process under the law, and the risk of wrongful detention )"
+   "text": "Level 2: Exercise increased caution (due to the arbitrary enforcement of local laws, the use of exit bans without a fair and transparent process under the law, and the risk of wrongful detention)"
   },
   "value_num": 2,
   "unit": "level (1-4)",
