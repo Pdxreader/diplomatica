@@ -1,0 +1,117 @@
+---
+// Which countries have mandatory military service: a world map and a list per status,
+// from military.conscription (coded by hand from the Factbook text; scripts/lib/conscription.mjs).
+import Base from '../layouts/Base.astro';
+import { getEntities, currentValue, flagEmoji, nameIn, SITE } from '../lib/data.js';
+import { worldMap } from '../lib/charts.js';
+import { breadcrumbs, dataset, BUILD_DATE } from '../lib/seo.js';
+
+const STATUS = [
+  { code: 'C', id: 'compulsory', title: 'Compulsory military service', blurb: 'All men, or all citizens, of an age group must serve.', cls: 4 },
+  { code: 'S', id: 'selective', title: 'Selective military service', blurb: 'Service is required by law, but only some people are called up, by lottery or by need.', cls: 3 },
+  { code: 'N', id: 'not-enforced', title: 'In law, but not enforced', blurb: 'Conscription is still in the law but suspended or not used in practice.', cls: 1 },
+  { code: 'V', id: 'voluntary', title: 'No conscription', blurb: 'The armed forces take volunteers only.', cls: 0 },
+];
+const rows = getEntities()
+  .map((e) => ({ e, obs: currentValue(e.id, 'military.conscription'), months: currentValue(e.id, 'military.conscription_months') }))
+  .filter((r) => r.obs?.value?.code)
+  .sort((a, b) => a.e.name.localeCompare(b.e.name));
+const sov = rows.filter((r) => r.e.kind === 'sovereign');
+const by = (code, list = rows) => list.filter((r) => r.obs.value.code === code);
+const n = Object.fromEntries(STATUS.map((s) => [s.code, by(s.code, sov).length]));
+const longest = sov.filter((r) => r.months?.value_num != null).sort((a, b) => b.months.value_num - a.months.value_num || a.e.name.localeCompare(b.e.name));
+const top = longest.filter((r) => r.months.value_num === longest[0]?.months.value_num);
+const years = [...new Set(rows.map((r) => String(r.obs.period)))].sort();
+const yearText = years.length > 1 ? `${years[0]} to ${years.at(-1)}` : years[0];
+const months = (r) => (r.months?.value_num != null ? `${r.months.value_num} months` : '');
+const listNames = (list, max = 15) => list.length <= max ? list.map((r) => r.e.name).join(', ') : `${list.slice(0, max).map((r) => r.e.name).join(', ')} and ${list.length - max} more`;
+
+const title = `Countries with mandatory military service (${years.at(-1)}): map and list`;
+const description = `${n.C} countries have compulsory military service and ${n.S} more call up some people selectively. Map and full list with the length of service, from the CIA World Factbook.`;
+const qa = [
+  { id: 'which', q: 'Which countries have mandatory military service?', a: `${n.C} sovereign countries have compulsory military service, including ${listNames(by('C', sov).filter((r) => ['israel', 'south-korea', 'russia', 'iran', 'turkey', 'switzerland', 'finland', 'greece', 'singapore', 'north-korea', 'taiwan', 'brazil', 'egypt'].includes(r.e.id)), 20)}. Another ${n.S}, such as ${listNames(by('S', sov).slice(0, 5))}, call up only some people.` },
+  { id: 'longest', q: 'Which country has the longest military service?', a: top.length ? `Among countries that give a standard term, ${listNames(top, 6)} ${top.length > 1 ? 'have' : 'has'} the longest: ${top[0].months.value_num} months. Some countries give only a maximum: Israel up to 36 months, and North Korea up to 10 years for men.` : '' },
+  { id: 'us', q: 'Does the United States have conscription?', a: 'No. The US armed forces take volunteers only, although men aged 18 to 25 must still register with the Selective Service System.' },
+].filter((x) => x.a);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/military-service/#page`, url: `${SITE}/military-service/`, name: title, description },
+  dataset({
+    path: '/military-service/',
+    name: 'Mandatory military service by country',
+    description,
+    keywords: ['conscription', 'mandatory military service', 'compulsory military service by country', 'military draft'],
+    sourceIds: ['diplomatica-derived', 'cia-factbook-final'],
+    distribution: [['application/json', '/v1/fields/military.conscription.json']],
+    spatial: { '@type': 'Place', name: 'World' },
+    variables: [{ '@type': 'PropertyValue', name: 'Mandatory military service', propertyID: 'military.conscription' }, { '@type': 'PropertyValue', name: 'Length of mandatory military service', propertyID: 'military.conscription_months', unitText: 'months' }],
+  }),
+  breadcrumbs([['Rankings', '/rank/'], ['Mandatory military service', '/military-service/']]),
+  { '@type': 'FAQPage', '@id': `${SITE}/military-service/#faq`, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/military-service/#${x.id}` } })) },
+];
+const m = worldMap();
+const byId = new Map(rows.map((r) => [r.e.id, r]));
+const st = Object.fromEntries(STATUS.map((s) => [s.code, s]));
+---
+<Base title={title} description={description} jsonld={jsonld} nav="rank">
+  <nav class="breadcrumb"><a href="/rank/">Rankings</a> / Mandatory military service</nav>
+  <h1>Which countries have mandatory military service?</h1>
+  <p class="lede">{n.C} sovereign countries have compulsory military service, {n.S} call up some people selectively, {n.N} keep conscription in law without using it, and {n.V} take volunteers only. Figures describe {yearText}.</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <figure class="rank-map" aria-label="World map of mandatory military service">
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label="World map: countries shaded by whether military service is compulsory">
+      {Object.entries(m.paths).map(([id, d]) => {
+        const r = byId.get(id);
+        const s = r && st[r.obs.value.code];
+        return <path d={d} class={s ? `q${s.cls}` : 'q-none'}><title>{r ? `${r.e.name}: ${r.obs.value.text}${months(r) ? ` (${months(r)})` : ''}` : 'No data'}</title></path>;
+      })}
+    </svg>
+    <figcaption class="rm-legend">
+      {STATUS.map((s) => <span><i class={`q${s.cls}`}></i>{s.title.replace(' military service', '')} ({by(s.code).length})</span>)}
+      <span><i class="q-none"></i>No data</span>
+    </figcaption>
+  </figure>
+
+  {STATUS.map((s) => (
+    <section class="section" id={s.id} aria-labelledby={`h-${s.id}`}>
+      <h2 id={`h-${s.id}`}>{s.title} ({by(s.code).length})</h2>
+      <p class="muted">{s.blurb}</p>
+      {s.code === 'V' ? (
+        <ul class="chips">{by(s.code).map((r) => <li><a class="btn btn-sm" href={`/country/${r.e.id}/#military.conscription`}>{r.e.name}</a></li>)}</ul>
+      ) : (
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Country</th><th class="num">Standard term</th><th class="num">Year</th></tr></thead>
+            <tbody>
+              {by(s.code).map((r) => (
+                <tr>
+                  <td><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)}</span> <a href={`/country/${r.e.id}/#military.conscription`}>{r.e.name}</a></td>
+                  <td class="num">{months(r) || <span class="muted">see country page</span>}</td>
+                  <td class="num muted">{r.obs.period}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <p class="muted small">How this is made: Diplomatica read the CIA <em>World Factbook</em> final edition's "Military service age and obligation" entry for each country (public domain, mostly 2025) and sorted it into the four groups above. The standard term is the shorter end of the range the Factbook gives. Some laws change after the Factbook was written: it notes that Croatia planned to bring back conscription in 2026 and that Syria's interim government said it would end it. Each country page shows the Factbook's full text. <a href="/rank/military.conscription_months/">Ranking by length of service</a> · <a href="/field/military.service_age_and_obligation/">Factbook text for every country</a></p>
+</Base>
+
+<style>
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .rank-map path:hover { stroke: var(--ink); stroke-width: 1.2; }
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>

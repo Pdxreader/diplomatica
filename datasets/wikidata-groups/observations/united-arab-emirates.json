@@ -1,0 +1,35 @@
+[
+ {
+  "entity_id": "united-arab-emirates",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "brics",
+     "label": "BRICS",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "arab-league",
+     "label": "Arab League",
+     "text": "Member since 6 December 1971",
+     "since": "1971-12-06"
+    },
+    {
+     "slug": "gcc",
+     "label": "Gulf Cooperation Council",
+     "text": "Member since 25 May 1981",
+     "since": "1981-05-25"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

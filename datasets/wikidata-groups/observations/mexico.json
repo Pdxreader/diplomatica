@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "mexico",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "g20",
+     "label": "G20",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "oecd",
+     "label": "OECD",
+     "text": "Member",
+     "since": null
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

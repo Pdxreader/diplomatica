@@ -1,0 +1,23 @@
+[
+ {
+  "entity_id": "philippines",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "asean",
+     "label": "ASEAN",
+     "text": "Member since 8 August 1967",
+     "since": "1967-08-08"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "entity_id": "china",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "g20",
+     "label": "G20",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "brics",
+     "label": "BRICS",
+     "text": "Member since 16 June 2009",
+     "since": "2009-06-16"
+    },
+    {
+     "slug": "sco",
+     "label": "SCO",
+     "text": "Member since 26 April 1996",
+     "since": "1996-04-26"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

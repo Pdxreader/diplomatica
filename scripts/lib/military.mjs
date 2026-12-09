@@ -29,3 +29,11 @@ export function activePersonnel(text, id = '') {
   const v = Math.round(b != null ? (a + b) / 2 : a);
   return v > 0 && Number.isFinite(v) ? { value: v, range: b != null } : null;
 }
+
+// Military spending as a share of GDP, read from the Factbook's
+// "Military expenditures" text: "2.1% of GDP (2025 est.)" -> { value: 2.1, year: '2025' }.
+// Texts without a figure ("not available", prose) return null.
+export function expenditurePct(text) {
+  const m = String(text ?? '').replace(/<[^>]+>/g, '').trim().match(/^(\d+(?:\.\d+)?)% of GDP \((\d{4})(?: est\.)?\)$/);
+  return m ? { value: Number(m[1]), year: m[2], estimate: /est\./.test(text) } : null;
+}

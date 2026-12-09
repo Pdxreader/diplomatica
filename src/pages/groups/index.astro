@@ -1,0 +1,50 @@
+---
+// Hub: military alliances and international groups, with member counts (data/groups.json + Wikidata).
+import Base from '../../layouts/Base.astro';
+import { getGroups, groupMembers, SITE } from '../../lib/data.js';
+import { breadcrumbs } from '../../lib/seo.js';
+
+const KINDS = [
+  { id: 'military', title: 'Military and security alliances' },
+  { id: 'political', title: 'Political and regional organisations' },
+  { id: 'economic', title: 'Economic groups' },
+];
+const groups = getGroups().map((g) => ({ ...g, members: groupMembers(g.slug) })).filter((g) => g.members.length);
+const title = 'Alliances and groups: members of NATO, the EU, BRICS and more';
+const description = `Member lists with join dates for ${groups.length} alliances and groups, from NATO and CSTO to the EU, BRICS, the G20 and OPEC.`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/groups/#page`, url: `${SITE}/groups/`, name: title, description },
+  breadcrumbs([['Alliances and groups', '/groups/']]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="groups">
+  <h1 style="margin-top:40px">Alliances and international groups</h1>
+  <p class="lede">Which countries belong to NATO, the EU, BRICS and {groups.length - 3} other alliances and groups, with the date each one joined.</p>
+  {KINDS.map((k) => {
+    const list = groups.filter((g) => g.kind === k.id);
+    return list.length > 0 && (
+      <section class="section" aria-labelledby={`h-${k.id}`}>
+        <h2 id={`h-${k.id}`}>{k.title}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Group</th><th class="num">Members</th><th class="num">Founded</th><th>Newest member</th></tr></thead>
+            <tbody>
+              {list.map((g) => {
+                const newest = [...g.members].filter((m) => m.since).sort((a, b) => b.since.localeCompare(a.since))[0];
+                return (
+                  <tr>
+                    <td><a href={`/groups/${g.slug}/`}>{g.name}</a>{g.full_name !== g.name && <span class="muted small"> {g.full_name}</span>}</td>
+                    <td class="num">{g.members.length}</td>
+                    <td class="num">{g.founded}</td>
+                    <td>{newest ? <>{newest.entity.name} <span class="muted small">({newest.since.slice(0, 4)})</span></> : ''}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+  <p class="muted small">Source: <a href="https://www.wikidata.org/">Wikidata</a> (CC0, community-edited), full members only. A group is published only when its member count matches the group's own official list, checked by a person. <a href="/sources/#wikidata-groups">About this source</a></p>
+</Base>

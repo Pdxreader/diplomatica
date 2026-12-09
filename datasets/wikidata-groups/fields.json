@@ -1,0 +1,15 @@
+[
+  {
+    "key": "government.group_memberships",
+    "aliases": [],
+    "category": "government",
+    "label": "Alliances and groups",
+    "description": "Military alliances and international groups the country is a full member of (NATO, the EU, BRICS and others), with the date it joined.",
+    "unit": null,
+    "value_type": "text",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  }
+]
