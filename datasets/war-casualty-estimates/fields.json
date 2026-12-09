@@ -1,0 +1,3 @@
+[
+ {"key": "conflict.military_death_estimates", "order": 3.5, "aliases": [], "category": "conflict", "label": "Estimates of military deaths in the war with Russia or Ukraine", "description": "Published estimates of the country's own military deaths (and killed plus wounded, where given) since Russia's full-scale invasion of Ukraine on 24 February 2022, each with who made it, when, how, and a link. Estimates differ widely; none is an official count.", "unit": "estimates", "value_type": "list", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "neutral"}
+]

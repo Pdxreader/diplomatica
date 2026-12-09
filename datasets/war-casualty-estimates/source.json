@@ -1,0 +1,12 @@
+{
+  "id": "war-casualty-estimates",
+  "publisher": "Diplomatica, compiled from public statements and published estimates (each estimate links to its own source)",
+  "short_name": "Published estimates",
+  "dataset": "Estimates of military deaths in the Russia-Ukraine war",
+  "url": "https://diplomatica.io/conflicts/#russia-ukraine-estimates",
+  "license_id": "facts-cited",
+  "cadence": "checked by hand when a major new estimate is published",
+  "priority": 40,
+  "last_checked": "2026-12-09",
+  "note": "Neither government publishes full figures for its own losses. These are estimates and claims by intelligence services, governments, researchers and journalists, each with its date, method and link. They are cumulative since 24 February 2022 and are not comparable with UCDP's yearly count of verified battle deaths."
+}
