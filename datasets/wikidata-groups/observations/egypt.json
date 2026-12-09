@@ -1,0 +1,35 @@
+[
+ {
+  "entity_id": "egypt",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "brics",
+     "label": "BRICS",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "african-union",
+     "label": "African Union",
+     "text": "Member since 9 July 2002",
+     "since": "2002-07-09"
+    },
+    {
+     "slug": "arab-league",
+     "label": "Arab League",
+     "text": "Member since 22 March 1945",
+     "since": "1945-03-22"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

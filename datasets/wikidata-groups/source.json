@@ -1,0 +1,12 @@
+{
+  "id": "wikidata-groups",
+  "publisher": "Wikidata (Wikimedia Foundation, community-edited)",
+  "dataset": "Memberships of alliances and international groups (property P463, with P527 as a fallback)",
+  "url": "https://www.wikidata.org/",
+  "license_id": "cc0-community",
+  "cadence": "checked monthly by the Refresh data workflow",
+  "priority": 40,
+  "last_checked": "2026-12-09",
+  "short_name": "Wikidata",
+  "refresh": "npm run refresh:groups (a group goes live only when its member count matches data/groups.json; see review.json)"
+}

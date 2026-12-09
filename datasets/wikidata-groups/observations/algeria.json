@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "algeria",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "african-union",
+     "label": "African Union",
+     "text": "Member since 25 May 1963",
+     "since": "1963-05-25"
+    },
+    {
+     "slug": "arab-league",
+     "label": "Arab League",
+     "text": "Member since 16 August 1962",
+     "since": "1962-08-16"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]
