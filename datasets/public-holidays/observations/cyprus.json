@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "cyprus",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "cyprus",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "cyprus",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "6 January (Wednesday): Epiphany",
+    "15 March (Monday): Green Monday",
+    "25 March (Thursday): Greek Independence Day",
+    "1 April (Thursday): Cyprus National Day",
+    "30 April (Friday): Good Friday",
+    "1 May (Saturday): Labor Day",
+    "2 May (Sunday): Easter Sunday",
+    "3 May (Monday): Easter Monday",
+    "21 June (Monday): Pentecost Monday",
+    "15 August (Sunday): Dormition of the Mother of God",
+    "1 October (Friday): Cyprus Independence Day",
+    "28 October (Thursday): Ohi Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Day After Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "cyprus",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "6 January (Tuesday): Epiphany",
+    "23 February (Monday): Green Monday",
+    "25 March (Wednesday): Greek Independence Day",
+    "1 April (Wednesday): Cyprus National Day",
+    "10 April (Friday): Good Friday",
+    "12 April (Sunday): Easter Sunday",
+    "13 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "1 June (Monday): Pentecost Monday",
+    "15 August (Saturday): Dormition of the Mother of God",
+    "1 October (Thursday): Cyprus Independence Day",
+    "28 October (Wednesday): Ohi Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Day After Christmas"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "cyprus",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

@@ -1,11 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getFields, CATEGORIES, ranking } from '../../lib/data.js';
+import fs from 'node:fs';
+// Featured world comparisons, each with its chart image (scripts/media/build-chart-cards.mjs).
+const FEATURED = [
+  ['military.active_personnel', 'Largest militaries'], ['economy.gdp_per_capita_ppp', 'Richest countries (GDP per person)'],
+  ['people.population', 'Most populous countries'], ['economy.gdp_nominal', 'Largest economies'], ['geography.area', 'Largest countries by area'],
+  ['military.expenditures', 'Military spending (% of GDP)'], ['people.life_expectancy', 'Life expectancy'], ['military.active_personnel_per_1000', 'Most militarised societies'],
+  ['travel.public_holiday_count', 'Most public holidays'], ['travel.time_zone_count', 'Most time zones'],
+  ['travel.us_advisory_level', 'Travel advisory map'], ['economy.average_monthly_earnings_ppp', 'Highest average pay (PPP)'],
+  ['people.average_weekly_hours', 'Longest working weeks'],
+].filter(([k]) => fs.existsSync(`public/media/charts/${k}.jpg`) && ranking(k).length);
 const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id) })).filter((g) => g.fields.length);
 ---
 <Base title="Country rankings: population, GDP, life expectancy and more" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank">
   <h1 style="margin-top:40px">Rankings</h1>
   <p class="lede">Sovereign countries ranked on headline figures. Dependencies, territories and oceans are left out so comparisons are like for like.</p>
+  <section>
+    <h2 style="font-size:1.3rem">World comparisons</h2>
+    <div class="feature-grid">
+      {FEATURED.map(([k, t]) => (
+        <a class="card feature" href={`/rank/${k}/`}>
+          <img src={`/media/charts/${k}.jpg`} alt={k === 'travel.us_advisory_level' ? 'World map of US travel advisory levels' : `Bar chart: ${t}, top 10`} width="1200" height="630" loading="lazy" />
+          <span>{t}</span>
+        </a>
+      ))}
+    </div>
+  </section>
   {groups.map((g) => (
     <section>
       <h2 style="font-size:1.3rem">{g.title}</h2>

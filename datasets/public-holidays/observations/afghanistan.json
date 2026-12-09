@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "afghanistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "afghanistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "afghanistan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "8 February (Monday): First Day of Ramadan (estimated)",
+    "15 February (Monday): Liberation Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "11 March (Thursday): Eid al-Fitr (estimated)",
+    "28 April (Wednesday): Mojahedin's Victory Day",
+    "15 May (Saturday): Day of Arafah (estimated)",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha (estimated)",
+    "18 May (Tuesday): Eid al-Adha (estimated)",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "15 August (Sunday): Islamic Emirate Victory Day",
+    "19 August (Thursday): Afghanistan Independence Day",
+    "31 August (Tuesday): American Withdrawal Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "afghanistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "15 February (Sunday): Liberation Day",
+    "18 February (Wednesday): First Day of Ramadan (estimated)",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "21 March (Saturday): Eid al-Fitr (estimated)",
+    "22 March (Sunday): Eid al-Fitr (estimated)",
+    "28 April (Tuesday): Mojahedin's Victory Day",
+    "26 May (Tuesday): Day of Arafah (estimated)",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "28 May (Thursday): Eid al-Adha (estimated)",
+    "29 May (Friday): Eid al-Adha (estimated)",
+    "15 August (Saturday): Islamic Emirate Victory Day",
+    "19 August (Wednesday): Afghanistan Independence Day",
+    "25 August (Tuesday): Prophet's Birthday (estimated)",
+    "31 August (Monday): American Withdrawal Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "afghanistan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Friday and Saturday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

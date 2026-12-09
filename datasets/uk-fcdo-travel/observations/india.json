@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "india",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-10-07",
+  "as_of": "2026-10-07",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all travel to parts of the country."
+  },
+  "value_num": 3,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (7 October 2026): This travel advice has been reviewed for accuracy, with minor amendments made throughout, including updated information on access permits, scams, trekking in India, air and rail travel, India-Pakistan border area and Western India and healthcare in India (‘Entry requirements’,‘Safety and security’ and ‘Health’ pages).",
+  "release": "FCDO travel advice: India travel advice, updated 7 October 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/india"
+ }
+]

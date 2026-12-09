@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "ecuador",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-11-20",
+  "as_of": "2026-11-20",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all but essential travel to parts of the country."
+  },
+  "value_num": 2,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (20 November 2026): Updated information following the Ecuadorean government extending the state of emergency for a further 30 days, and updated information about drug-assisted robbery ('Warnings and insurance' and 'Safety and security' pages).",
+  "release": "FCDO travel advice: Ecuador travel advice, updated 20 November 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/ecuador"
+ }
+]

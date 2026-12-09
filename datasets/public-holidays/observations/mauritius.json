@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "mauritius",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "mauritius",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "mauritius",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "2 January (Saturday): Day after New Year's Day",
+    "22 January (Friday): Thaipusam",
+    "1 February (Monday): Abolition of Slavery",
+    "6 February (Saturday): Chinese Spring Festival",
+    "6 March (Saturday): Maha Shivaratri",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "12 March (Friday): Independence and Republic Day",
+    "7 April (Wednesday): Ugadi",
+    "1 May (Saturday): Labor Day",
+    "4 September (Saturday): Ganesh Chaturthi",
+    "29 October (Friday): Diwali",
+    "1 November (Monday): All Saints' Day",
+    "2 November (Tuesday): Arrival of Indentured Laborers",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "mauritius",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "2 January (Friday): Day after New Year's Day",
+    "1 February (Sunday): Abolition of Slavery",
+    "2 February (Monday): Thaipusam",
+    "15 February (Sunday): Maha Shivaratri",
+    "17 February (Tuesday): Chinese Spring Festival",
+    "12 March (Thursday): Independence and Republic Day",
+    "19 March (Thursday): Ugadi",
+    "21 March (Saturday): Eid al-Fitr (estimated)",
+    "1 May (Friday): Labor Day",
+    "15 August (Saturday): Assumption Day",
+    "14 September (Monday): Ganesh Chaturthi",
+    "2 November (Monday): Arrival of Indentured Laborers",
+    "8 November (Sunday): Diwali",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "mauritius",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

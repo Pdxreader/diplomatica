@@ -1,0 +1,50 @@
+name: Travel advisories
+# Daily refresh of US State Department travel advisory levels (public domain) and
+# UK FCDO travel advice warnings (Open Government Licence v3.0) into datasets/.
+# Advisories change several times a week, so on main this commits straight to main
+# (only datasets/us-state-travel and datasets/uk-fcdo-travel, and only after the
+# tests pass), which redeploys the site. Every change is a commit, so git history
+# is the change log. To review changes first instead, set REVIEW_FIRST to 'true'.
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: travel-advisories
+  cancel-in-progress: false
+env:
+  REVIEW_FIRST: 'false'
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run refresh:travel
+      - run: npm test
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "diplomatica-refresh[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datasets/us-state-travel datasets/uk-fcdo-travel
+          if git diff --cached --quiet; then echo "No advisory changes."; exit 0; fi
+          changed=$(git diff --cached --name-only | sed -E 's#.*/([^/]+)\.json#\1#' | sort -u | tr '\n' ' ')
+          msg="Travel advisories changed ($(date -u +%Y-%m-%d)): ${changed}"
+          if [ "${GITHUB_REF_NAME}" = "main" ] && [ "${REVIEW_FIRST}" = "true" ]; then
+            branch="data-travel/$(date -u +%Y-%m-%d)"
+            git checkout -b "$branch"; git commit -q -m "$msg"; git push -u origin "$branch"
+            gh api repos/${GITHUB_REPOSITORY}/pulls -f title="$msg" -f head="$branch" -f base=main -f body="Automated daily travel advisory refresh. Tests passed." || true
+          else
+            git commit -q -m "$msg"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "pitcairn-islands",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2025-03-27",
+  "as_of": "2025-03-27",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (27 March 2025): This travel advice was reviewed for accuracy and reissued without any significant updates.",
+  "release": "FCDO travel advice: Pitcairn Island travel advice, updated 27 March 2025",
+  "url": "https://www.gov.uk/foreign-travel-advice/pitcairn-island"
+ }
+]

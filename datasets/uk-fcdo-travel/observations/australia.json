@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "australia",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-12-04",
+  "as_of": "2026-12-04",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (4 December 2026): Updated information about heightened police presence at events commemorating Chanukah and the one-year anniversary of the Bondi terror attack (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Australia travel advice, updated 4 December 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/australia"
+ }
+]

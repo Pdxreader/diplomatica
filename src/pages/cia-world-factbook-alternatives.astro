@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntities } from '../lib/data.js';
+import { webPage, breadcrumbs } from '../lib/seo.js';
+const title = 'CIA World Factbook alternatives compared (2026)';
+const description = 'Free sites that carry on the CIA World Factbook after it ended in February 2026, compared: what each covers, whether it is updated, and how it cites sources.';
+const MODIFIED = '2026-12-09';
+const CHECKED = '9 December 2026';
+const n = getEntities().length;
+
+// Each claim below is what the site itself says on its homepage, checked on CHECKED.
+// "Not stated" means the homepage does not say; it does not mean the site lacks it.
+const sites = [
+  {
+    name: 'Diplomatica Factbook', url: 'https://diplomatica.io/', self: true,
+    what: 'Successor reference built on the final edition, with newer figures from open official sources.',
+    entities: `${n} countries, territories and oceans`,
+    updated: 'Yes. World Bank indicators, UN population estimates and current leaders are refreshed by an automated monthly job; the Factbook value is kept as history.',
+    citations: 'Yes. Every value names its source, license and the year it describes, with a citation to copy.',
+    reuse: 'Free JSON API with no key, Markdown copy of each country page, MCP server and llms.txt for AI assistants.',
+  },
+  {
+    name: 'OpenFactBook', url: 'https://openfactbook.org/',
+    what: 'Community-maintained, open-source continuation of the Factbook profiles.',
+    entities: '254 countries and territories (its meta description says 260+)',
+    updated: 'Not stated. Lists the CIA World Factbook, World Bank and REST Countries as its data.',
+    citations: 'One sources line for the whole site.',
+    reuse: 'Data is public domain; links to the factbook.json repository.',
+  },
+  {
+    name: 'WorldFactbooks', url: 'https://worldfactbooks.com/',
+    what: 'Independent project pairing the final profiles with live international data.',
+    entities: '254 country profiles',
+    updated: 'Yes. Re-fetches World Bank, IMF, UN, ILOSTAT, Our World in Data and Wikidata figures, with frozen Factbook values labelled. No fixed timetable.',
+    citations: 'Yes. Each figure carries its source and year.',
+    reuse: 'Free, reuse allowed including commercially. Offers a tool that turns dead cia.gov links into archived citations.',
+  },
+  {
+    name: 'Survey of Nations', url: 'https://surveyofnations.com/',
+    what: 'Country profiles combining the Factbook with World Bank data.',
+    entities: '255 countries and territories',
+    updated: 'Yes. World Bank data plus weekly checks of who holds office.',
+    citations: 'Yes. Each figure carries its source and year.',
+    reuse: 'Not stated on the homepage.',
+  },
+  {
+    name: 'GeoGnos', url: 'https://geognos.com/',
+    what: 'Visual atlas and learning site (3D globe, timelines, quizzes) with country profiles.',
+    entities: '260+ countries and territories',
+    updated: 'Not stated on the homepage.',
+    citations: 'Not stated on the homepage.',
+    reuse: 'Not stated on the homepage.',
+  },
+  {
+    name: 'CIA World Factbook Archive', url: 'https://worldfactbookarchive.org/',
+    what: 'Historical archive of past editions, not a continuation.',
+    entities: '306 entities across 63 editions, 1971 to 2025',
+    updated: 'No. Coverage ends with the 2025 edition by design.',
+    citations: 'Links print citations to scanned pages.',
+    reuse: 'Public-domain data, CSV and Excel exports, an API page; open-source data pipeline.',
+  },
+];
+
+const jsonld = [
+  { ...webPage('WebPage', '/cia-world-factbook-alternatives/', title, description, MODIFIED),
+    mainEntity: { '@type': 'ItemList', name: 'CIA World Factbook alternatives', itemListElement: sites.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url })) } },
+  breadcrumbs([['Home', '/'], ['What happened to the CIA World Factbook?', '/cia-world-factbook/'], ['Alternatives compared', '/cia-world-factbook-alternatives/']]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="prose">
+    <nav class="breadcrumb" style="margin-top:24px"><a href="/cia-world-factbook/">What happened to the CIA World Factbook?</a> / Alternatives</nav>
+    <h1>{title}</h1>
+    <p class="lede">There is no official replacement. The CIA discontinued <em>The World Factbook</em> on 4 February 2026 and named no successor. Because the Factbook is public domain, several free sites now carry its final edition forward. They differ in whether they add newer data, how they cite it, and whether software and AI assistants can read it.</p>
+    <p>We run one of these sites, the Diplomatica Factbook, so read this with that in mind. Every statement about the other sites is what that site says on its own homepage, checked on {CHECKED}. "Not stated" means its homepage does not say, not that the site lacks the feature. To correct an entry, use the <a href="/contact/">contact page</a>.</p>
+
+    <h2 id="at-a-glance">At a glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Site</th><th scope="col">Covers</th><th scope="col">Newer than the final edition?</th><th scope="col">Source on each figure?</th></tr></thead>
+        <tbody>
+          {sites.map((s) => (
+            <tr>
+              <th scope="row"><a href={s.self ? '/' : s.url} rel={s.self ? undefined : 'nofollow noopener'}>{s.name}</a></th>
+              <td>{s.entities}</td>
+              <td>{s.updated.split('.')[0]}</td>
+              <td>{s.citations.split('.')[0]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {sites.map((s) => (
+      <>
+        <h2 id={s.name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}>{s.name}</h2>
+        <p>{s.what}</p>
+        <ul>
+          <li><strong>Covers:</strong> {s.entities}.</li>
+          <li><strong>Updates:</strong> {s.updated}</li>
+          <li><strong>Sources:</strong> {s.citations}</li>
+          <li><strong>Reuse and API:</strong> {s.reuse}</li>
+        </ul>
+      </>
+    ))}
+
+    <h2 id="official-data">Official sources for the numbers themselves</h2>
+    <p>For statistics rather than country profiles, go to the publishers many of these sites draw on: World Bank Open Data, the IMF World Economic Outlook, UN Data and the UN World Population Prospects, and Our World in Data. Diplomatica names which of these each figure comes from, so you can follow it back.</p>
+
+    <h2 id="which">Which one should I use?</h2>
+    <ul>
+      <li><strong>To cite a current figure:</strong> pick a site that shows the source and year on each value and updates after February 2026.</li>
+      <li><strong>To see what the Factbook said in a past year:</strong> use an archive of past editions.</li>
+      <li><strong>For an app or an AI assistant:</strong> look for a documented JSON API. Diplomatica's needs no key and also offers an <a href="/mcp-server/">MCP server</a>.</li>
+    </ul>
+  </div>
+</Base>

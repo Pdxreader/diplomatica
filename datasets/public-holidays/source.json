@@ -1,0 +1,12 @@
+{
+  "id": "public-holidays",
+  "publisher": "python-holidays project (vacanza/holidays)",
+  "dataset": "holidays: public holiday rules for 240+ countries",
+  "url": "https://github.com/vacanza/holidays",
+  "license_id": "mit",
+  "cadence": "new release most weeks; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-08",
+  "short_name": "python-holidays",
+  "refresh": "npm run refresh:time"
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "entity_id": "sudan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "sudan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 15,
+  "value_num": 15,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "sudan",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): Independence Day",
+    "7 January (Thursday): Coptic Christmas Day",
+    "9 March (Tuesday): Eid al-Fitr (estimated)",
+    "10 March (Wednesday): Eid al-Fitr (estimated)",
+    "11 March (Thursday): Eid al-Fitr (estimated)",
+    "12 March (Friday): Eid al-Fitr (estimated)",
+    "2 May (Sunday): Coptic Easter",
+    "15 May (Saturday): Eid al-Adha (estimated)",
+    "16 May (Sunday): Eid al-Adha (estimated)",
+    "17 May (Monday): Eid al-Adha (estimated)",
+    "18 May (Tuesday): Eid al-Adha (estimated)",
+    "19 May (Wednesday): Eid al-Adha (estimated)",
+    "6 June (Sunday): Islamic New Year (estimated)",
+    "14 August (Saturday): Prophet's Birthday (estimated)",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "sudan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): Independence Day",
+    "7 January (Wednesday): Coptic Christmas Day",
+    "20 March (Friday): Eid al-Fitr (estimated)",
+    "21 March (Saturday): Eid al-Fitr (estimated)",
+    "22 March (Sunday): Eid al-Fitr (estimated)",
+    "23 March (Monday): Eid al-Fitr (estimated)",
+    "12 April (Sunday): Coptic Easter",
+    "26 May (Tuesday): Eid al-Adha (estimated)",
+    "27 May (Wednesday): Eid al-Adha (estimated)",
+    "28 May (Thursday): Eid al-Adha (estimated)",
+    "29 May (Friday): Eid al-Adha (estimated)",
+    "30 May (Saturday): Eid al-Adha (estimated)",
+    "16 June (Tuesday): Islamic New Year (estimated)",
+    "25 August (Tuesday): Prophet's Birthday (estimated)",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+ },
+ {
+  "entity_id": "sudan",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Friday and Saturday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

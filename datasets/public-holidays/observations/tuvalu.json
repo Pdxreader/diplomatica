@@ -1,0 +1,118 @@
+[
+ {
+  "entity_id": "tuvalu",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "tuvalu",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "tuvalu",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "26 March (Friday): Good Friday",
+    "29 March (Monday): Easter Monday",
+    "10 May (Monday): Gospel Day",
+    "12 June (Saturday): King's Birthday",
+    "2 August (Monday): National Youth Day",
+    "1 October (Friday): Tuvalu Day",
+    "2 October (Saturday): Tuvalu Day",
+    "4 October (Monday): Tuvalu Day (observed)",
+    "11 October (Monday): National Children's Day",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Christmas Day (observed)",
+    "28 December (Tuesday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "tuvalu",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "3 April (Friday): Good Friday",
+    "6 April (Monday): Easter Monday",
+    "11 May (Monday): Gospel Day",
+    "13 June (Saturday): King's Birthday",
+    "3 August (Monday): National Youth Day",
+    "1 October (Thursday): Tuvalu Day",
+    "2 October (Friday): Tuvalu Day",
+    "12 October (Monday): National Children's Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day",
+    "28 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "tuvalu",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

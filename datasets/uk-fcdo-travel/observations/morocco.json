@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "morocco",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-08-19",
+  "as_of": "2026-08-19",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (19 August 2026): This travel advice has been reviewed for accuracy with updates made throughout, including new information about passports, using dating applications, outdoor activities and adventure tourism, using electronic scooters and bikes, quad biking, hot air balloons and beaches and wildfires; information about rabies and food hygiene and allergies; updated information about taking money into or out of Morocco, and information about illegal drugs and prison sentences (See 'Entry requirements', 'Safety and security' and 'Health' pages).",
+  "release": "FCDO travel advice: Morocco travel advice, updated 19 August 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/morocco"
+ }
+]

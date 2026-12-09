@@ -1,0 +1,38 @@
+---
+// Hub: every country's public holidays, by year, with the number of days and a link to each year's page.
+import Base from '../../layouts/Base.astro';
+import { getEntities, flagEmoji, SITE } from '../../lib/data.js';
+import { holidayYears, holidayYearList, holidayCount } from '../../lib/holidays.js';
+import { breadcrumbs } from '../../lib/seo.js';
+
+const years = holidayYearList();
+const latest = years.at(-1);
+const rows = getEntities().filter((e) => holidayYears().has(e.id)).map((e) => ({ e, by: holidayYears().get(e.id) }))
+  .sort((a, b) => a.e.name.localeCompare(b.e.name));
+const counts = rows.map((r) => ({ e: r.e, n: holidayCount(r.by.get(latest)?.rows ?? []) })).filter((r) => r.e.kind === 'sovereign' && r.n).sort((a, b) => b.n - a.n);
+const title = `Public holidays ${latest} by country: dates for ${rows.length} countries and territories`;
+const description = `Every public holiday in ${years.join(' and ')} for ${rows.length} countries and territories, with weekdays, long weekends and calendar files.`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/holidays/#page`, url: `${SITE}/holidays/`, name: title, description },
+  breadcrumbs([['Public holidays', '/holidays/']]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="holidays">
+  <h1 style="margin-top:40px">Public holidays by country</h1>
+  <p class="lede">Every national public holiday in {years.join(' and ')} for {rows.length} countries and territories, with the weekday, long weekends, one-day bridges and a calendar file you can import.</p>
+  <p class="small">Most holidays in {latest}: {counts.slice(0, 5).map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. Fewest nationwide: {counts.slice(-3).reverse().map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. <a href="/rank/travel.public_holiday_count/">Full ranking</a>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Country or territory</th>{years.map((y) => <th class="num">{y}</th>)}</tr></thead>
+      <tbody>
+        {rows.map(({ e, by }) => (
+          <tr>
+            <td><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {e.name}</td>
+            {years.map((y) => <td class="num">{by.get(y)?.rows.length ? <a href={`/holidays/${e.id}/${y}/`}>{holidayCount(by.get(y).rows)} days</a> : ''}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Source: <a href="https://github.com/vacanza/holidays">python-holidays</a> (MIT License). National holidays only; regional holidays are not included.</p>
+</Base>

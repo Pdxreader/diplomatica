@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "belize",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 10,
+  "value_num": 10,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "belize",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "belize",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "15 January (Friday): George Price Day",
+    "8 March (Monday): National Heroes and Benefactors Day (observed)",
+    "26 March (Friday): Good Friday",
+    "27 March (Saturday): Holy Saturday",
+    "29 March (Monday): Easter Monday",
+    "1 May (Saturday): Labor Day",
+    "2 August (Monday): Emancipation Day (observed)",
+    "10 September (Friday): Saint George's Caye Day",
+    "21 September (Tuesday): Independence Day",
+    "11 October (Monday): Indigenous Peoples' Resistance Day (observed)",
+    "19 November (Friday): Garifuna Settlement Day",
+    "25 December (Saturday): Christmas Day",
+    "27 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "belize",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "15 January (Thursday): George Price Day",
+    "9 March (Monday): National Heroes and Benefactors Day",
+    "3 April (Friday): Good Friday",
+    "4 April (Saturday): Holy Saturday",
+    "6 April (Monday): Easter Monday",
+    "1 May (Friday): Labor Day",
+    "1 August (Saturday): Emancipation Day",
+    "10 September (Thursday): Saint George's Caye Day",
+    "21 September (Monday): Independence Day",
+    "12 October (Monday): Indigenous Peoples' Resistance Day",
+    "19 November (Thursday): Garifuna Settlement Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "belize",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "entity_id": "marshall-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 14,
+  "value_num": 14,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "marshall-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "marshall-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "1 March (Monday): Nuclear Victims Remembrance Day",
+    "26 March (Friday): Good Friday",
+    "30 April (Friday): Constitution Day Holiday",
+    "1 May (Saturday): Constitution Day",
+    "2 July (Friday): Fisherman's Day",
+    "3 September (Friday): Dri-jerbal Day",
+    "24 September (Friday): Manit Day",
+    "15 November (Monday): General Election Day",
+    "17 November (Wednesday): President's Day",
+    "3 December (Friday): Gospel Day",
+    "24 December (Friday): Christmas Day Holiday",
+    "25 December (Saturday): Christmas Day",
+    "31 December (Friday): New Year's Day Holiday"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "marshall-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "1 March (Sunday): Nuclear Victims Remembrance Day",
+    "2 March (Monday): Nuclear Victims Remembrance Day Holiday",
+    "3 April (Friday): Good Friday",
+    "1 May (Friday): Constitution Day",
+    "3 July (Friday): Fisherman's Day",
+    "4 September (Friday): Dri-jerbal Day",
+    "25 September (Friday): Manit Day",
+    "17 November (Tuesday): President's Day",
+    "4 December (Friday): Gospel Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "marshall-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

@@ -137,5 +137,21 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). Palestinian Central Bureau of Statistics, via Diplomatica Factbook.",
     "note": "PCBS allows copying, reuse and commercial use of its published statistics on condition that PCBS is named as the source."
+  },
+  {
+    "id": "public-domain-iana-tz",
+    "name": "Public domain (IANA tz database)",
+    "url": "https://ftp.iana.org/tz/data/LICENSE",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Derived from the IANA tz database, via Diplomatica Factbook. Public domain.",
+    "note": "The tz database's LICENSE file puts its code and data in the public domain (a few code files are BSD-3-Clause)."
+  },
+  {
+    "id": "ogl-uk-3.0",
+    "name": "Open Government Licence v3.0 (UK)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Contains public sector information licensed under the Open Government Licence v3.0, from {publisher}, via Diplomatica Factbook.",
+    "note": "GOV.UK content, including FCDO travel advice, is published under the Open Government Licence v3.0, which allows commercial reuse with attribution."
   }
 ]

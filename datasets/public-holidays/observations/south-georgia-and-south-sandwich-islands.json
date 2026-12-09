@@ -1,0 +1,119 @@
+[
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 9,
+  "value_num": 9,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 9,
+  "value_num": 9,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "17 January (Sunday): Possession Day",
+    "18 January (Monday): Possession Day (observed)",
+    "26 March (Friday): Good Friday",
+    "25 April (Sunday): Liberation Day",
+    "26 April (Monday): Liberation Day (observed)",
+    "20 May (Thursday): Shackleton Day",
+    "21 June (Monday): Mid-winter Day",
+    "30 October (Saturday): Environment Day",
+    "1 November (Monday): Environment Day (observed)",
+    "25 December (Saturday): Christmas Day",
+    "26 December (Sunday): Boxing Day",
+    "27 December (Monday): Christmas Day (observed)",
+    "28 December (Tuesday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "17 January (Saturday): Possession Day",
+    "19 January (Monday): Possession Day (observed)",
+    "3 April (Friday): Good Friday",
+    "25 April (Saturday): Liberation Day",
+    "27 April (Monday): Liberation Day (observed)",
+    "20 May (Wednesday): Shackleton Day",
+    "21 June (Sunday): Mid-winter Day",
+    "22 June (Monday): Mid-winter Day (observed)",
+    "30 October (Friday): Environment Day",
+    "25 December (Friday): Christmas Day",
+    "26 December (Saturday): Boxing Day",
+    "28 December (Monday): Boxing Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "south-georgia-and-south-sandwich-islands",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

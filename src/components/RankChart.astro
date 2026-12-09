@@ -1,0 +1,72 @@
+---
+// Ranking visuals: a bar chart of the top countries and a world map coloured in
+// five quantile classes. Server-rendered SVG/HTML (no script), with a hover title on
+// every bar and country, so the page works for readers, crawlers and screenshots.
+import { flagEmoji } from '../lib/data.js';
+import { bars, classes, worldMap } from '../lib/charts.js';
+
+const { f, rows, top = 15, showMap = true, compact = false } = Astro.props;
+const barRows = bars(rows, f, top);
+const { classOf, legend } = classes(rows, f);
+const m = worldMap();
+const byId = new Map(rows.map((r) => [r.entity.id, r]));
+const tip = (id) => { const r = byId.get(id); return r ? `${r.entity.name}: ${barText(r)}${r.obs.period ? ` (${r.obs.period})` : ''}, #${r.rank} of ${rows.length}` : null; };
+const barText = (r) => barRows.find((b) => b.entity.id === r.entity.id)?.text ?? r.obs.value_num.toLocaleString('en-US');
+const label = /^[A-Z]{2}/.test(f.label) ? f.label : f.label.charAt(0).toLowerCase() + f.label.slice(1);
+// Advisory levels (1 to 4) are categories, not amounts: a bar chart of ties says nothing,
+// so they get a map with one colour per level instead.
+const levels = f.unit === 'level (1-4)';
+const LEVEL_CLASS = { 1: 0, 2: 1, 3: 3, 4: 4 };
+const LEVEL_NAME = { 1: 'Level 1: normal precautions', 2: 'Level 2: increased caution', 3: 'Level 3: reconsider travel', 4: 'Level 4: do not travel' };
+const mapClass = levels ? (id) => LEVEL_CLASS[byId.get(id)?.obs.value_num] ?? null : classOf;
+const mapLegend = levels ? [1, 2, 3, 4].map((n) => ({ cls: LEVEL_CLASS[n], text: `${LEVEL_NAME[n]} (${rows.filter((r) => r.obs.value_num === n).length})` }))
+  : legend.map((l, i) => ({ cls: i, text: `${l.from}–${l.to}` }));
+---
+{!levels && <figure class:list={['rank-chart', { compact }]} aria-label={`Top ${barRows.length} countries by ${label}`}>
+  <figcaption class="rc-cap">Top {barRows.length} countries by {label}{f.unit && !/^(people|USD|sq km)$/.test(f.unit) ? ` (${f.unit})` : ''}</figcaption>
+  <ol class="rc-bars">
+    {barRows.map((b) => (
+      <li title={`${b.entity.name}: ${b.text}${b.obs.period ? ` (${b.obs.period})` : ''}`}>
+        <span class="rc-name"><span aria-hidden="true">{flagEmoji(b.entity.iso2)}</span> {compact ? b.entity.name : <a href={`/country/${b.entity.id}/#${f.key}`}>{b.entity.name}</a>}</span>
+        <span class="rc-track"><span class="rc-bar" style={`width:${b.pct.toFixed(1)}%`}></span><span class="rc-val">{b.text}</span></span>
+      </li>
+    ))}
+  </ol>
+</figure>}
+{(showMap || levels) && mapLegend.length > 0 && (
+  <figure class="rank-map" aria-label={`World map of ${label} by country`}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by ${label}, stronger shading is ${levels ? 'a stronger warning' : 'higher'}`}>
+      {Object.entries(m.paths).map(([id, d]) => {
+        const c = mapClass(id);
+        const t = tip(id);
+        return <path d={d} class={c == null ? 'q-none' : `q${c}`}>{t ? <title>{t}</title> : <title>{id.startsWith('_') ? 'No data' : 'No data'}</title>}</path>;
+      })}
+    </svg>
+    <figcaption class="rm-legend">
+      {mapLegend.map((l) => <span><i class={`q${l.cls}`}></i>{l.text}</span>)}
+      <span><i class="q-none"></i>No data</span>
+    </figcaption>
+  </figure>
+)}
+<style>
+  .rank-chart { margin: 20px 0 8px; }
+  .rc-cap { font: 600 .95rem var(--sans); margin-bottom: 10px; }
+  .rc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .rc-bars li { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 12px; align-items: center; font-size: .92rem; }
+  .rc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rc-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .rc-bar { height: 14px; background: var(--chart-bar); border-radius: 0 4px 4px 0; flex: none; max-width: calc(100% - 110px); }
+  .rc-val { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; font-size: .85rem; }
+  .rank-chart.compact .rc-bars li { grid-template-columns: 190px 1fr; font-size: 1.05rem; }
+  .rank-chart.compact .rc-bar { height: 18px; }
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .rank-map path:hover { stroke: var(--ink); stroke-width: 1.2; }
+  /* Colours come from global.css so the ramp flips with the theme. */
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); } .q2 { fill: var(--q2); background: var(--q2); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  @media (max-width: 560px) { .rc-bars li { grid-template-columns: 110px 1fr; font-size: .85rem; } .rc-bar { max-width: calc(100% - 90px); } }
+</style>

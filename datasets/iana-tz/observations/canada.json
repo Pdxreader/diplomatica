@@ -1,0 +1,114 @@
+[
+ {
+  "entity_id": "canada",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/Toronto"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "canada",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes in parts of the country (including America/Toronto: Eastern - ON & QC (most areas)). Clocks next go forward 1 hour on 14 March 2027 and go back 1 hour on 7 November 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "canada",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 5,
+  "value_num": 5,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "canada",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/Toronto (Eastern - ON & QC (most areas)): UTC−05:00, UTC−04:00 in summer",
+    "America/St Johns (Newfoundland, Labrador (SE)): UTC−03:30, UTC−02:30 in summer",
+    "America/Halifax (Atlantic - NS (most areas), PE): UTC−04:00, UTC−03:00 in summer",
+    "America/Glace Bay (Atlantic - NS (Cape Breton)): UTC−04:00, UTC−03:00 in summer",
+    "America/Moncton (Atlantic - New Brunswick): UTC−04:00, UTC−03:00 in summer",
+    "America/Goose Bay (Atlantic - Labrador (most areas)): UTC−04:00, UTC−03:00 in summer",
+    "America/Blanc-Sablon (AST - QC (Lower North Shore)): UTC−04:00",
+    "America/Iqaluit (Eastern - NU (most areas)): UTC−05:00, UTC−04:00 in summer",
+    "America/Atikokan (EST - ON (Atikokan), NU (Coral H)): UTC−05:00",
+    "America/Winnipeg (EST - Manitoba, ON (northwest)): UTC−05:00",
+    "America/Resolute (Central - NU (Resolute)): UTC−06:00, UTC−05:00 in summer",
+    "America/Rankin Inlet (Central - NU (central)): UTC−06:00, UTC−05:00 in summer",
+    "America/Regina (CST - SK (most areas)): UTC−06:00",
+    "America/Swift Current (CST - SK (midwest)): UTC−06:00",
+    "America/Edmonton (CST - AB, BC(E), NT(E), SK(W)): UTC−06:00",
+    "America/Cambridge Bay (Mountain - NU (west)): UTC−07:00, UTC−06:00 in summer",
+    "America/Inuvik (CST - NT (west)): UTC−06:00",
+    "America/Vancouver (MST - BC (most areas)): UTC−07:00",
+    "America/Creston (MST - BC (Creston)): UTC−07:00",
+    "America/Dawson Creek (MST - BC (Dawson Cr, Ft St John)): UTC−07:00",
+    "America/Fort Nelson (MST - BC (Ft Nelson)): UTC−07:00",
+    "America/Whitehorse (MST - Yukon (east)): UTC−07:00",
+    "America/Dawson (MST - Yukon (west)): UTC−07:00"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "canada",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−07:00 to UTC−03:30"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 5 time zones."
+ }
+]

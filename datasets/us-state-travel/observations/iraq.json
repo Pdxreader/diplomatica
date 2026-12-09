@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "iraq",
+  "period": "2026-10-22",
+  "as_of": "2026-10-22",
+  "source_id": "us-state-travel",
+  "license_id": "public-domain-us-gov",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "release": "Iraq travel advisory, issued or updated 22 October 2026",
+  "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html",
+  "field_key": "travel.us_advisory_level",
+  "value": {
+   "text": "Level 4: Do not travel (due to terrorism, kidnapping, armed conflict, crime, health risks, and the U)"
+  },
+  "value_num": 4,
+  "unit": "level (1-4)",
+  "note": "US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole."
+ }
+]

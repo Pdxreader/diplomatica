@@ -1,0 +1,120 @@
+[
+ {
+  "entity_id": "united-states",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/New_York"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "united-states",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "Yes in parts of the country (including America/New York: Eastern (most areas)). Clocks next go forward 1 hour on 14 March 2027 and go back 1 hour on 7 November 2027."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "united-states",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 6,
+  "value_num": 6,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "united-states",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/New York (Eastern (most areas)): UTC−05:00, UTC−04:00 in summer",
+    "America/Detroit (Eastern - MI (most areas)): UTC−05:00, UTC−04:00 in summer",
+    "America/Kentucky/Louisville (Eastern - KY (Louisville area)): UTC−05:00, UTC−04:00 in summer",
+    "America/Kentucky/Monticello (Eastern - KY (Wayne)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Indianapolis (Eastern - IN (most areas)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Vincennes (Eastern - IN (Da, Du, K, Mn)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Winamac (Eastern - IN (Pulaski)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Marengo (Eastern - IN (Crawford)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Petersburg (Eastern - IN (Pike)): UTC−05:00, UTC−04:00 in summer",
+    "America/Indiana/Vevay (Eastern - IN (Switzerland)): UTC−05:00, UTC−04:00 in summer",
+    "America/Chicago (Central (most areas)): UTC−06:00, UTC−05:00 in summer",
+    "America/Indiana/Tell City (Central - IN (Perry)): UTC−06:00, UTC−05:00 in summer",
+    "America/Indiana/Knox (Central - IN (Starke)): UTC−06:00, UTC−05:00 in summer",
+    "America/Menominee (Central - MI (Wisconsin border)): UTC−06:00, UTC−05:00 in summer",
+    "America/North Dakota/Center (Central - ND (Oliver)): UTC−06:00, UTC−05:00 in summer",
+    "America/North Dakota/New Salem (Central - ND (Morton rural)): UTC−06:00, UTC−05:00 in summer",
+    "America/North Dakota/Beulah (Central - ND (Mercer)): UTC−06:00, UTC−05:00 in summer",
+    "America/Denver (Mountain (most areas)): UTC−07:00, UTC−06:00 in summer",
+    "America/Boise (Mountain - ID (south), OR (east)): UTC−07:00, UTC−06:00 in summer",
+    "America/Phoenix (MST - AZ (except Navajo)): UTC−07:00",
+    "America/Los Angeles (Pacific): UTC−08:00, UTC−07:00 in summer",
+    "America/Anchorage (Alaska (most areas)): UTC−09:00, UTC−08:00 in summer",
+    "America/Juneau (Alaska - Juneau area): UTC−09:00, UTC−08:00 in summer",
+    "America/Sitka (Alaska - Sitka area): UTC−09:00, UTC−08:00 in summer",
+    "America/Metlakatla (Alaska - Annette Island): UTC−09:00, UTC−08:00 in summer",
+    "America/Yakutat (Alaska - Yakutat): UTC−09:00, UTC−08:00 in summer",
+    "America/Nome (Alaska (west)): UTC−09:00, UTC−08:00 in summer",
+    "America/Adak (Alaska - western Aleutians): UTC−10:00, UTC−09:00 in summer",
+    "Pacific/Honolulu (Hawaii): UTC−10:00"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "united-states",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−10:00 to UTC−05:00"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 6 time zones."
+ }
+]

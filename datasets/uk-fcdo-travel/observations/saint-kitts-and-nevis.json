@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "saint-kitts-and-nevis",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-01-05",
+  "as_of": "2026-01-05",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+  },
+  "value_num": 0,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (5 January 2026): Addition of information that all visitors to St Kitts and Nevis must obtain an Electronic Travel Authorisation before travel (‘Entry requirements’ page).",
+  "release": "FCDO travel advice: St Kitts and Nevis travel advice, updated 5 January 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis"
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "entity_id": "sao-tome-and-principe",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 9,
+  "value_num": 9,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "sao-tome-and-principe",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 9,
+  "value_num": 9,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "sao-tome-and-principe",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "4 January (Monday): Day of King Amador",
+    "3 February (Wednesday): Martyrs' Day",
+    "30 April (Friday): Worker's Day (observed)",
+    "1 May (Saturday): Worker's Day",
+    "12 July (Monday): Independence Day",
+    "6 September (Monday): Armed Forces Day",
+    "30 September (Thursday): Agricultural Reform Day",
+    "21 December (Tuesday): São Tomé Day",
+    "24 December (Friday): Christmas Day (observed)",
+    "25 December (Saturday): Christmas Day",
+    "31 December (Friday): New Year's Day (observed)"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "sao-tome-and-principe",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "4 January (Sunday): Day of King Amador",
+    "5 January (Monday): Day of King Amador (observed)",
+    "3 February (Tuesday): Martyrs' Day",
+    "1 May (Friday): Worker's Day",
+    "12 July (Sunday): Independence Day",
+    "13 July (Monday): Independence Day (observed)",
+    "6 September (Sunday): Armed Forces Day",
+    "7 September (Monday): Armed Forces Day (observed)",
+    "30 September (Wednesday): Agricultural Reform Day",
+    "21 December (Monday): São Tomé Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "sao-tome-and-principe",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]
