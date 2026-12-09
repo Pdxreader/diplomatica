@@ -1,0 +1,121 @@
+[
+ {
+  "entity_id": "nigeria",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 3,
+  "value": {
+   "items": [
+    {
+     "label": "Nigeria: Islamic State",
+     "text": "Government of Nigeria vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: war (1,000 or more battle deaths in the year), about 1,662 battle deaths. First recorded 2015. Supported with troops by: Government of Cameroon, Government of Niger, Government of United States of America.",
+     "conflict_id": "13641",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 1662,
+     "location": "Nigeria",
+     "start": "2015"
+    },
+    {
+     "label": "Nigeria: Government",
+     "text": "Government of Nigeria vs JAS. Internationalized intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 195 battle deaths. First recorded 1966; current episode since 2011. Supported with troops by: Government of Chad, Government of Niger.",
+     "conflict_id": "297",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 195,
+     "location": "Nigeria",
+     "start": "1966"
+    },
+    {
+     "label": "Nigeria: Biafra",
+     "text": "Government of Nigeria vs IPOB. Intrastate conflict over territory (Biafra). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 48 battle deaths. First recorded 1967; current episode since 2021.",
+     "conflict_id": "303",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 48,
+     "location": "Nigeria",
+     "start": "1967"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "nigeria",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 3,
+  "value": {
+   "items": [
+    {
+     "label": "Somalia: Government",
+     "text": "Sent troops in support of one side. Government of Somalia vs Al-Shabaab. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 2,989 battle deaths. First recorded 1982; current episode since 2006. Supported with troops by: Government of Djibouti, Government of Egypt, Government of Ethiopia, Government of Ghana, Government of Kenya, Government of Nigeria, Government of Sierra Leone, Government of Uganda, Government of United States of America, Government of Zambia.",
+     "conflict_id": "337",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 2989,
+     "location": "Somalia",
+     "start": "1982",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Niger: Islamic State",
+     "text": "Sent troops in support of one side. Government of Niger vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 535 battle deaths. First recorded 2015. Supported with troops by: Government of Burkina Faso, Government of Mali, Government of Nigeria.",
+     "conflict_id": "13639",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 535,
+     "location": "Niger",
+     "start": "2015",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Cameroon: Islamic State",
+     "text": "Sent troops in support of one side. Government of Cameroon vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 62 battle deaths. First recorded 2015; current episode since 2025. Supported with troops by: Government of Nigeria.",
+     "conflict_id": "13638",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 62,
+     "location": "Cameroon",
+     "start": "2015",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "nigeria",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 2,
+  "value": {
+   "text": "War: at least one state-based armed conflict on its territory with 1,000 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

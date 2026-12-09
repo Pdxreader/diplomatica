@@ -1,0 +1,69 @@
+[
+ {
+  "entity_id": "afghanistan",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 3,
+  "value": {
+   "items": [
+    {
+     "label": "Afghanistan vs Pakistan",
+     "text": "Government of Afghanistan vs Government of Pakistan. Interstate conflict over territory (Durand line). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 178 battle deaths. First recorded 2005; current episode since 2024.",
+     "conflict_id": "11639",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 178,
+     "location": "Afghanistan, Pakistan",
+     "start": "2005"
+    },
+    {
+     "label": "Afghanistan: Islamic State",
+     "text": "Government of Afghanistan vs IS. Intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 56 battle deaths. First recorded 2015.",
+     "conflict_id": "13637",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 56,
+     "location": "Afghanistan",
+     "start": "2015"
+    },
+    {
+     "label": "Afghanistan: Government",
+     "text": "Government of Afghanistan vs NRF. Intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 25 battle deaths. First recorded 1975; current episode since 1978.",
+     "conflict_id": "333",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 25,
+     "location": "Afghanistan",
+     "start": "1975"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "afghanistan",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

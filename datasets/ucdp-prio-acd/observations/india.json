@@ -1,0 +1,79 @@
+[
+ {
+  "entity_id": "india",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 4,
+  "value": {
+   "items": [
+    {
+     "label": "India: Government",
+     "text": "Government of India vs CPI-Maoist. Intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 417 battle deaths. First recorded 1948; current episode since 1996.",
+     "conflict_id": "227",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 417,
+     "location": "India",
+     "start": "1948"
+    },
+    {
+     "label": "India: Kashmir",
+     "text": "Government of India vs Kashmir insurgents. Intrastate conflict over territory (Kashmir). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 93 battle deaths. First recorded 1984; current episode since 1990.",
+     "conflict_id": "364",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 93,
+     "location": "India",
+     "start": "1984"
+    },
+    {
+     "label": "India vs Pakistan",
+     "text": "Government of India vs Government of Pakistan. Interstate conflict over territory (Kashmir). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 67 battle deaths. First recorded 1948; current episode since 2025.",
+     "conflict_id": "218",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 67,
+     "location": "India, Pakistan",
+     "start": "1948"
+    },
+    {
+     "label": "India: Western South East Asia",
+     "text": "Government of India vs UNLFW. Intrastate conflict over territory (Western South East Asia). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 27 battle deaths. First recorded 2015; current episode since 2025.",
+     "conflict_id": "13653",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 27,
+     "location": "India",
+     "start": "2015"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "india",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

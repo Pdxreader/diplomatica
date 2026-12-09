@@ -1,0 +1,34 @@
+[
+ {
+  "entity_id": "germany",
+  "field_key": "conflict.battle_deaths",
+  "value": 3,
+  "value_num": 3,
+  "unit": "deaths",
+  "period": "1989",
+  "as_of": "1989-12-31",
+  "source_id": "ucdp-orgvio-cy",
+  "license_id": "cc-by-4.0",
+  "method": "estimate",
+  "retrieved_at": "2026-12-09",
+  "note": null,
+  "release": "UCDP Country-Year Dataset on Organized Violence within Country Borders, version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#organizedviolencecy"
+ },
+ {
+  "entity_id": "germany",
+  "field_key": "conflict.deaths_total",
+  "value": 3,
+  "value_num": 3,
+  "unit": "deaths",
+  "period": "1989",
+  "as_of": "1989-12-31",
+  "source_id": "ucdp-orgvio-cy",
+  "license_id": "cc-by-4.0",
+  "method": "estimate",
+  "retrieved_at": "2026-12-09",
+  "note": null,
+  "release": "UCDP Country-Year Dataset on Organized Violence within Country Borders, version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#organizedviolencecy"
+ }
+]

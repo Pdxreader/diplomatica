@@ -1,0 +1,41 @@
+[
+  {
+    "key": "conflict.status",
+    "aliases": [],
+    "category": "conflict",
+    "label": "Armed conflict status",
+    "description": "Whether a state-based armed conflict (one where at least one side is a government) caused 25 or more battle deaths on the country's territory in the latest year UCDP covers, and whether any reached 1,000 (a war).",
+    "unit": "intensity (0-2)",
+    "value_type": "text",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse"
+  },
+  {
+    "key": "conflict.active_conflicts",
+    "aliases": [],
+    "category": "conflict",
+    "label": "Active armed conflicts",
+    "description": "State-based armed conflicts fought on the country's territory in the latest year UCDP covers, with the sides, what they fight over, and battle deaths.",
+    "unit": "conflicts",
+    "value_type": "list",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "worse"
+  },
+  {
+    "key": "conflict.foreign_conflicts",
+    "aliases": [],
+    "category": "conflict",
+    "label": "Armed conflicts abroad",
+    "description": "State-based armed conflicts outside the country in which its government fought as a party or sent troops to support one side, in the latest year UCDP covers.",
+    "unit": "conflicts",
+    "value_type": "list",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  }
+]

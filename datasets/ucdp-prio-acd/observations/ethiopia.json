@@ -1,0 +1,89 @@
+[
+ {
+  "entity_id": "ethiopia",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 2,
+  "value": {
+   "items": [
+    {
+     "label": "Ethiopia: Amhara",
+     "text": "Government of Ethiopia vs Fano. Intrastate conflict over government and territory (Amhara). In 2025: war (1,000 or more battle deaths in the year), about 3,835 battle deaths. First recorded 2023.",
+     "conflict_id": "16069",
+     "intensity": 2,
+     "type": "intrastate",
+     "deaths": 3835,
+     "location": "Ethiopia",
+     "start": "2023"
+    },
+    {
+     "label": "Ethiopia: Oromiya",
+     "text": "Government of Ethiopia vs OLA. Internationalized intrastate conflict over territory (Oromiya). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 477 battle deaths. First recorded 1974; current episode since 2019. Supported with troops by: Government of Kenya.",
+     "conflict_id": "413",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 477,
+     "location": "Ethiopia",
+     "start": "1974"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "ethiopia",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Somalia: Government",
+     "text": "Sent troops in support of one side. Government of Somalia vs Al-Shabaab. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 2,989 battle deaths. First recorded 1982; current episode since 2006. Supported with troops by: Government of Djibouti, Government of Egypt, Government of Ethiopia, Government of Ghana, Government of Kenya, Government of Nigeria, Government of Sierra Leone, Government of Uganda, Government of United States of America, Government of Zambia.",
+     "conflict_id": "337",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 2989,
+     "location": "Somalia",
+     "start": "1982",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "ethiopia",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 2,
+  "value": {
+   "text": "War: at least one state-based armed conflict on its territory with 1,000 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

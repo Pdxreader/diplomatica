@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "north-korea",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Russia (Soviet Union) vs Ukraine",
+     "text": "Sent troops in support of one side. Government of Russia (Soviet Union) vs Government of Ukraine. Interstate conflict over government and territory (Crimea). In 2025: war (1,000 or more battle deaths in the year), about 94,741 battle deaths. First recorded 2014; current episode since 2022. Supported with troops by: Government of North Korea.",
+     "conflict_id": "13243",
+     "intensity": 2,
+     "type": "interstate",
+     "deaths": 94741,
+     "location": "Russia (Soviet Union), Ukraine",
+     "start": "2014",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "north-korea",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]
