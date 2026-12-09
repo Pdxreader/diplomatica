@@ -12,6 +12,7 @@ User-agent: Bingbot
 User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: DuckDuckBot
+User-agent: Bravebot
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -21,6 +22,11 @@ User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: meta-webindexer
+User-agent: xAI-SearchBot
+User-agent: xAI-Bot
+User-agent: GrokBot
 User-agent: CCBot
 User-agent: MistralAI-User
 User-agent: Amazonbot

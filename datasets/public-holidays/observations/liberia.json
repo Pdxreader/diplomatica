@@ -1,0 +1,114 @@
+[
+ {
+  "entity_id": "liberia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "liberia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 11,
+  "value_num": 11,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "liberia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "11 February (Thursday): Armed Forces Day",
+    "10 March (Wednesday): Decoration Day",
+    "15 March (Monday): J. J. Roberts Memorial Birthday",
+    "9 April (Friday): Fasting and Prayer Day",
+    "14 May (Friday): National Unification and Integration Day",
+    "26 July (Monday): Independence Day",
+    "24 August (Tuesday): National Flag Day",
+    "4 November (Thursday): Thanksgiving Day",
+    "29 November (Monday): Tubman Administration Goodwill Day",
+    "25 December (Saturday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "liberia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "11 February (Wednesday): Armed Forces Day",
+    "11 March (Wednesday): Decoration Day",
+    "15 March (Sunday): J. J. Roberts Memorial Birthday",
+    "10 April (Friday): Fasting and Prayer Day",
+    "14 May (Thursday): National Unification and Integration Day",
+    "26 July (Sunday): Independence Day",
+    "24 August (Monday): National Flag Day",
+    "5 November (Thursday): Thanksgiving Day",
+    "29 November (Sunday): Tubman Administration Goodwill Day",
+    "25 December (Friday): Christmas Day"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "liberia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

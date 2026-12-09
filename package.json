@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "The Diplomatica Factbook: clear, cited country facts for people and AI agents.",
+  "license": "MIT",
   "scripts": {
     "fetch:factbook": "sh scripts/fetch-factbook.sh",
     "import:factbook": "node scripts/import-factbook.mjs",
@@ -22,7 +23,10 @@
     "refresh:wpp": "node scripts/refresh/un-wpp.mjs",
     "refresh:unhcr": "node scripts/refresh/unhcr.mjs",
     "refresh:ember": "node scripts/refresh/ember.mjs",
-    "export:snapshot": "node scripts/export-snapshot.mjs"
+    "export:snapshot": "node scripts/export-snapshot.mjs",
+    "refresh:time": "node scripts/refresh/time-holidays.mjs",
+    "refresh:travel": "node scripts/refresh/travel-advisories.mjs",
+    "refresh:ilo": "node scripts/refresh/ilostat.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

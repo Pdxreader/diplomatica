@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "antarctica",
+  "period": "2025-09-22",
+  "as_of": "2025-09-22",
+  "source_id": "us-state-travel",
+  "license_id": "public-domain-us-gov",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "release": "Antarctica travel advisory, issued or updated 22 September 2025",
+  "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ata.html",
+  "field_key": "travel.us_advisory_level",
+  "value": {
+   "text": "Level 2: Exercise increased caution (due to environmental hazards posed by extreme and unpredictable weather and limited emergency services)"
+  },
+  "value_num": 2,
+  "unit": "level (1-4)",
+  "note": "US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole."
+ }
+]

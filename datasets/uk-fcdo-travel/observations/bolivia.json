@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "bolivia",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-12-02",
+  "as_of": "2026-12-02",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all but essential travel to parts of the country."
+  },
+  "value_num": 2,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (2 December 2026): Addition of information about an ongoing public transport strike ('Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Bolivia travel advice, updated 2 December 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/bolivia"
+ }
+]

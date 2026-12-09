@@ -1,0 +1,118 @@
+[
+ {
+  "entity_id": "armenia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "armenia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holiday_count",
+  "value": 13,
+  "value_num": 13,
+  "unit": "days",
+  "note": "Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted."
+ },
+ {
+  "entity_id": "armenia",
+  "period": "2027",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Friday): New Year's Day",
+    "2 January (Saturday): New Year's Day",
+    "6 January (Wednesday): Christmas and Epiphany",
+    "27 January (Wednesday): Day of Remembrance for the Fallen Defenders of the Fatherland",
+    "28 January (Thursday): Army Day",
+    "8 March (Monday): Women's Day",
+    "24 April (Saturday): Day of Remembrance of the Victims of Armenian Genocide",
+    "1 May (Saturday): Labor Day",
+    "9 May (Sunday): Victory and Peace Day",
+    "28 May (Friday): Republic Day",
+    "5 July (Monday): Constitution Day",
+    "21 September (Tuesday): Independence Day",
+    "31 December (Friday): New Year's Eve"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "armenia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.public_holidays",
+  "value": {
+   "list": [
+    "1 January (Thursday): New Year's Day",
+    "2 January (Friday): New Year's Day",
+    "6 January (Tuesday): Christmas and Epiphany",
+    "27 January (Tuesday): Day of Remembrance for the Fallen Defenders of the Fatherland",
+    "28 January (Wednesday): Army Day",
+    "8 March (Sunday): Women's Day",
+    "24 April (Friday): Day of Remembrance of the Victims of Armenian Genocide",
+    "1 May (Friday): Labor Day",
+    "9 May (Saturday): Victory and Peace Day",
+    "28 May (Thursday): Republic Day",
+    "5 July (Sunday): Constitution Day",
+    "21 September (Monday): Independence Day",
+    "31 December (Thursday): New Year's Eve"
+   ],
+   "ordered": true
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "National public holidays only; regional holidays are not included."
+ },
+ {
+  "entity_id": "armenia",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.weekend_days",
+  "value": {
+   "text": "Saturday and Sunday"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ }
+]

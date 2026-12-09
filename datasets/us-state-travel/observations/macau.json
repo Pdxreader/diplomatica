@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "macau",
+  "period": "2026-09-03",
+  "as_of": "2026-09-03",
+  "source_id": "us-state-travel",
+  "license_id": "public-domain-us-gov",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "release": "Macau travel advisory, issued or updated 3 September 2026",
+  "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mac.html",
+  "field_key": "travel.us_advisory_level",
+  "value": {
+   "text": "Level 3: Reconsider travel (due to a limited ability to provide emergency consular services and a rbitrary enforcement of local law s)"
+  },
+  "value_num": 3,
+  "unit": "level (1-4)",
+  "note": "US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole."
+ }
+]

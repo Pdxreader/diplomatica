@@ -1,0 +1,107 @@
+[
+ {
+  "entity_id": "brazil",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.capital_time_zone",
+  "value": {
+   "text": "America/Sao_Paulo"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA time zone name for the capital (or the main populated area), for software and calendars."
+ },
+ {
+  "entity_id": "brazil",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.daylight_saving",
+  "value": {
+   "text": "No. Clocks stay on standard time all year."
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ },
+ {
+  "entity_id": "brazil",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zone_count",
+  "value": 4,
+  "value_num": 4,
+  "unit": "time zones",
+  "note": "Distinct standard UTC offsets in use across the IANA zones for this country code. Overseas territories with their own country code are counted on their own pages."
+ },
+ {
+  "entity_id": "brazil",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.time_zones",
+  "value": {
+   "list": [
+    "America/Sao Paulo (Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)): UTC−03:00",
+    "America/Noronha (Atlantic islands): UTC−02:00",
+    "America/Belem (Para (east), Amapa): UTC−03:00",
+    "America/Fortaleza (Brazil (northeast: MA, PI, CE, RN, PB)): UTC−03:00",
+    "America/Recife (Pernambuco): UTC−03:00",
+    "America/Araguaina (Tocantins): UTC−03:00",
+    "America/Maceio (Alagoas, Sergipe): UTC−03:00",
+    "America/Bahia (Bahia): UTC−03:00",
+    "America/Campo Grande (Mato Grosso do Sul): UTC−04:00",
+    "America/Cuiaba (Mato Grosso): UTC−04:00",
+    "America/Santarem (Para (west)): UTC−03:00",
+    "America/Porto Velho (Rondonia): UTC−04:00",
+    "America/Boa Vista (Roraima): UTC−04:00",
+    "America/Manaus (Amazonas (east)): UTC−04:00",
+    "America/Eirunepe (Amazonas (west)): UTC−05:00",
+    "America/Rio Branco (Acre): UTC−05:00"
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "IANA tz zones for this ISO country code, capital first. Standard time, with summer time where clocks change."
+ },
+ {
+  "entity_id": "brazil",
+  "period": "2026",
+  "as_of": "2026-12-08",
+  "source_id": "iana-tz",
+  "license_id": "public-domain-iana-tz",
+  "method": "derived",
+  "retrieved_at": "2026-12-08",
+  "release": "IANA tz database 2026f",
+  "url": "https://www.iana.org/time-zones",
+  "field_key": "travel.utc_offset",
+  "value": {
+   "text": "UTC−05:00 to UTC−02:00"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": "Standard time across 4 time zones."
+ }
+]

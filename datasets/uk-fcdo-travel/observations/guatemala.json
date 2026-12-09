@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "guatemala",
+  "field_key": "travel.uk_fcdo_advice",
+  "period": "2026-12-06",
+  "as_of": "2026-12-06",
+  "source_id": "uk-fcdo-travel",
+  "license_id": "ogl-uk-3.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-08",
+  "value": {
+   "text": "The FCDO advises against all but essential travel to parts of the country."
+  },
+  "value_num": 2,
+  "unit": "warning level (0-4)",
+  "note": "Latest FCDO update (6 December 2026): Armed attacks in Guatemala City; risk of further attacks in popular tourist areas (Warnings and insurance)",
+  "release": "FCDO travel advice: Guatemala travel advice, updated 6 December 2026",
+  "url": "https://www.gov.uk/foreign-travel-advice/guatemala"
+ }
+]
