@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "canada",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "United Kingdom, Government of United States of America vs Yemen",
+     "text": "Sent troops in support of one side. Government of United Kingdom, Government of United States of America vs Government of Yemen (North Yemen). Interstate conflict over territory (Red Sea, Bab al Mandab and Gulf of Aden). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 781 battle deaths. First recorded 2023; current episode since 2024. Supported with troops by: Government of Australia, Government of Bahrain, Government of Canada, Government of Netherlands, Government of New Zealand, Government of Norway, Government of Singapore, Government of Sri Lanka.",
+     "conflict_id": "16099",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 781,
+     "location": "United Kingdom, United States of America, Yemen (North Yemen)",
+     "start": "2023",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "canada",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

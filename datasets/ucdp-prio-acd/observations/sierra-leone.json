@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "sierra-leone",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Somalia: Government",
+     "text": "Sent troops in support of one side. Government of Somalia vs Al-Shabaab. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 2,989 battle deaths. First recorded 1982; current episode since 2006. Supported with troops by: Government of Djibouti, Government of Egypt, Government of Ethiopia, Government of Ghana, Government of Kenya, Government of Nigeria, Government of Sierra Leone, Government of Uganda, Government of United States of America, Government of Zambia.",
+     "conflict_id": "337",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 2989,
+     "location": "Somalia",
+     "start": "1982",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "sierra-leone",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

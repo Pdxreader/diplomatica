@@ -1,0 +1,79 @@
+[
+ {
+  "entity_id": "togo",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Togo: Government",
+     "text": "Government of Togo vs JNIM. Intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 69 battle deaths. First recorded 1986; current episode since 2022.",
+     "conflict_id": "358",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 69,
+     "location": "Togo",
+     "start": "1986"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "togo",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Central African Republic: Government",
+     "text": "Sent troops in support of one side. Government of Central African Republic vs CMSPR, CPC, CPC-F. Internationalized intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 197 battle deaths. First recorded 2001; current episode since 2017. Supported with troops by: Government of Bangladesh, Government of Bhutan, Government of Burkina Faso, Government of Burundi, Government of Cambodia (Kampuchea), Government of Cameroon, Government of China, Government of Congo, Government of Djibouti, Government of Egypt, Government of France, Government of Gambia, Government of Ghana, Government of Indonesia, Government of Ivory Coast, Government of Jordan, Government of Mali, Government of Mauritania, Government of Mongolia, Government of Morocco, Government of Nepal, Government of Niger, Government of Pakistan, Government of Peru, Government of Portugal, Government of Romania, Government of Russia (Soviet Union), Government of Rwanda, Government of Senegal, Government of Serbia (Yugoslavia), Government of Spain, Government of Sri Lanka, Government of Tanzania, Government of Togo, Government of Tunisia, Government of Turkey, Government of Vietnam (North Vietnam), Government of Zambia.",
+     "conflict_id": "416",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 197,
+     "location": "Central African Republic",
+     "start": "2001",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "togo",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

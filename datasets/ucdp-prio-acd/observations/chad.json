@@ -1,0 +1,61 @@
+[
+ {
+  "entity_id": "chad",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 2,
+  "value": {
+   "items": [
+    {
+     "label": "Nigeria: Government",
+     "text": "Sent troops in support of one side. Government of Nigeria vs JAS. Internationalized intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 195 battle deaths. First recorded 1966; current episode since 2011. Supported with troops by: Government of Chad, Government of Niger.",
+     "conflict_id": "297",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 195,
+     "location": "Nigeria",
+     "start": "1966",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Cameroon: Government",
+     "text": "Sent troops in support of one side. Government of Cameroon vs JAS. Internationalized intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 45 battle deaths. First recorded 1960; current episode since 2022. Supported with troops by: Government of Chad.",
+     "conflict_id": "353",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 45,
+     "location": "Cameroon",
+     "start": "1960",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "chad",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

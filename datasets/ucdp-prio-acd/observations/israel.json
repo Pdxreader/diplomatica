@@ -1,0 +1,89 @@
+[
+ {
+  "entity_id": "israel",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 5,
+  "value": {
+   "items": [
+    {
+     "label": "Israel: Palestine",
+     "text": "Government of Israel vs Hamas, Palestinian Mujahideen Movement, PIJ, PRC. Intrastate conflict over territory (Palestine). In 2025: war (1,000 or more battle deaths in the year), about 14,434 battle deaths. First recorded 1948; current episode since 2021.",
+     "conflict_id": "234",
+     "intensity": 2,
+     "type": "intrastate",
+     "deaths": 14434,
+     "location": "Israel",
+     "start": "1948"
+    },
+    {
+     "label": "Iran vs Israel",
+     "text": "Government of Iran vs Government of Israel. Interstate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 1,222 battle deaths. First recorded 2017; current episode since 2018. Supported with troops by: Government of United States of America.",
+     "conflict_id": "14609",
+     "intensity": 2,
+     "type": "interstate",
+     "deaths": 1222,
+     "location": "Iran, Israel",
+     "start": "2017"
+    },
+    {
+     "label": "Israel: Southern Lebanon",
+     "text": "Government of Israel vs Hezbollah. Intrastate conflict over territory (Southern Lebanon). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 337 battle deaths. First recorded 1986; current episode since 2023.",
+     "conflict_id": "426",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 337,
+     "location": "Israel",
+     "start": "1986"
+    },
+    {
+     "label": "Israel vs Yemen",
+     "text": "Government of Israel vs Government of Yemen (North Yemen). Interstate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 164 battle deaths. First recorded 2024; current episode since 2025.",
+     "conflict_id": "16470",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 164,
+     "location": "Israel, Yemen (North Yemen)",
+     "start": "2024"
+    },
+    {
+     "label": "Israel vs Syria",
+     "text": "Government of Israel vs Government of Syria. Interstate conflict over territory (Golan Heights). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 35 battle deaths. First recorded 1967; current episode since 2025.",
+     "conflict_id": "302",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 35,
+     "location": "Israel, Syria",
+     "start": "1967"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "israel",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 2,
+  "value": {
+   "text": "War: at least one state-based armed conflict on its territory with 1,000 or more battle deaths in 2025"
+  },
+  "note": "UCDP records fighting in the West Bank and Gaza under Israel, so conflicts there count here."
+ }
+]

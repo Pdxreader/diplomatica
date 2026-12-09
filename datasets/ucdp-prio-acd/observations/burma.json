@@ -1,0 +1,89 @@
+[
+ {
+  "entity_id": "burma",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 5,
+  "value": {
+   "items": [
+    {
+     "label": "Myanmar: Government",
+     "text": "Government of Myanmar (Burma) vs NUG, PSLF. Intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 1,353 battle deaths. First recorded 1948; current episode since 2021.",
+     "conflict_id": "222",
+     "intensity": 2,
+     "type": "intrastate",
+     "deaths": 1353,
+     "location": "Myanmar (Burma)",
+     "start": "1948"
+    },
+    {
+     "label": "Myanmar: Arakan",
+     "text": "Government of Myanmar (Burma) vs ULA. Intrastate conflict over territory (Arakan). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 286 battle deaths. First recorded 1948; current episode since 2022.",
+     "conflict_id": "223",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 286,
+     "location": "Myanmar (Burma)",
+     "start": "1948"
+    },
+    {
+     "label": "Myanmar: Kachin",
+     "text": "Government of Myanmar (Burma) vs KIO. Intrastate conflict over territory (Kachin). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 220 battle deaths. First recorded 1949; current episode since 2021.",
+     "conflict_id": "231",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 220,
+     "location": "Myanmar (Burma)",
+     "start": "1949"
+    },
+    {
+     "label": "Myanmar: Karen",
+     "text": "Government of Myanmar (Burma) vs KNU. Intrastate conflict over territory (Karen). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 151 battle deaths. First recorded 1948; current episode since 2021.",
+     "conflict_id": "221",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 151,
+     "location": "Myanmar (Burma)",
+     "start": "1948"
+    },
+    {
+     "label": "Myanmar: Karenni",
+     "text": "Government of Myanmar (Burma) vs KNPP. Intrastate conflict over territory (Karenni). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 73 battle deaths. First recorded 1957; current episode since 2021.",
+     "conflict_id": "253",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 73,
+     "location": "Myanmar (Burma)",
+     "start": "1957"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "burma",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 2,
+  "value": {
+   "text": "War: at least one state-based armed conflict on its territory with 1,000 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

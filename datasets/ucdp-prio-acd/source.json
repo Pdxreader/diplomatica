@@ -1,0 +1,13 @@
+{
+  "id": "ucdp-prio-acd",
+  "publisher": "Uppsala Conflict Data Program (UCDP), Uppsala University, and Peace Research Institute Oslo (PRIO)",
+  "short_name": "UCDP/PRIO",
+  "dataset": "UCDP/PRIO Armed Conflict Dataset and UCDP Battle-Related Deaths Dataset, version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "license_id": "cc-by-4.0",
+  "cadence": "new version each June; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-09",
+  "note": "65 state-based armed conflicts active in 2025. Citation: Gleditsch, Nils Petter, Peter Wallensteen, Mikael Eriksson, Margareta Sollenberg & Håvard Strand (2002). Armed Conflict 1946-2001: A New Dataset. Journal of Peace Research 39(5); and the UCDP/PRIO Armed Conflict Dataset and UCDP Battle-Related Deaths Dataset codebooks, version 26.1.",
+  "refresh": "npm run refresh:conflict"
+}

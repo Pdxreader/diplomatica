@@ -1,0 +1,160 @@
+---
+// Armed conflicts in the world: which countries are at war, every active state-based
+// conflict, deaths per country and the world trend since 1989. All from UCDP (CC BY 4.0):
+// conflict.status / active_conflicts (ucdp-prio-acd) and conflict.deaths_* (ucdp-orgvio-cy).
+import Base from '../layouts/Base.astro';
+import YearBars from '../components/YearBars.astro';
+import { getEntities, currentValue, history, flagEmoji, nameIn, getSources, SITE } from '../lib/data.js';
+import { worldMap } from '../lib/charts.js';
+import { breadcrumbs, dataset, BUILD_DATE } from '../lib/seo.js';
+
+const fmt = (n) => (n ?? 0).toLocaleString('en-US');
+const ents = getEntities().filter((e) => e.kind !== 'world');
+const status = ents.map((e) => ({ e, st: currentValue(e.id, 'conflict.status'), d: currentValue(e.id, 'conflict.deaths_total'), list: currentValue(e.id, 'conflict.active_conflicts') })).filter((r) => r.st || r.d);
+const year = status.map((r) => r.st?.period).filter(Boolean).sort().at(-1) ?? '';
+const deathYear = status.map((r) => r.d?.period).filter(Boolean).sort().at(-1) ?? '';
+
+// Each conflict once, with every country it is fought in.
+const conflicts = new Map();
+for (const r of status) {
+  for (const it of r.list?.value?.items ?? []) {
+    if (!conflicts.has(it.conflict_id)) conflicts.set(it.conflict_id, { ...it, where: [] });
+    conflicts.get(it.conflict_id).where.push(r.e);
+  }
+}
+const all = [...conflicts.values()].sort((a, b) => b.intensity - a.intensity || (b.deaths ?? 0) - (a.deaths ?? 0) || a.label.localeCompare(b.label));
+const wars = all.filter((c) => c.intensity === 2);
+const minor = all.filter((c) => c.intensity === 1);
+const atWar = status.filter((r) => r.st?.value_num === 2).sort((a, b) => (b.d?.value_num ?? 0) - (a.d?.value_num ?? 0));
+const inConflict = status.filter((r) => r.st?.value_num >= 1);
+const deadliest = status.filter((r) => r.d?.period === deathYear && r.d.value_num > 0).sort((a, b) => b.d.value_num - a.d.value_num);
+const worldTotal = history('world', 'conflict.deaths_total');
+const worldBattle = history('world', 'conflict.battle_deaths');
+const worldNow = worldTotal.at(-1);
+const peakWorld = worldTotal.reduce((a, b) => (b.value_num > a.value_num ? b : a), worldTotal[0] ?? { value_num: 0 });
+const ready = all.length > 0 && worldNow;
+
+const BINS = [[1e4, 4, '10,000 or more'], [1e3, 3, '1,000 to 9,999'], [100, 2, '100 to 999'], [1, 1, '1 to 99'], [0, 0, 'None recorded']];
+const binOf = (n) => BINS.find(([min]) => n >= min);
+const byId = new Map(status.map((r) => [r.e.id, r]));
+const src = getSources();
+const names = (list, max = 10) => list.length <= max ? list.map((r) => r.e?.name ?? r.name).join(', ') : `${list.slice(0, max).map((r) => r.e?.name ?? r.name).join(', ')} and ${list.length - max} more`;
+const and = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+
+const title = ready ? `Armed conflicts in the world (${year}): list, map and deaths` : 'Armed conflicts in the world';
+const description = ready ? `${all.length} state-based armed conflicts were active in ${year}, ${wars.length} of them wars. Map of deaths by country, the list of conflicts and the trend since 1989, from UCDP.` : 'Armed conflicts by country, from UCDP.';
+const qa = ready ? [
+  { id: 'how-many', q: `How many armed conflicts are there in the world?`, a: `UCDP counted ${all.length} state-based armed conflicts in ${year}: ${wars.length} wars (1,000 or more battle deaths in the year) and ${minor.length} minor armed conflicts (25 to 999). These are conflicts where at least one side is a government; fighting between non-state groups is counted separately.` },
+  { id: 'at-war', q: `Which countries are at war?`, a: atWar.length ? `In ${year}, ${atWar.length} ${atWar.length === 1 ? 'country' : 'countries'} had a war on ${atWar.length === 1 ? 'its' : 'their'} territory: ${names(atWar, 20)}.` : `No country had a war on its territory in ${year}.` },
+  { id: 'deadliest', q: `Which country had the most conflict deaths in ${deathYear}?`, a: deadliest.length >= 3 ? `${nameIn(deadliest[0].e).replace(/^./, (c) => c.toUpperCase())}, with ${fmt(deadliest[0].d.value_num)} deaths in organized violence, then ${nameIn(deadliest[1].e)} (${fmt(deadliest[1].d.value_num)}) and ${nameIn(deadliest[2].e)} (${fmt(deadliest[2].d.value_num)}).` : '' },
+  { id: 'trend', q: `How many people die in armed conflict each year?`, a: `UCDP recorded ${fmt(worldNow.value_num)} deaths in organized violence worldwide in ${worldNow.period}${worldBattle.at(-1) ? `, of which ${fmt(worldBattle.at(-1).value_num)} in state-based conflict` : ''}. The highest year since 1989 was ${peakWorld.period}, with ${fmt(peakWorld.value_num)}.` },
+].filter((x) => x.a) : [];
+
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/conflicts/#page`, url: `${SITE}/conflicts/`, name: title, description },
+  dataset({
+    path: '/conflicts/', name: 'Armed conflicts and conflict deaths by country', description,
+    keywords: ['armed conflict', 'wars by country', 'battle deaths', 'conflict deaths by country', 'UCDP'],
+    sourceIds: ['ucdp-prio-acd', 'ucdp-orgvio-cy'],
+    distribution: [['application/json', '/v1/fields/conflict.status.json'], ['application/json', '/v1/fields/conflict.deaths_total.json']],
+    spatial: { '@type': 'Place', name: 'World' }, temporal: deathYear ? `1989/${deathYear}` : undefined,
+    variables: [{ '@type': 'PropertyValue', name: 'Armed conflict status', propertyID: 'conflict.status' }, { '@type': 'PropertyValue', name: 'Deaths in organized violence', propertyID: 'conflict.deaths_total', unitText: 'deaths' }, { '@type': 'PropertyValue', name: 'Battle deaths in state-based conflict', propertyID: 'conflict.battle_deaths', unitText: 'deaths' }],
+  }),
+  breadcrumbs([['Rankings', '/rank/'], ['Armed conflicts', '/conflicts/']]),
+  ...(qa.length ? [{ '@type': 'FAQPage', '@id': `${SITE}/conflicts/#faq`, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/conflicts/#${x.id}` } })) }] : []),
+];
+const m = worldMap();
+const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
+---
+<Base title={title} description={description} jsonld={jsonld} nav="rank">
+  <nav class="breadcrumb"><a href="/rank/">Rankings</a> / Armed conflicts</nav>
+  <h1>Armed conflicts in the world{year && ` in ${year}`}</h1>
+  {!ready ? <p class="lede">Conflict data has not been loaded yet.</p> : <>
+  <p class="lede">{all.length} state-based armed conflicts were active in {year}, {wars.length} of them wars. They were fought in {inConflict.length} countries. Worldwide, {fmt(worldNow.value_num)} people were killed in organized violence in {worldNow.period}. Every figure is from the Uppsala Conflict Data Program (UCDP).</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <figure class="rank-map" aria-label={`World map of deaths in organized violence, ${deathYear}`}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by deaths in organized violence in ${deathYear}`}>
+      {Object.entries(m.paths).map(([id, d]) => {
+        const r = byId.get(id);
+        const n = r?.d?.period === deathYear ? r.d.value_num : null;
+        return <path d={d} class={n == null ? 'q-none' : `q${binOf(n)[1]}`}><title>{r ? `${r.e.name}: ${n == null ? 'no data' : `${fmt(n)} deaths`}${r.st?.value_num === 2 ? ' (war)' : r.st?.value_num === 1 ? ' (minor armed conflict)' : ''}` : 'No data'}</title></path>;
+      })}
+    </svg>
+    <figcaption class="rm-legend">
+      <span><strong>Deaths in organized violence, {deathYear}:</strong></span>
+      {[...BINS].reverse().map(([, c, label]) => <span><i class={`q${c}`}></i>{label}</span>)}
+      <span><i class="q-none"></i>No data</span>
+    </figcaption>
+  </figure>
+
+  <section class="section" id="list" aria-labelledby="h-list">
+    <h2 id="h-list">Active armed conflicts in {year} ({all.length})</h2>
+    <p class="muted">State-based conflicts (at least one side is a government) with 25 or more battle deaths in {year}, most intense first. Battle deaths are UCDP's best estimate for the year.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Conflict</th><th>Where</th><th>Intensity</th><th class="num">Battle deaths</th><th class="num">Since</th></tr></thead>
+        <tbody>
+          {all.map((c) => (
+            <tr>
+              <td><strong>{c.label}</strong><br /><span class="small muted">{c.text.split('. ')[0]}.</span></td>
+              <td>{c.where.map((e, i) => <>{i ? ', ' : ''}<a href={`/country/${e.id}/#conflict.active_conflicts`}>{e.name}</a></>)}</td>
+              <td>{c.intensity === 2 ? <span class="risk-chip risk-high">War</span> : <span class="risk-chip risk-elevated">Minor</span>}</td>
+              <td class="num">{c.deaths != null ? fmt(c.deaths) : '-'}</td>
+              <td class="num muted">{c.start ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="trend" aria-labelledby="h-trend">
+    <h2 id="h-trend">Deaths in organized violence worldwide, 1989 to {worldNow.period}</h2>
+    <YearBars rows={worldTotal} label="Deaths in organized violence worldwide" unit="deaths" />
+    {worldBattle.length > 5 && <YearBars rows={worldBattle} label="Battle deaths in state-based conflict worldwide" unit="deaths" />}
+    <p class="small muted">Sum of UCDP's best estimates for every country. Organized violence covers state-based conflict, fighting between non-state groups, and one-sided violence against civilians.{peakWorld.period === '1994' && ' The 1994 peak is the genocide in Rwanda.'}</p>
+  </section>
+
+  <section class="section" id="countries" aria-labelledby="h-countries">
+    <h2 id="h-countries">Deaths by country, {deathYear}</h2>
+    <p class="muted">Countries with at least one death in organized violence in {deathYear}. <a href="/rank/conflict.deaths_total/">Full ranking</a> · <a href="/rank/conflict.battle_deaths/">Battle deaths ranking</a></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th class="num">All organized violence</th><th class="num">State-based (battle)</th><th>Armed conflict</th></tr></thead>
+        <tbody>
+          {deadliest.map((r) => {
+            const b = currentValue(r.e.id, 'conflict.battle_deaths');
+            return (
+              <tr>
+                <td><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)}</span> <a href={`/country/${r.e.id}/#conflict.deaths_total`}>{r.e.name}</a></td>
+                <td class="num">{fmt(r.d.value_num)}</td>
+                <td class="num">{b?.period === deathYear ? fmt(b.value_num) : '-'}</td>
+                <td>{r.st?.value_num === 2 ? 'War' : r.st?.value_num === 1 ? 'Minor' : ''}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="muted small" id="method">How this is made: conflicts and their intensity come from the {acd?.dataset} (UCDP and PRIO), and deaths per country from the {cy?.dataset}, both published by the Uppsala Conflict Data Program under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. UCDP counts deaths where they happened, by country borders, and only in conflicts that reach 25 deaths in a year; a war is a conflict with 1,000 or more battle deaths in the year. UCDP records the West Bank and Gaza under Israel, and lists a conflict once even when it is fought in several countries. Diplomatica changes nothing but the layout; each country page cites the release. Data: <a href={acd?.url}>UCDP downloads</a> · <a href="/v1/fields/conflict.status.json">JSON</a> · <a href="/risk/">Country risk snapshot</a></p>
+  </>}
+</Base>
+
+<style>
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .rank-map path:hover { stroke: var(--ink); stroke-width: 1.2; }
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); } .q2 { fill: var(--q2); background: var(--q2); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>

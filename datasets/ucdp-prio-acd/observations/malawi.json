@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "malawi",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "DR Congo: Government",
+     "text": "Sent troops in support of one side. Government of DR Congo (Zaire) vs AFC, CRP. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 4,428 battle deaths. First recorded 1964; current episode since 2016. Supported with troops by:  Government of Burundi, Government of Indonesia, Government of Kenya, Government of Malawi, Government of Nepal, Government of South Africa, Government of Tanzania;  Government of Rwanda.",
+     "conflict_id": "283",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 4428,
+     "location": "DR Congo (Zaire)",
+     "start": "1964",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "malawi",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

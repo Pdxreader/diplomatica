@@ -1,0 +1,36 @@
+{
+  "about": "Licence of each WGI series as read from the World Bank metadata API on the last refresh.",
+  "checked": "2026-12-09",
+  "series": {
+    "GOV_WGI_VA.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    },
+    "GOV_WGI_PV.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    },
+    "GOV_WGI_GE.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    },
+    "GOV_WGI_RQ.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    },
+    "GOV_WGI_RL.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    },
+    "GOV_WGI_CC.SC": {
+      "license_type": "CC BY-4.0",
+      "license_id": "cc-by-4.0",
+      "api_source": 3
+    }
+  }
+}

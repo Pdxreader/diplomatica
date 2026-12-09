@@ -38,6 +38,7 @@ export function GET() {
       '/v1/fields/{key}.json': { get: { operationId: 'getField', summary: 'One field for every country', parameters: [keyParam], responses: ok('Field values', { type: 'object', properties: { field: { type: 'object' }, data: { type: 'array', items: { $ref: '#/components/schemas/Fact' } } } }) } },
       '/v1/fields/{key}/ranking.json': { get: { operationId: 'rankCountries', summary: 'Sovereign states ranked by a numeric field, highest first', parameters: [keyParam], responses: ok('Ranking', { type: 'object', properties: { field: { type: 'object' }, count: { type: 'integer' }, data: { type: 'array', items: { allOf: [{ $ref: '#/components/schemas/Fact' }, { type: 'object', properties: { rank: { type: 'integer' } } }] } } } }) } },
       '/v1/sources.json': { get: { operationId: 'listSources', summary: 'Every source with publisher, dataset, URL and license', responses: ok('Sources', { type: 'object' }) } },
+      '/v1/risk.json': { get: { operationId: 'riskSnapshot', summary: 'Country risk snapshot: conflict, political stability, rule of law, corruption and US/UK travel advisories, each banded by a published rule with its sources', responses: ok('Risk snapshot', { type: 'object' }) } },
       '/v1/licenses.json': { get: { operationId: 'listLicenses', summary: 'Licenses and whether commercial reuse is allowed', responses: ok('Licenses', { type: 'object' }) } },
     },
     components: { schemas: { Fact: fact } },
