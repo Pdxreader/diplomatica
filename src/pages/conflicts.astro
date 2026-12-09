@@ -4,6 +4,7 @@
 // conflict.status / active_conflicts (ucdp-prio-acd) and conflict.deaths_* (ucdp-orgvio-cy).
 import Base from '../layouts/Base.astro';
 import YearBars from '../components/YearBars.astro';
+import WarEstimates from '../components/WarEstimates.astro';
 import { getEntities, currentValue, history, flagEmoji, nameIn, getSources, SITE } from '../lib/data.js';
 import { worldMap } from '../lib/charts.js';
 import { breadcrumbs, dataset, BUILD_DATE } from '../lib/seo.js';
@@ -102,7 +103,7 @@ const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
         <tbody>
           {all.map((c) => (
             <tr>
-              <td><strong>{c.label}</strong><br /><span class="small muted">{c.text.split('. ')[0]}.</span></td>
+              <td><strong>{c.label}</strong><br /><span class="small muted">{c.text.split('. ')[0]}.</span>{c.label === 'Russia vs Ukraine' && currentValue('russia', 'conflict.military_death_estimates') && <><br /><a class="small" href="#russia-ukraine-estimates">Estimates of total deaths since 2022</a></>}</td>
               <td>{c.where.map((e, i) => <>{i ? ', ' : ''}<a href={`/country/${e.id}/#conflict.active_conflicts`}>{e.name}</a></>)}</td>
               <td>{c.intensity === 2 ? <span class="risk-chip risk-high">War</span> : <span class="risk-chip risk-elevated">Minor</span>}</td>
               <td class="num">{c.deaths != null ? fmt(c.deaths) : '-'}</td>
@@ -113,6 +114,14 @@ const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
       </table>
     </div>
   </section>
+
+  {currentValue('russia', 'conflict.military_death_estimates') && (
+    <section class="section" id="russia-ukraine-estimates" aria-labelledby="h-ru-ua">
+      <h2 id="h-ru-ua">Russia and Ukraine: estimates of military deaths</h2>
+      <p class="muted">UCDP counted about {fmt(all.find((c) => /^Russia vs Ukraine$/.test(c.label))?.deaths ?? 0)} battle deaths in this war in {year}, counting only deaths it could verify, for both sides together. Intelligence services, researchers and journalists estimate far higher totals since the full-scale invasion in February 2022:</p>
+      <WarEstimates />
+    </section>
+  )}
 
   <section class="section" id="trend" aria-labelledby="h-trend">
     <h2 id="h-trend">Deaths in organized violence worldwide, 1989 to {worldNow.period}</h2>
