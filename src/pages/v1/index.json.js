@@ -17,6 +17,7 @@ export function GET() {
       ranking: `${SITE}/v1/fields/{key}/ranking.json`,
       sources: `${SITE}/v1/sources.json`,
       licenses: `${SITE}/v1/licenses.json`,
+      risk: `${SITE}/v1/risk.json`,
     },
   }));
 }

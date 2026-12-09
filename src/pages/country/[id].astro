@@ -9,6 +9,8 @@
 // and every value carries its period and a numbered link to its source.
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
+import YearBars from '../../components/YearBars.astro';
+import { riskSnapshot } from '../../lib/risk.js';
 import {
   getEntities, getEntity, publicFields, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references, history,
@@ -25,6 +27,13 @@ export function getStaticPaths() {
 const FACTBOOK = 'cia-factbook-final';
 // Fields that show every year they have, as a small trend line under the value.
 const TREND_FIELDS = new Set(['military.expenditure_pct_gdp']);
+// Fields with a long yearly series, drawn as a bar chart under the value.
+const BAR_FIELDS = new Set(['conflict.deaths_total', 'conflict.battle_deaths']);
+const barsOf = (key) => {
+  if (!BAR_FIELDS.has(key)) return null;
+  const h = history(Astro.params.id, key);
+  return h.length > 5 && h.some((r) => r.value_num > 0) ? h : null;
+};
 const trendOf = (key) => {
   if (!TREND_FIELDS.has(key)) return null;
   const h = history(Astro.params.id, key);
@@ -104,6 +113,7 @@ const { refs, of: refOf } = references(shown);
 const whereRows = [['Location', 'geography.location'], ['Size', 'geography.area_comparative'], ['Coastline', 'geography.coastline']]
   .map(([label, key]) => ({ label, obs: values.get(key) }))
   .filter((r) => r.obs && firstText(r.obs.value) && refOf(r.obs));
+const risk = riskSnapshot(e.id);
 const shortSource = (obs) => (obs.source_id === FACTBOOK ? 'CIA World Factbook' : sources.get(obs.source_id)?.short_name ?? sources.get(obs.source_id)?.publisher ?? obs.source_id);
 
 const facts = KEY_FACTS.map((k) => {
@@ -364,6 +374,26 @@ const jsonld = {
     </section>
   )}
 
+  {risk && (
+    <section class="risk" aria-labelledby="risk">
+      <div class="section-head">
+        <h2 id="risk">Risk snapshot for {the}</h2>
+        <p class="src">Six published indicators, each banded by a fixed rule. <a href="/risk/#method">How the bands work</a> · <a href="/risk/">All countries</a></p>
+      </div>
+      <p class="direct">{risk.raised === 0 ? `None of the ${risk.dims.length} indicators is elevated or high for ${the}.` : `${risk.raised} of ${risk.dims.length} indicators ${risk.raised === 1 ? 'is' : 'are'} elevated or high for ${the}${risk.high ? `, ${risk.high} of them high` : ''}: ${risk.dims.filter((d) => d.band.id === 'high' || d.band.id === 'elevated').map((d) => /^(US|UK) /.test(d.title) ? d.title : d.title.toLowerCase()).join(', ')}.`}</p>
+      <div class="risk-grid">
+        {risk.dims.map((d) => (
+          <div class="risk-tile">
+            <h3><a href={`#${d.key}`}>{d.title}</a> <span class={`risk-chip risk-${d.band.id}`}>{d.band.label}</span></h3>
+            <p class="rv">{d.value}</p>
+            <p class="why">{d.why} {d.obs.map((o) => refOf(o)).filter(Boolean).map((r) => <a class="ref" href={`#ref-${r.n}`} aria-label={`Reference ${r.n}`}>[{r.n}]</a>)}</p>
+            <p class="why">{d.obs[d.obs.length - 1]?.period && showPeriod(d.obs[d.obs.length - 1].period)} · {shortSource(d.obs[d.obs.length - 1])}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {answerGroups.length > 0 && (
     <section class="answers" aria-labelledby="questions">
       <div class="section-head">
@@ -449,6 +479,7 @@ const jsonld = {
     <nav class="toc" aria-label="On this page">
       <div class="eyebrow">On this page</div>
       <ol>
+        {risk && <li><a href="#risk">Risk snapshot</a></li>}
         {answerGroups.length > 0 && <li><a href="#questions">Questions</a></li>}
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
         {rankRows.length > 0 && <li><a href="#rankings">Rankings</a></li>}
@@ -462,7 +493,7 @@ const jsonld = {
     <article>
       {groups.map((g) => (
         <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
-          <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : `${g.title} of ${the}`}</h2>
+          <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : g.id === 'conflict' ? `${g.title} in ${the}` : `${g.title} of ${the}`}</h2>
           <dl class="fields">
             {g.rows.map(({ obs, f }) => {
               const blocks = typeof obs.value === 'object' && obs.value !== null ? valueBlocks(keyFor(obs), obs.value) : [{ type: 'p', html: formatNum(obs, f) || String(obs.value ?? '') }];
@@ -476,6 +507,8 @@ const jsonld = {
                   </dt>
                   <dd>
                     <Blocks blocks={blocks} />
+                    {(() => { const b = barsOf(f.key); return b && <YearBars rows={b} label={`${f.label} in ${the}`} unit="deaths" />; })()}
+                    {f.key === 'conflict.active_conflicts' && <p class="small"><a href="/conflicts/">All armed conflicts in the world</a></p>}
                     {(() => { const t = trendOf(f.key); return t && (
                       <p class="trend small">
                         <svg viewBox="0 0 100 24" width="90" height="22" aria-hidden="true" preserveAspectRatio="none"><polyline points={t.pts} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" /></svg>

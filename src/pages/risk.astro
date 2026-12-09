@@ -1,0 +1,74 @@
+---
+// Country risk snapshot for every sovereign country: six published indicators, each
+// banded by a fixed rule (src/lib/risk.js). No composite score; every band links to
+// the country page, where the value carries its source, licence and period.
+import Base from '../layouts/Base.astro';
+import { flagEmoji, getSources, SITE } from '../lib/data.js';
+import { riskTable, DIMENSIONS, BANDS } from '../lib/risk.js';
+import { breadcrumbs, dataset } from '../lib/seo.js';
+
+const rows = riskTable();
+const count = (dim, band) => rows.filter((r) => r.snap.dims.find((d) => d.id === dim)?.band.id === band).length;
+const sources = getSources();
+const title = 'Country risk snapshot: conflict, stability and travel advice';
+const description = `Risk snapshot for ${rows.length} countries: armed conflict, political stability, rule of law, corruption and US and UK travel advice, banded by published rules.`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/risk/#page`, url: `${SITE}/risk/`, name: title, description },
+  dataset({
+    path: '/risk/', name: 'Country risk snapshot', description,
+    keywords: ['country risk', 'political risk by country', 'political stability index', 'travel advisories', 'armed conflict'],
+    sourceIds: ['ucdp-prio-acd', 'ucdp-orgvio-cy', 'wb-wgi', 'us-state-travel', 'uk-fcdo-travel'],
+    spatial: { '@type': 'Place', name: 'World' },
+    variables: DIMENSIONS.map((d) => ({ '@type': 'PropertyValue', name: d.title, propertyID: d.key ?? 'conflict.deaths_total' })),
+  }),
+  breadcrumbs([['Rankings', '/rank/'], ['Country risk snapshot', '/risk/']]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="rank">
+  <nav class="breadcrumb"><a href="/rank/">Rankings</a> / Country risk snapshot</nav>
+  <h1>Country risk snapshot</h1>
+  <p class="lede">Six published indicators for {rows.length} countries, each put in one of four bands by a fixed rule you can check below. There is no secret weighting and no single score: click a country to see each value with its source and year.</p>
+
+  <section class="section" id="table" aria-labelledby="h-table">
+    <h2 id="h-table" class="visually-hidden">All countries</h2>
+    <p class="small muted">Sorted by the number of high, then elevated, indicators. {BANDS.map((b) => <><span class={`risk-chip risk-${b.id}`}>{b.label}</span> </>)}</p>
+    <div class="table-wrap">
+      <table class="risk-table">
+        <thead><tr><th>Country</th>{DIMENSIONS.map((d) => <th>{d.title}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={`/country/${r.entity.id}/#risk`}>{r.entity.name}</a></td>
+              {DIMENSIONS.map((dim) => {
+                const d = r.snap.dims.find((x) => x.id === dim.id);
+                return <td>{d ? <span class={`risk-chip risk-${d.band.id}`} title={`${d.value}. ${d.why}`}>{d.band.label}</span> : <span class="muted small">no data</span>}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="h-method">
+    <h2 id="h-method">How the bands work</h2>
+    <dl class="fields">
+      {DIMENSIONS.map((d) => (
+        <div class="field">
+          <dt>{d.title} <span class="muted small">({d.source})</span></dt>
+          <dd>
+            <p>{d.rule}</p>
+            <p class="small muted">{BANDS.map((b) => `${b.label}: ${count(d.id, b.id)}`).join(' · ')}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="small muted">Sources: {['ucdp-prio-acd', 'ucdp-orgvio-cy', 'wb-wgi', 'us-state-travel', 'uk-fcdo-travel'].map((id) => sources.get(id)).filter(Boolean).map((s, i) => <>{i ? ' · ' : ''}<a href={s.url}>{s.publisher}, {s.dataset}</a></>)}. World Bank and UCDP data are CC BY 4.0, US advisories public domain, UK advice Open Government Licence v3.0. Quarter bands for the World Bank scores are recalculated from all countries each time the site is built. A snapshot describes the latest published figures, which lag events: UCDP covers whole calendar years, and the World Bank scores the year before release. It is not advice; for travel, read the full advisory.</p>
+    <p class="small"><a href="/conflicts/">Armed conflicts in the world</a> · <a href="/rank/governance.political_stability/">Political stability ranking</a> · <a href="/rank/travel.us_advisory_level/">US travel advisories</a></p>
+  </section>
+</Base>
+
+<style>
+  .risk-table td { white-space: nowrap; }
+  .risk-table th { font-size: .82rem; }
+</style>

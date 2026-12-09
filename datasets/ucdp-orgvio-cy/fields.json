@@ -1,0 +1,58 @@
+[
+  {
+    "key": "conflict.deaths_total",
+    "order": 4,
+    "aliases": [],
+    "category": "conflict",
+    "label": "Deaths in organized violence",
+    "description": "Everyone killed on the country's territory in the year in state-based armed conflict, fighting between non-state groups, and one-sided violence against civilians, as counted by UCDP (best estimate). Only events with a known perpetrator and at least 25 deaths in the year for that conflict, dyad or actor count.",
+    "unit": "deaths",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse"
+  },
+  {
+    "key": "conflict.battle_deaths",
+    "order": 5,
+    "aliases": [],
+    "category": "conflict",
+    "label": "Battle deaths in state-based conflict",
+    "description": "Deaths on the country's territory in fighting where at least one side is a government (combatants and civilians killed in the fighting), as counted by UCDP (best estimate).",
+    "unit": "deaths",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse"
+  },
+  {
+    "key": "conflict.non_state_deaths",
+    "order": 6,
+    "aliases": [],
+    "category": "conflict",
+    "label": "Deaths in non-state conflict",
+    "description": "Deaths on the country's territory in fighting between armed groups where neither side is a government (rebel groups, militias, organized criminal or communal groups), as counted by UCDP (best estimate).",
+    "unit": "deaths",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse"
+  },
+  {
+    "key": "conflict.one_sided_deaths",
+    "order": 7,
+    "aliases": [],
+    "category": "conflict",
+    "label": "Civilians killed in one-sided violence",
+    "description": "Civilians deliberately killed on the country's territory by a government or a formally organized armed group, as counted by UCDP (best estimate).",
+    "unit": "deaths",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "worse"
+  }
+]

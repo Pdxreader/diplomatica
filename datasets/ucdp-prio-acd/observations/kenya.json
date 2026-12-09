@@ -1,0 +1,123 @@
+[
+ {
+  "entity_id": "kenya",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Kenya: Northeastern Province and Coast",
+     "text": "Government of Kenya vs Al-Shabaab. Intrastate conflict over territory (Northeastern Province and Coast). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 44 battle deaths. First recorded 2015.",
+     "conflict_id": "13646",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 44,
+     "location": "Kenya",
+     "start": "2015"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "kenya",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 5,
+  "value": {
+   "items": [
+    {
+     "label": "DR Congo: Government",
+     "text": "Sent troops in support of one side. Government of DR Congo (Zaire) vs AFC, CRP. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 4,428 battle deaths. First recorded 1964; current episode since 2016. Supported with troops by:  Government of Burundi, Government of Indonesia, Government of Kenya, Government of Malawi, Government of Nepal, Government of South Africa, Government of Tanzania;  Government of Rwanda.",
+     "conflict_id": "283",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 4428,
+     "location": "DR Congo (Zaire)",
+     "start": "1964",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Somalia: Government",
+     "text": "Sent troops in support of one side. Government of Somalia vs Al-Shabaab. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 2,989 battle deaths. First recorded 1982; current episode since 2006. Supported with troops by: Government of Djibouti, Government of Egypt, Government of Ethiopia, Government of Ghana, Government of Kenya, Government of Nigeria, Government of Sierra Leone, Government of Uganda, Government of United States of America, Government of Zambia.",
+     "conflict_id": "337",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 2989,
+     "location": "Somalia",
+     "start": "1982",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Haiti: Government",
+     "text": "Sent troops in support of one side. Government of Haiti vs Viv Ansanm. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 1,211 battle deaths. First recorded 1989; current episode since 2024. Supported with troops by: Government of Bahamas, Government of Belize, Government of El Salvador, Government of Guatemala, Government of Jamaica, Government of Kenya.",
+     "conflict_id": "381",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 1211,
+     "location": "Haiti",
+     "start": "1989",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "Ethiopia: Oromiya",
+     "text": "Sent troops in support of one side. Government of Ethiopia vs OLA. Internationalized intrastate conflict over territory (Oromiya). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 477 battle deaths. First recorded 1974; current episode since 2019. Supported with troops by: Government of Kenya.",
+     "conflict_id": "413",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 477,
+     "location": "Ethiopia",
+     "start": "1974",
+     "role": "supporting with troops"
+    },
+    {
+     "label": "DR Congo: Islamic State",
+     "text": "Sent troops in support of one side. Government of DR Congo (Zaire) vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 36 battle deaths. First recorded 2017. Supported with troops by: Government of Indonesia, Government of Kenya, Government of Nepal, Government of South Africa, Government of Tanzania, Government of Uganda.",
+     "conflict_id": "14692",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 36,
+     "location": "DR Congo (Zaire)",
+     "start": "2017",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "kenya",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

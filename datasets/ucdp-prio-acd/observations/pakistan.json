@@ -1,0 +1,119 @@
+[
+ {
+  "entity_id": "pakistan",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 5,
+  "value": {
+   "items": [
+    {
+     "label": "Pakistan: Government",
+     "text": "Government of Pakistan vs HGB, IMP, TTP. Intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 2,511 battle deaths. First recorded 1990; current episode since 2007.",
+     "conflict_id": "404",
+     "intensity": 2,
+     "type": "intrastate",
+     "deaths": 2511,
+     "location": "Pakistan",
+     "start": "1990"
+    },
+    {
+     "label": "Pakistan: Balochistan",
+     "text": "Government of Pakistan vs BRAS. Intrastate conflict over territory (Balochistan). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 526 battle deaths. First recorded 1973; current episode since 2019.",
+     "conflict_id": "325",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 526,
+     "location": "Pakistan",
+     "start": "1973"
+    },
+    {
+     "label": "Afghanistan vs Pakistan",
+     "text": "Government of Afghanistan vs Government of Pakistan. Interstate conflict over territory (Durand line). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 178 battle deaths. First recorded 2005; current episode since 2024.",
+     "conflict_id": "11639",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 178,
+     "location": "Afghanistan, Pakistan",
+     "start": "2005"
+    },
+    {
+     "label": "India vs Pakistan",
+     "text": "Government of India vs Government of Pakistan. Interstate conflict over territory (Kashmir). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 67 battle deaths. First recorded 1948; current episode since 2025.",
+     "conflict_id": "218",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 67,
+     "location": "India, Pakistan",
+     "start": "1948"
+    },
+    {
+     "label": "Pakistan: Islamic State",
+     "text": "Government of Pakistan vs IS. Intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 54 battle deaths. First recorded 2016; current episode since 2025.",
+     "conflict_id": "13936",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 54,
+     "location": "Pakistan",
+     "start": "2016"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Central African Republic: Government",
+     "text": "Sent troops in support of one side. Government of Central African Republic vs CMSPR, CPC, CPC-F. Internationalized intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 197 battle deaths. First recorded 2001; current episode since 2017. Supported with troops by: Government of Bangladesh, Government of Bhutan, Government of Burkina Faso, Government of Burundi, Government of Cambodia (Kampuchea), Government of Cameroon, Government of China, Government of Congo, Government of Djibouti, Government of Egypt, Government of France, Government of Gambia, Government of Ghana, Government of Indonesia, Government of Ivory Coast, Government of Jordan, Government of Mali, Government of Mauritania, Government of Mongolia, Government of Morocco, Government of Nepal, Government of Niger, Government of Pakistan, Government of Peru, Government of Portugal, Government of Romania, Government of Russia (Soviet Union), Government of Rwanda, Government of Senegal, Government of Serbia (Yugoslavia), Government of Spain, Government of Sri Lanka, Government of Tanzania, Government of Togo, Government of Tunisia, Government of Turkey, Government of Vietnam (North Vietnam), Government of Zambia.",
+     "conflict_id": "416",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 197,
+     "location": "Central African Republic",
+     "start": "2001",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "pakistan",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 2,
+  "value": {
+   "text": "War: at least one state-based armed conflict on its territory with 1,000 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

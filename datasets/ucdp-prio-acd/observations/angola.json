@@ -1,0 +1,49 @@
+[
+ {
+  "entity_id": "angola",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Angola: Cabinda",
+     "text": "Government of Angola vs FLEC-FAC-TN. Intrastate conflict over territory (Cabinda). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 25 battle deaths. First recorded 1989; current episode since 2024.",
+     "conflict_id": "387",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 25,
+     "location": "Angola",
+     "start": "1989"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "angola",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

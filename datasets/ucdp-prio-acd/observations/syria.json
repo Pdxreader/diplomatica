@@ -1,0 +1,79 @@
+[
+ {
+  "entity_id": "syria",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 4,
+  "value": {
+   "items": [
+    {
+     "label": "Syria: Government",
+     "text": "Government of Syria vs Military Council for the Liberation of Syria. Intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 500 battle deaths. First recorded 1966; current episode since 2011.",
+     "conflict_id": "299",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 500,
+     "location": "Syria",
+     "start": "1966"
+    },
+    {
+     "label": "Syria: Rojava Kurdistan",
+     "text": "Government of Syria vs SDF. Internationalized intrastate conflict over government and territory (Rojava Kurdistan). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 171 battle deaths. First recorded 2015; current episode since 2023. Supported with troops by: Government of Turkey.",
+     "conflict_id": "13809",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 171,
+     "location": "Syria",
+     "start": "2015"
+    },
+    {
+     "label": "Israel vs Syria",
+     "text": "Government of Israel vs Government of Syria. Interstate conflict over territory (Golan Heights). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 35 battle deaths. First recorded 1967; current episode since 2025.",
+     "conflict_id": "302",
+     "intensity": 1,
+     "type": "interstate",
+     "deaths": 35,
+     "location": "Israel, Syria",
+     "start": "1967"
+    },
+    {
+     "label": "Syria: Islamic State",
+     "text": "Government of Syria vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 29 battle deaths. First recorded 2013. Supported with troops by: Government of United States of America.",
+     "conflict_id": "13604",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 29,
+     "location": "Syria",
+     "start": "2013"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "syria",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]

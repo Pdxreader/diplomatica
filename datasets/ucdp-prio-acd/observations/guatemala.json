@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "guatemala",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.foreign_conflicts",
+  "unit": "conflicts",
+  "value_num": 1,
+  "value": {
+   "items": [
+    {
+     "label": "Haiti: Government",
+     "text": "Sent troops in support of one side. Government of Haiti vs Viv Ansanm. Internationalized intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 1,211 battle deaths. First recorded 1989; current episode since 2024. Supported with troops by: Government of Bahamas, Government of Belize, Government of El Salvador, Government of Guatemala, Government of Jamaica, Government of Kenya.",
+     "conflict_id": "381",
+     "intensity": 2,
+     "type": "internationalized intrastate",
+     "deaths": 1211,
+     "location": "Haiti",
+     "start": "1989",
+     "role": "supporting with troops"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "guatemala",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 0,
+  "value": {
+   "text": "No state-based armed conflict on its territory with 25 or more battle deaths in 2025"
+  },
+  "note": null
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "entity_id": "mozambique",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.active_conflicts",
+  "unit": "conflicts",
+  "value_num": 2,
+  "value": {
+   "items": [
+    {
+     "label": "Mozambique: Islamic State",
+     "text": "Government of Mozambique vs IS. Internationalized intrastate conflict over territory (Islamic State). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 245 battle deaths. First recorded 2019. Supported with troops by: Government of Rwanda, Government of Tanzania.",
+     "conflict_id": "14845",
+     "intensity": 1,
+     "type": "internationalized intrastate",
+     "deaths": 245,
+     "location": "Mozambique",
+     "start": "2019"
+    },
+    {
+     "label": "Mozambique: Government",
+     "text": "Government of Mozambique vs Naparama. Intrastate conflict over government. In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 51 battle deaths. First recorded 1977; current episode since 2025.",
+     "conflict_id": "332",
+     "intensity": 1,
+     "type": "intrastate",
+     "deaths": 51,
+     "location": "Mozambique",
+     "start": "1977"
+    }
+   ]
+  },
+  "note": null
+ },
+ {
+  "entity_id": "mozambique",
+  "period": "2025",
+  "as_of": "2025-12-31",
+  "source_id": "ucdp-prio-acd",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "release": "UCDP/PRIO Armed Conflict Dataset version 26.1; battle deaths from the UCDP Battle-Related Deaths Dataset version 26.1",
+  "url": "https://ucdp.uu.se/downloads/#armedconflict",
+  "field_key": "conflict.status",
+  "unit": "intensity (0-2)",
+  "value_num": 1,
+  "value": {
+   "text": "Minor armed conflict: at least one state-based armed conflict on its territory with 25 to 999 battle deaths in 2025, none reaching 1,000"
+  },
+  "note": null
+ }
+]
