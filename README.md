@@ -66,3 +66,10 @@ Pages / Netlify format: they let the API answer without `.json`, serve
 - `robots.txt` welcomes search and AI crawlers; `/llms.txt` lists the API and every Markdown page.
 - IndexNow: `.github/workflows/indexnow.yml` pings Bing after each push to main (key file in `public/`).
 - Google Analytics: set `GA_ID` in `src/lib/seo.js`. Visitors in the EEA, UK and Switzerland are not tracked with cookies (consent mode defaults to denied).
+
+## License
+
+- **Code** (everything outside `datasets/`, `data/`, `public/media/` and `media-review/`): [MIT](LICENSE).
+- **Data** keeps the licence of its source. Every fact carries a `license_id`; the licences are listed in `data/licenses.json` and on [/sources/](https://diplomatica.io/sources/). Some sources are public domain or CC0, others need attribution (for example CC BY 4.0 or OGL v3), and `facts-cited` values are excluded from bulk exports.
+- **Images** (flags, maps, photos) keep their Wikimedia Commons licences, credited on [/image-credits/](https://diplomatica.io/image-credits/).
+- The **Diplomatica** name and logo are not covered by the MIT licence.
