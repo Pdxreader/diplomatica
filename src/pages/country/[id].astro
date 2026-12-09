@@ -10,7 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import {
-  getEntities, getEntity, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
+  getEntities, getEntity, publicFields, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
   flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references, history,
 } from '../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
@@ -38,6 +38,7 @@ const e = getEntity(Astro.params.id);
 const values = currentValues(e.id);
 const url = pageUrl(e);
 const sources = getSources();
+const PUBLIC_KEYS = new Set(publicFields().map((x) => x.key));
 const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
@@ -487,7 +488,7 @@ const jsonld = {
                     {obs.note && <p class="note">{obs.note}</p>}
                     <p class="src">
                       {metaFor(obs) && <>{metaFor(obs)} · </>}
-                      {shortSource(obs)}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>}
+                      {shortSource(obs)}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>}{PUBLIC_KEYS.has(f.key) && <> · <a href={`/field/${f.key}/`}>All countries</a></>}
                     </p>
                   </dd>
                 </div>
