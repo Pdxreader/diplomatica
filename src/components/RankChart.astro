@@ -35,7 +35,7 @@ const mapLegend = levels ? [1, 2, 3, 4].map((n) => ({ cls: LEVEL_CLASS[n], text:
 </figure>}
 {(showMap || levels) && mapLegend.length > 0 && (
   <figure class="rank-map" aria-label={`World map of ${label} by country`}>
-    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by ${label}, darker is ${levels ? 'a stronger warning' : 'higher'}`}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: countries shaded by ${label}, stronger shading is ${levels ? 'a stronger warning' : 'higher'}`}>
       {Object.entries(m.paths).map(([id, d]) => {
         const c = mapClass(id);
         const t = tip(id);
@@ -55,7 +55,7 @@ const mapLegend = levels ? [1, 2, 3, 4].map((n) => ({ cls: LEVEL_CLASS[n], text:
   .rc-bars li { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 12px; align-items: center; font-size: .92rem; }
   .rc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rc-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .rc-bar { height: 14px; background: var(--chart-bar, #2f8a91); border-radius: 0 4px 4px 0; flex: none; max-width: calc(100% - 110px); }
+  .rc-bar { height: 14px; background: var(--chart-bar); border-radius: 0 4px 4px 0; flex: none; max-width: calc(100% - 110px); }
   .rc-val { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; font-size: .85rem; }
   .rank-chart.compact .rc-bars li { grid-template-columns: 190px 1fr; font-size: 1.05rem; }
   .rank-chart.compact .rc-bar { height: 18px; }
@@ -63,8 +63,9 @@ const mapLegend = levels ? [1, 2, 3, 4].map((n) => ({ cls: LEVEL_CLASS[n], text:
   .rank-map svg { width: 100%; height: auto; display: block; }
   .rank-map path { stroke: var(--surface); stroke-width: .5; }
   .rank-map path:hover { stroke: var(--ink); stroke-width: 1.2; }
-  .q0 { fill: #d4e9ea; background: #d4e9ea; } .q1 { fill: #9fcfd2; background: #9fcfd2; } .q2 { fill: #5fadb2; background: #5fadb2; }
-  .q3 { fill: #2b858c; background: #2b858c; } .q4 { fill: #0c535b; background: #0c535b; } .q-none { fill: var(--line); background: var(--line); }
+  /* Colours come from global.css so the ramp flips with the theme. */
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); } .q2 { fill: var(--q2); background: var(--q2); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
   .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
   .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   @media (max-width: 560px) { .rc-bars li { grid-template-columns: 110px 1fr; font-size: .85rem; } .rc-bar { max-width: calc(100% - 90px); } }
