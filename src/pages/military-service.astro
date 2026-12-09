@@ -72,14 +72,14 @@ const st = Object.fromEntries(STATUS.map((s) => [s.code, s]));
       })}
     </svg>
     <figcaption class="rm-legend">
-      {STATUS.map((s) => <span><i class={`q${s.cls}`}></i>{s.title.replace(' military service', '')} ({by(s.code).length})</span>)}
+      {STATUS.map((s) => <span><i class={`q${s.cls}`}></i>{s.title.replace(' military service', '')} ({by(s.code, sov).length})</span>)}
       <span><i class="q-none"></i>No data</span>
     </figcaption>
   </figure>
 
   {STATUS.map((s) => (
     <section class="section" id={s.id} aria-labelledby={`h-${s.id}`}>
-      <h2 id={`h-${s.id}`}>{s.title} ({by(s.code).length})</h2>
+      <h2 id={`h-${s.id}`}>{s.title} ({by(s.code, sov).length} countries{by(s.code).length > by(s.code, sov).length ? ` and ${by(s.code).length - by(s.code, sov).length} ${by(s.code).length - by(s.code, sov).length === 1 ? 'territory' : 'territories'}` : ''})</h2>
       <p class="muted">{s.blurb}</p>
       {s.code === 'V' ? (
         <ul class="chips">{by(s.code).map((r) => <li><a class="btn btn-sm" href={`/country/${r.e.id}/#military.conscription`}>{r.e.name}</a></li>)}</ul>
