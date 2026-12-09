@@ -21,25 +21,24 @@ const DIR = `datasets/${SOURCE}`;
 const FIELD = 'government.group_memberships';
 const groups = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/groups.json'), 'utf8'));
 
+// The group's Wikidata item, from its English Wikipedia article.
+const qidQuery = (enwiki) => `SELECT ?org WHERE { <https://en.wikipedia.org/wiki/${encodeURI(enwiki.replace(/ /g, '_'))}> schema:about ?org . }`;
+
 // Members of one group: countries whose "member of" (P463) statement names it, or,
-// when no country does, the group's own "has part(s)" (P527) statements. Statements
-// with an end date, a deprecated rank, or a role such as observer or partner are skipped.
-const query = (enwiki) => `
-SELECT ?iso3 ?start ?roleLabel ?via WHERE {
-  <https://en.wikipedia.org/wiki/${enwiki.replace(/ /g, '_')}> schema:about ?org .
-  {
-    ?country p:P463 ?st . ?st ps:P463 ?org . BIND("P463" AS ?via)
-  } UNION {
-    ?org p:P527 ?st . ?st ps:P527 ?country . BIND("P527" AS ?via)
-  }
+// when no country does, the group's own "has part(s)" (P527) statements. Kept simple
+// (no label service, no UNION) so the public endpoint answers in seconds; statements
+// with an end date, a deprecated rank, or a role such as observer or partner are
+// dropped in membersFrom.
+const query = (qid, via) => `
+SELECT ?iso3 ?start ?end ?rank ?roleLabel ?dissolved ?via WHERE {
+  ${via === 'P463' ? `?country p:P463 ?st . ?st ps:P463 wd:${qid} .` : `wd:${qid} p:P527 ?st . ?st ps:P527 ?country .`}
   ?country wdt:P298 ?iso3 .
-  FILTER NOT EXISTS { ?country wdt:P576 ?dissolved }
   ?st wikibase:rank ?rank .
-  FILTER(?rank != wikibase:DeprecatedRank)
-  FILTER NOT EXISTS { ?st pq:P582 ?end }
   OPTIONAL { ?st pq:P580 ?start }
-  OPTIONAL { ?st pq:P2868 ?role }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?st pq:P2868 ?role . ?role rdfs:label ?roleLabel . FILTER(LANG(?roleLabel) = "en") }
+  OPTIONAL { ?country wdt:P576 ?dissolved }
+  BIND("${via}" AS ?via)
 }`;
 
 const NOT_FULL = /observer|partner|associate|candidate|guest|applicant|suspend/i;
@@ -49,6 +48,7 @@ export function membersFrom(bindings) {
   const byVia = { P463: new Map(), P527: new Map() };
   for (const b of bindings) {
     if (b.roleLabel && NOT_FULL.test(b.roleLabel.value)) continue;
+    if (b.end || b.dissolved || /DeprecatedRank$/.test(b.rank?.value ?? '')) continue;
     const id = entityByIso3.get(b.iso3.value);
     if (!id) continue;
     const m = byVia[b.via.value];
@@ -100,13 +100,17 @@ if (offline) {
   candidates = JSON.parse(fs.readFileSync(path.join(ROOT, DIR, 'candidates.json'), 'utf8'));
 } else {
   candidates = {};
+  const sparql = (q) => getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { tries: 2, headers: { accept: 'application/sparql-results+json' } });
   for (const g of groups) {
-    const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query(g.enwiki))}`;
     try {
-      const body = await getJson(url, { headers: { accept: 'application/sparql-results+json' } });
-      candidates[g.slug] = membersFrom(body.results.bindings);
+      const qid = g.qid ?? (await sparql(qidQuery(g.enwiki))).results.bindings[0]?.org.value.split('/').pop();
+      if (!qid) throw new Error(`no Wikidata item for ${g.enwiki}`);
+      let bindings = (await sparql(query(qid, 'P463'))).results.bindings;
+      if (!bindings.length) bindings = (await sparql(query(qid, 'P527'))).results.bindings;
+      candidates[g.slug] = membersFrom(bindings);
+      console.log(`${g.slug} (${qid}): ${candidates[g.slug].length} members, expected ${g.expected}`);
     } catch (err) {
-      console.error(`${g.slug}: ${err.message}`);
+      console.error(`${g.slug}: ${err.message.slice(0, 200)}`);
     }
     await new Promise((r) => setTimeout(r, 1000));
   }

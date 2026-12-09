@@ -52,6 +52,7 @@ jobs:
         # One source being down should not block the others.
         continue-on-error: true
       - run: npm run refresh:groups
+        timeout-minutes: 6
         continue-on-error: true
       - run: npm test
       - name: Commit
