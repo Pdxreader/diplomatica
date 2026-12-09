@@ -2,8 +2,8 @@
  {
   "entity_id": "maldives",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-08-12",
-  "as_of": "2026-08-12",
+  "period": "2026-12-08",
+  "as_of": "2026-12-08",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (12 August 2026): Updated information about swimming safety ( 'Safety and security’ page).",
-  "release": "FCDO travel advice: Maldives travel advice, updated 12 August 2026",
+  "note": "Latest FCDO update (8 December 2026): Addition of information about severe weather (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Maldives travel advice, updated 8 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/maldives"
  }
 ]
