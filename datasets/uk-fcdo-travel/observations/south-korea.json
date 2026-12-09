@@ -2,8 +2,8 @@
  {
   "entity_id": "south-korea",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-05-14",
-  "as_of": "2026-05-14",
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (14 May 2026): Updated information about submitting e-Arrivals cards when arriving in Korea (‘Entry requirements’ page).",
-  "release": "FCDO travel advice: South Korea travel advice, updated 14 May 2026",
+  "note": "Latest FCDO update (9 December 2026): Updated information on K-ETA exemptions (‘Entry requirements’ page).",
+  "release": "FCDO travel advice: South Korea travel advice, updated 9 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/south-korea"
  }
 ]
