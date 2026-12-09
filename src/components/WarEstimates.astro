@@ -1,0 +1,55 @@
+---
+// Published estimates of military deaths in the Russia-Ukraine war, one table per side,
+// from conflict.military_death_estimates (datasets/war-casualty-estimates). Every row links
+// to the statement or report it comes from; none is an official count.
+import { currentValue, getEntity } from '../lib/data.js';
+interface Props { ids?: string[]; heading?: string; compact?: boolean }
+const { ids = ['russia', 'ukraine'], heading, compact = false } = Astro.props;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MON[m - 1]} ${y}`; };
+const sides = ids.map((id) => ({ e: getEntity(id), obs: currentValue(id, 'conflict.military_death_estimates') })).filter((s) => s.e && s.obs?.value?.items?.length);
+const adj = { russia: 'Russian', ukraine: 'Ukrainian' } as Record<string, string>;
+---
+{sides.length > 0 && (
+  <div class="war-est">
+    {heading && <h3>{heading}</h3>}
+    {compact ? sides.map(({ e, obs }) => (
+      <div class="compact">
+        <p class="cap">Estimates of {adj[e.id] ?? e.name} military deaths since 24 February 2022</p>
+        <ul>
+          {obs.value.items.map((it) => (
+            <li><strong>{it.label}</strong> <span class="muted small">({it.kind}, {day(it.date)})</span>: {[it.deaths && `deaths ${it.deaths}`, it.casualties && `killed and wounded ${it.casualties}`].filter(Boolean).join('; ')}. <span class="small">{it.method} <a href={it.url}>{it.outlet}</a></span></li>
+          ))}
+        </ul>
+      </div>
+    )) : sides.map(({ e, obs }) => (
+      <div class="table-wrap">
+        <table>
+          <caption>Estimates of {adj[e.id] ?? e.name} military deaths since 24 February 2022</caption>
+          <thead><tr><th scope="col">Who</th><th scope="col">Deaths</th><th scope="col">Killed and wounded</th><th scope="col">Date</th><th scope="col">How</th></tr></thead>
+          <tbody>
+            {obs.value.items.map((it) => (
+              <tr>
+                <th scope="row">{it.label}<br /><span class="small muted">{it.kind}</span></th>
+                <td>{it.deaths ?? <span class="muted">not given</span>}</td>
+                <td>{it.casualties ?? <span class="muted">not given</span>}</td>
+                <td class="nowrap">{day(it.date)}</td>
+                <td class="small">{it.method} <a href={it.url}>{it.outlet}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p class="small muted">Neither government publishes full figures for its own losses, and each side's claims about the other cannot be checked. These are cumulative estimates since the full-scale invasion, so they are not comparable with UCDP's yearly count of verified battle deaths. Compiled by Diplomatica from the linked sources; last checked {day(sides.map((s) => s.obs.retrieved_at).sort().at(-1))}.</p>
+  </div>
+)}
+<style>
+  .war-est caption { text-align: left; font-weight: 650; padding: 4px 0 8px; }
+  .war-est th[scope="row"] { font-weight: 600; min-width: 150px; text-transform: none; letter-spacing: normal; font-size: .92rem; color: var(--ink); }
+  .war-est .compact ul { margin: 4px 0 14px; padding-left: 18px; }
+  .war-est .compact li { margin-bottom: 8px; }
+  .war-est .cap { font-weight: 650; margin: 0; }
+  .war-est .nowrap { white-space: nowrap; }
+  .war-est .table-wrap { margin-bottom: 14px; }
+</style>
