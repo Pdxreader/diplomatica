@@ -1,0 +1,13 @@
+{
+  "id": "wb-wgi",
+  "publisher": "World Bank",
+  "short_name": "World Bank WGI",
+  "dataset": "Worldwide Governance Indicators",
+  "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+  "license_id": "cc-by-4.0",
+  "cadence": "yearly; checked monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-09",
+  "note": "Governance scores (0-100) from the 2025 methodology revision. Latest update seen: 2026-09-25. Citation: World Bank, Worldwide Governance Indicators (www.govindicators.org).",
+  "refresh": "npm run refresh:wgi"
+}
