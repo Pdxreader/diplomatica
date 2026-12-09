@@ -1,0 +1,189 @@
+---
+// One classroom lesson: teacher guide, student worksheet and answer key on one page.
+// The print layout (src/styles/teach.css) puts each part on its own pages; the PDF
+// download is this page printed by scripts/teach/build-pdfs.mjs.
+import Base from '../../layouts/Base.astro';
+import '../../styles/teach.css';
+import { LESSONS, LEVELS, LESSON_LICENSE, LESSONS_DATE, getLesson, levelOf, pdfPath, answerKey, lessonsByLevel } from '../../lib/lessons.js';
+import { getEntity, getMedia, getLicenses, SITE } from '../../lib/data.js';
+import { breadcrumbs, ORG, fitDescription } from '../../lib/seo.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return LESSONS.map((l) => ({ params: { slug: l.slug } }));
+}
+const lesson = getLesson(Astro.params.slug);
+const level = levelOf(lesson);
+const key = answerKey(lesson);
+const pdf = pdfPath(lesson);
+const hasPdf = fs.existsSync(`public${pdf}`);
+const url = `${SITE}/teach/${lesson.slug}/`;
+const title = `${lesson.title}: free lesson plan (${level.grades.toLowerCase()})`;
+const description = fitDescription([`${lesson.question} A free ${lesson.minutes}-minute lesson for ${level.grades.toLowerCase()}.`, 'Printable worksheet and answer key, CC BY 4.0.']);
+const siblings = lessonsByLevel(lesson.level).filter((l) => l.slug !== lesson.slug);
+
+// Worksheet items are numbered in order; answers[i] goes with item i.
+const items = lesson.worksheet.map((w, i) => ({ ...w, n: i + 1, answer: lesson.answers[i] }));
+const flagOf = (id) => getMedia(id).flag;
+const flagCredits = [...new Set((items.find((w) => w.flags)?.flags ?? []).map((id) => flagOf(id)).filter(Boolean).map((m) => `${m.creator}, ${getLicenses().get(m.license_id)?.name ?? m.license_id}`))];
+const tableItem = items.find((w) => w.table);
+
+const jsonld = [
+  {
+    '@type': 'LearningResource',
+    '@id': `${url}#lesson`,
+    url,
+    name: lesson.title,
+    description: lesson.summary,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    license: LESSON_LICENSE.url,
+    creator: { '@id': ORG['@id'] },
+    publisher: { '@id': ORG['@id'] },
+    dateModified: LESSONS_DATE,
+    learningResourceType: ['lesson plan', 'worksheet', 'answer key'],
+    educationalLevel: `${level.label} (${level.grades}; ${level.ages.toLowerCase()})`,
+    timeRequired: `PT${lesson.minutes}M`,
+    teaches: lesson.objectives,
+    audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
+    educationalAlignment: lesson.c3.map(([code, text]) => ({ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', educationalFramework: 'C3 Framework for Social Studies State Standards', targetName: code, targetDescription: text })),
+    ...(hasPdf ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE}${pdf}`, encodingFormat: 'application/pdf' } } : {}),
+    isBasedOn: lesson.pages.map(([href]) => `${SITE}${href}`),
+  },
+  breadcrumbs([['For teachers', '/teach/'], [lesson.title, `/teach/${lesson.slug}/`]]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href={`/teach/#${level.id}`}>{level.label}</a></nav>
+
+  <header class="teach-hero">
+    <p class="eyebrow">{level.label} · {level.grades} · {lesson.minutes} minutes</p>
+    <h1>{lesson.title}</h1>
+    <p class="teach-q">{lesson.question}</p>
+    <p class="lede">{lesson.summary}</p>
+  </header>
+  <div class="teach-actions no-print">
+    {hasPdf && <a class="btn btn-primary" href={pdf} download>Download PDF (guide, worksheet, answers)</a>}
+    <button type="button" class="btn" onclick="window.print()">Print this page</button>
+    <a class="btn" href="#worksheet">Student worksheet</a>
+    <a class="btn" href="#answer-key">Answer key</a>
+  </div>
+
+  <section class="guide prose" aria-labelledby="guide">
+    <h2 id="guide">Teacher guide</h2>
+    {lesson.teacherNote && <div class="teacher-note"><strong>Before you teach:</strong> {lesson.teacherNote}</div>}
+
+    <h3>Students will</h3>
+    <ul>{lesson.objectives.map((o) => <li>{o}</li>)}</ul>
+
+    <h3>Standards</h3>
+    <ul class="standards">
+      {lesson.c3.map(([code, text]) => <li><code>{code}</code> {text}</li>)}
+    </ul>
+    <p class="small muted">US: <a href="https://www.socialstudies.org/standards/c3">C3 Framework for Social Studies State Standards</a>. Rough fit elsewhere, for guidance only:</p>
+    <ul class="small">
+      <li><strong>England ({level.uk}):</strong> {lesson.uk}</li>
+      <li><strong>IB ({level.ib}):</strong> {lesson.ib}</li>
+    </ul>
+
+    <h3>Diplomatica pages to use</h3>
+    <ul class="pages-list">{lesson.pages.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    <p class="small muted">No account or sign-in is needed. Every figure on these pages shows its source and year, which students can copy as a citation.</p>
+
+    <h3>Key words</h3>
+    <dl class="vocab">{lesson.vocabulary.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
+
+    <h3>Lesson steps</h3>
+    <ol class="steps">
+      {lesson.steps.map(([name, mins, text]) => <li><strong>{name}</strong> <span class="mins">({mins} min)</span>. {text}</li>)}
+    </ol>
+
+    <h3>Check for understanding</h3>
+    <p>{lesson.assess}</p>
+    <h3>Going further</h3>
+    <p>{lesson.extension}</p>
+  </section>
+
+  <section class="ws" id="worksheet" aria-labelledby="ws-title">
+    <p class="eyebrow print-only">Diplomatica Factbook · {level.label}</p>
+    <h2 id="ws-title">Student worksheet: {lesson.title}</h2>
+    <div class="ws-head"><span>Name:</span><span>Date:</span></div>
+    <p><em>{lesson.question}</em> Use <strong>diplomatica.io</strong> to find the answers. Write down where each fact came from.</p>
+
+    {items.map((w) => (
+      <div class="ws-item">
+        {w.flags ? (
+          <>
+            <p><span class="ws-num">{w.n}.</span>Look at each flag. Write the colours you see and your guess about what they mean.</p>
+            <div class="flag-grid">
+              {w.flags.map((id) => { const e = getEntity(id); const m = flagOf(id); return (
+                <div class="flag-cell">
+                  {m && <img src={m.path} width={m.width} height={m.height} alt={m.alt} loading="lazy" />}
+                  <strong>{e.name}</strong>
+                  <div class="line"></div><div class="line"></div>
+                </div>
+              ); })}
+            </div>
+            {flagCredits.length > 0 && <p class="small muted">Flag images: {flagCredits.join('; ')}.</p>}
+          </>
+        ) : w.table ? (
+          <>
+            <p><span class="ws-num">{w.n}.</span>Fill in the table. Under the table, write the source and year for each column.</p>
+            <div class="table-wrap"><table class="ws-table">
+              <thead><tr><th>Country</th>{key.cols.map((c) => <th>{c.label}</th>)}{(w.extra ?? []).map((x) => <th>{x}</th>)}</tr></thead>
+              <tbody>{key.rows.map((r) => <tr><th>{r.entity.name}</th>{key.cols.map(() => <td class="blank"></td>)}{(w.extra ?? []).map(() => <td class="blank"></td>)}</tr>)}</tbody>
+            </table></div>
+            <p class="small">Sources and years:</p><div class="line"></div><div class="line"></div>
+          </>
+        ) : w.card ? (
+          <>
+            <p><span class="ws-num">{w.n}.</span>{w.q}</p>
+            <table class="ws-table">
+              <thead><tr><th style="width:28%">Fact</th><th>What I found</th><th style="width:26%">Source</th></tr></thead>
+              <tbody>{w.card.map((label) => <tr><th>{label}</th><td class="blank"></td><td class="blank"></td></tr>)}</tbody>
+            </table>
+          </>
+        ) : (
+          <>
+            <p><span class="ws-num">{w.n}.</span>{w.q}</p>
+            {w.box && <div class="box"></div>}
+            {Array.from({ length: w.lines ?? 0 }, () => <div class="line"></div>)}
+          </>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <section class="key" id="answer-key" aria-labelledby="key-title">
+    <p class="eyebrow print-only">Diplomatica Factbook · {level.label} · for teachers</p>
+    <h2 id="key-title">Answer key</h2>
+    {lesson.answersIntro && <p>{lesson.answersIntro}</p>}
+    <p class="small muted">Figures are the current values on diplomatica.io{hasPdf ? `, as of ${LESSONS_DATE} in the PDF` : ''}. Sources publish updates, so the website may show newer numbers than a printed copy; accept either when students cite the year.</p>
+    <div class="table-wrap"><table class="ws-table">
+      <thead><tr><th>Country</th>{key.cols.map((c) => <th>{c.label}</th>)}</tr></thead>
+      <tbody>{key.rows.map((r) => (
+        <tr><th><a href={`/country/${r.entity.id}/`}>{r.entity.name}</a></th>{r.cells.map((c) => <td>{c.text}{c.ref && <span class="ref">[{c.ref}]</span>}</td>)}</tr>
+      ))}</tbody>
+    </table></div>
+    <ol class="key-refs">
+      {key.refs.map((r) => <li>{r.source_url ? <a href={r.source_url}>{r.source}</a> : r.source}{r.period && <>, {r.period}</>}. {r.license_url ? <a href={r.license_url}>{r.license}</a> : r.license}.</li>)}
+    </ol>
+
+    <h3>Answers</h3>
+    <ol class="key-answers">
+      {items.map((w) => <li value={w.n}>{w.answer ?? (w.table ? 'See the table above.' : 'Answers vary.')}</li>)}
+    </ol>
+  </section>
+
+  <p class="lesson-license">
+    Lesson text, worksheet and layout © {LESSONS_DATE.slice(0, 4)} Diplomatica, released under <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Copy, adapt and share it freely, including in other languages, with credit: "{lesson.title}, Diplomatica Factbook, {url}". Figures in the answer key keep their own source licenses, listed above. Diplomatica is independent and not affiliated with any government or standards body.
+  </p>
+
+  {siblings.length > 0 && (
+    <nav class="no-print" aria-label="More lessons" style="margin-top:28px">
+      <h2 class="eyebrow">More {level.label.toLowerCase()} lessons</h2>
+      <ul>{siblings.map((s) => <li><a href={`/teach/${s.slug}/`}>{s.title}</a></li>)}</ul>
+      <p><a href="/teach/">All free lessons</a></p>
+    </nav>
+  )}
+</Base>

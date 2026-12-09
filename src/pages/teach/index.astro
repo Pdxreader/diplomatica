@@ -1,0 +1,76 @@
+---
+// Free classroom lessons: the list, by school level, with PDF downloads.
+import Base from '../../layouts/Base.astro';
+import '../../styles/teach.css';
+import { LESSONS, LEVELS, LESSON_LICENSE, LESSONS_DATE, lessonsByLevel, pdfPath, packPath } from '../../lib/lessons.js';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, ORG } from '../../lib/seo.js';
+import fs from 'node:fs';
+
+const has = (p) => fs.existsSync(`public${p}`);
+const title = 'Free geography and social studies lesson plans for every grade';
+const description = `${LESSONS.length} free geography lesson plans for elementary, middle and high school, with printable worksheets and answer keys. C3-aligned, CC BY 4.0.`;
+const qa = [
+  ['Are the lessons really free?', 'Yes. Every lesson, worksheet and answer key is free to download, print, copy and adapt, for any school anywhere in the world, under the Creative Commons Attribution 4.0 licence. No account is needed.'],
+  ['Which standards do they follow?', 'Each lesson lists the US C3 Framework for Social Studies indicators it supports, with a rough fit to the National Curriculum for England and the International Baccalaureate.'],
+  ['Do students need accounts or devices?', 'No accounts. The lessons work best with one device per pair, but each one can be taught by projecting the Diplomatica pages and handing out the printed worksheet.'],
+  ['Can I translate or change a lesson?', 'Yes. The licence lets you translate, shorten, or rewrite any lesson, as long as you credit "Diplomatica Factbook" and link to the original.'],
+];
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/teach/#page`, url: `${SITE}/teach/`, name: title, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: LESSONS_DATE, publisher: { '@id': ORG['@id'] },
+    mainEntity: { '@type': 'ItemList', numberOfItems: LESSONS.length, itemListElement: LESSONS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/teach/${l.slug}/`, name: l.title })) } },
+  breadcrumbs([['For teachers', '/teach/']]),
+  { '@type': 'FAQPage', '@id': `${SITE}/teach/#faq`, mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <header class="teach-hero">
+    <p class="eyebrow">For teachers</p>
+    <h1>Free lesson plans for every grade</h1>
+    <p class="lede">Ready-to-teach geography and social studies lessons built on the Diplomatica Factbook. Each one has a teacher guide, a printable student worksheet and an answer key whose every figure names its source and year. Free for any school, anywhere, under <a href={LESSON_LICENSE.url}>CC BY 4.0</a>.</p>
+  </header>
+
+  <div class="teach-meta">
+    {LEVELS.map((lv) => <a class="chip" href={`#${lv.id}`}>{lv.label} <span class="muted">({lessonsByLevel(lv.id).length})</span></a>)}
+  </div>
+
+  {LEVELS.map((lv) => (
+    <section aria-labelledby={lv.id}>
+      <div class="level-head">
+        <h2 id={lv.id}>{lv.label}</h2>
+        <span class="muted">{lv.grades} · {lv.ages} · England {lv.uk} · IB {lv.ib}</span>
+      </div>
+      <p>{lv.blurb} {has(packPath(lv)) && <a href={packPath(lv)} download>Download all {lv.label.toLowerCase()} lessons as one PDF</a>}</p>
+      <div class="lesson-grid">
+        {lessonsByLevel(lv.id).map((l) => (
+          <article class="card lesson-card">
+            <span class="eyebrow">{l.minutes} minutes</span>
+            <h3><a href={`/teach/${l.slug}/`}>{l.title}</a></h3>
+            <p>{l.question}</p>
+            <div class="links">
+              <a href={`/teach/${l.slug}/`}>View lesson</a>
+              {has(pdfPath(l)) && <a href={pdfPath(l)} download>PDF</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">How the lessons work</h2>
+    <ul>
+      <li><strong>Built on real, cited data.</strong> Students look facts up on Diplomatica country, ranking, map and comparison pages. Every figure shows where it came from, so citing a source becomes a habit.</li>
+      <li><strong>Teach with or without devices.</strong> Pairs can research on a laptop or tablet, or you can project the pages and hand out the printed worksheet.</li>
+      <li><strong>Age-appropriate.</strong> Elementary lessons stick to maps, flags and simple facts. Topics such as military service and armed conflict appear only in high school lessons, with guidance for teaching them neutrally and with care.</li>
+      <li><strong>Answer keys stay current.</strong> The answer key on each lesson page updates when sources publish new figures. The PDF is a dated snapshot; accept either when students cite the year.</li>
+    </ul>
+
+    <h2 id="faq">Questions</h2>
+    {qa.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+
+    <h2 id="feedback">Tell us what you need</h2>
+    <p>These {LESSONS.length} lessons are a first set. If you teach with one, or want a lesson on a topic we have not covered, <a href="/contact/">let us know</a>. Corrections are welcome too: see our <a href="/corrections/">corrections policy</a>.</p>
+    <p class="small muted">Lesson materials © {LESSONS_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Data in answer keys keeps its source's license. Diplomatica is independent and not affiliated with any government or standards body.</p>
+  </section>
+</Base>

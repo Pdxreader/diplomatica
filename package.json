@@ -29,7 +29,8 @@
     "refresh:travel": "node scripts/refresh/travel-advisories.mjs",
     "refresh:ilo": "node scripts/refresh/ilostat.mjs",
     "refresh:conflict": "node scripts/refresh/ucdp.mjs",
-    "refresh:wgi": "node scripts/refresh/wgi.mjs"
+    "refresh:wgi": "node scripts/refresh/wgi.mjs",
+    "build:lesson-pdfs": "node scripts/teach/build-pdfs.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
