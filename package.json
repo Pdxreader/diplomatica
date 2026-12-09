@@ -26,7 +26,9 @@
     "export:snapshot": "node scripts/export-snapshot.mjs",
     "refresh:time": "node scripts/refresh/time-holidays.mjs",
     "refresh:travel": "node scripts/refresh/travel-advisories.mjs",
-    "refresh:ilo": "node scripts/refresh/ilostat.mjs"
+    "refresh:ilo": "node scripts/refresh/ilostat.mjs",
+    "refresh:conflict": "node scripts/refresh/ucdp.mjs",
+    "refresh:wgi": "node scripts/refresh/wgi.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
