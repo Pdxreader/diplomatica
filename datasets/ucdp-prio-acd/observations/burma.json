@@ -15,7 +15,7 @@
   "value": {
    "items": [
     {
-     "label": "Myanmar (Burma): Government",
+     "label": "Myanmar: Government",
      "text": "Government of Myanmar (Burma) vs NUG, PSLF. Intrastate conflict over government. In 2025: war (1,000 or more battle deaths in the year), about 1,353 battle deaths. First recorded 1948; current episode since 2021.",
      "conflict_id": "222",
      "intensity": 2,
@@ -25,7 +25,7 @@
      "start": "1948"
     },
     {
-     "label": "Myanmar (Burma): Arakan",
+     "label": "Myanmar: Arakan",
      "text": "Government of Myanmar (Burma) vs ULA. Intrastate conflict over territory (Arakan). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 286 battle deaths. First recorded 1948; current episode since 2022.",
      "conflict_id": "223",
      "intensity": 1,
@@ -35,7 +35,7 @@
      "start": "1948"
     },
     {
-     "label": "Myanmar (Burma): Kachin",
+     "label": "Myanmar: Kachin",
      "text": "Government of Myanmar (Burma) vs KIO. Intrastate conflict over territory (Kachin). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 220 battle deaths. First recorded 1949; current episode since 2021.",
      "conflict_id": "231",
      "intensity": 1,
@@ -45,7 +45,7 @@
      "start": "1949"
     },
     {
-     "label": "Myanmar (Burma): Karen",
+     "label": "Myanmar: Karen",
      "text": "Government of Myanmar (Burma) vs KNU. Intrastate conflict over territory (Karen). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 151 battle deaths. First recorded 1948; current episode since 2021.",
      "conflict_id": "221",
      "intensity": 1,
@@ -55,7 +55,7 @@
      "start": "1948"
     },
     {
-     "label": "Myanmar (Burma): Karenni",
+     "label": "Myanmar: Karenni",
      "text": "Government of Myanmar (Burma) vs KNPP. Intrastate conflict over territory (Karenni). In 2025: minor armed conflict (25 to 999 battle deaths in the year), about 73 battle deaths. First recorded 1957; current episode since 2021.",
      "conflict_id": "253",
      "intensity": 1,
