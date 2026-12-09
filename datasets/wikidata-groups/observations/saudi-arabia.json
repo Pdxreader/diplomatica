@@ -1,0 +1,41 @@
+[
+ {
+  "entity_id": "saudi-arabia",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "g20",
+     "label": "G20",
+     "text": "Member since 25 September 1999",
+     "since": "1999-09-25"
+    },
+    {
+     "slug": "arab-league",
+     "label": "Arab League",
+     "text": "Member since 22 March 1945",
+     "since": "1945-03-22"
+    },
+    {
+     "slug": "gcc",
+     "label": "Gulf Cooperation Council",
+     "text": "Member since 25 May 1981",
+     "since": "1981-05-25"
+    },
+    {
+     "slug": "opec",
+     "label": "OPEC",
+     "text": "Member since 1 September 1960",
+     "since": "1960-09-01"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

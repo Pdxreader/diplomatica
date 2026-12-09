@@ -1,0 +1,1288 @@
+{
+  "nato": [
+    {
+      "id": "albania",
+      "start": "2009-04-01"
+    },
+    {
+      "id": "belgium",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "bulgaria",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "canada",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "croatia",
+      "start": "2009-04-01"
+    },
+    {
+      "id": "czechia",
+      "start": "1999-03-12"
+    },
+    {
+      "id": "estonia",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "finland",
+      "start": "2023-04-04"
+    },
+    {
+      "id": "france",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "germany",
+      "start": "1955-05-09"
+    },
+    {
+      "id": "greece",
+      "start": "1952-02-18"
+    },
+    {
+      "id": "hungary",
+      "start": "1999-03-12"
+    },
+    {
+      "id": "iceland",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "italy",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "latvia",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "lithuania",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "luxembourg",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "montenegro",
+      "start": "2017-06-05"
+    },
+    {
+      "id": "north-macedonia",
+      "start": "2020-03-27"
+    },
+    {
+      "id": "norway",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "poland",
+      "start": "1999-03-12"
+    },
+    {
+      "id": "portugal",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "romania",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "slovakia",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "slovenia",
+      "start": "2004-03-29"
+    },
+    {
+      "id": "spain",
+      "start": "1982-05-30"
+    },
+    {
+      "id": "sweden",
+      "start": "2024-03-07"
+    },
+    {
+      "id": "turkey",
+      "start": "1952-02-18"
+    },
+    {
+      "id": "united-kingdom",
+      "start": "1949-04-04"
+    },
+    {
+      "id": "united-states",
+      "start": "1949-04-04"
+    }
+  ],
+  "csto": [
+    {
+      "id": "armenia",
+      "start": "1994-01-01"
+    },
+    {
+      "id": "belarus",
+      "start": "1994-01-01"
+    },
+    {
+      "id": "kazakhstan",
+      "start": "1994-01-01"
+    },
+    {
+      "id": "kyrgyzstan",
+      "start": "1994-01-01"
+    },
+    {
+      "id": "russia",
+      "start": "1994-01-01"
+    },
+    {
+      "id": "tajikistan",
+      "start": "1994-01-01"
+    }
+  ],
+  "aukus": [
+    {
+      "id": "australia",
+      "start": "2021-09-15"
+    },
+    {
+      "id": "united-kingdom",
+      "start": "2021-09-15"
+    },
+    {
+      "id": "united-states",
+      "start": "2021-09-15"
+    }
+  ],
+  "five-eyes": [
+    {
+      "id": "australia",
+      "start": null
+    },
+    {
+      "id": "canada",
+      "start": null
+    },
+    {
+      "id": "new-zealand",
+      "start": null
+    },
+    {
+      "id": "united-kingdom",
+      "start": null
+    },
+    {
+      "id": "united-states",
+      "start": null
+    }
+  ],
+  "european-union": [
+    {
+      "id": "austria",
+      "start": "1995-01-01"
+    },
+    {
+      "id": "belgium",
+      "start": "1957-03-25"
+    },
+    {
+      "id": "bulgaria",
+      "start": "2007-01-01"
+    },
+    {
+      "id": "croatia",
+      "start": "2013-07-01"
+    },
+    {
+      "id": "cyprus",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "czechia",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "denmark",
+      "start": "1973-01-01"
+    },
+    {
+      "id": "estonia",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "finland",
+      "start": "1995-01-01"
+    },
+    {
+      "id": "france",
+      "start": "1957-03-25"
+    },
+    {
+      "id": "germany",
+      "start": "1958-01-01"
+    },
+    {
+      "id": "greece",
+      "start": "1981-01-01"
+    },
+    {
+      "id": "hungary",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "ireland",
+      "start": "1973-01-01"
+    },
+    {
+      "id": "italy",
+      "start": "1957-03-25"
+    },
+    {
+      "id": "latvia",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "lithuania",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "luxembourg",
+      "start": "1957-03-25"
+    },
+    {
+      "id": "malta",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "poland",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "portugal",
+      "start": "1986-01-01"
+    },
+    {
+      "id": "romania",
+      "start": "2007-01-01"
+    },
+    {
+      "id": "slovakia",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "slovenia",
+      "start": "2004-05-01"
+    },
+    {
+      "id": "spain",
+      "start": "1986-01-01"
+    },
+    {
+      "id": "sweden",
+      "start": "1995-01-01"
+    }
+  ],
+  "g7": [
+    {
+      "id": "canada",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "france",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "germany",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "italy",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "japan",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "united-kingdom",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "united-states",
+      "start": null
+    }
+  ],
+  "g20": [
+    {
+      "id": "argentina",
+      "start": null
+    },
+    {
+      "id": "australia",
+      "start": null
+    },
+    {
+      "id": "brazil",
+      "start": null
+    },
+    {
+      "id": "canada",
+      "start": null
+    },
+    {
+      "id": "china",
+      "start": null
+    },
+    {
+      "id": "france",
+      "start": "1999-09-26"
+    },
+    {
+      "id": "germany",
+      "start": "1999-09-26"
+    },
+    {
+      "id": "india",
+      "start": null
+    },
+    {
+      "id": "indonesia",
+      "start": null
+    },
+    {
+      "id": "italy",
+      "start": null
+    },
+    {
+      "id": "japan",
+      "start": null
+    },
+    {
+      "id": "mexico",
+      "start": null
+    },
+    {
+      "id": "russia",
+      "start": "1999-09-26"
+    },
+    {
+      "id": "saudi-arabia",
+      "start": "1999-09-25"
+    },
+    {
+      "id": "south-africa",
+      "start": null
+    },
+    {
+      "id": "south-korea",
+      "start": null
+    },
+    {
+      "id": "turkey",
+      "start": "1999-09-29"
+    },
+    {
+      "id": "united-kingdom",
+      "start": "1999-09-26"
+    },
+    {
+      "id": "united-states",
+      "start": null
+    }
+  ],
+  "brics": [
+    {
+      "id": "brazil",
+      "start": "2009-06-16"
+    },
+    {
+      "id": "china",
+      "start": "2009-06-16"
+    },
+    {
+      "id": "egypt",
+      "start": null
+    },
+    {
+      "id": "ethiopia",
+      "start": null
+    },
+    {
+      "id": "india",
+      "start": "2009-06-16"
+    },
+    {
+      "id": "indonesia",
+      "start": null
+    },
+    {
+      "id": "iran",
+      "start": null
+    },
+    {
+      "id": "russia",
+      "start": "2009-06-16"
+    },
+    {
+      "id": "south-africa",
+      "start": "2010-12-24"
+    },
+    {
+      "id": "united-arab-emirates",
+      "start": null
+    }
+  ],
+  "sco": [
+    {
+      "id": "china",
+      "start": "1996-04-26"
+    },
+    {
+      "id": "india",
+      "start": null
+    },
+    {
+      "id": "kazakhstan",
+      "start": "1996-04-26"
+    },
+    {
+      "id": "kyrgyzstan",
+      "start": "1996-04-26"
+    },
+    {
+      "id": "pakistan",
+      "start": null
+    },
+    {
+      "id": "russia",
+      "start": "1996-04-26"
+    },
+    {
+      "id": "tajikistan",
+      "start": "1996-04-26"
+    },
+    {
+      "id": "uzbekistan",
+      "start": "2001-06-15"
+    }
+  ],
+  "asean": [
+    {
+      "id": "australia",
+      "start": null
+    },
+    {
+      "id": "brunei",
+      "start": "1984-01-08"
+    },
+    {
+      "id": "burma",
+      "start": "1997-07-23"
+    },
+    {
+      "id": "cambodia",
+      "start": "1999-04-30"
+    },
+    {
+      "id": "indonesia",
+      "start": "1967-08-08"
+    },
+    {
+      "id": "laos",
+      "start": "1997-07-23"
+    },
+    {
+      "id": "malaysia",
+      "start": "1967-08-08"
+    },
+    {
+      "id": "philippines",
+      "start": "1967-08-08"
+    },
+    {
+      "id": "singapore",
+      "start": "1967-08-08"
+    },
+    {
+      "id": "thailand",
+      "start": "1967-08-08"
+    },
+    {
+      "id": "timor-leste",
+      "start": "2025-10-26"
+    },
+    {
+      "id": "vietnam",
+      "start": "1995-07-28"
+    }
+  ],
+  "african-union": [
+    {
+      "id": "algeria",
+      "start": "1963-05-25"
+    },
+    {
+      "id": "angola",
+      "start": "1979-02-11"
+    },
+    {
+      "id": "benin",
+      "start": null
+    },
+    {
+      "id": "botswana",
+      "start": "1966-10-31"
+    },
+    {
+      "id": "burkina-faso",
+      "start": null
+    },
+    {
+      "id": "burundi",
+      "start": "1963-05-25"
+    },
+    {
+      "id": "cabo-verde",
+      "start": null
+    },
+    {
+      "id": "cameroon",
+      "start": null
+    },
+    {
+      "id": "central-african-republic",
+      "start": null
+    },
+    {
+      "id": "chad",
+      "start": null
+    },
+    {
+      "id": "comoros",
+      "start": null
+    },
+    {
+      "id": "cote-divoire",
+      "start": null
+    },
+    {
+      "id": "democratic-republic-of-the-congo",
+      "start": null
+    },
+    {
+      "id": "djibouti",
+      "start": null
+    },
+    {
+      "id": "egypt",
+      "start": "2002-07-09"
+    },
+    {
+      "id": "equatorial-guinea",
+      "start": null
+    },
+    {
+      "id": "eritrea",
+      "start": null
+    },
+    {
+      "id": "eswatini",
+      "start": null
+    },
+    {
+      "id": "ethiopia",
+      "start": null
+    },
+    {
+      "id": "gabon",
+      "start": null
+    },
+    {
+      "id": "ghana",
+      "start": null
+    },
+    {
+      "id": "guinea",
+      "start": "1963-01-01"
+    },
+    {
+      "id": "guinea-bissau",
+      "start": null
+    },
+    {
+      "id": "kenya",
+      "start": "1963-12-13"
+    },
+    {
+      "id": "lesotho",
+      "start": null
+    },
+    {
+      "id": "liberia",
+      "start": null
+    },
+    {
+      "id": "libya",
+      "start": null
+    },
+    {
+      "id": "madagascar",
+      "start": null
+    },
+    {
+      "id": "malawi",
+      "start": null
+    },
+    {
+      "id": "mali",
+      "start": null
+    },
+    {
+      "id": "mauritania",
+      "start": "1963-05-25"
+    },
+    {
+      "id": "mauritius",
+      "start": null
+    },
+    {
+      "id": "morocco",
+      "start": null
+    },
+    {
+      "id": "mozambique",
+      "start": null
+    },
+    {
+      "id": "namibia",
+      "start": null
+    },
+    {
+      "id": "niger",
+      "start": null
+    },
+    {
+      "id": "nigeria",
+      "start": null
+    },
+    {
+      "id": "republic-of-the-congo",
+      "start": null
+    },
+    {
+      "id": "rwanda",
+      "start": null
+    },
+    {
+      "id": "sao-tome-and-principe",
+      "start": null
+    },
+    {
+      "id": "senegal",
+      "start": null
+    },
+    {
+      "id": "seychelles",
+      "start": null
+    },
+    {
+      "id": "sierra-leone",
+      "start": null
+    },
+    {
+      "id": "somalia",
+      "start": null
+    },
+    {
+      "id": "south-africa",
+      "start": "1994-06-06"
+    },
+    {
+      "id": "south-sudan",
+      "start": null
+    },
+    {
+      "id": "sudan",
+      "start": null
+    },
+    {
+      "id": "tanzania",
+      "start": "1964-01-16"
+    },
+    {
+      "id": "the-gambia",
+      "start": null
+    },
+    {
+      "id": "togo",
+      "start": null
+    },
+    {
+      "id": "tunisia",
+      "start": null
+    },
+    {
+      "id": "uganda",
+      "start": null
+    },
+    {
+      "id": "zambia",
+      "start": null
+    },
+    {
+      "id": "zimbabwe",
+      "start": null
+    }
+  ],
+  "arab-league": [
+    {
+      "id": "algeria",
+      "start": "1962-08-16"
+    },
+    {
+      "id": "bahrain",
+      "start": "1971-09-11"
+    },
+    {
+      "id": "comoros",
+      "start": "1993-11-20"
+    },
+    {
+      "id": "djibouti",
+      "start": "1977-09-04"
+    },
+    {
+      "id": "egypt",
+      "start": "1945-03-22"
+    },
+    {
+      "id": "iraq",
+      "start": "1945-03-22"
+    },
+    {
+      "id": "jordan",
+      "start": "1946-05-25"
+    },
+    {
+      "id": "kuwait",
+      "start": "1961-07-20"
+    },
+    {
+      "id": "lebanon",
+      "start": "1945-03-22"
+    },
+    {
+      "id": "libya",
+      "start": "1953-03-28"
+    },
+    {
+      "id": "mauritania",
+      "start": "1973-11-26"
+    },
+    {
+      "id": "morocco",
+      "start": "1958-10-01"
+    },
+    {
+      "id": "oman",
+      "start": "1971-01-01"
+    },
+    {
+      "id": "qatar",
+      "start": "1971-09-11"
+    },
+    {
+      "id": "saudi-arabia",
+      "start": "1945-03-22"
+    },
+    {
+      "id": "somalia",
+      "start": "1974-02-14"
+    },
+    {
+      "id": "sudan",
+      "start": "1956-01-19"
+    },
+    {
+      "id": "syria",
+      "start": "1945-03-22"
+    },
+    {
+      "id": "tunisia",
+      "start": "1958-10-01"
+    },
+    {
+      "id": "united-arab-emirates",
+      "start": "1971-12-06"
+    },
+    {
+      "id": "yemen",
+      "start": "1945-05-05"
+    }
+  ],
+  "gcc": [
+    {
+      "id": "bahrain",
+      "start": null
+    },
+    {
+      "id": "oman",
+      "start": "1981-01-01"
+    },
+    {
+      "id": "saudi-arabia",
+      "start": "1981-05-25"
+    }
+  ],
+  "opec": [
+    {
+      "id": "algeria",
+      "start": "1969-07-01"
+    },
+    {
+      "id": "angola",
+      "start": "2007-03-01"
+    },
+    {
+      "id": "equatorial-guinea",
+      "start": "2017-05-01"
+    },
+    {
+      "id": "gabon",
+      "start": "2016-07-01"
+    },
+    {
+      "id": "iran",
+      "start": "1960-09-01"
+    },
+    {
+      "id": "iraq",
+      "start": "1960-09-01"
+    },
+    {
+      "id": "kuwait",
+      "start": "1960-09-01"
+    },
+    {
+      "id": "libya",
+      "start": "1962-12-01"
+    },
+    {
+      "id": "nigeria",
+      "start": "1971-07-01"
+    },
+    {
+      "id": "republic-of-the-congo",
+      "start": "2018-06-01"
+    },
+    {
+      "id": "saudi-arabia",
+      "start": "1960-09-01"
+    },
+    {
+      "id": "united-arab-emirates",
+      "start": "1967-03-01"
+    },
+    {
+      "id": "venezuela",
+      "start": "1960-09-01"
+    }
+  ],
+  "commonwealth": [
+    {
+      "id": "antigua-and-barbuda",
+      "start": "1981-01-01"
+    },
+    {
+      "id": "australia",
+      "start": "1931-01-01"
+    },
+    {
+      "id": "bangladesh",
+      "start": "1972-04-18"
+    },
+    {
+      "id": "barbados",
+      "start": "1966-01-01"
+    },
+    {
+      "id": "belize",
+      "start": "1981-01-01"
+    },
+    {
+      "id": "botswana",
+      "start": "1966-01-01"
+    },
+    {
+      "id": "brunei",
+      "start": "1984-01-01"
+    },
+    {
+      "id": "cameroon",
+      "start": "1960-01-01"
+    },
+    {
+      "id": "canada",
+      "start": "1931-01-01"
+    },
+    {
+      "id": "cyprus",
+      "start": "1961-01-01"
+    },
+    {
+      "id": "dominica",
+      "start": "1978-01-01"
+    },
+    {
+      "id": "eswatini",
+      "start": "1968-01-01"
+    },
+    {
+      "id": "fiji",
+      "start": "2014-09-01"
+    },
+    {
+      "id": "gabon",
+      "start": "2022-06-25"
+    },
+    {
+      "id": "ghana",
+      "start": "1957-01-01"
+    },
+    {
+      "id": "grenada",
+      "start": "1974-01-01"
+    },
+    {
+      "id": "guyana",
+      "start": "1966-01-01"
+    },
+    {
+      "id": "india",
+      "start": "1947-08-15"
+    },
+    {
+      "id": "jamaica",
+      "start": "1978-01-01"
+    },
+    {
+      "id": "kenya",
+      "start": "1963-12-12"
+    },
+    {
+      "id": "kiribati",
+      "start": "1979-07-12"
+    },
+    {
+      "id": "lesotho",
+      "start": "1966-01-01"
+    },
+    {
+      "id": "malawi",
+      "start": "1964-01-01"
+    },
+    {
+      "id": "malaysia",
+      "start": "1957-01-01"
+    },
+    {
+      "id": "maldives",
+      "start": "2020-02-01"
+    },
+    {
+      "id": "malta",
+      "start": "1964-01-01"
+    },
+    {
+      "id": "mauritius",
+      "start": "1968-01-01"
+    },
+    {
+      "id": "mozambique",
+      "start": "1995-01-01"
+    },
+    {
+      "id": "namibia",
+      "start": "1990-01-01"
+    },
+    {
+      "id": "nauru",
+      "start": "1999-01-01"
+    },
+    {
+      "id": "new-zealand",
+      "start": "1931-01-01"
+    },
+    {
+      "id": "nigeria",
+      "start": "1999-01-01"
+    },
+    {
+      "id": "pakistan",
+      "start": "1989-01-01"
+    },
+    {
+      "id": "papua-new-guinea",
+      "start": "1975-01-01"
+    },
+    {
+      "id": "rwanda",
+      "start": "2009-11-29"
+    },
+    {
+      "id": "saint-kitts-and-nevis",
+      "start": "1983-01-01"
+    },
+    {
+      "id": "saint-lucia",
+      "start": "1979-01-01"
+    },
+    {
+      "id": "saint-vincent-and-the-grenadines",
+      "start": "1979-01-01"
+    },
+    {
+      "id": "samoa",
+      "start": "1970-01-01"
+    },
+    {
+      "id": "seychelles",
+      "start": "1976-01-01"
+    },
+    {
+      "id": "sierra-leone",
+      "start": "1961-01-01"
+    },
+    {
+      "id": "singapore",
+      "start": "1965-01-01"
+    },
+    {
+      "id": "solomon-islands",
+      "start": "1978-01-01"
+    },
+    {
+      "id": "south-africa",
+      "start": "1931-12-11"
+    },
+    {
+      "id": "sri-lanka",
+      "start": "1948-01-01"
+    },
+    {
+      "id": "tanzania",
+      "start": "1961-12-09"
+    },
+    {
+      "id": "the-bahamas",
+      "start": "1973-01-01"
+    },
+    {
+      "id": "the-gambia",
+      "start": "2018-02-08"
+    },
+    {
+      "id": "togo",
+      "start": "2022-06-25"
+    },
+    {
+      "id": "tonga",
+      "start": "1970-01-01"
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "start": "1962-01-01"
+    },
+    {
+      "id": "tuvalu",
+      "start": "1978-01-01"
+    },
+    {
+      "id": "uganda",
+      "start": "1962-01-01"
+    },
+    {
+      "id": "vanuatu",
+      "start": "1980-01-01"
+    },
+    {
+      "id": "zambia",
+      "start": "1964-01-01"
+    }
+  ],
+  "oecd": [
+    {
+      "id": "australia",
+      "start": null
+    },
+    {
+      "id": "austria",
+      "start": null
+    },
+    {
+      "id": "belgium",
+      "start": null
+    },
+    {
+      "id": "canada",
+      "start": null
+    },
+    {
+      "id": "chile",
+      "start": null
+    },
+    {
+      "id": "colombia",
+      "start": "2020-01-01"
+    },
+    {
+      "id": "costa-rica",
+      "start": "2021-05-01"
+    },
+    {
+      "id": "czechia",
+      "start": null
+    },
+    {
+      "id": "estonia",
+      "start": null
+    },
+    {
+      "id": "finland",
+      "start": "1969-01-01"
+    },
+    {
+      "id": "france",
+      "start": "1961-08-07"
+    },
+    {
+      "id": "germany",
+      "start": "1961-09-27"
+    },
+    {
+      "id": "greece",
+      "start": "1961-09-30"
+    },
+    {
+      "id": "hungary",
+      "start": "1996-05-07"
+    },
+    {
+      "id": "iceland",
+      "start": null
+    },
+    {
+      "id": "ireland",
+      "start": null
+    },
+    {
+      "id": "israel",
+      "start": "2010-09-07"
+    },
+    {
+      "id": "italy",
+      "start": "1962-03-29"
+    },
+    {
+      "id": "japan",
+      "start": null
+    },
+    {
+      "id": "latvia",
+      "start": "2016-06-16"
+    },
+    {
+      "id": "lithuania",
+      "start": "2018-07-05"
+    },
+    {
+      "id": "luxembourg",
+      "start": null
+    },
+    {
+      "id": "mexico",
+      "start": null
+    },
+    {
+      "id": "new-zealand",
+      "start": null
+    },
+    {
+      "id": "norway",
+      "start": null
+    },
+    {
+      "id": "poland",
+      "start": "1996-11-22"
+    },
+    {
+      "id": "portugal",
+      "start": "1961-08-04"
+    },
+    {
+      "id": "slovakia",
+      "start": null
+    },
+    {
+      "id": "slovenia",
+      "start": null
+    },
+    {
+      "id": "south-korea",
+      "start": "1996-12-12"
+    },
+    {
+      "id": "spain",
+      "start": null
+    },
+    {
+      "id": "sweden",
+      "start": null
+    },
+    {
+      "id": "switzerland",
+      "start": null
+    },
+    {
+      "id": "turkey",
+      "start": null
+    },
+    {
+      "id": "united-kingdom",
+      "start": "1961-05-02"
+    },
+    {
+      "id": "united-states",
+      "start": null
+    }
+  ],
+  "eaeu": [
+    {
+      "id": "armenia",
+      "start": "2014-10-10"
+    },
+    {
+      "id": "belarus",
+      "start": "2014-05-29"
+    },
+    {
+      "id": "kazakhstan",
+      "start": "2014-05-29"
+    },
+    {
+      "id": "kyrgyzstan",
+      "start": "2014-12-23"
+    },
+    {
+      "id": "russia",
+      "start": "2014-05-29"
+    }
+  ]
+}

@@ -207,6 +207,8 @@ main:focus { outline: none; }
 .field dl.sub dd { margin: 0; }
 .field .note { margin-top: 6px; font-size: .9rem; color: var(--ink-3); }
 .field .src { margin-top: 6px; font-size: .8rem; color: var(--ink-3); }
+.field .trend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--ink-2); margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.field .trend svg { color: var(--chart-bar); flex: none; }
 @media (max-width: 640px) { .field { grid-template-columns: 1fr; } .field dl.sub { grid-template-columns: 1fr; } .field dl.sub dd { margin-bottom: 6px; } }
 
 .dataset-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }

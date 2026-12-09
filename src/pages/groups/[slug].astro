@@ -1,0 +1,89 @@
+---
+// One alliance or group: its members on a map and in a table with join dates.
+import Base from '../../layouts/Base.astro';
+import { getGroups, groupMembers, getEntities, flagEmoji, nameIn, SITE } from '../../lib/data.js';
+import { worldMap } from '../../lib/charts.js';
+import { breadcrumbs, dataset } from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return getGroups().filter((g) => groupMembers(g.slug).length).map((g) => ({ params: { slug: g.slug } }));
+}
+const g = getGroups().find((x) => x.slug === Astro.params.slug);
+const members = groupMembers(g.slug);
+const dated = members.filter((m) => m.since);
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const newest = [...dated].sort((a, b) => b.since.localeCompare(a.since))[0];
+const founders = dated.filter((m) => m.since === dated[0]?.since);
+const asOf = members.map((m) => m.obs.retrieved_at).filter(Boolean).sort().at(-1);
+const names = (list) => list.map((m) => m.entity.name).join(', ').replace(/, ([^,]+)$/, ' and $1');
+const title = `${g.name} members: list of all ${members.length} countries`;
+const description = `All ${members.length} member countries of ${g.full_name === g.name ? g.name : `${g.name}, the ${g.full_name}`}, with the date each joined${newest ? `. Newest: ${newest.entity.name} (${newest.since.slice(0, 4)})` : ''}.`;
+const qa = [
+  { id: 'how-many', q: `How many countries are in ${g.name}?`, a: `${g.name} has ${members.length} member countries: ${names([...members].sort((a, b) => a.entity.name.localeCompare(b.entity.name)))}.` },
+  ...(newest ? [{ id: 'newest', q: `Which country joined ${g.name} most recently?`, a: `${newest.entity.name} joined ${g.name} on ${longDate(newest.since)}.` }] : []),
+  ...(founders.length && dated.length === members.length ? [{ id: 'founders', q: `Who were the first members of ${g.name}?`, a: `${names(founders)} ${founders.length > 1 ? 'were members' : 'was a member'} from ${longDate(founders[0].since)}.` }] : []),
+];
+const jsonld = [
+  {
+    '@type': 'ItemList', '@id': `${SITE}/groups/${g.slug}/#list`, name: `Members of ${g.name}`, numberOfItems: members.length,
+    itemListElement: members.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.entity.name, url: `${SITE}/country/${m.entity.id}/` })),
+  },
+  dataset({
+    path: `/groups/${g.slug}/`, name: `${g.name} member countries`, description,
+    keywords: [`${g.name} members`, `${g.name} member countries`, `${g.full_name}`],
+    sourceIds: ['wikidata-groups'], spatial: { '@type': 'Place', name: 'World' }, modified: asOf,
+  }),
+  breadcrumbs([['Alliances and groups', '/groups/'], [g.name, `/groups/${g.slug}/`]]),
+  { '@type': 'FAQPage', '@id': `${SITE}/groups/${g.slug}/#faq`, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/groups/${g.slug}/#${x.id}` } })) },
+];
+const m = worldMap();
+const inGroup = new Map(members.map((x) => [x.entity.id, x]));
+const nameOf = new Map(getEntities().map((e) => [e.id, e.name]));
+const others = getGroups().filter((x) => x.slug !== g.slug && groupMembers(x.slug).length);
+---
+<Base title={title} description={description} jsonld={jsonld} nav="groups">
+  <nav class="breadcrumb"><a href="/groups/">Alliances and groups</a> / {g.name}</nav>
+  <h1>{g.name} member countries</h1>
+  <p class="lede">{g.full_name !== g.name && <>The {g.full_name}. </>}{g.about} Founded {g.founded}; {members.length} members.</p>
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+  <figure class="rank-map" aria-label={`World map of ${g.name} members`}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={`World map: ${g.name} members shaded`}>
+      {Object.entries(m.paths).map(([id, d]) => {
+        const x = inGroup.get(id);
+        return <path d={d} class={x ? 'q4' : 'q-none'}><title>{x ? `${x.entity.name}: member${x.since ? ` since ${x.since.slice(0, 4)}` : ''}` : (nameOf.get(id) ?? 'Not a member')}</title></path>;
+      })}
+    </svg>
+    <figcaption class="rm-legend"><span><i class="q4"></i>Member ({members.length})</span><span><i class="q-none"></i>Not a member</span></figcaption>
+  </figure>
+  <h2>All members, in order of joining</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>Country</th><th>Member since</th></tr></thead>
+      <tbody>
+        {members.map((x, i) => (
+          <tr>
+            <td class="num">{i + 1}</td>
+            <td><span class="flag" aria-hidden="true">{flagEmoji(x.entity.iso2)}</span> <a href={`/country/${x.entity.id}/#government.group_memberships`}>{x.entity.name}</a></td>
+            <td>{x.since ? longDate(x.since) : <span class="muted">date not recorded</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Source: <a href="https://www.wikidata.org/">Wikidata</a> (CC0, community-edited){asOf && <>, checked {longDate(asOf)}</>}. Full members only; observers and partners are left out. Join dates may be the date a treaty was signed or took effect. The member count was checked against {g.name}'s own list before publishing.</p>
+  <h2>Other alliances and groups</h2>
+  <ul class="chips">{others.map((x) => <li><a class="btn btn-sm" href={`/groups/${x.slug}/`}>{x.name}</a></li>)}</ul>
+</Base>
+
+<style>
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>

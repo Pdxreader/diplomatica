@@ -37,5 +37,44 @@
   "tier": "free",
   "rankable": true,
   "higher_is": "neutral"
+ },
+ {
+  "key": "military.expenditure_pct_gdp",
+  "aliases": [],
+  "category": "military",
+  "label": "Military spending",
+  "description": "Government spending on the armed forces as a share of gross domestic product, as estimated in the CIA World Factbook final edition.",
+  "unit": "percent of GDP",
+  "value_type": "number",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": true,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "military.conscription",
+  "aliases": [],
+  "category": "military",
+  "label": "Mandatory military service",
+  "description": "Whether the country requires military service (conscription): compulsory, selective, in law but not enforced, or volunteers only.",
+  "unit": null,
+  "value_type": "text",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": false,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "military.conscription_months",
+  "aliases": [],
+  "category": "military",
+  "label": "Length of mandatory military service",
+  "description": "The standard conscript term in months, for countries with compulsory or selective military service (the shorter end where a range is given).",
+  "unit": "months",
+  "value_type": "number",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": true,
+  "higher_is": "neutral"
  }
 ]

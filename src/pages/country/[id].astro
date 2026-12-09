@@ -11,7 +11,7 @@ import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import {
   getEntities, getEntity, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
-  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
+  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references, history,
 } from '../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
 import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
@@ -23,6 +23,17 @@ export function getStaticPaths() {
 }
 
 const FACTBOOK = 'cia-factbook-final';
+// Fields that show every year they have, as a small trend line under the value.
+const TREND_FIELDS = new Set(['military.expenditure_pct_gdp']);
+const trendOf = (key) => {
+  if (!TREND_FIELDS.has(key)) return null;
+  const h = history(Astro.params.id, key);
+  if (h.length < 2) return null;
+  const vals = h.map((r) => r.value_num);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = h.map((r, i) => `${(i / (h.length - 1)) * 100},${22 - ((r.value_num - lo) / span) * 18}`).join(' ');
+  return { rows: h, pts };
+};
 const e = getEntity(Astro.params.id);
 const values = currentValues(e.id);
 const url = pageUrl(e);
@@ -464,6 +475,15 @@ const jsonld = {
                   </dt>
                   <dd>
                     <Blocks blocks={blocks} />
+                    {(() => { const t = trendOf(f.key); return t && (
+                      <p class="trend small">
+                        <svg viewBox="0 0 100 24" width="90" height="22" aria-hidden="true" preserveAspectRatio="none"><polyline points={t.pts} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" /></svg>
+                        {t.rows.map((r, i) => <>{i ? ' · ' : ''}{r.period}: {formatNum(r, f)}</>)}
+                      </p>
+                    ); })()}
+                    {f.key === 'government.group_memberships' && obs.value?.items && (
+                      <p class="small">{obs.value.items.map((it, i) => <>{i ? ' · ' : ''}<a href={`/groups/${it.slug}/`}>All {it.label} members</a></>)}</p>
+                    )}
                     {obs.note && <p class="note">{obs.note}</p>}
                     <p class="src">
                       {metaFor(obs) && <>{metaFor(obs)} · </>}

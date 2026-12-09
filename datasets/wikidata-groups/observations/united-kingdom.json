@@ -1,0 +1,59 @@
+[
+ {
+  "entity_id": "united-kingdom",
+  "field_key": "government.group_memberships",
+  "value": {
+   "items": [
+    {
+     "slug": "nato",
+     "label": "NATO",
+     "text": "Member since 4 April 1949",
+     "since": "1949-04-04"
+    },
+    {
+     "slug": "aukus",
+     "label": "AUKUS",
+     "text": "Member since 15 September 2021",
+     "since": "2021-09-15"
+    },
+    {
+     "slug": "five-eyes",
+     "label": "Five Eyes",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "g7",
+     "label": "G7",
+     "text": "Member since 1 January 1977",
+     "since": "1977-01-01"
+    },
+    {
+     "slug": "g20",
+     "label": "G20",
+     "text": "Member since 26 September 1999",
+     "since": "1999-09-26"
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "oecd",
+     "label": "OECD",
+     "text": "Member since 2 May 1961",
+     "since": "1961-05-02"
+    }
+   ]
+  },
+  "period": "2026-12-09",
+  "as_of": "2026-12-09",
+  "source_id": "wikidata-groups",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "retrieved_at": "2026-12-09",
+  "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
+ }
+]

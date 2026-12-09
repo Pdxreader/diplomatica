@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { activePersonnel } from './lib/military.mjs';
+import { activePersonnel, expenditurePct } from './lib/military.mjs';
+import { CONSCRIPTION, CONSCRIPTION_LABEL } from './lib/conscription.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'datasets/diplomatica-derived');
@@ -61,6 +62,24 @@ for (const e of entities) {
         note: `Active military personnel (CIA World Factbook final edition) divided by population (${pop.source_id === 'cia-factbook-final' ? 'CIA World Factbook' : pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}).` });
     }
   }
+  const dbase = { entity_id: e.id, as_of: RETRIEVED, source_id: 'diplomatica-derived', license_id: 'cc0-1.0', method: 'derived', retrieved_at: RETRIEVED };
+  // Military spending, % of GDP: every year the Factbook gives (usually five), so pages can show the trend.
+  for (const r of rows.filter((x) => x.field_key === 'military.expenditures')) {
+    const x = expenditurePct(r.value?.text);
+    if (!x) continue;
+    observations.push({ ...dbase, field_key: 'military.expenditure_pct_gdp', value: x.value, value_num: x.value, unit: 'percent of GDP', period: x.year,
+      note: `Read from the CIA World Factbook final edition: "${r.value.text}".` });
+  }
+  // Mandatory military service: coded by hand from the Factbook text (scripts/lib/conscription.mjs).
+  const svc = get('military.service_age_and_obligation');
+  const cs = CONSCRIPTION[e.id];
+  if (svc && cs) {
+    const yr = String(svc.value.text.match(/\((20\d\d)\)\s*$/)?.[1] ?? svc.period ?? '2025');
+    const note = `Classified by Diplomatica from the CIA World Factbook's "Military service age and obligation" text (final edition). See that field for ages and exceptions.`;
+    observations.push({ ...dbase, field_key: 'military.conscription', value: { text: CONSCRIPTION_LABEL[cs[0]], code: cs[0] }, period: yr, note });
+    if (cs[1] != null) observations.push({ ...dbase, field_key: 'military.conscription_months', value: cs[1], value_num: cs[1], unit: 'months', period: yr,
+      note: `${note} The shortest standard conscript term the text gives.` });
+  }
 }
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -97,6 +116,21 @@ fs.writeFileSync(path.join(OUT, 'fields.json'), JSON.stringify([
     key: 'military.active_personnel_per_1000', aliases: [], category: 'military', label: 'Active military personnel per 1,000 people',
     description: 'Active-duty military personnel for every 1,000 people in the population.',
     unit: 'per 1,000 people', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'neutral',
+  },
+  {
+    key: 'military.expenditure_pct_gdp', aliases: [], category: 'military', label: 'Military spending',
+    description: 'Government spending on the armed forces as a share of gross domestic product, as estimated in the CIA World Factbook final edition.',
+    unit: 'percent of GDP', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'neutral',
+  },
+  {
+    key: 'military.conscription', aliases: [], category: 'military', label: 'Mandatory military service',
+    description: 'Whether the country requires military service (conscription): compulsory, selective, in law but not enforced, or volunteers only.',
+    unit: null, value_type: 'text', factbook_name: null, tier: 'free', rankable: false, higher_is: 'neutral',
+  },
+  {
+    key: 'military.conscription_months', aliases: [], category: 'military', label: 'Length of mandatory military service',
+    description: 'The standard conscript term in months, for countries with compulsory or selective military service (the shorter end where a range is given).',
+    unit: 'months', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'neutral',
   },
 ], null, 1) + '\n');
 fs.writeFileSync(path.join(OUT, 'observations.json'), JSON.stringify(observations) + '\n');
