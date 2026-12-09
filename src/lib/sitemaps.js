@@ -8,7 +8,7 @@ const imagesOf = (id) => { const m = getMedia(id); return IMAGE_KINDS.filter((k)
 
 export const SITEMAPS = {
   pages: () => [
-    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/mcp-server/', 0.6],
+    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6],
     ['/compare/', 0.5], ['/holidays/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
