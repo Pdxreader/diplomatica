@@ -40,6 +40,7 @@ ${rankable}
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Terms of use, including how to reuse and cite our data: ${SITE}/terms/
 - Corrections: ${SITE}/corrections/
+- Free lesson plans for teachers (elementary, middle, high school; CC BY 4.0, with printable PDFs): ${SITE}/teach/
 - What happened to the CIA World Factbook, and where each section lives now: ${SITE}/cia-world-factbook/
 - CIA World Factbook alternatives compared (coverage, updates, citations): ${SITE}/cia-world-factbook-alternatives/
 

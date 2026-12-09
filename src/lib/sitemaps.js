@@ -1,6 +1,7 @@
 // The site's URL list, grouped for the sitemap index and IndexNow.
 import { getEntities, publicFields, getMedia, getGroups, groupMembers } from './data.js';
 import { holidayYears } from './holidays.js';
+import { LESSONS } from './lessons.js';
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
 const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
@@ -9,7 +10,7 @@ const imagesOf = (id) => { const m = getMedia(id); return IMAGE_KINDS.filter((k)
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6],
-    ['/compare/', 0.5], ['/holidays/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/groups/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
+    ['/compare/', 0.5], ['/holidays/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],
@@ -17,6 +18,7 @@ export const SITEMAPS = {
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
+  lessons: () => LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7]),
   fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
 };
 
