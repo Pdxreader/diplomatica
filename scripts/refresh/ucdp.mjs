@@ -56,8 +56,8 @@ async function ucdpCsv(name, urlOf) {
     const list = execFileSync('unzip', ['-Z1', zip], { encoding: 'utf8' }).split('\n').filter((f) => /\.csv$/i.test(f));
     if (!list.length) throw new Error(`${name} ${v}: no CSV in the zip`);
     const text = execFileSync('unzip', ['-p', zip, list[0]], { encoding: 'utf8', maxBuffer: 512 << 20 }).replace(/^﻿/, '');
-    const rows = parseCsv(text).map((r) => Object.fromEntries(Object.entries(r).map(([k, x]) => [k.trim().toLowerCase(), x])));
-    console.log(`${name}: version ${dotted(v)}, ${rows.length} rows, columns ${Object.keys(rows[0] ?? {}).slice(0, 12).join(', ')}...`);
+    const rows = parseCsv(text).map((r) => Object.fromEntries(Object.entries(r).map(([k, x]) => [k.trim().toLowerCase().replace(/_cy$/, ''), x])));
+    console.log(`${name}: version ${dotted(v)}, ${rows.length} rows, columns ${Object.keys(rows[0] ?? {}).join(', ')}`);
     return { version: v, rows };
   }
   throw new Error(`${name}: no version found among ${VERSIONS.join(', ')}`);
@@ -70,25 +70,25 @@ const ISRAEL_NOTE = 'UCDP records deaths in the West Bank and Gaza under Israel,
 
 // ---------- Country-year deaths ----------
 export const CY_FIELDS = [
-  { key: 'conflict.deaths_total', col: 'cumulative_total_deaths_in_orgvio_best_cy', low: 'cumulative_total_deaths_in_orgvio_low_cy', high: 'cumulative_total_deaths_in_orgvio_high_cy', all: true,
+  { key: 'conflict.deaths_total', col: 'cumulative_total_deaths_in_orgvio_best', low: 'cumulative_total_deaths_in_orgvio_low', high: 'cumulative_total_deaths_in_orgvio_high', all: true,
     label: 'Deaths in organized violence', description: 'Everyone killed on the country\'s territory in the year in state-based armed conflict, fighting between non-state groups, and one-sided violence against civilians, as counted by UCDP (best estimate). Only events with a known perpetrator and at least 25 deaths in the year for that conflict, dyad or actor count.' },
-  { key: 'conflict.battle_deaths', col: 'sb_total_deaths_best_cy', low: 'sb_total_deaths_low_cy', high: 'sb_total_deaths_high_cy', all: true,
+  { key: 'conflict.battle_deaths', col: 'sb_total_deaths_best', low: 'sb_total_deaths_low', high: 'sb_total_deaths_high', all: true,
     label: 'Battle deaths in state-based conflict', description: 'Deaths on the country\'s territory in fighting where at least one side is a government (combatants and civilians killed in the fighting), as counted by UCDP (best estimate).' },
-  { key: 'conflict.non_state_deaths', col: 'ns_total_deaths_best_cy', low: 'ns_total_deaths_low_cy', high: 'ns_total_deaths_high_cy',
+  { key: 'conflict.non_state_deaths', col: 'ns_total_deaths_best', low: 'ns_total_deaths_low', high: 'ns_total_deaths_high',
     label: 'Deaths in non-state conflict', description: 'Deaths on the country\'s territory in fighting between armed groups where neither side is a government (rebel groups, militias, organized criminal or communal groups), as counted by UCDP (best estimate).' },
-  { key: 'conflict.one_sided_deaths', col: 'os_total_deaths_best_cy', low: 'os_total_deaths_low_cy', high: 'os_total_deaths_high_cy',
+  { key: 'conflict.one_sided_deaths', col: 'os_total_deaths_best', low: 'os_total_deaths_low', high: 'os_total_deaths_high',
     label: 'Civilians killed in one-sided violence', description: 'Civilians deliberately killed on the country\'s territory by a government or a formally organized armed group, as counted by UCDP (best estimate).' },
 ];
 
 export function cyRows(rows, version) {
   const v = dotted(version);
-  const years = rows.map((r) => num(r.year_cy)).filter(Boolean);
+  const years = rows.map((r) => num(r.year)).filter(Boolean);
   const last = Math.max(...years);
   const out = new Map();
   const world = new Map(); // key -> year -> sum
   const push = (id, r) => { if (!out.has(id)) out.set(id, []); out.get(id).push(r); };
   for (const r of rows) {
-    const year = num(r.year_cy);
+    const year = num(r.year);
     if (!year || year < FIRST_YEAR) continue;
     for (const f of CY_FIELDS) {
       const best = num(r[f.col]);
@@ -96,7 +96,7 @@ export function cyRows(rows, version) {
       if (!world.has(f.key)) world.set(f.key, new Map());
       world.get(f.key).set(year, (world.get(f.key).get(year) ?? 0) + best);
     }
-    const id = entityFor(r.country_id_cy, year);
+    const id = entityFor(r.country_id, year);
     if (!id) continue;
     for (const f of CY_FIELDS) {
       if (!f.all && year <= last - RECENT) continue;
@@ -205,7 +205,7 @@ async function main() {
   const brd = await ucdpCsv('Battle-Related Deaths (conflict)', (v) => `https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-${v}-csv.zip`);
 
   // Unmapped country codes, so a new state shows up in the log.
-  const unmapped = new Set(cy.rows.filter((r) => num(r.year_cy) >= 1992 && !entityFor(r.country_id_cy, num(r.year_cy))).map((r) => `${r.country_id_cy} ${r.country_cy}`));
+  const unmapped = new Set(cy.rows.filter((r) => num(r.year) >= 1992 && !entityFor(r.country_id, num(r.year))).map((r) => `${r.country_id} ${r.country}`));
   if (unmapped.size) console.log(`Not mapped to a page: ${[...unmapped].join('; ')}`);
 
   const a = cyRows(cy.rows, cy.version);
@@ -223,7 +223,7 @@ async function main() {
   writeJson('datasets/ucdp-orgvio-cy/fields.json', CY_FIELDS.map((f) => ({ key: f.key, aliases: [], category: 'conflict', label: f.label, description: f.description, unit: 'deaths', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'worse' })));
   console.log(`ucdp-orgvio-cy: ${ra.entities} places, ${ra.total} rows, ${ra.changed} changed (to ${a.last})`);
 
-  const covered = new Set(cy.rows.filter((r) => num(r.year_cy) === a.last).map((r) => entityFor(r.country_id_cy, a.last)).filter(Boolean));
+  const covered = new Set(cy.rows.filter((r) => num(r.year) === a.last).map((r) => entityFor(r.country_id, a.last)).filter(Boolean));
   const b = acdRows(acd.rows, brd.rows, acd.version, covered);
   const rb = writeObservations('ucdp-prio-acd', b.rows, { keyOf: (x) => x.field_key });
   writeJson('datasets/ucdp-prio-acd/source.json', {
