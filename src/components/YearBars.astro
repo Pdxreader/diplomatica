@@ -1,0 +1,26 @@
+---
+// A small bar chart of one value per year (e.g. deaths in conflict 1989-2025), drawn as
+// inline SVG. rows: [{ period, value_num }], oldest first. The numbers are also in a
+// visually hidden table for screen readers.
+interface Props { rows: { period: string; value_num: number }[]; label: string; unit?: string }
+const { rows, label, unit = '' } = Astro.props;
+const W = 600, H = 120, pad = 18;
+const max = Math.max(1, ...rows.map((r) => r.value_num));
+const bw = (W - 4) / rows.length;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const peak = rows.reduce((a, b) => (b.value_num > a.value_num ? b : a), rows[0]);
+const ticks = rows.filter((_, i) => i === 0 || i === rows.length - 1 || (Number(rows[i].period) % 5 === 0 && i > 2 && i < rows.length - 3));
+---
+<figure class="year-bars">
+  <svg class="bars-chart" viewBox={`0 0 ${W} ${H + pad}`} role="img" aria-label={`${label}, ${rows[0].period} to ${rows.at(-1).period}. Peak ${fmt(peak.value_num)}${unit ? ` ${unit}` : ''} in ${peak.period}.`}>
+    {rows.map((r, i) => {
+      const h = r.value_num ? Math.max(1.5, (r.value_num / max) * (H - 6)) : 0;
+      return <rect x={2 + i * bw + bw * 0.12} y={H - h} width={bw * 0.76} height={h}><title>{r.period}: {fmt(r.value_num)}{unit ? ` ${unit}` : ''}</title></rect>;
+    })}
+    <line x1="0" x2={W} y1={H + 0.5} y2={H + 0.5} stroke="var(--line)" />
+    {ticks.map((r) => <text x={2 + rows.indexOf(r) * bw + bw / 2} y={H + 13} text-anchor="middle">{r.period}</text>)}
+  </svg>
+  <figcaption class="small muted">{label}, {rows[0].period} to {rows.at(-1).period}. Highest: {fmt(peak.value_num)} in {peak.period}.</figcaption>
+  <table class="visually-hidden"><caption>{label}</caption><tbody>{rows.map((r) => <tr><th scope="row">{r.period}</th><td>{fmt(r.value_num)}</td></tr>)}</tbody></table>
+</figure>
+<style>.year-bars { margin: 8px 0 4px; max-width: 640px; }</style>

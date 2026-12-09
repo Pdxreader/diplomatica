@@ -96,8 +96,8 @@ async function main() {
   if (byEntity.size < 150) throw new Error(`only ${byEntity.size} places; not overwriting`);
   const res = writeObservations(SOURCE, byEntity);
   writeJson(`datasets/${SOURCE}/licenses.json`, { about: 'Licence of each WGI series as read from the World Bank metadata API on the last refresh.', checked: TODAY, series: licenses });
-  writeJson(`datasets/${SOURCE}/fields.json`, DIMENSIONS.map((d) => ({
-    key: d.key, aliases: [], category: 'governance', label: d.label,
+  writeJson(`datasets/${SOURCE}/fields.json`, DIMENSIONS.map((d, i) => ({
+    key: d.key, order: 1 + i, aliases: [], category: 'governance', label: d.label,
     description: `${d.description} World Bank governance score from 0 (worst) to 100 (best), combining surveys of households and firms, expert assessments and NGO ratings; it carries a margin of error, so small gaps between countries are not meaningful.`,
     unit: 'score (0-100)', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'better',
   })));

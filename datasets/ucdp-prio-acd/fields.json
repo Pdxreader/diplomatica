@@ -1,6 +1,7 @@
 [
   {
     "key": "conflict.status",
+    "order": 1,
     "aliases": [],
     "category": "conflict",
     "label": "Armed conflict status",
@@ -14,6 +15,7 @@
   },
   {
     "key": "conflict.active_conflicts",
+    "order": 2,
     "aliases": [],
     "category": "conflict",
     "label": "Active armed conflicts",
@@ -27,6 +29,7 @@
   },
   {
     "key": "conflict.foreign_conflicts",
+    "order": 3,
     "aliases": [],
     "category": "conflict",
     "label": "Armed conflicts abroad",

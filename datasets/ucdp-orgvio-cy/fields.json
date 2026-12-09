@@ -1,6 +1,7 @@
 [
   {
     "key": "conflict.deaths_total",
+    "order": 4,
     "aliases": [],
     "category": "conflict",
     "label": "Deaths in organized violence",
@@ -14,6 +15,7 @@
   },
   {
     "key": "conflict.battle_deaths",
+    "order": 5,
     "aliases": [],
     "category": "conflict",
     "label": "Battle deaths in state-based conflict",
@@ -27,6 +29,7 @@
   },
   {
     "key": "conflict.non_state_deaths",
+    "order": 6,
     "aliases": [],
     "category": "conflict",
     "label": "Deaths in non-state conflict",
@@ -40,6 +43,7 @@
   },
   {
     "key": "conflict.one_sided_deaths",
+    "order": 7,
     "aliases": [],
     "category": "conflict",
     "label": "Civilians killed in one-sided violence",

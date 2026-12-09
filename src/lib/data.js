@@ -275,6 +275,10 @@ export function formatNum(obs, f) {
   const unit = obs.unit ?? f?.unit;
   if (unit === 'USD') return formatUsd(n);
   if (unit === 'level (1-4)') return `Level ${n}`;
+  if (unit === 'score (0-100)') return `${formatNumber(n, 1)} out of 100`;
+  if (unit === 'deaths') return `${formatNumber(n, 0)} ${n === 1 ? 'death' : 'deaths'}`;
+  if (unit === 'conflicts') return `${formatNumber(n, 0)} ${n === 1 ? 'conflict' : 'conflicts'}`;
+  if (unit === 'intensity (0-2)') return ['No armed conflict', 'Minor armed conflict', 'War'][n] ?? '';
   if (unit === 'USD per month') return `${formatUsd(n)} a month`;
   if (unit === 'international $ (PPP) per month') return `${formatUsd(n)} a month (PPP)`;
   if (unit === 'hours per week') return `${formatNumber(n, 1)} hours a week`;

@@ -1,6 +1,7 @@
 [
   {
     "key": "governance.voice_accountability",
+    "order": 1,
     "aliases": [],
     "category": "governance",
     "label": "Voice and accountability",
@@ -14,6 +15,7 @@
   },
   {
     "key": "governance.political_stability",
+    "order": 2,
     "aliases": [],
     "category": "governance",
     "label": "Political stability and absence of violence",
@@ -27,6 +29,7 @@
   },
   {
     "key": "governance.government_effectiveness",
+    "order": 3,
     "aliases": [],
     "category": "governance",
     "label": "Government effectiveness",
@@ -40,6 +43,7 @@
   },
   {
     "key": "governance.regulatory_quality",
+    "order": 4,
     "aliases": [],
     "category": "governance",
     "label": "Regulatory quality",
@@ -53,6 +57,7 @@
   },
   {
     "key": "governance.rule_of_law",
+    "order": 5,
     "aliases": [],
     "category": "governance",
     "label": "Rule of law",
@@ -66,6 +71,7 @@
   },
   {
     "key": "governance.control_of_corruption",
+    "order": 6,
     "aliases": [],
     "category": "governance",
     "label": "Control of corruption",

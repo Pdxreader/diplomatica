@@ -222,7 +222,7 @@ async function main() {
     note: `Covers ${FIRST_YEAR}-${a.last}. Deaths are counted where they happened, by the country's borders. Citation: ${cite}`,
     refresh: 'npm run refresh:conflict',
   });
-  writeJson('datasets/ucdp-orgvio-cy/fields.json', CY_FIELDS.map((f) => ({ key: f.key, aliases: [], category: 'conflict', label: f.label, description: f.description, unit: 'deaths', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'worse' })));
+  writeJson('datasets/ucdp-orgvio-cy/fields.json', CY_FIELDS.map((f, i) => ({ key: f.key, order: 4 + i, aliases: [], category: 'conflict', label: f.label, description: f.description, unit: 'deaths', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'worse' })));
   console.log(`ucdp-orgvio-cy: ${ra.entities} places, ${ra.total} rows, ${ra.changed} changed (to ${a.last})`);
 
   const covered = new Set(cy.rows.filter((r) => num(r.year) === a.last).map((r) => entityFor(r.country_id, a.last)).filter(Boolean));
@@ -236,7 +236,7 @@ async function main() {
     note: `${b.active} state-based armed conflicts active in ${b.last}. Citation: Gleditsch, Nils Petter, Peter Wallensteen, Mikael Eriksson, Margareta Sollenberg & Håvard Strand (2002). Armed Conflict 1946-2001: A New Dataset. Journal of Peace Research 39(5); and the UCDP/PRIO Armed Conflict Dataset and UCDP Battle-Related Deaths Dataset codebooks, version ${dotted(acd.version)}.`,
     refresh: 'npm run refresh:conflict',
   });
-  writeJson('datasets/ucdp-prio-acd/fields.json', ACD_FIELDS.map((f) => ({ key: f.key, aliases: [], category: f.category, label: f.label, description: f.description, unit: f.unit, value_type: f.value_type, factbook_name: null, tier: 'free', rankable: f.rankable, higher_is: f.higher_is })));
+  writeJson('datasets/ucdp-prio-acd/fields.json', ACD_FIELDS.map((f, i) => ({ key: f.key, order: 1 + i, aliases: [], category: f.category, label: f.label, description: f.description, unit: f.unit, value_type: f.value_type, factbook_name: null, tier: 'free', rankable: f.rankable, higher_is: f.higher_is })));
   console.log(`ucdp-prio-acd: ${b.active} active conflicts in ${b.last}; ${rb.entities} places, ${rb.changed} changed`);
 }
 
