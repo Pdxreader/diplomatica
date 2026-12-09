@@ -5,10 +5,28 @@
   "value": {
    "items": [
     {
+     "slug": "nato",
+     "label": "NATO",
+     "text": "Member since 4 April 1949",
+     "since": "1949-04-04"
+    },
+    {
+     "slug": "european-union",
+     "label": "European Union",
+     "text": "Member since 25 March 1957",
+     "since": "1957-03-25"
+    },
+    {
      "slug": "g20",
      "label": "G20",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "oecd",
+     "label": "OECD",
+     "text": "Member since 29 March 1962",
+     "since": "1962-03-29"
     }
    ]
   },

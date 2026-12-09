@@ -15,6 +15,12 @@
      "label": "BRICS",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "asean",
+     "label": "ASEAN",
+     "text": "Member since 8 August 1967",
+     "since": "1967-08-08"
     }
    ]
   },

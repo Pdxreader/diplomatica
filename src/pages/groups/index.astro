@@ -10,7 +10,7 @@ const KINDS = [
   { id: 'economic', title: 'Economic groups' },
 ];
 const groups = getGroups().map((g) => ({ ...g, members: groupMembers(g.slug) })).filter((g) => g.members.length);
-const title = 'Alliances and groups: member countries of NATO, the EU, BRICS and more';
+const title = 'Alliances and groups: members of NATO, the EU, BRICS and more';
 const description = `Member lists with join dates for ${groups.length} alliances and groups, from NATO and CSTO to the EU, BRICS, the G20 and OPEC.`;
 const jsonld = [
   { '@type': 'CollectionPage', '@id': `${SITE}/groups/#page`, url: `${SITE}/groups/`, name: title, description },

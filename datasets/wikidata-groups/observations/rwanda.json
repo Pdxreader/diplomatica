@@ -9,6 +9,12 @@
      "label": "African Union",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member since 29 November 2009",
+     "since": "2009-11-29"
     }
    ]
   },

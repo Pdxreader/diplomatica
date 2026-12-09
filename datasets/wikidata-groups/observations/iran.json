@@ -9,6 +9,18 @@
      "label": "BRICS",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "sco",
+     "label": "SCO",
+     "text": "Member since 4 July 2023",
+     "since": "2023-07-04"
+    },
+    {
+     "slug": "opec",
+     "label": "OPEC",
+     "text": "Member since 1 September 1960",
+     "since": "1960-09-01"
     }
    ]
   },

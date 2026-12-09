@@ -9,6 +9,18 @@
      "label": "African Union",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "opec",
+     "label": "OPEC",
+     "text": "Member since 1 July 2016",
+     "since": "2016-07-01"
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member since 25 June 2022",
+     "since": "2022-06-25"
     }
    ]
   },

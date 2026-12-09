@@ -9,6 +9,12 @@
      "label": "CSTO",
      "text": "Member since 1 January 1994",
      "since": "1994-01-01"
+    },
+    {
+     "slug": "sco",
+     "label": "SCO",
+     "text": "Member since 26 April 1996",
+     "since": "1996-04-26"
     }
    ]
   },

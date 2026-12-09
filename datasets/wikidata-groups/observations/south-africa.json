@@ -21,6 +21,12 @@
      "label": "African Union",
      "text": "Member since 6 June 1994",
      "since": "1994-06-06"
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member since 11 December 1931",
+     "since": "1931-12-11"
     }
    ]
   },

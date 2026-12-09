@@ -15,6 +15,18 @@
      "label": "BRICS",
      "text": "Member since 16 June 2009",
      "since": "2009-06-16"
+    },
+    {
+     "slug": "sco",
+     "label": "SCO",
+     "text": "Member",
+     "since": null
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member since 15 August 1947",
+     "since": "1947-08-15"
     }
    ]
   },

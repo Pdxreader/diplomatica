@@ -9,6 +9,18 @@
      "label": "Five Eyes",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "commonwealth",
+     "label": "Commonwealth of Nations",
+     "text": "Member since 1 January 1931",
+     "since": "1931-01-01"
+    },
+    {
+     "slug": "oecd",
+     "label": "OECD",
+     "text": "Member",
+     "since": null
     }
    ]
   },

@@ -15,6 +15,12 @@
      "label": "Arab League",
      "text": "Member since 28 March 1953",
      "since": "1953-03-28"
+    },
+    {
+     "slug": "opec",
+     "label": "OPEC",
+     "text": "Member since 1 December 1962",
+     "since": "1962-12-01"
     }
    ]
   },

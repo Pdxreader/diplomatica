@@ -9,6 +9,12 @@
      "label": "African Union",
      "text": "Member",
      "since": null
+    },
+    {
+     "slug": "opec",
+     "label": "OPEC",
+     "text": "Member since 1 May 2017",
+     "since": "2017-05-01"
     }
    ]
   },

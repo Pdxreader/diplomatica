@@ -16,7 +16,7 @@ const newest = [...dated].sort((a, b) => b.since.localeCompare(a.since))[0];
 const founders = dated.filter((m) => m.since === dated[0]?.since);
 const asOf = members.map((m) => m.obs.retrieved_at).filter(Boolean).sort().at(-1);
 const names = (list) => list.map((m) => m.entity.name).join(', ').replace(/, ([^,]+)$/, ' and $1');
-const title = `${g.name} members: list of ${members.length} countries${g.name !== g.full_name ? ` (${g.full_name})` : ''}`;
+const title = `${g.name} members: list of all ${members.length} countries`;
 const description = `All ${members.length} member countries of ${g.full_name === g.name ? g.name : `${g.name}, the ${g.full_name}`}, with the date each joined${newest ? `. Newest: ${newest.entity.name} (${newest.since.slice(0, 4)})` : ''}.`;
 const qa = [
   { id: 'how-many', q: `How many countries are in ${g.name}?`, a: `${g.name} has ${members.length} member countries: ${names([...members].sort((a, b) => a.entity.name.localeCompare(b.entity.name)))}.` },
