@@ -17,6 +17,12 @@
      "since": "1958-01-01"
     },
     {
+     "slug": "g7",
+     "label": "G7",
+     "text": "Member since 1 January 1977",
+     "since": "1977-01-01"
+    },
+    {
      "slug": "g20",
      "label": "G20",
      "text": "Member since 26 September 1999",

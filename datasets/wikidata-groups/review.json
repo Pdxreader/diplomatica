@@ -1,9 +1,1 @@
-[
-  {
-    "group": "g7",
-    "expected": 7,
-    "found": null,
-    "members": null,
-    "action": "Check the group's official member list. If Wikidata is right, update \"expected\" in data/groups.json; if not, fix Wikidata or leave it."
-  }
-]
+[]

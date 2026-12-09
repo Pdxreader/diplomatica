@@ -183,7 +183,6 @@
       "start": null
     }
   ],
-  "quad": [],
   "european-union": [
     {
       "id": "austria",
@@ -288,6 +287,36 @@
     {
       "id": "sweden",
       "start": "1995-01-01"
+    }
+  ],
+  "g7": [
+    {
+      "id": "canada",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "france",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "germany",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "italy",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "japan",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "united-kingdom",
+      "start": "1977-01-01"
+    },
+    {
+      "id": "united-states",
+      "start": null
     }
   ],
   "g20": [
