@@ -134,9 +134,11 @@ const TYPE = { 1: 'extrasystemic', 2: 'interstate', 3: 'intrastate', 4: 'interna
 const INCOMP = { 1: 'territory', 2: 'government', 3: 'government and territory' };
 const INTENSITY = { 1: 'minor armed conflict (25 to 999 battle deaths in the year)', 2: 'war (1,000 or more battle deaths in the year)' };
 
+// UCDP adds former names in brackets ("Russia (Soviet Union)"); the short label drops them.
+const plain = (s) => String(s ?? '').replace(/\s*\([^)]*\)/g, '').trim();
 export function conflictName(c) {
-  if (String(c.type_of_conflict) === '2') return `${c.side_a.replace(/^Government of /, '')} vs ${c.side_b.replace(/^Government of /, '')}`;
-  const where = c.location.split(',')[0].trim();
+  if (String(c.type_of_conflict) === '2') return `${plain(c.side_a.replace(/^Government of /, ''))} vs ${plain(c.side_b.replace(/^Government of /, ''))}`;
+  const where = plain(c.location.split(',')[0]);
   return `${where}: ${c.territory_name?.trim() || 'Government'}`;
 }
 
