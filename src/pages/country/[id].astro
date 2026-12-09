@@ -10,6 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import YearBars from '../../components/YearBars.astro';
+import WarEstimates from '../../components/WarEstimates.astro';
 import { riskSnapshot } from '../../lib/risk.js';
 import {
   getEntities, getEntity, publicFields, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
@@ -506,7 +507,7 @@ const jsonld = {
                     {r && <span class="rank"><a href={`/rank/${f.key}/`}>Rank {r.rank} of {r.of}</a></span>}
                   </dt>
                   <dd>
-                    <Blocks blocks={blocks} />
+                    {f.key === 'conflict.military_death_estimates' ? <WarEstimates compact ids={[e.id, ...['russia', 'ukraine'].filter((x) => x !== e.id)]} /> : <Blocks blocks={blocks} />}
                     {(() => { const b = barsOf(f.key); return b && <YearBars rows={b} label={`${f.label} in ${the}`} unit="deaths" />; })()}
                     {f.key === 'conflict.active_conflicts' && <p class="small"><a href="/conflicts/">All armed conflicts in the world</a></p>}
                     {(() => { const t = trendOf(f.key); return t && (
