@@ -146,6 +146,32 @@ export function currentValue(entityId, key) {
   return getCurrent().get(entityId)?.get(key) ?? null;
 }
 
+// Every period of one field for one entity, oldest first, from the source that supplies
+// the current value (so a trend never mixes two publishers' methods).
+export function history(entityId, key) {
+  const cur = currentValue(entityId, key);
+  if (!cur) return [];
+  const byPeriod = new Map();
+  for (const r of getObservations().get(entityId) ?? []) {
+    if (r.field_key !== key || r.source_id !== cur.source_id || r.value_num == null || r.method === 'forecast') continue;
+    byPeriod.set(String(r.period), r);
+  }
+  return [...byPeriod.values()].sort((a, b) => periodKey(a.period).localeCompare(periodKey(b.period)));
+}
+
+// Members of an alliance or group (data/groups.json), from each country's
+// government.group_memberships value. Sorted by join date, then name.
+export const getGroups = once(() => readJson('data/groups.json'));
+export function groupMembers(slug) {
+  const out = [];
+  for (const e of getEntities()) {
+    const obs = currentValue(e.id, 'government.group_memberships');
+    const it = obs?.value?.items?.find((x) => x.slug === slug);
+    if (it) out.push({ entity: e, since: it.since ?? null, obs });
+  }
+  return out.sort((a, b) => (a.since ?? '9999').localeCompare(b.since ?? '9999') || a.entity.name.localeCompare(b.entity.name));
+}
+
 // Rankings among sovereign states, by value_num, highest first.
 const rankCache = new Map();
 export function ranking(key) {

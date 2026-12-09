@@ -118,7 +118,7 @@ fs.writeFileSync(path.join(OUT, 'fields.json'), JSON.stringify([
     unit: 'per 1,000 people', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'neutral',
   },
   {
-    key: 'military.expenditure_pct_gdp', aliases: [], category: 'military', label: 'Military spending (% of GDP)',
+    key: 'military.expenditure_pct_gdp', aliases: [], category: 'military', label: 'Military spending',
     description: 'Government spending on the armed forces as a share of gross domestic product, as estimated in the CIA World Factbook final edition.',
     unit: 'percent of GDP', value_type: 'number', factbook_name: null, tier: 'free', rankable: true, higher_is: 'neutral',
   },

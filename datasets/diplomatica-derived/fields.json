@@ -42,7 +42,7 @@
   "key": "military.expenditure_pct_gdp",
   "aliases": [],
   "category": "military",
-  "label": "Military spending (% of GDP)",
+  "label": "Military spending",
   "description": "Government spending on the armed forces as a share of gross domestic product, as estimated in the CIA World Factbook final edition.",
   "unit": "percent of GDP",
   "value_type": "number",

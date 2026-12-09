@@ -5,7 +5,8 @@
 //
 // Wikidata is community-edited, so a group goes live only when its member count
 // matches the count in data/groups.json ("expected"), which a person sets after
-// checking the group's own member list. A group that does not match keeps its last
+// checking the group's own member list. Checked changes that Wikidata lacks go in
+// the group's "left" / "joined" lists there. A group that does not match keeps its last
 // published members and is listed in review.json with the difference.
 //
 //   npm run refresh:groups               fetch + gate (needs query.wikidata.org)
@@ -66,7 +67,15 @@ export function gateGroups(candidates, published, list = groups) {
   const review = [];
   const final = new Map(); // slug -> members
   for (const g of list) {
-    const got = candidates[g.slug];
+    // Checked corrections in data/groups.json, for changes Wikidata has not caught up with:
+    // "left": [{ id, date, evidence }] drops a member; "joined": [{ id, since, evidence }] adds one.
+    let got = candidates[g.slug];
+    if (got) {
+      const left = new Set((g.left ?? []).map((x) => x.id));
+      got = got.filter((m) => !left.has(m.id));
+      for (const j of g.joined ?? []) if (!got.some((m) => m.id === j.id)) got.push({ id: j.id, start: j.since ?? null });
+      got.sort((a, b) => a.id.localeCompare(b.id));
+    }
     if (got && got.length === g.expected) { final.set(g.slug, got); continue; }
     const old = published.get(g.slug) ?? [];
     if (old.length) final.set(g.slug, old);
