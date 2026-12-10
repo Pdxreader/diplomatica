@@ -32,7 +32,12 @@
     "refresh:wgi": "node scripts/refresh/wgi.mjs",
     "build:lesson-pdfs": "node scripts/teach/build-pdfs.mjs",
     "build:quiz-pdfs": "node scripts/teach/build-quiz-pdfs.mjs",
-    "build:quiz-photos": "node scripts/teach/build-quiz-photos.mjs"
+    "build:quiz-photos": "node scripts/teach/build-quiz-photos.mjs",
+    "refresh:ecb": "node scripts/finance/ecb.mjs",
+    "refresh:nbp": "node scripts/finance/nbp.mjs",
+    "refresh:crypto": "node scripts/finance/coingecko.mjs",
+    "refresh:finance": "npm run refresh:ecb && npm run refresh:nbp && npm run refresh:crypto",
+    "build:currencies": "node scripts/finance/build-currencies.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

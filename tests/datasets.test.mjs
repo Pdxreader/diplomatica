@@ -40,6 +40,23 @@ for (const d of dirs) {
       }
     }
 
+    // Finance datasets describe currencies and coins, not places: rows carry asset_id
+    // and live in assets.json (see scripts/finance/lib.mjs).
+    if (src.scope === 'finance') {
+      const financeKeys = new Set(read('data/finance-fields.json').map((f) => f.key));
+      const assets = read(`datasets/${d}/assets.json`);
+      assert.ok(assets.length > 0, `${d} has no asset rows`);
+      for (const r of assets) {
+        assert.match(r.asset_id, /^(currency:[a-z]{3}|crypto:[a-z0-9-]+)$/, `${d}: bad asset_id ${r.asset_id}`);
+        assert.ok(financeKeys.has(r.field_key), `${d}: field ${r.field_key} is not in data/finance-fields.json`);
+        assert.equal(r.source_id, src.id, `${d}: row source_id ${r.source_id} differs from source.json`);
+        assert.ok(licenses.has(r.license_id), `${d}: unknown license ${r.license_id}`);
+        assert.ok(r.as_of && r.period, `${d}: ${r.asset_id} ${r.field_key} missing as_of or period`);
+        assert.ok(typeof r.value_num === 'number' && Number.isFinite(r.value_num), `${d}: ${r.asset_id} ${r.field_key} not a number`);
+      }
+      return;
+    }
+
     const rows = [];
     const file = path.join(ROOT, 'datasets', d, 'observations.json');
     const dir = path.join(ROOT, 'datasets', d, 'observations');
