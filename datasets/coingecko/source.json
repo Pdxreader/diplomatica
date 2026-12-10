@@ -1,0 +1,14 @@
+{
+  "id": "coingecko",
+  "publisher": "CoinGecko",
+  "dataset": "CoinGecko API: coin market data",
+  "url": "https://www.coingecko.com/en/api",
+  "license_id": "coingecko-api",
+  "cadence": "every six hours by the Finance rates workflow",
+  "priority": 50,
+  "last_checked": "2026-12-10",
+  "short_name": "CoinGecko",
+  "refresh": "npm run refresh:crypto",
+  "scope": "finance",
+  "as_of": "2026-12-10T23:25Z"
+}
