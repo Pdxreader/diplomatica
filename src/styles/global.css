@@ -378,3 +378,46 @@ tr:last-child td { border-bottom: 0; }
 .security-notice p { margin: 0; font-size: .95rem; }
 .pillars a.card { color: inherit; text-decoration: none; }
 .pillars a.card:hover h2 { text-decoration: underline; }
+
+/* Language menu and the "this page in your language" banner (src/i18n/). */
+.lang-menu { position: relative; flex: none; }
+.lang-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); cursor: pointer; font-size: .8rem; font-weight: 600; letter-spacing: .04em; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--ink); border-color: var(--accent); }
+.lang-menu summary svg { width: 17px; height: 17px; }
+.lang-menu ul { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px; min-width: 160px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .12); z-index: 20; }
+.lang-menu li a { display: block; padding: 7px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.lang-menu li a:hover { background: var(--panel, rgba(127,127,127,.08)); }
+.lang-menu li a[aria-current] { font-weight: 600; color: var(--accent); }
+@media (max-width: 720px) { .lang-menu summary span { display: none; } .lang-menu summary { padding: 0 9px; } }
+.lang-banner { background: var(--panel, rgba(127,127,127,.08)); border-bottom: 1px solid var(--line); font-size: .92rem; }
+.lang-banner[hidden] { display: none; }
+.lang-banner .wrap { display: flex; align-items: center; gap: 10px; min-height: 44px; flex-wrap: wrap; }
+.lang-banner a { font-weight: 600; }
+.lang-banner button { margin-inline-start: auto; border: 0; background: none; color: var(--ink-2); font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.english-more { margin: 32px 0; }
+
+/* Right-to-left pages (Arabic). Most layout is flex or grid and flips by itself;
+   these rules flip the properties written as left or right above. */
+[dir="rtl"] .nav { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .theme-toggle { margin-left: 0; margin-right: -4px; }
+[dir="rtl"] .skip-link { left: auto; right: 8px; }
+[dir="rtl"] .search svg { left: auto; right: 15px; }
+[dir="rtl"] .search input { padding-left: 16px; padding-right: 44px; }
+[dir="rtl"] .search-results .r { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .entity-list .k { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .toc a { border-left: 0; border-right: 2px solid var(--line); }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] td.num, [dir="rtl"] th.num { text-align: left; }
+[dir="rtl"] .page-meta { text-align: left; justify-items: start; }
+@media (max-width: 760px) { [dir="rtl"] .page-meta { text-align: right; justify-items: end; } }
+[dir="rtl"] .vlist, [dir="rtl"] .refs, [dir="rtl"] .compare-links { padding-left: 0; padding-right: 1.4em; }
+[dir="rtl"] .security-notice { border-left: 0; border-right: 3px solid var(--line, #ccc); }
+[dir="rtl"] .rc-bar { border-radius: 4px 0 0 4px; }
+[dir="rtl"] .rm-legend i { margin-right: 0; margin-left: 6px; }
+[dir="rtl"] .breadcrumb, [dir="rtl"] .eyebrow { letter-spacing: 0; }
+:lang(ar) body { font-family: system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { font-family: inherit; }
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { font-family: var(--sans); letter-spacing: 0; }
+@media (max-width: 480px) { .nav .optional-sm { display: none; } .site-header .wrap { gap: 10px; } .nav { gap: 12px; } .lang-menu summary, .theme-toggle { width: 34px; height: 34px; padding: 0; justify-content: center; } }
+@media (max-width: 420px) { .brand-mark { display: none; } .brand { font-size: 1.1rem; } .nav { gap: 10px; font-size: .85rem; } .site-header .wrap { gap: 8px; } .lang-menu summary, .theme-toggle { width: 30px; height: 30px; } .lang-menu summary svg, .theme-toggle svg { width: 16px; height: 16px; } }

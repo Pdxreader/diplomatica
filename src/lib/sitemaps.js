@@ -3,6 +3,15 @@ import { getEntities, publicFields, getMedia, getGroups, groupMembers, currentVa
 import { holidayYears } from './holidays.js';
 import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
+import { translatedLangs } from '../i18n/strings/index.js';
+import { translatedRankKeys } from '../i18n/country.js';
+
+// One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages and rankings.
+const translated = (lang) => () => [
+  [`/${lang}/`, 0.9], [`/${lang}/countries/`, 0.8], [`/${lang}/rank/`, 0.7],
+  ...getEntities().map((e) => [`/${lang}/country/${e.id}/`, e.kind === 'sovereign' ? 0.8 : 0.6]),
+  ...[...translatedRankKeys(lang)].map((k) => [`/${lang}/rank/${k}/`, 0.7]),
+];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
 const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
@@ -31,6 +40,7 @@ export const SITEMAPS = {
     ]),
   ],
   fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
+  ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 
 export const allPaths = () => Object.values(SITEMAPS).flatMap((fn) => fn().map(([p]) => p));

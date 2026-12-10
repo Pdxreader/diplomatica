@@ -32,7 +32,8 @@
     "refresh:wgi": "node scripts/refresh/wgi.mjs",
     "build:lesson-pdfs": "node scripts/teach/build-pdfs.mjs",
     "build:quiz-pdfs": "node scripts/teach/build-quiz-pdfs.mjs",
-    "build:quiz-photos": "node scripts/teach/build-quiz-photos.mjs"
+    "build:quiz-photos": "node scripts/teach/build-quiz-photos.mjs",
+    "i18n:names": "node scripts/i18n/wikidata-names.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

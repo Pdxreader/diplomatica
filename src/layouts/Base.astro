@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import { ORG, WEBSITE, GA_ID } from '../lib/seo.js';
+import { LOCALES, ENGLISH, localeOf, dirOf, splitLang, isTranslatable, langPath } from '../i18n/locales.js';
+import { strings, translatedLangs } from '../i18n/strings/index.js';
+import { translatedRankKeys } from '../i18n/country.js';
 
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
@@ -9,7 +12,21 @@ const {
   image = { path: '/og.png', width: 1200, height: 630, alt: 'Diplomatica Factbook: every country, in plain facts you can cite' },
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title ? `${title} | Diplomatica` : 'Diplomatica Factbook: country facts you can cite';
+// Language: from the path (/es/..., /ja/...), English at the root.
+const { lang, path: basePath } = splitLang(Astro.url.pathname);
+const T = lang === 'en' ? null : strings(lang).ui;
+const active = LOCALES.filter((l) => translatedLangs().includes(l.code));
+// Other language versions of this page, for hreflang links and the language menu.
+const rankKeys = translatedRankKeys();
+const alternates = !noindex && isTranslatable(basePath, rankKeys)
+  ? [ENGLISH, ...active].map((l) => ({ ...l, href: new URL(langPath(l.code, basePath), Astro.site).href, path: langPath(l.code, basePath) }))
+  : [];
+const fullTitle = title ? `${title} | Diplomatica` : (T ? T.homeTitle : 'Diplomatica Factbook: country facts you can cite');
+const L = (p) => langPath(lang, p);
+const navHref = (p) => (lang !== 'en' && isTranslatable(p, rankKeys) ? L(p) : p);
+// Banner text for each language, so the browser can offer the version a visitor's browser asks for.
+const bannerText = Object.fromEntries(active.map((l) => [l.code, strings(l.code).ui.banner]));
+
 // Every page carries the site and publisher; page-specific nodes join the same @graph.
 const pageNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
 const graph = {
@@ -19,7 +36,7 @@ const graph = {
 const ogImage = new URL(image.path, Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={localeOf(lang).hreflang} dir={dirOf(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,8 +49,10 @@ const ogImage = new URL(image.path, Astro.site).href;
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents (llms.txt)" />
+    <link rel="alternate" type="text/plain" href={lang === 'en' ? '/llms.txt' : `/${lang}/llms.txt`} title="Guide for AI agents (llms.txt)" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:type" content={ogType} />
@@ -41,7 +60,8 @@ const ogImage = new URL(image.path, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Diplomatica Factbook" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={localeOf(lang).og} />
+    {alternates.filter((a) => a.code !== lang).map((a) => <meta property="og:locale:alternate" content={a.og} />)}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content={image.path.endsWith('.png') ? 'image/png' : 'image/jpeg'} />
     <meta property="og:image:width" content={String(image.width)} />
@@ -75,22 +95,34 @@ const ogImage = new URL(image.path, Astro.site).href;
     )}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{T ? T.skip : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
+        <a class="brand" href={L('/')}>
           <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.8 3 4.2 6.3 4.2 10S14.8 19 12 22M12 2C9.2 5 7.8 8.3 7.8 12S9.2 19 12 22"/></svg>
           Diplomatica <small>Factbook</small>
         </a>
-        <nav class="nav" aria-label="Main">
-          <a href="/countries/" aria-current={nav === 'countries' ? 'page' : undefined}>Countries</a>
-          <a href="/rank/" aria-current={nav === 'rank' ? 'page' : undefined}>Rankings</a>
-          <a class="optional" href="/compare/" aria-current={nav === 'compare' ? 'page' : undefined}>Compare</a>
-          <a class="optional" href="/holidays/" aria-current={nav === 'holidays' ? 'page' : undefined}>Holidays</a>
-          <a href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>API</a>
-          <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
+        <nav class="nav" aria-label={T ? T.nav.countries : 'Main'}>
+          <a href={navHref('/countries/')} aria-current={nav === 'countries' ? 'page' : undefined}>{T ? T.nav.countries : 'Countries'}</a>
+          <a href={navHref('/rank/')} aria-current={nav === 'rank' ? 'page' : undefined}>{T ? T.nav.rank : 'Rankings'}</a>
+          <a class="optional" href="/compare/" aria-current={nav === 'compare' ? 'page' : undefined}>{T ? T.nav.compare : 'Compare'}</a>
+          <a class="optional" href="/holidays/" aria-current={nav === 'holidays' ? 'page' : undefined}>{T ? T.nav.holidays : 'Holidays'}</a>
+          <a class="optional-sm" href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>{T ? T.nav.api : 'API'}</a>
+          <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>{T ? T.nav.about : 'About'}</a>
         </nav>
-        <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="Switch to dark mode" title="Switch to dark mode">
+        <details class="lang-menu">
+          <summary aria-label={T ? T.language : 'Language'} title={T ? T.language : 'Language'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 5.9 3.8 9.5s-1.3 6.8-3.8 9.5M12 2.5C9.5 5.2 8.2 8.4 8.2 12s1.3 6.8 3.8 9.5"/></svg>
+            <span>{lang.toUpperCase()}</span>
+          </summary>
+          <ul>
+            {[ENGLISH, ...active].map((l) => {
+              const href = alternates.find((a) => a.code === l.code)?.path ?? langPath(l.code, '/');
+              return <li><a href={href} hreflang={l.hreflang} lang={l.hreflang} data-lang-choice={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.name}</a></li>;
+            })}
+          </ul>
+        </details>
+        <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label={T ? T.themeDark : 'Switch to dark mode'} title={T ? T.themeDark : 'Switch to dark mode'} data-dark={T ? T.themeDark : 'Switch to dark mode'} data-light={T ? T.themeLight : 'Switch to light mode'}>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
         </button>
@@ -102,7 +134,7 @@ const ogImage = new URL(image.path, Astro.site).href;
             const root = document.documentElement;
             const sys = matchMedia('(prefers-color-scheme: dark)');
             const current = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
-            const label = () => { const l = `Switch to ${current() === 'dark' ? 'light' : 'dark'} mode`; btn.setAttribute('aria-label', l); btn.title = l; };
+            const label = () => { const l = current() === 'dark' ? btn.dataset.light : btn.dataset.dark; btn.setAttribute('aria-label', l); btn.title = l; };
             btn.addEventListener('click', () => {
               const next = current() === 'dark' ? 'light' : 'dark';
               root.dataset.theme = next;
@@ -116,9 +148,81 @@ const ogImage = new URL(image.path, Astro.site).href;
         </script>
       </div>
     </header>
+    {alternates.length > 0 && (
+      <>
+        <div class="lang-banner" id="lang-banner" hidden><div class="wrap"><span></span> <a href="#"></a><button type="button" aria-label="Close">×</button></div></div>
+        <script is:inline type="application/json" id="lang-alternates" set:html={JSON.stringify({ current: lang, alts: Object.fromEntries(alternates.map((a) => [a.code, a.path])), text: bannerText })}></script>
+        <script is:inline>
+          // Offers this page in the browser's language, once, without redirecting.
+          // A choice made in the language menu or a dismissal is remembered.
+          (() => {
+            try {
+              const { current, alts, text } = JSON.parse(document.getElementById('lang-alternates').textContent);
+              if (localStorage.getItem('lang-choice')) return;
+              const want = (navigator.languages || [navigator.language]).map((x) => String(x).slice(0, 2).toLowerCase())[0];
+              if (!want || want === current || !alts[want] || !text[want]) return;
+              const b = document.getElementById('lang-banner');
+              b.querySelector('span').textContent = text[want].text;
+              const a = b.querySelector('a');
+              a.textContent = text[want].go; a.href = alts[want]; a.lang = want;
+              a.addEventListener('click', () => localStorage.setItem('lang-choice', want));
+              const x = b.querySelector('button');
+              x.setAttribute('aria-label', text[want].close);
+              x.addEventListener('click', () => { localStorage.setItem('lang-choice', current); b.hidden = true; });
+              b.lang = want; b.dir = want === 'ar' ? 'rtl' : 'ltr';
+              b.hidden = false;
+            } catch {}
+          })();
+          document.querySelectorAll('[data-lang-choice]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang-choice', a.dataset.langChoice); } catch {} }));
+        </script>
+      </>
+    )}
     <main class="wrap" id="main" tabindex="-1">
       <slot />
     </main>
+    {T ? (
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <strong style="color:var(--ink)">Diplomatica Factbook</strong><br />
+              {T.tagline}<br />
+              <span class="muted" set:html={T.baseData} />
+              <p class="small muted">{T.translated} {alternates[0] && <a href={alternates[0].path} hreflang="en" lang="en">{T.englishVersion}</a>}</p>
+            </div>
+            <nav aria-label={T.footerExplore}>
+              <h2>{T.footerExplore}</h2>
+              <ul>
+                <li><a href={L('/countries/')}>{T.nav.countries}</a></li>
+                <li><a href={L('/rank/')}>{T.nav.rank}</a></li>
+                <li><a href={`/${lang}/llms.txt`}>llms.txt</a></li>
+              </ul>
+            </nav>
+            <nav aria-label={T.moreEnglish}>
+              <h2>{T.moreEnglish}</h2>
+              <ul>
+                <li><a href="/data/" hreflang="en">{T.nav.api}</a></li>
+                <li><a href="/mcp-server/" hreflang="en">{T.mcp}</a></li>
+                <li><a href="/methodology/" hreflang="en">{T.methodology}</a></li>
+                <li><a href="/sources/" hreflang="en">{T.sources}</a></li>
+                <li><a href="/groups/" hreflang="en">{T.groups}</a></li>
+                <li><a href="/teach/" hreflang="en">{T.lessons}</a></li>
+              </ul>
+            </nav>
+            <nav aria-label={T.footerAbout}>
+              <h2>{T.footerAbout}</h2>
+              <ul>
+                <li><a href="/about/" hreflang="en">{T.nav.about}</a></li>
+                <li><a href="/contact/" hreflang="en">{T.contact}</a></li>
+                <li><a href="/privacy/" hreflang="en">{T.privacy}</a></li>
+                <li><a href="/terms/" hreflang="en">{T.terms}</a></li>
+              </ul>
+            </nav>
+          </div>
+          <p class="footer-legal">{T.rights(new Date().getFullYear())}</p>
+        </div>
+      </footer>
+    ) : (
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
@@ -171,5 +275,6 @@ const ogImage = new URL(image.path, Astro.site).href;
         <p class="footer-legal">© {new Date().getFullYear()} Diplomatica. Facts carry their own source licenses; see <a href="/terms/#reuse">reusing our data</a>.</p>
       </div>
     </footer>
+    )}
   </body>
 </html>

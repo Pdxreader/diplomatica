@@ -1,0 +1,62 @@
+---
+// Translated home page (/es/, /ja/ ...). Mirrors src/pages/index.astro.
+import Base from '../../layouts/Base.astro';
+import Search from '../../components/Search.astro';
+import { getEntities, getEntity, getFields, flagEmoji, SITE } from '../../lib/data.js';
+import { strings, translatedLangs } from '../../i18n/strings/index.js';
+import { placeName } from '../../i18n/names.js';
+import { localeOf } from '../../i18n/locales.js';
+import { translatedRankKeys } from '../../i18n/country.js';
+
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const S = strings(lang), T = S.ui;
+const all = getEntities();
+const sovereign = all.filter((e) => e.kind === 'sovereign');
+const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine']
+  .map(getEntity).filter(Boolean);
+const rk = translatedRankKeys(lang);
+const ranks = getFields().filter((f) => f.rankable && rk.has(f.key)).slice(0, 12);
+const description = T.homeDesc(all.length);
+const jsonld = [{
+  '@type': 'WebPage',
+  '@id': `${SITE}/${lang}/`,
+  url: `${SITE}/${lang}/`,
+  name: T.homeTitle,
+  description,
+  inLanguage: localeOf(lang).hreflang,
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: { '@id': `${SITE}/data/#catalog` },
+}];
+---
+<Base jsonld={jsonld} description={description}>
+  <section class="hero">
+    <div class="eyebrow">{T.eyebrow}</div>
+    <h1>{T.homeH1}</h1>
+    <p class="lede">{T.homeLede(all.length)}</p>
+    <Search autofocus lang={lang} />
+  </section>
+
+  <h2 style="margin-top:8px;font-size:1.2rem">{T.popular}</h2>
+  <div class="chips">
+    {featured.map((e) => <a class="chip" href={`/${lang}/country/${e.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {placeName(e, lang)}</a>)}
+    <a class="chip" href={`/${lang}/countries/`}>{T.allPlaces(sovereign.length, all.length - sovereign.length)}</a>
+  </div>
+
+  <div class="pillars">
+    {T.pillars.map(([h, p]) => (
+      <div class="card">
+        <h3>{h}</h3>
+        <p set:html={p} />
+      </div>
+    ))}
+  </div>
+
+  <h2 style="font-size:1.2rem">{T.rankings}</h2>
+  <div class="chips">
+    {ranks.map((f) => <a class="chip" href={`/${lang}/rank/${f.key}/`}>{S.fields[f.key]}</a>)}
+    <a class="chip" href={`/${lang}/rank/`}>{T.allRankings}</a>
+  </div>
+</Base>
