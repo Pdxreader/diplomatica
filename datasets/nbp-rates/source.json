@@ -1,0 +1,13 @@
+{
+  "id": "nbp-rates",
+  "publisher": "Narodowy Bank Polski (National Bank of Poland)",
+  "dataset": "Average exchange rates of foreign currencies (tables A and B)",
+  "url": "https://nbp.pl/en/statistic-and-financial-reporting/rates/",
+  "license_id": "nbp-reuse",
+  "cadence": "table A every working day, table B every Wednesday; checked four times a day by the Finance rates workflow",
+  "priority": 55,
+  "last_checked": "2026-12-10",
+  "short_name": "nbp.pl",
+  "refresh": "npm run refresh:nbp",
+  "scope": "finance"
+}
