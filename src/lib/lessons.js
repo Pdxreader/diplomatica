@@ -686,11 +686,11 @@ function firstSentences(t, max = 240) {
   return `${cut.slice(0, i > 80 ? i : max).trim()} …`;
 }
 
-const srcName = (s) => (s?.id === 'cia-factbook-final' ? 'CIA World Factbook, final edition' : s ? `${s.short_name ?? s.publisher}, ${s.dataset}` : '');
+export const srcName = (s) => (s?.id === 'cia-factbook-final' ? 'CIA World Factbook, final edition' : s ? `${s.short_name ?? s.publisher}, ${s.dataset}` : '');
 // Some Factbook text fields carry a year from inside the text (a holiday's founding year),
 // which is not the period the fact describes: those show the edition date instead.
 const EDITION_DATED = new Set(['government.national_holiday', 'government.independence']);
-const periodText = (obs) => (EDITION_DATED.has(obs.field_key) ? null : obs.period) ?? (obs.as_of ? `as of ${obs.as_of}` : null);
+export const periodText = (obs) => (EDITION_DATED.has(obs.field_key) ? null : obs.period) ?? (obs.as_of ? `as of ${obs.as_of}` : null);
 
 // The answer-key table: rows of cells, each with its text and a reference number, plus
 // the numbered references (source, period, license).
@@ -728,4 +728,11 @@ export function answerKey(lesson) {
     return { entity: e, cells };
   });
   return { cols, rows, refs };
+}
+
+// One citation for an observation: source, period and license, as the answer keys show them.
+export function citeOf(obs) {
+  const src = getSources().get(obs.source_id);
+  const lic = getLicenses().get(obs.license_id);
+  return { source: srcName(src), source_url: src?.url ?? null, period: periodText(obs), license: lic?.name ?? obs.license_id, license_url: lic?.url ?? null, source_id: obs.source_id, license_id: obs.license_id };
 }

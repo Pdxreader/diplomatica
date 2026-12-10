@@ -1,0 +1,13 @@
+---
+// One multiple-choice question as it appears in a practice test (bubbles A to D).
+const { q, n } = Astro.props;
+const LETTERS = ['A', 'B', 'C', 'D'];
+---
+<li class="q-item">
+  <p class="q-text"><span class="q-num">{n}.</span>{q.q}</p>
+  {q.image && <img class={`q-img ${q.image.kind}`} src={q.image.src} width={q.image.width} height={q.image.height} alt={q.image.alt} loading="lazy" />}
+  {q.image?.credit && <p class="q-credit">Photo: {q.image.credit}</p>}
+  <ul class="q-opts">
+    {q.options.map((o, i) => <li><span class="bubble">{LETTERS[i]}</span><span>{o}</span></li>)}
+  </ul>
+</li>
