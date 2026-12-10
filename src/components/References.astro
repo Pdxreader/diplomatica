@@ -1,0 +1,24 @@
+---
+// Numbered sources list at the foot of a country page.
+import { showPeriod } from '../lib/country-page.js';
+interface Props { refs: any[] }
+const { refs } = Astro.props;
+---
+<section class="section" id="references" aria-labelledby="h-references">
+  <h2 id="h-references">Sources</h2>
+  <p class="muted small">Numbered as cited above. Release dates are when the publisher released the figure; "checked" is when Diplomatica last read it.</p>
+  <ol class="refs">
+    {refs.map((r) => (
+      <li id={`ref-${r.n}`}>
+        <span class="ref-pub">{r.source?.publisher ?? r.id}</span>.{' '}
+        {r.url ? <a href={r.url} rel="external">{r.title}</a> : r.title}.
+        <span class="muted">
+          {r.as_of && <> Released <time datetime={r.as_of}>{showPeriod(r.as_of)}</time>.</>}
+          {r.retrieved_at && <> Checked <time datetime={r.retrieved_at}>{showPeriod(r.retrieved_at)}</time>.</>}
+          {r.license && <> License: <a href={r.license.url}>{r.license.name}</a>.</>}
+          {' '}<a href={`/sources/#${r.source?.id}`}>About this source</a>
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>

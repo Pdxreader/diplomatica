@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getFields, CATEGORIES, ranking } from '../../lib/data.js';
+import { getFields, CATEGORIES, ranking, SECURITY_CATEGORIES, isSecurityKey } from '../../lib/data.js';
 import fs from 'node:fs';
 // Featured world comparisons, each with its chart image (scripts/media/build-chart-cards.mjs).
 const FEATURED = [
@@ -10,13 +10,14 @@ const FEATURED = [
   ['travel.public_holiday_count', 'Most public holidays'], ['travel.time_zone_count', 'Most time zones'],
   ['travel.us_advisory_level', 'Travel advisory map'], ['economy.average_monthly_earnings_ppp', 'Highest average pay (PPP)'],
   ['people.average_weekly_hours', 'Longest working weeks'],
-].filter(([k]) => fs.existsSync(`public/media/charts/${k}.jpg`) && ranking(k).length);
-const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id) })).filter((g) => g.fields.length);
+].filter(([k]) => !isSecurityKey(k) && fs.existsSync(`public/media/charts/${k}.jpg`) && ranking(k).length);
+const groups = CATEGORIES.filter((c) => !SECURITY_CATEGORIES.has(c.id)).map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id) })).filter((g) => g.fields.length);
+// Military and conflict rankings are listed on /security/, not here.
 ---
 <Base title="Country rankings: population, GDP, life expectancy and more" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank">
   <h1 style="margin-top:40px">Rankings</h1>
   <p class="lede">Sovereign countries ranked on headline figures. Dependencies, territories and oceans are left out so comparisons are like for like.</p>
-  <p class="chips"><a class="chip" href="/conflicts/">Armed conflicts in the world</a> <a class="chip" href="/risk/">Country risk snapshot</a> <a class="chip" href="/military-service/">Mandatory military service</a> <a class="chip" href="/groups/">Alliances and groups</a></p>
+  <p class="chips"><a class="chip" href="/groups/">Alliances and groups</a></p>
   <section>
     <h2 style="font-size:1.3rem">World comparisons</h2>
     <div class="feature-grid">
@@ -34,4 +35,5 @@ const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => 
       <div class="chips">{g.fields.map((f) => <a class="chip" href={`/rank/${f.key}/`}>{f.label} <span class="muted">({ranking(f.key).length})</span></a>)}</div>
     </section>
   ))}
+  <p class="small muted" style="margin-top:32px">Military, armed conflict and country risk rankings are in a <a href="/security/">separate security section</a>.</p>
 </Base>

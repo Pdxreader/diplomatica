@@ -193,7 +193,13 @@ export function rankOf(entityId, key) {
 
 // ---- Presentation ----
 
-export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key ? `#${key}` : ''}`;
+// Military, conflict, terrorism, risk and transnational-issue facts live on a separate
+// "Security and conflict" page per country (/country/<id>/security/), away from the main
+// country page that younger students use. They stay in the API, Markdown and sitemaps.
+export const SECURITY_CATEGORIES = new Set(['military', 'conflict', 'terrorism', 'transnational', 'risk']);
+export const isSecurityKey = (key) => SECURITY_CATEGORIES.has(getField(key)?.category);
+export const securityPath = (e) => `/country/${e.id}/security/`;
+export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key && isSecurityKey(key) ? 'security/' : ''}${key ? `#${key}` : ''}`;
 
 export function plainValue(v) {
   if (v == null) return null;

@@ -1,0 +1,155 @@
+---
+// A country's Security and conflict page: risk snapshot, military, armed conflict,
+// terrorism and transnational issues. These topics live here rather than on the main
+// country page so younger students using the site for school don't run into them by
+// accident. The page is fully indexed, cited and in the sitemap like any other.
+import Base from '../../../layouts/Base.astro';
+import FieldSections from '../../../components/FieldSections.astro';
+import References from '../../../components/References.astro';
+import SecurityNotice from '../../../components/SecurityNotice.astro';
+import { riskSnapshot } from '../../../lib/risk.js';
+import {
+  getEntities, getEntity, currentValues, getSources, getField, nameIn, NameIn, references, SITE, getAliasMap,
+  SECURITY_CATEGORIES, isSecurityKey, securityPath,
+} from '../../../lib/data.js';
+import { showPeriod, shortSource, fieldGroups } from '../../../lib/country-page.js';
+import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated, fitDescription } from '../../../lib/seo.js';
+
+export function getStaticPaths() {
+  return getEntities()
+    .filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey))
+    .map((e) => ({ params: { id: e.id } }));
+}
+
+const e = getEntity(Astro.params.id);
+const values = currentValues(e.id);
+const the = nameIn(e), The = NameIn(e);
+const path = securityPath(e);
+const url = `${SITE}${path}`;
+const groups = fieldGroups(values, (c) => SECURITY_CATEGORIES.has(c));
+const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
+const risk = riskSnapshot(e.id);
+// The risk tiles cite their facts first, so number those references before the field sections.
+const { refs, of: refOf } = references([...(risk?.dims.flatMap((d) => d.obs) ?? []), ...shown]);
+const updated = countryUpdated(e.id);
+const sources = getSources();
+const has = (cat) => groups.some((g) => g.id === cat);
+
+const title = [`${e.name}: military, armed conflict and security data`, `${e.name}: military, conflict and security`, `${e.name}: security data`]
+  .find((t) => t.length <= 60) ?? e.name;
+const topics = [risk && 'risk snapshot', has('military') && 'military', has('conflict') && 'conflict deaths', has('transnational') && 'refugees'].filter(Boolean);
+const description = fitDescription([`${e.name} security data: ${topics.join(', ')}.`, 'Every figure cited with its source and year.']);
+const pageCitation = `Diplomatica Factbook, "${e.name}: military, conflict and security." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      ...dataset({
+        path,
+        name: `${e.name}: military, armed conflict and security data from the Diplomatica Factbook`,
+        description: `${shown.length} facts about ${the}'s military, armed conflict, terrorism and security, each with its source, license and the period it describes.`,
+        keywords: [e.name, 'military', 'armed conflict', 'security', 'country risk', 'conflict deaths'],
+        sourceIds: shown.map((o) => o.source_id),
+        distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
+        temporal: yearSpan(shown),
+        modified: updated,
+        spatial: { '@type': 'Place', name: e.name },
+      }),
+      citation: refs.map((r) => ({
+        '@type': 'CreativeWork',
+        name: r.title,
+        url: r.url,
+        publisher: { '@type': 'Organization', name: r.source?.publisher ?? r.id },
+        ...(r.as_of ? { datePublished: r.as_of } : {}),
+        ...(r.license ? { license: licenseUrl(r.license.id) } : {}),
+      })),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: `${title} | Diplomatica`,
+      description,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/country/${e.id}/#entity` },
+      mainEntity: { '@id': `${url}#dataset` },
+      ...(updated ? { dateModified: updated } : {}),
+      breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`], ['Security and conflict', path]]),
+    },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`}>
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / <a href={`/country/${e.id}/`}>{e.name}</a> / Security and conflict</nav>
+
+  <header class="country-head">
+    <div class="country-title">
+      <h1>{e.name}: military, conflict and security</h1>
+      <p class="codes"><a href={`/country/${e.id}/`}>Back to the main {e.name} page</a> · <a href="/security/">Security data for every country</a></p>
+    </div>
+  </header>
+
+  <SecurityNotice />
+
+  {risk && (
+    <section class="risk" aria-labelledby="risk">
+      <div class="section-head">
+        <h2 id="risk">Risk snapshot for {the}</h2>
+        <p class="src">Six published indicators, each banded by a fixed rule. <a href="/risk/#method">How the bands work</a> · <a href="/risk/">All countries</a></p>
+      </div>
+      <p class="direct">{risk.raised === 0 ? `None of the ${risk.dims.length} indicators is elevated or high for ${the}.` : `${risk.raised} of ${risk.dims.length} indicators ${risk.raised === 1 ? 'is' : 'are'} elevated or high for ${the}${risk.high ? `, ${risk.high} of them high` : ''}: ${risk.dims.filter((d) => d.band.id === 'high' || d.band.id === 'elevated').map((d) => /^(US|UK) /.test(d.title) ? d.title : d.title.toLowerCase()).join(', ')}.`}</p>
+      <div class="risk-grid">
+        {risk.dims.map((d) => (
+          <div class="risk-tile">
+            <h3><a href={isSecurityKey(d.key) ? `#${d.key}` : `/country/${e.id}/#${d.key}`}>{d.title}</a> <span class={`risk-chip risk-${d.band.id}`}>{d.band.label}</span></h3>
+            <p class="rv">{d.value}</p>
+            <p class="why">{d.why} {d.obs.map((o) => refOf(o)).filter(Boolean).map((r) => <a class="ref" href={`#ref-${r.n}`} aria-label={`Reference ${r.n}`}>[{r.n}]</a>)}</p>
+            <p class="why">{d.obs[d.obs.length - 1]?.period && showPeriod(d.obs[d.obs.length - 1].period)} · {shortSource(d.obs[d.obs.length - 1])}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <div class="country-grid">
+    <nav class="toc" aria-label="On this page">
+      <div class="eyebrow">On this page</div>
+      <ol>
+        {risk && <li><a href="#risk">Risk snapshot</a></li>}
+        {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        <li><a href="#references">Sources</a></li>
+        <li><a href="#cite">Cite and reuse</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <FieldSections e={e} groups={groups} refOf={refOf} />
+      <References refs={refs} />
+      <section class="section" id="cite" aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite and reuse</h2>
+        <div class="card cite">
+          <div class="eyebrow">Cite this page</div>
+          <p data-citation>{pageCitation}</p>
+          <div class="row">
+            <button class="btn" type="button" data-copy>Copy citation</button>
+            <a class="btn" href={`/v1/entities/${e.id}.json`}>JSON for {e.name}</a>
+            <a class="btn" href={`/country/${e.id}.md`}>Markdown</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>
+<script type="application/json" id="field-aliases" set:html={JSON.stringify(Object.fromEntries(getAliasMap()))}></script>
+<script>
+  const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (aliases[h]) location.replace(`#${aliases[h]}`);
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const t = document.querySelector('[data-citation]')?.textContent || '';
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => (b.textContent = 'Copy citation'), 2000);
+  }));
+</script>
