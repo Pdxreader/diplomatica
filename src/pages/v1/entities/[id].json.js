@@ -1,4 +1,6 @@
 import { getEntities, getEntity, currentValues, getField, fact, CATEGORIES, getSources, getLicenses, getMedia, SITE } from '../../../lib/data.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+import { placeName, capitalName } from '../../../i18n/names.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
@@ -19,6 +21,8 @@ export function GET({ params }) {
   const body = {
     entity: e,
     url: `${SITE}/country/${e.id}/`,
+    // The name, capital and page in each translated language (names: Unicode CLDR; capitals: Wikidata).
+    i18n: Object.fromEntries(translatedLangs().map((l) => [l, { name: placeName(e, l), ...(e.capital ? { capital: capitalName(e, l) } : {}), url: `${SITE}/${l}/country/${e.id}/` }])),
     facts,
     // Images, each with its creator, source and license (CC BY-SA photos keep that license).
     images: Object.values(getMedia(e.id)).map(({ entity_id, ...m }) => ({ ...m, url: `${SITE}${m.path}`, ...(m.path_small ? { url_small: `${SITE}${m.path_small}` } : {}) })),

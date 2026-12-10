@@ -1,0 +1,90 @@
+---
+// Translated ranking page (/es/rank/people.population/ ...). Mirrors src/pages/rank/[key].astro.
+import Base from '../../../layouts/Base.astro';
+import RankChart from '../../../components/RankChart.astro';
+import { getField, ranking, flagEmoji, getSources, SITE } from '../../../lib/data.js';
+import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE } from '../../../lib/seo.js';
+import { strings, translatedLangs } from '../../../i18n/strings/index.js';
+import { translatedRankKeys, stamp } from '../../../i18n/country.js';
+import { placeName } from '../../../i18n/names.js';
+import { localeOf } from '../../../i18n/locales.js';
+import { value as fmtValue, period as fmtPeriod } from '../../../i18n/format.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => [...translatedRankKeys(lang)].map((key) => ({ params: { lang, key } })));
+}
+const { lang, key } = Astro.params;
+const S = strings(lang), T = S.ui;
+const hreflang = localeOf(lang).hreflang;
+const f = getField(key);
+const label = S.fields[key];
+const rows = ranking(key);
+const nm = (e) => placeName(e, lang);
+const v = (r) => fmtValue(lang, r.obs, f);
+const yr = commonYear(rows.map((r) => r.obs));
+const levels = f.unit === 'level (1-4)';
+// Long labels (German, Arabic) drop the count so the title stays readable in results.
+const title = [T.rankTitle(label, rows.length, yr), `${T.rankH1(label)}${yr ? ` (${yr})` : ''}`, T.rankH1(label)].find((t) => t.length <= 66) ?? T.rankH1(label);
+let description = T.rankDesc(rows.length, label, yr, rows.slice(0, 3).map((r) => `${nm(r.entity)} (${v(r)})`).join(', '));
+if (description.length > 160) description = T.rankDesc(rows.length, label, yr, rows[0] ? `${nm(rows[0].entity)} (${v(rows[0])})` : '');
+if (description.length > 160) description = `${description.slice(0, 158).replace(/\s\S*$/, '')}…`;
+const lastUpdated = rows.map((r) => r.obs.retrieved_at).filter(Boolean).sort().at(-1) ?? BUILD_DATE;
+const url = `${SITE}/${lang}/rank/${key}/`;
+const qa = !levels && rows.length >= 3 ? [
+  { id: 'highest', q: T.highestQ(label), a: T.highestA({ a: nm(rows[0].entity), v: v(rows[0]), s: stamp(lang, rows[0].obs), b: nm(rows[1].entity), c: nm(rows[2].entity) }) },
+  { id: 'lowest', q: T.lowestQ(label), a: T.lowestA({ a: nm(rows.at(-1).entity), v: v(rows.at(-1)), s: stamp(lang, rows.at(-1).obs), b: nm(rows.at(-2).entity), c: nm(rows.at(-3).entity) }) },
+] : [];
+const cardPath = `/media/charts/${key}.jpg`;
+const image = fs.existsSync(`public${cardPath}`) ? { path: cardPath, width: 1200, height: 630, alt: T.chartCap(10, label) } : undefined;
+const jsonld = [
+  {
+    '@type': 'ItemList', '@id': `${url}#list`, name: T.rankH1(label), inLanguage: hreflang,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: rows.length,
+    itemListElement: rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: `${nm(r.entity)}: ${v(r)}${r.obs.period ? ` (${r.obs.period})` : ''}`, url: `${SITE}/${lang}/country/${r.entity.id}/` })),
+  },
+  { ...dataset({
+    path: `/${lang}/rank/${key}/`, name: T.rankH1(label), description,
+    keywords: [label, f.label], sourceIds: rows.map((r) => r.obs.source_id),
+    distribution: [['application/json', `/v1/fields/${key}/ranking.json`]],
+    temporal: yearSpan(rows.map((r) => r.obs)), spatial: { '@type': 'Place', name: 'World' },
+    variables: [{ '@type': 'PropertyValue', name: label, propertyID: key, ...(f.unit ? { unitText: f.unit } : {}) }],
+  }), inLanguage: hreflang },
+  breadcrumbs([[T.rankIndexH1, `/${lang}/rank/`], [label, `/${lang}/rank/${key}/`]]),
+  ...(qa.length ? [{
+    '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hreflang, dateModified: lastUpdated,
+    mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })),
+  }] : []),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="rank" image={image}>
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${key}/ranking.json`} />
+  <nav class="breadcrumb"><a href={`/${lang}/rank/`}>{T.rankIndexH1}</a> / {label}</nav>
+  <h1>{T.rankH1(label)}</h1>
+  <p class="lede">{levels ? T.rankLedeLevels(rows.length) : T.rankLede(rows.length)} <a href={`/field/${key}/`} hreflang="en">{T.rankFull}</a> · <a href={`/v1/fields/${key}/ranking.json`}>JSON</a></p>
+  <p class="muted small">{T.rankUpdated}: <time datetime={lastUpdated}>{fmtPeriod(lang, lastUpdated)}</time></p>
+  {qa.length > 0 && (
+    <section class="answers" aria-label={T.qaH(label)}>
+      <div class="qa-grid">
+        {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+      </div>
+    </section>
+  )}
+  {rows.length >= 10 && <section aria-label={T.chartCap(15, label)}><RankChart f={f} rows={rows} lang={lang} /></section>}
+  <h2 class="visually-hidden">{T.rankH1(label)}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>{T.thCountry}</th><th class="num">{label}</th><th class="num">{T.thYear}</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="num">{r.rank}</td>
+            <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={`/${lang}/country/${r.entity.id}/`}>{nm(r.entity)}</a></td>
+            <td class="num">{v(r)}</td>
+            <td class="num muted">{r.obs.period ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

@@ -2,8 +2,8 @@
  {
   "entity_id": "paraguay",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-09",
-  "as_of": "2026-12-09",
+  "period": "2026-12-10",
+  "as_of": "2026-12-10",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (9 December 2026): Addition of information and advice following a severe storm on 8 November (Warnings and Insurance Page)",
-  "release": "FCDO travel advice: Paraguay travel advice, updated 9 December 2026",
+  "note": "Latest FCDO update (10 December 2026): Updated information about a severe storm on 8 December ('Warnings and insurance' page)",
+  "release": "FCDO travel advice: Paraguay travel advice, updated 10 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/paraguay"
  }
 ]

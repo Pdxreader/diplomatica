@@ -19,7 +19,7 @@ export const TOOLS = [
   {
     name: 'search_countries',
     title: 'Search countries',
-    description: 'Find countries, territories and oceans by name, ISO code or region. Returns ids to use with the other tools, plus capital and population.',
+    description: 'Find countries, territories and oceans by name (in English, Spanish, Chinese, Japanese, Korean, Arabic, French, Portuguese or German), ISO code or region. Returns ids to use with the other tools, plus capital and population.',
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Name, ISO 2 or 3 letter code, or region, e.g. "japan", "DE", "West Africa". Leave empty to list all.' }, limit: { type: 'integer', minimum: 1, maximum: 261, default: 10, description: 'Most places to return (1-261, default 10).' } } },
     annotations: { title: 'Search countries', ...READ_ONLY },
   },
@@ -57,7 +57,8 @@ const KEY_FIELDS = ['intro.background', 'government.capital', 'government.countr
 
 class ToolError extends Error {}
 
-const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Letters of every script count, so names in Japanese, Arabic or Korean match too.
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // A fact in the compact shape agents need.
 function slim(f, rank) {
@@ -82,7 +83,10 @@ export function createServer(loadJson) {
   async function findEntity(q) {
     const list = await entities();
     const n = norm(q);
+    // Names in other languages ("日本", "Alemania", "ألمانيا") match too.
+    const local = (e) => Object.values(e.names ?? {}).map(norm);
     const hit = list.find((e) => e.id === q || norm(e.id) === n || norm(e.name) === n || (e.iso3 && e.iso3.toLowerCase() === n) || (e.iso2 && e.iso2.toLowerCase() === n))
+      ?? (n ? list.find((e) => local(e).includes(n)) : undefined)
       ?? list.find((e) => norm(e.name).startsWith(n));
     if (!hit) throw new ToolError(`No country matches "${q}". Use search_countries to find its id.`);
     return hit;
@@ -106,14 +110,15 @@ export function createServer(loadJson) {
       const score = (e) => {
         if (!n) return 1;
         const name = norm(e.name);
-        if (name === n || e.id === n || e.iso3?.toLowerCase() === n || e.iso2?.toLowerCase() === n) return 4;
-        if (name.startsWith(n)) return 3;
+        const local = Object.values(e.names ?? {}).map(norm);
+        if (name === n || e.id === n || e.iso3?.toLowerCase() === n || e.iso2?.toLowerCase() === n || local.includes(n)) return 4;
+        if (name.startsWith(n) || local.some((x) => x.startsWith(n))) return 3;
         if (name.includes(n)) return 2;
         if (norm(e.region).includes(n) || norm(e.capital).includes(n)) return 1;
         return 0;
       };
       const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(limit, 261)).map(([, e]) => e);
-      return { count: hits.length, results: hits.map(({ api, ...e }) => e) };
+      return { count: hits.length, results: hits.map(({ api, names, ...e }) => e) };
     },
     async get_country({ country, categories }) {
       const e = await findEntity(country);
