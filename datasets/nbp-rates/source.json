@@ -9,5 +9,6 @@
   "last_checked": "2026-12-10",
   "short_name": "nbp.pl",
   "refresh": "npm run refresh:nbp",
-  "scope": "finance"
+  "scope": "finance",
+  "note": "Average exchange rates for about 150 currencies against the Polish zloty (table A daily, table B weekly). Used on the /currencies/ pages for currencies the ECB does not quote; rates against the US dollar are calculated from them. Source: nbp.pl."
 }

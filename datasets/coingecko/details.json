@@ -1,4 +1,26 @@
 {
+  "binancecoin": {
+    "genesis_date": "2017-07-08",
+    "hashing_algorithm": null,
+    "homepage": "https://www.binance.com",
+    "whitepaper": "https://github.com/bnb-chain/whitepaper/blob/master/WHITEPAPER.md",
+    "github": "https://github.com/binance",
+    "explorer": "https://bscscan.com",
+    "categories": [
+      "Smart Contract Platform",
+      "Exchange-based Tokens",
+      "BNB Chain Ecosystem",
+      "Centralized Exchange (CEX) Token",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "Alleged SEC Securities",
+      "FTX Holdings"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-10"
+  },
   "bitcoin": {
     "genesis_date": "2009-01-03",
     "hashing_algorithm": "SHA-256",
@@ -59,6 +81,26 @@
     "platforms": [],
     "retrieved_at": "2026-12-10"
   },
+  "solana": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://solana.com/",
+    "whitepaper": "https://solana.com/solana-whitepaper.pdf",
+    "github": "https://github.com/solana-labs/solana",
+    "explorer": "https://solscan.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Solana Ecosystem",
+      "Layer 1 (L1)",
+      "FTX Holdings",
+      "Multicoin Capital Portfolio",
+      "Proof of Stake (PoS)",
+      "Alameda Research Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-10"
+  },
   "tether": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -88,6 +130,83 @@
       "the-open-network",
       "aptos",
       "avalanche"
+    ],
+    "retrieved_at": "2026-12-10"
+  },
+  "tron": {
+    "genesis_date": "2017-08-28",
+    "hashing_algorithm": "Delegated Proof-of-Stake",
+    "homepage": "https://tron.network",
+    "whitepaper": "https://tron.network/static/doc/white_paper.pdf",
+    "github": "https://github.com/tronprotocol/java-tron",
+    "explorer": "https://tronscan.org/#/token/0/transfers",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Alleged SEC Securities",
+      "FTX Holdings",
+      "DWF Labs Portfolio",
+      "Tron Ecosystem",
+      "Proof of Stake (PoS)",
+      "GMCI Layer 1 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-10"
+  },
+  "usd-coin": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.circle.com/en/usdc",
+    "whitepaper": "https://www.circle.com/legal/mica-usdc-whitepaper",
+    "github": "https://github.com/centrehq/centre-tokens",
+    "explorer": "https://etherscan.io/token/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem",
+      "Near Protocol Ecosystem",
+      "Arbitrum Ecosystem",
+      "Celo Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "monad",
+      "sui",
+      "sonic",
+      "arc",
+      "hedera-hashgraph",
+      "ink",
+      "unichain",
+      "xdc-network",
+      "hyperevm",
+      "plume-network",
+      "sei-v2",
+      "near-protocol",
+      "base",
+      "pharos",
+      "polkadot",
+      "celo",
+      "cronos",
+      "world-chain",
+      "polygon-pos",
+      "arbitrum-one",
+      "solana",
+      "starknet",
+      "optimistic-ethereum",
+      "aptos",
+      "avalanche",
+      "algorand",
+      "stellar",
+      "morph-l2",
+      "x-layer",
+      "hyperliquid",
+      "plasma",
+      "zksync",
+      "injective",
+      "xrp",
+      "elysium-kinetiq"
     ],
     "retrieved_at": "2026-12-10"
   }
