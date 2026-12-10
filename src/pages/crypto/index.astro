@@ -13,7 +13,7 @@ const kinds = [...new Set(coins.map((c) => c.kind))].sort();
 const asOf = cryptoAsOf();
 const total = priced.reduce((s, c) => s + (c.market_cap ?? 0), 0);
 const title = `Cryptocurrency prices and guides: ${coins.length} major coins explained`;
-const description = `Prices, market caps and supply for ${coins.length} major cryptocurrencies, including Bitcoin, Ethereum, Solana and XRP, each with a plain-language guide to what it is and how it works. No meme coins.`;
+const description = `Prices and plain-language guides for ${coins.length} major cryptocurrencies, including Bitcoin, Ethereum, Solana and XRP. No meme coins.`;
 const PRIMER = [
   ['What is a cryptocurrency?', 'A digital asset recorded on a blockchain: a shared ledger copied across many computers, which agree on new entries by following the same rules, so no bank or company has to keep the record.'],
   ['Coin or token?', 'A coin is native to its own blockchain (bitcoin, ether, SOL) and usually pays its fees. A token is created by a program running on someone else’s blockchain, such as the many tokens on Ethereum.'],
@@ -72,7 +72,7 @@ const excluded = getCoinCatalog().excluded;
     {kinds.map((k) => <div id={`type-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><h3>{k}</h3><ul class="small" style="padding-left:18px">{coins.filter((c) => c.kind === k).map((c) => <li><a href={`/crypto/${c.slug}/`}>{c.name}</a> ({c.symbol})</li>)}</ul></div>)}
   </div>
 
-  <section class="answers"><h2>Crypto basics</h2><dl>{PRIMER.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
+  <section class="answers"><h2>Crypto basics</h2><div class="qa-grid">{PRIMER.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
 
   <h2>What we leave out</h2>
   <p class="small">We cover coins with a clear purpose and a large market. We do not list meme coins (coins whose value rests on a joke or a personality, such as Dogecoin and Shiba Inu), or wrapped, bridged and staked copies of coins already listed (such as Wrapped Bitcoin and Lido Staked Ether). {excluded.length} such coins are excluded at the moment.</p>

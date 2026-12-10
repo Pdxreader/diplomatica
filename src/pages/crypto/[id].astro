@@ -6,7 +6,7 @@ import LineChart from '../../components/finance/LineChart.astro';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
 import { FIN, getCoins, getCoin, getCoinCatalog, asOfText, longDate, fmtUsd, fmtPct, fmtCount, peggedCurrency } from '../../lib/finance.js';
 import { SITE } from '../../lib/data.js';
-import { breadcrumbs } from '../../lib/seo.js';
+import { breadcrumbs, fitDescription } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return getCoins().map((c) => ({ params: { id: c.slug } }));
@@ -19,7 +19,7 @@ const peg = peggedCurrency(c);
 const year = c.pts.filter(([dt]) => dt >= new Date(Date.parse(c.pts.at(-1)?.[0] ?? '2026-01-01') - 365 * 864e5).toISOString().slice(0, 10));
 const first = c.about.split(/(?<=\.)\s/)[0];
 const title = `${c.name} (${c.symbol}): what it is, price and key facts`;
-const description = `${first} ${c.price != null ? `Price ${fmtUsd(c.price)} (${asOfText(c.as_of)}).` : ''} Launched ${c.launched}; ${c.consensus.toLowerCase()}.`.slice(0, 300);
+const description = fitDescription([first, `${c.name} launched in ${c.launched}.`, 'Price, supply and key facts.']);
 const supplyCap = c.max ? `${fmtCount(c.max)} ${c.symbol}` : c.supply_cap ?? null;
 const faq = [
   [`What is ${c.name}?`, c.about],
@@ -80,7 +80,7 @@ const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
     <ul class="pill-list">{related.map((r) => <li><a href={`/crypto/${r.slug}/`}>{r.name} ({r.symbol})</a></li>)}</ul>
   </>}
 
-  <section class="answers"><h2>Quick answers</h2><dl>{faq.slice(1).map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
+  <section class="answers"><h2>Quick answers</h2><div class="qa-grid">{faq.slice(1).map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
 
   <h2>Sources</h2>
   <ul class="fin-sources small">

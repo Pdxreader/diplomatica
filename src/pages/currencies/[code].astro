@@ -8,7 +8,7 @@ import Converter from '../../components/finance/Converter.astro';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
 import { FIN, getCurrencies, getCurrency, longDate, fmtRate, fmtPct, sourceInfo, MAJORS, pairPaths } from '../../lib/finance.js';
 import { SITE, flagEmoji, nameIn, getSources, getLicenses } from '../../lib/data.js';
-import { breadcrumbs } from '../../lib/seo.js';
+import { breadcrumbs, fitDescription } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return getCurrencies().map((c) => ({ params: { code: c.slug } }));
@@ -28,8 +28,8 @@ const units = c.minor_units === 0 ? 'It is not divided into smaller units in eve
 const issuerText = c.issuer_name ? `It is issued by the ${c.issuer_name}.` : '';
 const lede = `The ${c.name} (${c.code}${c.symbol !== c.code ? `, ${c.symbol}` : ''}) is the currency of ${where}.`;
 const rateLine = isUsd ? (c.per_eur ? `1 US dollar = ${fmtRate(c.per_eur)} euros (${longDate(c.date)}).` : '') : c.per_usd ? `1 US dollar = ${fmtRate(c.per_usd)} ${c.code}, and 1 ${c.code} = ${fmtRate(c.usd_value)} US dollars (${longDate(c.date)}).` : '';
-const title = isUsd ? `US dollar (USD): exchange rates, history and where it is used` : `${c.name} (${c.code}): exchange rate today, history and converter`;
-const description = `${lede} ${rateLine} Central bank rates, ${pts.length ? 'history since ' + pts[0][0].slice(0, 4) + ', ' : ''}converter and the places that use it.`.slice(0, 300);
+const title = isUsd ? `US dollar (USD): exchange rates, history and where it is used` : (`${c.name} (${c.code}): exchange rate, history, converter`.length <= 80 ? `${c.name} (${c.code}): exchange rate, history, converter` : `${c.name} (${c.code}) exchange rate`);
+const description = fitDescription([lede, rateLine, 'Central bank rates, history and a converter.']);
 const amounts = c.usd_value && !isUsd ? [1, 5, 10, 20, 50, 100, 500, 1000, 10000].map((a) => a * Math.pow(10, Math.max(0, Math.round(Math.log10(c.per_usd)) - 1))) : [];
 const pairs = MAJORS.includes(c.code) ? pairPaths().filter((p) => p.startsWith(`${c.slug}-to-`)).map((p) => p.split('-to-')[1].toUpperCase()).map((m) => [`/currencies/convert/${c.slug}-to-${m.toLowerCase()}/`, `${c.code} to ${m}`]) : (isUsd ? [] : [[`/currencies/compare/?a=${c.code}&b=USD`, `Compare ${c.code} with other currencies`]]);
 const annual = c.annual;
@@ -106,7 +106,7 @@ const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
     <ul class="pill-list">{pairs.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
   </>}
 
-  <section class="answers"><h2>Quick answers</h2><dl>{faq.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
+  <section class="answers"><h2>Quick answers</h2><div class="qa-grid">{faq.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
 
   <p class="small muted">{FIN.derivedNote} Which places use each currency comes from the CIA <em>World Factbook</em>'s final edition (public domain), updated for later changes. Names and symbols: Unicode CLDR.</p>
   <FinanceNotice />

@@ -11,7 +11,7 @@ import { breadcrumbs } from '../../lib/seo.js';
 const cur = getCurrencies();
 const n = cur.filter((c) => c.per_usd).length;
 const title = `World currencies: ${cur.length} currencies and today's exchange rates`;
-const description = `Every currency in use, the ${cur.reduce((s, c) => s + c.places.length, 0)} countries and territories that use them, and central bank exchange rates against the US dollar and euro for ${n} of them, as of ${longDate(fxAsOf())}.`;
+const description = `Every currency in use, the places that use it, and central bank exchange rates for ${n} currencies, as of ${longDate(fxAsOf())}.`;
 const srcs = ['ecb-eurofxref', 'nbp-rates'].map(sourceInfo).filter(Boolean);
 const jsonld = [
   { '@type': 'CollectionPage', '@id': `${SITE}/currencies/#page`, url: `${SITE}/currencies/`, name: title, description },
