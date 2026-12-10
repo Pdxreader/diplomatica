@@ -1,7 +1,7 @@
 // Arabic (right-to-left). AI-assisted translation (Claude), not yet checked by a native speaker.
 export default {
   ui: {
-    nav: { countries: 'الدول', rank: 'التصنيفات', compare: 'مقارنة', holidays: 'العطلات', api: 'API', about: 'من نحن' },
+    nav: { countries: 'الدول', rank: 'التصنيفات', compare: 'مقارنة', holidays: 'العطلات', finance: 'المالية', api: 'API', about: 'من نحن' },
     skip: 'انتقل إلى المحتوى',
     language: 'اللغة',
     themeDark: 'التبديل إلى الوضع الداكن', themeLight: 'التبديل إلى الوضع الفاتح',

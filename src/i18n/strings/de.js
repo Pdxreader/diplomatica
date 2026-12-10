@@ -3,7 +3,7 @@
 // CLDR names don't carry, so sentences put the name before a colon ("Japan: ...").
 export default {
   ui: {
-    nav: { countries: 'Länder', rank: 'Ranglisten', compare: 'Vergleich', holidays: 'Feiertage', api: 'API', about: 'Über uns' },
+    nav: { countries: 'Länder', rank: 'Ranglisten', compare: 'Vergleich', holidays: 'Feiertage', finance: 'Finanzen', api: 'API', about: 'Über uns' },
     skip: 'Zum Inhalt springen',
     language: 'Sprache',
     themeDark: 'Dunkles Design', themeLight: 'Helles Design',
