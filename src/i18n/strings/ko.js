@@ -10,7 +10,7 @@ const i = (w) => josa(w, '이', '가');
 
 export default {
   ui: {
-    nav: { countries: '국가', rank: '순위', compare: '비교', holidays: '공휴일', api: 'API', about: '소개' },
+    nav: { countries: '국가', rank: '순위', compare: '비교', holidays: '공휴일', finance: '금융', api: 'API', about: '소개' },
     skip: '본문으로 건너뛰기',
     language: '언어',
     themeDark: '다크 모드로 전환', themeLight: '라이트 모드로 전환',

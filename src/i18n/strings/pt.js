@@ -5,7 +5,7 @@ const lc = (s) => (/^\p{Lu}{2}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.sli
 
 export default {
   ui: {
-    nav: { countries: 'Países', rank: 'Rankings', compare: 'Comparar', holidays: 'Feriados', api: 'API', about: 'Sobre' },
+    nav: { countries: 'Países', rank: 'Rankings', compare: 'Comparar', holidays: 'Feriados', finance: 'Finanças', api: 'API', about: 'Sobre' },
     skip: 'Ir para o conteúdo',
     language: 'Idioma',
     themeDark: 'Mudar para o modo escuro', themeLight: 'Mudar para o modo claro',
