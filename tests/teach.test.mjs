@@ -25,6 +25,18 @@ test('every lesson has a guide, standards, a worksheet and matching answers', ()
   }
 });
 
+test('nothing is pitched below grade 3', () => {
+  const elem = LEVELS.find((l) => l.id === 'elementary');
+  assert.match(elem.grades, /^Grades 3 /);
+  for (const l of LESSONS) assert.ok(!l.c3.some(([code]) => code.endsWith('.K-2')), `${l.slug}: no K-2 standards`);
+  for (const l of LESSONS) assert.doesNotMatch(l.uk, /KS1|Key Stage 1/, `${l.slug}: no KS1 fit`);
+});
+
+test('younger levels get more writing room', () => {
+  const scale = Object.fromEntries(LEVELS.map((l) => [l.id, l.lineScale]));
+  assert.ok(scale.elementary > scale.middle && scale.middle > scale.high && scale.high >= 1);
+});
+
 test('elementary and middle lessons leave out military, conflict and risk content', () => {
   const sensitive = /^(military|conflict|governance)\./;
   for (const l of LESSONS.filter((x) => x.level !== 'high')) {

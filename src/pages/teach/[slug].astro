@@ -104,7 +104,7 @@ const jsonld = [
     <p>{lesson.extension}</p>
   </section>
 
-  <section class="ws" id="worksheet" aria-labelledby="ws-title">
+  <section class={`ws ws-${level.id}`} id="worksheet" aria-labelledby="ws-title">
     <p class="eyebrow print-only">Diplomatica Factbook · {level.label}</p>
     <h2 id="ws-title">Student worksheet: {lesson.title}</h2>
     <div class="ws-head"><span>Name:</span><span>Date:</span></div>
@@ -133,7 +133,7 @@ const jsonld = [
               <thead><tr><th>Country</th>{key.cols.map((c) => <th>{c.label}</th>)}{(w.extra ?? []).map((x) => <th>{x}</th>)}</tr></thead>
               <tbody>{key.rows.map((r) => <tr><th>{r.entity.name}</th>{key.cols.map(() => <td class="blank"></td>)}{(w.extra ?? []).map(() => <td class="blank"></td>)}</tr>)}</tbody>
             </table></div>
-            <p class="small">Sources and years:</p><div class="line"></div><div class="line"></div>
+            <p class="small">Sources and years:</p>{Array.from({ length: Math.ceil(2 * level.lineScale) }, () => <div class="line"></div>)}
           </>
         ) : w.card ? (
           <>
@@ -147,7 +147,7 @@ const jsonld = [
           <>
             <p><span class="ws-num">{w.n}.</span>{w.q}</p>
             {w.box && <div class="box"></div>}
-            {Array.from({ length: w.lines ?? 0 }, () => <div class="line"></div>)}
+            {Array.from({ length: Math.ceil((w.lines ?? 0) * level.lineScale) }, () => <div class="line"></div>)}
           </>
         )}
       </div>

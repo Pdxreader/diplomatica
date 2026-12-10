@@ -7,7 +7,7 @@ export function GET() {
   const data = riskTable().map(({ entity, snap }) => ({
     entity_id: entity.id,
     name: entity.name,
-    url: `${SITE}/country/${entity.id}/#risk`,
+    url: `${SITE}/country/${entity.id}/security/#risk`,
     raised: snap.raised,
     high: snap.high,
     indicators: snap.dims.map((d) => ({

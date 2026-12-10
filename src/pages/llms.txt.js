@@ -11,7 +11,7 @@ export function GET() {
 Diplomatica is independent and not affiliated with the CIA.
 
 ## How to cite
-Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
+Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. Military, armed conflict, terrorism, risk and transnational-issue facts are on a separate page per country, ${SITE}/country/{id}/security/#{field_key} (for example ${SITE}/country/ukraine/security/#conflict.deaths_total), with an overview at ${SITE}/security/. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
 
 ## MCP server (for AI assistants and agents)
 - Endpoint (Streamable HTTP, no key): ${SITE}/mcp
