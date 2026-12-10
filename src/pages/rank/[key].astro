@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SecurityNotice from '../../components/SecurityNotice.astro';
 import { getFields, getField, ranking, flagEmoji, formatNum, getSources, nameIn } from '../../lib/data.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE, fitDescription } from '../../lib/seo.js';
-import { SITE } from '../../lib/data.js';
+import { SITE, pageUrl, isSecurityKey } from '../../lib/data.js';
 import RankChart from '../../components/RankChart.astro';
 import fs from 'node:fs';
 // Share image drawn from the embed chart (scripts/media/build-chart-cards.mjs), when one exists.
@@ -50,7 +51,7 @@ const jsonld = [
     name: `Countries ranked by ${f.label}`,
     itemListOrder: 'https://schema.org/ItemListOrderDescending',
     numberOfItems: rows.length,
-    itemListElement: rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: `${r.entity.name}: ${formatNum(r.obs, f)}${r.obs.period ? ` (${r.obs.period})` : ''}`, url: `${SITE}/country/${r.entity.id}/#${f.key}` })),
+    itemListElement: rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: `${r.entity.name}: ${formatNum(r.obs, f)}${r.obs.period ? ` (${r.obs.period})` : ''}`, url: pageUrl(r.entity, f.key) })),
   },
   dataset({
     path: `/rank/${f.key}/`,
@@ -63,7 +64,7 @@ const jsonld = [
     spatial: { '@type': 'Place', name: 'World' },
     variables: [{ '@type': 'PropertyValue', name: f.label, propertyID: f.key, ...(f.unit ? { unitText: f.unit } : {}) }],
   }),
-  breadcrumbs([['Rankings', '/rank/'], [f.label, `/rank/${f.key}/`]]),
+  breadcrumbs([isSecurityKey(f.key) ? ['Security and conflict', '/security/'] : ['Rankings', '/rank/'], [f.label, `/rank/${f.key}/`]]),
   ...(qa.length ? [{
     '@type': 'FAQPage',
     '@id': `${SITE}/rank/${f.key}/#faq`,
@@ -74,7 +75,8 @@ const jsonld = [
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="rank" image={image}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}/ranking.json`} />
-  <nav class="breadcrumb"><a href="/rank/">Rankings</a> / {f.label}</nav>
+  <nav class="breadcrumb">{isSecurityKey(f.key) ? <a href="/security/">Security and conflict</a> : <a href="/rank/">Rankings</a>} / {f.label}</nav>
+  {isSecurityKey(f.key) && <SecurityNotice />}
   <h1>Countries ranked by {f.label}</h1>
   <p class="lede">{levels ? `${rows.length} sovereign countries, from Level 1 (exercise normal precautions) to Level 4 (do not travel). Each advisory shows the date it was last updated.` : `${rows.length} sovereign countries${f.unit ? `, in ${f.unit}` : ''}. ${dir} Years differ by country, so check the year column before comparing close values.`} <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
   {f.key.startsWith('military.conscription') && <p class="small">Only countries with compulsory or selective service that set a standard term are listed. <a href="/military-service/">See which countries have mandatory military service</a>.</p>}
@@ -106,7 +108,7 @@ const jsonld = [
         {rows.map((r) => (
           <tr>
             <td class="num">{r.rank}</td>
-            <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={`/country/${r.entity.id}/#${f.key}`}>{r.entity.name}</a></td>
+            <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={pageUrl(r.entity, f.key).replace(SITE, '')}>{r.entity.name}</a></td>
             <td class="num">{formatNum(r.obs, f)}</td>
             <td class="num muted">{r.obs.period ?? ''}</td>
           </tr>

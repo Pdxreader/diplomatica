@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SecurityNotice from '../../components/SecurityNotice.astro';
 import FieldValue from '../../components/FieldValue.astro';
-import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES } from '../../lib/data.js';
+import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES, isSecurityKey } from '../../lib/data.js';
 import { fieldSummary, relatedFields } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 
@@ -10,6 +11,7 @@ export function getStaticPaths() {
 }
 const f = getField(Astro.params.key);
 const cat = CATEGORIES.find((c) => c.id === f.category);
+const sec = isSecurityKey(f.key) ? 'security/' : '';
 const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).filter((r) => r.obs);
 const yr = commonYear(rows.map((r) => r.obs));
 const sum = fieldSummary(f, rows);
@@ -42,6 +44,7 @@ const jsonld = [
 <Base title={title} description={description} jsonld={jsonld}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}.json`} />
   <nav class="breadcrumb"><a href="/fields/">Fields</a> / <a href={`/fields/#${f.category}`}>{cat?.title}</a> / {f.label}</nav>
+  {sec && <SecurityNotice />}
   <h1>{f.label} by country</h1>
   <p class="lede">
     {f.description && <>{f.description} </>}
@@ -52,8 +55,8 @@ const jsonld = [
   <section class="field-overview" aria-label="Overview">
     {sum.top.length > 0 && (
       <p>
-        Highest: {sum.top.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
-        Lowest: {sum.bottom.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        Highest: {sum.top.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        Lowest: {sum.bottom.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
         {sum.lines.map((l) => <> {l}</>)}
       </p>
     )}
@@ -70,7 +73,7 @@ const jsonld = [
   <dl class="fields">
     {rows.map(({ e, obs }) => (
       <div class="field" id={e.id}>
-        <dt><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> <a href={`/country/${e.id}/#${f.key}`}>{e.name}</a></dt>
+        <dt><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> <a href={`/country/${e.id}/${sec}#${f.key}`}>{e.name}</a></dt>
         <dd>{typeof obs.value === 'object' && obs.value ? <FieldValue field={obs.value} /> : formatNum(obs, f)}</dd>
       </div>
     ))}

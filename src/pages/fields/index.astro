@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { publicFields, CATEGORIES } from '../../lib/data.js';
-const groups = CATEGORIES.map((c) => ({ ...c, fields: publicFields().filter((f) => f.category === c.id) })).filter((g) => g.fields.length);
+import { publicFields, CATEGORIES, SECURITY_CATEGORIES } from '../../lib/data.js';
+const all = CATEGORIES.map((c) => ({ ...c, fields: publicFields().filter((f) => f.category === c.id) })).filter((g) => g.fields.length);
+const groups = all.filter((g) => !SECURITY_CATEGORIES.has(g.id));
+const security = all.filter((g) => SECURITY_CATEGORIES.has(g.id));
 ---
 <Base title="Country data by topic: every field" description="Every field in the Diplomatica Factbook, from area to youth unemployment, with each country's value side by side, its source and year.">
   <h1 style="margin-top:40px">All fields</h1>
@@ -14,4 +16,16 @@ const groups = CATEGORIES.map((c) => ({ ...c, fields: publicFields().filter((f) 
       </ul>
     </section>
   ))}
+  {security.length > 0 && (
+    <details class="section" id="security-fields">
+      <summary><h2 style="font-size:1.3rem;display:inline">Security and conflict</h2></summary>
+      <p class="small muted">Military, armed conflict, terrorism and related fields, part of the <a href="/security/">security section</a>.</p>
+      {security.map((g) => (
+        <section id={g.id}>
+          <h3>{g.title}</h3>
+          <ul class="entity-list">{g.fields.map((f) => <li><a href={`/field/${f.key}/`}>{f.label}</a></li>)}</ul>
+        </section>
+      ))}
+    </details>
+  )}
 </Base>
