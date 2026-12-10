@@ -1,0 +1,55 @@
+name: Translated names
+# Fetches capital and leader names in each site language from Wikidata (CC0) into
+# data/i18n/wikidata-names.json (scripts/i18n/wikidata-names.mjs). GitHub's runners
+# can reach Wikidata; the build itself never calls it and falls back to English names.
+#
+# - Monthly on main, after the data refresh: opens a pull request when names changed.
+# - On a claude/** branch that changes the script: commits back to that branch.
+# - By hand: Actions > Translated names > Run workflow.
+on:
+  schedule:
+    - cron: '41 10 7 * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/i18n/**', '.github/workflows/i18n-names.yml']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: i18n-names-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run i18n:names
+      - run: npm test
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "diplomatica-refresh[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/i18n
+          if git diff --cached --quiet; then echo "No name changes."; exit 0; fi
+          msg="Update translated capital and leader names from Wikidata ($(date -u +%Y-%m-%d))"
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            branch="i18n-names/$(date -u +%Y-%m-%d)"
+            git checkout -b "$branch"
+            git commit -q -m "$msg"
+            git push -u origin "$branch"
+            gh api repos/${GITHUB_REPOSITORY}/pulls -f title="$msg" -f head="$branch" -f base=main \
+              -f body="Automated monthly update from scripts/i18n/wikidata-names.mjs. Tests passed in the workflow." \
+              || echo "Could not open the pull request. The branch $branch is pushed."
+          else
+            git commit -q -m "$msg"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

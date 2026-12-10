@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 
 // Country pages report when their facts or layout last changed; other pages, the build date.
-const lastmod = (p) => { const m = p.match(/^\/country\/([^/]+)\/$/); return m ? countryUpdated(m[1]) : BUILD_DATE; };
+const lastmod = (p) => { const m = p.match(/^(?:\/[a-z]{2})?\/country\/([^/]+)\/$/); return m ? countryUpdated(m[1]) : BUILD_DATE; };
 
 export function GET({ params }) {
   const urls = SITEMAPS[params.kind]();

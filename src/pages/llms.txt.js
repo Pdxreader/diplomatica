@@ -1,4 +1,5 @@
 import { SITE, getEntities, publicFields, getFields } from '../lib/data.js';
+import { LOCALES } from '../i18n/locales.js';
 
 const kinds = { sovereign: 'Countries', dependency: 'Dependencies and territories', disputed: 'Disputed territories', other: 'Other', world: 'World', ocean: 'Oceans' };
 
@@ -27,6 +28,11 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - One field for every entity: ${SITE}/v1/fields/{key}.json
 - Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
+
+## Other languages
+Country pages, rankings and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/). Each has its own guide:
+${LOCALES.map((l) => `- ${l.english} (${l.name}): ${SITE}/${l.code}/ and ${SITE}/${l.code}/llms.txt`).join('\n')}
+Country names in every language are in ${SITE}/v1/entities.json ("names"), and the MCP server's search_countries accepts them.
 
 ## Rankings
 Each ranking page opens with which country is highest and lowest, then lists every sovereign country with its value, year and a link to the fact.

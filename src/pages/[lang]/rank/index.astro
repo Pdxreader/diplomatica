@@ -1,0 +1,28 @@
+---
+// Translated rankings index. Mirrors src/pages/rank/index.astro (no security rankings).
+import Base from '../../../layouts/Base.astro';
+import { getFields, CATEGORIES, ranking, SITE } from '../../../lib/data.js';
+import { strings, translatedLangs } from '../../../i18n/strings/index.js';
+import { translatedRankKeys } from '../../../i18n/country.js';
+import { localeOf } from '../../../i18n/locales.js';
+
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const S = strings(lang), T = S.ui;
+const rk = translatedRankKeys(lang);
+const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => rk.has(f.key) && f.category === c.id) })).filter((g) => g.fields.length);
+const jsonld = [{ '@type': 'CollectionPage', '@id': `${SITE}/${lang}/rank/`, url: `${SITE}/${lang}/rank/`, name: T.rankIndexTitle, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` } }];
+---
+<Base title={T.rankIndexTitle} description={T.rankIndexDesc} nav="rank" jsonld={jsonld}>
+  <h1 style="margin-top:40px">{T.rankIndexH1}</h1>
+  <p class="lede">{T.rankIndexLede}</p>
+  {groups.map((g) => (
+    <section>
+      <h2 style="font-size:1.3rem">{S.categories[g.id] ?? g.title}</h2>
+      <div class="chips">{g.fields.map((f) => <a class="chip" href={`/${lang}/rank/${f.key}/`}>{S.fields[f.key]} <span class="muted">({ranking(f.key).length})</span></a>)}</div>
+    </section>
+  ))}
+  <p class="small muted" style="margin-top:32px" set:html={T.securityRanks} />
+</Base>
