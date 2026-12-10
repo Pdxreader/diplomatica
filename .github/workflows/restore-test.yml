@@ -1,0 +1,101 @@
+name: Monthly test restore
+# Proves the backups actually work, once a month: downloads the newest copies from
+# Backblaze B2 and restores them, checks the GitLab mirror is in step with GitHub,
+# and checks the Netlify standby answers. A failure here emails the repo owner
+# (GitHub's normal failed-workflow email). See docs/disaster-recovery.md.
+# Parts whose secrets are not set yet are skipped with a note.
+on:
+  schedule:
+    - cron: '7 16 1 * *'   # 1st of each month, 16:07 UTC (8:07 AM Pacific)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      B2_APPLICATION_KEY_ID: ${{ secrets.B2_APPLICATION_KEY_ID }}
+      B2_APPLICATION_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+      B2_BUCKET: ${{ secrets.B2_BUCKET }}
+      GITLAB_MIRROR_URL: ${{ secrets.GITLAB_MIRROR_URL }}
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      STANDBY_URL: ${{ vars.STANDBY_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore the newest site, repo and DNS copies from B2
+        run: |
+          if [ -z "$B2_APPLICATION_KEY_ID" ] || [ -z "$B2_APPLICATION_KEY" ] || [ -z "$B2_BUCKET" ]; then
+            echo "::notice::B2 secrets not set; skipping the storage restore."; exit 0
+          fi
+          pip install --quiet b2==5.0.4
+          b2 account authorize >/dev/null
+          newest() { b2 ls -r "b2://$B2_BUCKET/$1/" | sort | tail -1; }
+          age_days() { echo $(( ( $(date -u +%s) - $(date -u -d "$(echo "$1" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')" +%s) ) / 86400 )); }
+          mkdir -p restore && cd restore
+
+          site=$(newest site); echo "Newest site copy: $site"
+          [ -n "$site" ] || { echo "::error::No site copies in B2."; exit 1; }
+          [ "$(age_days "$site")" -le 2 ] || { echo "::error::Newest site copy is $(age_days "$site") days old; the nightly backup has stopped."; exit 1; }
+          b2 file download --no-progress "b2://$B2_BUCKET/$site" site.zip >/dev/null
+          unzip -q site.zip -d site
+          node ../scripts/backup/check-site.mjs site
+          cat site/build-info.json
+
+          repo=$(newest repo); echo "Newest repo bundle: $repo"
+          [ -n "$repo" ] || { echo "::error::No repo bundles in B2."; exit 1; }
+          [ "$(age_days "$repo")" -le 8 ] || { echo "::error::Newest repo bundle is $(age_days "$repo") days old."; exit 1; }
+          b2 file download --no-progress "b2://$B2_BUCKET/$repo" repo.bundle >/dev/null
+          git bundle verify -q repo.bundle
+          git clone -q --branch main repo.bundle repo
+          (cd repo && npm ci --silent && npm run build >/dev/null && node scripts/backup/check-site.mjs dist)
+          echo "Rebuilt the site from the bundle at $(git -C repo rev-parse --short HEAD)."
+
+          dns=$(newest dns); echo "Newest DNS export: $dns"
+          if [ -z "$dns" ]; then echo "::warning::No DNS exports in B2 (CLOUDFLARE_DNS_TOKEN not set?)."
+          else
+            b2 file download --no-progress "b2://$B2_BUCKET/$dns" zone.txt >/dev/null
+            grep -E '^diplomatica\.io\.|^www\.diplomatica\.io\.' zone.txt | head -20
+            [ "$(age_days "$dns")" -le 2 ] || { echo "::error::Newest DNS export is $(age_days "$dns") days old."; exit 1; }
+          fi
+
+      - name: Check the GitLab mirror is in step
+        run: |
+          if [ -z "$GITLAB_MIRROR_URL" ] || [ -z "$GITLAB_TOKEN" ]; then
+            echo "::notice::GitLab secrets not set; skipping the mirror check."; exit 0
+          fi
+          mirror=$(git ls-remote "https://oauth2:${GITLAB_TOKEN}@${GITLAB_MIRROR_URL#https://}" refs/heads/main | cut -f1)
+          [ -n "$mirror" ] || { echo "::error::Mirror has no main branch."; exit 1; }
+          git cat-file -e "$mirror" 2>/dev/null || { echo "::error::Mirror main $mirror is not in GitHub's history."; exit 1; }
+          git merge-base --is-ancestor "$mirror" origin/main || { echo "::error::Mirror main has diverged from GitHub main."; exit 1; }
+          behind=$(git rev-list --count "$mirror..origin/main")
+          echo "Mirror main is $mirror, $behind commits behind GitHub."
+          [ "$behind" -le 30 ] || { echo "::error::Mirror is $behind commits behind; the nightly mirror has stopped."; exit 1; }
+
+      - name: Check the Netlify standby answers
+        run: |
+          if [ -z "$STANDBY_URL" ]; then
+            echo "::notice::STANDBY_URL repository variable not set; skipping the standby check."; exit 0
+          fi
+          u="${STANDBY_URL%/}"
+          for p in / /country/japan/ /v1/entities.json /v1/entities/japan/ /llms.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$u$p"); echo "$code $p"
+            [ "$code" = 200 ] || { echo "::error::Standby $p answered $code."; exit 1; }
+          done
+          curl -sf -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$u/mcp" | grep -q search_countries \
+            || { echo "::error::Standby MCP server did not list its tools."; exit 1; }
+          info=$(curl -sf "$u/build-info.json"); echo "$info"
+          built=$(echo "$info" | jq -r .built_at)
+          days=$(( ( $(date -u +%s) - $(date -u -d "$built" +%s) ) / 86400 ))
+          [ "$days" -le 8 ] || { echo "::error::Standby was last deployed $days days ago."; exit 1; }
+          if [ "$(echo "$info" | jq -r .mode)" = standby ]; then
+            curl -sI "$u/" | grep -qi '^x-robots-tag: noindex' || { echo "::error::Standby is missing its noindex header."; exit 1; }
+          fi
+          echo "Standby OK."
