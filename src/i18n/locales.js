@@ -1,0 +1,41 @@
+// Languages the site is translated into, beside English (the default at /).
+// Each language lives under its own folder (/es/, /ja/ ...), with hreflang links
+// between versions. Nothing redirects by IP or browser language: visitors choose,
+// and a small banner offers the translated page when the browser asks for it.
+//
+// Translated pages: home, countries list, every country page, the rankings index and
+// each public (non-security) ranking. Everything else links to the English page.
+
+export const DEFAULT_LANG = 'en';
+
+export const LOCALES = [
+  { code: 'es', hreflang: 'es', intl: 'es', name: 'Español', english: 'Spanish', og: 'es_ES' },
+  { code: 'zh', hreflang: 'zh-Hans', intl: 'zh-CN', name: '简体中文', english: 'Chinese (Simplified)', og: 'zh_CN' },
+  { code: 'ja', hreflang: 'ja', intl: 'ja', name: '日本語', english: 'Japanese', og: 'ja_JP' },
+  { code: 'ko', hreflang: 'ko', intl: 'ko', name: '한국어', english: 'Korean', og: 'ko_KR' },
+  { code: 'ar', hreflang: 'ar', intl: 'ar', name: 'العربية', english: 'Arabic', og: 'ar_AR', dir: 'rtl' },
+  { code: 'fr', hreflang: 'fr', intl: 'fr', name: 'Français', english: 'French', og: 'fr_FR' },
+  { code: 'pt', hreflang: 'pt', intl: 'pt-BR', name: 'Português', english: 'Portuguese', og: 'pt_BR' },
+  { code: 'de', hreflang: 'de', intl: 'de', name: 'Deutsch', english: 'German', og: 'de_DE' },
+];
+export const ENGLISH = { code: 'en', hreflang: 'en', intl: 'en-US', name: 'English', english: 'English', og: 'en_US' };
+export const LANG_CODES = LOCALES.map((l) => l.code);
+export const localeOf = (code) => LOCALES.find((l) => l.code === code) ?? ENGLISH;
+export const dirOf = (code) => localeOf(code).dir ?? 'ltr';
+
+// The language a path is in, and the same path without its language folder.
+export function splitLang(pathname) {
+  const m = pathname.match(/^\/([a-z]{2})(\/.*)$/);
+  return m && LANG_CODES.includes(m[1]) ? { lang: m[1], path: m[2] } : { lang: 'en', path: pathname };
+}
+
+// English paths that have translated versions. Ranking keys are checked against
+// the list of translated rankings (public, non-security fields), passed in by callers
+// that know the data, so this file stays free of build-time imports for the browser.
+const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/rank\/$/, /^\/rank\/[a-z_]+\.[a-z0-9_]+\/$/];
+export const isTranslatable = (path, rankKeys) => {
+  if (!TRANSLATED.some((r) => r.test(path))) return false;
+  const k = path.match(/^\/rank\/([^/]+)\/$/)?.[1];
+  return !k || !rankKeys || rankKeys.has(k);
+};
+export const langPath = (lang, path) => (lang === 'en' ? path : `/${lang}${path}`);

@@ -1,0 +1,353 @@
+---
+// Translated country page (/es/country/japan/ ...). The parts built from numbers, names
+// and dates are translated: summary, key figures, leaders, questions and answers, the
+// latest official figures, rankings and neighbours. Long Factbook prose and the full
+// field list stay on the English page, linked from here. Military, conflict and risk
+// facts stay in the English security section (see SECURITY_CATEGORIES), as on the
+// English page.
+import Base from '../../../layouts/Base.astro';
+import {
+  getEntities, getEntity, getField, getMedia, getSources, getLicenses, currentValues, rankOf, flagEmoji,
+  SITE, references, isSecurityKey, securityPath, pageUrl,
+} from '../../../lib/data.js';
+import { FACTBOOK, fieldGroups } from '../../../lib/country-page.js';
+import { SECURITY_CATEGORIES } from '../../../lib/data.js';
+import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../../lib/seo.js';
+import { nearby, sameRegion, rankingsFor } from '../../../lib/related.js';
+import { strings, translatedLangs } from '../../../i18n/strings/index.js';
+import { localeOf } from '../../../i18n/locales.js';
+import { placeName, capitalName } from '../../../i18n/names.js';
+import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
+import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
+
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => getEntities().map((e) => ({ params: { lang, id: e.id } })));
+}
+
+const { lang, id } = Astro.params;
+const S = strings(lang), T = S.ui;
+const hreflang = localeOf(lang).hreflang;
+const e = getEntity(id);
+const n = placeName(e, lang);
+const values = currentValues(e.id);
+const sources = getSources();
+const licenses = getLicenses();
+const media = getMedia(e.id);
+const url = `${SITE}/${lang}/country/${e.id}/`;
+const enUrl = `${SITE}/country/${e.id}/`;
+const sovereign = e.kind === 'sovereign';
+const region = S.regions[e.region_id] ?? e.region;
+const P = (o) => (o?.period ? fmtPeriod(lang, o.period) : '');
+
+const facts = keyFacts(lang, e);
+const L = leaders(lang, e);
+const qa = answers(lang, e).filter((a) => !isSecurityKey(a.key));
+const topics = ['basics', 'travel', 'people', 'economy', 'government', 'geography']
+  .map((t) => ({ id: t, title: T.topics[t], items: qa.filter((a) => a.topic === t) })).filter((t) => t.items.length);
+const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
+
+// Latest official figures with a translated label (security fields stay on the English security page).
+const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
+const shownAll = groups.flatMap((g) => g.rows.map((r) => r.obs));
+const fresh = shownAll.filter((o) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null && S.fields[o.field_key]);
+const rk = translatedRankKeys(lang);
+const rankRows = rankingsFor(e).filter((x) => rk.has(x.f.key));
+
+// Numbered references for what this page quotes.
+const quoted = [...facts.map((k) => k.obs), L.obs, ...qa.map((a) => a.obs), ...fresh, ...rankRows.map((r) => r.obs)].filter(Boolean);
+const { refs, of: refOf } = references(quoted);
+const ref = (o) => { const r = o && refOf(o); return r ? { n: r.n, href: `#ref-${r.n}` } : null; };
+
+const { borders, near } = nearby(e);
+const regionList = sameRegion(e);
+const hasSecurity = [...values.keys()].some(isSecurityKey);
+const updated = countryUpdated(e.id);
+
+// Summary and meta description from the key figures.
+const pop = values.get('people.population');
+const gdpKey = values.get('economy.gdp_nominal')?.value_num != null ? 'economy.gdp_nominal' : 'economy.gdp_ppp';
+const gdp = values.get(gdpKey);
+const cap = capitalName(e, lang);
+const per = (o) => (o?.period ? S.stamp([fmtPeriod(lang, o.period)]) : '');
+const summary = T.summary({
+  n, kind: T.kindArticle[e.kind] ?? '', region: ['world', 'ocean'].includes(e.kind) ? null : region,
+  pop: pop?.value_num != null ? fmtValue(lang, pop, getField('people.population')) : null, popP: per(pop),
+  cap: sovereign || e.kind === 'dependency' ? cap : null,
+  gdp: gdp?.value_num != null ? fmtValue(lang, gdp, getField(gdpKey)) : null, gdpP: per(gdp), ppp: gdpKey.endsWith('ppp'),
+});
+const lead = [
+  pop?.value_num != null && T.leadPop(fmtValue(lang, pop, getField('people.population')), per(pop)),
+  cap && T.leadCap(cap),
+  gdp?.value_num != null && T.leadGdp(fmtValue(lang, gdp, getField(gdpKey)), per(gdp)),
+].filter(Boolean).join(lang === 'ja' || lang === 'zh' ? '、' : lang === 'ar' ? '، ' : ', ');
+const head = T.descHead(n, lead);
+const description = head.length > 160 ? T.descHead(n, lead.split(/, |、|، /).slice(0, 2).join(lang === 'ja' || lang === 'zh' ? '、' : lang === 'ar' ? '، ' : ', ')) : head + (T.descTails.find((t) => (head + t).length <= 160) ?? '');
+const pageTitle = ['world', 'ocean'].includes(e.kind) ? T.placeTitle(n) : T.countryTitle(n).find((t) => t.length <= 60) ?? n;
+const today = new Date().toISOString().slice(0, 10);
+const citation = T.citation(n, url, fmtPeriod(lang, today));
+const shareImage = media.card ? { path: media.card.path, width: media.card.width, height: media.card.height, alt: `${n} · Diplomatica` } : undefined;
+
+const jsonld = {
+  '@graph': [
+    {
+      ...dataset({
+        path: `/${lang}/country/${e.id}/`,
+        name: T.datasetName(n),
+        description: T.datasetDesc(n, quoted.length),
+        keywords: [n, e.name, e.iso3].filter(Boolean),
+        sourceIds: quoted.map((o) => o.source_id),
+        distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
+        temporal: yearSpan(quoted),
+        modified: updated,
+        spatial: { '@type': 'Place', name: n, ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}) },
+      }),
+      inLanguage: hreflang,
+      citation: refs.map((r) => ({
+        '@type': 'CreativeWork', name: r.title, url: r.url,
+        publisher: { '@type': 'Organization', name: r.source?.publisher ?? r.id },
+        ...(r.as_of ? { datePublished: r.as_of } : {}),
+        ...(r.license ? { license: licenseUrl(r.license.id) } : {}),
+      })),
+    },
+    ...(qa.length ? [{
+      '@type': 'FAQPage', '@id': `${url}#faq`, name: T.qaH(n), inLanguage: hreflang, dateModified: updated,
+      mainEntity: qa.map((a) => ({ '@type': 'Question', name: a.q, acceptedAnswer: { '@type': 'Answer', text: a.a, url: `${url}#${qid(a)}` } })),
+    }] : []),
+    {
+      '@type': sovereign ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
+      '@id': `${enUrl}#entity`,
+      name: n,
+      alternateName: [e.name, e.name_local].filter((x) => x && x !== n),
+      identifier: [e.iso2, e.iso3].filter(Boolean),
+      url: enUrl,
+      ...(summary ? { description: summary } : {}),
+      ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
+    },
+    {
+      '@type': 'WebPage', '@id': url, url, name: `${pageTitle} | Diplomatica`, description, inLanguage: hreflang,
+      isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${enUrl}#entity` }, mainEntity: { '@id': `${SITE}/${lang}/country/${e.id}/#dataset` },
+      dateModified: updated,
+      ...(qa.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
+      breadcrumb: breadcrumbs([[T.breadcrumb, `/${lang}/countries/`], [region, `/${lang}/countries/#${e.region_id}`], [n, `/${lang}/country/${e.id}/`]]),
+    },
+  ],
+};
+---
+<Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
+  <meta slot="head" property="article:modified_time" content={updated} />
+  <nav class="breadcrumb" aria-label={T.breadcrumb}><a href={`/${lang}/countries/`}>{T.breadcrumb}</a> / <a href={`/${lang}/countries/#${e.region_id}`}>{region}</a> / {n}</nav>
+
+  <header class="country-head">
+    {media.flag
+      ? <img class="flag-img" src={media.flag.path} width="72" height="54" alt={T.flagAlt(n)} />
+      : flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
+    <div class="country-title">
+      <h1>{n}</h1>
+      <p class="codes">
+        <span class="badge">{S.kinds[e.kind]}</span>
+        {n !== e.name && <> · <span lang="en">{e.name}</span></>}
+        {e.iso2 && <> · ISO <code>{e.iso2}</code> / <code>{e.iso3}</code></>}
+      </p>
+    </div>
+  </header>
+
+  <div class="summary-row">
+    {summary && <p class="lede summary">{summary}</p>}
+    <div class="page-meta">
+      <div>{T.lastUpdated} <time datetime={updated}>{fmtPeriod(lang, updated)}</time></div>
+      <div>{T.factsCount(quoted.length)} · <a href="#references">{T.sourcesCount(refs.length)}</a></div>
+      <div class="row">
+        <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
+        <a class="btn btn-sm" href={`/country/${e.id}.md`} hreflang="en">Markdown</a>
+        <a class="btn btn-sm" href="#cite">{T.cite}</a>
+      </div>
+    </div>
+  </div>
+
+  {facts.length > 0 && (
+    <section aria-labelledby="key-figures">
+      <h2 id="key-figures" class="visually-hidden">{T.keyFigures}</h2>
+      <dl class="facts">
+        {facts.map((k) => (
+          <div class="fact" id={k.key}>
+            <dt>{k.label}</dt>
+            <dd>
+              <span class="fact-val">{k.text}</span>
+              <span class="yr">
+                {[!k.noPeriod && P(k.obs), k.obs && k.obs.source_id !== FACTBOOK && !k.noPeriod && shortSourceOf(k.obs)].filter(Boolean).join(' · ')}
+                {k.rank && rk.has(k.key) && <>{!k.noPeriod && P(k.obs) ? ' · ' : ''}<a href={`/${lang}/rank/${k.key}/`}><bdi dir="ltr">#{k.rank.rank} / {k.rank.of}</bdi></a></>}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {media.locator_map && (
+    <section class="where" aria-labelledby="where">
+      <figure class="locator">
+        <img src={media.locator_map.path} width={media.locator_map.width} height={media.locator_map.height} alt={T.mapAlt(n)} loading="lazy" decoding="async" />
+        <figcaption>{T.mapCredit} · <a href="/sources/#images">CC BY 4.0</a>{media.flag && <> · <a href={media.flag.source_url}>flag-icons</a> (MIT)</>}</figcaption>
+      </figure>
+      <div class="where-text">
+        <h2 id="where">{T.whereIs(n)}</h2>
+        {media.photo && (
+          <figure class="photo">
+            <img src={media.photo.path} srcset={`${media.photo.path_small} 500w, ${media.photo.path} 960w`} sizes="(max-width: 760px) 100vw, 440px"
+              width={media.photo.width} height={media.photo.height} alt={media.photo.alt} lang="en" loading="lazy" decoding="async" />
+            <figcaption><span lang="en">{media.photo.caption}</span>. <a href={media.photo.source_url}>{media.photo.creator}</a>, {media.photo.license_url ? <a href={media.photo.license_url}>{media.photo.license_name}</a> : media.photo.license_name}, Wikimedia Commons</figcaption>
+          </figure>
+        )}
+      </div>
+    </section>
+  )}
+
+  {L.lines.length > 0 && (
+    <section class="leaders" aria-labelledby="leaders">
+      <div class="section-head">
+        <h2 id="leaders">{T.whoLeads(n)}</h2>
+        <p class="src">{P(L.obs)} · {shortSourceOf(L.obs)} {ref(L.obs) && <a class="ref" href={ref(L.obs).href}>[{ref(L.obs).n}]</a>}</p>
+      </div>
+      <ul class="leader-list">
+        {L.lines.map((l) => (
+          <li><span class="role">{l.roleText}</span><span class="who">{l.name}{l.since && <span class="muted"> · {T.since(l.since)}</span>}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {topics.length > 0 && (
+    <section class="answers" aria-labelledby="questions">
+      <div class="section-head">
+        <h2 id="questions">{T.qaH(n)}</h2>
+        <p class="src">{T.qaNote}</p>
+      </div>
+      {topics.map((t) => (
+        <div class="qa-group">
+          <p class="eyebrow">{t.title}</p>
+          <div class="qa-grid">
+            {t.items.map((a) => (
+              <div class="qa" id={qid(a)}>
+                <h3>{a.q}</h3>
+                <p>{a.a}{ref(a.obs) && <> <a class="ref" href={ref(a.obs).href} aria-label={`[${ref(a.obs).n}]`}>[{ref(a.obs).n}]</a></>}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {fresh.length > 0 && (
+    <section class="latest" aria-labelledby="latest">
+      <div class="section-head">
+        <h2 id="latest">{T.latestH}</h2>
+        <p class="src">{T.latestNote}</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">{T.thIndicator}</th><th scope="col" class="num">{T.thValue}</th><th scope="col">{T.thPeriod}</th><th scope="col">{T.thSource}</th></tr></thead>
+          <tbody>
+            {fresh.map((o, i) => {
+              const f = getField(o.field_key);
+              const prev = i > 0 ? getField(fresh[i - 1].field_key) : null;
+              return (
+                <>
+                  {(!prev || prev.category !== f.category) && <tr class="cat"><th scope="rowgroup" colspan="4">{S.categories[f.category] ?? f.category}</th></tr>}
+                  <tr>
+                    <th scope="row"><a href={`${enUrl.replace(SITE, '')}#${o.field_key}`} hreflang="en">{S.fields[o.field_key]}</a></th>
+                    <td class="num">{fmtValue(lang, o, f)}</td>
+                    <td>{P(o)}</td>
+                    <td>{shortSourceOf(o)} <a class="ref" href={ref(o).href}>[{ref(o).n}]</a></td>
+                  </tr>
+                </>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {rankRows.length > 0 && (
+    <section class="ranks" aria-labelledby="rankings">
+      <div class="section-head">
+        <h2 id="rankings">{T.ranksH(n)}</h2>
+        <p class="src">{T.ranksNote}</p>
+      </div>
+      <p class="direct">{T.rankSummary(n, rankRows.length, fmtList(lang, [...rankRows].sort((a, b) => a.r.rank - b.r.rank).slice(0, 3).map((x) => `${S.fields[x.f.key]} (${T.rankOf(x.r.rank, x.r.of)})`)))}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">{T.thRanking}</th><th scope="col" class="num">{n}</th><th scope="col" class="num">{T.thRank}</th><th scope="col">{T.thPeriod}</th></tr></thead>
+          <tbody>
+            {rankRows.map(({ f, r, obs }) => (
+              <tr>
+                <th scope="row"><a href={`/${lang}/rank/${f.key}/`}>{S.fields[f.key]}</a></th>
+                <td class="num">{fmtValue(lang, obs, f)}</td>
+                <td class="num">{T.rankOf(r.rank, r.of)}</td>
+                <td>{P(obs)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="card english-more" aria-labelledby="h-english">
+    <h2 id="h-english">{T.englishH}</h2>
+    <p>{T.englishP(n, shownAll.length)}</p>
+    <p><a class="btn" href={`/country/${e.id}/`} hreflang="en">{T.englishLink(n)}</a></p>
+  </section>
+
+  {(borders.length > 0 || near.length > 0 || regionList.length > 0) && (
+    <section class="section related" id="related" aria-labelledby="h-related">
+      <h2 id="h-related">{T.nearH(n)}</h2>
+      {borders.length > 0 && (<><h3>{T.bordering(n)}</h3><ul class="chips">{borders.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
+      {near.length > 0 && (<><h3>{borders.length ? T.alsoNearby : T.closest(n)}</h3><ul class="chips">{near.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
+      {regionList.length > 0 && (<><h3>{T.sameRegion(region)}</h3><ul class="chips">{regionList.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
+      {hasSecurity && <p class="small"><a href={securityPath(e)} hreflang="en" data-security-page>{T.securityLink(n)}</a> <span class="muted">{T.securityNote}</span></p>}
+    </section>
+  )}
+
+  <section class="section" id="references" aria-labelledby="h-references">
+    <h2 id="h-references">{T.sourcesH}</h2>
+    <p class="muted small">{T.sourcesNote}</p>
+    <ol class="refs">
+      {refs.map((r) => (
+        <li id={`ref-${r.n}`} lang="en">
+          <span class="ref-pub">{r.source?.publisher ?? r.id}</span>.{' '}
+          {r.url ? <a href={r.url} rel="external">{r.title}</a> : r.title}.
+          <span class="muted" lang={hreflang}>
+            {r.as_of && <> {T.released}: <time datetime={r.as_of}>{fmtPeriod(lang, r.as_of)}</time>.</>}
+            {r.retrieved_at && <> {T.checked}: <time datetime={r.retrieved_at}>{fmtPeriod(lang, r.retrieved_at)}</time>.</>}
+            {r.license && <> {T.license}: <a href={r.license.url}>{r.license.name}</a>.</>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="cite" aria-labelledby="h-cite">
+    <h2 id="h-cite">{T.citeH}</h2>
+    <div class="card cite">
+      <div class="eyebrow">{T.citeThis}</div>
+      <p data-citation>{citation}</p>
+      <div class="row">
+        <button class="btn" type="button" data-copy data-done={T.copied}>{T.copy}</button>
+        <a class="btn" href={`/v1/entities/${e.id}.json`}>JSON</a>
+      </div>
+    </div>
+    <p class="muted small">{T.reuseNote}</p>
+  </section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const t = document.querySelector('[data-citation]')?.textContent || '';
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = b.dataset.done || 'OK'; } catch { /* the text stays selectable */ }
+    setTimeout(() => (b.textContent = label), 2000);
+  }));
+</script>

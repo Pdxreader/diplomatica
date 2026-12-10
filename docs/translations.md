@@ -1,0 +1,61 @@
+# Translations
+
+diplomatica.io is published in English (at `/`) and eight more languages, each in its
+own folder: Spanish `/es/`, Chinese (Simplified) `/zh/`, Japanese `/ja/`, Korean `/ko/`,
+Arabic `/ar/` (right-to-left), French `/fr/`, Portuguese `/pt/` (Brazil) and German `/de/`.
+
+## What is translated
+
+| Page | Path | Notes |
+| --- | --- | --- |
+| Home | `/{lang}/` | |
+| Countries list | `/{lang}/countries/` | sorted in the language's own order |
+| Country pages | `/{lang}/country/{id}/` | summary, key figures, leaders, questions and answers, latest official figures, rankings, neighbours, sources, citation |
+| Rankings index and pages | `/{lang}/rank/`, `/{lang}/rank/{key}/` | public rankings only; military, conflict and risk rankings stay in the English security section |
+| llms.txt | `/{lang}/llms.txt` | short guide in the language, with every translated page |
+
+Long Factbook prose (background, government text and so on) and the full field list stay
+on the English page; each translated country page links to it. Lessons (`/teach/`),
+the security section and the standard pages stay English for now.
+
+## How it works
+
+- `src/i18n/locales.js`: the languages, their hreflang codes, and which English paths have translations.
+- `src/i18n/strings/{lang}.js`: interface text, field labels, units and the question and answer
+  templates. Every file has the same keys as `es.js` (`tests/i18n.test.mjs` checks).
+- `src/i18n/format.js`: numbers, money, dates and lists through `Intl` (Unicode CLDR).
+- `src/i18n/names.js`: country names from CLDR, a hand-checked list for places with no ISO code,
+  and capitals and leaders from `data/i18n/wikidata-names.json`.
+- `src/i18n/country.js`: builds the translated parts of a country page from cited values.
+  Answers quote the same observations as the English answers, so every sentence keeps its source.
+- `src/layouts/Base.astro`: `<html lang dir>`, hreflang links (plus `x-default` to English),
+  `og:locale`, the language menu, and a dismissable banner offering the page in the browser's
+  language. Nothing redirects by IP or browser language.
+- Sitemaps: one per language (`/sitemap-es.xml` ...), listed in `/sitemap.xml`.
+- API: `/v1/entities.json` has `names` in every language and `/v1/entities/{id}.json` has `i18n`
+  (name, capital, page URL). The MCP server's search matches names in every language.
+
+## Capitals and leaders from Wikidata
+
+`npm run i18n:names` fetches capital and leader names into `data/i18n/wikidata-names.json`.
+The build never calls Wikidata and falls back to English names when the file lacks one. The
+GitHub Action "Translated names" runs it monthly (pull request) and on `claude/**` branches
+that change the script (commit back). A capital is only translated when Wikidata's capital
+matches the one the English page shows.
+
+## Review status
+
+All translations were written with AI assistance (Claude) and have **not yet been checked by
+native speakers**. Priorities for a paid review, when there is budget: the home page and the
+question and answer templates (`qa` in each strings file) for each language, then the field
+labels. Arabic and Korean templates handle grammar (particles, number agreement) by
+rephrasing; French, Portuguese and German put the country name before a colon because
+CLDR names carry no article.
+
+## Adding a language
+
+1. Add it to `LOCALES` in `src/i18n/locales.js`.
+2. Copy `src/i18n/strings/es.js` to the new code, translate it, and import it in `strings/index.js`.
+3. Add names for the places in `MANUAL` (`src/i18n/names.js`) and the Wikidata code in
+   `scripts/i18n/wikidata-names.mjs` if it differs.
+4. `npm test`, `npm run build`, `npm run check:seo`.
