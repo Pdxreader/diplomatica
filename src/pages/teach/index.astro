@@ -34,6 +34,10 @@ const jsonld = [
     {LEVELS.map((lv) => <a class="chip" href={`#${lv.id}`}>{lv.label} <span class="muted">({lessonsByLevel(lv.id).length})</span></a>)}
   </div>
 
+  <aside class="teacher-note" style="margin-bottom:8px">
+    <strong>New: World Quiz prep for grades 6 to 12.</strong> Study guides, practice tests, printable question cards and thousands of cited questions for a geography bee or social studies quiz. <a href="/teach/quiz/">Open the World Quiz</a>.
+  </aside>
+
   {LEVELS.map((lv) => (
     <section aria-labelledby={lv.id}>
       <div class="level-head">

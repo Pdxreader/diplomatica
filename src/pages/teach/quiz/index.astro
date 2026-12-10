@@ -1,0 +1,78 @@
+---
+// Diplomatica World Quiz: free geography and social studies quiz prep, by level.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/teach.css';
+import '../../../styles/quiz.css';
+import { QUIZ_LEVELS, QUIZ_NAME, QUIZ_DATE, questionBank, practiceTests, decks, topicsFor } from '../../../lib/quiz.js';
+import { LESSON_LICENSE } from '../../../lib/lessons.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, ORG } from '../../../lib/seo.js';
+
+const levels = QUIZ_LEVELS.map((lv) => ({ ...lv, count: questionBank(lv.id).length, tests: practiceTests(lv.id).length, decks: decks(lv.id).length, topics: topicsFor(lv.id) }));
+const total = levels.reduce((s, l) => s + l.count, 0);
+const fmt = (n) => n.toLocaleString('en-US');
+const title = 'Free geography quiz prep for middle and high school (World Quiz)';
+const description = `${fmt(total)} free geography quiz questions with cited answers, plus study guides, practice tests and printable cards for middle and high school.`;
+const qa = [
+  ['Is this connected to an official geography competition?', `No. The ${QUIZ_NAME} is an independent, free study resource. It works for school geography bees, social studies quiz nights, quiz bowl practice and classroom review, but it is not affiliated with, or endorsed by, any competition.`],
+  ['Where do the questions come from?', 'Every question is built from the facts on Diplomatica country pages: the final CIA World Factbook, World Bank, UN and other named sources. Each answer lists its source, the year the figure describes and the source\'s license, so students can check it.'],
+  ['Will the answers change?', 'Some will. Figures such as population are updated when sources publish new data. The web pages always show the current answer; the PDFs are dated snapshots. Accept either when a student can name the source and year.'],
+  ['Can I copy, change or translate the questions?', `Yes. Question text, guides and layouts are ${LESSON_LICENSE.name}. Credit "${QUIZ_NAME}, Diplomatica Factbook" with a link. Photos and flag images keep their own licenses, shown next to them.`],
+  ['Is there military or war content?', 'Not in the middle school set. The high school set has one optional round on alliances, military service laws and defense spending, with a teacher note. It is never used in the numbered practice tests, and no question anywhere asks about wars or casualties.'],
+];
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/teach/quiz/#page`, url: `${SITE}/teach/quiz/`, name: title, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] },
+    hasPart: levels.map((l) => ({ '@type': 'LearningResource', name: `${QUIZ_NAME}: ${l.label}`, url: `${SITE}/teach/quiz/${l.id}/`, educationalLevel: l.grades, learningResourceType: ['study guide', 'practice test', 'question bank', 'flashcards'], isAccessibleForFree: true, license: LESSON_LICENSE.url })) },
+  breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/']]),
+  { '@type': 'FAQPage', '@id': `${SITE}/teach/quiz/#faq`, mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <nav class="breadcrumb"><a href="/teach/">For teachers</a> / World Quiz</nav>
+  <header class="teach-hero">
+    <p class="eyebrow">Free quiz prep · Grades 6 to 12</p>
+    <h1>{QUIZ_NAME}</h1>
+    <p class="lede">Get a team ready for a geography bee, a social studies quiz or a class challenge. Each level has a guided study plan, numbered practice tests, printable question cards and a big question bank. Every answer names its source and year. It's all free under <a href={LESSON_LICENSE.url}>CC BY 4.0</a>.</p>
+  </header>
+
+  <div class="stat-row">
+    <div><strong>{fmt(total)}</strong>questions with answers</div>
+    {levels.map((l) => <div><strong>{fmt(l.count)}</strong>{l.label.toLowerCase()}</div>)}
+    <div><strong>{levels.reduce((s, l) => s + l.tests, 0)}</strong>practice tests</div>
+  </div>
+
+  <div class="quiz-levels">
+    {levels.map((l) => (
+      <article class="card quiz-level">
+        <span class="eyebrow">{l.grades} · {l.ages}</span>
+        <h2><a href={`/teach/quiz/${l.id}/`}>{l.label}</a></h2>
+        <p>{l.blurb}</p>
+        <ul>
+          <li>A guided study guide with region-by-region tables</li>
+          <li>{l.tests} practice tests of {l.perTest} questions, with answer keys</li>
+          <li>{l.decks} decks of printable question cards</li>
+          <li>A bank of {fmt(l.count)} questions in {l.topics.length} topics</li>
+          <li>An on-screen practice quiz</li>
+        </ul>
+        <a class="btn btn-primary" href={`/teach/quiz/${l.id}/`}>Open {l.label.toLowerCase()} prep</a>
+      </article>
+    ))}
+  </div>
+
+  <section class="prose" aria-labelledby="event">
+    <h2 id="event">Running a quiz event at your school</h2>
+    <ol>
+      <li><strong>Written first round.</strong> Give everyone the same practice test. The top scorers go on to the oral rounds. Tests 1 to 4 are warm-ups, 5 to 8 are core, and 9 to 12 are the challenge tests.</li>
+      <li><strong>Oral rounds.</strong> The moderator reads questions from the question bank, one topic per round. Use each question's number to keep track. A student who answers wrong is out for that round, or loses a point if you keep score.</li>
+      <li><strong>Picture rounds.</strong> Project the flag, mystery map and photo questions, or hold up the printed question cards.</li>
+      <li><strong>Tiebreakers.</strong> Use the "Which of these has the most..." questions. Ask the finalists to put the four countries in order.</li>
+      <li><strong>Settling disputes.</strong> Every answer shows its source and year. If a student gives a newer figure from a named source, consider accepting it.</li>
+    </ol>
+    <p>Students can practice alone with the on-screen quiz on each level's page. It needs no account and keeps no scores.</p>
+
+    <h2 id="faq">Questions</h2>
+    {qa.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p>Looking for full lesson plans instead? See the <a href="/teach/">free lessons for teachers</a>.</p>
+    <p class="small muted">Quiz materials © {QUIZ_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Facts keep their sources' licenses. Diplomatica is independent and not affiliated with any government, competition or standards body.</p>
+  </section>
+</Base>

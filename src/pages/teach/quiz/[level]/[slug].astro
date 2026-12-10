@@ -1,0 +1,124 @@
+---
+// A World Quiz practice test (test-N) or a deck of question cards (cards-*).
+// Tests print the questions, then the answer key on its own page. Card decks print
+// sheets of eight: a sheet of questions, then a sheet of answers mirrored left to
+// right, so double-sided printing (flip on the long edge) lines each answer up behind
+// its question.
+import Base from '../../../../layouts/Base.astro';
+import QuizQuestion from '../../../../components/QuizQuestion.astro';
+import '../../../../styles/teach.css';
+import '../../../../styles/quiz.css';
+import { QUIZ_LEVELS, QUIZ_NAME, QUIZ_DATE, practiceTests, decks, quizPdf, citeLine, getTopic } from '../../../../lib/quiz.js';
+import { LESSON_LICENSE } from '../../../../lib/lessons.js';
+import { SITE } from '../../../../lib/data.js';
+import { breadcrumbs, ORG } from '../../../../lib/seo.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return QUIZ_LEVELS.flatMap((lv) => [
+    ...practiceTests(lv.id).map((t) => ({ params: { level: lv.id, slug: t.slug }, props: { lv, test: t } })),
+    ...decks(lv.id).map((d) => ({ params: { level: lv.id, slug: d.slug }, props: { lv, deck: d } })),
+  ]);
+}
+const { lv, test, deck } = Astro.props;
+const LETTERS = ['A', 'B', 'C', 'D'];
+const slug = test?.slug ?? deck.slug;
+const pdf = quizPdf(lv.id, slug);
+const hasPdf = fs.existsSync(`public${pdf}`);
+const url = `${SITE}/teach/quiz/${lv.id}/${slug}/`;
+const name = test ? `Practice test ${test.n}` : `${deck.name} question cards`;
+const title = `${lv.label} geography quiz: ${name.toLowerCase()} (free, with answers)`;
+const description = test
+  ? `Free printable ${lv.label.toLowerCase()} geography quiz (${test.stage.toLowerCase()} level): ${test.questions.length} multiple-choice questions with an answer key that cites every source.`
+  : `${deck.cards.length} free printable ${deck.name.toLowerCase()} question cards for ${lv.label.toLowerCase()} geography quiz practice, with answers and sources on the back.`;
+const jsonld = [
+  test
+    ? { '@type': 'Quiz', '@id': `${url}#quiz`, url, name: `${QUIZ_NAME}: ${lv.label} ${name}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, numberOfQuestions: test.questions.length, about: [...new Set(test.questions.map((q) => getTopic(q.topic).name))] }
+    : { '@type': 'LearningResource', '@id': `${url}#cards`, url, name: `${QUIZ_NAME}: ${lv.label} ${name}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, learningResourceType: 'flashcards' },
+  breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/'], [lv.label, `/teach/quiz/${lv.id}/`], [name, `/teach/quiz/${lv.id}/${slug}/`]]),
+];
+// Card sheets: 8 per sheet, answers mirrored in each row for long-edge duplex.
+const sheets = [];
+if (deck) for (let i = 0; i < deck.cards.length; i += 8) sheets.push(deck.cards.slice(i, i + 8));
+const mirrored = (sheet) => { const out = []; for (let r = 0; r < 4; r++) out.push(sheet[r * 2 + 1] ?? null, sheet[r * 2] ?? null); return out; };
+const topicTag = (q) => getTopic(q.topic).name;
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <div class={`lv-${lv.id}${deck ? ' deck-page' : ''}`}>
+    <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
+    <header class="teach-hero">
+      <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {test ? `${test.stage} level` : `${deck.cards.length} cards`}</p>
+      <h1>{name}</h1>
+    </header>
+    <div class="teach-actions no-print">
+      {hasPdf && <a class="btn btn-primary" href={pdf} download>Download PDF</a>}
+      <button type="button" class="btn" onclick="window.print()">Print this page</button>
+      {test && <a class="btn" href="#answer-key">Answer key</a>}
+      <a class="btn" href={`/teach/quiz/${lv.id}/`}>All {lv.label.toLowerCase()} materials</a>
+    </div>
+
+    {test && (
+      <>
+        <section aria-label="Questions">
+          <div class="test-head"><span>Name:</span><span>Date:</span><span>Score: &nbsp;&nbsp;&nbsp;&nbsp;/ {test.questions.length}</span></div>
+          <p>Fill in the bubble next to the best answer. You have about {Math.round(test.questions.length * (lv.id === 'middle' ? 1 : 0.8))} minutes.</p>
+          <ol class="q-list">
+            {test.questions.map((q, i) => <QuizQuestion q={q} n={i + 1} />)}
+          </ol>
+        </section>
+        <section class="key answer-key" id="answer-key" aria-labelledby="key-title">
+          <p class="eyebrow print-only">{QUIZ_NAME} · {lv.label} · {name} · for teachers</p>
+          <h2 id="key-title">Answer key: {name.toLowerCase()}</h2>
+          <p class="small muted">Answers come from the current values on diplomatica.io{hasPdf ? `, as of ${QUIZ_DATE} in the PDF` : ''}. Figures such as population are updated when sources publish new data.</p>
+          <table class="key-table">
+            <thead><tr><th>#</th><th>Answer</th><th>Why</th><th>Source, year and license</th></tr></thead>
+            <tbody>{test.questions.map((q, i) => (
+              <tr><td>{i + 1}</td><td><strong>{LETTERS[q.answer]}</strong> {q.answerText}</td><td>{q.explain}</td><td class="src">{citeLine(q)}{q.page && <> · <a href={q.page}>page</a></>} · {q.number}</td></tr>
+            ))}</tbody>
+          </table>
+        </section>
+      </>
+    )}
+
+    {deck && (
+      <>
+        <p class="no-print">Tap a card to see its answer. To print, use the PDF or print this page double-sided, flipping on the long edge, then cut along the dashed lines. Each sheet of questions is followed by a sheet of answers.</p>
+        <div class="deck-screen">
+          {deck.cards.map((q) => (
+            <div class="qcard">
+              <span class="eyebrow">{topicTag(q)} · {q.number}</span>
+              {q.image && <img src={q.image.src} alt={q.image.alt} loading="lazy" width={q.image.width} height={q.image.height} />}
+              <strong>{q.open}</strong>
+              <details><summary>Answer</summary><p><strong>{q.answerText}</strong>. {q.explain}</p><p class="src">{citeLine(q)}</p></details>
+            </div>
+          ))}
+        </div>
+        {sheets.map((sheet) => (
+          <>
+            <div class="card-sheet" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, k) => sheet[k]).map((q) => (
+                <div class="pcard">{q && <>
+                  <span class="tag">{topicTag(q)} · {q.number}</span>
+                  {q.image && <img src={q.image.src} alt="" />}
+                  <span class="qt">{q.open}</span>
+                </>}</div>
+              ))}
+            </div>
+            <div class="card-sheet" aria-hidden="true">
+              {mirrored(sheet).map((q) => (
+                <div class="pcard back">{q && <>
+                  <span class="tag">Answer · {q.number}</span>
+                  <span class="at">{q.answerText}</span>
+                  <span class="ex">{q.explain}</span>
+                  <span class="src">{citeLine(q)}</span>
+                </>}</div>
+              ))}
+            </div>
+          </>
+        ))}
+      </>
+    )}
+
+    <p class="lesson-license">{QUIZ_NAME} © {QUIZ_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Credit "{QUIZ_NAME}, Diplomatica Factbook, {url}". Flags: flag-icons contributors (MIT). Maps: Diplomatica from Natural Earth (CC BY 4.0). Photos: credited with each photo. Facts keep their sources' licenses, listed in the answers.</p>
+  </div>
+</Base>

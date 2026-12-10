@@ -1,0 +1,225 @@
+---
+// World Quiz guided study guide for one level: a week-by-week plan, map skills,
+// memory tips, top-ten lists, a study table for every region with "check yourself"
+// questions, and the answers at the back. Every figure in the tables is cited.
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/teach.css';
+import '../../../../styles/quiz.css';
+import { QUIZ_LEVELS, QUIZ_NAME, QUIZ_DATE, quizPdf, practiceTests, decks, regionTables, topTen, landlockedList, checkYourself } from '../../../../lib/quiz.js';
+import { LESSON_LICENSE } from '../../../../lib/lessons.js';
+import { SITE, getGroups, groupMembers } from '../../../../lib/data.js';
+import { citeOf } from '../../../../lib/lessons.js';
+import { breadcrumbs, ORG } from '../../../../lib/seo.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return QUIZ_LEVELS.map((l) => ({ params: { level: l.id }, props: { lv: l } }));
+}
+const { lv } = Astro.props;
+const high = lv.id === 'high';
+const pdf = quizPdf(lv.id, 'study-guide');
+const hasPdf = fs.existsSync(`public${pdf}`);
+const url = `${SITE}/teach/quiz/${lv.id}/study-guide/`;
+const tables = regionTables(lv.id);
+const checks = Object.fromEntries(tables.map((t) => [t.region, checkYourself(lv.id, t.region)]));
+const tests = practiceTests(lv.id);
+const deckNames = decks(lv.id).map((d) => d.name);
+const refLine = (r) => `${r.source}${r.period ? `, ${r.period}` : ''}. ${r.license}.`;
+const writeLines = high ? 1 : 1;
+const noteLines = high ? 2 : 4;
+
+const weeks = [
+  ['Map skills and world regions', 'Read "Map skills" and "Memory tips". Learn the seven continents and five oceans. Take practice test 1.', [1]],
+  ['North America, Central America and the Caribbean', 'Study the two tables. Make flashcards for any capital you miss. Take practice test 2.', [2]],
+  ['South America', 'Study the table, then draw the continent from memory and label each country. Take practice test 3.', [3]],
+  ['Europe', 'Europe has many small countries: learn them in neighbor groups. Take practice test 4.', [4]],
+  ['Africa', 'Learn Africa in five parts: north, west, central, east and south. Take practice tests 5 and 6.', [5, 6]],
+  ['Middle East, Central Asia and South Asia', 'Study the three tables. Use the mystery map cards. Take practice test 7.', [7]],
+  ['East and Southeast Asia, Australia and Oceania', 'Study the two tables. Many Pacific countries are islands: learn which ocean they are in. Take practice test 8.', [8]],
+  ...(high ? [
+    ['Government and independence', 'Read "Kinds of government" and review the government and independence columns. Use the "Government and trade" cards. Take practice test 9.', [9]],
+    ['Economy, trade and population', 'Read "Words to know" and the top-ten lists. Take practice test 10.', [10]],
+    ['Mock event', 'Run a full event: a written round (test 11), then oral rounds from the question bank. Finish with practice test 12.', [11, 12]],
+  ] : [
+    ['Countries working together and review', 'Read "Countries working together". Review your weakest region. Take practice tests 9 to 12, one a day.', [9, 10, 11, 12]],
+  ]),
+];
+
+const lists = [
+  topTen('geography.area'),
+  topTen('people.population'),
+  ...(high ? [topTen('economy.gdp_per_capita_ppp'), topTen('people.life_expectancy'), topTen('people.median_age', { lowest: true }), topTen('people.median_age')] : []),
+];
+const listTitles = ['Largest countries by area', 'Most people', 'Highest GDP per person (PPP)', 'Longest life expectancy', 'Youngest populations (median age)', 'Oldest populations (median age)'];
+const landlocked = landlockedList();
+const groupSlugs = high ? ['european-union', 'african-union', 'asean', 'arab-league', 'commonwealth', 'g7', 'g20', 'oecd', 'opec', 'brics', 'gcc'] : ['european-union', 'african-union', 'asean', 'arab-league', 'commonwealth', 'g7', 'g20'];
+const groupInfo = new Map(getGroups().map((g) => [g.slug, g]));
+const groupRows = groupSlugs.map((s) => ({ g: groupInfo.get(s), members: groupMembers(s).filter((m) => m.entity.kind === 'sovereign') })).filter((r) => r.g && r.members.length);
+const groupRef = groupRows[0] ? citeOf(groupRows[0].members[0].obs) : null;
+
+const mapSkills = [
+  ['Continents', 'The seven continents, from largest to smallest: Asia, Africa, North America, South America, Antarctica, Europe and Australia (often grouped with the Pacific islands as Oceania).'],
+  ['Oceans', 'The five oceans, from largest to smallest: Pacific, Atlantic, Indian, Southern and Arctic.'],
+  ['Latitude', 'Lines that run east to west and measure distance north or south of the Equator (0°). The poles are at 90° north and 90° south.'],
+  ['Longitude', 'Lines that run from pole to pole and measure distance east or west of the Prime Meridian (0°), which passes through Greenwich in London.'],
+  ['Hemispheres', 'The Equator splits Earth into the Northern and Southern Hemispheres; the Prime Meridian and the 180° line split it into the Eastern and Western Hemispheres.'],
+  ['Tropics', 'The Tropic of Cancer (about 23.4° N) and the Tropic of Capricorn (about 23.4° S) mark how far north and south the Sun can be directly overhead.'],
+  ['Political and physical maps', 'A political map shows countries, borders and cities. A physical map shows landforms such as mountains, rivers and deserts.'],
+  ['Landlocked', 'A landlocked country has no coastline on the open ocean or a sea connected to it.'],
+  ...(high ? [
+    ['Map projections', 'Every flat map stretches part of the round Earth. The Mercator projection keeps shapes for navigation but makes lands near the poles look far too big; equal-area projections such as Equal Earth keep sizes true.'],
+    ['Time zones', 'Earth turns 15° of longitude an hour, so the world is divided into time zones measured from Coordinated Universal Time (UTC). The International Date Line, mostly along 180°, is where the calendar date changes.'],
+    ['Thematic maps', 'A choropleth map shades areas by a value, such as population density. Always check the legend, the year and the source.'],
+  ] : []),
+];
+const mapChecks = high
+  ? [['Which line of longitude is the starting point for time zones?', 'The Prime Meridian (0°), through Greenwich; time is measured from UTC.'], ['Why does Greenland look as big as Africa on a Mercator map?', 'The Mercator projection stretches areas near the poles. Africa is about 14 times larger.'], ['Name the five oceans from largest to smallest.', 'Pacific, Atlantic, Indian, Southern, Arctic.'], ['What does a choropleth map show?', 'Areas shaded by a value, such as population density, explained by a legend.']]
+  : [['Name the seven continents.', 'Asia, Africa, North America, South America, Antarctica, Europe, Australia (Oceania).'], ['Name the five oceans.', 'Pacific, Atlantic, Indian, Southern, Arctic.'], ['Which imaginary line is at 0° latitude?', 'The Equator.'], ['What is a landlocked country?', 'A country with no coastline on the ocean or a sea connected to it.']];
+
+const tips = [
+  ['Chunk by neighbors', 'Learn countries in small groups that share borders, then join the groups. A map makes the order stick.'],
+  ['Say it, draw it, test it', 'Say the country and capital aloud, sketch the shape, then cover the table and test yourself. Mixing methods helps you remember.'],
+  ['Spaced practice', 'Short sessions on most days beat one long session. Come back to tricky countries after one day, three days and a week.'],
+  ['Make links', 'Link a capital to something you know: Canberra and kangaroo both start with a K sound; Lima and lime.'],
+  ['Learn the odd ones out', 'Quiz writers love exceptions: countries with two capitals, landlocked countries, or flags that are not rectangles (Nepal).'],
+  ['Use the clues', 'In map questions the neighbors are labeled. Find the labels you know first, then work out the shaded country.'],
+];
+const govTypes = [
+  ['Presidential republic', 'The president is both head of state and head of government and is chosen separately from the legislature. Example: Brazil.'],
+  ['Parliamentary republic', 'An elected or appointed president is head of state, but a prime minister who has the support of parliament runs the government. Example: Germany.'],
+  ['Semi-presidential republic', 'An elected president shares power with a prime minister who answers to parliament. Example: France.'],
+  ['Constitutional monarchy', 'A king, queen or emperor is head of state with limited, mostly ceremonial powers; an elected parliament and prime minister govern. Example: Japan.'],
+  ['Absolute monarchy', 'The monarch holds full power. Example: Saudi Arabia.'],
+  ['Communist state', 'A single communist party controls the government. Example: Vietnam.'],
+];
+const words = [
+  ['GDP', 'Gross domestic product: the value of all goods and services a country produces in a year.'],
+  ['GDP per person (PPP)', 'GDP divided by population, adjusted so that a dollar buys the same amount in each country (purchasing power parity).'],
+  ['Inflation', 'How fast prices are rising, usually measured over a year.'],
+  ['Median age', 'The age that splits the population in half: half are younger, half are older.'],
+  ['Fertility rate', 'The average number of children a woman would have in her lifetime at current rates.'],
+  ['Urbanization', 'The share of people who live in cities and towns.'],
+  ['Exports', 'Goods and services a country sells to other countries.'],
+];
+
+const title = `${lv.label} geography bee study guide (free, printable)`;
+const description = `Free ${weeks.length}-week ${lv.label.toLowerCase()} geography quiz study guide: map skills, memory tips, country tables by region and self-checks with answers.`;
+const jsonld = [
+  { '@type': 'LearningResource', '@id': `${url}#guide`, url, name: `${QUIZ_NAME}: ${lv.label} study guide`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, learningResourceType: 'study guide', timeRequired: `P${weeks.length}W`,
+    ...(hasPdf ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE}${pdf}`, encodingFormat: 'application/pdf' } } : {}) },
+  breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/'], [lv.label, `/teach/quiz/${lv.id}/`], ['Study guide', `/teach/quiz/${lv.id}/study-guide/`]]),
+];
+let checkN = 0;
+const numbered = tables.map((t) => checks[t.region].map((q) => ({ q, n: ++checkN })));
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <div class={`lv-${lv.id}`}>
+  <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
+  <header class="teach-hero">
+    <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {lv.grades}</p>
+    <h1>{lv.label} study guide</h1>
+    <p class="lede">A {weeks.length}-week plan to get ready for a geography or social studies quiz. Study a little most days, check yourself at the end of each region, and take one practice test a week.</p>
+  </header>
+  <div class="teach-actions no-print">
+    {hasPdf && <a class="btn btn-primary" href={pdf} download>Download PDF</a>}
+    <button type="button" class="btn" onclick="window.print()">Print this page</button>
+    <a class="btn" href={`/teach/quiz/${lv.id}/`}>Tests, cards and question bank</a>
+  </div>
+
+  <section class="prose" aria-labelledby="plan">
+    <p class="print-only">Name: ______________________________ &nbsp; Quiz date: ________________</p>
+    <h2 id="plan">Your study plan</h2>
+    <p>Aim for 20 to 30 minutes a day, five days a week. Tick each week when you finish it and write your practice test score.</p>
+    <table class="week-plan">
+      <thead><tr><th>Week</th><th>Topic</th><th>What to do</th><th>Test score</th><th>Done</th></tr></thead>
+      <tbody>{weeks.map(([topic, todo, t], i) => <tr><td>{i + 1}</td><td><strong>{topic}</strong></td><td>{todo}</td><td>{t.map((n) => `Test ${n}: ____ / ${tests[n - 1]?.questions.length ?? ''}`).join(' ')}</td><td class="tick">☐</td></tr>)}</tbody>
+    </table>
+    <p>Also in this set: {tests.length} practice tests, question cards ({deckNames.join(', ').toLowerCase()}) and the full question bank at <strong>diplomatica.io/teach/quiz/{lv.id}/</strong>.</p>
+
+    <h2 id="map-skills">Map skills</h2>
+    <dl class="vocab">{mapSkills.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
+    <div class="check-box">
+      <h3>Check yourself: map skills</h3>
+      <ol>{mapChecks.map(([q]) => <li>{q}{Array.from({ length: writeLines + (high ? 0 : 1) }, () => <div class="line"></div>)}</li>)}</ol>
+    </div>
+
+    <h2 id="tips">Memory tips</h2>
+    <div class="tip-grid">{tips.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+
+    <h2 id="big-picture">The big picture</h2>
+    <div class="top-lists">
+      {lists.map((l, i) => (
+        <div><h3>{listTitles[i]}</h3><ol>{l.rows.map((r) => <li>{r.e.name}: {r.text}</li>)}</ol>
+        <p class="region-refs">{l.refs.map(refLine).join(' ')}</p></div>
+      ))}
+      <div><h3>Landlocked countries ({landlocked.rows.length})</h3><p class="small">{landlocked.rows.map((e) => e.name).join(', ')}.</p><p class="region-refs">{landlocked.refs.map(refLine).join(' ')}</p></div>
+    </div>
+
+    {high && (
+      <>
+        <h2 id="government">Kinds of government</h2>
+        <dl class="vocab">{govTypes.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
+        <p class="small muted">The region tables use the CIA World Factbook's description of each government, grouped into these kinds. Some countries fit more than one, and some, such as countries in transition, are left blank.</p>
+        <h2 id="words">Words to know: economy and population</h2>
+        <dl class="vocab">{words.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
+      </>
+    )}
+
+    <h2 id="groups">Countries working together</h2>
+    <p>Many quiz questions ask which countries belong to a group. These are the full members of each (sovereign states only).</p>
+    <dl class="vocab">{groupRows.map((r) => <><dt>{r.g.name} ({r.members.length})</dt><dd>{r.members.map((m) => m.entity.name).sort().join(', ')}</dd></>)}</dl>
+    {groupRef && <p class="region-refs">{refLine(groupRef)}</p>}
+  </section>
+
+  {tables.map((t, ti) => (
+    <section class="region-block" aria-labelledby={`r-${ti}`}>
+      <h2 id={`r-${ti}`}>{t.region} <span class="muted small">({t.rows.length} countries)</span></h2>
+      <div class="table-wrap"><table class="region-table">
+        <thead><tr><th>Flag</th><th>Country</th><th>Capital</th><th>Highest point</th><th>Coast</th>{high && <><th>Government</th><th>Independence</th><th>People</th></>}</tr></thead>
+        <tbody>{t.rows.map((r) => (
+          <tr>
+            <td>{r.flag && <img src={r.flag.path} alt={`Flag of ${r.e.name}`} loading="lazy" width="38" height="28" />}</td>
+            <th><a href={`/country/${r.e.id}/`}>{r.e.name}</a></th>
+            <td>{r.capital}{r.capRef && <span class="ref">{r.capRef}</span>}</td>
+            <td>{r.high}{r.highRef && r.high && <span class="ref">{r.highRef}</span>}</td>
+            <td>{r.landlocked ? 'Landlocked' : 'Yes'}{r.coastRef && <span class="ref">{r.coastRef}</span>}</td>
+            {high && <><td>{r.gov}{r.gov && r.govRef && <span class="ref">{r.govRef}</span>}</td><td>{r.indep}{r.indep && r.indRef && <span class="ref">{r.indRef}</span>}</td><td>{r.pop}{r.popRef && <span class="ref">{r.popRef}</span>}</td></>}
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <ol class="region-refs">{t.refs.map((r) => <li>{refLine(r)}</li>)}</ol>
+      <div class="check-box">
+        <h3>Check yourself: {t.region}</h3>
+        <ol start={numbered[ti][0]?.n}>{numbered[ti].map(({ q }) => <li>{q.open}{Array.from({ length: writeLines }, () => <div class="line"></div>)}</li>)}</ol>
+        <p class="small" style="margin-top:12px"><strong>My notes:</strong> three things to remember about {t.region}.</p>
+        {Array.from({ length: noteLines }, () => <div class="line"></div>)}
+      </div>
+    </section>
+  ))}
+
+  <section class="prose" aria-labelledby="test-day">
+    <h2 id="test-day">On quiz day</h2>
+    <ul>
+      <li>Read the whole question. "Which does NOT..." questions catch people who rush.</li>
+      <li>In multiple choice, cross out answers you know are wrong first.</li>
+      <li>For map questions, find a labeled neighbor you know and work from there.</li>
+      <li>If you are unsure, make your best guess. A sensible guess is often right.</li>
+      <li>Sleep well the night before. A rested brain remembers more than one that stayed up late cramming.</li>
+    </ul>
+  </section>
+
+  <section class="key guide-answers" aria-labelledby="answers">
+    <h2 id="answers">Answers</h2>
+    <h3>Map skills</h3>
+    <ol>{mapChecks.map(([, a]) => <li>{a}</li>)}</ol>
+    {tables.map((t, ti) => (
+      <>
+        <h3>{t.region}</h3>
+        <ol start={numbered[ti][0]?.n} class="key-answers">{numbered[ti].map(({ q }) => <li><strong>{q.answerText}</strong>. {q.explain} <span class="small muted">({q.cites.map((c) => `${c.source}, ${c.period}`).join('; ')})</span></li>)}</ol>
+      </>
+    ))}
+  </section>
+
+  <p class="lesson-license">{QUIZ_NAME} study guide © {QUIZ_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Credit "{QUIZ_NAME}, Diplomatica Factbook, {url}". Flags: flag-icons contributors (MIT). Facts keep their sources' licenses, listed under each table. Figures are current on the website; the PDF is a snapshot from {QUIZ_DATE}.</p>
+  </div>
+</Base>

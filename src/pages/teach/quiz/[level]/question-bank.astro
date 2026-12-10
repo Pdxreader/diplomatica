@@ -1,0 +1,68 @@
+---
+// The full World Quiz question bank for one level: every question, numbered by topic,
+// with its options, answer, explanation and sources. Laid out as a moderator's list.
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/teach.css';
+import '../../../../styles/quiz.css';
+import { QUIZ_LEVELS, QUIZ_NAME, QUIZ_DATE, questionBank, bankByTopic, quizPdf, citeLine } from '../../../../lib/quiz.js';
+import { LESSON_LICENSE } from '../../../../lib/lessons.js';
+import { SITE } from '../../../../lib/data.js';
+import { breadcrumbs, ORG } from '../../../../lib/seo.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return QUIZ_LEVELS.map((l) => ({ params: { level: l.id }, props: { lv: l } }));
+}
+const { lv } = Astro.props;
+const groups = bankByTopic(lv.id);
+const count = questionBank(lv.id).length;
+const pdf = quizPdf(lv.id, 'question-bank');
+const hasPdf = fs.existsSync(`public${pdf}`);
+const fmt = (n) => n.toLocaleString('en-US');
+const url = `${SITE}/teach/quiz/${lv.id}/question-bank/`;
+const LETTERS = ['A', 'B', 'C', 'D'];
+const DIFF = ['', 'Warm-up', 'Core', 'Challenge'];
+const title = `${fmt(count)} ${lv.label.toLowerCase()} geography quiz questions with answers`;
+const description = `Free bank of ${fmt(count)} ${lv.label.toLowerCase()} geography and social studies quiz questions (${lv.grades.toLowerCase()}), with answers and a source for every fact. Printable, CC BY 4.0.`;
+const jsonld = [
+  { '@type': 'LearningResource', '@id': `${url}#bank`, url, name: `${QUIZ_NAME}: ${lv.label} question bank`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, learningResourceType: 'question bank', about: groups.map((g) => g.topic.name),
+    encoding: [{ '@type': 'MediaObject', contentUrl: `${SITE}/teach/quiz/${lv.id}.json`, encodingFormat: 'application/json' }, ...(hasPdf ? [{ '@type': 'MediaObject', contentUrl: `${SITE}${pdf}`, encodingFormat: 'application/pdf' }] : [])] },
+  breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/'], [lv.label, `/teach/quiz/${lv.id}/`], ['Question bank', `/teach/quiz/${lv.id}/question-bank/`]]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
+  <header class="teach-hero">
+    <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {lv.grades}</p>
+    <h1>{lv.label} question bank</h1>
+    <p class="lede">{fmt(count)} questions in {groups.length} topics. Each has four options, the answer in bold, a short explanation and the source, year and license of the facts behind it. Moderators can read the questions aloud without the options for oral rounds.</p>
+  </header>
+  <div class="teach-actions no-print">
+    {hasPdf && <a class="btn btn-primary" href={pdf} download>Download PDF</a>}
+    <a class="btn" href={`/teach/quiz/${lv.id}.json`}>JSON</a>
+    <a class="btn" href={`/teach/quiz/${lv.id}/#practice`}>Practice on screen</a>
+  </div>
+  <p class="small">Topics: {groups.map((g, i) => <>{i > 0 && ' · '}<a href={`#${g.topic.id}`}>{g.topic.name}</a> ({g.questions.length})</>)}</p>
+  <p class="small muted">Levels: Warm-up questions are about better-known countries; Challenge questions are harder. Answers are the current values on diplomatica.io{hasPdf ? ` (the PDF is a snapshot from ${QUIZ_DATE})` : ''}.</p>
+
+  {groups.map((g) => (
+    <section class="bank-topic" aria-labelledby={g.topic.id}>
+      <h2 id={g.topic.id}>{g.topic.name} <span class="muted small">({g.questions.length})</span></h2>
+      {g.topic.teacherNote && <div class="teacher-note"><strong>Teacher note:</strong> {g.topic.teacherNote}</div>}
+      {g.questions.map((q) => (
+        <div class="bank-q">
+          <span class="num">{q.number}<span class="diff">{DIFF[q.difficulty]}</span></span>
+          <div>
+            {q.image && <img class={q.image.kind} src={q.image.thumb ?? q.image.src} alt={q.image.alt} loading="lazy" width={q.image.width} height={q.image.height} />}
+            <p>{q.q}</p>
+            <p class="opts">{q.options.map((o, i) => <>{i > 0 && ' · '}{i === q.answer ? <strong class="ans">{LETTERS[i]}. {o}</strong> : <>{LETTERS[i]}. {o}</>}</>)}</p>
+            <p class="small">{q.explain}</p>
+            <p class="src">{citeLine(q)}{q.page && <> · <a href={q.page}>source page</a></>}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <p class="lesson-license">{QUIZ_NAME} © {QUIZ_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Credit "{QUIZ_NAME}, Diplomatica Factbook, {url}". Flags: flag-icons contributors (MIT). Maps: Diplomatica from Natural Earth (CC BY 4.0). Photos: credited with each question. Facts keep their sources' licenses, listed with each answer.</p>
+</Base>

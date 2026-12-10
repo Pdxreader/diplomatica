@@ -1,0 +1,162 @@
+---
+// One level of the World Quiz: study guide, practice tests, card decks, question bank
+// and an on-screen practice quiz that reads /teach/quiz/{level}.json.
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/teach.css';
+import '../../../../styles/quiz.css';
+import { QUIZ_LEVELS, QUIZ_NAME, QUIZ_DATE, questionBank, practiceTests, decks, bankByTopic, quizPdf, TOPICS } from '../../../../lib/quiz.js';
+import { LESSON_LICENSE } from '../../../../lib/lessons.js';
+import { SITE } from '../../../../lib/data.js';
+import { breadcrumbs, ORG } from '../../../../lib/seo.js';
+import fs from 'node:fs';
+
+export function getStaticPaths() {
+  return QUIZ_LEVELS.map((l) => ({ params: { level: l.id }, props: { lv: l } }));
+}
+const { lv } = Astro.props;
+const has = (p) => fs.existsSync(`public${p}`);
+const bank = questionBank(lv.id);
+const tests = practiceTests(lv.id);
+const deckList = decks(lv.id);
+const groups = bankByTopic(lv.id);
+const sensitive = TOPICS.find((t) => t.sensitive && t.levels.includes(lv.id));
+const fmt = (n) => n.toLocaleString('en-US');
+const url = `${SITE}/teach/quiz/${lv.id}/`;
+const title = `${lv.label} geography quiz prep: ${fmt(bank.length)} free questions`;
+const description = `Free ${lv.label.toLowerCase()} geography bee and social studies quiz prep (${lv.grades.toLowerCase()}): study guide, ${tests.length} practice tests, question cards and ${fmt(bank.length)} cited questions. CC BY 4.0.`;
+const jsonld = [
+  { '@type': 'LearningResource', '@id': `${url}#resource`, url, name: `${QUIZ_NAME}: ${lv.label}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, creator: { '@id': ORG['@id'] },
+    educationalLevel: `${lv.label} (${lv.grades})`, learningResourceType: ['study guide', 'practice test', 'question bank', 'flashcards', 'quiz'], audience: { '@type': 'EducationalAudience', educationalRole: ['teacher', 'student'] },
+    about: groups.map((g) => g.topic.name) },
+  breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/'], [lv.label, `/teach/quiz/${lv.id}/`]]),
+];
+const testsPack = quizPdf(lv.id, 'all-tests');
+---
+<Base title={title} description={description} jsonld={jsonld} nav="teach">
+  <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / {lv.label}</nav>
+  <header class="teach-hero">
+    <p class="eyebrow">{QUIZ_NAME} · {lv.grades} · {lv.ages}</p>
+    <h1>{lv.label} quiz prep</h1>
+    <p class="lede">{lv.blurb} Start with the study guide, check progress with the practice tests, and drill with the cards and the on-screen quiz.</p>
+  </header>
+  <div class="stat-row">
+    <div><strong>{fmt(bank.length)}</strong>questions</div>
+    <div><strong>{groups.length}</strong>topics</div>
+    <div><strong>{tests.length}</strong>practice tests</div>
+    <div><strong>{fmt(deckList.reduce((s, d) => s + d.cards.length, 0))}</strong>question cards</div>
+  </div>
+
+  <h2>1. Study guide</h2>
+  <div class="res-grid">
+    <article class="card">
+      <h3><a href={`/teach/quiz/${lv.id}/study-guide/`}>Guided study guide</a></h3>
+      <p>A {lv.id === 'middle' ? '8' : '10'}-week plan, map skills, region-by-region country tables, memory tips and "check yourself" pages with answers.</p>
+      <div class="links"><a href={`/teach/quiz/${lv.id}/study-guide/`}>Open</a>{has(quizPdf(lv.id, 'study-guide')) && <a href={quizPdf(lv.id, 'study-guide')} download>PDF</a>}</div>
+    </article>
+  </div>
+
+  <h2>2. Practice tests</h2>
+  <p>Each test has {lv.perTest} multiple-choice questions and an answer key with sources on a separate page. {has(testsPack) && <a href={testsPack} download>Download all {tests.length} tests as one PDF</a>}</p>
+  <div class="res-grid">
+    {tests.map((t) => (
+      <article class="card">
+        <span class="eyebrow">{t.stage}</span>
+        <h3><a href={`/teach/quiz/${lv.id}/${t.slug}/`}>Practice test {t.n}</a></h3>
+        <div class="links"><a href={`/teach/quiz/${lv.id}/${t.slug}/`}>Open</a>{has(quizPdf(lv.id, t.slug)) && <a href={quizPdf(lv.id, t.slug)} download>PDF</a>}</div>
+      </article>
+    ))}
+  </div>
+
+  <h2>3. Question cards</h2>
+  <p>Print double-sided and flip on the long edge: each question lands on the back of its answer. Cut along the dashed lines.</p>
+  <div class="res-grid">
+    {deckList.map((d) => (
+      <article class="card">
+        <h3><a href={`/teach/quiz/${lv.id}/${d.slug}/`}>{d.name}</a></h3>
+        <p>{d.cards.length} cards</p>
+        <div class="links"><a href={`/teach/quiz/${lv.id}/${d.slug}/`}>Open</a>{has(quizPdf(lv.id, d.slug)) && <a href={quizPdf(lv.id, d.slug)} download>PDF</a>}</div>
+      </article>
+    ))}
+  </div>
+
+  <h2>4. Question bank</h2>
+  <p>All {fmt(bank.length)} questions with their answers and sources, grouped by topic and numbered for moderators. <a href={`/teach/quiz/${lv.id}/question-bank/`}>Open the question bank</a>{has(quizPdf(lv.id, 'question-bank')) && <>, <a href={quizPdf(lv.id, 'question-bank')} download>download it as a PDF</a></>}, or get it as <a href={`/teach/quiz/${lv.id}.json`}>JSON</a> for your own quiz app.</p>
+  <ul class="small">
+    {groups.map((g) => <li><a href={`/teach/quiz/${lv.id}/question-bank/#${g.topic.id}`}>{g.topic.name}</a>: {g.questions.length} questions{g.topic.sensitive && ' (optional round, see the teacher note)'}</li>)}
+  </ul>
+  {sensitive && <div class="teacher-note"><strong>Teacher note on the optional round:</strong> {sensitive.teacherNote}</div>}
+
+  <h2 id="practice">5. Practice on screen</h2>
+  <div class="pq" id="pq" data-level={lv.id}>
+    <div class="pq-setup">
+      <label>Topic
+        <select id="pq-topic">
+          <option value="">All topics{sensitive ? ' (except the optional round)' : ''}</option>
+          {groups.map((g) => <option value={g.topic.id}>{g.topic.name}</option>)}
+        </select>
+      </label>
+      <label>Level
+        <select id="pq-diff"><option value="">Any</option><option value="1">Warm-up</option><option value="2">Core</option><option value="3">Challenge</option></select>
+      </label>
+      <label>Questions
+        <select id="pq-n"><option>10</option><option selected>20</option><option>50</option></select>
+      </label>
+      <button class="btn btn-primary" type="button" id="pq-start">Start</button>
+    </div>
+    <div id="pq-body" hidden>
+      <div class="pq-bar"><span id="pq-pos"></span><span id="pq-score"></span></div>
+      <p class="pq-q" id="pq-q"></p>
+      <img class="pq-img" id="pq-img" alt="" hidden />
+      <p class="small muted" id="pq-credit" hidden></p>
+      <div class="pq-opts" id="pq-opts"></div>
+      <div class="pq-feedback" id="pq-feedback" aria-live="polite"></div>
+      <button class="btn" type="button" id="pq-next" hidden>Next question</button>
+    </div>
+    <noscript><p>The on-screen quiz needs JavaScript. You can use the printable tests and the question bank instead.</p></noscript>
+  </div>
+
+  <p class="lesson-license">Questions, guides and layouts © {QUIZ_DATE.slice(0, 4)} Diplomatica, <a href={LESSON_LICENSE.url}>{LESSON_LICENSE.name}</a>. Credit "{QUIZ_NAME}, Diplomatica Factbook, {url}". Each fact keeps its source's license, which is listed with its answer. Diplomatica is independent and not affiliated with any competition.</p>
+</Base>
+
+<script>
+  const root = document.getElementById('pq');
+  const $ = (id) => document.getElementById(id);
+  let bank = null; let qs = []; let i = 0; let score = 0;
+  const shuffle = (a) => { a = [...a]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  async function start() {
+    if (!bank) bank = (await (await fetch(`/teach/quiz/${root.dataset.level}.json`)).json()).questions;
+    const topic = $('pq-topic').value; const diff = $('pq-diff').value; const n = Number($('pq-n').value);
+    qs = shuffle(bank.filter((q) => (topic ? q.topic === topic : !q.optional) && (!diff || String(q.difficulty) === diff))).slice(0, n);
+    i = 0; score = 0; $('pq-body').hidden = false; show();
+  }
+  function show() {
+    const q = qs[i];
+    $('pq-feedback').textContent = ''; $('pq-next').hidden = true;
+    if (!q) { $('pq-q').textContent = `Done! You scored ${score} out of ${qs.length}.`; $('pq-opts').innerHTML = ''; $('pq-img').hidden = true; $('pq-credit').hidden = true; $('pq-pos').textContent = ''; return; }
+    $('pq-pos').textContent = `Question ${i + 1} of ${qs.length} · ${q.number}`;
+    $('pq-score').textContent = `Score: ${score}`;
+    $('pq-q').textContent = q.question;
+    const img = $('pq-img');
+    if (q.image) { img.src = q.image.src; img.alt = q.image.alt; img.className = `pq-img ${q.image.src.includes('/flags/') ? 'flag' : q.image.src.includes('/maps/') ? 'map' : 'photo'}`; img.hidden = false; } else img.hidden = true;
+    $('pq-credit').hidden = !q.image?.credit; $('pq-credit').textContent = q.image?.credit ? `Photo: ${q.image.credit}` : '';
+    const box = $('pq-opts'); box.innerHTML = '';
+    q.options.forEach((o, k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = `${'ABCD'[k]}. ${o}`;
+      b.addEventListener('click', () => answer(k)); box.appendChild(b);
+    });
+  }
+  function answer(k) {
+    const q = qs[i]; const buttons = [...$('pq-opts').children];
+    buttons.forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+    if (k === q.answer) score++;
+    $('pq-score').textContent = `Score: ${score}`;
+    const fb = $('pq-feedback'); fb.textContent = `${k === q.answer ? 'Correct. ' : `The answer is ${q.options[q.answer]}. `}${q.explain}`;
+    const src = document.createElement('span'); src.className = 'src';
+    src.textContent = `Source: ${q.sources.map((s) => `${s.source}${s.period ? `, ${s.period}` : ''} (${s.license})`).join('; ')}`;
+    fb.appendChild(src);
+    if (q.page) { const a = document.createElement('a'); a.href = q.page; a.textContent = ' Read more'; src.appendChild(a); }
+    $('pq-next').hidden = false; $('pq-next').focus();
+  }
+  $('pq-start').addEventListener('click', start);
+  $('pq-next').addEventListener('click', () => { i++; show(); });
+</script>
