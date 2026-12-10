@@ -1,0 +1,73 @@
+---
+// Every field of a country, one section per category, each value with its period and a
+// numbered link to its source. Used by the main country page and its security page.
+import Blocks from './Blocks.astro';
+import YearBars from './YearBars.astro';
+import WarEstimates from './WarEstimates.astro';
+import { publicFields, rankOf, history, formatNum, nameIn } from '../lib/data.js';
+import { valueBlocks, PROSE_FIELDS } from '../lib/display.js';
+import { metaFor, shortSource } from '../lib/country-page.js';
+
+interface Props { e: any; groups: any[]; refOf: (obs: any) => any }
+const { e, groups, refOf } = Astro.props;
+const the = nameIn(e);
+const sovereign = e.kind === 'sovereign';
+const PUBLIC_KEYS = new Set(publicFields().map((x) => x.key));
+// Fields that show every year they have, as a small trend line under the value.
+const TREND_FIELDS = new Set(['military.expenditure_pct_gdp']);
+// Fields with a long yearly series, drawn as a bar chart under the value.
+const BAR_FIELDS = new Set(['conflict.deaths_total', 'conflict.battle_deaths']);
+const barsOf = (key) => {
+  if (!BAR_FIELDS.has(key)) return null;
+  const h = history(e.id, key);
+  return h.length > 5 && h.some((r) => r.value_num > 0) ? h : null;
+};
+const trendOf = (key) => {
+  if (!TREND_FIELDS.has(key)) return null;
+  const h = history(e.id, key);
+  if (h.length < 2) return null;
+  const vals = h.map((r) => r.value_num);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = h.map((r, i) => `${(i / (h.length - 1)) * 100},${22 - ((r.value_num - lo) / span) * 18}`).join(' ');
+  return { rows: h, pts };
+};
+---
+{groups.map((g) => (
+  <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
+    <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : g.id === 'conflict' ? `${g.title} in ${the}` : `${g.title} of ${the}`}</h2>
+    <dl class="fields">
+      {g.rows.map(({ obs, f }) => {
+        const blocks = typeof obs.value === 'object' && obs.value !== null ? valueBlocks(obs.field_key, obs.value) : [{ type: 'p', html: formatNum(obs, f) || String(obs.value ?? '') }];
+        const r = f.rankable && sovereign ? rankOf(e.id, f.key) : null;
+        const ref = refOf(obs);
+        return (
+          <div class:list={['field', { wide: PROSE_FIELDS.has(f.key) }]} id={f.key}>
+            <dt>
+              <a class="anchor" href={`#${f.key}`}>{f.label}</a>
+              {r && <span class="rank"><a href={`/rank/${f.key}/`}>Rank {r.rank} of {r.of}</a></span>}
+            </dt>
+            <dd>
+              {f.key === 'conflict.military_death_estimates' ? <WarEstimates compact ids={[e.id, ...['russia', 'ukraine'].filter((x) => x !== e.id)]} /> : <Blocks blocks={blocks} />}
+              {(() => { const b = barsOf(f.key); return b && <YearBars rows={b} label={`${f.label} in ${the}`} unit="deaths" />; })()}
+              {f.key === 'conflict.active_conflicts' && <p class="small"><a href="/conflicts/">All armed conflicts in the world</a></p>}
+              {(() => { const t = trendOf(f.key); return t && (
+                <p class="trend small">
+                  <svg viewBox="0 0 100 24" width="90" height="22" aria-hidden="true" preserveAspectRatio="none"><polyline points={t.pts} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" /></svg>
+                  {t.rows.map((r, i) => <>{i ? ' · ' : ''}{r.period}: {formatNum(r, f)}</>)}
+                </p>
+              ); })()}
+              {f.key === 'government.group_memberships' && obs.value?.items && (
+                <p class="small">{obs.value.items.map((it, i) => <>{i ? ' · ' : ''}<a href={`/groups/${it.slug}/`}>All {it.label} members</a></>)}</p>
+              )}
+              {obs.note && <p class="note">{obs.note}</p>}
+              <p class="src">
+                {metaFor(obs) && <>{metaFor(obs)} · </>}
+                {shortSource(obs)}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>}{PUBLIC_KEYS.has(f.key) && <> · <a href={`/field/${f.key}/`}>All countries</a></>}
+              </p>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </section>
+))}

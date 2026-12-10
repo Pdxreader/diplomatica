@@ -1,0 +1,68 @@
+---
+// The Security and conflict section: a hub for military, armed conflict, terrorism and risk
+// data. These topics are kept off the main country pages, the header and the footer so that
+// younger students using the site for school don't run into them by accident, but every page
+// here is indexed, in the sitemap and cited like the rest of the site.
+import Base from '../layouts/Base.astro';
+import SecurityNotice from '../components/SecurityNotice.astro';
+import { getEntities, getFields, currentValues, isSecurityKey, securityPath, SECURITY_CATEGORIES, CATEGORIES, ranking, SITE } from '../lib/data.js';
+import { breadcrumbs } from '../lib/seo.js';
+
+const places = getEntities().filter((e) => e.kind !== 'world' && [...currentValues(e.id).keys()].some(isSecurityKey));
+const sovereign = places.filter((e) => e.kind === 'sovereign').sort((a, b) => a.name.localeCompare(b.name));
+const other = places.filter((e) => e.kind !== 'sovereign').sort((a, b) => a.name.localeCompare(b.name));
+const rankGroups = CATEGORIES.filter((c) => SECURITY_CATEGORIES.has(c.id))
+  .map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id && ranking(f.key).length) }))
+  .filter((g) => g.fields.length);
+// Two sources publish "Military spending" (% of GDP); list the label once.
+const seenLabel = new Set();
+for (const g of rankGroups) g.fields = g.fields.filter((f) => !seenLabel.has(f.label) && seenLabel.add(f.label));
+const title = 'Military, armed conflict and security data by country';
+const description = `Armed conflicts, conflict deaths, military spending and forces, conscription and a country risk snapshot for ${sovereign.length} countries, every figure cited with its source and year.`;
+const jsonld = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE}/security/`,
+    url: `${SITE}/security/`,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE}/#website` },
+    hasPart: [
+      { '@type': 'WebPage', name: 'Armed conflicts in the world', url: `${SITE}/conflicts/` },
+      { '@type': 'WebPage', name: 'Country risk snapshot', url: `${SITE}/risk/` },
+      { '@type': 'WebPage', name: 'Mandatory military service by country', url: `${SITE}/military-service/` },
+    ],
+  },
+  breadcrumbs([['Security and conflict', '/security/']]),
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <nav class="breadcrumb">Security and conflict</nav>
+  <h1>Military, conflict and security data</h1>
+  <SecurityNotice />
+  <p class="lede">Armed conflict, military and security figures for {sovereign.length} countries, from the Uppsala Conflict Data Program, the World Bank, the final CIA World Factbook and government travel advisories. Every figure shows its source, license and the year it describes.</p>
+
+  <div class="pillars">
+    <a class="card" href="/conflicts/"><h2 style="font-size:1.1rem;margin-top:0">Armed conflicts in the world</h2><p>Every active state-based conflict, deaths by country and the world trend since 1989.</p></a>
+    <a class="card" href="/risk/"><h2 style="font-size:1.1rem;margin-top:0">Country risk snapshot</h2><p>Six published indicators for each country, banded by fixed rules you can check.</p></a>
+    <a class="card" href="/military-service/"><h2 style="font-size:1.1rem;margin-top:0">Mandatory military service</h2><p>Which countries have conscription, and for how long.</p></a>
+  </div>
+
+  {rankGroups.map((g) => (
+    <section>
+      <h2 style="font-size:1.3rem">{g.title} rankings</h2>
+      <div class="chips">{g.fields.map((f) => <a class="chip" href={`/rank/${f.key}/`}>{f.label}</a>)}</div>
+    </section>
+  ))}
+
+  <section>
+    <h2 style="font-size:1.3rem">Security and conflict data by country</h2>
+    <ul class="entity-list">{sovereign.map((e) => <li><a href={securityPath(e)}>{e.name}</a></li>)}</ul>
+    {other.length > 0 && (
+      <details>
+        <summary>Territories and other places ({other.length})</summary>
+        <ul class="entity-list">{other.map((e) => <li><a href={securityPath(e)}>{e.name}</a></li>)}</ul>
+      </details>
+    )}
+  </section>
+</Base>
