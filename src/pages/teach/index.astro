@@ -44,7 +44,7 @@ const jsonld = [
       <div class="lesson-grid">
         {lessonsByLevel(lv.id).map((l) => (
           <article class="card lesson-card">
-            <span class="eyebrow">{l.minutes} minutes</span>
+            <span class="eyebrow">{lv.grades} · {l.minutes} minutes</span>
             <h3><a href={`/teach/${l.slug}/`}>{l.title}</a></h3>
             <p>{l.question}</p>
             <div class="links">
