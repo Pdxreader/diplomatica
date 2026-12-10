@@ -2,6 +2,7 @@
 import { getEntities, publicFields, getMedia, getGroups, groupMembers } from './data.js';
 import { holidayYears } from './holidays.js';
 import { LESSONS } from './lessons.js';
+import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
 const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
@@ -18,7 +19,15 @@ export const SITEMAPS = {
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
-  lessons: () => LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7]),
+  lessons: () => [
+    ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7]),
+    ['/teach/quiz/', 0.8],
+    ...QUIZ_LEVELS.flatMap((lv) => [
+      [`/teach/quiz/${lv.id}/`, 0.8], [`/teach/quiz/${lv.id}/study-guide/`, 0.7], [`/teach/quiz/${lv.id}/question-bank/`, 0.7],
+      ...practiceTests(lv.id).map((t) => [`/teach/quiz/${lv.id}/${t.slug}/`, 0.6]),
+      ...decks(lv.id).map((d) => [`/teach/quiz/${lv.id}/${d.slug}/`, 0.6]),
+    ]),
+  ],
   fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
 };
 
