@@ -15,19 +15,24 @@ export const LESSONS_DATE = '2026-12-09';
 
 export const LEVELS = [
   {
-    id: 'elementary', label: 'Elementary school', short: 'Elementary', grades: 'Grades 2 to 5', ages: 'Ages 7 to 11',
-    uk: 'Key Stages 1 and 2', ib: 'Primary Years Programme (PYP)',
+    id: 'elementary', label: 'Elementary school', short: 'Elementary', grades: 'Grades 3 to 5', ages: 'Ages 8 to 11',
+    uk: 'Key Stage 2 (years 3 to 6)', ib: 'Primary Years Programme (PYP)',
     blurb: 'Maps, flags, capitals and simple comparisons. No conflict or military content.',
+    // Teacher feedback (Dec 2026): younger writers need more room. Worksheets give
+    // elementary 1.75x and middle 1.5x the written lines, with wider line spacing (teach.css).
+    lineScale: 1.75,
   },
   {
     id: 'middle', label: 'Middle school', short: 'Middle', grades: 'Grades 6 to 8', ages: 'Ages 11 to 14',
     uk: 'Key Stage 3', ib: 'Middle Years Programme (MYP)',
     blurb: 'Reading rankings and maps, comparing countries with evidence, and how countries work together.',
+    lineScale: 1.5,
   },
   {
     id: 'high', label: 'High school', short: 'High', grades: 'Grades 9 to 12', ages: 'Ages 14 to 18',
     uk: 'Key Stage 4, GCSE and A level', ib: 'MYP years 4 to 5 and the Diploma Programme (DP)',
     blurb: 'Economic and population indicators, defence policy, and reading conflict data critically.',
+    lineScale: 1,
   },
 ];
 
@@ -48,11 +53,11 @@ export const LESSONS = [
       'Use a reference website to check a guess.',
     ],
     c3: [
-      ['D2.Geo.6.K-2', 'Identify some cultural and environmental characteristics of specific places.'],
-      ['D2.Geo.2.K-2', 'Use maps, photographs and other representations to describe places.'],
-      ['D1.5.K-2', 'Decide which kinds of sources will help answer a question.'],
+      ['D2.Geo.2.3-5', 'Use maps, photographs and other representations to explain relationships between places and their characteristics.'],
+      ['D1.5.3-5', 'Determine the kinds of sources that will be helpful in answering a question.'],
+      ['D4.2.3-5', 'Construct explanations using reasoning, examples and details.'],
     ],
-    uk: 'KS1 and KS2 geography: locational knowledge of the world\'s countries; KS1 art and design: use colour, pattern and shape.',
+    uk: 'KS2 geography: locate the world\'s countries and describe their key human features; KS2 art and design: use colour, pattern and shape.',
     ib: 'PYP transdisciplinary theme "How we express ourselves".',
     pages: [
       ['/country/japan/', 'Japan'], ['/country/kenya/', 'Kenya'], ['/country/brazil/', 'Brazil'],
@@ -97,11 +102,11 @@ export const LESSONS = [
       'Describe a country\'s location using neighbours and oceans.',
     ],
     c3: [
-      ['D2.Geo.3.K-2', 'Use maps, globes and other simple geographic models to identify characteristics of places.'],
+      ['D2.Geo.1.3-5', 'Construct maps and other graphic representations of both familiar and unfamiliar places.'],
       ['D2.Geo.3.3-5', 'Use maps of different scales to describe the locations of cultural and environmental characteristics.'],
       ['D2.Geo.2.3-5', 'Use maps and other representations to explain relationships between the locations of places.'],
     ],
-    uk: 'KS1 geography: name and locate the world\'s seven continents and five oceans. KS2: locate the world\'s countries using maps.',
+    uk: 'KS2 geography: locate the world\'s countries using maps, atlases and globes, building on the continents and oceans learned earlier.',
     ib: 'PYP transdisciplinary theme "Where we are in place and time".',
     pages: [
       ['/country/egypt/', 'Egypt'], ['/country/australia/', 'Australia'], ['/country/peru/', 'Peru'],
@@ -113,7 +118,7 @@ export const LESSONS = [
       ['border', 'the line where one country ends and another begins'],
     ],
     steps: [
-      ['Warm up', 5, 'Sing or say the seven continents and five oceans while pointing to them on a world map.'],
+      ['Warm up', 5, 'Quick quiz: students name and point to the seven continents and five oceans on a world map.'],
       ['Model', 5, 'Project the Egypt page on diplomatica.io. Show the small locator map at the top, then find "Capital" and "Location" in the facts. Fill in the first row of the table together.'],
       ['Explore', 20, 'In pairs, students complete the table for the other five countries, then colour each country on the blank world map in part 2.'],
       ['Check', 10, 'Go through the answers as a class. Ask: which two countries are on the same continent? (None in this set; each is on a different one.)'],
@@ -169,7 +174,7 @@ export const LESSONS = [
       ['Wrap up', 5, 'Students complete the sentence in the last question.'],
     ],
     worksheet: [
-      { q: 'My guess: the biggest country by land is ______. The country with the most people is ______.', lines: 0 },
+      { q: 'Before you look anything up, guess: which country is the biggest by land? Which country has the most people?', lines: 2 },
       { table: true },
       { q: 'Write the six countries in order of area, biggest first. Then write them in order of population, most people first.', lines: 4 },
       { q: 'Finish the sentence: A big country does not always have lots of people because ...', lines: 2 },
@@ -197,7 +202,7 @@ export const LESSONS = [
       'Share what makes a country special with classmates.',
     ],
     c3: [
-      ['D2.Geo.6.K-2', 'Identify some cultural and environmental characteristics of specific places.'],
+      ['D2.Geo.10.3-5', 'Explain why environmental characteristics vary among different world regions.'],
       ['D3.1.3-5', 'Gather relevant information from multiple sources.'],
       ['D4.2.3-5', 'Construct explanations using reasoning, examples and details with relevant information and data.'],
     ],
