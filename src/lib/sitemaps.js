@@ -3,6 +3,7 @@ import { getEntities, publicFields, getMedia, getGroups, groupMembers, currentVa
 import { holidayYears } from './holidays.js';
 import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
+import { getCurrencies, getCoins, pairPaths } from './finance.js';
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
 const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
@@ -31,6 +32,13 @@ export const SITEMAPS = {
     ]),
   ],
   fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
+  // World finance: currencies, major currency pairs and crypto guides.
+  finance: () => [
+    ['/finance/', 0.8], ['/currencies/', 0.8], ['/currencies/compare/', 0.6], ['/crypto/', 0.8],
+    ...getCurrencies().map((c) => [`/currencies/${c.slug}/`, c.per_usd ? 0.7 : 0.5]),
+    ...pairPaths().map((p) => [`/currencies/convert/${p}/`, 0.6]),
+    ...getCoins().map((c) => [`/crypto/${c.slug}/`, 0.7]),
+  ],
 };
 
 export const allPaths = () => Object.values(SITEMAPS).flatMap((fn) => fn().map(([p]) => p));

@@ -59,6 +59,7 @@ async function main() {
     url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
     license_id: 'ecb-reuse', cadence: 'daily on TARGET working days around 16:00 CET; checked four times a day by the Finance rates workflow',
     priority: 60, last_checked: TODAY, short_name: 'ECB', refresh: 'npm run refresh:ecb', scope: 'finance',
+    note: 'Exchange rates for about 30 currencies, stored exactly as published (per euro). Used on the /currencies/ pages, where rates against the US dollar are calculated from them. Source: ECB statistics.',
   });
   console.log(`ecb-eurofxref: ${rows.length} current rates, ${hist.dates.length} days of history, latest ${hist.dates.at(-1)}`);
 }

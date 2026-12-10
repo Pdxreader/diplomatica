@@ -90,3 +90,10 @@ test('finance field keys are unique and namespaced', () => {
   assert.equal(new Set(keys).size, keys.length);
   for (const k of keys) assert.match(k, /^finance\.[a-z0-9_]+$/);
 });
+
+test('crypto stays off classroom pages', () => {
+  const dir = new URL('../src/pages/teach/', import.meta.url);
+  const files = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(astro|js)$/.test(f));
+  for (const f of files) assert.ok(!/href=["'`]\/crypto\//.test(fs.readFileSync(new URL(f, dir), 'utf8')), `teach/${f} links to crypto pages`);
+  assert.ok(!/\/crypto\//.test(fs.readFileSync(new URL('../src/lib/lessons.js', import.meta.url), 'utf8')));
+});

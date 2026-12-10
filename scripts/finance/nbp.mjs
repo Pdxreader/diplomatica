@@ -82,6 +82,7 @@ async function main() {
     url: 'https://nbp.pl/en/statistic-and-financial-reporting/rates/', license_id: 'nbp-reuse',
     cadence: 'table A every working day, table B every Wednesday; checked four times a day by the Finance rates workflow',
     priority: 55, last_checked: TODAY, short_name: 'nbp.pl', refresh: 'npm run refresh:nbp', scope: 'finance',
+    note: 'Average exchange rates for about 150 currencies against the Polish zloty (table A daily, table B weekly). Used on the /currencies/ pages for currencies the ECB does not quote; rates against the US dollar are calculated from them. Source: nbp.pl.',
   });
   console.log(`nbp-rates: ${summary.join('; ')}`);
 }
