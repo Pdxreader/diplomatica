@@ -101,6 +101,17 @@ function usdSeries(code) {
 }
 const daysSince = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 
+// A jump of more than 4x between two published rates is a break in the series, not a
+// market move: a redenomination (a new unit with zeros removed) or a switch to a new
+// official rate regime. History before the last break is dropped, and the date kept.
+export function cutAtBreak(series) {
+  if (!series) return series;
+  const { pts } = series;
+  let cut = 0;
+  for (let i = 1; i < pts.length; i++) { const r = pts[i][1] / pts[i - 1][1]; if (r > 4 || r < 0.25) cut = i; }
+  return cut ? { ...series, pts: pts.slice(cut), break_date: pts[cut][0] } : series;
+}
+
 function pctChange(pts, days) {
   if (!pts?.length) return null;
   const [lastD, lastV] = pts.at(-1);
@@ -117,7 +128,7 @@ export const getCurrencies = once(() => {
   const nbpRows = new Map(assetRows('nbp-rates').map((r) => [r.asset_id, r]));
   const eurUsd = usdSeries('EUR');
   return getCatalog().map((c) => {
-    const series = c.code === 'USD' && eurUsd ? { source_id: 'ecb-eurofxref', freq: 'daily', pts: eurUsd.pts.map(([d]) => [d, 1]) } : usdSeries(c.code);
+    const series = c.code === 'USD' && eurUsd ? { source_id: 'ecb-eurofxref', freq: 'daily', pts: eurUsd.pts.map(([d]) => [d, 1]) } : cutAtBreak(usdSeries(c.code));
     const last = series?.pts.at(-1);
     const eurOnDate = eurUsd && last ? (eurUsd.pts.find(([d]) => d === last[0]) ?? eurUsd.pts.at(-1))[1] : null;
     const places = c.places.map(getEntity).filter(Boolean);
