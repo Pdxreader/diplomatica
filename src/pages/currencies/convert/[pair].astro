@@ -7,7 +7,7 @@ import Converter from '../../../components/finance/Converter.astro';
 import FinanceNotice from '../../../components/finance/FinanceNotice.astro';
 import { FIN, getCurrency, crossSeries, pairPaths, longDate, fmtRate, fmtPct, sourceInfo } from '../../../lib/finance.js';
 import { SITE } from '../../../lib/data.js';
-import { breadcrumbs } from '../../../lib/seo.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
 
 export function getStaticPaths() {
   return pairPaths().map((pair) => ({ params: { pair } }));
@@ -25,8 +25,8 @@ const srcIds = [...new Set([a.series?.source_id, b.series?.source_id].filter(Boo
 const srcs = srcIds.map(sourceInfo).filter(Boolean);
 const scale = Math.pow(10, Math.max(0, Math.round(Math.log10(1 / rate || 1)) - 1));
 const amounts = [1, 5, 10, 25, 50, 100, 500, 1000, 5000, 10000].map((x) => x * scale);
-const title = `${a.code} to ${b.code}: convert ${a.name} to ${b.name} (${fmtRate(rate)} on ${longDate(last?.[0])})`;
-const description = `1 ${a.code} = ${fmtRate(rate)} ${b.code} on ${longDate(last?.[0])} (central bank reference rate). One-year high ${fmtRate(hi)}, low ${fmtRate(lo)}. Converter, conversion table and history.`;
+const title = `${a.code} to ${b.code}: ${a.name} to ${b.name} rate`;
+const description = fitDescription([`1 ${a.code} = ${fmtRate(rate)} ${b.code} on ${longDate(last?.[0])} (central bank reference rate).`, `One-year high ${fmtRate(hi)}, low ${fmtRate(lo)}.`, 'Converter, tables and history.']);
 const faq = [
   [`How much is 1 ${a.name} in ${b.name}?`, `1 ${a.code} = ${fmtRate(rate)} ${b.code}, and 1 ${b.code} = ${fmtRate(1 / rate)} ${a.code}, at central bank reference rates on ${longDate(last?.[0])}.`],
   [`What was the highest ${a.code} to ${b.code} rate in the past year?`, `${fmtRate(hi)} ${b.code} per ${a.code}; the lowest was ${fmtRate(lo)} and the average ${fmtRate(avg)}.`],
@@ -55,7 +55,7 @@ const jsonld = [
     <div><h2>{b.code} to {a.code}</h2><table class="fin-table"><tbody>{amounts.map((x) => x * Math.pow(10, Math.round(Math.log10(rate || 1)))).map((x) => <tr><td class="num">{x.toLocaleString('en-US')} {b.code}</td><td class="num">{fmtRate(x / rate)} {a.code}</td></tr>)}</tbody></table></div>
   </div>
   <p>More about the <a href={`/currencies/${a.slug}/`}>{a.name}</a> and the <a href={`/currencies/${b.slug}/`}>{b.name}</a>, or <a href={`/currencies/convert/${b.slug}-to-${a.slug}/`}>convert {b.code} to {a.code}</a>.</p>
-  <section class="answers"><h2>Quick answers</h2><dl>{faq.map(([q, t]) => <div><dt>{q}</dt><dd>{t}</dd></div>)}</dl></section>
+  <section class="answers"><h2>Quick answers</h2><div class="qa-grid">{faq.map(([q, t]) => <div class="qa"><h3>{q}</h3><p>{t}</p></div>)}</div></section>
   <p class="small muted">Sources: {srcs.map((s, i) => <>{i ? '; ' : ''}<a href={s.url} rel="external">{s.publisher}</a> (<a href={s.license_url}>{s.license}</a>)</>)}. {FIN.derivedNote}</p>
   <FinanceNotice />
 </Base>
