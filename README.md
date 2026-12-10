@@ -50,7 +50,9 @@ The imported data is committed, so `npm run build` works without fetching the mi
 
 `dist/` is plain static files. `public/_redirects` and `public/_headers` are in Cloudflare
 Pages / Netlify format: they let the API answer without `.json`, serve
-`/compare/{a}-vs-{b}/`, and allow cross-origin API calls. Not deployed yet.
+`/compare/{a}-vs-{b}/`, and allow cross-origin API calls. Live on Cloudflare Pages; a standby copy runs on Netlify,
+and nightly off-site backups go to a GitLab mirror and Backblaze B2. See
+[docs/disaster-recovery.md](docs/disaster-recovery.md) for what is backed up and how to switch hosts.
 
 ## Sources
 

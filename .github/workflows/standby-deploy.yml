@@ -1,0 +1,69 @@
+name: Standby deploy
+# Keeps a second, ready-to-use copy of diplomatica.io on Netlify, so that if
+# Cloudflare is unavailable or compromised the domain can be pointed there in minutes.
+# See docs/disaster-recovery.md.
+#
+# - Weekly (Mondays) in "standby" mode: every page carries X-Robots-Tag: noindex, so
+#   search engines never index the copy (pages already name diplomatica.io as canonical).
+# - By hand: Actions > Standby deploy > Run workflow. Choose "live" during a failover
+#   to drop the noindex header.
+#
+# Netlify's Free plan has 300 credits a month; each production deploy costs 15,
+# so weekly deploys use about 60. Needs NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID;
+# without them the job logs a note and passes.
+on:
+  schedule:
+    - cron: '47 10 * * 1'   # Mondays, 10:47 UTC (2:47 AM Pacific)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'standby (hidden from search engines) or live (during a failover)'
+        type: choice
+        options: [standby, live]
+        default: standby
+permissions:
+  contents: read
+concurrency:
+  group: standby-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      MODE: ${{ inputs.mode || 'standby' }}
+    steps:
+      - name: Check Netlify secrets
+        id: cfg
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::notice::NETLIFY_AUTH_TOKEN / NETLIFY_SITE_ID not set; skipping the standby deploy (see docs/disaster-recovery.md)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build and check the site
+        if: steps.cfg.outputs.run == 'true'
+        run: |
+          npm ci
+          npm run build
+          node scripts/backup/check-site.mjs dist
+          printf '{"commit":"%s","built_at":"%s","mode":"%s"}\n' \
+            "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$MODE" > dist/build-info.json
+          if [ "$MODE" = "standby" ]; then
+            printf '\n# Standby copy: keep it out of search engines.\n/*\n  X-Robots-Tag: noindex\n' >> dist/_headers
+          fi
+      - name: Deploy to Netlify
+        if: steps.cfg.outputs.run == 'true'
+        run: |
+          npx --yes netlify-cli@27 deploy --prod --no-build --dir dist --functions netlify/functions \
+            --site "$NETLIFY_SITE_ID" --message "$MODE $(git rev-parse --short HEAD)"
