@@ -1,0 +1,57 @@
+name: Finance rates
+# Refreshes currency exchange rates (ECB, National Bank of Poland) and crypto market
+# data (CoinGecko) four times a day, so pages show rates no more than about six hours old.
+# ECB rates are set around 16:00 CET on working days, so the 15:50 UTC run picks them up.
+# On main this commits straight to main (only the three finance datasets, and only after
+# the tests pass), which redeploys the site. On a claude/** branch that changes the
+# finance scripts it commits back to that branch.
+#
+# CoinGecko key: add the secret COINGECKO_API_KEY (Settings > Secrets and variables >
+# Actions). Set the repository variable COINGECKO_PLAN to 'pro' on a paid plan.
+# Without a key the crypto step uses CoinGecko's keyless public API.
+on:
+  schedule:
+    - cron: '20 3,9,21 * * *'
+    - cron: '50 15 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/finance/**', 'data/coins.json', '.github/workflows/finance-rates.yml']
+permissions:
+  contents: write
+concurrency:
+  group: finance-rates-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run refresh:ecb
+        continue-on-error: true
+      - run: npm run refresh:nbp
+        continue-on-error: true
+      - run: npm run refresh:crypto
+        continue-on-error: true
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PLAN: ${{ vars.COINGECKO_PLAN }}
+      - run: npm test
+      - name: Commit
+        run: |
+          git config user.name "diplomatica-refresh[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datasets/ecb-eurofxref datasets/nbp-rates datasets/coingecko
+          if git diff --cached --quiet; then echo "No finance changes."; exit 0; fi
+          git commit -q -m "Finance rates ($(date -u +%Y-%m-%d\ %H:%M) UTC)"
+          for i in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          done
+          exit 1
