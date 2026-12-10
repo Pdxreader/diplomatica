@@ -1,0 +1,112 @@
+---
+// One page per currency: what it is, where it is used, the latest central bank rate,
+// its history against the US dollar and a converter.
+import Base from '../../layouts/Base.astro';
+import '../../styles/finance.css';
+import LineChart from '../../components/finance/LineChart.astro';
+import Converter from '../../components/finance/Converter.astro';
+import FinanceNotice from '../../components/finance/FinanceNotice.astro';
+import { FIN, getCurrencies, getCurrency, longDate, fmtRate, fmtPct, sourceInfo, MAJORS, pairPaths } from '../../lib/finance.js';
+import { SITE, flagEmoji, nameIn, getSources, getLicenses } from '../../lib/data.js';
+import { breadcrumbs } from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return getCurrencies().map((c) => ({ params: { code: c.slug } }));
+}
+const c = getCurrency(Astro.params.code);
+const isUsd = c.code === 'USD';
+const src = c.series ? sourceInfo(c.series.source_id) : null;
+const srcLabel = c.series ? (c.series.source_id === 'ecb-eurofxref' ? 'European Central Bank reference rates' : `National Bank of Poland, table ${c.series.table} (${c.series.freq})`) : null;
+const pts = c.series?.pts ?? [];
+const lastDate = pts.at(-1)?.[0];
+const oneYear = pts.filter(([d]) => d >= new Date(Date.parse(lastDate) - 365 * 864e5).toISOString().slice(0, 10));
+const usdPerUnit = pts.map(([d, v]) => [d, 1 / v]);
+const eur = getCurrency('EUR');
+const eurPts = isUsd && eur?.series ? eur.series.pts.map(([d, v]) => [d, 1 / v]) : [];
+const where = c.places.length === 1 ? nameIn(c.places[0]) : c.places.length === 2 ? `${nameIn(c.places[0])} and ${nameIn(c.places[1])}` : `${c.places.length} countries and territories`;
+const units = c.minor_units === 0 ? 'It is not divided into smaller units in everyday prices (no decimal places).' : c.minor_units === 3 ? 'Prices are written with three decimal places (1 unit = 1,000 subunits).' : 'Prices are written with two decimal places (1 unit = 100 subunits).';
+const issuerText = c.issuer_name ? `It is issued by the ${c.issuer_name}.` : '';
+const lede = `The ${c.name} (${c.code}${c.symbol !== c.code ? `, ${c.symbol}` : ''}) is the currency of ${where}.`;
+const rateLine = isUsd ? (c.per_eur ? `1 US dollar = ${fmtRate(c.per_eur)} euros (${longDate(c.date)}).` : '') : c.per_usd ? `1 US dollar = ${fmtRate(c.per_usd)} ${c.code}, and 1 ${c.code} = ${fmtRate(c.usd_value)} US dollars (${longDate(c.date)}).` : '';
+const title = isUsd ? `US dollar (USD): exchange rates, history and where it is used` : `${c.name} (${c.code}): exchange rate today, history and converter`;
+const description = `${lede} ${rateLine} Central bank rates, ${pts.length ? 'history since ' + pts[0][0].slice(0, 4) + ', ' : ''}converter and the places that use it.`.slice(0, 300);
+const amounts = c.usd_value && !isUsd ? [1, 5, 10, 20, 50, 100, 500, 1000, 10000].map((a) => a * Math.pow(10, Math.max(0, Math.round(Math.log10(c.per_usd)) - 1))) : [];
+const pairs = MAJORS.includes(c.code) ? pairPaths().filter((p) => p.startsWith(`${c.slug}-to-`)).map((p) => p.split('-to-')[1].toUpperCase()).map((m) => [`/currencies/convert/${c.slug}-to-${m.toLowerCase()}/`, `${c.code} to ${m}`]) : (isUsd ? [] : [[`/currencies/compare/?a=${c.code}&b=USD`, `Compare ${c.code} with other currencies`]]);
+const annual = c.annual;
+const lic = getLicenses();
+const srcs = getSources();
+const faq = [
+  [`What currency does ${c.places[0] ? nameIn(c.places[0]) : 'it'} use?`, `${c.places[0] ? c.places[0].name : 'It'} uses the ${c.name} (${c.code}).`],
+  ...(rateLine && !isUsd ? [[`How much is 1 US dollar in ${c.name}?`, `${rateLine} This is the central bank reference rate; banks and card providers usually charge a margin on top.`]] : []),
+  ...(c.places.length > 1 ? [[`Which countries use the ${c.name}?`, `${c.places.map((p) => p.name).join(', ')}.`]] : []),
+];
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}/currencies/${c.slug}/#page`, url: `${SITE}/currencies/${c.slug}/`, name: title, description, dateModified: c.date || undefined,
+    about: { '@type': 'Thing', name: c.name, alternateName: c.code } },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumbs([['World finance', '/finance/'], ['Currencies', '/currencies/'], [`${c.name} (${c.code})`, `/currencies/${c.slug}/`]]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance">
+  <nav class="breadcrumb"><a href="/finance/">World finance</a> › <a href="/currencies/">Currencies</a> › {c.code}</nav>
+  <h1>{c.name} <span class="muted">({c.code})</span></h1>
+  <p class="lede">{lede} {issuerText} {units}</p>
+
+  <dl class="facts">
+    {!isUsd && c.per_usd && <div class="fact"><dt>1 US dollar</dt><dd>{fmtRate(c.per_usd)} {c.code}<span class="yr">{longDate(c.date)}</span></dd></div>}
+    {!isUsd && c.usd_value && <div class="fact"><dt>1 {c.code}</dt><dd>{fmtRate(c.usd_value)} USD<span class="yr">{longDate(c.date)}</span></dd></div>}
+    {c.code !== 'EUR' && c.per_eur && <div class="fact"><dt>1 euro</dt><dd>{fmtRate(c.per_eur)} {c.code}<span class="yr">{longDate(c.date)}</span></dd></div>}
+    {c.change?.d30 != null && <div class="fact"><dt>30 days vs USD</dt><dd class={`chg ${cls(c.change.d30)}`}>{fmtPct(c.change.d30)}</dd></div>}
+    {c.change?.y1 != null && <div class="fact"><dt>1 year vs USD</dt><dd class={`chg ${cls(c.change.y1)}`}>{fmtPct(c.change.y1)}</dd></div>}
+    {c.change?.y5 != null && <div class="fact"><dt>5 years vs USD</dt><dd class={`chg ${cls(c.change.y5)}`}>{fmtPct(c.change.y5)}</dd></div>}
+    <div class="fact"><dt>Symbol</dt><dd>{c.symbol}{c.narrow_symbol !== c.symbol ? ` (${c.narrow_symbol})` : ''}</dd></div>
+    <div class="fact"><dt>ISO 4217 code</dt><dd>{c.code}</dd></div>
+  </dl>
+  {src && <p class="asof">Source: <a href={src.url} rel="external">{srcLabel}</a>, {longDate(c.date)}. License: <a href={src.license_url}>{src.license}</a>. {c.code !== 'EUR' && c.series.source_id === 'ecb-eurofxref' || c.series.source_id === 'nbp-rates' ? 'Rates against the dollar are calculated by Diplomatica from the published rates.' : ''}</p>}
+
+  <Converter from={isUsd ? 'USD' : c.code} to={isUsd ? 'EUR' : 'USD'} amount={isUsd ? 100 : Math.max(1, amounts[3] ?? 100)} />
+
+  {pts.length > 1 && !isUsd && <>
+    <h2>{c.code} against the US dollar</h2>
+    <LineChart pts={oneYear.map(([d, v]) => [d, 1 / v])} label={`Value of 1 ${c.code} in US dollars, past year`} format={fmtRate} />
+    {pts.length > oneYear.length + 30 && <LineChart pts={usdPerUnit} label={`Value of 1 ${c.code} in US dollars since ${pts[0][0].slice(0, 4)}`} format={fmtRate} height={150} />}
+    <p class="small muted">A rising line means the {c.name} is getting stronger against the dollar. {c.series.freq === 'weekly' ? 'Weekly rates (National Bank of Poland table B, published on Wednesdays).' : 'Daily rates on working days.'}</p>
+  </>}
+  {isUsd && eurPts.length > 1 && <>
+    <h2>US dollar against the euro</h2>
+    <LineChart pts={eurPts.filter(([d]) => d >= new Date(Date.parse(eurPts.at(-1)[0]) - 365 * 864e5).toISOString().slice(0, 10))} label="Value of 1 US dollar in euros, past year" format={fmtRate} />
+  </>}
+
+  {amounts.length > 0 && <>
+    <h2>{c.code} to US dollars at today's rate</h2>
+    <div class="table-wrap" style="max-width:520px"><table class="fin-table">
+      <thead><tr><th class="num">{c.code}</th><th class="num">US dollars</th>{c.per_eur && <th class="num">Euros</th>}</tr></thead>
+      <tbody>{amounts.map((a) => <tr><td class="num">{a.toLocaleString('en-US')}</td><td class="num">{fmtRate(a * c.usd_value)}</td>{c.per_eur && <td class="num">{fmtRate(a / c.per_eur)}</td>}</tr>)}</tbody>
+    </table></div>
+  </>}
+
+  <h2>Where the {c.name} is used</h2>
+  <ul class="entity-list">
+    {c.places.map((p) => <li><a href={`/country/${p.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(p.iso2)}</span> {p.name}</a></li>)}
+  </ul>
+
+  {annual.length > 0 && <>
+    <h2>Yearly average official rate</h2>
+    <p class="small">{c.code} per US dollar, averaged over each year{c.issuer || c.places[0] ? `, as reported for ${(c.issuer ?? c.places[0]).name}` : ''}.</p>
+    <div class="table-wrap" style="max-width:520px"><table class="fin-table">
+      <thead><tr><th>Year</th><th class="num">{c.code} per US dollar</th><th>Source</th></tr></thead>
+      <tbody>{[...annual].reverse().map((o) => <tr><td>{o.period}</td><td class="num">{fmtRate(o.value_num)}</td><td class="small"><a href={o.url ?? srcs.get(o.source_id)?.url}>{srcs.get(o.source_id)?.short_name ?? srcs.get(o.source_id)?.publisher}</a> · {lic.get(o.license_id)?.name}</td></tr>)}</tbody>
+    </table></div>
+  </>}
+
+  {pairs.length > 0 && <>
+    <h2>Popular conversions</h2>
+    <ul class="pill-list">{pairs.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+  </>}
+
+  <section class="answers"><h2>Quick answers</h2><dl>{faq.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
+
+  <p class="small muted">{FIN.derivedNote} Which places use each currency comes from the CIA <em>World Factbook</em>'s final edition (public domain), updated for later changes. Names and symbols: Unicode CLDR.</p>
+  <FinanceNotice />
+</Base>

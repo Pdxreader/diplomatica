@@ -28,6 +28,12 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 
+## World finance (currencies and crypto)
+- Currencies, the places that use them and central bank rates (ECB, National Bank of Poland): ${SITE}/currencies/ (JSON: ${SITE}/v1/currencies.json; one currency with a year of history: ${SITE}/v1/currencies/{code}.json, e.g. ${SITE}/v1/currencies/jpy.json)
+- Currency pair pages: ${SITE}/currencies/convert/{a}-to-{b}/ (e.g. ${SITE}/currencies/convert/usd-to-eur/)
+- Cryptocurrency guides: ${SITE}/crypto/ and ${SITE}/crypto/{id}/ (e.g. ${SITE}/crypto/bitcoin/). Guides are CC BY 4.0 (JSON: ${SITE}/v1/crypto.json). Prices on those pages are powered by CoinGecko and are not part of the API.
+- Not financial advice. Rates are central bank reference (mid-market) rates.
+
 ## Rankings
 Each ranking page opens with which country is highest and lowest, then lists every sovereign country with its value, year and a link to the fact.
 ${rankable}

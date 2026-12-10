@@ -1,0 +1,31 @@
+/* World finance section (/finance/, /currencies/, /crypto/). */
+.fin-table td.num, .fin-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fin-table .up { color: #1f7a4d; }
+.fin-table .down { color: #b4553d; }
+:root[data-theme="dark"] .fin-table .up, .fin-dark .up { color: #5cc492; }
+:root[data-theme="dark"] .fin-table .down { color: #e48a72; }
+.fin-table .sym { display: inline-grid; place-items: center; min-width: 2.4em; padding: 1px 4px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); font: 600 .72rem var(--sans); margin-right: 6px; }
+.fin-table a { text-decoration: none; }
+.fin-table a:hover { text-decoration: underline; }
+.fin-filter { font: 1rem var(--sans); padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: min(100%, 360px); margin: 8px 0 14px; }
+.asof { font-size: .9rem; color: var(--ink-3); }
+.fin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+.fin-cards .card { padding: 18px; }
+.fin-cards h2 { font-size: 1.2rem; margin: 0 0 6px; }
+.coin-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.coin-head .price { font-family: var(--serif); font-size: 2rem; font-weight: 600; }
+.chg.up { color: #1f7a4d; } .chg.down { color: #b4553d; }
+:root[data-theme="dark"] .chg.up { color: #5cc492; } :root[data-theme="dark"] .chg.down { color: #e48a72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chg.up, :root:not([data-theme="light"]) .fin-table .up { color: #5cc492; } :root:not([data-theme="light"]) .chg.down, :root:not([data-theme="light"]) .fin-table .down { color: #e48a72; } }
+.fin-sources li { margin: 4px 0; }
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 8px 0; }
+.pill-list a { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; color: var(--ink-2); }
+.pill-list a:hover { border-color: var(--accent); color: var(--accent); }
+/* Converter and compare forms */
+  .converter { padding: 16px 18px; margin: 20px 0; max-width: 720px; }
+  .conv-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; }
+  .conv-row label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+  .conv-row input, .conv-row select { font: 1rem var(--sans); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-transform: none; letter-spacing: 0; }
+  .conv-row input { width: 140px; }
+  .conv-row select { max-width: 230px; }
+  .conv-out { font-size: 1.3rem; margin: 14px 0 4px; font-family: var(--serif); }

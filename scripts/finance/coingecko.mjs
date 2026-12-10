@@ -129,7 +129,8 @@ async function main() {
   writeJson(`datasets/${SOURCE}/source.json`, {
     id: SOURCE, publisher: 'CoinGecko', dataset: 'CoinGecko API: coin market data', url: 'https://www.coingecko.com/en/api',
     license_id: 'coingecko-api', cadence: 'every six hours by the Finance rates workflow', priority: 50, last_checked: TODAY,
-    short_name: 'CoinGecko', refresh: 'npm run refresh:crypto', scope: 'finance', as_of: NOW,
+    short_name: 'CoinGecko', refresh: 'npm run refresh:crypto', scope: 'finance',
+    note: 'Prices, market caps, volume and supply for the coins on the /crypto/ pages. Shown on those pages only, with the credit "Powered by CoinGecko" its API terms require; not included in our API, MCP server or data files.', as_of: NOW,
   });
   console.log(`coingecko: ${markets.length} coins, ${rows.length} rows, ${backfilled} histories backfilled, ${due.length} details refreshed, ${hist.dates.length} days of history`);
 }
