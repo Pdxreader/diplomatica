@@ -37,7 +37,8 @@
     "refresh:nbp": "node scripts/finance/nbp.mjs",
     "refresh:crypto": "node scripts/finance/coingecko.mjs",
     "refresh:finance": "npm run refresh:ecb && npm run refresh:nbp && npm run refresh:crypto",
-    "build:currencies": "node scripts/finance/build-currencies.mjs"
+    "build:currencies": "node scripts/finance/build-currencies.mjs",
+    "i18n:names": "node scripts/i18n/wikidata-names.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

@@ -17,13 +17,14 @@ export function bars(rows, f, n = 15) {
 }
 
 // Quantile classes (5 bins). Returns { classOf(entityId), legend: [{ from, to }] }.
-export function classes(rows, f) {
+// `format(obs, f)` formats the legend values (translated pages pass their own).
+export function classes(rows, f, format) {
   const vals = rows.map((r) => r.obs.value_num).sort((a, b) => a - b);
   if (vals.length < 5) return { classOf: () => null, legend: [] };
   const q = (p) => vals[Math.min(vals.length - 1, Math.floor(p * vals.length))];
   const cuts = [q(0.2), q(0.4), q(0.6), q(0.8)];
   const byId = new Map(rows.map((r) => [r.entity.id, r.obs.value_num]));
-  const fmt = (v) => short(formatNum({ ...rows[0].obs, value_num: v, value: v }, f));
+  const fmt = (v) => short((format ?? formatNum)({ ...rows[0].obs, value_num: v, value: v }, f));
   const edges = [vals[0], ...cuts, vals.at(-1)];
   return {
     classOf: (id) => { const v = byId.get(id); if (v == null) return null; let c = 0; while (c < 4 && v >= cuts[c]) c++; return c; },

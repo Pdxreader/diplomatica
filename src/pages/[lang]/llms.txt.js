@@ -1,0 +1,41 @@
+// A translated llms.txt (/es/llms.txt ...): what the site is, in the language, and where
+// its translated pages are, for AI assistants answering in that language. The English
+// /llms.txt stays the full guide (API, MCP server, every field).
+import { SITE, getEntities } from '../../lib/data.js';
+import { strings, translatedLangs } from '../../i18n/strings/index.js';
+import { placeName } from '../../i18n/names.js';
+import { translatedRankKeys } from '../../i18n/country.js';
+import { localeOf } from '../../i18n/locales.js';
+
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+
+export function GET({ params }) {
+  const { lang } = params;
+  const S = strings(lang), T = S.ui, G = S.llms;
+  const coll = new Intl.Collator(localeOf(lang).intl);
+  const places = getEntities().map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
+  const ranks = [...translatedRankKeys(lang)].map((k) => `- ${S.fields[k]}: ${SITE}/${lang}/rank/${k}/`).join('\n');
+  const body = `# Diplomatica Factbook (${localeOf(lang).name})
+
+> ${T.homeDesc(getEntities().length)}
+
+${G.intro}
+
+## ${G.citeH}
+${G.cite(SITE, lang)}
+
+## ${G.agentsH}
+- MCP: ${SITE}/mcp (${G.mcp})
+- API: ${SITE}/v1/index.json (${G.api})
+- ${G.english}: ${SITE}/llms.txt
+
+## ${T.nav.rank}
+${ranks}
+
+## ${T.nav.countries}
+${places.map(({ e, n }) => `- [${n}](${SITE}/${lang}/country/${e.id}/)${n !== e.name ? ` (${e.name})` : ''}`).join('\n')}
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}
