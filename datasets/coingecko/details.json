@@ -1,0 +1,94 @@
+{
+  "bitcoin": {
+    "genesis_date": "2009-01-03",
+    "hashing_algorithm": "SHA-256",
+    "homepage": "https://www.bitcoin.org",
+    "whitepaper": "https://bitcoin.org/bitcoin.pdf",
+    "github": "https://github.com/bitcoin/bitcoin",
+    "explorer": "https://mempool.space/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "FTX Holdings",
+      "Proof of Work (PoW)",
+      "Bitcoin Ecosystem",
+      "GMCI 30 Index",
+      "GMCI Index",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-10"
+  },
+  "ethereum": {
+    "genesis_date": "2015-07-30",
+    "hashing_algorithm": "Ethash",
+    "homepage": "https://www.ethereum.org/",
+    "whitepaper": "https://ethereum.org/whitepaper/",
+    "github": "https://github.com/ethereum/go-ethereum",
+    "explorer": "https://etherscan.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "FTX Holdings",
+      "Multicoin Capital Portfolio",
+      "Proof of Stake (PoS)",
+      "Alameda Research Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-10"
+  },
+  "ripple": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://ripple.com/currency/",
+    "whitepaper": "https://xrpl.org/docs",
+    "github": "https://github.com/ripple/rippled",
+    "explorer": "https://blockchair.com/ripple",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "FTX Holdings",
+      "Pantera Capital Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio",
+      "XRP Ledger Ecosystem",
+      "GMCI 30 Index",
+      "Blockchain Capital Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-10"
+  },
+  "tether": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://tether.to/",
+    "whitepaper": "https://tether.to/wp-content/uploads/2016/06/TetherWhitePaper.pdf",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Near Protocol Ecosystem",
+      "Celo Ecosystem",
+      "Ethereum Ecosystem",
+      "Tezos Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "klay-token",
+      "tezos",
+      "tron",
+      "solana",
+      "near-protocol",
+      "kava",
+      "celo",
+      "the-open-network",
+      "aptos",
+      "avalanche"
+    ],
+    "retrieved_at": "2026-12-10"
+  }
+}
