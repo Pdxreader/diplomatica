@@ -8,47 +8,27 @@
 // are headings with a one- or two-sentence answer under each, drawn from the cited values. Lists render as lists, prose as paragraphs,
 // and every value carries its period and a numbered link to its source.
 import Base from '../../layouts/Base.astro';
-import Blocks from '../../components/Blocks.astro';
-import YearBars from '../../components/YearBars.astro';
-import WarEstimates from '../../components/WarEstimates.astro';
-import { riskSnapshot } from '../../lib/risk.js';
+import FieldSections from '../../components/FieldSections.astro';
+import References from '../../components/References.astro';
+import { FACTBOOK, showPeriod, METHOD_NOTE, shortSource, fieldGroups } from '../../lib/country-page.js';
 import {
   getEntities, getEntity, publicFields, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
-  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references, history,
+  flagEmoji, formatNum, KEY_FACTS, KIND_LABEL, CATEGORIES, pageUrl, SITE, nameIn, NameIn, references,
+  SECURITY_CATEGORIES, isSecurityKey, securityPath,
 } from '../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
 import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
 import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
-import { valueBlocks, PROSE_FIELDS, fingerprint, nameCase } from '../../lib/display.js';
+import { nameCase } from '../../lib/display.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
 }
 
-const FACTBOOK = 'cia-factbook-final';
-// Fields that show every year they have, as a small trend line under the value.
-const TREND_FIELDS = new Set(['military.expenditure_pct_gdp']);
-// Fields with a long yearly series, drawn as a bar chart under the value.
-const BAR_FIELDS = new Set(['conflict.deaths_total', 'conflict.battle_deaths']);
-const barsOf = (key) => {
-  if (!BAR_FIELDS.has(key)) return null;
-  const h = history(Astro.params.id, key);
-  return h.length > 5 && h.some((r) => r.value_num > 0) ? h : null;
-};
-const trendOf = (key) => {
-  if (!TREND_FIELDS.has(key)) return null;
-  const h = history(Astro.params.id, key);
-  if (h.length < 2) return null;
-  const vals = h.map((r) => r.value_num);
-  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
-  const pts = h.map((r, i) => `${(i / (h.length - 1)) * 100},${22 - ((r.value_num - lo) / span) * 18}`).join(' ');
-  return { rows: h, pts };
-};
 const e = getEntity(Astro.params.id);
 const values = currentValues(e.id);
 const url = pageUrl(e);
 const sources = getSources();
-const PUBLIC_KEYS = new Set(publicFields().map((x) => x.key));
 const licenses = getLicenses();
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
@@ -77,35 +57,11 @@ const imageObject = (m) => ({
 const shareImage = media.card ? { path: media.card.path, width: media.card.width, height: media.card.height, alt: media.card.alt } : undefined;
 const primaryImage = media.photo ?? media.locator_map ?? media.card;
 
-// Human-readable period: "2026-10" -> "Oct 2026", "2026-Q3" -> "Q3 2026", "2026-11-04" -> "4 Nov 2026".
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const showPeriod = (p) => {
-  if (!p) return null;
-  const s = String(p);
-  let m;
-  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}`;
-  if ((m = s.match(/^(\d{4})-(\d{2})$/))) return `${MON[+m[2] - 1]} ${m[1]}`;
-  if ((m = s.match(/^(\d{4})-Q(\d)$/))) return `Q${m[2]} ${m[1]}`;
-  return s;
-};
-const METHOD_NOTE = { estimate: 'estimate', forecast: 'forecast', derived: 'calculated' };
 
-// Fields grouped by category in catalog order. Values the Factbook prints twice
-// (climate, land use, urbanization) are shown once, in their first section.
-const seen = new Set();
-const groups = CATEGORIES.map((c) => ({
-  ...c,
-  rows: [...values.values()]
-    .map((obs) => ({ obs, f: getField(obs.field_key) }))
-    .filter((r) => r.f?.category === c.id)
-    .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6))
-    .filter(({ obs }) => {
-      const fp = fingerprint(obs.value);
-      if (fp.length > 40 && seen.has(fp)) return false;
-      seen.add(fp);
-      return true;
-    }),
-})).filter((g) => g.rows.length);
+// Fields grouped by category in catalog order. Military, conflict and other security
+// categories go on the country's Security and conflict page instead (see SECURITY_CATEGORIES).
+const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
+const hasSecurity = [...values.keys()].some(isSecurityKey);
 const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
 
 // Numbered references, in the order facts appear on the page.
@@ -114,8 +70,6 @@ const { refs, of: refOf } = references(shown);
 const whereRows = [['Location', 'geography.location'], ['Size', 'geography.area_comparative'], ['Coastline', 'geography.coastline']]
   .map(([label, key]) => ({ label, obs: values.get(key) }))
   .filter((r) => r.obs && firstText(r.obs.value) && refOf(r.obs));
-const risk = riskSnapshot(e.id);
-const shortSource = (obs) => (obs.source_id === FACTBOOK ? 'CIA World Factbook' : sources.get(obs.source_id)?.short_name ?? sources.get(obs.source_id)?.publisher ?? obs.source_id);
 
 const facts = KEY_FACTS.map((k) => {
   const key = k.keys.find((x) => values.get(x) && (k.text || values.get(x).value_num != null)) ?? k.keys[0];
@@ -145,14 +99,14 @@ const background = values.get('intro.background');
 const bgText = (background?.value?.text ?? '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
 const firstSentence = bgText.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
 
-const answers = quickAnswers(e, getEntities());
+const answers = quickAnswers(e, getEntities()).filter((a) => !isSecurityKey(a.key));
 // Local time (filled in by the browser from the IANA zone) and the latest holiday year page.
 const capZone = firstText(values.get('travel.capital_time_zone')?.value);
 const holidayYear = values.get('travel.public_holidays')?.period;
 const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 const answerGroups = TOPICS.map((t) => ({ ...t, items: answers.filter((a) => a.topic === t.id) })).filter((t) => t.items.length);
 const leaderAnswer = answers.find((a) => a.topic === 'basics' && /^Who leads/.test(a.q));
-const rankRows = rankingsFor(e);
+const rankRows = rankingsFor(e).filter((x) => !isSecurityKey(x.f.key));
 const { borders, near } = nearby(e);
 const region = sameRegion(e);
 const compareWith = [...borders, ...near].filter((x) => x.kind === 'sovereign' || e.kind !== 'sovereign').slice(0, 6);
@@ -189,13 +143,6 @@ const updated = countryUpdated(e.id);
 const showDate = (d) => (d ? showPeriod(d) : '');
 const usedSources = [...new Set(shown.map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
 const pageCitation = `Diplomatica Factbook, "${e.name}." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
-const keyFor = (obs) => obs.field_key;
-const metaFor = (obs) => {
-  const bits = [];
-  if (obs.period) bits.push(showPeriod(obs.period));
-  if (METHOD_NOTE[obs.method]) bits.push(METHOD_NOTE[obs.method]);
-  return bits.join(', ');
-};
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -204,7 +151,7 @@ const jsonld = {
       ...dataset({
         path: `/country/${e.id}/`,
         name: `${e.name}: country data from the Diplomatica Factbook`,
-        description: `${shown.length} current facts about ${the} (population, economy, government, geography, energy, military and more), each with its source, license and the period it describes.`,
+        description: `${shown.length} current facts about ${the} (population, economy, government, geography, energy and more), each with its source, license and the period it describes.`,
         keywords: [e.name, e.iso3, 'country data', 'population', 'GDP', 'World Factbook'].filter(Boolean),
         sourceIds: shown.map((o) => o.source_id),
         distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
@@ -265,6 +212,7 @@ const jsonld = {
       mainEntity: { '@id': `${url}#dataset` },
       ...(updated ? { dateModified: updated } : {}),
       ...(answers.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
+      ...(hasSecurity ? { relatedLink: `${SITE}${securityPath(e)}` } : {}),
       ...(primaryImage ? { primaryImageOfPage: { '@id': `${SITE}${primaryImage.path}` } } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'CreativeWork', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
@@ -375,26 +323,6 @@ const jsonld = {
     </section>
   )}
 
-  {risk && (
-    <section class="risk" aria-labelledby="risk">
-      <div class="section-head">
-        <h2 id="risk">Risk snapshot for {the}</h2>
-        <p class="src">Six published indicators, each banded by a fixed rule. <a href="/risk/#method">How the bands work</a> · <a href="/risk/">All countries</a></p>
-      </div>
-      <p class="direct">{risk.raised === 0 ? `None of the ${risk.dims.length} indicators is elevated or high for ${the}.` : `${risk.raised} of ${risk.dims.length} indicators ${risk.raised === 1 ? 'is' : 'are'} elevated or high for ${the}${risk.high ? `, ${risk.high} of them high` : ''}: ${risk.dims.filter((d) => d.band.id === 'high' || d.band.id === 'elevated').map((d) => /^(US|UK) /.test(d.title) ? d.title : d.title.toLowerCase()).join(', ')}.`}</p>
-      <div class="risk-grid">
-        {risk.dims.map((d) => (
-          <div class="risk-tile">
-            <h3><a href={`#${d.key}`}>{d.title}</a> <span class={`risk-chip risk-${d.band.id}`}>{d.band.label}</span></h3>
-            <p class="rv">{d.value}</p>
-            <p class="why">{d.why} {d.obs.map((o) => refOf(o)).filter(Boolean).map((r) => <a class="ref" href={`#ref-${r.n}`} aria-label={`Reference ${r.n}`}>[{r.n}]</a>)}</p>
-            <p class="why">{d.obs[d.obs.length - 1]?.period && showPeriod(d.obs[d.obs.length - 1].period)} · {shortSource(d.obs[d.obs.length - 1])}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
   {answerGroups.length > 0 && (
     <section class="answers" aria-labelledby="questions">
       <div class="section-head">
@@ -480,7 +408,6 @@ const jsonld = {
     <nav class="toc" aria-label="On this page">
       <div class="eyebrow">On this page</div>
       <ol>
-        {risk && <li><a href="#risk">Risk snapshot</a></li>}
         {answerGroups.length > 0 && <li><a href="#questions">Questions</a></li>}
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
         {rankRows.length > 0 && <li><a href="#rankings">Rankings</a></li>}
@@ -492,45 +419,7 @@ const jsonld = {
     </nav>
 
     <article>
-      {groups.map((g) => (
-        <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
-          <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : g.id === 'conflict' ? `${g.title} in ${the}` : `${g.title} of ${the}`}</h2>
-          <dl class="fields">
-            {g.rows.map(({ obs, f }) => {
-              const blocks = typeof obs.value === 'object' && obs.value !== null ? valueBlocks(keyFor(obs), obs.value) : [{ type: 'p', html: formatNum(obs, f) || String(obs.value ?? '') }];
-              const r = f.rankable && sovereign ? rankOf(e.id, f.key) : null;
-              const ref = refOf(obs);
-              return (
-                <div class:list={['field', { wide: PROSE_FIELDS.has(f.key) }]} id={f.key}>
-                  <dt>
-                    <a class="anchor" href={`#${f.key}`}>{f.label}</a>
-                    {r && <span class="rank"><a href={`/rank/${f.key}/`}>Rank {r.rank} of {r.of}</a></span>}
-                  </dt>
-                  <dd>
-                    {f.key === 'conflict.military_death_estimates' ? <WarEstimates compact ids={[e.id, ...['russia', 'ukraine'].filter((x) => x !== e.id)]} /> : <Blocks blocks={blocks} />}
-                    {(() => { const b = barsOf(f.key); return b && <YearBars rows={b} label={`${f.label} in ${the}`} unit="deaths" />; })()}
-                    {f.key === 'conflict.active_conflicts' && <p class="small"><a href="/conflicts/">All armed conflicts in the world</a></p>}
-                    {(() => { const t = trendOf(f.key); return t && (
-                      <p class="trend small">
-                        <svg viewBox="0 0 100 24" width="90" height="22" aria-hidden="true" preserveAspectRatio="none"><polyline points={t.pts} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" /></svg>
-                        {t.rows.map((r, i) => <>{i ? ' · ' : ''}{r.period}: {formatNum(r, f)}</>)}
-                      </p>
-                    ); })()}
-                    {f.key === 'government.group_memberships' && obs.value?.items && (
-                      <p class="small">{obs.value.items.map((it, i) => <>{i ? ' · ' : ''}<a href={`/groups/${it.slug}/`}>All {it.label} members</a></>)}</p>
-                    )}
-                    {obs.note && <p class="note">{obs.note}</p>}
-                    <p class="src">
-                      {metaFor(obs) && <>{metaFor(obs)} · </>}
-                      {shortSource(obs)}{ref && <> <a class="ref" href={`#ref-${ref.n}`} aria-label={`Reference ${ref.n}`}>[{ref.n}]</a></>}{PUBLIC_KEYS.has(f.key) && <> · <a href={`/field/${f.key}/`}>All countries</a></>}
-                    </p>
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-        </section>
-      ))}
+      <FieldSections e={e} groups={groups} refOf={refOf} />
 
       <section class="section related" id="related" aria-labelledby="h-related">
         <h2 id="h-related">Countries near {the}</h2>
@@ -558,26 +447,15 @@ const jsonld = {
             <ul class="compare-links">{compareWith.map((x) => <li><a href={`/compare/${e.id}-vs-${x.id}/`}>{e.name} vs {x.name}</a></li>)}</ul>
           </>
         )}
+        {hasSecurity && (
+          <>
+            <h3>More data</h3>
+            <p class="small"><a href={securityPath(e)} data-security-page>Military, conflict and security data for {the}</a> <span class="muted">(a separate section for older students, researchers and adults)</span></p>
+          </>
+        )}
       </section>
 
-      <section class="section" id="references" aria-labelledby="h-references">
-        <h2 id="h-references">Sources</h2>
-        <p class="muted small">Numbered as cited above. Release dates are when the publisher released the figure; "checked" is when Diplomatica last read it.</p>
-        <ol class="refs">
-          {refs.map((r) => (
-            <li id={`ref-${r.n}`}>
-              <span class="ref-pub">{r.source?.publisher ?? r.id}</span>.{' '}
-              {r.url ? <a href={r.url} rel="external">{r.title}</a> : r.title}.
-              <span class="muted">
-                {r.as_of && <> Released <time datetime={r.as_of}>{showDate(r.as_of)}</time>.</>}
-                {r.retrieved_at && <> Checked <time datetime={r.retrieved_at}>{showDate(r.retrieved_at)}</time>.</>}
-                {r.license && <> License: <a href={r.license.url}>{r.license.name}</a>.</>}
-                {' '}<a href={`/sources/#${r.source?.id}`}>About this source</a>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <References refs={refs} />
 
       <section class="section" id="cite" aria-labelledby="h-cite">
         <h2 id="h-cite">Cite and reuse</h2>
@@ -596,11 +474,17 @@ const jsonld = {
   </div>
 </Base>
 <script type="application/json" id="field-aliases" set:html={JSON.stringify(Object.fromEntries(getAliasMap()))}></script>
+<script type="application/json" id="security-keys" set:html={JSON.stringify([...values.keys()].filter(isSecurityKey))}></script>
 <script>
   // Old field keys in a link's #anchor jump to the current field.
   const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');
   const h = decodeURIComponent(location.hash.slice(1));
   if (aliases[h]) location.replace(`#${aliases[h]}`);
+  // Old links to a military or conflict fact (#conflict.deaths_total) go to the security page.
+  const securityKeys: string[] = JSON.parse(document.getElementById('security-keys')?.textContent || '[]');
+  const target = aliases[h] ?? h;
+  const sec = document.querySelector<HTMLAnchorElement>('[data-security-page]');
+  if (sec && (securityKeys.includes(target) || ['risk', 'military', 'conflict', 'terrorism', 'transnational'].includes(target))) location.replace(`${sec.getAttribute('href')}#${target}`);
   // "Local time: 14:05, Tuesday" in the capital's IANA time zone.
   const lt = document.querySelector<HTMLElement>('[data-localtime]');
   if (lt) {

@@ -3,6 +3,7 @@
 // conflict, deaths per country and the world trend since 1989. All from UCDP (CC BY 4.0):
 // conflict.status / active_conflicts (ucdp-prio-acd) and conflict.deaths_* (ucdp-orgvio-cy).
 import Base from '../layouts/Base.astro';
+import SecurityNotice from '../components/SecurityNotice.astro';
 import YearBars from '../components/YearBars.astro';
 import WarEstimates from '../components/WarEstimates.astro';
 import { getEntities, currentValue, history, flagEmoji, nameIn, getSources, SITE } from '../lib/data.js';
@@ -61,14 +62,15 @@ const jsonld = [
     spatial: { '@type': 'Place', name: 'World' }, temporal: deathYear ? `1989/${deathYear}` : undefined,
     variables: [{ '@type': 'PropertyValue', name: 'Armed conflict status', propertyID: 'conflict.status' }, { '@type': 'PropertyValue', name: 'Deaths in organized violence', propertyID: 'conflict.deaths_total', unitText: 'deaths' }, { '@type': 'PropertyValue', name: 'Battle deaths in state-based conflict', propertyID: 'conflict.battle_deaths', unitText: 'deaths' }],
   }),
-  breadcrumbs([['Rankings', '/rank/'], ['Armed conflicts', '/conflicts/']]),
+  breadcrumbs([['Security and conflict', '/security/'], ['Armed conflicts', '/conflicts/']]),
   ...(qa.length ? [{ '@type': 'FAQPage', '@id': `${SITE}/conflicts/#faq`, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/conflicts/#${x.id}` } })) }] : []),
 ];
 const m = worldMap();
 const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="rank">
-  <nav class="breadcrumb"><a href="/rank/">Rankings</a> / Armed conflicts</nav>
+  <nav class="breadcrumb"><a href="/security/">Security and conflict</a> / Armed conflicts</nav>
+  <SecurityNotice />
   <h1>Armed conflicts in the world{year && ` in ${year}`}</h1>
   {!ready ? <p class="lede">Conflict data has not been loaded yet.</p> : <>
   <p class="lede">{all.length} state-based armed conflicts were active in {year}, {wars.length} of them wars. They were fought in {inConflict.length} countries. Worldwide, {fmt(worldNow.value_num)} people were killed in organized violence in {worldNow.period}. Every figure is from the Uppsala Conflict Data Program (UCDP).</p>
@@ -104,7 +106,7 @@ const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
           {all.map((c) => (
             <tr>
               <td><strong>{c.label}</strong><br /><span class="small muted">{c.text.split('. ')[0]}.</span>{c.label === 'Russia vs Ukraine' && currentValue('russia', 'conflict.military_death_estimates') && <><br /><a class="small" href="#russia-ukraine-estimates">Estimates of total deaths since 2022</a></>}</td>
-              <td>{c.where.map((e, i) => <>{i ? ', ' : ''}<a href={`/country/${e.id}/#conflict.active_conflicts`}>{e.name}</a></>)}</td>
+              <td>{c.where.map((e, i) => <>{i ? ', ' : ''}<a href={`/country/${e.id}/security/#conflict.active_conflicts`}>{e.name}</a></>)}</td>
               <td>{c.intensity === 2 ? <span class="risk-chip risk-high">War</span> : <span class="risk-chip risk-elevated">Minor</span>}</td>
               <td class="num">{c.deaths != null ? fmt(c.deaths) : '-'}</td>
               <td class="num muted">{c.start ?? ''}</td>
@@ -141,7 +143,7 @@ const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
             const b = currentValue(r.e.id, 'conflict.battle_deaths');
             return (
               <tr>
-                <td><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)}</span> <a href={`/country/${r.e.id}/#conflict.deaths_total`}>{r.e.name}</a></td>
+                <td><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)}</span> <a href={`/country/${r.e.id}/security/#conflict.deaths_total`}>{r.e.name}</a></td>
                 <td class="num">{fmt(r.d.value_num)}</td>
                 <td class="num">{b?.period === deathYear ? fmt(b.value_num) : '-'}</td>
                 <td>{r.st?.value_num === 2 ? 'War' : r.st?.value_num === 1 ? 'Minor' : ''}</td>
