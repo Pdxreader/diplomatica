@@ -1,0 +1,45 @@
+---
+// Translated countries list. Mirrors src/pages/countries/index.astro.
+import Base from '../../../layouts/Base.astro';
+import Search from '../../../components/Search.astro';
+import { getEntities, flagEmoji, SITE } from '../../../lib/data.js';
+import { strings, translatedLangs } from '../../../i18n/strings/index.js';
+import { placeName } from '../../../i18n/names.js';
+import { localeOf } from '../../../i18n/locales.js';
+import { breadcrumbs } from '../../../lib/seo.js';
+
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const S = strings(lang), T = S.ui;
+const coll = new Intl.Collator(localeOf(lang).intl);
+const all = getEntities();
+const regions = [...new Map(all.map((e) => [e.region_id, S.regions[e.region_id] ?? e.region])).entries()]
+  .sort((a, b) => (a[0] === 'world') - (b[0] === 'world') || (a[0] === 'oceans') - (b[0] === 'oceans') || coll.compare(a[1], b[1]));
+const jsonld = [{
+  '@type': 'CollectionPage', '@id': `${SITE}/${lang}/countries/`, url: `${SITE}/${lang}/countries/`, name: T.countriesTitle,
+  inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` },
+}, breadcrumbs([[T.breadcrumb, `/${lang}/countries/`]])];
+---
+<Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld}>
+  <h1 style="margin-top:40px">{T.countriesH1}</h1>
+  <p class="lede" set:html={T.countriesLede(all.length)} />
+  <Search lang={lang} />
+  {regions.map(([rid, rname]) => {
+    const list = all.filter((e) => e.region_id === rid).map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
+    return (
+      <section id={rid}>
+        <h2>{rname} <span class="muted" style="font:400 1rem var(--sans)">({list.length})</span></h2>
+        <ul class="entity-list">
+          {list.map(({ e, n }) => (
+            <li>
+              <a href={`/${lang}/country/${e.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {n}</a>
+              {e.kind !== 'sovereign' && <span class="k">{S.kinds[e.kind]}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>
