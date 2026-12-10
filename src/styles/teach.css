@@ -43,6 +43,14 @@
 .ws-table th { background: var(--surface-2); font-weight: 600; }
 .ws-table td.blank { height: 2.6em; }
 .ws-table td .ref { font-size: .75em; vertical-align: super; color: var(--ink-3); margin-left: 2px; }
+/* Younger students write bigger: wider lines, taller boxes and table cells. */
+.ws-elementary .line { height: 3em; }
+.ws-middle .line { height: 2.6em; }
+.ws-elementary .box { height: 240px; }
+.ws-middle .box { height: 200px; }
+.ws-elementary .ws-table td.blank { height: 4.2em; }
+.ws-middle .ws-table td.blank { height: 3.4em; }
+.ws-elementary .ws-item > p { font-size: 1.08em; }
 .flag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .flag-cell { border: 1px solid var(--line); border-radius: 6px; padding: 10px; break-inside: avoid; }
 .flag-cell img { display: block; width: 100%; max-width: 160px; height: auto; border: 1px solid var(--line); margin-bottom: 6px; }
@@ -73,6 +81,10 @@
   .flag-cell { padding: 6px 8px; }
   .flag-cell img { max-width: 110px; }
   .line { height: 1.7em; }
+  .ws-elementary .line { height: 2.9em; }
+  .ws-middle .line { height: 2.5em; }
+  .ws-elementary .box { height: 220px; }
+  .ws-middle .box { height: 180px; }
   .lesson-license { margin-top: 18px; break-inside: avoid; }
   .pages-list a::after { content: " (diplomatica.io" attr(href) ")"; color: #555; font-size: .9em; }
 }

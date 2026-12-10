@@ -70,13 +70,13 @@ endobj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [62.249565 254.26099 291.74445 266.26068 ] /A <</Type /Action /S /URI /URI (https://www.socialstudies.org/standards/c3) >> >> 
 endobj
 26 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 103.514282 349.49319 117.014038 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/economy.gdp_nominal/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 103.514282 349.49319 117.014038 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/economy.gdp_nominal/) >> >> 
 endobj
 27 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 83.264709 476.24036 96.764404 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/economy.gdp_per_capita_ppp/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 83.264709 476.24036 96.764404 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/economy.gdp_per_capita_ppp/) >> >> 
 endobj
 28 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 62.265198 364.49283 75.764893 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/economy.gini_index/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 62.265198 364.49283 75.764893 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/economy.gini_index/) >> >> 
 endobj
 29 0 obj
 <</Filter /FlateDecode /Length 9021 >> stream
@@ -123,7 +123,7 @@ endobj
 <</Type /Font /Subtype /Type3 /FontMatrix [0.0004882813 0 0 -0.0004882813 0 0 ] /FirstChar 0 /LastChar 180 /FontBBox [89 442 1143 -1856 ] /CIDToGIDMap /Identity /ToUnicode 317 0 R /FontDescriptor 88 0 R /Widths [1344 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1193 0 0 0 0 0 0 0 0 0 0 1278 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1211 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1281 0 0 0 0 0 0 0 0 0 0 0 1254 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 536 ] /Encoding <</Type /Encoding /Differences [0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g24B /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g256 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g267 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g293 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g29F /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g2B2 ] >> /CharProcs <</g0 310 0 R /g24B 311 0 R /g256 312 0 R /g267 313 0 R /g293 314 0 R /g29F 315 0 R /g2B2 316 0 R >> >> 
 endobj
 33 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 732.00037 359.99295 745.50006 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/field/economy.gdp_ppp/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.749329 732.00037 359.99295 745.50006 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/field/economy.gdp_ppp/) >> >> 
 endobj
 34 0 obj
 <</Filter /FlateDecode /Length 6052 >> stream
@@ -225,25 +225,25 @@ endstream
 
 endobj
 52 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 583.50378 86.999016 594.00354 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/united-states/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 583.50378 86.999016 594.00354 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/united-states/) >> >> 
 endobj
 53 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 569.25421 86.999016 579.75397 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/united-states/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 569.25421 86.999016 579.75397 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/united-states/) >> >> 
 endobj
 54 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 536.25494 82.499123 546.7547 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/china/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 536.25494 82.499123 546.7547 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/china/) >> >> 
 endobj
 55 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 489.75586 98.998756 500.25565 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/germany/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 489.75586 98.998756 500.25565 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/germany/) >> >> 
 endobj
 56 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 443.25681 77.999214 453.75656 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/india/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 443.25681 77.999214 453.75656 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/india/) >> >> 
 endobj
 57 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 396.75797 85.499046 407.25775 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/brazil/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 396.75797 85.499046 407.25775 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/brazil/) >> >> 
 endobj
 58 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 349.50891 89.998947 360.00867 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/nigeria/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.749802 349.50891 89.998947 360.00867 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/nigeria/) >> >> 
 endobj
 59 0 obj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [56.249699 297.0101 294.74438 309.00986 ] /A <</Type /Action /S /URI /URI (https://www.bea.gov/data/gdp/gross-domestic-product) >> >> 
@@ -2727,16 +2727,16 @@ endobj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [62.25 257.25 291.75 269.25 ] /A <</Type /Action /S /URI /URI (https://www.socialstudies.org/standards/c3) >> >> 
 endobj
 431 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 122.25 372 135.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/people.fertility_rate/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 122.25 372 135.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/people.fertility_rate/) >> >> 
 endobj
 432 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 101.25 348 114.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/people.birth_rate/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 101.25 348 114.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/people.birth_rate/) >> >> 
 endobj
 433 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 81 359.25 94.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/people.death_rate/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 81 359.25 94.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/people.death_rate/) >> >> 
 endobj
 434 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 60 372.75 73.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/people.median_age/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 60 372.75 73.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/people.median_age/) >> >> 
 endobj
 435 0 obj
 <</Filter /FlateDecode /Length 8721 >> stream
@@ -2875,19 +2875,19 @@ endstream
 
 endobj
 457 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 583.5 80.25 594 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/niger/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 583.5 80.25 594 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/niger/) >> >> 
 endobj
 458 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 536.25 90 546.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/nigeria/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 536.25 90 546.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/nigeria/) >> >> 
 endobj
 459 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 489.75 78 500.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/india/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 489.75 78 500.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/india/) >> >> 
 endobj
 460 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 443.25 85.5 453.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/brazil/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 443.25 85.5 453.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/brazil/) >> >> 
 endobj
 461 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 396.75 83.25 407.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/japan/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 396.75 83.25 407.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/japan/) >> >> 
 endobj
 462 0 obj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [56.25 344.25 210 356.25 ] /A <</Type /Action /S /URI /URI (https://github.com/factbook/factbook.json) >> >> 
@@ -5319,16 +5319,16 @@ endobj
 <</Type /Font /Subtype /Type3 /FontMatrix [0.0004882813 0 0 -0.0004882813 0 0 ] /FirstChar 0 /LastChar 235 /FontBBox [20 426 1706 -1856 ] /CIDToGIDMap /Identity /ToUnicode 1112 0 R /FontDescriptor 883 0 R /Widths [1344 0 0 1844 0 0 0 0 0 0 1253 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1247 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1278 0 0 0 0 0 0 0 0 813 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1125 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 723 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1254 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1202 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1205 ] /Encoding <</Type /Encoding /Differences [0 /g0 /g0 /g0 /g300 /g0 /g0 /g0 /g0 /g0 /g0 /g307 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g318 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g34D /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g356 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g369 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g37B /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g395 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g3D6 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g0 /g3E8 ] >> /CharProcs <</g0 1101 0 R /g300 1102 0 R /g307 1103 0 R /g318 1104 0 R /g34D 1105 0 R /g356 1106 0 R /g369 1107 0 R /g37B 1108 0 R /g395 1109 0 R /g3D6 1110 0 R /g3E8 1111 0 R >> >> 
 endobj
 824 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 707.25 435 720.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/military-service/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 707.25 435 720.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/military-service/) >> >> 
 endobj
 825 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 686.25 507 699.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/military.expenditure_pct_gdp/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 686.25 507 699.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/military.expenditure_pct_gdp/) >> >> 
 endobj
 826 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 666 293.25 679.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/groups/nato/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 666 293.25 679.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/groups/nato/) >> >> 
 endobj
 827 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 645 310.5 658.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/groups/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 645 310.5 658.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/groups/) >> >> 
 endobj
 828 0 obj
 <</Filter /FlateDecode /Length 6963 >> stream
@@ -5447,25 +5447,25 @@ endstream
 
 endobj
 849 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 583.5 84.75 594 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/israel/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 583.5 84.75 594 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/israel/) >> >> 
 endobj
 850 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 553.5 119.25 564 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/south-korea/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 553.5 119.25 564 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/south-korea/) >> >> 
 endobj
 851 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 523.5 120 534 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/switzerland/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 523.5 120 534 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/switzerland/) >> >> 
 endobj
 852 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 493.5 93 504 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/finland/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 493.5 93 504 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/finland/) >> >> 
 endobj
 853 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 447 99 457.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/germany/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 447 99 457.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/germany/) >> >> 
 endobj
 854 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 399.75 87 410.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/united-states/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 399.75 87 410.25 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/united-states/) >> >> 
 endobj
 855 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 386.25 87 396.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/united-states/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 386.25 87 396.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/united-states/) >> >> 
 endobj
 856 0 obj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [56.25 347.25 259.5 359.25 ] /A <</Type /Action /S /URI /URI (https://diplomatica.io/sources/#diplomatica-derived) >> >> 
@@ -7982,16 +7982,16 @@ endobj
 <</Type /Font /Subtype /Type3 /FontMatrix [0.0004882813 0 0 -0.0004882813 0 0 ] /FirstChar 0 /LastChar 4 /FontBBox [122 416 1037 -1856 ] /CIDToGIDMap /Identity /ToUnicode 1510 0 R /FontDescriptor 1286 0 R /Widths [1344 0 0 0 1159 ] /Encoding <</Type /Encoding /Differences [0 /g0 /g0 /g0 /g0 /g400 ] >> /CharProcs <</g0 1508 0 R /g400 1509 0 R >> >> 
 endobj
 1235 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 707.25 337.5 720.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/conflicts/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 707.25 337.5 720.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/conflicts/) >> >> 
 endobj
 1236 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 686.25 286.5 699.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/risk/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 686.25 286.5 699.75 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/risk/) >> >> 
 endobj
 1237 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 666 465.75 679.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/rank/conflict.deaths_total/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 666 465.75 679.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/rank/conflict.deaths_total/) >> >> 
 endobj
 1238 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 645 392.25 658.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/methodology/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [72.75 645 392.25 658.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/methodology/) >> >> 
 endobj
 1239 0 obj
 <</Filter /FlateDecode /Length 6648 >> stream
@@ -8121,19 +8121,19 @@ endstream
 
 endobj
 1260 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 597 93.75 607.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/ukraine/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 597 93.75 607.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/ukraine/) >> >> 
 endobj
 1261 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 567 84.75 577.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/sudan/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 567 84.75 577.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/sudan/) >> >> 
 endobj
 1262 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 537 86.25 547.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/burma/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 537 86.25 547.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/burma/) >> >> 
 endobj
 1263 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 507 89.25 517.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/mexico/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 507 89.25 517.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/mexico/) >> >> 
 endobj
 1264 0 obj
-<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 477 90 487.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:38951/country/nigeria/) >> >> 
+<</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [51.75 477 90 487.5 ] /A <</Type /Action /S /URI /URI (http://127.0.0.1:33273/country/nigeria/) >> >> 
 endobj
 1265 0 obj
 <</Type /Annot /Subtype /Link /F 4 /Border [0 0 0 ] /Rect [56.25 441 501 453 ] /A <</Type /Action /S /URI /URI (https://ucdp.uu.se/downloads/#organizedviolencecy) >> >> 
@@ -12193,7 +12193,7 @@ xref
 0000816793 00000 n
 0000817309 00000 n
 trailer
-<</Size 1575 /ID [(³DÙ™d"ÚcÏMËq &#) (³DÙ™d"ÚcÏMËq &#) ] /Root 1597 0 R >> 
+<</Size 1575 /ID [(WåwZÈEžL°»qáä5™) (WåwZÈEžL°»qáä5™) ] /Root 1597 0 R >> 
 startxref
 817687
 %%EOF
