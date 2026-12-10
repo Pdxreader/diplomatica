@@ -97,3 +97,11 @@ test('crypto stays off classroom pages', () => {
   for (const f of files) assert.ok(!/href=["'`]\/crypto\//.test(fs.readFileSync(new URL(f, dir), 'utf8')), `teach/${f} links to crypto pages`);
   assert.ok(!/\/crypto\//.test(fs.readFileSync(new URL('../src/lib/lessons.js', import.meta.url), 'utf8')));
 });
+
+test('a fourfold jump cuts the currency history (redenomination)', async () => {
+  const { cutAtBreak } = await import('../src/lib/finance.js');
+  const s = cutAtBreak({ pts: [['2025-01-01', 13000], ['2025-06-01', 13100], ['2025-06-08', 131], ['2025-07-01', 130]] });
+  assert.equal(s.break_date, '2025-06-08');
+  assert.equal(s.pts.length, 2);
+  assert.equal(cutAtBreak({ pts: [['a', 1], ['b', 2]] }).break_date, undefined);
+});

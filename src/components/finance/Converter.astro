@@ -7,7 +7,7 @@ const { from = 'USD', to = 'EUR', amount = 100, id = 'fx' } = Astro.props;
 const list = getCurrencies().filter((c) => c.per_usd);
 const rates = converterRates();
 const r = rates[to] / rates[from];
-const out = (amount * r).toLocaleString('en-US', { maximumFractionDigits: r * amount >= 100 ? 2 : 6 });
+const out = (amount * r).toLocaleString('en-US', { maximumFractionDigits: r * amount >= 1 ? 2 : 6 });
 ---
 <form class="converter card" id={id} data-rates={JSON.stringify(rates)} onsubmit="return false" aria-label="Currency converter">
   <div class="conv-row">
@@ -24,7 +24,7 @@ const out = (amount * r).toLocaleString('en-US', { maximumFractionDigits: r * am
     const f = document.getElementById(id);
     if (!f) return;
     const rates = JSON.parse(f.dataset.rates);
-    const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: n >= 100 ? 2 : n >= 1 ? 4 : 8 });
+    const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: n >= 1 ? 2 : 6 });
     const run = () => {
       const a = parseFloat(f.amount.value) || 0, fr = f.from.value, to = f.to.value;
       const v = a * rates[to] / rates[fr];

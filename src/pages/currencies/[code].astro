@@ -71,6 +71,7 @@ const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
     <h2>{c.code} against the US dollar</h2>
     <LineChart pts={oneYear.map(([d, v]) => [d, 1 / v])} label={`Value of 1 ${c.code} in US dollars, past year`} format={fmtRate} />
     {pts.length > oneYear.length + 30 && <LineChart pts={usdPerUnit} label={`Value of 1 ${c.code} in US dollars since ${pts[0][0].slice(0, 4)}`} format={fmtRate} height={150} />}
+    {c.series.break_date && <p class="small"><strong>Note:</strong> the rate jumped more than fourfold on {longDate(c.series.break_date)}, from a redenomination (a new unit) or a change in the official exchange rate system, so the history shown starts on that date.</p>}
     <p class="small muted">A rising line means the {c.name} is getting stronger against the dollar. {c.series.freq === 'weekly' ? 'Weekly rates (National Bank of Poland table B, published on Wednesdays).' : 'Daily rates on working days.'}</p>
   </>}
   {isUsd && eurPts.length > 1 && <>
