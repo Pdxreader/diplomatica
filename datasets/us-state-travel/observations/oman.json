@@ -1,13 +1,13 @@
 [
  {
   "entity_id": "oman",
-  "period": "2026-10-22",
-  "as_of": "2026-10-22",
+  "period": "2026-12-10",
+  "as_of": "2026-12-10",
   "source_id": "us-state-travel",
   "license_id": "public-domain-us-gov",
   "method": "reported",
   "retrieved_at": "2026-12-08",
-  "release": "Oman travel advisory, issued or updated 22 October 2026",
+  "release": "Oman travel advisory, issued or updated 10 December 2026",
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
   "field_key": "travel.us_advisory_level",
   "value": {
