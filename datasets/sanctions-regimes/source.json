@@ -1,0 +1,11 @@
+{
+  "id": "sanctions-regimes",
+  "publisher": "Diplomatica, compiled from OFAC (US Treasury), UK Government and UN Security Council lists",
+  "dataset": "Sanctions programs by country (data/sanctions-regimes.json)",
+  "url": "https://diplomatica.io/sanctions/",
+  "license_id": "cc0-1.0",
+  "cadence": "checked by hand against the three official program lists; rebuild with npm run build:sanctions",
+  "priority": 30,
+  "last_checked": "2026-12-11",
+  "short_name": "Diplomatica (from OFAC, UK and UN lists)"
+}

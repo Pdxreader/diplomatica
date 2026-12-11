@@ -1,0 +1,65 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "saudi-arabia",
+  "field_key": "transportation.airports_large",
+  "value": 17,
+  "value_num": 17,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "saudi-arabia",
+  "field_key": "transportation.airports_scheduled",
+  "value": 30,
+  "value_num": 30,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "saudi-arabia",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Prince Mohammad Bin Abdulaziz Airport (MED, Medina)",
+    "King Khalid International Airport (RUH, Riyadh)",
+    "King Fahd International Airport (DMM, Ad Dammam)",
+    "King Abdulaziz International Airport (JED, Jeddah)",
+    "Neom Bay Airport (NUM, Sharma)",
+    "Taif International Airport (TIF, Taif)",
+    "Hail International Airport (HAS, Hail)",
+    "Red Sea International Airport (RSI, Hanak)",
+    "Al-Jawf International Airport (AJF, Al-Jawf)",
+    "Abha International Airport (AHB, Abha)",
+    "Prince Sultan bin Abdulaziz International Airport (TUU, Tabuk)",
+    "Prince Abdulmohsen Bin Abdulaziz International Airport (YNB, Yanbu)",
+    "Al-Ahsa International Airport (HOF, Hofuf)",
+    "Al-Ula International Airport (ULH, Al-Ula)",
+    "Qaisumah–Hafar Al-Batin International Airport (AQI, Qaisumah)",
+    "Prince Naif bin Abdulaziz International Airport (ELQ, Qassim)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

@@ -31,6 +31,7 @@ export const CATEGORIES = [
   { id: 'transportation', title: 'Transportation' },
   { id: 'military', title: 'Military and security' },
   { id: 'conflict', title: 'Armed conflict' },
+  { id: 'sanctions', title: 'Sanctions' },
   { id: 'space', title: 'Space' },
   { id: 'terrorism', title: 'Terrorism' },
   { id: 'transnational', title: 'Transnational issues' },

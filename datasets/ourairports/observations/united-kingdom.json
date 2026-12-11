@@ -1,0 +1,66 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "united-kingdom",
+  "field_key": "transportation.airports_large",
+  "value": 17,
+  "value_num": 17,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "united-kingdom",
+  "field_key": "transportation.airports_scheduled",
+  "value": 57,
+  "value_num": 57,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "united-kingdom",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "London Heathrow Airport (LHR, London)",
+    "London Gatwick Airport (LGW, London)",
+    "Birmingham Airport (BHX, Birmingham, West Midlands)",
+    "Manchester Airport (MAN, Manchester, Greater Manchester)",
+    "London Stansted Airport (STN, London, Essex)",
+    "Glasgow Prestwick Airport (PIK, Prestwick, South Ayrshire)",
+    "East Midlands Airport (EMA, Nottingham, Leicestershire)",
+    "Belfast International Airport (BFS, Belfast)",
+    "Glasgow Airport (GLA, Glasgow)",
+    "Edinburgh Airport (EDI, Ingliston, Edinburgh)",
+    "Cardiff International Airport (CWL, Cardiff)",
+    "Newcastle International Airport (NCL, Newcastle upon Tyne, Tyne and Wear)",
+    "Liverpool John Lennon Airport (LPL, Liverpool)",
+    "Leeds Bradford Airport (LBA, Leeds, West Yorkshire)",
+    "London Luton Airport (LTN, Luton, Luton)",
+    "Bristol Airport (BRS, Bristol)",
+    "Aberdeen International Airport (ABZ, Aberdeen)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

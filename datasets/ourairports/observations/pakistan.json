@@ -1,0 +1,60 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "pakistan",
+  "field_key": "transportation.airports_large",
+  "value": 11,
+  "value_num": 11,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "pakistan",
+  "field_key": "transportation.airports_scheduled",
+  "value": 23,
+  "value_num": 23,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "pakistan",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Multan International Airport (MUX, Multan)",
+    "Islamabad International Airport (ISB, Attock)",
+    "Quetta International Airport (UET, Quetta)",
+    "New Gwadar International Airport (GWD, Gurandani)",
+    "Skardu International Airport (KDU, Skardu)",
+    "Sialkot International Airport (SKT, Sialkot)",
+    "Jinnah International Airport (KHI, Karachi)",
+    "Allama Iqbal International Airport (LHE, Lahore)",
+    "Faisalabad International Airport (LYP, Faisalabad)",
+    "Turbat International Airport (TUK, Turbat)",
+    "Bacha Khan International Airport (PEW, Peshawar)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

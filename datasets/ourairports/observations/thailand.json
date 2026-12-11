@@ -1,0 +1,59 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "thailand",
+  "field_key": "transportation.airports_large",
+  "value": 10,
+  "value_num": 10,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "thailand",
+  "field_key": "transportation.airports_scheduled",
+  "value": 34,
+  "value_num": 34,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "thailand",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Suvarnabhumi Airport (BKK, Bangkok)",
+    "Don Mueang International Airport (DMK, Bangkok)",
+    "U-Tapao–Rayong–Pattaya International Airport (UTP, Rayong)",
+    "Chiang Mai International Airport (CNX, Chiang Mai)",
+    "Phuket International Airport (HKT, Phuket)",
+    "Hat Yai International Airport (HDY, Hat Yai)",
+    "Udon Thani International Airport (UTH, Udon Thani)",
+    "Mae Fah Luang - Chiang Rai International Airport (CEI, Chiang Rai)",
+    "Krabi International Airport (KBV, Krabi)",
+    "Samui International Airport (USM, Na Thon (Ko Samui Island))"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

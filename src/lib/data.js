@@ -196,7 +196,7 @@ export function rankOf(entityId, key) {
 // Military, conflict, terrorism, risk and transnational-issue facts live on a separate
 // "Security and conflict" page per country (/country/<id>/security/), away from the main
 // country page that younger students use. They stay in the API, Markdown and sitemaps.
-export const SECURITY_CATEGORIES = new Set(['military', 'conflict', 'terrorism', 'transnational', 'risk']);
+export const SECURITY_CATEGORIES = new Set(['military', 'conflict', 'sanctions', 'terrorism', 'transnational', 'risk']);
 export const isSecurityKey = (key) => SECURITY_CATEGORIES.has(getField(key)?.category);
 export const securityPath = (e) => `/country/${e.id}/security/`;
 export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key && isSecurityKey(key) ? 'security/' : ''}${key ? `#${key}` : ''}`;
@@ -283,6 +283,9 @@ export function formatNum(obs, f) {
   if (unit === 'level (1-4)') return `Level ${n}`;
   if (unit === 'score (0-100)') return `${formatNumber(n, 1)} out of 100`;
   if (unit === 'deaths') return `${formatNumber(n, 0)} ${n === 1 ? 'death' : 'deaths'}`;
+  if (unit === 'programs') return `${formatNumber(n, 0)} ${n === 1 ? 'program' : 'programs'}`;
+  if (unit === 'airports') return `${formatNumber(n, 0)} ${n === 1 ? 'airport' : 'airports'}`;
+  if (unit === 'entries') return `${formatNumber(n, 0)} ${n === 1 ? 'entry' : 'entries'}`;
   if (unit === 'conflicts') return `${formatNumber(n, 0)} ${n === 1 ? 'conflict' : 'conflicts'}`;
   if (unit === 'intensity (0-2)') return ['No armed conflict', 'Minor armed conflict', 'War'][n] ?? '';
   if (unit === 'USD per month') return `${formatUsd(n)} a month`;

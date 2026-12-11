@@ -1,0 +1,62 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "argentina",
+  "field_key": "transportation.airports_large",
+  "value": 13,
+  "value_num": 13,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "argentina",
+  "field_key": "transportation.airports_scheduled",
+  "value": 48,
+  "value_num": 48,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "argentina",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Teniente Benjamín Matienzo International Airport (TUC, San Miguel de Tucumán)",
+    "Ezeiza International Airport - Ministro Pistarini (EZE, Buenos Aires (Ezeiza))",
+    "Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport (COR, Cordoba)",
+    "Martín Miguel de Güemes International Airport (SLA, Salta)",
+    "Rosario Islas Malvinas International Airport (ROS, Rosario)",
+    "Gobernador Horacio Guzman International Airport (JUJ, San Salvador de Jujuy)",
+    "Governor Francisco Gabrielli International Airport (MDZ, Mendoza)",
+    "General Enrique Mosconi International Airport (CRD, Comodoro Rivadavia)",
+    "Resistencia International Airport (RES, Resistencia)",
+    "Piloto Civil Norberto Fernández International Airport (RGL, Rio Gallegos)",
+    "Presidente Perón International Airport (NQN, Neuquén)",
+    "Aeroparque Jorge Newbery (AEP, Buenos Aires)",
+    "Teniente Luis Candelaria International Airport (BRC, San Carlos de Bariloche)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

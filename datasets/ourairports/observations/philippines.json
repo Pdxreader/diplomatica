@@ -1,0 +1,64 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "philippines",
+  "field_key": "transportation.airports_large",
+  "value": 15,
+  "value_num": 15,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "philippines",
+  "field_key": "transportation.airports_scheduled",
+  "value": 46,
+  "value_num": 46,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "philippines",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Ninoy Aquino International Airport (MNL, Manila (Pasay))",
+    "Mactan Cebu International Airport (CEB, Cebu City/Lapu-Lapu City)",
+    "General Santos International Airport (GES, General Santos)",
+    "Clark International Airport / Clark Air Base (CRK, Mabalacat)",
+    "Francisco Bangoy International Airport (DVO, Davao)",
+    "Laoag International Airport (LAO, Laoag City)",
+    "Subic Bay International Airport / Naval Air Station Cubi Point (SFS, Olongapo)",
+    "Zamboanga International Airport (ZAM, Zamboanga)",
+    "Puerto Princesa International Airport / PAF Antonio Bautista Air Base (PPS, Puerto Princesa)",
+    "Bicol International Airport (DRP, Legazpi)",
+    "Bohol-Panglao International Airport (TAG, Panglao)",
+    "Iloilo International Airport (ILO, Cabatuan)",
+    "Kalibo International Airport (KLO, Kalibo)",
+    "Laguindingan International Airport (CGY, Laguindingan)",
+    "Bacolod-Silay International Airport (BCD, Bacolod City)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

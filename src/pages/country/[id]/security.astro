@@ -8,6 +8,7 @@ import FieldSections from '../../../components/FieldSections.astro';
 import References from '../../../components/References.astro';
 import SecurityNotice from '../../../components/SecurityNotice.astro';
 import { riskSnapshot } from '../../../lib/risk.js';
+import { placeSanctions } from '../../../lib/sanctions.js';
 import {
   getEntities, getEntity, currentValues, getSources, getField, nameIn, NameIn, references, SITE, getAliasMap,
   SECURITY_CATEGORIES, isSecurityKey, securityPath,
@@ -33,11 +34,12 @@ const risk = riskSnapshot(e.id);
 const { refs, of: refOf } = references([...(risk?.dims.flatMap((d) => d.obs) ?? []), ...shown]);
 const updated = countryUpdated(e.id);
 const sources = getSources();
+const hasSanctionsPage = (placeSanctions(e.id)?.count ?? 0) > 0;
 const has = (cat) => groups.some((g) => g.id === cat);
 
 const title = [`${e.name}: military, armed conflict and security data`, `${e.name}: military, conflict and security`, `${e.name}: security data`]
   .find((t) => t.length <= 60) ?? e.name;
-const topics = [risk && 'risk snapshot', has('military') && 'military', has('conflict') && 'conflict deaths', has('transnational') && 'refugees'].filter(Boolean);
+const topics = [risk && 'risk snapshot', has('military') && 'military', has('conflict') && 'conflict deaths', has('sanctions') && 'sanctions', has('transnational') && 'refugees'].filter(Boolean);
 const description = fitDescription([`${e.name} security data: ${topics.join(', ')}.`, 'Every figure cited with its source and year.']);
 const pageCitation = `Diplomatica Factbook, "${e.name}: military, conflict and security." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
 
@@ -87,7 +89,7 @@ const jsonld = {
   <header class="country-head">
     <div class="country-title">
       <h1>{e.name}: Military, Conflict and Security</h1>
-      <p class="codes"><a href={`/country/${e.id}/`}>Back to the main {e.name} page</a> · <a href="/security/">Security data for every country</a></p>
+      <p class="codes"><a href={`/country/${e.id}/`}>Back to the main {e.name} page</a> · <a href="/security/">Security data for every country</a>{hasSanctionsPage && <> · <a href={`/sanctions/${e.id}/`}>{e.name} sanctions programs</a></>}</p>
     </div>
   </header>
 

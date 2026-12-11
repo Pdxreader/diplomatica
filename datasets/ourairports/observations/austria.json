@@ -1,0 +1,55 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "austria",
+  "field_key": "transportation.airports_large",
+  "value": 6,
+  "value_num": 6,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "austria",
+  "field_key": "transportation.airports_scheduled",
+  "value": 6,
+  "value_num": 6,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "austria",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Vienna International Airport (VIE, Vienna)",
+    "Linz-Hörsching Airport (LNZ, Linz)",
+    "Graz Airport (GRZ, Feldkirchen bei Graz)",
+    "Salzburg Airport (SZG, Salzburg)",
+    "Klagenfurt Airport (KLU, Klagenfurt am Wörthersee)",
+    "Innsbruck Airport (INN, Innsbruck)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

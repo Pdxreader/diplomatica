@@ -1,0 +1,52 @@
+// Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
+// Airports and Sanctions. Drawn from our own layout and Natural Earth borders (public
+// domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
+// they are static images and figures would go stale.
+//
+//   node scripts/media/build-section-cards.mjs            (all)
+//   node scripts/media/build-section-cards.mjs airports   (only this one)
+//
+// Run from the repo root. Needs Playwright with Chromium. Writes public/media/cards/<name>.jpg.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = path.resolve(import.meta.dirname, '../..');
+const OUT = path.join(ROOT, 'public/media/cards');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world-map.json'), 'utf8'));
+
+const CSS = `*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#f8f6f1;font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1d21;position:relative;overflow:hidden}
+.top{position:absolute;left:0;top:0;right:0;height:10px;background:#0e5a63}
+.wrap{position:absolute;inset:10px 0 0 0;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#0e5a63;font-weight:700}
+h1{font-family:"DejaVu Serif",Georgia,serif;line-height:1.08;margin:18px 0 14px;font-size:64px;max-width:640px}
+.sub{font-size:25px;color:#4a4f57;line-height:1.35;max-width:560px}
+.brand{font-size:21px;color:#0e5a63;font-weight:700}.brand span{color:#6f747c;font-weight:400}
+.map{position:absolute;right:10px;bottom:24px;width:660px}
+.map path{stroke:#f8f6f1;stroke-width:.6}`;
+const worldSvg = (fill) => `<svg class="map" viewBox="0 0 ${map.width} ${map.height}">${Object.entries(map.paths).map(([id, d]) => `<path d="${d}" fill="${fill(id)}"/>`).join('')}</svg>`;
+const card = ({ kicker, title, sub, foot, side }) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="top"></div>${side}
+<div class="wrap"><div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div><p class="brand">Diplomatica Factbook<br><span>${esc(foot)}</span></p></div></body></html>`;
+
+const jobs = [
+  ['airports', card({ kicker: 'Airports', title: 'Airports by Country', sub: 'Every country’s airports with IATA and ICAO codes, and which have scheduled flights.', foot: 'Open data from OurAirports, cited and dated', side: worldSvg(() => '#5aa9ae') })],
+  ['sanctions', card({ kicker: 'Security and conflict', title: 'Sanctions by Country', sub: 'Which countries face US, UK and UN sanctions programs, with links to the official lists.', foot: 'From official government and UN sources', side: worldSvg(() => '#9fcfd2') })],
+];
+const only = new Set(process.argv.slice(2));
+const browser = await chromium.launch();
+const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+const tmp = path.join(OUT, '.section-card.html');
+for (const [name, html] of jobs) {
+  if (only.size && !only.has(name)) continue;
+  fs.writeFileSync(tmp, html);
+  await tab.goto('file://' + tmp);
+  await tab.waitForTimeout(60);
+  await tab.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 80 });
+}
+fs.rmSync(tmp, { force: true });
+await browser.close();
+console.log('section cards written to public/media/cards/');

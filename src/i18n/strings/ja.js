@@ -5,6 +5,7 @@ export default {
     skip: '本文へ移動',
     language: '言語',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: '空港',
     exchangeRate: '為替レート',
     themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え',
     tagline: '信頼でき、引用できる国のデータ。',
@@ -126,9 +127,10 @@ export default {
     'central-asia': '中央アジア', 'middle-east': '中東', 'north-america': '北米', 'east-n-southeast-asia': '東アジア・東南アジア', world: '世界',
   },
   kinds: { sovereign: '国', dependency: '属領', disputed: '係争地域', ocean: '海洋', world: '世界', other: 'その他' },
-  categories: { geography: '地理', people: '人口と社会', environment: '環境', government: '政府', economy: '経済', energy: 'エネルギー', communications: '通信', governance: 'ガバナンス', travel: '旅行', derived: '指標' },
+  categories: { transportation: '交通', geography: '地理', people: '人口と社会', environment: '環境', government: '政府', economy: '経済', energy: 'エネルギー', communications: '通信', governance: 'ガバナンス', travel: '旅行', derived: '指標' },
   keyFacts: { Population: '人口', Capital: '首都', Area: '面積', GDP: 'GDP', 'GDP (PPP)': 'GDP（購買力平価）', 'GDP per person': '1 人あたり GDP', 'GDP per person (PPP)': '1 人あたり GDP（購買力平価）', 'Real GDP growth': '実質 GDP 成長率', Inflation: 'インフレ率', Unemployment: '失業率', 'Life expectancy': '平均寿命', 'Median age': '年齢の中央値', Currency: '通貨', 'Population density': '人口密度' },
   fields: {
+    'transportation.airports_scheduled': '定期便のある空港', 'transportation.airports_large': '大規模空港',
     'people.population': '人口', 'people.median_age': '年齢の中央値', 'people.population_growth': '人口増加率', 'people.urbanization': '都市化率',
     'people.maternal_mortality': '妊産婦死亡率', 'people.life_expectancy': '出生時平均余命', 'people.health_expenditure': '保健支出', 'people.education_expenditure': '教育支出',
     'economy.gdp_ppp': 'GDP（購買力平価）', 'economy.gdp_growth_real': '実質 GDP 成長率', 'economy.gdp_per_capita_ppp': '1 人あたり GDP（購買力平価）', 'economy.gdp_nominal': 'GDP（公式為替レート）',
@@ -149,6 +151,7 @@ export default {
     'people.obesity_rate': '成人の肥満率', 'energy.consumption_per_capita': '1 人あたりエネルギー消費量', 'derived.population_density': '人口密度',
   },
   units: {
+    airports: (v) => `${v}か所`,
     quarter: (q, y) => `${y}年第${q}四半期`,
     perMonth: (v) => `月 ${v}`, perMonthPpp: (v) => `月 ${v}（購買力平価）`,
     level: (n) => `レベル ${n}`,

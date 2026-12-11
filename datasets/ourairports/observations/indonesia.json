@@ -1,0 +1,68 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "indonesia",
+  "field_key": "transportation.airports_large",
+  "value": 19,
+  "value_num": 19,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "indonesia",
+  "field_key": "transportation.airports_scheduled",
+  "value": 153,
+  "value_num": 153,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "indonesia",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Hang Nadim International Airport (BTH, Batam)",
+    "Kualanamu International Airport (KNO, Beringin)",
+    "Soekarno-Hatta International Airport (CGK, Jakarta)",
+    "Lombok International Airport (LOP, Mataram (Pujut, Lombok Tengah))",
+    "Yogyakarta International Airport (YIA, Yogyakarta)",
+    "Sultan Hasanuddin International Airport (UPG, Makassar)",
+    "Halim Perdanakusuma International Airport (HLP, Jakarta)",
+    "Juanda International Airport (SUB, Surabaya)",
+    "Minangkabau International Airport (PDG, Padang (Katapiang))",
+    "Sultan Iskandar Muda International Airport (BTJ, Banda Aceh)",
+    "Dortheys Hiyo Eluay International Airport (DJJ, Sentani)",
+    "Denpasar I Gusti Ngurah Rai International Airport (DPS, Kuta, Badung)",
+    "Sam Ratulangi International Airport (MDC, Manado)",
+    "Adisoemarmo International Airport (SOC, Surakarta)",
+    "Supadio International Airport (PNK, Pontianak)",
+    "Jenderal Ahmad Yani Airport (SRG, Semarang)",
+    "Pattimura International Airport (AMQ, Ambon)",
+    "Sultan Aji Muhammad Sulaiman Sepinggan International Airport (BPN, Balikpapan)",
+    "Syamsudin Noor International Airport (BDJ, Banjarbaru)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]
