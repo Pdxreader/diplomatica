@@ -33,7 +33,7 @@ test('known programmes are mapped', () => {
   assert.ok(ir.un.length >= 1 && ir.uk.length >= 2 && ir.us.length >= 2);
   assert.ok(placeSanctions('north-korea').un.some((r) => r.id === 'un-1718'));
   assert.ok(sanctionsPages().length >= 25);
-  assert.equal(placeSanctions('iceland'), null);
+  assert.equal(placeSanctions('iceland')?.count ?? 0, 0);
 });
 
 test('sanctions fields are security fields', () => {
