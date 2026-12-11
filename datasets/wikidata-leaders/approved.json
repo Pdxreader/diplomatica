@@ -481,5 +481,14 @@
     "name": "Reuben Meade",
     "checked": "2026-12-03",
     "evidence": "https://www.gov.ms/government/ministries/office-of-the-premier/4/"
+  },
+  {
+    "entity_id": "israel",
+    "role": "hog",
+    "person": "Q796885",
+    "name": "Gadi Eisenkot",
+    "start": "2026-12-10",
+    "checked": "2026-12-11",
+    "evidence": "https://www.timesofisrael.com/liveblog_entry/eisenkot-officially-sworn-in-as-israels-15th-prime-minister-as-members-of-38th-government-take-oaths-of-office/"
   }
 ]
