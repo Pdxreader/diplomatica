@@ -1,0 +1,136 @@
+---
+// One page per currency, in any language: what it is, where it is used, the latest
+// central bank rate, its history against the US dollar and a converter.
+// Rendered by /currencies/{code}/ and /{lang}/currencies/{code}/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import LineChart from '../LineChart.astro';
+import Converter from '../Converter.astro';
+import FinanceNotice from '../FinanceNotice.astro';
+import { getCurrency, sourceInfo, MAJORS, pairPaths, currencyFlag, financeCard } from '../../../lib/finance.js';
+import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName, place, list } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE, flagEmoji, nameIn, getSources, getLicenses, getMedia } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription, dataset } from '../../../lib/seo.js';
+
+const { lang = 'en', code } = Astro.props;
+const F = fin(lang), T = F.cur, LS = F.list;
+const L = (p) => langPath(lang, p);
+const c = getCurrency(code);
+const name = currencyName(lang, c), Name = capName(lang, c);
+const isUsd = c.code === 'USD';
+const src = c.series ? sourceInfo(c.series.source_id) : null;
+const freq = c.series?.freq === 'weekly' ? LS.weekly : LS.daily;
+const srcLabel = c.series ? (c.series.source_id === 'ecb-eurofxref' ? T.ecbLabel : T.nbpLabel(c.series.table, freq)) : null;
+const pts = c.series?.pts ?? [];
+const lastDate = pts.at(-1)?.[0];
+const oneYear = pts.filter(([d]) => d >= new Date(Date.parse(lastDate) - 365 * 864e5).toISOString().slice(0, 10));
+const usdPerUnit = pts.map(([d, v]) => [d, 1 / v]);
+const eur = getCurrency('EUR');
+const eurPts = isUsd && eur?.series ? eur.series.pts.map(([d, v]) => [d, 1 / v]) : [];
+const P = (e) => place(lang, e);
+const PI = (e) => (lang === 'en' ? nameIn(e) : P(e));
+// English keeps "the United States" style names (nameIn); other languages use the plain name.
+const where = c.places.length === 1 ? PI(c.places[0]) : c.places.length === 2 ? list(lang, [PI(c.places[0]), PI(c.places[1])]) : T.whereMany(c.places.length);
+const units = c.minor_units === 0 ? T.units0 : c.minor_units === 3 ? T.units3 : T.units2;
+const issuerText = c.issuer_name && lang === 'en' ? T.issuedBy(c.issuer_name) : '';
+const lede = T.lede(Name, c.code, c.symbol !== c.code ? c.symbol : '', where);
+const date = fmtDate(lang, c.date);
+const rateLine = isUsd ? (c.per_eur ? T.rateLineUsd(fmtRate(lang, c.per_eur), date) : '') : c.per_usd ? T.rateLine(fmtRate(lang, c.per_usd), c.code, fmtRate(lang, c.usd_value), date) : '';
+const full = T.title(Name, c.code);
+const title = isUsd ? T.titleUsd : (full.length <= 80 ? full : T.titleShort(Name, c.code));
+const description = fitDescription([lede, rateLine, T.descTail]);
+const amounts = c.usd_value && !isUsd ? [1, 5, 10, 20, 50, 100, 500, 1000, 10000].map((a) => a * Math.pow(10, Math.max(0, Math.round(Math.log10(c.per_usd)) - 1))) : [];
+const pairs = MAJORS.includes(c.code) ? pairPaths().filter((p) => p.startsWith(`${c.slug}-to-`)).map((p) => p.split('-to-')[1].toUpperCase()).map((m) => [L(`/currencies/convert/${c.slug}-to-${m.toLowerCase()}/`), T.pairLabel(c.code, m)]) : (isUsd ? [] : [[`${L('/currencies/compare/')}?a=${c.code}&b=USD`, T.compareWith(c.code)]]);
+const annual = c.annual;
+const lic = getLicenses();
+const srcs = getSources();
+const faq = [
+  ...(c.places[0] ? [[T.faqWhat(PI(c.places[0])), T.faqWhatA(P(c.places[0]), name, c.code)]] : []),
+  ...(rateLine && !isUsd ? [[T.faqHowMuch(name), T.faqHowMuchA(rateLine)]] : []),
+  ...(c.places.length > 1 ? [[T.faqWhich(name), `${list(lang, c.places.map(P))}.`]] : []),
+];
+const f0 = currencyFlag(c);
+const flag = f0 ? { ...f0, alt: F.flagOf(P(f0.entity)) } : null;
+const image = financeCard(`currency-${c.slug}`, T.imageAlt(Name, c.code, flag ? P(flag.entity) : null));
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}${L(`/currencies/${c.slug}/`)}#page`, url: `${SITE}${L(`/currencies/${c.slug}/`)}`, name: title, description, dateModified: c.date || undefined,
+    about: { '@type': 'Thing', name: Name, alternateName: c.code }, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` },
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+  ...(c.series ? [dataset({
+    path: L(`/currencies/${c.slug}/`), name: isUsd ? T.datasetNameUsd : T.datasetName(Name, c.code),
+    description: isUsd ? T.datasetDescUsd(freq, src?.publisher ?? '') : T.datasetDesc(name, freq, src?.publisher ?? ''),
+    keywords: [name, c.code, 'exchange rate', `${c.code} to USD`], sourceIds: [c.series.source_id], spatial: c.places.length === 1 ? c.places[0].name : 'World',
+    temporal: pts.length ? `${pts[0][0]}/${lastDate}` : undefined, distribution: [['application/json', `/v1/currencies/${c.slug}.json`], ['text/markdown', `/currencies/${c.slug}.md`]], modified: c.date,
+  })] : []),
+  ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.currencies, L('/currencies/')], [`${Name} (${c.code})`, L(`/currencies/${c.slug}/`)]]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+const fr = (n) => fmtRate(lang, n);
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image} markdown={`/currencies/${c.slug}.md`}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › <a href={L('/currencies/')}>{F.currencies}</a> › {c.code}</nav>
+  <h1>{flag && <img class="fin-flag fin-flag-lg" src={flag.path} alt={flag.alt} width="48" height="36" decoding="async" />}{lang === 'en' ? titleCase(Name) : Name} <span class="muted">({c.code})</span></h1>
+  <p class="lede">{lede} {issuerText} {units}</p>
+
+  <dl class="facts">
+    {!isUsd && c.per_usd && <div class="fact"><dt>{T.oneUsd}</dt><dd>{fr(c.per_usd)} {c.code}<span class="yr">{date}</span></dd></div>}
+    {!isUsd && c.usd_value && <div class="fact"><dt>{T.one(c.code)}</dt><dd>{fr(c.usd_value)} USD<span class="yr">{date}</span></dd></div>}
+    {c.code !== 'EUR' && c.per_eur && <div class="fact"><dt>{T.oneEuro}</dt><dd>{fr(c.per_eur)} {c.code}<span class="yr">{date}</span></dd></div>}
+    {c.change?.d30 != null && <div class="fact"><dt>{T.d30}</dt><dd class={`chg ${cls(c.change.d30)}`}>{fmtPct(lang, c.change.d30)}</dd></div>}
+    {c.change?.y1 != null && <div class="fact"><dt>{T.y1}</dt><dd class={`chg ${cls(c.change.y1)}`}>{fmtPct(lang, c.change.y1)}</dd></div>}
+    {c.change?.y5 != null && <div class="fact"><dt>{T.y5}</dt><dd class={`chg ${cls(c.change.y5)}`}>{fmtPct(lang, c.change.y5)}</dd></div>}
+    <div class="fact"><dt>{T.symbol}</dt><dd>{c.symbol}{c.narrow_symbol !== c.symbol ? ` (${c.narrow_symbol})` : ''}</dd></div>
+    <div class="fact"><dt>{T.iso}</dt><dd>{c.code}</dd></div>
+    {lang !== 'en' && c.issuer_name && <div class="fact"><dt>{T.issuer}</dt><dd style="font-size:1rem" lang="en">{c.issuer_name}</dd></div>}
+  </dl>
+  {src && <p class="asof">{T.sourceLine} <a href={src.url} rel="external">{srcLabel}</a>, {date}. {F.license}: <a href={src.license_url}>{src.license}</a>. {c.code !== 'EUR' && c.series.source_id === 'ecb-eurofxref' || c.series.source_id === 'nbp-rates' ? T.derivedShort : ''}</p>}
+
+  <Converter from={isUsd ? 'USD' : c.code} to={isUsd ? 'EUR' : 'USD'} amount={isUsd ? 100 : Math.max(1, amounts[3] ?? 100)} lang={lang} />
+
+  {pts.length > 1 && !isUsd && <>
+    <h2>{T.chartH(c.code)}</h2>
+    <LineChart pts={oneYear.map(([d, v]) => [d, 1 / v])} label={T.chart1y(c.code)} format={fr} lang={lang} />
+    {pts.length > oneYear.length + 30 && <LineChart pts={usdPerUnit} label={T.chartSince(c.code, pts[0][0].slice(0, 4))} format={fr} height={150} lang={lang} />}
+    {c.series.break_date && <p class="small"><strong>{T.note}</strong> {T.breakNote(fmtDate(lang, c.series.break_date))}</p>}
+    <p class="small muted">{T.riseNote(name)} {c.series.freq === 'weekly' ? T.weeklyNote : T.dailyNote}</p>
+  </>}
+  {isUsd && eurPts.length > 1 && <>
+    <h2>{T.usdEurH}</h2>
+    <LineChart pts={eurPts.filter(([d]) => d >= new Date(Date.parse(eurPts.at(-1)[0]) - 365 * 864e5).toISOString().slice(0, 10))} label={T.usdEurLabel} format={fr} lang={lang} />
+  </>}
+
+  {amounts.length > 0 && <>
+    <h2>{T.toUsdH(c.code)}</h2>
+    <div class="table-wrap" style="max-width:520px"><table class="fin-table">
+      <thead><tr><th class="num">{c.code}</th><th class="num">{T.thUsd}</th>{c.per_eur && <th class="num">{T.thEur}</th>}</tr></thead>
+      <tbody>{amounts.map((a) => <tr><td class="num">{fmtInt(lang, a)}</td><td class="num">{fr(a * c.usd_value)}</td>{c.per_eur && <td class="num">{fr(a / c.per_eur)}</td>}</tr>)}</tbody>
+    </table></div>
+  </>}
+
+  <h2>{T.whereH(name)}</h2>
+  <ul class="entity-list">
+    {c.places.map((p) => <li><a href={L(`/country/${p.id}/`)}>{getMedia(p.id).flag ? <img class="fin-flag" src={getMedia(p.id).flag.path} alt="" width="24" height="18" loading="lazy" decoding="async" /> : <span class="flag" aria-hidden="true">{flagEmoji(p.iso2)}</span>} {P(p)}</a></li>)}
+  </ul>
+
+  {annual.length > 0 && <>
+    <h2>{T.annualH}</h2>
+    <p class="small">{T.annualNote(c.code, c.issuer || c.places[0] ? P(c.issuer ?? c.places[0]) : null)}</p>
+    <div class="table-wrap" style="max-width:520px"><table class="fin-table">
+      <thead><tr><th>{T.thYear}</th><th class="num">{T.thPerUsd(c.code)}</th><th>{T.thSource}</th></tr></thead>
+      <tbody>{[...annual].reverse().map((o) => <tr><td>{o.period}</td><td class="num">{fr(o.value_num)}</td><td class="small"><a href={o.url ?? srcs.get(o.source_id)?.url}>{srcs.get(o.source_id)?.short_name ?? srcs.get(o.source_id)?.publisher}</a> · {lic.get(o.license_id)?.name}</td></tr>)}</tbody>
+    </table></div>
+  </>}
+
+  {pairs.length > 0 && <>
+    <h2>{T.popularH}</h2>
+    <ul class="pill-list">{pairs.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+  </>}
+
+  {faq.length > 0 && <section class="answers"><h2>{F.quickAnswers}</h2><div class="qa-grid">{faq.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>}
+
+  <p class="small muted">{F.derivedNote} {T.footer}</p>
+  <FinanceNotice lang={lang} />
+</Base>

@@ -1,0 +1,80 @@
+---
+// The major cryptocurrencies, in any language: market table and a plain-language
+// primer. Rendered by /crypto/ and /{lang}/crypto/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import FinanceNotice from '../FinanceNotice.astro';
+import { getCoins, getCoinCatalog, cryptoAsOf, financeCard } from '../../../lib/finance.js';
+import { fin, fmtUsd, fmtPct, fmtCount, fmtDateTime, coinText } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const F = fin(lang), T = F.cry;
+const L = (p) => langPath(lang, p);
+const coins = getCoins();
+const priced = coins.filter((c) => c.price != null);
+const kindOf = (c) => coinText(lang, c, 'kind');
+const kinds = [...new Set(coins.map((c) => c.kind))].sort();
+const asOf = cryptoAsOf();
+const total = priced.reduce((s, c) => s + (c.market_cap ?? 0), 0);
+const title = T.title(coins.length);
+const description = fitDescription([T.description(coins.length)]);
+const image = financeCard('crypto', T.imageAlt);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}${L('/crypto/')}#page`, url: `${SITE}${L('/crypto/')}`, name: title, description, dateModified: asOf?.slice(0, 10) || undefined, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` } },
+  { '@type': 'ItemList', name: T.itemList, numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${L(`/crypto/${c.slug}/`)}`, name: `${c.name} (${c.symbol})` })) },
+  { '@type': 'FAQPage', mainEntity: T.primer.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.crypto, L('/crypto/')]]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+const excluded = getCoinCatalog().excluded;
+const kid = (k) => `type-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › {F.crypto}</nav>
+  <h1>{lang === 'en' ? titleCase(T.h1) : T.h1}</h1>
+  <p class="lede">{T.lede(coins.length)}</p>
+  <FinanceNotice kind="crypto" lang={lang} />
+  {asOf && <p class="asof">{T.asOf(fmtDateTime(lang, asOf), fmtUsd(lang, total, { compact: true }))}</p>}
+  <label for="c-filter" class="visually-hidden">{T.filterLabel}</label>
+  <input id="c-filter" class="fin-filter" type="search" placeholder={T.filterPlaceholder} data-filter="coin-table" />
+  <div class="table-wrap"><table class="fin-table" id="coin-table">
+    <thead><tr><th class="num">{T.thRank}</th><th>{T.thCoin}</th><th>{T.thType}</th><th class="num">{T.thPrice}</th><th class="num">{T.th24h}</th><th class="num">{T.th7d}</th><th class="num">{T.thMcap}</th><th class="num">{T.thVol}</th><th class="num">{T.thCirc}</th></tr></thead>
+    <tbody>
+      {coins.map((c) => (
+        <tr data-q={`${c.name} ${c.symbol} ${c.kind} ${kindOf(c)}`.toLowerCase()}>
+          <td class="num muted">{c.rank ?? ''}</td>
+          <td><a href={L(`/crypto/${c.slug}/`)}><span class="sym">{c.symbol}</span>{c.name}</a></td>
+          <td class="small muted">{kindOf(c)}</td>
+          <td class="num">{fmtUsd(lang, c.price)}</td>
+          <td class={`num ${cls(c.ch24)}`}>{fmtPct(lang, c.ch24)}</td>
+          <td class={`num ${cls(c.ch7)}`}>{fmtPct(lang, c.ch7)}</td>
+          <td class="num">{fmtUsd(lang, c.market_cap, { compact: true })}</td>
+          <td class="num">{fmtUsd(lang, c.volume, { compact: true })}</td>
+          <td class="num small">{c.circulating ? `${fmtCount(lang, c.circulating)} ${c.symbol}` : ''}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach((inp) => {
+      const rows = document.querySelectorAll(`#${inp.dataset.filter} tbody tr`);
+      inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); rows.forEach((r) => { r.hidden = q && !r.dataset.q.includes(q); }); });
+    });
+  </script>
+  <p class="small muted">{T.rankNote} {F.marketData} <a href="https://www.coingecko.com/en/api" rel="external">{F.poweredBy}</a>.</p>
+
+  <h2>{T.byType}</h2>
+  <ul class="pill-list">{kinds.map((k) => <li><a href={`#${kid(k)}`}>{coinText(lang, { kind: k }, 'kind')} ({coins.filter((c) => c.kind === k).length})</a></li>)}</ul>
+  <div class="region-grid">
+    {kinds.map((k) => <div id={kid(k)}><h3>{coinText(lang, { kind: k }, 'kind')}</h3><ul class="small" style="padding-left:18px">{coins.filter((c) => c.kind === k).map((c) => <li><a href={L(`/crypto/${c.slug}/`)}>{c.name}</a> ({c.symbol})</li>)}</ul></div>)}
+  </div>
+
+  <section class="answers"><h2>{T.basicsH}</h2><div class="qa-grid">{T.primer.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
+
+  <h2>{T.leaveOutH}</h2>
+  <p class="small">{T.leaveOut(excluded.length)}</p>
+</Base>

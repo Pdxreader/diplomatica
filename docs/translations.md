@@ -14,7 +14,12 @@ Arabic `/ar/` (right-to-left), French `/fr/`, Portuguese `/pt/` (Brazil) and Ger
 | Rankings index and pages | `/{lang}/rank/`, `/{lang}/rank/{key}/` | public rankings only; military, conflict and risk rankings stay in the English security section |
 | llms.txt | `/{lang}/llms.txt` | short guide in the language, with every translated page |
 
-English-only for now: the World Finance section (`/finance/`, `/currencies/`, `/crypto/`); translated country pages link to it. Its interface text is kept in `FIN` in `src/lib/finance.js` so it can move here.
+World Finance (`/finance/`, `/currencies/`, `/crypto/`) is translated too (`/{lang}/finance/` ...):
+- One template per page type in `src/components/finance/pages/`; English routes and `src/pages/[lang]/...` routes are thin wrappers that pass `lang`.
+- Interface text: `src/i18n/finance/{lang}.js` (same keys as `en.js`; `tests/finance-i18n.test.mjs` checks). Templates avoid articles and gender ("Currency in X: name") because currency names come from CLDR.
+- Currency names: Unicode CLDR via `Intl.DisplayNames`; numbers and dates via `Intl`.
+- Coin guides: `data/i18n/finance/{lang}.json` (`about`, prose `created_by`, and the shared `kind` and `consensus` phrases keyed by the English text). When you add or edit a coin in `data/coins.json`, add its translation in all 8 files or the test fails. Names joined by "and" and supply caps like "21 million BTC" are translated automatically.
+- Coin and token names stay as their projects write them (Bitcoin, Solana).
 
 Long Factbook prose (background, government text and so on) and the full field list stay
 on the English page; each translated country page links to it. Lessons (`/teach/`),

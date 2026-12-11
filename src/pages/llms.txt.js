@@ -37,7 +37,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Not financial advice. Rates are central bank reference (mid-market) rates.
 
 ## Other languages
-Country pages, rankings and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/). Each has its own guide:
+Country pages, rankings, World Finance (currencies and crypto guides) and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/ and ${SITE}/ja/currencies/jpy/). Each has its own guide:
 ${LOCALES.map((l) => `- ${l.english} (${l.name}): ${SITE}/${l.code}/ and ${SITE}/${l.code}/llms.txt`).join('\n')}
 Country names in every language are in ${SITE}/v1/entities.json ("names"), and the MCP server's search_countries accepts them.
 

@@ -1,0 +1,9 @@
+---
+import Pair from '../../../../components/finance/pages/Pair.astro';
+import { pairPaths } from '../../../../lib/finance.js';
+import { translatedLangs } from '../../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => pairPaths().map((pair) => ({ params: { lang, pair } })));
+}
+---
+<Pair lang={Astro.params.lang} pair={Astro.params.pair} />
