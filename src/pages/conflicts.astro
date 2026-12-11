@@ -71,7 +71,7 @@ const acd = src.get('ucdp-prio-acd'), cy = src.get('ucdp-orgvio-cy');
 <Base title={title} description={description} jsonld={jsonld} nav="rank">
   <nav class="breadcrumb"><a href="/security/">Security and conflict</a> / Armed conflicts</nav>
   <SecurityNotice />
-  <h1>Armed conflicts in the world{year && ` in ${year}`}</h1>
+  <h1>Armed Conflicts in the World{year && ` in ${year}`}</h1>
   {!ready ? <p class="lede">Conflict data has not been loaded yet.</p> : <>
   <p class="lede">{all.length} state-based armed conflicts were active in {year}, {wars.length} of them wars. They were fought in {inConflict.length} countries. Worldwide, {fmt(worldNow.value_num)} people were killed in organized violence in {worldNow.period}. Every figure is from the Uppsala Conflict Data Program (UCDP).</p>
 

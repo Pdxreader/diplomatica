@@ -8,6 +8,8 @@ export default {
     nav: { countries: 'Países', rank: 'Rankings', compare: 'Comparar', holidays: 'Festivos', finance: 'Finanzas', api: 'API', about: 'Acerca de' },
     skip: 'Ir al contenido',
     language: 'Idioma',
+    // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    exchangeRate: 'Tipo de cambio',
     themeDark: 'Cambiar a modo oscuro', themeLight: 'Cambiar a modo claro',
     tagline: 'Datos de países fiables y citables.',
     baseData: 'Datos base: la edición final del <em>World Factbook</em> de la CIA (dominio público). Independiente; sin afiliación con ningún gobierno.',

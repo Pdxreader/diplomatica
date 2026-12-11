@@ -1,4 +1,5 @@
 ---
+import { currencyOfPlace } from '../../../lib/finance.js';
 // Translated country page (/es/country/japan/ ...). The parts built from numbers, names
 // and dates are translated: summary, key figures, leaders, questions and answers, the
 // latest official figures, rankings and neighbours. Long Factbook prose and the full
@@ -28,6 +29,7 @@ const { lang, id } = Astro.params;
 const S = strings(lang), T = S.ui;
 const hreflang = localeOf(lang).hreflang;
 const e = getEntity(id);
+const cur = currencyOfPlace(e.id);
 const n = placeName(e, lang);
 const values = currentValues(e.id);
 const sources = getSources();
@@ -177,6 +179,7 @@ const jsonld = {
               <span class="yr">
                 {[!k.noPeriod && P(k.obs), k.obs && k.obs.source_id !== FACTBOOK && !k.noPeriod && shortSourceOf(k.obs)].filter(Boolean).join(' · ')}
                 {k.rank && rk.has(k.key) && <>{!k.noPeriod && P(k.obs) ? ' · ' : ''}<a href={`/${lang}/rank/${k.key}/`}><bdi dir="ltr">#{k.rank.rank} / {k.rank.of}</bdi></a></>}
+                {(k.key === 'economy.currency' || k.key === 'economy.exchange_rates') && cur && <> · <a href={`/currencies/${cur.slug}/`} hreflang="en">{T.exchangeRate}</a></>}
               </span>
             </dd>
           </div>

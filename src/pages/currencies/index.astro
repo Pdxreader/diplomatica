@@ -1,12 +1,13 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // Every currency in use, the places that use it and its latest central bank rate.
 import Base from '../../layouts/Base.astro';
 import '../../styles/finance.css';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
 import Converter from '../../components/finance/Converter.astro';
-import { FIN, getCurrencies, fxAsOf, longDate, fmtRate, fmtPct, sourceInfo } from '../../lib/finance.js';
+import { FIN, getCurrencies, fxAsOf, longDate, fmtRate, fmtPct, sourceInfo, financeCard, currencyFlag } from '../../lib/finance.js';
 import { SITE, flagEmoji } from '../../lib/data.js';
-import { breadcrumbs } from '../../lib/seo.js';
+import { breadcrumbs, dataset } from '../../lib/seo.js';
 
 const cur = getCurrencies();
 const n = cur.filter((c) => c.per_usd).length;
@@ -14,15 +15,22 @@ const title = `World currencies: ${cur.length} currencies and today's exchange r
 const description = `Every currency in use, the places that use it, and central bank exchange rates for ${n} currencies, as of ${longDate(fxAsOf())}.`;
 const srcs = ['ecb-eurofxref', 'nbp-rates'].map(sourceInfo).filter(Boolean);
 const jsonld = [
-  { '@type': 'CollectionPage', '@id': `${SITE}/currencies/#page`, url: `${SITE}/currencies/`, name: title, description },
+  { '@type': 'CollectionPage', '@id': `${SITE}/currencies/#page`, url: `${SITE}/currencies/`, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: fxAsOf().slice(0, 10) },
+  dataset({
+    path: '/currencies/', name: 'World currencies and central bank exchange rates',
+    description: `The ${cur.length} currencies in use, the places that use each one, and reference rates against the US dollar and the euro for ${n} of them from the European Central Bank and the National Bank of Poland.`,
+    keywords: ['currencies', 'exchange rates', 'ISO 4217', 'legal tender'], sourceIds: ['ecb-eurofxref', 'nbp-rates', 'cia-factbook-final'],
+    distribution: [['application/json', '/v1/currencies.json']], spatial: 'World', modified: fxAsOf().slice(0, 10),
+  }),
   { '@type': 'ItemList', name: 'World currencies', numberOfItems: cur.length, itemListElement: cur.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/currencies/${c.slug}/`, name: `${c.name} (${c.code})` })) },
-  breadcrumbs([['World finance', '/finance/'], ['Currencies', '/currencies/']]),
+  breadcrumbs([['World Finance', '/finance/'], ['Currencies', '/currencies/']]),
 ];
+const image = financeCard('currencies', 'World currencies on the Diplomatica Factbook: flags of the major currencies');
 const freqLabel = (c) => (c.series?.freq === 'weekly' ? 'weekly' : c.series ? 'daily' : '');
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="finance">
-  <nav class="breadcrumb"><a href="/finance/">World finance</a> › Currencies</nav>
-  <h1>{FIN.currenciesTitle}</h1>
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href="/finance/">World Finance</a> › Currencies</nav>
+  <h1>{titleCase(FIN.currenciesTitle)}</h1>
   <p class="lede">{cur.length} currencies and the places that use them. Rates against the US dollar for {n} currencies come from the European Central Bank and the National Bank of Poland, as of {longDate(fxAsOf())}.</p>
   <Converter />
   <p><a href="/currencies/compare/">Compare two currencies over time</a></p>
@@ -33,7 +41,7 @@ const freqLabel = (c) => (c.series?.freq === 'weekly' ? 'weekly' : c.series ? 'd
     <tbody>
       {cur.map((c) => (
         <tr data-q={`${c.code} ${c.name} ${c.places.map((p) => p.name).join(' ')}`.toLowerCase()}>
-          <td><a href={`/currencies/${c.slug}/`}><span class="sym">{c.code}</span>{c.name}</a></td>
+          <td><a href={`/currencies/${c.slug}/`}>{currencyFlag(c) && <img class="fin-flag" src={currencyFlag(c).path} alt={currencyFlag(c).alt} width="24" height="18" loading="lazy" decoding="async" />}<span class="sym">{c.code}</span>{c.name}</a></td>
           <td class="small">{c.places.slice(0, 3).map((p, i) => <>{i ? ', ' : ''}<span aria-hidden="true">{flagEmoji(p.iso2)}</span> {p.name}</>)}{c.places.length > 3 ? ` and ${c.places.length - 3} more` : ''}</td>
           <td class="num">{c.code === 'USD' ? '1' : fmtRate(c.per_usd)}</td>
           <td class="num">{c.code === 'EUR' ? '1' : fmtRate(c.per_eur)}</td>

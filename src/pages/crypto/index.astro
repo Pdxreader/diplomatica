@@ -1,9 +1,10 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // The major cryptocurrencies: market table and a plain-language primer.
 import Base from '../../layouts/Base.astro';
 import '../../styles/finance.css';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
-import { FIN, getCoins, getCoinCatalog, cryptoAsOf, asOfText, fmtUsd, fmtPct, fmtCount } from '../../lib/finance.js';
+import { FIN, getCoins, getCoinCatalog, cryptoAsOf, asOfText, fmtUsd, fmtPct, fmtCount, financeCard } from '../../lib/finance.js';
 import { SITE } from '../../lib/data.js';
 import { breadcrumbs } from '../../lib/seo.js';
 
@@ -23,18 +24,19 @@ const PRIMER = [
   ['Market capitalization', 'Price multiplied by circulating supply. It describes the size of a coin’s market, not money invested in it, and can change quickly.'],
   ['Circulating, total and maximum supply', 'Circulating supply is what can be traded now; total supply includes locked coins; maximum supply is the cap set by the rules, if there is one. Bitcoin is capped at 21 million; ether has no cap.'],
 ];
+const image = financeCard('crypto', 'Cryptocurrency guides on the Diplomatica Factbook');
 const jsonld = [
-  { '@type': 'CollectionPage', '@id': `${SITE}/crypto/#page`, url: `${SITE}/crypto/`, name: title, description, dateModified: asOf?.slice(0, 10) || undefined },
+  { '@type': 'CollectionPage', '@id': `${SITE}/crypto/#page`, url: `${SITE}/crypto/`, name: title, description, dateModified: asOf?.slice(0, 10) || undefined, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` } },
   { '@type': 'ItemList', name: 'Major cryptocurrencies', numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/crypto/${c.slug}/`, name: `${c.name} (${c.symbol})` })) },
   { '@type': 'FAQPage', mainEntity: PRIMER.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  breadcrumbs([['World finance', '/finance/'], ['Crypto', '/crypto/']]),
+  breadcrumbs([['World Finance', '/finance/'], ['Crypto', '/crypto/']]),
 ];
 const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 const excluded = getCoinCatalog().excluded;
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="finance">
-  <nav class="breadcrumb"><a href="/finance/">World finance</a> › Crypto</nav>
-  <h1>{FIN.cryptoTitle}</h1>
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href="/finance/">World Finance</a> › Crypto</nav>
+  <h1>{titleCase(FIN.cryptoTitle)}</h1>
   <p class="lede">{coins.length} of the largest cryptocurrencies, each with a plain-language guide to what it is, who made it and how it works. We leave out meme coins and wrapped or staked copies of other coins.</p>
   <FinanceNotice kind="crypto" />
   {asOf && <p class="asof">Prices as of {asOfText(asOf)}, updated every six hours. Together these coins are worth about {fmtUsd(total, { compact: true })}.</p>}

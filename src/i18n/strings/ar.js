@@ -4,6 +4,8 @@ export default {
     nav: { countries: 'الدول', rank: 'التصنيفات', compare: 'مقارنة', holidays: 'العطلات', finance: 'المالية', api: 'API', about: 'من نحن' },
     skip: 'انتقل إلى المحتوى',
     language: 'اللغة',
+    // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    exchangeRate: 'سعر الصرف',
     themeDark: 'التبديل إلى الوضع الداكن', themeLight: 'التبديل إلى الوضع الفاتح',
     tagline: 'بيانات عن الدول موثوقة وقابلة للاستشهاد.',
     baseData: 'البيانات الأساسية: الإصدار الأخير من <em>كتاب حقائق العالم</em> (World Factbook) الصادر عن وكالة المخابرات المركزية الأمريكية (ملكية عامة). موقع مستقل لا يتبع أي حكومة.',

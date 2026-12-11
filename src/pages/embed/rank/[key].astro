@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../lib/title-case.js';
 // Embeddable ranking chart: the top 10 countries for one indicator, with the year
 // and source, and a credit link back to the full ranking. Other sites can drop it
 // in an <iframe>; the same page is screenshotted for the ranking's share image.
@@ -35,7 +36,7 @@ const via = (s) => (s === 'Diplomatica' ? 'Diplomatica, from the CIA World Factb
 </head>
 <body class="embed">
   <main>
-    <h1>{levels ? `${f.label}s around the world` : `${f.label}: top 10 countries${yr ? ` (${allSame ? '' : 'mostly '}${yr})` : ''}`}</h1>
+    <h1>{titleCase(levels ? `${f.label}s around the world` : `${f.label}: top 10 countries${yr ? ` (${allSame ? '' : 'mostly '}${yr})` : ''}`)}</h1>
     <RankChart f={f} rows={rows} top={10} showMap={false} compact />
     <p class="foot">Source: {srcs.map(via).join(', ')}{levels ? ', latest advice for each country' : ''}. <a href={`${SITE}/rank/${f.key}/`}>Full ranking of {rows.length} countries at diplomatica.io</a></p>
   </main>

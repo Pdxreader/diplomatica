@@ -18,7 +18,7 @@ const jsonld = [
 ];
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="groups">
-  <h1 style="margin-top:40px">Alliances and international groups</h1>
+  <h1 style="margin-top:40px">Alliances and International Groups</h1>
   <p class="lede">Which countries belong to NATO, the EU, BRICS and {groups.length - 3} other alliances and groups, with the date each one joined.</p>
   {KINDS.map((k) => {
     const list = groups.filter((g) => g.kind === k.id);
