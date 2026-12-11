@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../lib/title-case.js';
 // One country's public holidays for one year: dates, weekdays, long weekends,
 // one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
 import Base from '../../../layouts/Base.astro';
@@ -44,7 +45,7 @@ const jsonld = [
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="holidays">
   <nav class="breadcrumb"><a href="/holidays/">Public holidays</a> / <a href={`/country/${id}/`}>{e.name}</a> / {year}</nav>
-  <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {The} public holidays {year}</h1>
+  <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {titleCase(`${The} public holidays ${year}`)}</h1>
   <p class="lede">{The} has <strong>{n} public holidays</strong> in {year}. The weekend is {weekend}. <span data-next hidden></span></p>
   <p class="chips">
     {years.map((y) => (y === year ? <span class="btn btn-sm" aria-current="page">{y}</span> : <a class="btn btn-sm" href={`/holidays/${id}/${y}/`}>{y}</a>))}

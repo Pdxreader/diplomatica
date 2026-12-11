@@ -18,6 +18,10 @@ export function GET() {
       sources: `${SITE}/v1/sources.json`,
       licenses: `${SITE}/v1/licenses.json`,
       risk: `${SITE}/v1/risk.json`,
+      currencies: `${SITE}/v1/currencies.json`,
+      currency: `${SITE}/v1/currencies/{code}.json`,
+      currency_history: `${SITE}/v1/currencies/history.json`,
+      crypto_guides: `${SITE}/v1/crypto.json`,
     },
   }));
 }

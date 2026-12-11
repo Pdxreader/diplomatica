@@ -29,8 +29,9 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 
-## World finance (currencies and crypto)
+## World Finance (currencies and crypto)
 - Currencies, the places that use them and central bank rates (ECB, National Bank of Poland): ${SITE}/currencies/ (JSON: ${SITE}/v1/currencies.json; one currency with a year of history: ${SITE}/v1/currencies/{code}.json, e.g. ${SITE}/v1/currencies/jpy.json)
+- Each currency as Markdown (rate, change, places, yearly averages, sources): ${SITE}/currencies/{code}.md (e.g. ${SITE}/currencies/jpy.md)
 - Currency pair pages: ${SITE}/currencies/convert/{a}-to-{b}/ (e.g. ${SITE}/currencies/convert/usd-to-eur/)
 - Cryptocurrency guides: ${SITE}/crypto/ and ${SITE}/crypto/{id}/ (e.g. ${SITE}/crypto/bitcoin/). Guides are CC BY 4.0 (JSON: ${SITE}/v1/crypto.json). Prices on those pages are powered by CoinGecko and are not part of the API.
 - Not financial advice. Rates are central bank reference (mid-market) rates.
@@ -46,12 +47,21 @@ ${rankable}
 
 ## Pages
 - Countries: ${SITE}/countries/
-- Fields: ${SITE}/fields/
+- Fields: ${SITE}/fields/ (one page per field with every country's value: ${SITE}/field/{key}/, e.g. ${SITE}/field/people.population/)
+- World Finance hub (currencies, exchange rates, crypto guides): ${SITE}/finance/
+- Alliances and international groups (EU, NATO, G20 and more, with member countries): ${SITE}/groups/ and ${SITE}/groups/{slug}/
+- Public holidays by country and year (with .ics calendars): ${SITE}/holidays/ and ${SITE}/holidays/{id}/{year}/
+- Which countries have mandatory military service: ${SITE}/military-service/
+- Armed conflicts in the world: ${SITE}/conflicts/
+- Country risk snapshot (conflict, stability, rule of law, travel advisories): ${SITE}/risk/ (JSON: ${SITE}/v1/risk.json)
+- Data and API documentation: ${SITE}/data/
 - Compare two countries: ${SITE}/compare/{a}-vs-{b}/
 - Sources: ${SITE}/sources/
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Terms of use, including how to reuse and cite our data: ${SITE}/terms/
 - Corrections: ${SITE}/corrections/
+- About Diplomatica (who runs it): ${SITE}/about/; contact: ${SITE}/contact/
+- Privacy: ${SITE}/privacy/; accessibility: ${SITE}/accessibility/; image credits and licenses: ${SITE}/image-credits/
 - Free lesson plans for teachers (elementary, middle, high school; CC BY 4.0, with printable PDFs): ${SITE}/teach/
 - What happened to the CIA World Factbook, and where each section lives now: ${SITE}/cia-world-factbook/
 - CIA World Factbook alternatives compared (coverage, updates, citations): ${SITE}/cia-world-factbook-alternatives/

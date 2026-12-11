@@ -6,7 +6,7 @@ const groups = all.filter((g) => !SECURITY_CATEGORIES.has(g.id));
 const security = all.filter((g) => SECURITY_CATEGORIES.has(g.id));
 ---
 <Base title="Country data by topic: every field" description="Every field in the Diplomatica Factbook, from area to youth unemployment, with each country's value side by side, its source and year.">
-  <h1 style="margin-top:40px">All fields</h1>
+  <h1 style="margin-top:40px">All Fields</h1>
   <p class="lede">{publicFields().length} fields. Open one to see every country's value on one page. Each field key (like <code>economy.gdp_ppp</code>) is permanent and works in the API.</p>
   {groups.map((g) => (
     <section id={g.id}>

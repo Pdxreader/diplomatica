@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // One classroom lesson: teacher guide, student worksheet and answer key on one page.
 // The print layout (src/styles/teach.css) puts each part on its own pages; the PDF
 // download is this page printed by scripts/teach/build-pdfs.mjs.
@@ -58,7 +59,7 @@ const jsonld = [
 
   <header class="teach-hero">
     <p class="eyebrow">{level.label} · {level.grades} · {lesson.minutes} minutes</p>
-    <h1>{lesson.title}</h1>
+    <h1>{titleCase(lesson.title)}</h1>
     <p class="teach-q">{lesson.question}</p>
     <p class="lede">{lesson.summary}</p>
   </header>

@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../lib/title-case.js';
 // Diplomatica World Quiz: free geography and social studies quiz prep, by level.
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/teach.css';
@@ -31,7 +32,7 @@ const jsonld = [
   <nav class="breadcrumb"><a href="/teach/">For teachers</a> / World Quiz</nav>
   <header class="teach-hero">
     <p class="eyebrow">Free quiz prep · Grades 6 to 12</p>
-    <h1>{QUIZ_NAME}</h1>
+    <h1>{titleCase(QUIZ_NAME)}</h1>
     <p class="lede">Get a team ready for a geography bee, a social studies quiz or a class challenge. Each level has a guided study plan, numbered practice tests, printable question cards and a big question bank. Every answer names its source and year. It's all free under <a href={LESSON_LICENSE.url}>CC BY 4.0</a>.</p>
   </header>
 

@@ -5,22 +5,23 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/finance.css';
 import Converter from '../../components/finance/Converter.astro';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
-import { FIN, getCurrencies, fxAsOf, longDate } from '../../lib/finance.js';
+import { FIN, getCurrencies, fxAsOf, longDate, financeCard } from '../../lib/finance.js';
 import { SITE } from '../../lib/data.js';
 import { breadcrumbs } from '../../lib/seo.js';
 
 const list = getCurrencies().filter((c) => c.series);
 const title = 'Compare currencies: exchange rate history for any two currencies';
 const description = `Chart any two of ${list.length} currencies against each other over up to five years, from central bank reference rates (ECB and National Bank of Poland), latest ${longDate(fxAsOf())}.`;
+const image = financeCard('compare', 'Compare two currencies on the Diplomatica Factbook');
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${SITE}/currencies/compare/#page`, url: `${SITE}/currencies/compare/`, name: title, description },
-  breadcrumbs([['World finance', '/finance/'], ['Currencies', '/currencies/'], ['Compare', '/currencies/compare/']]),
+  { '@type': 'WebPage', '@id': `${SITE}/currencies/compare/#page`, url: `${SITE}/currencies/compare/`, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: fxAsOf().slice(0, 10) },
+  breadcrumbs([['World Finance', '/finance/'], ['Currencies', '/currencies/'], ['Compare', '/currencies/compare/']]),
 ];
 const opts = list.map((c) => ({ code: c.code, name: c.name }));
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="finance">
-  <nav class="breadcrumb"><a href="/finance/">World finance</a> › <a href="/currencies/">Currencies</a> › Compare</nav>
-  <h1>Compare two currencies</h1>
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href="/finance/">World Finance</a> › <a href="/currencies/">Currencies</a> › Compare</nav>
+  <h1>Compare Two Currencies</h1>
   <p class="lede">Pick two currencies to see how many units of the second one unit of the first has bought, day by day, from central bank reference rates.</p>
   <form class="converter card" id="cmp" onsubmit="return false">
     <div class="conv-row">

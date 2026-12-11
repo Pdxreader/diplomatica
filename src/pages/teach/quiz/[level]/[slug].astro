@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../../lib/title-case.js';
 // A World Quiz practice test (test-N) or a deck of question cards (cards-*).
 // Tests print the questions, then the answer key on its own page. Card decks print
 // sheets of eight: a sheet of questions, then a sheet of answers mirrored left to
@@ -48,7 +49,7 @@ const topicTag = (q) => getTopic(q.topic).name;
     <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
     <header class="teach-hero">
       <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {test ? `${test.stage} level` : `${deck.cards.length} cards`}</p>
-      <h1>{name}</h1>
+      <h1>{titleCase(name)}</h1>
     </header>
     <div class="teach-actions no-print">
       {hasPdf && <a class="btn btn-primary" href={pdf} download>Download PDF</a>}

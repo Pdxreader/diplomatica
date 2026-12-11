@@ -5,7 +5,7 @@ const opts = getEntities().map((e) => ({ id: e.id, name: e.name }));
 const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f.tier !== 'premium' && !isSecurityKey(f.key)).map((f) => f.key)];
 ---
 <Base title="Compare countries" description="Compare two countries side by side: population, economy, health, energy and more, each with its year and source." nav="compare">
-  <h1 style="margin-top:40px">Compare countries</h1>
+  <h1 style="margin-top:40px">Compare Countries</h1>
   <p class="lede">Pick two places to see their headline figures side by side. Share the link: it looks like <code>/compare/france-vs-germany/</code>.</p>
   <form class="chips" data-compare style="align-items:center;margin-bottom:24px">
     <select name="a" aria-label="First country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>

@@ -4,6 +4,8 @@ export default {
     nav: { countries: '国・地域', rank: 'ランキング', compare: '比較', holidays: '祝日', finance: '金融', api: 'API', about: '概要' },
     skip: '本文へ移動',
     language: '言語',
+    // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    exchangeRate: '為替レート',
     themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え',
     tagline: '信頼でき、引用できる国のデータ。',
     baseData: '基礎データ：CIA『ワールド・ファクトブック』（<em>World Factbook</em>）最終版（パブリックドメイン）。独立運営で、いかなる政府とも無関係です。',

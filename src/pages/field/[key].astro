@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 import Base from '../../layouts/Base.astro';
 import SecurityNotice from '../../components/SecurityNotice.astro';
 import FieldValue from '../../components/FieldValue.astro';
@@ -45,7 +46,7 @@ const jsonld = [
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}.json`} />
   <nav class="breadcrumb"><a href="/fields/">Fields</a> / <a href={`/fields/#${f.category}`}>{cat?.title}</a> / {f.label}</nav>
   {sec && <SecurityNotice />}
-  <h1>{f.label} by country</h1>
+  <h1>{titleCase(`${f.label} by country`)}</h1>
   <p class="lede">
     {f.description && <>{f.description} </>}
     {rows.length} entries. Key <code>{f.key}</code>{f.unit && <>, unit {f.unit}</>}.

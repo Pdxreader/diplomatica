@@ -14,6 +14,8 @@ Arabic `/ar/` (right-to-left), French `/fr/`, Portuguese `/pt/` (Brazil) and Ger
 | Rankings index and pages | `/{lang}/rank/`, `/{lang}/rank/{key}/` | public rankings only; military, conflict and risk rankings stay in the English security section |
 | llms.txt | `/{lang}/llms.txt` | short guide in the language, with every translated page |
 
+English-only for now: the World Finance section (`/finance/`, `/currencies/`, `/crypto/`); translated country pages link to it. Its interface text is kept in `FIN` in `src/lib/finance.js` so it can move here.
+
 Long Factbook prose (background, government text and so on) and the full field list stay
 on the English page; each translated country page links to it. Lessons (`/teach/`),
 the security section and the standard pages stay English for now.

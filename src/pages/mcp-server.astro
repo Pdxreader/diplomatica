@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { SITE, getEntities } from '../lib/data.js';
 import { webPage, breadcrumbs } from '../lib/seo.js';
@@ -20,7 +21,7 @@ const jsonConfig = `{
 ---
 <Base title={title} description={description} nav="data" jsonld={jsonld}>
   <div class="prose">
-    <h1 style="margin-top:40px">{title}</h1>
+    <h1 style="margin-top:40px">{titleCase(title)}</h1>
     <p class="lede">Give your AI assistant the Diplomatica Factbook. The MCP server answers questions about {getEntities().length} countries, territories and oceans from cited data, and every fact it returns carries its source, license, year and a link back here.</p>
 
     <h2 id="connect">Connect</h2>

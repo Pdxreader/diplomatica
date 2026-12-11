@@ -6,9 +6,13 @@
 //     (structured data must match what readers see)
 //   - Dataset nodes have the fields Google Dataset Search requires
 //   - internal links and sitemap URLs point at pages that exist
+//   - the new-page standard (docs/new-page-checklist.md): every indexable page is in a
+//     sitemap, its share image and hreflang alternates exist, every <img> has alt text,
+//     English titles and <h1>s are in Title Case, and llms.txt names every section
 // Run after `npm run build`: `npm run check:seo`. Exits 1 on any error.
 import fs from 'node:fs';
 import path from 'node:path';
+import { isTitleCase, titleCase } from '../src/lib/title-case.js';
 
 const DIST = path.join(process.cwd(), 'dist');
 const SITE = 'https://diplomatica.io';
@@ -44,6 +48,15 @@ function walkLd(node, file, where = '') {
   else if (typeof node === 'object') for (const [k, v] of Object.entries(node)) walkLd(v, file, `${where}.${k}`);
 }
 
+// Pages listed in any sitemap (an indexable page outside every sitemap is hard to find).
+const inSitemap = new Set();
+for (const sm of files.filter((f) => /sitemap-[a-z]+\.xml$/.test(f))) for (const m of fs.readFileSync(sm, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) inSitemap.add(m[1].replace(SITE, ''));
+const LANGS = new Set(fs.readdirSync(DIST).filter((d) => /^[a-z]{2}$/.test(d) && fs.existsSync(path.join(DIST, d, 'llms.txt'))));
+const pathOf = (rel) => rel.replace(/index\.html$/, '').replace(/\.html$/, '/');
+// The home page's <h1> is a tagline sentence, not a title.
+const TAGLINE_H1 = new Set(['/']);
+let defaultImage = 0, noModified = 0;
+
 let faqCount = 0, pages = 0;
 for (const f of html) {
   const rel = '/' + path.relative(DIST, f).split(path.sep).join('/');
@@ -59,6 +72,25 @@ for (const f of html) {
   if (!desc) err(rel, 'no meta description');
   else if (decode(desc).length > 170) err(rel, `meta description is ${decode(desc).length} characters (keep it to about 160)`);
   if (!/<link rel="canonical" href="https:\/\/diplomatica\.io\//.test(src)) err(rel, 'no canonical URL');
+
+  // New-page standard (docs/new-page-checklist.md).
+  const p = pathOf(rel);
+  if (!inSitemap.has(p) && p !== '/404/') err(rel, 'indexable page is not in any sitemap (add it in src/lib/sitemaps.js, or mark it noindex)');
+  const og = src.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (!og) err(rel, 'no og:image');
+  else if (og.startsWith(SITE) && !exists.has(decodeURI(og.slice(SITE.length)))) err(rel, `og:image ${og} is missing from the build`);
+  else if (og.endsWith('/og.png')) defaultImage++;
+  for (const m of src.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) if (!resolves(decode(m[1]).replace(SITE, '') || '/')) err(rel, `hreflang alternate ${m[1]} does not exist`);
+  for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) err(rel, `<img> without alt text: ${m[0].slice(0, 90)}`);
+  if (!/"dateModified"/.test(src)) noModified++;
+  const lang = p.split('/')[1];
+  if (!LANGS.has(lang)) {
+    const t = title && decode(title).replace(/ \| Diplomatica$/, '');
+    if (t && !isTitleCase(t)) err(rel, `title is not in Title Case: "${t}" (expected "${titleCase(t)}")`);
+    const h = src.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+    const ht = h && norm(text(h));
+    if (ht && !TAGLINE_H1.has(p) && !isTitleCase(ht)) err(rel, `<h1> is not in Title Case: "${ht}" (expected "${titleCase(ht)}")`);
+  }
 
   // Heading levels never skip (h2 then h4).
   let last = 1;
@@ -120,6 +152,14 @@ for (const sm of files.filter((f) => /sitemap-[a-z]+\.xml$/.test(f))) {
 const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
 if (/^Disallow:\s*\/\s*$/m.test(robots)) err('robots.txt', 'blocks the whole site');
 if (!/Sitemap: https:\/\/diplomatica\.io\/sitemap\.xml/.test(robots)) err('robots.txt', 'does not name the sitemap');
+
+// llms.txt names every section an agent can visit (first path segment of each sitemap URL).
+const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+for (const seg of new Set([...inSitemap].map((u) => u.split('/')[1]).filter((x) => x && !LANGS.has(x)))) {
+  if (!llms.includes(`/${seg}/`) && !llms.includes(`/${seg}.`)) err('llms.txt', `does not mention the /${seg}/ section`);
+}
+if (defaultImage) warn.push(`${defaultImage} pages use the generic /og.png share image (pages in a section should have their own card)`);
+if (noModified) warn.push(`${noModified} pages have no dateModified in their JSON-LD`);
 
 const unique = [...new Set(errors)];
 for (const w of [...new Set(warn)].slice(0, 20)) console.warn(`warning: ${w}`);

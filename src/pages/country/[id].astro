@@ -1,4 +1,5 @@
 ---
+import { currencyOfPlace } from '../../lib/finance.js';
 // Country page template. Every country uses it; the United States page is the
 // reference example (it has the most fresh, non-Factbook sources).
 //
@@ -26,6 +27,7 @@ export function getStaticPaths() {
 }
 
 const e = getEntity(Astro.params.id);
+const cur = currencyOfPlace(e.id);
 const values = currentValues(e.id);
 const url = pageUrl(e);
 const sources = getSources();
@@ -267,6 +269,7 @@ const jsonld = {
               <span class="yr">
                 {[!k.noPeriod && k.obs?.period && showPeriod(k.obs.period), k.obs && k.obs.source_id !== FACTBOOK && k.key !== 'government.capital' && shortSource(k.obs)].filter(Boolean).join(' · ')}
                 {k.rank && <>{k.obs?.period ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
+                {k.label === 'Currency' && cur && <> · <a href={`/currencies/${cur.slug}/`}>Exchange rate</a></>}
               </span>
             </dd>
           </div>
