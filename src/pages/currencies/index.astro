@@ -1,0 +1,60 @@
+---
+// Every currency in use, the places that use it and its latest central bank rate.
+import Base from '../../layouts/Base.astro';
+import '../../styles/finance.css';
+import FinanceNotice from '../../components/finance/FinanceNotice.astro';
+import Converter from '../../components/finance/Converter.astro';
+import { FIN, getCurrencies, fxAsOf, longDate, fmtRate, fmtPct, sourceInfo } from '../../lib/finance.js';
+import { SITE, flagEmoji } from '../../lib/data.js';
+import { breadcrumbs } from '../../lib/seo.js';
+
+const cur = getCurrencies();
+const n = cur.filter((c) => c.per_usd).length;
+const title = `World currencies: ${cur.length} currencies and today's exchange rates`;
+const description = `Every currency in use, the places that use it, and central bank exchange rates for ${n} currencies, as of ${longDate(fxAsOf())}.`;
+const srcs = ['ecb-eurofxref', 'nbp-rates'].map(sourceInfo).filter(Boolean);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/currencies/#page`, url: `${SITE}/currencies/`, name: title, description },
+  { '@type': 'ItemList', name: 'World currencies', numberOfItems: cur.length, itemListElement: cur.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/currencies/${c.slug}/`, name: `${c.name} (${c.code})` })) },
+  breadcrumbs([['World finance', '/finance/'], ['Currencies', '/currencies/']]),
+];
+const freqLabel = (c) => (c.series?.freq === 'weekly' ? 'weekly' : c.series ? 'daily' : '');
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance">
+  <nav class="breadcrumb"><a href="/finance/">World finance</a> › Currencies</nav>
+  <h1>{FIN.currenciesTitle}</h1>
+  <p class="lede">{cur.length} currencies and the places that use them. Rates against the US dollar for {n} currencies come from the European Central Bank and the National Bank of Poland, as of {longDate(fxAsOf())}.</p>
+  <Converter />
+  <p><a href="/currencies/compare/">Compare two currencies over time</a></p>
+  <label for="fx-filter" class="visually-hidden">Filter currencies</label>
+  <input id="fx-filter" class="fin-filter" type="search" placeholder="Filter by currency, code or country" data-filter="fx-table" />
+  <div class="table-wrap"><table class="fin-table" id="fx-table">
+    <thead><tr><th>Currency</th><th>Used in</th><th class="num">Per US dollar</th><th class="num">Per euro</th><th class="num">1 year</th><th>Updated</th></tr></thead>
+    <tbody>
+      {cur.map((c) => (
+        <tr data-q={`${c.code} ${c.name} ${c.places.map((p) => p.name).join(' ')}`.toLowerCase()}>
+          <td><a href={`/currencies/${c.slug}/`}><span class="sym">{c.code}</span>{c.name}</a></td>
+          <td class="small">{c.places.slice(0, 3).map((p, i) => <>{i ? ', ' : ''}<span aria-hidden="true">{flagEmoji(p.iso2)}</span> {p.name}</>)}{c.places.length > 3 ? ` and ${c.places.length - 3} more` : ''}</td>
+          <td class="num">{c.code === 'USD' ? '1' : fmtRate(c.per_usd)}</td>
+          <td class="num">{c.code === 'EUR' ? '1' : fmtRate(c.per_eur)}</td>
+          <td class={`num ${c.change?.y1 > 0 ? 'up' : c.change?.y1 < 0 ? 'down' : ''}`}>{fmtPct(c.change?.y1)}</td>
+          <td class="small muted">{c.date ? `${c.date} (${freqLabel(c)})` : 'annual only'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach((inp) => {
+      const rows = document.querySelectorAll(`#${inp.dataset.filter} tbody tr`);
+      inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); rows.forEach((r) => { r.hidden = q && !r.dataset.q.includes(q); }); });
+    });
+  </script>
+  <p class="small muted">"1 year" is the change in the currency's value against the US dollar: positive means it buys more dollars than a year ago. Currencies marked "annual only" have no current central bank rate in our sources; their pages show yearly average official rates.</p>
+  <h2>Sources</h2>
+  <ul class="fin-sources small">
+    {srcs.map((s) => <li><a href={s.url} rel="external">{s.publisher}, {s.dataset}</a>. License: <a href={s.license_url}>{s.license}</a>. {s.cadence}.</li>)}
+    <li>Which places use each currency: CIA <em>World Factbook</em>, final edition (public domain), updated for changes since (Bulgaria joined the euro on 1 January 2026; Curaçao and Sint Maarten adopted the Caribbean guilder in 2025). Names and symbols: Unicode CLDR.</li>
+  </ul>
+  <p class="small muted">{FIN.derivedNote}</p>
+  <FinanceNotice />
+</Base>

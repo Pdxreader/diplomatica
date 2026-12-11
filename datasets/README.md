@@ -168,3 +168,25 @@ shown free on the site but never ends up in files we sell.
 - `ilo-ilostat/`: average monthly earnings (US$ and PPP), the monthly minimum wage and average weekly hours
   worked, from the ILO's ILOSTAT API (CC BY 4.0), built by `npm run refresh:ilo`. Keeps each country's latest
   three years from 2015 on. The ILO API is not reachable from every network; the Refresh data workflow runs it.
+
+## Finance datasets (currencies and crypto)
+
+Currencies and coins are assets, not places, so finance datasets have `"scope": "finance"` in `source.json`
+and keep their rows in `assets.json` instead of `observations`. Rows have the usual columns (`field_key`,
+`value`, `period`, `as_of`, `source_id`, `license_id`, `method`, `retrieved_at`) with `asset_id`
+(`currency:jpy`, `crypto:bitcoin`) in place of `entity_id`. Field keys are listed in `data/finance-fields.json`.
+Price history sits next to them in a compact column file (`history.json`: `dates` plus one array per code).
+The country loader never reads these; `src/lib/finance.js` does. The **Finance rates** workflow refreshes them
+four times a day and commits straight to main.
+
+- `ecb-eurofxref/`: ECB euro foreign exchange reference rates (about 30 currencies, daily), `npm run refresh:ecb`.
+  License `ecb-reuse` (free reuse, including commercial, with "Source: ECB statistics"; figures stored as published).
+- `nbp-rates/`: Narodowy Bank Polski average rates, table A (daily) and B (weekly, about 115 more currencies),
+  `npm run refresh:nbp`. License `nbp-reuse` (credit nbp.pl, give the date, say the data was processed).
+- `coingecko/`: price, market cap, volume, supply and daily price history for the coins in `data/coins.json`,
+  `npm run refresh:crypto` (needs the `COINGECKO_API_KEY` secret; without it, the slow keyless API). License
+  `coingecko-api`: shown on web pages with "Powered by CoinGecko", never in `/v1`, MCP or bulk files.
+  `review.json` lists top-100 coins we neither cover nor exclude.
+
+`data/currencies.json` (which places use which currency) is built by `npm run build:currencies` from the Factbook.
+`data/coins.json` holds the coin list and our CC BY 4.0 explainers; edit it by hand.

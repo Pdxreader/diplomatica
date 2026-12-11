@@ -1,0 +1,14 @@
+{
+  "id": "ecb-eurofxref",
+  "publisher": "European Central Bank",
+  "dataset": "Euro foreign exchange reference rates",
+  "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "license_id": "ecb-reuse",
+  "cadence": "daily on TARGET working days around 16:00 CET; checked four times a day by the Finance rates workflow",
+  "priority": 60,
+  "last_checked": "2026-12-10",
+  "short_name": "ECB",
+  "refresh": "npm run refresh:ecb",
+  "scope": "finance",
+  "note": "Exchange rates for about 30 currencies, stored exactly as published (per euro). Used on the /currencies/ pages, where rates against the US dollar are calculated from them. Source: ECB statistics."
+}

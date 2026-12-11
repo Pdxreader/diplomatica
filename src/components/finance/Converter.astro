@@ -1,0 +1,36 @@
+---
+// Currency converter. Uses the latest central bank rates (units per US dollar) baked
+// in at build time, so it works without any network call. Mid-market rates only.
+import { getCurrencies, converterRates, fxAsOf, longDate } from '../../lib/finance.js';
+interface Props { from?: string; to?: string; amount?: number; id?: string }
+const { from = 'USD', to = 'EUR', amount = 100, id = 'fx' } = Astro.props;
+const list = getCurrencies().filter((c) => c.per_usd);
+const rates = converterRates();
+const r = rates[to] / rates[from];
+const out = (amount * r).toLocaleString('en-US', { maximumFractionDigits: r * amount >= 1 ? 2 : 6 });
+---
+<form class="converter card" id={id} data-rates={JSON.stringify(rates)} onsubmit="return false" aria-label="Currency converter">
+  <div class="conv-row">
+    <label>Amount <input type="number" name="amount" value={amount} min="0" step="any" inputmode="decimal" /></label>
+    <label>From <select name="from">{list.map((c) => <option value={c.code} selected={c.code === from}>{c.code} · {c.name}</option>)}</select></label>
+    <button type="button" class="btn swap" aria-label="Swap currencies" title="Swap">⇄</button>
+    <label>To <select name="to">{list.map((c) => <option value={c.code} selected={c.code === to}>{c.code} · {c.name}</option>)}</select></label>
+  </div>
+  <p class="conv-out" aria-live="polite"><output name="result">{amount.toLocaleString('en-US')} {from} = <strong>{out} {to}</strong></output></p>
+  <p class="small muted">Central bank mid-market rates, latest {longDate(fxAsOf())}. Banks and card providers add a margin.</p>
+</form>
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const f = document.getElementById(id);
+    if (!f) return;
+    const rates = JSON.parse(f.dataset.rates);
+    const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: n >= 1 ? 2 : 6 });
+    const run = () => {
+      const a = parseFloat(f.amount.value) || 0, fr = f.from.value, to = f.to.value;
+      const v = a * rates[to] / rates[fr];
+      f.result.innerHTML = `${a.toLocaleString()} ${fr} = <strong>${fmt(v)} ${to}</strong>`;
+    };
+    f.addEventListener('input', run);
+    f.querySelector('.swap').addEventListener('click', () => { const t = f.from.value; f.from.value = f.to.value; f.to.value = t; run(); });
+  })();
+</script>

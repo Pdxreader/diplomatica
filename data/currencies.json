@@ -1,0 +1,1930 @@
+{
+  "note": "Built by npm run build:currencies from the CIA World Factbook (public domain) with ISO 4217 corrections; names and symbols from Unicode CLDR.",
+  "built": "2026-12-10",
+  "currencies": [
+    {
+      "code": "AED",
+      "name": "United Arab Emirates Dirham",
+      "symbol": "AED",
+      "narrow_symbol": "AED",
+      "minor_units": 2,
+      "issuer_entity": "united-arab-emirates",
+      "issuer_name": null,
+      "places": [
+        "united-arab-emirates"
+      ]
+    },
+    {
+      "code": "AFN",
+      "name": "Afghan Afghani",
+      "symbol": "AFN",
+      "narrow_symbol": "؋",
+      "minor_units": 0,
+      "issuer_entity": "afghanistan",
+      "issuer_name": null,
+      "places": [
+        "afghanistan"
+      ]
+    },
+    {
+      "code": "ALL",
+      "name": "Albanian Lek",
+      "symbol": "ALL",
+      "narrow_symbol": "ALL",
+      "minor_units": 0,
+      "issuer_entity": "albania",
+      "issuer_name": null,
+      "places": [
+        "albania"
+      ]
+    },
+    {
+      "code": "AMD",
+      "name": "Armenian Dram",
+      "symbol": "AMD",
+      "narrow_symbol": "֏",
+      "minor_units": 2,
+      "issuer_entity": "armenia",
+      "issuer_name": null,
+      "places": [
+        "armenia"
+      ]
+    },
+    {
+      "code": "AOA",
+      "name": "Angolan Kwanza",
+      "symbol": "AOA",
+      "narrow_symbol": "Kz",
+      "minor_units": 2,
+      "issuer_entity": "angola",
+      "issuer_name": null,
+      "places": [
+        "angola"
+      ]
+    },
+    {
+      "code": "ARS",
+      "name": "Argentine Peso",
+      "symbol": "ARS",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "argentina",
+      "issuer_name": null,
+      "places": [
+        "argentina"
+      ]
+    },
+    {
+      "code": "AUD",
+      "name": "Australian Dollar",
+      "symbol": "A$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "australia",
+      "issuer_name": null,
+      "places": [
+        "australia",
+        "kiribati",
+        "tuvalu",
+        "nauru",
+        "norfolk-island",
+        "christmas-island",
+        "cocos-keeling-islands"
+      ]
+    },
+    {
+      "code": "AWG",
+      "name": "Aruban Florin",
+      "symbol": "AWG",
+      "narrow_symbol": "AWG",
+      "minor_units": 2,
+      "issuer_entity": "aruba",
+      "issuer_name": null,
+      "places": [
+        "aruba"
+      ]
+    },
+    {
+      "code": "AZN",
+      "name": "Azerbaijani Manat",
+      "symbol": "AZN",
+      "narrow_symbol": "₼",
+      "minor_units": 2,
+      "issuer_entity": "azerbaijan",
+      "issuer_name": null,
+      "places": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "code": "BAM",
+      "name": "Bosnia-Herzegovina Convertible Mark",
+      "symbol": "BAM",
+      "narrow_symbol": "KM",
+      "minor_units": 2,
+      "issuer_entity": "bosnia-and-herzegovina",
+      "issuer_name": null,
+      "places": [
+        "bosnia-and-herzegovina"
+      ]
+    },
+    {
+      "code": "BBD",
+      "name": "Barbadian Dollar",
+      "symbol": "BBD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "barbados",
+      "issuer_name": null,
+      "places": [
+        "barbados"
+      ]
+    },
+    {
+      "code": "BDT",
+      "name": "Bangladeshi Taka",
+      "symbol": "BDT",
+      "narrow_symbol": "৳",
+      "minor_units": 2,
+      "issuer_entity": "bangladesh",
+      "issuer_name": null,
+      "places": [
+        "bangladesh"
+      ]
+    },
+    {
+      "code": "BHD",
+      "name": "Bahraini Dinar",
+      "symbol": "BHD",
+      "narrow_symbol": "BHD",
+      "minor_units": 3,
+      "issuer_entity": "bahrain",
+      "issuer_name": null,
+      "places": [
+        "bahrain"
+      ]
+    },
+    {
+      "code": "BIF",
+      "name": "Burundian Franc",
+      "symbol": "BIF",
+      "narrow_symbol": "BIF",
+      "minor_units": 0,
+      "issuer_entity": "burundi",
+      "issuer_name": null,
+      "places": [
+        "burundi"
+      ]
+    },
+    {
+      "code": "BMD",
+      "name": "Bermudan Dollar",
+      "symbol": "BMD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "bermuda",
+      "issuer_name": null,
+      "places": [
+        "bermuda"
+      ]
+    },
+    {
+      "code": "BND",
+      "name": "Brunei Dollar",
+      "symbol": "BND",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "brunei",
+      "issuer_name": null,
+      "places": [
+        "brunei"
+      ]
+    },
+    {
+      "code": "BOB",
+      "name": "Bolivian Boliviano",
+      "symbol": "BOB",
+      "narrow_symbol": "Bs",
+      "minor_units": 2,
+      "issuer_entity": "bolivia",
+      "issuer_name": null,
+      "places": [
+        "bolivia"
+      ]
+    },
+    {
+      "code": "BRL",
+      "name": "Brazilian Real",
+      "symbol": "R$",
+      "narrow_symbol": "R$",
+      "minor_units": 2,
+      "issuer_entity": "brazil",
+      "issuer_name": null,
+      "places": [
+        "brazil"
+      ]
+    },
+    {
+      "code": "BSD",
+      "name": "Bahamian Dollar",
+      "symbol": "BSD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "the-bahamas",
+      "issuer_name": null,
+      "places": [
+        "the-bahamas"
+      ]
+    },
+    {
+      "code": "BTN",
+      "name": "Bhutanese Ngultrum",
+      "symbol": "BTN",
+      "narrow_symbol": "BTN",
+      "minor_units": 2,
+      "issuer_entity": "bhutan",
+      "issuer_name": null,
+      "places": [
+        "bhutan"
+      ]
+    },
+    {
+      "code": "BWP",
+      "name": "Botswanan Pula",
+      "symbol": "BWP",
+      "narrow_symbol": "P",
+      "minor_units": 2,
+      "issuer_entity": "botswana",
+      "issuer_name": null,
+      "places": [
+        "botswana"
+      ]
+    },
+    {
+      "code": "BYN",
+      "name": "Belarusian Ruble",
+      "symbol": "BYN",
+      "narrow_symbol": "BYN",
+      "minor_units": 2,
+      "issuer_entity": "belarus",
+      "issuer_name": null,
+      "places": [
+        "belarus"
+      ]
+    },
+    {
+      "code": "BZD",
+      "name": "Belize Dollar",
+      "symbol": "BZD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "belize",
+      "issuer_name": null,
+      "places": [
+        "belize"
+      ]
+    },
+    {
+      "code": "CAD",
+      "name": "Canadian Dollar",
+      "symbol": "CA$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "canada",
+      "issuer_name": null,
+      "places": [
+        "canada"
+      ]
+    },
+    {
+      "code": "CDF",
+      "name": "Congolese Franc",
+      "symbol": "CDF",
+      "narrow_symbol": "CDF",
+      "minor_units": 2,
+      "issuer_entity": "democratic-republic-of-the-congo",
+      "issuer_name": null,
+      "places": [
+        "democratic-republic-of-the-congo"
+      ]
+    },
+    {
+      "code": "CHF",
+      "name": "Swiss Franc",
+      "symbol": "CHF",
+      "narrow_symbol": "CHF",
+      "minor_units": 2,
+      "issuer_entity": "switzerland",
+      "issuer_name": null,
+      "places": [
+        "switzerland",
+        "liechtenstein"
+      ]
+    },
+    {
+      "code": "CLP",
+      "name": "Chilean Peso",
+      "symbol": "CLP",
+      "narrow_symbol": "$",
+      "minor_units": 0,
+      "issuer_entity": "chile",
+      "issuer_name": null,
+      "places": [
+        "chile"
+      ]
+    },
+    {
+      "code": "CNY",
+      "name": "Chinese Yuan",
+      "symbol": "CN¥",
+      "narrow_symbol": "¥",
+      "minor_units": 2,
+      "issuer_entity": "china",
+      "issuer_name": null,
+      "places": [
+        "china"
+      ]
+    },
+    {
+      "code": "COP",
+      "name": "Colombian Peso",
+      "symbol": "COP",
+      "narrow_symbol": "$",
+      "minor_units": 0,
+      "issuer_entity": "colombia",
+      "issuer_name": null,
+      "places": [
+        "colombia"
+      ]
+    },
+    {
+      "code": "CRC",
+      "name": "Costa Rican Colón",
+      "symbol": "CRC",
+      "narrow_symbol": "₡",
+      "minor_units": 2,
+      "issuer_entity": "costa-rica",
+      "issuer_name": null,
+      "places": [
+        "costa-rica"
+      ]
+    },
+    {
+      "code": "CUP",
+      "name": "Cuban Peso",
+      "symbol": "CUP",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "cuba",
+      "issuer_name": null,
+      "places": [
+        "cuba"
+      ]
+    },
+    {
+      "code": "CVE",
+      "name": "Cape Verdean Escudo",
+      "symbol": "CVE",
+      "narrow_symbol": "CVE",
+      "minor_units": 2,
+      "issuer_entity": "cabo-verde",
+      "issuer_name": null,
+      "places": [
+        "cabo-verde"
+      ]
+    },
+    {
+      "code": "CZK",
+      "name": "Czech Koruna",
+      "symbol": "CZK",
+      "narrow_symbol": "Kč",
+      "minor_units": 2,
+      "issuer_entity": "czechia",
+      "issuer_name": null,
+      "places": [
+        "czechia"
+      ]
+    },
+    {
+      "code": "DJF",
+      "name": "Djiboutian Franc",
+      "symbol": "DJF",
+      "narrow_symbol": "DJF",
+      "minor_units": 0,
+      "issuer_entity": "djibouti",
+      "issuer_name": null,
+      "places": [
+        "djibouti"
+      ]
+    },
+    {
+      "code": "DKK",
+      "name": "Danish Krone",
+      "symbol": "DKK",
+      "narrow_symbol": "kr",
+      "minor_units": 2,
+      "issuer_entity": "denmark",
+      "issuer_name": null,
+      "places": [
+        "denmark",
+        "greenland",
+        "faroe-islands"
+      ]
+    },
+    {
+      "code": "DOP",
+      "name": "Dominican Peso",
+      "symbol": "DOP",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "dominican-republic",
+      "issuer_name": null,
+      "places": [
+        "dominican-republic"
+      ]
+    },
+    {
+      "code": "DZD",
+      "name": "Algerian Dinar",
+      "symbol": "DZD",
+      "narrow_symbol": "DZD",
+      "minor_units": 2,
+      "issuer_entity": "algeria",
+      "issuer_name": null,
+      "places": [
+        "algeria"
+      ]
+    },
+    {
+      "code": "EGP",
+      "name": "Egyptian Pound",
+      "symbol": "EGP",
+      "narrow_symbol": "E£",
+      "minor_units": 2,
+      "issuer_entity": "egypt",
+      "issuer_name": null,
+      "places": [
+        "egypt"
+      ]
+    },
+    {
+      "code": "ERN",
+      "name": "Eritrean Nakfa",
+      "symbol": "ERN",
+      "narrow_symbol": "ERN",
+      "minor_units": 2,
+      "issuer_entity": "eritrea",
+      "issuer_name": null,
+      "places": [
+        "eritrea"
+      ]
+    },
+    {
+      "code": "ETB",
+      "name": "Ethiopian Birr",
+      "symbol": "ETB",
+      "narrow_symbol": "ETB",
+      "minor_units": 2,
+      "issuer_entity": "ethiopia",
+      "issuer_name": null,
+      "places": [
+        "ethiopia"
+      ]
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€",
+      "narrow_symbol": "€",
+      "minor_units": 2,
+      "issuer_entity": null,
+      "issuer_name": "European Central Bank and the euro area national central banks",
+      "places": [
+        "european-union",
+        "germany",
+        "france",
+        "italy",
+        "spain",
+        "netherlands",
+        "belgium",
+        "greece",
+        "portugal",
+        "austria",
+        "bulgaria",
+        "slovakia",
+        "finland",
+        "ireland",
+        "croatia",
+        "lithuania",
+        "slovenia",
+        "kosovo",
+        "latvia",
+        "estonia",
+        "cyprus",
+        "luxembourg",
+        "montenegro",
+        "malta",
+        "andorra",
+        "san-marino",
+        "saint-martin",
+        "monaco",
+        "saint-barthelemy",
+        "saint-pierre-and-miquelon",
+        "holy-see",
+        "akrotiri",
+        "dhekelia"
+      ]
+    },
+    {
+      "code": "FJD",
+      "name": "Fijian Dollar",
+      "symbol": "FJD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "fiji",
+      "issuer_name": null,
+      "places": [
+        "fiji"
+      ]
+    },
+    {
+      "code": "FKP",
+      "name": "Falkland Islands Pound",
+      "symbol": "FKP",
+      "narrow_symbol": "£",
+      "minor_units": 2,
+      "issuer_entity": "falkland-islands",
+      "issuer_name": null,
+      "places": [
+        "falkland-islands"
+      ]
+    },
+    {
+      "code": "GBP",
+      "name": "British Pound",
+      "symbol": "£",
+      "narrow_symbol": "£",
+      "minor_units": 2,
+      "issuer_entity": "united-kingdom",
+      "issuer_name": null,
+      "places": [
+        "united-kingdom",
+        "jersey",
+        "isle-of-man",
+        "guernsey"
+      ]
+    },
+    {
+      "code": "GEL",
+      "name": "Georgian Lari",
+      "symbol": "GEL",
+      "narrow_symbol": "₾",
+      "minor_units": 2,
+      "issuer_entity": "georgia",
+      "issuer_name": null,
+      "places": [
+        "georgia"
+      ]
+    },
+    {
+      "code": "GHS",
+      "name": "Ghanaian Cedi",
+      "symbol": "GHS",
+      "narrow_symbol": "GH₵",
+      "minor_units": 2,
+      "issuer_entity": "ghana",
+      "issuer_name": null,
+      "places": [
+        "ghana"
+      ]
+    },
+    {
+      "code": "GIP",
+      "name": "Gibraltar Pound",
+      "symbol": "GIP",
+      "narrow_symbol": "£",
+      "minor_units": 2,
+      "issuer_entity": "gibraltar",
+      "issuer_name": null,
+      "places": [
+        "gibraltar"
+      ]
+    },
+    {
+      "code": "GMD",
+      "name": "Gambian Dalasi",
+      "symbol": "GMD",
+      "narrow_symbol": "GMD",
+      "minor_units": 2,
+      "issuer_entity": "the-gambia",
+      "issuer_name": null,
+      "places": [
+        "the-gambia"
+      ]
+    },
+    {
+      "code": "GNF",
+      "name": "Guinean Franc",
+      "symbol": "GNF",
+      "narrow_symbol": "FG",
+      "minor_units": 0,
+      "issuer_entity": "guinea",
+      "issuer_name": null,
+      "places": [
+        "guinea"
+      ]
+    },
+    {
+      "code": "GTQ",
+      "name": "Guatemalan Quetzal",
+      "symbol": "GTQ",
+      "narrow_symbol": "Q",
+      "minor_units": 2,
+      "issuer_entity": "guatemala",
+      "issuer_name": null,
+      "places": [
+        "guatemala"
+      ]
+    },
+    {
+      "code": "GYD",
+      "name": "Guyanaese Dollar",
+      "symbol": "GYD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "guyana",
+      "issuer_name": null,
+      "places": [
+        "guyana"
+      ]
+    },
+    {
+      "code": "HKD",
+      "name": "Hong Kong Dollar",
+      "symbol": "HK$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "hong-kong",
+      "issuer_name": null,
+      "places": [
+        "hong-kong"
+      ]
+    },
+    {
+      "code": "HNL",
+      "name": "Honduran Lempira",
+      "symbol": "HNL",
+      "narrow_symbol": "L",
+      "minor_units": 2,
+      "issuer_entity": "honduras",
+      "issuer_name": null,
+      "places": [
+        "honduras"
+      ]
+    },
+    {
+      "code": "HTG",
+      "name": "Haitian Gourde",
+      "symbol": "HTG",
+      "narrow_symbol": "HTG",
+      "minor_units": 2,
+      "issuer_entity": "haiti",
+      "issuer_name": null,
+      "places": [
+        "haiti"
+      ]
+    },
+    {
+      "code": "HUF",
+      "name": "Hungarian Forint",
+      "symbol": "HUF",
+      "narrow_symbol": "Ft",
+      "minor_units": 0,
+      "issuer_entity": "hungary",
+      "issuer_name": null,
+      "places": [
+        "hungary"
+      ]
+    },
+    {
+      "code": "IDR",
+      "name": "Indonesian Rupiah",
+      "symbol": "IDR",
+      "narrow_symbol": "Rp",
+      "minor_units": 0,
+      "issuer_entity": "indonesia",
+      "issuer_name": null,
+      "places": [
+        "indonesia"
+      ]
+    },
+    {
+      "code": "ILS",
+      "name": "Israeli New Shekel",
+      "symbol": "₪",
+      "narrow_symbol": "₪",
+      "minor_units": 2,
+      "issuer_entity": "israel",
+      "issuer_name": null,
+      "places": [
+        "israel",
+        "west-bank",
+        "gaza-strip"
+      ]
+    },
+    {
+      "code": "INR",
+      "name": "Indian Rupee",
+      "symbol": "₹",
+      "narrow_symbol": "₹",
+      "minor_units": 2,
+      "issuer_entity": "india",
+      "issuer_name": null,
+      "places": [
+        "india"
+      ]
+    },
+    {
+      "code": "IQD",
+      "name": "Iraqi Dinar",
+      "symbol": "IQD",
+      "narrow_symbol": "IQD",
+      "minor_units": 0,
+      "issuer_entity": "iraq",
+      "issuer_name": null,
+      "places": [
+        "iraq"
+      ]
+    },
+    {
+      "code": "IRR",
+      "name": "Iranian Rial",
+      "symbol": "IRR",
+      "narrow_symbol": "IRR",
+      "minor_units": 0,
+      "issuer_entity": "iran",
+      "issuer_name": null,
+      "places": [
+        "iran"
+      ]
+    },
+    {
+      "code": "ISK",
+      "name": "Icelandic Króna",
+      "symbol": "ISK",
+      "narrow_symbol": "kr",
+      "minor_units": 0,
+      "issuer_entity": "iceland",
+      "issuer_name": null,
+      "places": [
+        "iceland"
+      ]
+    },
+    {
+      "code": "JMD",
+      "name": "Jamaican Dollar",
+      "symbol": "JMD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "jamaica",
+      "issuer_name": null,
+      "places": [
+        "jamaica"
+      ]
+    },
+    {
+      "code": "JOD",
+      "name": "Jordanian Dinar",
+      "symbol": "JOD",
+      "narrow_symbol": "JOD",
+      "minor_units": 3,
+      "issuer_entity": "jordan",
+      "issuer_name": null,
+      "places": [
+        "jordan"
+      ]
+    },
+    {
+      "code": "JPY",
+      "name": "Japanese Yen",
+      "symbol": "¥",
+      "narrow_symbol": "¥",
+      "minor_units": 0,
+      "issuer_entity": "japan",
+      "issuer_name": null,
+      "places": [
+        "japan"
+      ]
+    },
+    {
+      "code": "KES",
+      "name": "Kenyan Shilling",
+      "symbol": "KES",
+      "narrow_symbol": "KES",
+      "minor_units": 2,
+      "issuer_entity": "kenya",
+      "issuer_name": null,
+      "places": [
+        "kenya"
+      ]
+    },
+    {
+      "code": "KGS",
+      "name": "Kyrgyz Som",
+      "symbol": "KGS",
+      "narrow_symbol": "⃀",
+      "minor_units": 2,
+      "issuer_entity": "kyrgyzstan",
+      "issuer_name": null,
+      "places": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "code": "KHR",
+      "name": "Cambodian Riel",
+      "symbol": "KHR",
+      "narrow_symbol": "៛",
+      "minor_units": 2,
+      "issuer_entity": "cambodia",
+      "issuer_name": null,
+      "places": [
+        "cambodia"
+      ]
+    },
+    {
+      "code": "KMF",
+      "name": "Comorian Franc",
+      "symbol": "KMF",
+      "narrow_symbol": "CF",
+      "minor_units": 0,
+      "issuer_entity": "comoros",
+      "issuer_name": null,
+      "places": [
+        "comoros"
+      ]
+    },
+    {
+      "code": "KPW",
+      "name": "North Korean Won",
+      "symbol": "KPW",
+      "narrow_symbol": "₩",
+      "minor_units": 0,
+      "issuer_entity": "north-korea",
+      "issuer_name": null,
+      "places": [
+        "north-korea"
+      ]
+    },
+    {
+      "code": "KRW",
+      "name": "South Korean Won",
+      "symbol": "₩",
+      "narrow_symbol": "₩",
+      "minor_units": 0,
+      "issuer_entity": "south-korea",
+      "issuer_name": null,
+      "places": [
+        "south-korea"
+      ]
+    },
+    {
+      "code": "KWD",
+      "name": "Kuwaiti Dinar",
+      "symbol": "KWD",
+      "narrow_symbol": "KWD",
+      "minor_units": 3,
+      "issuer_entity": "kuwait",
+      "issuer_name": null,
+      "places": [
+        "kuwait"
+      ]
+    },
+    {
+      "code": "KYD",
+      "name": "Cayman Islands Dollar",
+      "symbol": "KYD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "cayman-islands",
+      "issuer_name": null,
+      "places": [
+        "cayman-islands"
+      ]
+    },
+    {
+      "code": "KZT",
+      "name": "Kazakhstani Tenge",
+      "symbol": "KZT",
+      "narrow_symbol": "₸",
+      "minor_units": 2,
+      "issuer_entity": "kazakhstan",
+      "issuer_name": null,
+      "places": [
+        "kazakhstan"
+      ]
+    },
+    {
+      "code": "LAK",
+      "name": "Laotian Kip",
+      "symbol": "LAK",
+      "narrow_symbol": "₭",
+      "minor_units": 0,
+      "issuer_entity": "laos",
+      "issuer_name": null,
+      "places": [
+        "laos"
+      ]
+    },
+    {
+      "code": "LBP",
+      "name": "Lebanese Pound",
+      "symbol": "LBP",
+      "narrow_symbol": "L£",
+      "minor_units": 0,
+      "issuer_entity": "lebanon",
+      "issuer_name": null,
+      "places": [
+        "lebanon"
+      ]
+    },
+    {
+      "code": "LKR",
+      "name": "Sri Lankan Rupee",
+      "symbol": "LKR",
+      "narrow_symbol": "Rs",
+      "minor_units": 2,
+      "issuer_entity": "sri-lanka",
+      "issuer_name": null,
+      "places": [
+        "sri-lanka"
+      ]
+    },
+    {
+      "code": "LRD",
+      "name": "Liberian Dollar",
+      "symbol": "LRD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "liberia",
+      "issuer_name": null,
+      "places": [
+        "liberia"
+      ]
+    },
+    {
+      "code": "LSL",
+      "name": "Lesotho Loti",
+      "symbol": "LSL",
+      "narrow_symbol": "LSL",
+      "minor_units": 2,
+      "issuer_entity": "lesotho",
+      "issuer_name": null,
+      "places": [
+        "lesotho"
+      ]
+    },
+    {
+      "code": "LYD",
+      "name": "Libyan Dinar",
+      "symbol": "LYD",
+      "narrow_symbol": "LYD",
+      "minor_units": 3,
+      "issuer_entity": "libya",
+      "issuer_name": null,
+      "places": [
+        "libya"
+      ]
+    },
+    {
+      "code": "MAD",
+      "name": "Moroccan Dirham",
+      "symbol": "MAD",
+      "narrow_symbol": "MAD",
+      "minor_units": 2,
+      "issuer_entity": "morocco",
+      "issuer_name": null,
+      "places": [
+        "morocco",
+        "western-sahara"
+      ]
+    },
+    {
+      "code": "MDL",
+      "name": "Moldovan Leu",
+      "symbol": "MDL",
+      "narrow_symbol": "MDL",
+      "minor_units": 2,
+      "issuer_entity": "moldova",
+      "issuer_name": null,
+      "places": [
+        "moldova"
+      ]
+    },
+    {
+      "code": "MGA",
+      "name": "Malagasy Ariary",
+      "symbol": "MGA",
+      "narrow_symbol": "Ar",
+      "minor_units": 0,
+      "issuer_entity": "madagascar",
+      "issuer_name": null,
+      "places": [
+        "madagascar"
+      ]
+    },
+    {
+      "code": "MKD",
+      "name": "Macedonian Denar",
+      "symbol": "MKD",
+      "narrow_symbol": "MKD",
+      "minor_units": 2,
+      "issuer_entity": "north-macedonia",
+      "issuer_name": null,
+      "places": [
+        "north-macedonia"
+      ]
+    },
+    {
+      "code": "MMK",
+      "name": "Myanmar Kyat",
+      "symbol": "MMK",
+      "narrow_symbol": "K",
+      "minor_units": 0,
+      "issuer_entity": "burma",
+      "issuer_name": null,
+      "places": [
+        "burma"
+      ]
+    },
+    {
+      "code": "MNT",
+      "name": "Mongolian Tugrik",
+      "symbol": "MNT",
+      "narrow_symbol": "₮",
+      "minor_units": 2,
+      "issuer_entity": "mongolia",
+      "issuer_name": null,
+      "places": [
+        "mongolia"
+      ]
+    },
+    {
+      "code": "MOP",
+      "name": "Macanese Pataca",
+      "symbol": "MOP",
+      "narrow_symbol": "MOP",
+      "minor_units": 2,
+      "issuer_entity": "macau",
+      "issuer_name": null,
+      "places": [
+        "macau"
+      ]
+    },
+    {
+      "code": "MRU",
+      "name": "Mauritanian Ouguiya",
+      "symbol": "MRU",
+      "narrow_symbol": "MRU",
+      "minor_units": 2,
+      "issuer_entity": "mauritania",
+      "issuer_name": null,
+      "places": [
+        "mauritania"
+      ]
+    },
+    {
+      "code": "MUR",
+      "name": "Mauritian Rupee",
+      "symbol": "MUR",
+      "narrow_symbol": "Rs",
+      "minor_units": 2,
+      "issuer_entity": "mauritius",
+      "issuer_name": null,
+      "places": [
+        "mauritius"
+      ]
+    },
+    {
+      "code": "MVR",
+      "name": "Maldivian Rufiyaa",
+      "symbol": "MVR",
+      "narrow_symbol": "MVR",
+      "minor_units": 2,
+      "issuer_entity": "maldives",
+      "issuer_name": null,
+      "places": [
+        "maldives"
+      ]
+    },
+    {
+      "code": "MWK",
+      "name": "Malawian Kwacha",
+      "symbol": "MWK",
+      "narrow_symbol": "MWK",
+      "minor_units": 2,
+      "issuer_entity": "malawi",
+      "issuer_name": null,
+      "places": [
+        "malawi"
+      ]
+    },
+    {
+      "code": "MXN",
+      "name": "Mexican Peso",
+      "symbol": "MX$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "mexico",
+      "issuer_name": null,
+      "places": [
+        "mexico"
+      ]
+    },
+    {
+      "code": "MYR",
+      "name": "Malaysian Ringgit",
+      "symbol": "MYR",
+      "narrow_symbol": "RM",
+      "minor_units": 2,
+      "issuer_entity": "malaysia",
+      "issuer_name": null,
+      "places": [
+        "malaysia"
+      ]
+    },
+    {
+      "code": "MZN",
+      "name": "Mozambican Metical",
+      "symbol": "MZN",
+      "narrow_symbol": "MZN",
+      "minor_units": 2,
+      "issuer_entity": "mozambique",
+      "issuer_name": null,
+      "places": [
+        "mozambique"
+      ]
+    },
+    {
+      "code": "NAD",
+      "name": "Namibian Dollar",
+      "symbol": "NAD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "namibia",
+      "issuer_name": null,
+      "places": [
+        "namibia"
+      ]
+    },
+    {
+      "code": "NGN",
+      "name": "Nigerian Naira",
+      "symbol": "NGN",
+      "narrow_symbol": "₦",
+      "minor_units": 2,
+      "issuer_entity": "nigeria",
+      "issuer_name": null,
+      "places": [
+        "nigeria"
+      ]
+    },
+    {
+      "code": "NIO",
+      "name": "Nicaraguan Córdoba",
+      "symbol": "NIO",
+      "narrow_symbol": "C$",
+      "minor_units": 2,
+      "issuer_entity": "nicaragua",
+      "issuer_name": null,
+      "places": [
+        "nicaragua"
+      ]
+    },
+    {
+      "code": "NOK",
+      "name": "Norwegian Krone",
+      "symbol": "NOK",
+      "narrow_symbol": "kr",
+      "minor_units": 2,
+      "issuer_entity": "norway",
+      "issuer_name": null,
+      "places": [
+        "norway",
+        "svalbard"
+      ]
+    },
+    {
+      "code": "NPR",
+      "name": "Nepalese Rupee",
+      "symbol": "NPR",
+      "narrow_symbol": "Rs",
+      "minor_units": 2,
+      "issuer_entity": "nepal",
+      "issuer_name": null,
+      "places": [
+        "nepal"
+      ]
+    },
+    {
+      "code": "NZD",
+      "name": "New Zealand Dollar",
+      "symbol": "NZ$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "new-zealand",
+      "issuer_name": null,
+      "places": [
+        "new-zealand",
+        "cook-islands",
+        "tokelau",
+        "niue",
+        "pitcairn-islands"
+      ]
+    },
+    {
+      "code": "OMR",
+      "name": "Omani Rial",
+      "symbol": "OMR",
+      "narrow_symbol": "OMR",
+      "minor_units": 3,
+      "issuer_entity": "oman",
+      "issuer_name": null,
+      "places": [
+        "oman"
+      ]
+    },
+    {
+      "code": "PAB",
+      "name": "Panamanian Balboa",
+      "symbol": "PAB",
+      "narrow_symbol": "PAB",
+      "minor_units": 2,
+      "issuer_entity": "panama",
+      "issuer_name": null,
+      "places": [
+        "panama"
+      ]
+    },
+    {
+      "code": "PEN",
+      "name": "Peruvian Sol",
+      "symbol": "PEN",
+      "narrow_symbol": "PEN",
+      "minor_units": 2,
+      "issuer_entity": "peru",
+      "issuer_name": null,
+      "places": [
+        "peru"
+      ]
+    },
+    {
+      "code": "PGK",
+      "name": "Papua New Guinean Kina",
+      "symbol": "PGK",
+      "narrow_symbol": "PGK",
+      "minor_units": 2,
+      "issuer_entity": "papua-new-guinea",
+      "issuer_name": null,
+      "places": [
+        "papua-new-guinea"
+      ]
+    },
+    {
+      "code": "PHP",
+      "name": "Philippine Peso",
+      "symbol": "₱",
+      "narrow_symbol": "₱",
+      "minor_units": 2,
+      "issuer_entity": "philippines",
+      "issuer_name": null,
+      "places": [
+        "philippines"
+      ]
+    },
+    {
+      "code": "PKR",
+      "name": "Pakistani Rupee",
+      "symbol": "PKR",
+      "narrow_symbol": "Rs",
+      "minor_units": 0,
+      "issuer_entity": "pakistan",
+      "issuer_name": null,
+      "places": [
+        "pakistan"
+      ]
+    },
+    {
+      "code": "PLN",
+      "name": "Polish Zloty",
+      "symbol": "PLN",
+      "narrow_symbol": "zł",
+      "minor_units": 2,
+      "issuer_entity": "poland",
+      "issuer_name": null,
+      "places": [
+        "poland"
+      ]
+    },
+    {
+      "code": "PYG",
+      "name": "Paraguayan Guarani",
+      "symbol": "PYG",
+      "narrow_symbol": "₲",
+      "minor_units": 0,
+      "issuer_entity": "paraguay",
+      "issuer_name": null,
+      "places": [
+        "paraguay"
+      ]
+    },
+    {
+      "code": "QAR",
+      "name": "Qatari Riyal",
+      "symbol": "QAR",
+      "narrow_symbol": "QAR",
+      "minor_units": 2,
+      "issuer_entity": "qatar",
+      "issuer_name": null,
+      "places": [
+        "qatar"
+      ]
+    },
+    {
+      "code": "RON",
+      "name": "Romanian Leu",
+      "symbol": "RON",
+      "narrow_symbol": "lei",
+      "minor_units": 2,
+      "issuer_entity": "romania",
+      "issuer_name": null,
+      "places": [
+        "romania"
+      ]
+    },
+    {
+      "code": "RSD",
+      "name": "Serbian Dinar",
+      "symbol": "RSD",
+      "narrow_symbol": "RSD",
+      "minor_units": 2,
+      "issuer_entity": "serbia",
+      "issuer_name": null,
+      "places": [
+        "serbia"
+      ]
+    },
+    {
+      "code": "RUB",
+      "name": "Russian Ruble",
+      "symbol": "RUB",
+      "narrow_symbol": "₽",
+      "minor_units": 2,
+      "issuer_entity": "russia",
+      "issuer_name": null,
+      "places": [
+        "russia"
+      ]
+    },
+    {
+      "code": "RWF",
+      "name": "Rwandan Franc",
+      "symbol": "RWF",
+      "narrow_symbol": "RF",
+      "minor_units": 0,
+      "issuer_entity": "rwanda",
+      "issuer_name": null,
+      "places": [
+        "rwanda"
+      ]
+    },
+    {
+      "code": "SAR",
+      "name": "Saudi Riyal",
+      "symbol": "SAR",
+      "narrow_symbol": "SAR",
+      "minor_units": 2,
+      "issuer_entity": "saudi-arabia",
+      "issuer_name": null,
+      "places": [
+        "saudi-arabia"
+      ]
+    },
+    {
+      "code": "SBD",
+      "name": "Solomon Islands Dollar",
+      "symbol": "SBD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "solomon-islands",
+      "issuer_name": null,
+      "places": [
+        "solomon-islands"
+      ]
+    },
+    {
+      "code": "SCR",
+      "name": "Seychellois Rupee",
+      "symbol": "SCR",
+      "narrow_symbol": "SCR",
+      "minor_units": 2,
+      "issuer_entity": "seychelles",
+      "issuer_name": null,
+      "places": [
+        "seychelles"
+      ]
+    },
+    {
+      "code": "SDG",
+      "name": "Sudanese Pound",
+      "symbol": "SDG",
+      "narrow_symbol": "SDG",
+      "minor_units": 2,
+      "issuer_entity": "sudan",
+      "issuer_name": null,
+      "places": [
+        "sudan"
+      ]
+    },
+    {
+      "code": "SEK",
+      "name": "Swedish Krona",
+      "symbol": "SEK",
+      "narrow_symbol": "kr",
+      "minor_units": 2,
+      "issuer_entity": "sweden",
+      "issuer_name": null,
+      "places": [
+        "sweden"
+      ]
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore Dollar",
+      "symbol": "SGD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "singapore",
+      "issuer_name": null,
+      "places": [
+        "singapore"
+      ]
+    },
+    {
+      "code": "SHP",
+      "name": "St. Helena Pound",
+      "symbol": "SHP",
+      "narrow_symbol": "£",
+      "minor_units": 2,
+      "issuer_entity": "saint-helena-ascension-and-tristan-da-cunha",
+      "issuer_name": null,
+      "places": [
+        "saint-helena-ascension-and-tristan-da-cunha"
+      ]
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leonean Leone",
+      "symbol": "SLE",
+      "narrow_symbol": "SLE",
+      "minor_units": 2,
+      "issuer_entity": "sierra-leone",
+      "issuer_name": null,
+      "places": [
+        "sierra-leone"
+      ]
+    },
+    {
+      "code": "SOS",
+      "name": "Somali Shilling",
+      "symbol": "SOS",
+      "narrow_symbol": "SOS",
+      "minor_units": 0,
+      "issuer_entity": "somalia",
+      "issuer_name": null,
+      "places": [
+        "somalia"
+      ]
+    },
+    {
+      "code": "SRD",
+      "name": "Surinamese Dollar",
+      "symbol": "SRD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "suriname",
+      "issuer_name": null,
+      "places": [
+        "suriname"
+      ]
+    },
+    {
+      "code": "SSP",
+      "name": "South Sudanese Pound",
+      "symbol": "SSP",
+      "narrow_symbol": "£",
+      "minor_units": 2,
+      "issuer_entity": "south-sudan",
+      "issuer_name": null,
+      "places": [
+        "south-sudan"
+      ]
+    },
+    {
+      "code": "STN",
+      "name": "São Tomé & Príncipe Dobra",
+      "symbol": "STN",
+      "narrow_symbol": "Db",
+      "minor_units": 2,
+      "issuer_entity": "sao-tome-and-principe",
+      "issuer_name": null,
+      "places": [
+        "sao-tome-and-principe"
+      ]
+    },
+    {
+      "code": "SYP",
+      "name": "Syrian Pound",
+      "symbol": "SYP",
+      "narrow_symbol": "£",
+      "minor_units": 0,
+      "issuer_entity": "syria",
+      "issuer_name": null,
+      "places": [
+        "syria"
+      ]
+    },
+    {
+      "code": "SZL",
+      "name": "Swazi Lilangeni",
+      "symbol": "SZL",
+      "narrow_symbol": "SZL",
+      "minor_units": 2,
+      "issuer_entity": "eswatini",
+      "issuer_name": null,
+      "places": [
+        "eswatini"
+      ]
+    },
+    {
+      "code": "THB",
+      "name": "Thai Baht",
+      "symbol": "THB",
+      "narrow_symbol": "฿",
+      "minor_units": 2,
+      "issuer_entity": "thailand",
+      "issuer_name": null,
+      "places": [
+        "thailand"
+      ]
+    },
+    {
+      "code": "TJS",
+      "name": "Tajikistani Somoni",
+      "symbol": "TJS",
+      "narrow_symbol": "TJS",
+      "minor_units": 2,
+      "issuer_entity": "tajikistan",
+      "issuer_name": null,
+      "places": [
+        "tajikistan"
+      ]
+    },
+    {
+      "code": "TMT",
+      "name": "Turkmenistani Manat",
+      "symbol": "TMT",
+      "narrow_symbol": "TMT",
+      "minor_units": 2,
+      "issuer_entity": "turkmenistan",
+      "issuer_name": null,
+      "places": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "code": "TND",
+      "name": "Tunisian Dinar",
+      "symbol": "TND",
+      "narrow_symbol": "TND",
+      "minor_units": 3,
+      "issuer_entity": "tunisia",
+      "issuer_name": null,
+      "places": [
+        "tunisia"
+      ]
+    },
+    {
+      "code": "TOP",
+      "name": "Tongan Paʻanga",
+      "symbol": "TOP",
+      "narrow_symbol": "T$",
+      "minor_units": 2,
+      "issuer_entity": "tonga",
+      "issuer_name": null,
+      "places": [
+        "tonga"
+      ]
+    },
+    {
+      "code": "TRY",
+      "name": "Turkish Lira",
+      "symbol": "TRY",
+      "narrow_symbol": "₺",
+      "minor_units": 2,
+      "issuer_entity": "turkey",
+      "issuer_name": null,
+      "places": [
+        "turkey"
+      ]
+    },
+    {
+      "code": "TTD",
+      "name": "Trinidad & Tobago Dollar",
+      "symbol": "TTD",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "trinidad-and-tobago",
+      "issuer_name": null,
+      "places": [
+        "trinidad-and-tobago"
+      ]
+    },
+    {
+      "code": "TWD",
+      "name": "New Taiwan Dollar",
+      "symbol": "NT$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "taiwan",
+      "issuer_name": null,
+      "places": [
+        "taiwan"
+      ]
+    },
+    {
+      "code": "TZS",
+      "name": "Tanzanian Shilling",
+      "symbol": "TZS",
+      "narrow_symbol": "TZS",
+      "minor_units": 2,
+      "issuer_entity": "tanzania",
+      "issuer_name": null,
+      "places": [
+        "tanzania"
+      ]
+    },
+    {
+      "code": "UAH",
+      "name": "Ukrainian Hryvnia",
+      "symbol": "UAH",
+      "narrow_symbol": "₴",
+      "minor_units": 2,
+      "issuer_entity": "ukraine",
+      "issuer_name": null,
+      "places": [
+        "ukraine"
+      ]
+    },
+    {
+      "code": "UGX",
+      "name": "Ugandan Shilling",
+      "symbol": "UGX",
+      "narrow_symbol": "UGX",
+      "minor_units": 0,
+      "issuer_entity": "uganda",
+      "issuer_name": null,
+      "places": [
+        "uganda"
+      ]
+    },
+    {
+      "code": "USD",
+      "name": "US Dollar",
+      "symbol": "$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "united-states",
+      "issuer_name": null,
+      "places": [
+        "united-states",
+        "ecuador",
+        "el-salvador",
+        "puerto-rico",
+        "timor-leste",
+        "guam",
+        "virgin-islands",
+        "micronesia",
+        "marshall-islands",
+        "turks-and-caicos-islands",
+        "northern-mariana-islands",
+        "american-samoa",
+        "british-virgin-islands",
+        "palau",
+        "british-indian-ocean-territory"
+      ]
+    },
+    {
+      "code": "UYU",
+      "name": "Uruguayan Peso",
+      "symbol": "UYU",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": "uruguay",
+      "issuer_name": null,
+      "places": [
+        "uruguay"
+      ]
+    },
+    {
+      "code": "UZS",
+      "name": "Uzbekistani Som",
+      "symbol": "UZS",
+      "narrow_symbol": "UZS",
+      "minor_units": 2,
+      "issuer_entity": "uzbekistan",
+      "issuer_name": null,
+      "places": [
+        "uzbekistan"
+      ]
+    },
+    {
+      "code": "VES",
+      "name": "Venezuelan Bolívar",
+      "symbol": "VES",
+      "narrow_symbol": "VES",
+      "minor_units": 2,
+      "issuer_entity": "venezuela",
+      "issuer_name": null,
+      "places": [
+        "venezuela"
+      ]
+    },
+    {
+      "code": "VND",
+      "name": "Vietnamese Dong",
+      "symbol": "₫",
+      "narrow_symbol": "₫",
+      "minor_units": 0,
+      "issuer_entity": "vietnam",
+      "issuer_name": null,
+      "places": [
+        "vietnam"
+      ]
+    },
+    {
+      "code": "VUV",
+      "name": "Vanuatu Vatu",
+      "symbol": "VUV",
+      "narrow_symbol": "VUV",
+      "minor_units": 0,
+      "issuer_entity": "vanuatu",
+      "issuer_name": null,
+      "places": [
+        "vanuatu"
+      ]
+    },
+    {
+      "code": "WST",
+      "name": "Samoan Tala",
+      "symbol": "WST",
+      "narrow_symbol": "WST",
+      "minor_units": 2,
+      "issuer_entity": "samoa",
+      "issuer_name": null,
+      "places": [
+        "samoa"
+      ]
+    },
+    {
+      "code": "XAF",
+      "name": "Central African CFA Franc",
+      "symbol": "FCFA",
+      "narrow_symbol": "FCFA",
+      "minor_units": 0,
+      "issuer_entity": null,
+      "issuer_name": "Bank of Central African States (BEAC)",
+      "places": [
+        "cameroon",
+        "chad",
+        "republic-of-the-congo",
+        "central-african-republic",
+        "gabon",
+        "equatorial-guinea"
+      ]
+    },
+    {
+      "code": "XCD",
+      "name": "East Caribbean Dollar",
+      "symbol": "EC$",
+      "narrow_symbol": "$",
+      "minor_units": 2,
+      "issuer_entity": null,
+      "issuer_name": "Eastern Caribbean Central Bank",
+      "places": [
+        "saint-lucia",
+        "grenada",
+        "antigua-and-barbuda",
+        "saint-vincent-and-the-grenadines",
+        "dominica",
+        "saint-kitts-and-nevis",
+        "anguilla",
+        "montserrat"
+      ]
+    },
+    {
+      "code": "XCG",
+      "name": "Caribbean guilder",
+      "symbol": "Cg.",
+      "narrow_symbol": "Cg.",
+      "minor_units": 2,
+      "issuer_entity": "curacao",
+      "issuer_name": "Central Bank of Curaçao and Sint Maarten",
+      "places": [
+        "curacao",
+        "sint-maarten"
+      ]
+    },
+    {
+      "code": "XOF",
+      "name": "West African CFA Franc",
+      "symbol": "F CFA",
+      "narrow_symbol": "F CFA",
+      "minor_units": 0,
+      "issuer_entity": null,
+      "issuer_name": "Central Bank of West African States (BCEAO)",
+      "places": [
+        "cote-divoire",
+        "niger",
+        "burkina-faso",
+        "mali",
+        "senegal",
+        "benin",
+        "togo",
+        "guinea-bissau"
+      ]
+    },
+    {
+      "code": "XPF",
+      "name": "CFP Franc",
+      "symbol": "CFPF",
+      "narrow_symbol": "CFPF",
+      "minor_units": 0,
+      "issuer_entity": null,
+      "issuer_name": "Institut d’émission d’outre-mer (IEOM)",
+      "places": [
+        "new-caledonia",
+        "french-polynesia",
+        "wallis-and-futuna"
+      ]
+    },
+    {
+      "code": "YER",
+      "name": "Yemeni Rial",
+      "symbol": "YER",
+      "narrow_symbol": "YER",
+      "minor_units": 0,
+      "issuer_entity": "yemen",
+      "issuer_name": null,
+      "places": [
+        "yemen"
+      ]
+    },
+    {
+      "code": "ZAR",
+      "name": "South African Rand",
+      "symbol": "ZAR",
+      "narrow_symbol": "R",
+      "minor_units": 2,
+      "issuer_entity": "south-africa",
+      "issuer_name": null,
+      "places": [
+        "south-africa"
+      ]
+    },
+    {
+      "code": "ZMW",
+      "name": "Zambian Kwacha",
+      "symbol": "ZMW",
+      "narrow_symbol": "ZK",
+      "minor_units": 2,
+      "issuer_entity": "zambia",
+      "issuer_name": null,
+      "places": [
+        "zambia"
+      ]
+    },
+    {
+      "code": "ZWG",
+      "name": "Zimbabwean Gold",
+      "symbol": "ZWG",
+      "narrow_symbol": "ZWG",
+      "minor_units": 2,
+      "issuer_entity": "zimbabwe",
+      "issuer_name": null,
+      "places": [
+        "zimbabwe"
+      ]
+    }
+  ]
+}

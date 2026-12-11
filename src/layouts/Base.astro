@@ -107,6 +107,7 @@ const ogImage = new URL(image.path, Astro.site).href;
           <a href={navHref('/rank/')} aria-current={nav === 'rank' ? 'page' : undefined}>{T ? T.nav.rank : 'Rankings'}</a>
           <a class="optional" href="/compare/" aria-current={nav === 'compare' ? 'page' : undefined}>{T ? T.nav.compare : 'Compare'}</a>
           <a class="optional" href="/holidays/" aria-current={nav === 'holidays' ? 'page' : undefined}>{T ? T.nav.holidays : 'Holidays'}</a>
+          <a class="optional" href="/finance/" aria-current={nav === 'finance' ? 'page' : undefined}>{T ? T.nav.finance : 'Finance'}</a>
           <a class="optional-sm" href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>{T ? T.nav.api : 'API'}</a>
           <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>{T ? T.nav.about : 'About'}</a>
         </nav>
@@ -238,6 +239,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/rank/">Rankings</a></li>
               <li><a href="/compare/">Compare</a></li>
               <li><a href="/groups/">Alliances and groups</a></li>
+              <li><a href="/finance/">Currencies and crypto</a></li>
               <li><a href="/fields/">All fields</a></li>
               <li><a href="/teach/">Free lessons for teachers</a></li>
               <li><a href="/teach/quiz/">Geography quiz prep</a></li>
