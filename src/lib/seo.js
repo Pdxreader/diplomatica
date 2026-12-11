@@ -83,6 +83,23 @@ const LICENSE_URL = {
   'cc0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
   'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/',
 };
+// An image Diplomatica made itself (share cards, finance cards and maps) as a schema.org
+// ImageObject with the full licence metadata Google's image report expects: creator,
+// creditText, copyrightNotice, license and acquireLicensePage.
+export function ownImageObject({ path, width, height, alt }) {
+  return {
+    '@type': 'ImageObject',
+    contentUrl: `${SITE}${path}`,
+    ...(width ? { width } : {}), ...(height ? { height } : {}),
+    caption: alt,
+    creator: { '@type': 'Organization', name: 'Diplomatica', url: `${SITE}/` },
+    creditText: 'Diplomatica',
+    copyrightNotice: 'Diplomatica',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    acquireLicensePage: `${SITE}/sources/#images`,
+  };
+}
+
 export const licenseUrl = (id) => LICENSE_URL[id] ?? getLicenses().get(id)?.url ?? undefined;
 
 // A schema.org Dataset for Google Dataset Search and AI indexers.

@@ -12,7 +12,7 @@ import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName, place, li
 import { langPath } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
 import { SITE, flagEmoji, nameIn, getSources, getLicenses, getMedia } from '../../../lib/data.js';
-import { breadcrumbs, fitDescription, dataset } from '../../../lib/seo.js';
+import { breadcrumbs, fitDescription, dataset, ownImageObject } from '../../../lib/seo.js';
 
 const { lang = 'en', code } = Astro.props;
 const F = fin(lang), T = F.cur, LS = F.list;
@@ -57,7 +57,7 @@ const image = financeCard(`currency-${c.slug}`, T.imageAlt(Name, c.code, flag ? 
 const jsonld = [
   { '@type': 'WebPage', '@id': `${SITE}${L(`/currencies/${c.slug}/`)}#page`, url: `${SITE}${L(`/currencies/${c.slug}/`)}`, name: title, description, dateModified: c.date || undefined,
     about: { '@type': 'Thing', name: Name, alternateName: c.code }, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` },
-    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+    ...(image ? { primaryImageOfPage: ownImageObject({ path: image.path, width: 1200, height: 630, alt: image.alt }) } : {}) },
   ...(c.series ? [dataset({
     path: L(`/currencies/${c.slug}/`), name: isUsd ? T.datasetNameUsd : T.datasetName(Name, c.code),
     description: isUsd ? T.datasetDescUsd(freq, src?.publisher ?? '') : T.datasetDesc(name, freq, src?.publisher ?? ''),
