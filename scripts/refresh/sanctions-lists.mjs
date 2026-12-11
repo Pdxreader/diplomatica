@@ -39,12 +39,17 @@ const ALIASES = {
   'tanzania united republic of': 'tanzania', 'venezuela bolivarian republic of': 'venezuela', 'bolivia plurinational state of': 'bolivia', 'curacao': 'curacao', 'sint maarten': 'sint-maarten',
   'saint kitts and nevis': 'saint-kitts-and-nevis', 'st kitts and nevis': 'saint-kitts-and-nevis', 'saint vincent and the grenadines': 'saint-vincent-and-the-grenadines', 'st vincent and the grenadines': 'saint-vincent-and-the-grenadines',
   'saint lucia': 'saint-lucia', 'st lucia': 'saint-lucia', 'virgin islands british': 'british-virgin-islands', 'british virgin islands': 'british-virgin-islands', 'kosovo': 'kosovo', 'palestinian territories': null, 'palestine': null,
+  'congo democratic republic': 'democratic-republic-of-the-congo', 'congo republic': 'republic-of-the-congo', 'north macedonia the republic of': 'north-macedonia',
+  'man isle of': 'isle-of-man', 'isle of man': 'isle-of-man', 'northern gaza': 'gaza-strip', 'north gaza': 'gaza-strip', 'northern mali': 'mali',
+  // Areas shared, disputed or wider than one place: not counted for any.
+  'occupied palestinian territories': null, 'palestinian': null, 'kafia kingi': null, 'kashmir': null, 'jammu and kashmir': null, 'commonwealth of independent states': null,
   'crimea': 'ukraine', 'region crimea': 'ukraine', 'kyrgyz republic': 'kyrgyzstan', 'slovak republic': 'slovakia', 'holy see': 'holy-see', 'vatican city': 'holy-see',
 };
 const BY_NAME = new Map();
 for (const e of entities) for (const n of [e.name, e.name_official, e.name_local].filter(Boolean)) if (!BY_NAME.has(norm(n))) BY_NAME.set(norm(n), e.id);
 export function countryId(name) {
-  const k = norm(name);
+  // OFAC writes some areas as "Region: Crimea"; match the area name.
+  const k = norm(name).replace(/^region /, '');
   if (!k || k === '0') return undefined;
   if (k in ALIASES) return ALIASES[k];
   return BY_NAME.get(k) ?? BY_NAME.get(k.replace(/^the /, '')) ?? undefined;
