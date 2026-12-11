@@ -234,5 +234,15 @@
     "start": "2022-09-08",
     "checked": "2026-12-03",
     "evidence": "https://www.gov.uk/government/people/harriet-cross"
+  },
+  {
+    "entity_id": "israel",
+    "role": "hog",
+    "replaces": "Q43723",
+    "name": "Gadi Eisenkot",
+    "office": "Prime Minister of Israel",
+    "start": "2026-12-10",
+    "checked": "2026-12-11",
+    "evidence": "https://www.timesofisrael.com/liveblog_entry/eisenkot-officially-sworn-in-as-israels-15th-prime-minister-as-members-of-38th-government-take-oaths-of-office/"
   }
 ]
