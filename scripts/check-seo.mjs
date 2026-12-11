@@ -109,9 +109,16 @@ for (const f of html) {
     walkLd(ld, rel);
     const nodes = ld['@graph'] ?? [ld];
     // Google validates every Dataset it finds, nested ones included.
-    const datasets = [];
-    const collect = (n) => { if (Array.isArray(n)) n.forEach(collect); else if (n && typeof n === 'object') { if (n['@type'] === 'Dataset') datasets.push(n); Object.values(n).forEach(collect); } };
+    const datasets = [], images = [];
+    const collect = (n) => { if (Array.isArray(n)) n.forEach(collect); else if (n && typeof n === 'object') { if (n['@type'] === 'Dataset') datasets.push(n); if (n['@type'] === 'ImageObject') images.push(n); Object.values(n).forEach(collect); } };
     collect(nodes);
+    // Image metadata (Search Console, Dec 2026): an image with licence info needs all of these.
+    for (const im of images) {
+      if (!im.license && !im.creditText && !im.acquireLicensePage) continue;
+      const missing = ['license', 'creditText', 'copyrightNotice', 'acquireLicensePage'].filter((k) => !im[k]);
+      if (!im.creator?.name || !im.creator?.['@type']) missing.push('creator');
+      if (missing.length) err(rel, `ImageObject ${im.contentUrl ?? im['@id']} is missing ${missing.join(', ')}`);
+    }
     // Search Console flags each of these (Dec 2026: description, license, creator, spatialCoverage).
     for (const d of datasets) {
       if (!d.name || !d.description || d.description.length < 50) err(rel, `Dataset "${d.name}" needs a description of 50+ characters`);
