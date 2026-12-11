@@ -1,0 +1,71 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "germany",
+  "field_key": "transportation.airports_large",
+  "value": 22,
+  "value_num": 22,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "germany",
+  "field_key": "transportation.airports_scheduled",
+  "value": 39,
+  "value_num": 39,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "germany",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Berlin Brandenburg Airport (BER, Berlin)",
+    "Frankfurt Main Airport (FRA, Frankfurt am Main)",
+    "Munich Airport (MUC, Munich)",
+    "Cologne Bonn Airport (CGN, Köln (Cologne))",
+    "Frankfurt-Hahn Airport (HHN, Frankfurt am Main (Lautzenhausen))",
+    "Hannover Airport (HAJ, Hannover)",
+    "Hamburg Helmut Schmidt Airport (HAM, Hamburg)",
+    "Leipzig/Halle Airport (LEJ, Schkeuditz)",
+    "Stuttgart Airport (STR, Stuttgart)",
+    "Düsseldorf Airport (DUS, Düsseldorf)",
+    "Karlsruhe Baden-Baden Airport (FKB, Rheinmünster)",
+    "Dresden Airport (DRS, Dresden)",
+    "Nuremberg Airport (NUE, Nuremberg)",
+    "Bremen Airport (BRE, Bremen)",
+    "Memmingen Allgau Airport (FMM, Memmingen)",
+    "Erfurt-Weimar Airport (ERF, Erfurt)",
+    "Kassel Airport (KSF, Calden)",
+    "Weeze (Niederrhein) Airport (NRN, Weeze)",
+    "Bodensee Airport Friedrichshafen (FDH, Friedrichshafen)",
+    "Paderborn Lippstadt Airport (PAD, Büren)",
+    "Münster Osnabrück Airport (FMO, Greven)",
+    "Dortmund Airport (DTM, Dortmund)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

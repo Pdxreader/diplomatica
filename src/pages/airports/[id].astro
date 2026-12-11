@@ -1,0 +1,8 @@
+---
+import Country from '../../components/airports/Country.astro';
+import { airportPlaces } from '../../lib/airports.js';
+export function getStaticPaths() {
+  return airportPlaces().map((p) => ({ params: { id: p.entity.id } }));
+}
+---
+<Country lang="en" id={Astro.params.id} />

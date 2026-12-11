@@ -1,0 +1,56 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "taiwan",
+  "field_key": "transportation.airports_large",
+  "value": 7,
+  "value_num": 7,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "taiwan",
+  "field_key": "transportation.airports_scheduled",
+  "value": 14,
+  "value_num": 14,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "taiwan",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Taiwan Taoyuan International Airport (TPE, Taoyuan)",
+    "Taichung International Airport / Ching Chuang Kang Air Base (RMQ, Taichung (Qingshui))",
+    "Kaohsiung International Airport (KHH, Kaohsiung (Xiaogang))",
+    "Tainan International Airport / Tainan Air Base (TNN, Tainan (Rende))",
+    "Penghu Magong Airport (MZG, Huxi)",
+    "Hualien Chiashan Airport (HUN, Hualien City)",
+    "Taipei Songshan International Airport (TSA, Taipei (Songshan))"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

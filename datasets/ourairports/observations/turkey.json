@@ -1,0 +1,64 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "turkey",
+  "field_key": "transportation.airports_large",
+  "value": 16,
+  "value_num": 16,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "turkey",
+  "field_key": "transportation.airports_scheduled",
+  "value": 51,
+  "value_num": 51,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "turkey",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "İstanbul Airport (IST, Istanbul)",
+    "Şanlıurfa GAP Airport (GNY, Şanlıurfa)",
+    "Esenboğa International Airport (ESB, Ankara)",
+    "Istanbul Sabiha Gökçen International Airport (SAW, Pendik, Istanbul)",
+    "Çukurova International Airport (COV, Tarsus)",
+    "Antalya International Airport (AYT, Antalya)",
+    "Konya Airport (KYA, Konya)",
+    "Adnan Menderes International Airport (ADB, Gaziemir)",
+    "Milas Bodrum International Airport (BJV, Bodrum)",
+    "Balıkesir Koca Seyit Airport (EDO, Edremit)",
+    "Dalaman International Airport (DLM, Dalaman)",
+    "Gaziantep Oğuzeli International Airport (GZT, Gaziantep)",
+    "Nevşehir Kapadokya Airport (NAV, Nevşehir)",
+    "Kayseri Erkilet International Airport (ASR, Kayseri)",
+    "Hasan Polatkan Airport (AOE, Eskişehir)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

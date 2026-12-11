@@ -61,6 +61,14 @@
     "note": "Used for photos whose Commons page marks them public domain. The reason (age, government work, release by the author) is on each file page."
   },
   {
+    "id": "public-domain-dedication",
+    "name": "Public domain (dedicated by the publisher)",
+    "url": "https://ourairports.com/data/",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Public domain.",
+    "note": "The publisher releases the data to the public domain with no conditions (OurAirports: \"All data is released to the Public Domain\")."
+  },
+  {
     "id": "cc-by-2.0",
     "name": "Creative Commons Attribution 2.0",
     "url": "https://creativecommons.org/licenses/by/2.0/",

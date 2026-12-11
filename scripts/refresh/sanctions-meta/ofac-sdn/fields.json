@@ -1,0 +1,15 @@
+[
+  {
+    "key": "sanctions.us_sdn_entries",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "US SDN list entries with an address here",
+    "description": "People, companies, vessels and groups on the US Treasury's Specially Designated Nationals (SDN) list with at least one address in this place. An address here does not mean the entry is from this place or that sanctions target it.",
+    "unit": "entries",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral"
+  }
+]

@@ -9,6 +9,7 @@ export default {
     skip: 'Ir para o conteúdo',
     language: 'Idioma',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: 'Aeroportos',
     exchangeRate: 'Taxa de câmbio',
     themeDark: 'Mudar para o modo escuro', themeLight: 'Mudar para o modo claro',
     tagline: 'Dados de países confiáveis e citáveis.',
@@ -130,9 +131,10 @@ export default {
     'central-asia': 'Ásia Central', 'middle-east': 'Oriente Médio', 'north-america': 'América do Norte', 'east-n-southeast-asia': 'Leste e Sudeste Asiático', world: 'Mundo',
   },
   kinds: { sovereign: 'País', dependency: 'Dependência', disputed: 'Território em disputa', ocean: 'Oceano', world: 'Mundo', other: 'Outro' },
-  categories: { geography: 'Geografia', people: 'População e sociedade', environment: 'Meio ambiente', government: 'Governo', economy: 'Economia', energy: 'Energia', communications: 'Comunicações', governance: 'Governança', travel: 'Viagens', derived: 'Indicadores' },
+  categories: { transportation: 'Transportes', geography: 'Geografia', people: 'População e sociedade', environment: 'Meio ambiente', government: 'Governo', economy: 'Economia', energy: 'Energia', communications: 'Comunicações', governance: 'Governança', travel: 'Viagens', derived: 'Indicadores' },
   keyFacts: { Population: 'População', Capital: 'Capital', Area: 'Área', GDP: 'PIB', 'GDP (PPP)': 'PIB (PPC)', 'GDP per person': 'PIB per capita', 'GDP per person (PPP)': 'PIB per capita (PPC)', 'Real GDP growth': 'Crescimento real do PIB', Inflation: 'Inflação', Unemployment: 'Desemprego', 'Life expectancy': 'Expectativa de vida', 'Median age': 'Idade mediana', Currency: 'Moeda', 'Population density': 'Densidade demográfica' },
   fields: {
+    'transportation.airports_scheduled': 'Aeroportos com voos regulares', 'transportation.airports_large': 'Aeroportos grandes',
     'people.population': 'População', 'people.median_age': 'Idade mediana', 'people.population_growth': 'Taxa de crescimento populacional', 'people.urbanization': 'Urbanização',
     'people.maternal_mortality': 'Razão de mortalidade materna', 'people.life_expectancy': 'Expectativa de vida ao nascer', 'people.health_expenditure': 'Gastos com saúde', 'people.education_expenditure': 'Gastos com educação',
     'economy.gdp_ppp': 'PIB (paridade de poder de compra)', 'economy.gdp_growth_real': 'Taxa de crescimento real do PIB', 'economy.gdp_per_capita_ppp': 'PIB per capita (PPC)', 'economy.gdp_nominal': 'PIB (câmbio oficial)',
@@ -153,6 +155,7 @@ export default {
     'people.obesity_rate': 'Taxa de obesidade adulta', 'energy.consumption_per_capita': 'Consumo de energia per capita', 'derived.population_density': 'Densidade demográfica',
   },
   units: {
+    airports: (v) => `${v} aeroportos`,
     quarter: (q, y) => `${q}º tri. ${y}`,
     perMonth: (v) => `${v} por mês`, perMonthPpp: (v) => `${v} por mês (PPC)`,
     level: (n) => `Nível ${n}`,

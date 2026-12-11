@@ -1,0 +1,52 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "syria",
+  "field_key": "sanctions.uk_regimes",
+  "url": "https://www.gov.uk/government/collections/uk-sanctions-regimes-under-the-sanctions-act",
+  "value": {
+   "list": [
+    "<a href=\"https://www.gov.uk/government/publications/syria-sanctions-guidance\">Syria sanctions</a>",
+    "<a href=\"https://www.gov.uk/government/publications/syria-cultural-property-sanctions-guidance\">Syria cultural property sanctions</a>"
+   ]
+  },
+  "unit": null
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "syria",
+  "field_key": "sanctions.us_programs",
+  "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information",
+  "value": {
+   "list": [
+    "<a href=\"https://ofac.treasury.gov/sanctions-programs-and-country-information/paarss\">Promoting Accountability for Assad and Regional Stabilization Sanctions (PAARSS)</a> (Targets former President Assad, his associates and others who destabilise Syria or the region)"
+   ]
+  },
+  "unit": null
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "syria",
+  "field_key": "sanctions.country_programs",
+  "value": 3,
+  "value_num": 3,
+  "unit": "programs",
+  "url": "https://diplomatica.io/sanctions/",
+  "note": "Country sanctions programs of the United States, the United Kingdom and the UN Security Council named for this place. Most target named people, companies and groups rather than the whole country."
+ }
+]

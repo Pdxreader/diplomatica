@@ -1,0 +1,68 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "kazakhstan",
+  "field_key": "transportation.airports_large",
+  "value": 19,
+  "value_num": 19,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "kazakhstan",
+  "field_key": "transportation.airports_scheduled",
+  "value": 24,
+  "value_num": 24,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "kazakhstan",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Almaty International Airport (ALA, Almaty)",
+    "Sary-Arka Airport (KGF, Karaganda)",
+    "Nursultan Nazarbayev International Airport (NQZ, Astana)",
+    "Hazrat Sultan International Airport (HSA, Turkıstan)",
+    "Aktobe International Airport (AKX, Aktobe)",
+    "Baikonur Krayniy International Airport (BXY, Baikonur)",
+    "Semei International Airport (PLX, Semey)",
+    "Aktau International Airport (SCO, Aktau)",
+    "Atyrau International Airport (GUW, Atyrau)",
+    "Taraz International Airport (DMB, Taraz)",
+    "Kokshetau International Airport (KOV, Kokshetau)",
+    "Kostanay International Airport (KSN, Kostanay)",
+    "Petropavl International Airport (PPK, Petropavl)",
+    "Oskemen International Airport (UKK, Ust-Kamenogorsk (Oskemen))",
+    "Shymkent International Airport (CIT, Shymkent)",
+    "Manshuk Mametova International Airport (URA, Uralsk)",
+    "Korkyt Ata International Airport (KZO, Kyzylorda)",
+    "Zhezkazgan National Airport (DZN, Zhezkazgan)",
+    "Pavlodar International Airport (PWQ, Pavlodar)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

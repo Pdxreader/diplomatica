@@ -1,0 +1,57 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "chile",
+  "field_key": "transportation.airports_large",
+  "value": 8,
+  "value_num": 8,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "chile",
+  "field_key": "transportation.airports_scheduled",
+  "value": 20,
+  "value_num": 20,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "chile",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Comodoro Arturo Merino Benítez International Airport (SCL, Santiago)",
+    "Diego Aracena International Airport (IQQ, Iquique)",
+    "Mataveri International Airport (IPC, Isla De Pascua)",
+    "Andrés Sabella Gálvez International Airport (ANF, Antofagasta)",
+    "President Carlos Ibáñez International Airport (PUQ, Punta Arenas)",
+    "El Tepual International Airport (PMC, Puerto Montt)",
+    "Carriel Sur International Airport (CCP, Concepcion)",
+    "La Araucanía International Airport (ZCO, Temuco)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

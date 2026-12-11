@@ -1,5 +1,5 @@
 name: Refresh data
-# Fetches fresh open data (World Bank WDI, UN WPP, UNHCR, Ember, Wikidata leaders and groups) into datasets/,
+# Fetches fresh open data (World Bank WDI, UN WPP, UNHCR, Ember, OurAirports, OFAC and UK sanctions list counts, Wikidata leaders and groups) into datasets/,
 # runs the tests, and commits the result. GitHub's runners can reach the
 # source APIs; the build itself never calls them.
 #
@@ -51,6 +51,10 @@ jobs:
         continue-on-error: true
       - run: npm run refresh:wgi
         continue-on-error: true
+      - run: npm run refresh:airports
+        continue-on-error: true
+      - run: npm run refresh:sanctions
+        continue-on-error: true
       - run: npm run build:derived
       - run: npm run refresh:leaders
         # One source being down should not block the others.
@@ -67,7 +71,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datasets data
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
-          msg="Refresh World Bank, UN population, UNHCR, Ember, time zones, holidays, travel advisories, ILO, UCDP conflict, WGI, Wikidata leaders and groups ($(date -u +%Y-%m-%d))"
+          msg="Refresh World Bank, UN population, UNHCR, Ember, time zones, holidays, travel advisories, ILO, UCDP conflict, WGI, OurAirports, OFAC and UK sanctions lists, Wikidata leaders and groups ($(date -u +%Y-%m-%d))"
           if [ "${GITHUB_REF_NAME}" = "main" ]; then
             branch="data-refresh/$(date -u +%Y-%m-%d)"
             git checkout -b "$branch"

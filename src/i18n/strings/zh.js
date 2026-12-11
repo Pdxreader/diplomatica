@@ -5,6 +5,7 @@ export default {
     skip: '跳到正文',
     language: '语言',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: '机场',
     exchangeRate: '汇率',
     themeDark: '切换到深色模式', themeLight: '切换到浅色模式',
     tagline: '可信、可引用的国家数据。',
@@ -126,9 +127,10 @@ export default {
     'central-asia': '中亚', 'middle-east': '中东', 'north-america': '北美洲', 'east-n-southeast-asia': '东亚和东南亚', world: '世界',
   },
   kinds: { sovereign: '国家', dependency: '属地', disputed: '争议领土', ocean: '海洋', world: '世界', other: '其他' },
-  categories: { geography: '地理', people: '人口与社会', environment: '环境', government: '政府', economy: '经济', energy: '能源', communications: '通信', governance: '治理', travel: '旅行', derived: '指标' },
+  categories: { transportation: '交通', geography: '地理', people: '人口与社会', environment: '环境', government: '政府', economy: '经济', energy: '能源', communications: '通信', governance: '治理', travel: '旅行', derived: '指标' },
   keyFacts: { Population: '人口', Capital: '首都', Area: '面积', GDP: 'GDP', 'GDP (PPP)': 'GDP（购买力平价）', 'GDP per person': '人均 GDP', 'GDP per person (PPP)': '人均 GDP（购买力平价）', 'Real GDP growth': '实际 GDP 增长', Inflation: '通货膨胀', Unemployment: '失业率', 'Life expectancy': '预期寿命', 'Median age': '年龄中位数', Currency: '货币', 'Population density': '人口密度' },
   fields: {
+    'transportation.airports_scheduled': '有定期航班的机场', 'transportation.airports_large': '大型机场',
     'people.population': '人口', 'people.median_age': '年龄中位数', 'people.population_growth': '人口增长率', 'people.urbanization': '城市化率',
     'people.maternal_mortality': '孕产妇死亡率', 'people.life_expectancy': '出生时预期寿命', 'people.health_expenditure': '卫生支出', 'people.education_expenditure': '教育支出',
     'economy.gdp_ppp': 'GDP（购买力平价）', 'economy.gdp_growth_real': '实际 GDP 增长率', 'economy.gdp_per_capita_ppp': '人均 GDP（购买力平价）', 'economy.gdp_nominal': 'GDP（官方汇率）',
@@ -149,6 +151,7 @@ export default {
     'people.obesity_rate': '成人肥胖率', 'energy.consumption_per_capita': '人均能源消费', 'derived.population_density': '人口密度',
   },
   units: {
+    airports: (v) => `${v}个机场`,
     quarter: (q, y) => `${y} 年第 ${q} 季度`,
     perMonth: (v) => `每月 ${v}`, perMonthPpp: (v) => `每月 ${v}（购买力平价）`,
     level: (n) => `${n} 级`,

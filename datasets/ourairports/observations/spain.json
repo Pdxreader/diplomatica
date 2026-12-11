@@ -1,0 +1,70 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "spain",
+  "field_key": "transportation.airports_large",
+  "value": 21,
+  "value_num": 21,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "spain",
+  "field_key": "transportation.airports_scheduled",
+  "value": 46,
+  "value_num": 46,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "spain",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Adolfo Suárez Madrid–Barajas Airport (MAD, Madrid)",
+    "Zaragoza Airport (ZAZ, Zaragoza)",
+    "Fuerteventura Airport (FUE, El Matorral)",
+    "Seville Airport (SVQ, Seville)",
+    "Josep Tarradellas Barcelona-El Prat Airport (BCN, Barcelona)",
+    "Palma de Mallorca Airport (PMI, Palma de Mallorca)",
+    "Málaga-Costa del Sol Airport (AGP, Málaga)",
+    "Santiago-Rosalía de Castro Airport (SCQ, Santiago de Compostela)",
+    "Tenerife Sur Airport (TFS, Tenerife)",
+    "Tenerife Norte-Ciudad de La Laguna Airport (TFN, Tenerife)",
+    "Gran Canaria Airport (LPA, Gran Canaria Island)",
+    "Alicante-Elche Miguel Hernández Airport (ALC, Alicante)",
+    "Region of Murcia International Airport (RMU, Corvera)",
+    "Ibiza Airport (IBZ, Ibiza (Eivissa))",
+    "Valencia Airport (VLC, Valencia)",
+    "Bilbao Airport (BIO, Bilbao)",
+    "Menorca Airport (MAH, Mahón (Maó))",
+    "Reus Airport (REU, Reus)",
+    "César Manrique-Lanzarote Airport (ACE, San Bartolomé)",
+    "Girona-Costa Brava Airport (GRO, Girona)",
+    "Asturias Airport (OVD, Ranón)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

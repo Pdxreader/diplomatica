@@ -5,6 +5,7 @@ export default {
     skip: 'انتقل إلى المحتوى',
     language: 'اللغة',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: 'المطارات',
     exchangeRate: 'سعر الصرف',
     themeDark: 'التبديل إلى الوضع الداكن', themeLight: 'التبديل إلى الوضع الفاتح',
     tagline: 'بيانات عن الدول موثوقة وقابلة للاستشهاد.',
@@ -126,9 +127,10 @@ export default {
     'central-asia': 'آسيا الوسطى', 'middle-east': 'الشرق الأوسط', 'north-america': 'أمريكا الشمالية', 'east-n-southeast-asia': 'شرق وجنوب شرق آسيا', world: 'العالم',
   },
   kinds: { sovereign: 'دولة', dependency: 'إقليم تابع', disputed: 'إقليم متنازع عليه', ocean: 'محيط', world: 'العالم', other: 'أخرى' },
-  categories: { geography: 'الجغرافيا', people: 'السكان والمجتمع', environment: 'البيئة', government: 'الحكم', economy: 'الاقتصاد', energy: 'الطاقة', communications: 'الاتصالات', governance: 'الحوكمة', travel: 'السفر', derived: 'مؤشرات' },
+  categories: { transportation: 'النقل', geography: 'الجغرافيا', people: 'السكان والمجتمع', environment: 'البيئة', government: 'الحكم', economy: 'الاقتصاد', energy: 'الطاقة', communications: 'الاتصالات', governance: 'الحوكمة', travel: 'السفر', derived: 'مؤشرات' },
   keyFacts: { Population: 'السكان', Capital: 'العاصمة', Area: 'المساحة', GDP: 'الناتج المحلي الإجمالي', 'GDP (PPP)': 'الناتج المحلي (تعادل القوة الشرائية)', 'GDP per person': 'نصيب الفرد من الناتج المحلي', 'GDP per person (PPP)': 'نصيب الفرد (تعادل القوة الشرائية)', 'Real GDP growth': 'النمو الحقيقي', Inflation: 'التضخم', Unemployment: 'البطالة', 'Life expectancy': 'متوسط العمر المتوقع', 'Median age': 'العمر الوسيط', Currency: 'العملة', 'Population density': 'الكثافة السكانية' },
   fields: {
+    'transportation.airports_scheduled': 'مطارات ذات رحلات منتظمة', 'transportation.airports_large': 'مطارات كبيرة',
     'people.population': 'السكان', 'people.median_age': 'العمر الوسيط', 'people.population_growth': 'معدل النمو السكاني', 'people.urbanization': 'التحضر',
     'people.maternal_mortality': 'معدل وفيات الأمهات', 'people.life_expectancy': 'متوسط العمر المتوقع عند الولادة', 'people.health_expenditure': 'الإنفاق على الصحة', 'people.education_expenditure': 'الإنفاق على التعليم',
     'economy.gdp_ppp': 'الناتج المحلي الإجمالي (تعادل القوة الشرائية)', 'economy.gdp_growth_real': 'معدل النمو الحقيقي للناتج المحلي', 'economy.gdp_per_capita_ppp': 'نصيب الفرد من الناتج المحلي (تعادل القوة الشرائية)', 'economy.gdp_nominal': 'الناتج المحلي الإجمالي (سعر الصرف الرسمي)',
@@ -149,6 +151,7 @@ export default {
     'people.obesity_rate': 'معدل السمنة لدى البالغين', 'energy.consumption_per_capita': 'استهلاك الطاقة للفرد', 'derived.population_density': 'الكثافة السكانية',
   },
   units: {
+    airports: (v) => `${v} مطارًا`,
     quarter: (q, y) => `الربع ${q} من ${y}`,
     perMonth: (v) => `${v} شهريًا`, perMonthPpp: (v) => `${v} شهريًا (تعادل القوة الشرائية)`,
     level: (n) => `المستوى ${n}`,

@@ -1,0 +1,59 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "finland",
+  "field_key": "transportation.airports_large",
+  "value": 10,
+  "value_num": 10,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "finland",
+  "field_key": "transportation.airports_scheduled",
+  "value": 20,
+  "value_num": 20,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "finland",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Helsinki Vantaa Airport (HEL, Helsinki (Vantaa))",
+    "Rovaniemi Airport (RVN, Rovaniemi)",
+    "Kuopio Airport (KUO, Kuopio / Siilinjärvi)",
+    "Tampere-Pirkkala Airport (TMP, Tampere / Pirkkala)",
+    "Vaasa Airport (VAA, Vaasa)",
+    "Oulu Airport (OUL, Oulu / Oulunsalo)",
+    "Kittilä International Airport (KTT, Kittilä)",
+    "Lappeenranta Airport (LPP, Lappeenranta)",
+    "Turku Airport (TKU, Turku)",
+    "Ivalo Airport (IVL, Ivalo)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

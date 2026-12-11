@@ -1,0 +1,72 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "france",
+  "field_key": "transportation.airports_large",
+  "value": 24,
+  "value_num": 24,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "france",
+  "field_key": "transportation.airports_scheduled",
+  "value": 63,
+  "value_num": 63,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "france",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Charles de Gaulle International Airport (CDG, Paris (Roissy-en-France, Val-d'Oise))",
+    "Lyon Saint-Exupéry Airport (LYS, Colombier-Saugnieu, Rhône)",
+    "EuroAirport Basel–Mulhouse–Freiburg (BSL, Bâle / Mulhouse)",
+    "Paris-Orly Airport (ORY, Paris (Orly, Val-de-Marne))",
+    "Maryse Condé International Airport (PTP, Pointe-à-Pitre)",
+    "Marseille Provence Airport (MRS, Marignane, Bouches-du-Rhône)",
+    "Toulouse-Blagnac Airport (TLS, Toulouse/Blagnac)",
+    "Roland Garros Airport (RUN, Sainte-Marie)",
+    "Cayenne – Félix Eboué Airport (CAY, Matoury)",
+    "Bordeaux–Mérignac Airport (BOD, Bordeaux)",
+    "Brest Bretagne airport (BES, Brest)",
+    "Clermont-Ferrand Auvergne airport (CFE, Clermont-Ferrand)",
+    "Martinique Aimé Césaire International Airport (FDF, Fort-de-France)",
+    "Nice-Côte d'Azur Airport (NCE, Nice, Alpes-Maritimes)",
+    "Nantes Atlantique Airport (NTE, Nantes)",
+    "Lille Airport (LIL, Lesquin)",
+    "Montpellier-Méditerranée Airport (MPL, Montpellier/Méditerranée)",
+    "Bastia-Poretta International airport (BIA, Bastia)",
+    "Figari Sud-Corse Airport (FSC, Figari)",
+    "Beauvais-Tillé airport (BVA, Beauvais)",
+    "Strasbourg Airport (SXB, Strasbourg)",
+    "Saint-Pierre Pierrefonds Airport (ZSE, Saint-Pierre)",
+    "Dzaoudzi Pamandzi International Airport (DZA, Dzaoudzi)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

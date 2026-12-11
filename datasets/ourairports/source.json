@@ -1,0 +1,12 @@
+{
+  "id": "ourairports",
+  "publisher": "OurAirports",
+  "dataset": "OurAirports open data (airports.csv)",
+  "url": "https://ourairports.com/data/",
+  "license_id": "public-domain-dedication",
+  "cadence": "OurAirports publishes daily; checked monthly by the Refresh data workflow",
+  "priority": 40,
+  "last_checked": "2026-12-11",
+  "short_name": "OurAirports",
+  "refresh": "npm run refresh:airports"
+}

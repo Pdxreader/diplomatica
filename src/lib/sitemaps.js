@@ -4,6 +4,8 @@ import { holidayYears } from './holidays.js';
 import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
 import { getCurrencies, getCoins, pairPaths } from './finance.js';
+import { airportPlaces } from './airports.js';
+import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
 
@@ -14,6 +16,8 @@ const translated = (lang) => () => [
   ...[...translatedRankKeys(lang)].map((k) => [`/${lang}/rank/${k}/`, 0.7]),
   // World Finance in the language.
   ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
+  // Airports in the language.
+  ...SITEMAPS.airports().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
 ];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
@@ -25,11 +29,13 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6],
-    ['/compare/', 0.5], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
+    ['/compare/', 0.5], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],
   countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, imagesOf(e.id)]),
+  // Sanctions programs named for each country (security section).
+  sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7]),
   // Each country's Security and conflict page (military, conflict, risk).
   security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
@@ -52,6 +58,8 @@ export const SITEMAPS = {
     ...pairPaths().map((p) => [`/currencies/convert/${p}/`, 0.6]),
     ...getCoins().map((c) => [`/crypto/${c.slug}/`, 0.7]),
   ],
+  // Airports by country (OurAirports): the hub and one page per place.
+  airports: () => [['/airports/', 0.8], ...airportPlaces().map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

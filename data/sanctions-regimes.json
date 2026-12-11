@@ -1,0 +1,765 @@
+{
+ "about": "Sanctions programs of the United States (OFAC), the United Kingdom (FCDO/OFSI) and the UN Security Council, and the countries or territories each country program is named for. Thematic programs (terrorism, cyber, human rights and so on) have no targets. Compiled by hand from the official lists; re-check each time the lists below change.",
+ "checked": "2026-12-11",
+ "lists": {
+  "us": "https://ofac.treasury.gov/sanctions-programs-and-country-information",
+  "uk": "https://www.gov.uk/government/collections/uk-sanctions-regimes-under-the-sanctions-act",
+  "un": "https://main.un.org/securitycouncil/en/sanctions/information"
+ },
+ "regimes": [
+  {
+   "id": "us-afghanistan-related-sanctions",
+   "authority": "us",
+   "name": "Afghanistan-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/afghanistan-related-sanctions",
+   "targets": [
+    "afghanistan"
+   ]
+  },
+  {
+   "id": "us-balkans-related-sanctions",
+   "authority": "us",
+   "name": "Balkans-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/balkans-related-sanctions",
+   "targets": [
+    "albania",
+    "bosnia-and-herzegovina",
+    "kosovo",
+    "montenegro",
+    "north-macedonia",
+    "serbia"
+   ],
+   "note": "Covers the Western Balkans region: people and groups who undermine peace agreements, stability or the rule of law there."
+  },
+  {
+   "id": "us-belarus-sanctions",
+   "authority": "us",
+   "name": "Belarus Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/belarus-sanctions",
+   "targets": [
+    "belarus"
+   ]
+  },
+  {
+   "id": "us-burma",
+   "authority": "us",
+   "name": "Burma-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/burma",
+   "targets": [
+    "burma"
+   ]
+  },
+  {
+   "id": "us-central-african-republic-sanctions",
+   "authority": "us",
+   "name": "Central African Republic Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/central-african-republic-sanctions",
+   "targets": [
+    "central-african-republic"
+   ]
+  },
+  {
+   "id": "us-chinese-military-companies-sanctions",
+   "authority": "us",
+   "name": "Chinese Military Companies Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/chinese-military-companies-sanctions",
+   "targets": [
+    "china"
+   ],
+   "note": "Bars US persons from buying securities of listed Chinese military-industrial companies."
+  },
+  {
+   "id": "us-countering-americas-adversaries-through-sanctions-act-related-sanctions",
+   "authority": "us",
+   "name": "Countering America's Adversaries Through Sanctions Act (CAATSA)",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/countering-americas-adversaries-through-sanctions-act-related-sanctions",
+   "targets": [
+    "iran",
+    "north-korea",
+    "russia"
+   ]
+  },
+  {
+   "id": "us-cuba-sanctions",
+   "authority": "us",
+   "name": "Cuba Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/cuba-sanctions",
+   "targets": [
+    "cuba"
+   ]
+  },
+  {
+   "id": "us-democratic-republic-of-the-congo-related-sanctions",
+   "authority": "us",
+   "name": "Democratic Republic of the Congo-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/democratic-republic-of-the-congo-related-sanctions",
+   "targets": [
+    "democratic-republic-of-the-congo"
+   ]
+  },
+  {
+   "id": "us-hong-kong-related-sanctions",
+   "authority": "us",
+   "name": "Hong Kong-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/hong-kong-related-sanctions",
+   "targets": [
+    "hong-kong",
+    "china"
+   ]
+  },
+  {
+   "id": "us-iran-sanctions",
+   "authority": "us",
+   "name": "Iran Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions",
+   "targets": [
+    "iran"
+   ]
+  },
+  {
+   "id": "us-iraq-related-sanctions",
+   "authority": "us",
+   "name": "Iraq-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/iraq-related-sanctions",
+   "targets": [
+    "iraq"
+   ]
+  },
+  {
+   "id": "us-lebanon-related-sanctions",
+   "authority": "us",
+   "name": "Lebanon-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/lebanon-related-sanctions",
+   "targets": [
+    "lebanon"
+   ]
+  },
+  {
+   "id": "us-libya-sanctions",
+   "authority": "us",
+   "name": "Libya Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/libya-sanctions",
+   "targets": [
+    "libya"
+   ]
+  },
+  {
+   "id": "us-mali-related-sanctions",
+   "authority": "us",
+   "name": "Mali-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/mali-related-sanctions",
+   "targets": [
+    "mali"
+   ]
+  },
+  {
+   "id": "us-nicaragua-related-sanctions",
+   "authority": "us",
+   "name": "Nicaragua-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/nicaragua-related-sanctions",
+   "targets": [
+    "nicaragua"
+   ]
+  },
+  {
+   "id": "us-north-korea-sanctions",
+   "authority": "us",
+   "name": "North Korea Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/north-korea-sanctions",
+   "targets": [
+    "north-korea"
+   ]
+  },
+  {
+   "id": "us-paarss",
+   "authority": "us",
+   "name": "Promoting Accountability for Assad and Regional Stabilization Sanctions (PAARSS)",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/paarss",
+   "targets": [
+    "syria"
+   ],
+   "note": "Targets former President Assad, his associates and others who destabilise Syria or the region."
+  },
+  {
+   "id": "us-russian-harmful-foreign-activities-sanctions",
+   "authority": "us",
+   "name": "Russian Harmful Foreign Activities Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/russian-harmful-foreign-activities-sanctions",
+   "targets": [
+    "russia"
+   ]
+  },
+  {
+   "id": "us-somalia-sanctions",
+   "authority": "us",
+   "name": "Somalia Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/somalia-sanctions",
+   "targets": [
+    "somalia"
+   ]
+  },
+  {
+   "id": "us-south-sudan-related-sanctions",
+   "authority": "us",
+   "name": "South Sudan-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/south-sudan-related-sanctions",
+   "targets": [
+    "south-sudan"
+   ]
+  },
+  {
+   "id": "us-sudan-and-darfur-sanctions",
+   "authority": "us",
+   "name": "Sudan and Darfur Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/sudan-and-darfur-sanctions",
+   "targets": [
+    "sudan"
+   ]
+  },
+  {
+   "id": "us-ukraine-russia-related-sanctions",
+   "authority": "us",
+   "name": "Ukraine-/Russia-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/ukraine-russia-related-sanctions",
+   "targets": [
+    "russia",
+    "ukraine"
+   ],
+   "note": "Targets Russia over its actions in Ukraine. For Ukraine, it covers Crimea and other regions occupied by Russia, not the Ukrainian government."
+  },
+  {
+   "id": "us-venezuela-related-sanctions",
+   "authority": "us",
+   "name": "Venezuela-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/venezuela-related-sanctions",
+   "targets": [
+    "venezuela"
+   ]
+  },
+  {
+   "id": "us-yemen-related-sanctions",
+   "authority": "us",
+   "name": "Yemen-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/yemen-related-sanctions",
+   "targets": [
+    "yemen"
+   ]
+  },
+  {
+   "id": "us-counter-narcotics-trafficking-sanctions",
+   "authority": "us",
+   "name": "Counter Narcotics Trafficking Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/counter-narcotics-trafficking-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-counter-terrorism-sanctions",
+   "authority": "us",
+   "name": "Counter Terrorism Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/counter-terrorism-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-sanctions-related-to-significant-malicious-cyber-enabled-activities",
+   "authority": "us",
+   "name": "Cyber-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/sanctions-related-to-significant-malicious-cyber-enabled-activities",
+   "targets": []
+  },
+  {
+   "id": "us-foreign-interference-in-a-united-states-election-sanctions",
+   "authority": "us",
+   "name": "Foreign Interference in a United States Election Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/foreign-interference-in-a-united-states-election-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-global-magnitsky-sanctions",
+   "authority": "us",
+   "name": "Global Magnitsky Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/global-magnitsky-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-hostages-and-wrongfully-detained-us-nationals-sanctions",
+   "authority": "us",
+   "name": "Hostages and Wrongfully Detained U.S. Nationals Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/hostages-and-wrongfully-detained-us-nationals-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-international-criminal-court-related-sanctions",
+   "authority": "us",
+   "name": "International Criminal Court-Related Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/international-criminal-court-related-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-the-magnitsky-sanctions",
+   "authority": "us",
+   "name": "Magnitsky Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/the-magnitsky-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-non-proliferation-sanctions",
+   "authority": "us",
+   "name": "Non-Proliferation Sanctions",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/non-proliferation-sanctions",
+   "targets": []
+  },
+  {
+   "id": "us-rough-diamond-trade-controls",
+   "authority": "us",
+   "name": "Rough Diamond Trade Controls",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/rough-diamond-trade-controls",
+   "targets": []
+  },
+  {
+   "id": "us-transnational-criminal-organizations",
+   "authority": "us",
+   "name": "Transnational Criminal Organizations",
+   "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/transnational-criminal-organizations",
+   "targets": []
+  },
+  {
+   "id": "uk-afghanistan",
+   "authority": "uk",
+   "name": "Afghanistan sanctions",
+   "url": "https://www.gov.uk/government/publications/afghanistan-sanctions-guidance",
+   "targets": [
+    "afghanistan"
+   ]
+  },
+  {
+   "id": "uk-republic-of-belarus",
+   "authority": "uk",
+   "name": "Republic of Belarus sanctions",
+   "url": "https://www.gov.uk/government/publications/republic-of-belarus-sanctions-guidance",
+   "targets": [
+    "belarus"
+   ]
+  },
+  {
+   "id": "uk-bosnia-and-herzegovina",
+   "authority": "uk",
+   "name": "Bosnia and Herzegovina sanctions",
+   "url": "https://www.gov.uk/government/publications/bosnia-and-herzegovina-sanctions-guidance",
+   "targets": [
+    "bosnia-and-herzegovina"
+   ]
+  },
+  {
+   "id": "uk-central-african-republic",
+   "authority": "uk",
+   "name": "Central African Republic sanctions",
+   "url": "https://www.gov.uk/government/publications/central-african-republic-sanctions-guidance",
+   "targets": [
+    "central-african-republic"
+   ]
+  },
+  {
+   "id": "uk-the-democratic-republic-of-the-congo",
+   "authority": "uk",
+   "name": "Democratic Republic of the Congo sanctions",
+   "url": "https://www.gov.uk/government/publications/the-democratic-republic-of-the-congo-guidance",
+   "targets": [
+    "democratic-republic-of-the-congo"
+   ]
+  },
+  {
+   "id": "uk-democratic-peoples-republic-of-korea",
+   "authority": "uk",
+   "name": "Democratic People's Republic of Korea sanctions",
+   "url": "https://www.gov.uk/government/publications/democratic-peoples-republic-of-korea-sanctions-guidance",
+   "targets": [
+    "north-korea"
+   ]
+  },
+  {
+   "id": "uk-guinea",
+   "authority": "uk",
+   "name": "Guinea sanctions",
+   "url": "https://www.gov.uk/government/publications/guinea-sanctions-guidance",
+   "targets": [
+    "guinea"
+   ]
+  },
+  {
+   "id": "uk-guinea-bissau",
+   "authority": "uk",
+   "name": "Republic of Guinea-Bissau sanctions",
+   "url": "https://www.gov.uk/government/publications/guinea-bissau-sanctions-guidance",
+   "targets": [
+    "guinea-bissau"
+   ]
+  },
+  {
+   "id": "uk-haiti",
+   "authority": "uk",
+   "name": "Haiti sanctions",
+   "url": "https://www.gov.uk/government/publications/haiti-sanctions-guidance",
+   "targets": [
+    "haiti"
+   ]
+  },
+  {
+   "id": "uk-iran",
+   "authority": "uk",
+   "name": "Iran sanctions",
+   "url": "https://www.gov.uk/government/publications/iran-sanctions-guidance",
+   "targets": [
+    "iran"
+   ]
+  },
+  {
+   "id": "uk-iran-nuclear",
+   "authority": "uk",
+   "name": "Iran (nuclear) sanctions",
+   "url": "https://www.gov.uk/government/publications/iran-nuclear-sanctions-guidance",
+   "targets": [
+    "iran"
+   ]
+  },
+  {
+   "id": "uk-iraq",
+   "authority": "uk",
+   "name": "Iraq sanctions",
+   "url": "https://www.gov.uk/government/publications/iraq-sanctions-guidance",
+   "targets": [
+    "iraq"
+   ]
+  },
+  {
+   "id": "uk-lebanon",
+   "authority": "uk",
+   "name": "Lebanon sanctions",
+   "url": "https://www.gov.uk/government/publications/lebanon-sanctions-guidance",
+   "targets": [
+    "lebanon"
+   ]
+  },
+  {
+   "id": "uk-lebanon-assassination-of-rafiq-hariri-and-others",
+   "authority": "uk",
+   "name": "Lebanon (Assassination of Rafiq Hariri and others) sanctions",
+   "url": "https://www.gov.uk/government/publications/lebanon-assassination-of-rafiq-hariri-and-others-sanctions-guidance",
+   "targets": [
+    "lebanon"
+   ]
+  },
+  {
+   "id": "uk-libya",
+   "authority": "uk",
+   "name": "Libya sanctions",
+   "url": "https://www.gov.uk/government/publications/libya-sanctions-guidance",
+   "targets": [
+    "libya"
+   ]
+  },
+  {
+   "id": "uk-mali",
+   "authority": "uk",
+   "name": "Mali sanctions",
+   "url": "https://www.gov.uk/government/publications/mali-sanctions-guidance",
+   "targets": [
+    "mali"
+   ]
+  },
+  {
+   "id": "uk-myanmar",
+   "authority": "uk",
+   "name": "Myanmar sanctions",
+   "url": "https://www.gov.uk/government/publications/myanmar-sanctions-guidance",
+   "targets": [
+    "burma"
+   ]
+  },
+  {
+   "id": "uk-nicaragua",
+   "authority": "uk",
+   "name": "Nicaragua sanctions",
+   "url": "https://www.gov.uk/government/publications/nicaragua-sanctions-guidance",
+   "targets": [
+    "nicaragua"
+   ]
+  },
+  {
+   "id": "uk-russia",
+   "authority": "uk",
+   "name": "Russia sanctions",
+   "url": "https://www.gov.uk/government/publications/russia-sanctions-guidance",
+   "targets": [
+    "russia"
+   ]
+  },
+  {
+   "id": "uk-somalia",
+   "authority": "uk",
+   "name": "Somalia sanctions",
+   "url": "https://www.gov.uk/government/publications/somalia-sanctions-guidance",
+   "targets": [
+    "somalia"
+   ]
+  },
+  {
+   "id": "uk-south-sudan",
+   "authority": "uk",
+   "name": "South Sudan sanctions",
+   "url": "https://www.gov.uk/government/publications/south-sudan-sanctions-guidance",
+   "targets": [
+    "south-sudan"
+   ]
+  },
+  {
+   "id": "uk-sudan",
+   "authority": "uk",
+   "name": "Sudan sanctions",
+   "url": "https://www.gov.uk/government/publications/sudan-sanctions-guidance",
+   "targets": [
+    "sudan"
+   ]
+  },
+  {
+   "id": "uk-syria",
+   "authority": "uk",
+   "name": "Syria sanctions",
+   "url": "https://www.gov.uk/government/publications/syria-sanctions-guidance",
+   "targets": [
+    "syria"
+   ]
+  },
+  {
+   "id": "uk-venezuela",
+   "authority": "uk",
+   "name": "Venezuela sanctions",
+   "url": "https://www.gov.uk/government/publications/venezuela-sanctions-guidance",
+   "targets": [
+    "venezuela"
+   ]
+  },
+  {
+   "id": "uk-yemen",
+   "authority": "uk",
+   "name": "Yemen sanctions",
+   "url": "https://www.gov.uk/government/publications/yemen-sanctions-guidance",
+   "targets": [
+    "yemen"
+   ]
+  },
+  {
+   "id": "uk-zimbabwe",
+   "authority": "uk",
+   "name": "Zimbabwe sanctions",
+   "url": "https://www.gov.uk/government/publications/zimbabwe-sanctions-guidance",
+   "targets": [
+    "zimbabwe"
+   ]
+  },
+  {
+   "id": "uk-chemical-weapons",
+   "authority": "uk",
+   "name": "Chemical weapons sanctions",
+   "url": "https://www.gov.uk/government/publications/chemical-weapons-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-counter-terrorism",
+   "authority": "uk",
+   "name": "Counter-terrorism sanctions",
+   "url": "https://www.gov.uk/government/publications/counter-terrorism-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-counter-terrorism-international",
+   "authority": "uk",
+   "name": "Counter-terrorism (international) sanctions",
+   "url": "https://www.gov.uk/government/publications/counter-terrorism-international-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-cyber",
+   "authority": "uk",
+   "name": "Cyber sanctions",
+   "url": "https://www.gov.uk/government/publications/cyber-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-global-anti-corruption",
+   "authority": "uk",
+   "name": "Global anti-corruption sanctions",
+   "url": "https://www.gov.uk/government/publications/global-anti-corruption-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-global-human-rights",
+   "authority": "uk",
+   "name": "Global human rights sanctions",
+   "url": "https://www.gov.uk/government/publications/global-human-rights-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-global-irregular-migration-and-trafficking-in-persons",
+   "authority": "uk",
+   "name": "Global irregular migration and trafficking in persons sanctions",
+   "url": "https://www.gov.uk/government/publications/global-irregular-migration-and-trafficking-in-persons-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-isil-daesh-and-al-qaida",
+   "authority": "uk",
+   "name": "ISIL (Da'esh) and Al-Qaida sanctions",
+   "url": "https://www.gov.uk/government/publications/isil-daesh-and-al-qaida-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-unauthorised-drilling-activities",
+   "authority": "uk",
+   "name": "Unauthorised drilling activities sanctions",
+   "url": "https://www.gov.uk/government/publications/unauthorised-drilling-activities-sanctions-guidance",
+   "targets": []
+  },
+  {
+   "id": "uk-syria-cultural-property",
+   "authority": "uk",
+   "name": "Syria cultural property sanctions",
+   "url": "https://www.gov.uk/government/publications/syria-cultural-property-sanctions-guidance",
+   "targets": [
+    "syria"
+   ]
+  },
+  {
+   "id": "un-1518",
+   "authority": "un",
+   "name": "Iraq (resolution 1518 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1518",
+   "targets": [
+    "iraq"
+   ]
+  },
+  {
+   "id": "un-1533",
+   "authority": "un",
+   "name": "Democratic Republic of the Congo (resolution 1533 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1533",
+   "targets": [
+    "democratic-republic-of-the-congo"
+   ]
+  },
+  {
+   "id": "un-1591",
+   "authority": "un",
+   "name": "Sudan (resolution 1591 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1591",
+   "targets": [
+    "sudan"
+   ]
+  },
+  {
+   "id": "un-1636",
+   "authority": "un",
+   "name": "Lebanon: Hariri assassination (resolution 1636 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1636",
+   "targets": [
+    "lebanon"
+   ]
+  },
+  {
+   "id": "un-1718",
+   "authority": "un",
+   "name": "North Korea (resolution 1718 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1718",
+   "targets": [
+    "north-korea"
+   ]
+  },
+  {
+   "id": "un-1737",
+   "authority": "un",
+   "name": "Iran (resolution 1737 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1737",
+   "targets": [
+    "iran"
+   ]
+  },
+  {
+   "id": "un-1970",
+   "authority": "un",
+   "name": "Libya (resolution 1970 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1970",
+   "targets": [
+    "libya"
+   ]
+  },
+  {
+   "id": "un-1988",
+   "authority": "un",
+   "name": "Taliban, Afghanistan (resolution 1988 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1988",
+   "targets": [
+    "afghanistan"
+   ]
+  },
+  {
+   "id": "un-2048",
+   "authority": "un",
+   "name": "Guinea-Bissau (resolution 2048 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2048",
+   "targets": [
+    "guinea-bissau"
+   ]
+  },
+  {
+   "id": "un-2140",
+   "authority": "un",
+   "name": "Yemen (resolution 2140 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2140",
+   "targets": [
+    "yemen"
+   ]
+  },
+  {
+   "id": "un-2206",
+   "authority": "un",
+   "name": "South Sudan (resolution 2206 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2206",
+   "targets": [
+    "south-sudan"
+   ]
+  },
+  {
+   "id": "un-2653",
+   "authority": "un",
+   "name": "Haiti (resolution 2653 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2653",
+   "targets": [
+    "haiti"
+   ]
+  },
+  {
+   "id": "un-2713",
+   "authority": "un",
+   "name": "Al-Shabaab, Somalia (resolution 2713 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2713",
+   "targets": [
+    "somalia"
+   ]
+  },
+  {
+   "id": "un-2745",
+   "authority": "un",
+   "name": "Central African Republic (resolution 2745 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/2745",
+   "targets": [
+    "central-african-republic"
+   ]
+  },
+  {
+   "id": "un-1267",
+   "authority": "un",
+   "name": "ISIL (Da'esh) and Al-Qaida (resolution 1267 committee)",
+   "url": "https://main.un.org/securitycouncil/en/sanctions/1267",
+   "targets": []
+  }
+ ]
+}

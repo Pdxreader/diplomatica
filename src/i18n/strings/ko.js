@@ -14,6 +14,7 @@ export default {
     skip: '본문으로 건너뛰기',
     language: '언어',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: '공항',
     exchangeRate: '환율',
     themeDark: '다크 모드로 전환', themeLight: '라이트 모드로 전환',
     tagline: '믿고 인용할 수 있는 국가 데이터.',
@@ -135,9 +136,10 @@ export default {
     'central-asia': '중앙아시아', 'middle-east': '중동', 'north-america': '북아메리카', 'east-n-southeast-asia': '동아시아·동남아시아', world: '세계',
   },
   kinds: { sovereign: '국가', dependency: '속령', disputed: '분쟁 지역', ocean: '해양', world: '세계', other: '기타' },
-  categories: { geography: '지리', people: '인구와 사회', environment: '환경', government: '정부', economy: '경제', energy: '에너지', communications: '통신', governance: '거버넌스', travel: '여행', derived: '지표' },
+  categories: { transportation: '교통', geography: '지리', people: '인구와 사회', environment: '환경', government: '정부', economy: '경제', energy: '에너지', communications: '통신', governance: '거버넌스', travel: '여행', derived: '지표' },
   keyFacts: { Population: '인구', Capital: '수도', Area: '면적', GDP: 'GDP', 'GDP (PPP)': 'GDP(구매력 평가)', 'GDP per person': '1인당 GDP', 'GDP per person (PPP)': '1인당 GDP(구매력 평가)', 'Real GDP growth': '실질 GDP 성장률', Inflation: '물가 상승률', Unemployment: '실업률', 'Life expectancy': '기대 수명', 'Median age': '중위 연령', Currency: '통화', 'Population density': '인구 밀도' },
   fields: {
+    'transportation.airports_scheduled': '정기편 공항', 'transportation.airports_large': '대형 공항',
     'people.population': '인구', 'people.median_age': '중위 연령', 'people.population_growth': '인구 증가율', 'people.urbanization': '도시화율',
     'people.maternal_mortality': '모성 사망비', 'people.life_expectancy': '출생 시 기대 수명', 'people.health_expenditure': '보건 지출', 'people.education_expenditure': '교육 지출',
     'economy.gdp_ppp': 'GDP(구매력 평가)', 'economy.gdp_growth_real': '실질 GDP 성장률', 'economy.gdp_per_capita_ppp': '1인당 GDP(구매력 평가)', 'economy.gdp_nominal': 'GDP(공식 환율)',
@@ -158,6 +160,7 @@ export default {
     'people.obesity_rate': '성인 비만율', 'energy.consumption_per_capita': '1인당 에너지 소비량', 'derived.population_density': '인구 밀도',
   },
   units: {
+    airports: (v) => `${v}곳`,
     quarter: (q, y) => `${y}년 ${q}분기`,
     perMonth: (v) => `월 ${v}`, perMonthPpp: (v) => `월 ${v}(구매력 평가)`,
     level: (n) => `${n}단계`,

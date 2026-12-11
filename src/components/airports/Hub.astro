@@ -1,0 +1,113 @@
+---
+// Airports by country, in any language (lang prop): a world map of airports with
+// scheduled passenger flights, quick answers and a table of every place.
+// Rendered by /airports/ and /{lang}/airports/. Data: OurAirports (public domain).
+import Base from '../../layouts/Base.astro';
+import { airportPlaces, airportWorld, airportsAsOf, airportPath } from '../../lib/airports.js';
+import { airportStrings } from '../../i18n/airports.js';
+import { num, period, list } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
+import { worldMap } from '../../lib/charts.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const A = airportStrings(lang);
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const nm = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+const places = airportPlaces().filter((p) => p.entity.kind !== 'world');
+const w = airportWorld();
+const asOf = airportsAsOf();
+const byTotal = [...places].sort((a, b) => b.total - a.total);
+const bySched = [...places].sort((a, b) => b.scheduled - a.scheduled);
+const rows = [...places].sort((a, b) => (lang === 'en' ? a.entity.name.localeCompare(b.entity.name) : placeName(a.entity, lang).localeCompare(placeName(b.entity, lang), lang)));
+const qa = [
+  { id: 'most', q: A.qaMostH, a: A.qaMostA(nm(byTotal[0].entity), n(byTotal[0].total), nm(byTotal[1].entity), n(byTotal[1].total)) },
+  { id: 'most-scheduled', q: A.qaSchedH, a: A.qaSchedA(nm(bySched[0].entity), n(bySched[0].scheduled), list(lang, bySched.slice(1, 5).map((p) => `${nm(p.entity)} (${n(p.scheduled)})`))) },
+  { id: 'world', q: A.qaWorldH, a: A.qaWorldA(n(w.total), n(w.large), n(w.medium), n(w.small), n(w.scheduled)) },
+];
+const title = A.hubTitle;
+const description = fitDescription([A.hubDesc(n(places.length), n(w.scheduled))]);
+const image = { path: '/media/cards/airports.jpg', width: 1200, height: 630, alt: A.imageAlt };
+const url = `${SITE}${L('/airports/')}`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    primaryImageOfPage: ownImageObject(image) },
+  dataset({
+    path: L('/airports/'), name: A.hubDatasetName, description: A.hubDatasetDesc(places.length),
+    keywords: ['airports by country', 'number of airports', 'IATA codes', 'ICAO codes', 'OurAirports'], sourceIds: ['ourairports'],
+    distribution: [['application/json', '/v1/airports.json']], spatial: { '@type': 'Place', name: 'World' }, modified: asOf,
+    variables: [{ '@type': 'PropertyValue', name: 'Airports with scheduled flights', propertyID: 'transportation.airports_scheduled' }, { '@type': 'PropertyValue', name: 'Large airports', propertyID: 'transportation.airports_large' }],
+  }),
+  breadcrumbs([[A.section, L('/airports/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+// Map classes: fixed bands so the legend reads in whole numbers.
+const BANDS = [[1, 2], [3, 9], [10, 29], [30, 99], [100, Infinity]];
+const band = (v) => (v ? BANDS.findIndex(([lo, hi]) => v >= lo && v <= hi) : -1);
+const m = worldMap();
+const byId = new Map(places.map((p) => [p.entity.id, p]));
+---
+<Base title={title} description={description} jsonld={jsonld} image={image}>
+  <nav class="breadcrumb">{A.section}</nav>
+  <h1>{lang === 'en' ? titleCase(A.hubH1) : A.hubH1}</h1>
+  <p class="lede">{A.hubLede(n(w.total), n(w.scheduled), n(w.large), n(places.length))}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <figure class="rank-map" aria-label={A.mapCaption}>
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={A.mapAria}>
+      {Object.entries(m.paths).map(([id, d]) => {
+        const p = byId.get(id);
+        const b = p ? band(p.scheduled) : -1;
+        const path = <path d={d} class={b >= 0 ? `q${b}` : 'q-none'}><title>{p ? `${placeName(p.entity, lang)}: ${n(p.scheduled)}` : A.noData}</title></path>;
+        return p ? <a href={L(airportPath(id))}>{path}</a> : path;
+      })}
+    </svg>
+    <figcaption class="rm-legend">
+      <span>{A.mapCaption}:</span>
+      {BANDS.map(([lo, hi], i) => <span><i class={`q${i}`}></i>{hi === Infinity ? `${n(lo)}+` : lo === hi ? n(lo) : `${n(lo)}–${n(hi)}`}</span>)}
+      <span><i class="q-none"></i>0</span>
+    </figcaption>
+  </figure>
+
+  <section class="section" aria-labelledby="h-all">
+    <h2 id="h-all">{A.tableH}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{A.thPlace}</th><th class="num">{A.thSched}</th><th class="num">{A.thLarge}</th><th class="num">{A.thMedium}</th><th class="num">{A.thAll}</th></tr></thead>
+        <tbody>
+          {rows.map((p) => (
+            <tr>
+              <td>{p.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(p.entity.iso2)}</span>} <a href={L(airportPath(p.entity.id))}>{placeName(p.entity, lang)}</a></td>
+              <td class="num">{n(p.scheduled)}</td>
+              <td class="num">{n(p.counts.large)}</td>
+              <td class="num">{n(p.counts.medium)}</td>
+              <td class="num">{n(p.total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="row"><a class="btn btn-sm" href={L('/rank/transportation.airports_scheduled/')}>{A.rankSched}</a> <a class="btn btn-sm" href={L('/rank/transportation.airports_large/')}>{A.rankLarge}</a> <a class="btn btn-sm" href="/v1/airports.json">JSON</a></p>
+  <p class="muted small">{A.source(period(lang, asOf))} <a href="https://ourairports.com/data/" rel="external">ourairports.com/data</a></p>
+</Base>
+
+<style>
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .rank-map a path:hover { stroke: var(--ink); stroke-width: 1.2; }
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); } .q2 { fill: var(--q2); background: var(--q2); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>
