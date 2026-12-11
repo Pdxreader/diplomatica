@@ -1,0 +1,75 @@
+---
+// Every currency in use, the places that use it and its latest central bank rate.
+// Rendered by /currencies/ and /{lang}/currencies/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import FinanceNotice from '../FinanceNotice.astro';
+import Converter from '../Converter.astro';
+import { getCurrencies, fxAsOf, sourceInfo, financeCard, currencyFlag } from '../../../lib/finance.js';
+import { fin, fmtRate, fmtPct, fmtDate, currencyName, capName, place } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE, flagEmoji } from '../../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const F = fin(lang), T = F.list, H = F.hub;
+const L = (p) => langPath(lang, p);
+const cur = getCurrencies();
+const n = cur.filter((c) => c.per_usd).length;
+const asOf = fmtDate(lang, fxAsOf());
+const title = T.title(cur.length);
+const description = fitDescription([T.description(n, asOf)]);
+const srcs = ['ecb-eurofxref', 'nbp-rates'].map(sourceInfo).filter(Boolean);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}${L('/currencies/')}#page`, url: `${SITE}${L('/currencies/')}`, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: fxAsOf().slice(0, 10) },
+  dataset({
+    path: L('/currencies/'), name: T.datasetName, description: T.datasetDesc(cur.length, n),
+    keywords: ['currencies', 'exchange rates', 'ISO 4217', 'legal tender'], sourceIds: ['ecb-eurofxref', 'nbp-rates', 'cia-factbook-final'],
+    distribution: [['application/json', '/v1/currencies.json']], spatial: 'World', modified: fxAsOf().slice(0, 10),
+  }),
+  { '@type': 'ItemList', name: T.itemList, numberOfItems: cur.length, itemListElement: cur.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${L(`/currencies/${c.slug}/`)}`, name: `${capName(lang, c)} (${c.code})` })) },
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.currencies, L('/currencies/')]]),
+];
+const image = financeCard('currencies', T.imageAlt);
+const freqLabel = (c) => (c.series?.freq === 'weekly' ? T.weekly : c.series ? T.daily : '');
+const flag = (c) => { const f = currencyFlag(c); return f ? { ...f, alt: F.flagOf(place(lang, f.entity)) } : null; };
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › {F.currencies}</nav>
+  <h1>{lang === 'en' ? titleCase(T.h1) : T.h1}</h1>
+  <p class="lede">{T.lede(cur.length, n, asOf)}</p>
+  <Converter lang={lang} />
+  <p><a href={L('/currencies/compare/')}>{T.compareLink}</a></p>
+  <label for="fx-filter" class="visually-hidden">{T.filterLabel}</label>
+  <input id="fx-filter" class="fin-filter" type="search" placeholder={T.filterPlaceholder} data-filter="fx-table" />
+  <div class="table-wrap"><table class="fin-table" id="fx-table">
+    <thead><tr><th>{H.thCurrency}</th><th>{T.thUsedIn}</th><th class="num">{H.thPerUsd}</th><th class="num">{T.thPerEur}</th><th class="num">{H.th1y}</th><th>{T.thUpdated}</th></tr></thead>
+    <tbody>
+      {cur.map((c) => (
+        <tr data-q={`${c.code} ${c.name} ${currencyName(lang, c)} ${c.places.map((p) => `${p.name} ${place(lang, p)}`).join(' ')}`.toLowerCase()}>
+          <td><a href={L(`/currencies/${c.slug}/`)}>{flag(c) && <img class="fin-flag" src={flag(c).path} alt={flag(c).alt} width="24" height="18" loading="lazy" decoding="async" />}<span class="sym">{c.code}</span>{capName(lang, c)}</a></td>
+          <td class="small">{c.places.slice(0, 3).map((p, i) => <>{i ? ', ' : ''}<span aria-hidden="true">{flagEmoji(p.iso2)}</span> {place(lang, p)}</>)}{c.places.length > 3 ? T.andMore(c.places.length - 3) : ''}</td>
+          <td class="num">{c.code === 'USD' ? '1' : fmtRate(lang, c.per_usd)}</td>
+          <td class="num">{c.code === 'EUR' ? '1' : fmtRate(lang, c.per_eur)}</td>
+          <td class={`num ${c.change?.y1 > 0 ? 'up' : c.change?.y1 < 0 ? 'down' : ''}`}>{fmtPct(lang, c.change?.y1)}</td>
+          <td class="small muted">{c.date ? `${c.date} (${freqLabel(c)})` : T.annualOnly}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach((inp) => {
+      const rows = document.querySelectorAll(`#${inp.dataset.filter} tbody tr`);
+      inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); rows.forEach((r) => { r.hidden = q && !r.dataset.q.includes(q); }); });
+    });
+  </script>
+  <p class="small muted">{T.note}</p>
+  <h2>{F.sources}</h2>
+  <ul class="fin-sources small">
+    {srcs.map((s) => <li><a href={s.url} rel="external">{s.publisher}, {s.dataset}</a>. {F.license}: <a href={s.license_url}>{s.license}</a>.{lang === 'en' ? ` ${s.cadence}.` : ''}</li>)}
+    <li>{T.placesSource}</li>
+  </ul>
+  <p class="small muted">{F.derivedNote}</p>
+  <FinanceNotice lang={lang} />
+</Base>

@@ -6,6 +6,7 @@ import { strings, translatedLangs } from '../../i18n/strings/index.js';
 import { placeName } from '../../i18n/names.js';
 import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
+import { fin } from '../../i18n/finance/index.js';
 
 export function getStaticPaths() {
   return translatedLangs().map((lang) => ({ params: { lang } }));
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 
 export function GET({ params }) {
   const { lang } = params;
-  const S = strings(lang), T = S.ui, G = S.llms;
+  const S = strings(lang), T = S.ui, G = S.llms, F = fin(lang).llms;
   const coll = new Intl.Collator(localeOf(lang).intl);
   const places = getEntities().map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
   const ranks = [...translatedRankKeys(lang)].map((k) => `- ${S.fields[k]}: ${SITE}/${lang}/rank/${k}/`).join('\n');
@@ -30,7 +31,12 @@ ${G.cite(SITE, lang)}
 - MCP: ${SITE}/mcp (${G.mcp})
 - API: ${SITE}/v1/index.json (${G.api})
 - ${G.english}: ${SITE}/llms.txt
-- ${T.nav.finance} (English): ${SITE}/finance/ (${SITE}/v1/currencies.json)
+
+## ${F.h}
+- ${F.hub}: ${SITE}/${lang}/finance/
+- ${F.currencies}: ${SITE}/${lang}/currencies/ (API: ${SITE}/v1/currencies.json)
+- ${F.currency} ${SITE}/${lang}/currencies/eur/, ${SITE}/${lang}/currencies/convert/usd-to-eur/
+- ${F.crypto} ${SITE}/${lang}/crypto/bitcoin/
 
 ## ${T.nav.rank}
 ${ranks}

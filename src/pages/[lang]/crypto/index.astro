@@ -1,0 +1,8 @@
+---
+import Crypto from '../../../components/finance/pages/Crypto.astro';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<Crypto lang={Astro.params.lang} />

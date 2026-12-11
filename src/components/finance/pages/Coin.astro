@@ -1,0 +1,101 @@
+---
+// One page per coin, in any language: our plain-language guide, key facts and
+// market data. Rendered by /crypto/{id}/ and /{lang}/crypto/{id}/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import LineChart from '../LineChart.astro';
+import FinanceNotice from '../FinanceNotice.astro';
+import { getCoins, getCoin, getCoinCatalog, peggedCurrency, financeCard } from '../../../lib/finance.js';
+import { fin, fmtUsd, fmtPct, fmtCount, fmtDate, fmtDateTime, coinText, currencyName } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en', id } = Astro.props;
+const F = fin(lang), T = F.coin;
+const L = (p) => langPath(lang, p);
+const c = getCoin(id);
+const t = (k) => coinText(lang, c, k);
+const about = t('about'), createdBy = t('created_by');
+const d = c.details ?? {};
+const cat = getCoinCatalog();
+const related = getCoins().filter((x) => x.kind === c.kind && x.id !== c.id).slice(0, 6);
+const peg = peggedCurrency(c);
+const year = c.pts.filter(([dt]) => dt >= new Date(Date.parse(c.pts.at(-1)?.[0] ?? '2026-01-01') - 365 * 864e5).toISOString().slice(0, 10));
+const first = about.split(/(?<=[.。．!?！？])\s*/)[0];
+const title = T.title(c.name, c.symbol);
+const description = fitDescription([first, T.launchedIn(c.name, c.launched), T.descTail]);
+const supplyCap = c.max ? `${fmtCount(lang, c.max)} ${c.symbol}` : t('supply_cap') ?? null;
+const faq = [
+  [T.whatIs(c.name), about],
+  [T.whoCreated(c.name), T.whoCreatedA(c.name, createdBy, c.launched)],
+  ...(supplyCap ? [[T.limit(c.symbol), `${T.limitYes(supplyCap)}${c.circulating ? T.limitCirc(fmtCount(lang, c.circulating), fmtDate(lang, c.as_of)) : ''}`]] : c.pegged_to ? [] : [[T.limit(c.symbol), T.limitNo(c.name)]]),
+];
+const image = financeCard(`coin-${c.slug}`, T.imageAlt(c.name, c.symbol));
+const url = L(`/crypto/${c.slug}/`);
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}),
+    about: { '@type': 'Thing', name: c.name, alternateName: c.symbol, sameAs: d.homepage || undefined } },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.crypto, L('/crypto/')], [`${c.name} (${c.symbol})`, url]]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+const athDate = c.ath_note?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+const tracks = c.pegged_to === 'USD' ? currencyName(lang, { code: 'USD', name: 'US dollar' }) : c.pegged_to ? T.gold : null;
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › <a href={L('/crypto/')}>{F.crypto}</a> › {c.symbol}</nav>
+  <p class="eyebrow">{t('kind')}</p>
+  <h1>{lang === 'en' ? titleCase(c.name) : c.name} <span class="muted">({c.symbol})</span></h1>
+  {c.price != null && <p class="coin-head"><span class="price">{fmtUsd(lang, c.price)}</span> <span class={`chg ${cls(c.ch24)}`}>{T.in24h(fmtPct(lang, c.ch24))}</span> <span class="asof">{T.asOf(fmtDateTime(lang, c.as_of))}</span></p>}
+
+  <h2>{T.whatIs(c.name)}</h2>
+  <p class="lede" style="font-size:1.08rem">{about}</p>
+  {peg && <p class="small" set:html={T.pegUsd(`<a href="${L(`/currencies/${peg.slug}/`)}">${F.usDollar}</a>`)} />}
+
+  <dl class="facts">
+    {c.rank && <div class="fact"><dt>{T.rank}</dt><dd>#{c.rank}<span class="yr">{T.rankOf(getCoins().filter((x) => x.rank).length)}</span></dd></div>}
+    {c.market_cap != null && <div class="fact"><dt>{T.mcap}</dt><dd>{fmtUsd(lang, c.market_cap, { compact: true })}</dd></div>}
+    {c.volume != null && <div class="fact"><dt>{T.vol}</dt><dd>{fmtUsd(lang, c.volume, { compact: true })}</dd></div>}
+    {c.circulating != null && <div class="fact"><dt>{T.circ}</dt><dd>{fmtCount(lang, c.circulating)}<span class="yr">{c.symbol}</span></dd></div>}
+    <div class="fact"><dt>{T.max}</dt><dd>{supplyCap ?? (c.pegged_to ? T.noneIssued : T.noCap)}</dd></div>
+    {c.ath != null && <div class="fact"><dt>{T.ath}</dt><dd>{fmtUsd(lang, c.ath)}<span class="yr">{athDate ? fmtDate(lang, athDate) : ''}</span></dd></div>}
+    {c.ch1y != null && <div class="fact"><dt>{T.ch1y}</dt><dd class={`chg ${cls(c.ch1y)}`}>{fmtPct(lang, c.ch1y)}</dd></div>}
+    <div class="fact"><dt>{T.launched}</dt><dd>{c.launched}</dd></div>
+    <div class="fact"><dt>{T.consensus}</dt><dd style="font-size:1rem">{t('consensus')}</dd></div>
+    <div class="fact"><dt>{T.createdBy}</dt><dd style="font-size:1rem">{createdBy}</dd></div>
+    {tracks && <div class="fact"><dt>{T.tracks}</dt><dd>{tracks}</dd></div>}
+  </dl>
+
+  {year.length > 1 && <>
+    <h2>{T.priceH(c.name)}</h2>
+    <LineChart pts={year} label={T.priceLabel(c.name)} format={(n) => fmtUsd(lang, n)} lang={lang} />
+    <p class="small muted">{T.priceNote}</p>
+  </>}
+
+  {(d.homepage || d.whitepaper || d.explorer || d.github) && <>
+    <h2>{T.linksH}</h2>
+    <ul class="small">
+      {d.homepage && <li>{T.website}: <a href={d.homepage} rel="external nofollow">{d.homepage.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></li>}
+      {d.whitepaper && <li>{T.whitepaper}: <a href={d.whitepaper} rel="external nofollow">{d.whitepaper.replace(/^https?:\/\//, '').slice(0, 60)}</a></li>}
+      {d.explorer && <li>{T.explorer}: <a href={d.explorer} rel="external nofollow">{d.explorer.replace(/^https?:\/\//, '').slice(0, 60)}</a></li>}
+      {d.github && <li>{T.code}: <a href={d.github} rel="external nofollow">{d.github.replace(/^https?:\/\//, '')}</a></li>}
+    </ul>
+    <p class="small muted">{T.linksNote}</p>
+  </>}
+
+  {related.length > 0 && <>
+    <h2>{T.otherH}</h2>
+    <ul class="pill-list">{related.map((r) => <li><a href={L(`/crypto/${r.slug}/`)}>{r.name} ({r.symbol})</a></li>)}</ul>
+  </>}
+
+  <section class="answers"><h2>{F.quickAnswers}</h2><div class="qa-grid">{faq.slice(1).map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
+
+  <h2>{F.sources}</h2>
+  <ul class="fin-sources small">
+    <li>{T.srcGuide(fmtDate(lang, cat.reviewed))} {F.license}: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    {c.price != null && <li>{T.srcPrices} <a href={c.url} rel="external">CoinGecko</a>, {fmtDateTime(lang, c.as_of)}. <a href="https://www.coingecko.com/en/api" rel="external">{F.poweredBy}</a>. {T.srcTerms}</li>}
+  </ul>
+  <FinanceNotice kind="crypto" lang={lang} />
+</Base>

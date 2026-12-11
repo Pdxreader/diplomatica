@@ -1,0 +1,71 @@
+---
+// Pair pages for the major currencies, in any language, e.g. /currencies/convert/usd-to-eur/
+// and /{lang}/currencies/convert/usd-to-eur/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import LineChart from '../LineChart.astro';
+import Converter from '../Converter.astro';
+import FinanceNotice from '../FinanceNotice.astro';
+import { getCurrency, crossSeries, sourceInfo, financeCard } from '../../../lib/finance.js';
+import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en', pair } = Astro.props;
+const F = fin(lang), T = F.pair;
+const L = (p) => langPath(lang, p);
+const fr = (n) => fmtRate(lang, n);
+const [a, b] = pair.split('-to-').map((x) => getCurrency(x));
+const an = currencyName(lang, a), bn = currencyName(lang, b), An = capName(lang, a), Bn = capName(lang, b);
+const pts = crossSeries(a.code, b.code) ?? [];
+const last = pts.at(-1);
+const rate = last?.[1];
+const yearAgo = new Date(Date.parse(last?.[0]) - 365 * 864e5).toISOString().slice(0, 10);
+const year = pts.filter(([d]) => d >= yearAgo);
+const hi = year.length ? Math.max(...year.map((p) => p[1])) : null, lo = year.length ? Math.min(...year.map((p) => p[1])) : null;
+const avg = year.length ? year.reduce((s, p) => s + p[1], 0) / year.length : null;
+const ch = year.length > 1 ? (rate / year[0][1] - 1) * 100 : null;
+const srcIds = [...new Set([a.series?.source_id, b.series?.source_id].filter(Boolean))];
+const srcs = srcIds.map(sourceInfo).filter(Boolean);
+const scale = Math.pow(10, Math.max(0, Math.round(Math.log10(1 / rate || 1)) - 1));
+const amounts = [1, 5, 10, 25, 50, 100, 500, 1000, 5000, 10000].map((x) => x * scale);
+const date = fmtDate(lang, last?.[0]);
+const title = T.title(a.code, b.code, An, bn);
+const description = fitDescription([T.desc1(a.code, fr(rate), b.code, date), T.desc2(fr(hi), fr(lo)), T.desc3]);
+const faq = [
+  [T.faq1(an, bn), T.faq1A(a.code, fr(rate), b.code, fr(1 / rate), date)],
+  [T.faq2(a.code, b.code), T.faq2A(fr(hi), b.code, a.code, fr(lo), fr(avg))],
+];
+const image = financeCard(`pair-${pair}`, T.imageAlt(An, bn, a.code, b.code));
+const url = L(`/currencies/convert/${pair}/`);
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: last?.[0], inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) },
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.currencies, L('/currencies/')], [T.codes(a.code, b.code), url]]),
+];
+const link = (c, n) => `<a href="${L(`/currencies/${c.slug}/`)}">${n}</a>`;
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › <a href={L('/currencies/')}>{F.currencies}</a> › {T.codes(a.code, b.code)}</nav>
+  <h1>{lang === 'en' ? titleCase(T.h1(An, bn)) : T.h1(An, bn)} <span class="muted">({T.codes(a.code, b.code)})</span></h1>
+  <p class="lede" set:html={T.lede(a.code, fr(rate), b.code, date, fr(1 / rate))} />
+  <dl class="facts">
+    <div class="fact"><dt>{T.ch}</dt><dd class={`chg ${ch > 0 ? 'up' : ch < 0 ? 'down' : ''}`}>{fmtPct(lang, ch)}</dd></div>
+    <div class="fact"><dt>{T.hi}</dt><dd>{fr(hi)}</dd></div>
+    <div class="fact"><dt>{T.lo}</dt><dd>{fr(lo)}</dd></div>
+    <div class="fact"><dt>{T.avg}</dt><dd>{fr(avg)}</dd></div>
+  </dl>
+  <Converter from={a.code} to={b.code} amount={amounts[5]} lang={lang} />
+  <LineChart pts={year} label={T.chart1y(a.code, b.code)} format={fr} lang={lang} />
+  {pts.length > year.length + 30 && <LineChart pts={pts} label={T.chartSince(a.code, b.code, pts[0][0].slice(0, 4))} format={fr} height={150} lang={lang} />}
+  <div class="two-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:720px">
+    <div><h2>{T.codes(a.code, b.code)}</h2><table class="fin-table"><tbody>{amounts.map((x) => <tr><td class="num">{fmtInt(lang, x)} {a.code}</td><td class="num">{fr(x * rate)} {b.code}</td></tr>)}</tbody></table></div>
+    <div><h2>{T.codes(b.code, a.code)}</h2><table class="fin-table"><tbody>{amounts.map((x) => x * Math.pow(10, Math.round(Math.log10(rate || 1)))).map((x) => <tr><td class="num">{fmtInt(lang, x)} {b.code}</td><td class="num">{fr(x / rate)} {a.code}</td></tr>)}</tbody></table></div>
+  </div>
+  <p set:html={T.more(link(a, an), link(b, bn), `<a href="${L(`/currencies/convert/${b.slug}-to-${a.slug}/`)}">${T.back(b.code, a.code)}</a>`)} />
+  <section class="answers"><h2>{F.quickAnswers}</h2><div class="qa-grid">{faq.map(([q, t]) => <div class="qa"><h3>{q}</h3><p>{t}</p></div>)}</div></section>
+  <p class="small muted">{F.sources}: {srcs.map((s, i) => <>{i ? '; ' : ''}<a href={s.url} rel="external">{s.publisher}</a> (<a href={s.license_url}>{s.license}</a>)</>)}. {F.derivedNote}</p>
+  <FinanceNotice lang={lang} />
+</Base>

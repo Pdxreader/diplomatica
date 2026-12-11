@@ -7,16 +7,20 @@ import { getCurrencies, getCoins, pairPaths } from './finance.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
 
-// One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages and rankings.
+// One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
   [`/${lang}/`, 0.9], [`/${lang}/countries/`, 0.8], [`/${lang}/rank/`, 0.7],
   ...getEntities().map((e) => [`/${lang}/country/${e.id}/`, e.kind === 'sovereign' ? 0.8 : 0.6]),
   ...[...translatedRankKeys(lang)].map((k) => [`/${lang}/rank/${k}/`, 0.7]),
+  // World Finance in the language.
+  ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
 ];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
 const IMAGE_KINDS = ['photo', 'locator_map', 'flag'];
 const imagesOf = (id) => { const m = getMedia(id); return IMAGE_KINDS.filter((k) => m[k]).map((k) => m[k].path); };
+
+const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 
 export const SITEMAPS = {
   pages: () => [
