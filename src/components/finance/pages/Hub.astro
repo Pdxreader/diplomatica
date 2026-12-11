@@ -1,0 +1,67 @@
+---
+// Hub for the World Finance section, in any language (lang prop): currencies and
+// exchange rates, and crypto guides. Rendered by /finance/ and /{lang}/finance/.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import FinanceNotice from '../FinanceNotice.astro';
+import Converter from '../Converter.astro';
+import CurrencyMap from '../CurrencyMap.astro';
+import { getCurrencies, getCoins, fxAsOf, cryptoAsOf, MAJORS, getCurrency, currencyFlag, financeCard } from '../../../lib/finance.js';
+import { fin, fmtRate, fmtUsd, fmtPct, fmtDate, fmtDateTime, currencyName, capName, place } from '../../../i18n/finance/index.js';
+import { langPath } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const F = fin(lang), H = F.hub;
+const L = (p) => langPath(lang, p);
+const cur = getCurrencies();
+const withRates = cur.filter((c) => c.per_usd);
+const coins = getCoins();
+const majors = MAJORS.filter((m) => m !== 'USD').map(getCurrency).filter((c) => c?.per_usd);
+const top = coins.filter((c) => c.rank).slice(0, 10);
+const title = H.title;
+const description = fitDescription([H.description(withRates.length, coins.length)]);
+const image = financeCard('finance', H.imageAlt);
+const modified = [fxAsOf(), cryptoAsOf()].filter(Boolean).sort().at(-1)?.slice(0, 10);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}${L('/finance/')}#page`, url: `${SITE}${L('/finance/')}`, name: title, description, inLanguage: lang,
+    isPartOf: { '@id': `${SITE}/#website` }, ...(modified ? { dateModified: modified } : {}),
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: image.width, height: image.height, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+  dataset({
+    path: L('/finance/'), name: H.datasetName, description: H.datasetDesc(withRates.length),
+    keywords: ['exchange rates', 'currencies', 'foreign exchange', 'ECB reference rates', 'NBP'], sourceIds: ['ecb-eurofxref', 'nbp-rates'],
+    distribution: [['application/json', '/v1/currencies.json']], spatial: 'World', modified: fxAsOf()?.slice(0, 10),
+  }),
+  breadcrumbs([[F.worldFinance, L('/finance/')]]),
+];
+const flag = (c) => { const f = currencyFlag(c); return f ? { ...f, alt: F.flagOf(place(lang, f.entity)) } : null; };
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <h1 style="margin-top:40px">{lang === 'en' ? titleCase(F.worldFinance) : F.worldFinance}</h1>
+  <p class="lede">{H.lede}</p>
+  <div class="fin-cards">
+    <div class="card"><h2><a href={L('/currencies/')}>{H.cardCurrencies}</a></h2><p class="small">{H.cardCurrenciesText(cur.length, withRates.length)}</p></div>
+    <div class="card"><h2><a href={L('/crypto/')}>{H.cardCrypto}</a></h2><p class="small">{H.cardCryptoText(coins.length)}</p></div>
+    <div class="card"><h2><a href={L('/currencies/compare/')}>{H.cardCompare}</a></h2><p class="small">{H.cardCompareText}</p></div>
+  </div>
+  <CurrencyMap lang={lang} />
+  <Converter lang={lang} />
+  <h2>{H.majorsH}</h2>
+  <p class="asof">{H.ratesAsOf(fmtDate(lang, fxAsOf()))}</p>
+  <div class="table-wrap"><table class="fin-table">
+    <thead><tr><th>{H.thCurrency}</th><th class="num">{H.thPerUsd}</th><th class="num">{H.th1y}</th></tr></thead>
+    <tbody>{majors.map((c) => <tr><td><a href={L(`/currencies/${c.slug}/`)}>{flag(c) ? <img class="fin-flag" src={flag(c).path} alt={flag(c).alt} width="24" height="18" loading="lazy" decoding="async" /> : null}<span class="sym">{c.code}</span>{capName(lang, c)}</a></td><td class="num">{fmtRate(lang, c.per_usd)}</td><td class={`num ${c.change?.y1 > 0 ? 'up' : c.change?.y1 < 0 ? 'down' : ''}`}>{fmtPct(lang, c.change?.y1)}</td></tr>)}</tbody>
+  </table></div>
+  <p class="small muted">{H.oneYearNote}</p>
+  {top.length > 0 && <>
+    <h2>{H.cryptoH}</h2>
+    <p class="asof">{H.pricesAsOf(fmtDateTime(lang, cryptoAsOf()))} <a href="https://www.coingecko.com/en/api" rel="external">{F.poweredBy}</a>.</p>
+    <div class="table-wrap"><table class="fin-table">
+      <thead><tr><th>{H.thCoin}</th><th class="num">{H.thPrice}</th><th class="num">{H.th24h}</th><th class="num">{H.thMcap}</th></tr></thead>
+      <tbody>{top.map((c) => <tr><td><a href={L(`/crypto/${c.slug}/`)}><span class="sym">{c.symbol}</span>{c.name}</a></td><td class="num">{fmtUsd(lang, c.price)}</td><td class={`num ${c.ch24 > 0 ? 'up' : c.ch24 < 0 ? 'down' : ''}`}>{fmtPct(lang, c.ch24)}</td><td class="num">{fmtUsd(lang, c.market_cap, { compact: true })}</td></tr>)}</tbody>
+    </table></div>
+  </>}
+  <FinanceNotice kind="crypto" lang={lang} />
+</Base>

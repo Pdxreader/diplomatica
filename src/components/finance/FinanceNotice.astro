@@ -1,14 +1,15 @@
 ---
 // Disclaimer shown on every finance page. kind: 'crypto' adds the CoinGecko credit
 // (required by its API terms) and the note about classroom pages.
-import { FIN } from '../../lib/finance.js';
-interface Props { kind?: 'fx' | 'crypto' }
-const { kind = 'fx' } = Astro.props;
+import { fin } from '../../i18n/finance/index.js';
+interface Props { kind?: 'fx' | 'crypto'; lang?: string }
+const { kind = 'fx', lang = 'en' } = Astro.props;
+const F = fin(lang);
 ---
 <aside class="fin-notice small" role="note">
-  <p><strong>Not financial advice.</strong> {FIN.disclaimer}</p>
-  {kind === 'fx' && <p>{FIN.midNote}</p>}
-  {kind === 'crypto' && <p>Price and market data: <a href="https://www.coingecko.com/en/api" rel="external">{FIN.poweredBy}</a>. Explainers are written by Diplomatica (CC BY 4.0). {FIN.kidsNote}</p>}
+  <p><strong>{F.notAdvice}</strong> {F.disclaimer}</p>
+  {kind === 'fx' && <p>{F.midNote}</p>}
+  {kind === 'crypto' && <p>{F.marketData} <a href="https://www.coingecko.com/en/api" rel="external">{F.poweredBy}</a>. {F.explainersBy} {F.kidsNote}</p>}
 </aside>
 <style>
   .fin-notice { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 24px 0; color: var(--ink-2); background: var(--surface); max-width: 60em; }

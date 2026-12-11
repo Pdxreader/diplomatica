@@ -1,0 +1,9 @@
+---
+import Coin from '../../../components/finance/pages/Coin.astro';
+import { getCoins } from '../../../lib/finance.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => getCoins().map((c) => ({ params: { lang, id: c.slug } })));
+}
+---
+<Coin lang={Astro.params.lang} id={Astro.params.id} />

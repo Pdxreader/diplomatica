@@ -179,7 +179,7 @@ const jsonld = {
               <span class="yr">
                 {[!k.noPeriod && P(k.obs), k.obs && k.obs.source_id !== FACTBOOK && !k.noPeriod && shortSourceOf(k.obs)].filter(Boolean).join(' · ')}
                 {k.rank && rk.has(k.key) && <>{!k.noPeriod && P(k.obs) ? ' · ' : ''}<a href={`/${lang}/rank/${k.key}/`}><bdi dir="ltr">#{k.rank.rank} / {k.rank.of}</bdi></a></>}
-                {(k.key === 'economy.currency' || k.key === 'economy.exchange_rates') && cur && <> · <a href={`/currencies/${cur.slug}/`} hreflang="en">{T.exchangeRate}</a></>}
+                {(k.key === 'economy.currency' || k.key === 'economy.exchange_rates') && cur && <> · <a href={`/${lang}/currencies/${cur.slug}/`}>{T.exchangeRate}</a></>}
               </span>
             </dd>
           </div>

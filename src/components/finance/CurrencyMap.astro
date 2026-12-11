@@ -5,20 +5,21 @@
 // for readers, crawlers and screenshots, with a hover title on every country.
 // The map is Diplomatica's own work (CC BY 4.0), drawn from cited ECB/NBP rates.
 import { worldMap } from '../../lib/charts.js';
-import { getCurrencies, longDate, fmtPct, fxAsOf } from '../../lib/finance.js';
+import { getCurrencies, fxAsOf } from '../../lib/finance.js';
+import { fin, fmtPct, fmtDate, currencyName, place } from '../../i18n/finance/index.js';
+import { langPath } from '../../i18n/locales.js';
 
+const { lang = 'en' } = Astro.props;
+const F = fin(lang), M = F.map;
 const m = worldMap();
 // One currency per place: the first currency listing it (catalog order puts the legal tender first).
 const byPlace = new Map();
 for (const c of getCurrencies()) for (const p of c.places) if (!byPlace.has(p.id)) byPlace.set(p.id, c);
 
 const CLASSES = [
-  { id: 'd2', test: (v) => v <= -20, text: 'Fell 20% or more' },
-  { id: 'd1', test: (v) => v <= -5, text: 'Fell 5–20%' },
-  { id: 'n', test: (v) => v < 5, text: 'Within 5%' },
-  { id: 'u1', test: (v) => v < 20, text: 'Rose 5–20%' },
-  { id: 'u2', test: () => true, text: 'Rose 20% or more' },
-];
+  { id: 'd2', test: (v) => v <= -20 }, { id: 'd1', test: (v) => v <= -5 }, { id: 'n', test: (v) => v < 5 },
+  { id: 'u1', test: (v) => v < 20 }, { id: 'u2', test: () => true },
+].map((k, i) => ({ ...k, text: M.classes[i] }));
 const classOf = (c) => {
   if (!c) return 'none';
   if (c.code === 'USD') return 'usd';
@@ -27,32 +28,33 @@ const classOf = (c) => {
 };
 const tip = (id) => {
   const c = byPlace.get(id);
-  if (!c) return 'No rate data';
-  if (c.code === 'USD') return `${c.places.find((p) => p.id === id)?.name ?? ''}: US dollar (USD)`;
+  if (!c) return M.noData;
+  const p = c.places.find((x) => x.id === id);
+  const name = p ? place(lang, p) : '';
+  if (c.code === 'USD') return M.tipUsd(name);
   const v = c.change?.y1;
-  const name = c.places.find((p) => p.id === id)?.name ?? '';
-  return `${name}: ${c.name} (${c.code})${v == null ? ', no rate data' : `, ${fmtPct(v)} against the US dollar in a year`}`;
+  return v == null ? M.tipNone(name, currencyName(lang, c), c.code) : M.tip(name, currencyName(lang, c), c.code, fmtPct(lang, v));
 };
 const counts = Object.fromEntries([...CLASSES.map((k) => k.id), 'usd', 'none'].map((k) => [k, 0]));
 for (const id of Object.keys(m.paths)) counts[classOf(byPlace.get(id))]++;
-const asOf = longDate(fxAsOf());
-const label = `World map: each country shaded by how much its currency rose or fell against the US dollar in the year to ${asOf}`;
+const asOf = fmtDate(lang, fxAsOf());
+const label = M.aria(asOf);
 ---
 <figure class="cur-map" aria-label={label}>
-  <figcaption class="cm-cap">How the world’s currencies moved against the US dollar in the past year</figcaption>
+  <figcaption class="cm-cap">{M.caption}</figcaption>
   <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={label}>
     {Object.entries(m.paths).map(([id, d]) => {
       const c = byPlace.get(id);
       const path = <path d={d} class={`cm-${classOf(c)}`}><title>{tip(id)}</title></path>;
-      return c ? <a href={`/currencies/${c.slug}/`} aria-label={tip(id)}>{path}</a> : path;
+      return c ? <a href={langPath(lang, `/currencies/${c.slug}/`)} aria-label={tip(id)}>{path}</a> : path;
     })}
   </svg>
   <div class="cm-legend">
     {CLASSES.map((k) => <span><i class={`cm-${k.id}`}></i>{k.text} ({counts[k.id]})</span>)}
-    <span><i class="cm-usd"></i>Uses the US dollar ({counts.usd})</span>
-    <span><i class="cm-none"></i>No rate data</span>
+    <span><i class="cm-usd"></i>{M.usd} ({counts.usd})</span>
+    <span><i class="cm-none"></i>{M.noData}</span>
   </div>
-  <p class="small muted">Change in each currency’s value against the US dollar over 12 months to {asOf}, from European Central Bank and National Bank of Poland reference rates. Map: Diplomatica (CC BY 4.0), borders from Natural Earth (public domain). Select a country to open its currency.</p>
+  <p class="small muted">{M.note(asOf)}</p>
 </figure>
 <style>
   .cur-map { margin: 22px 0 10px; }

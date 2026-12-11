@@ -1,0 +1,85 @@
+---
+// Compare any two currencies over time, in any language. The chart is drawn in the
+// browser from a static file of daily rates (/v1/currencies/history.json).
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/finance.css';
+import Converter from '../Converter.astro';
+import FinanceNotice from '../FinanceNotice.astro';
+import { getCurrencies, fxAsOf, financeCard } from '../../../lib/finance.js';
+import { fin, fmtDate, currencyName, capName } from '../../../i18n/finance/index.js';
+import { langPath, localeOf } from '../../../i18n/locales.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const F = fin(lang), T = F.cmp;
+const L = (p) => langPath(lang, p);
+const list = getCurrencies().filter((c) => c.series);
+const title = T.title;
+const description = fitDescription([T.description(list.length, fmtDate(lang, fxAsOf()))]);
+const image = financeCard('compare', T.imageAlt);
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}${L('/currencies/compare/')}#page`, url: `${SITE}${L('/currencies/compare/')}`, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: fxAsOf().slice(0, 10) },
+  breadcrumbs([[F.worldFinance, L('/finance/')], [F.currencies, L('/currencies/')], [F.compare, L('/currencies/compare/')]]),
+];
+const opts = list.map((c) => ({ code: c.code, name: capName(lang, c) }));
+const msgs = { loading: T.loading, noHistory: T.noHistory, notEnough: T.notEnough, aria: T.aria, over: T.over, locale: lang === 'en' ? 'en-US' : localeOf(lang).intl };
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › <a href={L('/currencies/')}>{F.currencies}</a> › {F.compare}</nav>
+  <h1>{lang === 'en' ? titleCase(T.h1) : T.h1}</h1>
+  <p class="lede">{T.lede}</p>
+  <form class="converter card" id="cmp" onsubmit="return false" data-msgs={JSON.stringify(msgs)}>
+    <div class="conv-row">
+      <label>{T.currency} <select name="a">{opts.map((o) => <option value={o.code} selected={o.code === 'USD'}>{o.code} · {o.name}</option>)}</select></label>
+      <label>{T.pricedIn} <select name="b">{opts.map((o) => <option value={o.code} selected={o.code === 'EUR'}>{o.code} · {o.name}</option>)}</select></label>
+      <label>{T.period} <select name="range">{[30, 182, 365, 1826].map((d, i) => <option value={d} selected={d === 365}>{T.ranges[i]}</option>)}</select></label>
+    </div>
+    <p class="conv-out" id="cmp-head" aria-live="polite">{T.loading}</p>
+    <svg id="cmp-chart" viewBox="0 0 640 220" role="img" aria-label={T.chartLabel} style="width:100%;max-width:680px;height:auto;display:block"></svg>
+    <p class="small muted" id="cmp-stats"></p>
+    <noscript><p set:html={T.noscript(`<a href="${L('/currencies/')}">${T.currencyPage}</a>`)} /></noscript>
+  </form>
+  <script is:inline>
+    (async () => {
+      const f = document.getElementById('cmp'), svg = document.getElementById('cmp-chart'), head = document.getElementById('cmp-head'), stats = document.getElementById('cmp-stats');
+      const M = JSON.parse(f.dataset.msgs);
+      const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+      const q = new URLSearchParams(location.search);
+      if (q.get('a')) f.a.value = q.get('a').toUpperCase();
+      if (q.get('b')) f.b.value = q.get('b').toUpperCase();
+      const raw = await (await fetch('/v1/currencies/history.json')).json();
+      // Column file -> { CODE: [[date, units per USD], ...] }
+      const h = { series: {} };
+      for (const part of [raw.weekly, raw.daily]) for (const [code, vals] of Object.entries(part.series)) h.series[code] = part.dates.map((d, i) => [d, vals[i]]).filter((p) => p[1] != null);
+      const fmt = (n) => n.toLocaleString(M.locale, { maximumSignificantDigits: 6 });
+      const draw = () => {
+        const A = h.series[f.a.value], B = h.series[f.b.value];
+        if (!A || !B) { head.textContent = M.noHistory; svg.innerHTML = ''; return; }
+        const bm = new Map(B.map(([d, v]) => [d, v]));
+        let pts = A.filter(([d]) => bm.has(d)).map(([d, v]) => [d, bm.get(d) / v]);
+        const cut = new Date(Date.parse(pts.at(-1)[0]) - (+f.range.value) * 864e5).toISOString().slice(0, 10);
+        pts = pts.filter(([d]) => d >= cut);
+        if (pts.length < 2) { head.textContent = M.notEnough; svg.innerHTML = ''; return; }
+        const vals = pts.map((p) => p[1]), min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+        const t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)[0]);
+        const x = (d) => 4 + (Date.parse(d) - t0) / Math.max(1, t1 - t0) * 632, y = (v) => 14 + (1 - (v - min) / span) * 184;
+        const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+        const up = vals.at(-1) >= vals[0];
+        const col = up ? 'var(--accent)' : '#b4553d';
+        svg.innerHTML = `<path d="${line}L${x(pts.at(-1)[0])},198L4,198Z" fill="${col}" opacity=".12"/><path d="${line}" fill="none" stroke="${col}" stroke-width="1.8"/><line x1="0" x2="640" y1="198.5" y2="198.5" stroke="var(--line)"/><text x="4" y="214" font-size="11" fill="var(--ink-3)">${pts[0][0]}</text><text x="636" y="214" font-size="11" text-anchor="end" fill="var(--ink-3)">${pts.at(-1)[0]}</text><text x="4" y="12" font-size="11" fill="var(--ink-2)">${fmt(max)}</text><text x="4" y="194" font-size="11" fill="var(--ink-2)">${fmt(min)}</text>`;
+        svg.setAttribute('aria-label', fill(M.aria, { a: f.a.value, b: f.b.value, from: pts[0][0], to: pts.at(-1)[0], hi: fmt(max), lo: fmt(min) }));
+        const ch = (vals.at(-1) / vals[0] - 1) * 100;
+        head.innerHTML = `1 ${f.a.value} = <strong>${fmt(vals.at(-1))} ${f.b.value}</strong> <span class="small muted">(${pts.at(-1)[0]})</span>`;
+        stats.textContent = fill(M.over, { ch: `${ch >= 0 ? '+' : ''}${ch.toLocaleString(M.locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}%`, hi: fmt(max), lo: fmt(min) });
+        history.replaceState(null, '', `?a=${f.a.value}&b=${f.b.value}`);
+      };
+      f.addEventListener('input', draw);
+      draw();
+    })();
+  </script>
+  <Converter id="fx2" lang={lang} />
+  <p class="small muted">{T.footer} {F.derivedNote}</p>
+  <FinanceNotice lang={lang} />
+</Base>

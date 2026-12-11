@@ -2,9 +2,11 @@
 // A line chart of a dated series, drawn as inline SVG at build time (no script).
 // pts: [[ 'YYYY-MM-DD', value ], ...] oldest first. A visually hidden table lists
 // one value per month for screen readers.
-import { longDate } from '../../lib/finance.js';
-interface Props { pts: [string, number][]; label: string; format?: (n: number) => string; height?: number }
-const { pts, label, format = (n: number) => n.toLocaleString('en-US', { maximumSignificantDigits: 5 }), height = 180 } = Astro.props;
+import { fin, fmtDate } from '../../i18n/finance/index.js';
+interface Props { pts: [string, number][]; label: string; format?: (n: number) => string; height?: number; lang?: string }
+const { pts, label, format = (n: number) => n.toLocaleString('en-US', { maximumSignificantDigits: 5 }), height = 180, lang = 'en' } = Astro.props;
+const CH = fin(lang).chart;
+const longDate = (d: string) => fmtDate(lang, d);
 const W = 640, H = height, padL = 4, padR = 4, padT = 16, padB = 22;
 const vals = pts.map((p) => p[1]);
 const min = Math.min(...vals), max = Math.max(...vals);
@@ -27,7 +29,7 @@ const monthly = [...new Map(pts.map((p) => [p[0].slice(0, 7), p])).values()];
 ---
 {pts.length > 1 && (
 <figure class="line-chart">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}, ${longDate(pts[0][0])} to ${longDate(pts.at(-1)[0])}: from ${format(vals[0])} to ${format(vals.at(-1))}. High ${format(max)} on ${longDate(hi[0])}; low ${format(min)} on ${longDate(lo[0])}.`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={CH.aria(label, longDate(pts[0][0]), longDate(pts.at(-1)[0]), format(vals[0]), format(vals.at(-1)), format(max), longDate(hi[0]), format(min), longDate(lo[0]))}>
     <path d={area} class={up ? 'area up' : 'area down'} />
     <path d={line} class={up ? 'ln up' : 'ln down'} fill="none" />
     <line x1="0" x2={W} y1={H - padB + 0.5} y2={H - padB + 0.5} stroke="var(--line)" />
@@ -35,8 +37,8 @@ const monthly = [...new Map(pts.map((p) => [p[0].slice(0, 7), p])).values()];
     <text x={x(hi[0])} y={y(max) - 4} text-anchor={x(hi[0]) > W * 0.8 ? 'end' : x(hi[0]) < W * 0.2 ? 'start' : 'middle'} class="lbl">{format(max)}</text>
     <text x={x(lo[0])} y={Math.min(H - padB - 4, y(min) + 13)} text-anchor={x(lo[0]) > W * 0.8 ? 'end' : x(lo[0]) < W * 0.2 ? 'start' : 'middle'} class="lbl">{format(min)}</text>
   </svg>
-  <figcaption class="small muted">{label}, {longDate(pts[0][0])} to {longDate(pts.at(-1)[0])}. High {format(max)} ({longDate(hi[0])}), low {format(min)} ({longDate(lo[0])}).</figcaption>
-  <table class="visually-hidden"><caption>{label} (first value of each month)</caption><tbody>{monthly.map((p) => <tr><th scope="row">{p[0]}</th><td>{format(p[1])}</td></tr>)}</tbody></table>
+  <figcaption class="small muted">{CH.caption(label, longDate(pts[0][0]), longDate(pts.at(-1)[0]), format(max), longDate(hi[0]), format(min), longDate(lo[0]))}</figcaption>
+  <table class="visually-hidden"><caption>{CH.hidden(label)}</caption><tbody>{monthly.map((p) => <tr><th scope="row">{p[0]}</th><td>{format(p[1])}</td></tr>)}</tbody></table>
 </figure>
 )}
 <style>
