@@ -29,7 +29,8 @@ it on every pull request and on main, so a page that misses one fails the build.
   quick answers **(checked: questions must be visible headings, answers visible text)**;
   `Dataset` when the page shows a table of cited figures that is also downloadable
   **(checked: description, license, creator, spatialCoverage)**; `primaryImageOfPage`
-  (an `ImageObject` with licence) when the page has its own image.
+  (an `ImageObject`; use `ownImageObject()` from `src/lib/seo.js` for images we made) when the page
+  has its own image **(checked: creator, creditText, copyrightNotice, license, acquireLicensePage)**.
 - Every figure shows its source, license and "as of" date on the page (CLAUDE.md rule).
 
 ## Agents

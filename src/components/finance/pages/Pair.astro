@@ -11,7 +11,7 @@ import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName } from '..
 import { langPath } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
 import { SITE } from '../../../lib/data.js';
-import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../../lib/seo.js';
 
 const { lang = 'en', pair } = Astro.props;
 const F = fin(lang), T = F.pair;
@@ -41,7 +41,7 @@ const faq = [
 const image = financeCard(`pair-${pair}`, T.imageAlt(An, bn, a.code, b.code));
 const url = L(`/currencies/convert/${pair}/`);
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: last?.[0], inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: last?.[0], inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: ownImageObject({ path: image.path, width: 1200, height: 630, alt: image.alt }) } : {}) },
   { '@type': 'FAQPage', mainEntity: faq.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) },
   breadcrumbs([[F.worldFinance, L('/finance/')], [F.currencies, L('/currencies/')], [T.codes(a.code, b.code), url]]),
 ];

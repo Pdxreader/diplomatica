@@ -10,7 +10,7 @@ import { fin, fmtUsd, fmtPct, fmtCount, fmtDate, fmtDateTime, coinText, currency
 import { langPath } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
 import { SITE } from '../../../lib/data.js';
-import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../../lib/seo.js';
 
 const { lang = 'en', id } = Astro.props;
 const F = fin(lang), T = F.coin;
@@ -35,7 +35,7 @@ const faq = [
 const image = financeCard(`coin-${c.slug}`, T.imageAlt(c.name, c.symbol));
 const url = L(`/crypto/${c.slug}/`);
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}),
+  { '@type': 'WebPage', '@id': `${SITE}${url}#page`, url: `${SITE}${url}`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: ownImageObject({ path: image.path, width: 1200, height: 630, alt: image.alt }) } : {}),
     about: { '@type': 'Thing', name: c.name, alternateName: c.symbol, sameAs: d.homepage || undefined } },
   { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   breadcrumbs([[F.worldFinance, L('/finance/')], [F.crypto, L('/crypto/')], [`${c.name} (${c.symbol})`, url]]),
