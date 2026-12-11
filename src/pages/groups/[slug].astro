@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // One alliance or group: its members on a map and in a table with join dates.
 import Base from '../../layouts/Base.astro';
 import { getGroups, groupMembers, getEntities, flagEmoji, nameIn, SITE } from '../../lib/data.js';
@@ -43,7 +44,7 @@ const others = getGroups().filter((x) => x.slug !== g.slug && groupMembers(x.slu
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="groups">
   <nav class="breadcrumb"><a href="/groups/">Alliances and groups</a> / {g.name}</nav>
-  <h1>{g.name} member countries</h1>
+  <h1>{titleCase(`${g.name} member countries`)}</h1>
   <p class="lede">{g.full_name !== g.name && <>The {g.full_name}. </>}{g.about} Founded {g.founded}; {members.length} members.</p>
   <section class="answers" aria-label="Questions and answers">
     <div class="qa-grid">

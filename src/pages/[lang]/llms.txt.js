@@ -30,6 +30,7 @@ ${G.cite(SITE, lang)}
 - MCP: ${SITE}/mcp (${G.mcp})
 - API: ${SITE}/v1/index.json (${G.api})
 - ${G.english}: ${SITE}/llms.txt
+- ${T.nav.finance} (English): ${SITE}/finance/ (${SITE}/v1/currencies.json)
 
 ## ${T.nav.rank}
 ${ranks}

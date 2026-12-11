@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../../lib/title-case.js';
 // One level of the World Quiz: study guide, practice tests, card decks, question bank
 // and an on-screen practice quiz that reads /teach/quiz/{level}.json.
 import Base from '../../../../layouts/Base.astro';
@@ -36,7 +37,7 @@ const testsPack = quizPdf(lv.id, 'all-tests');
   <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / {lv.label}</nav>
   <header class="teach-hero">
     <p class="eyebrow">{QUIZ_NAME} · {lv.grades} · {lv.ages}</p>
-    <h1>{lv.label} quiz prep</h1>
+    <h1>{titleCase(`${lv.label} quiz prep`)}</h1>
     <p class="lede">{lv.blurb} Start with the study guide, check progress with the practice tests, and drill with the cards and the on-screen quiz.</p>
   </header>
   <div class="stat-row">

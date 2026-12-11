@@ -8,7 +8,7 @@ const regions = [...new Map(all.map((e) => [e.region_id, e.region])).entries()]
   .sort((a, b) => (a[0] === 'world') - (b[0] === 'world') || (a[0] === 'oceans') - (b[0] === 'oceans') || a[1].localeCompare(b[1]));
 ---
 <Base title="Countries of the world: facts and data" description={`Facts on all ${all.length} countries, dependencies, territories and oceans, grouped by region: population, GDP, capital and more, each with its source and year.`} nav="countries">
-  <h1 style="margin-top:40px">Countries and territories</h1>
+  <h1 style="margin-top:40px">Countries and Territories</h1>
   <p class="lede">{all.length} entries, grouped by region the way the CIA <em>World Factbook</em> grouped them.</p>
   <Search />
   {regions.map(([rid, rname]) => {

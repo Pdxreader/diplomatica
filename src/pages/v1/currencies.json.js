@@ -18,7 +18,8 @@ export function currencyJson(c, { full = false } = {}) {
     } : null,
     change_pct_vs_usd: c.change ? { d7: round(c.change.d7), d30: round(c.change.d30), y1: round(c.change.y1), y5: round(c.change.y5) } : null,
     ...(full ? { annual_average_per_usd: c.annual.map((o) => ({ year: o.period, value: o.value_num, source_id: o.source_id, license_id: o.license_id, url: o.url ?? null })) } : {}),
-    url: `${SITE}/currencies/${c.slug}/`, api: `${SITE}/v1/currencies/${c.slug}.json`,
+    url: `${SITE}/currencies/${c.slug}/`, api: `${SITE}/v1/currencies/${c.slug}.json`, markdown: `${SITE}/currencies/${c.slug}.md`,
+    cite: `Diplomatica Factbook, "${c.name} (${c.code})", ${SITE}/currencies/${c.slug}/${c.per_usd ? ` (rate: ${s.publisher}, ${c.date})` : ''}`,
   };
 }
 const round = (n) => (n == null ? null : Math.round(n * 100) / 100);

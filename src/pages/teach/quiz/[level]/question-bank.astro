@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../../lib/title-case.js';
 // The full World Quiz question bank for one level: every question, numbered by topic,
 // with its options, answer, explanation and sources. Laid out as a moderator's list.
 import Base from '../../../../layouts/Base.astro';
@@ -34,7 +35,7 @@ const jsonld = [
   <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
   <header class="teach-hero">
     <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {lv.grades}</p>
-    <h1>{lv.label} question bank</h1>
+    <h1>{titleCase(`${lv.label} question bank`)}</h1>
     <p class="lede">{fmt(count)} questions in {groups.length} topics. Each has four options, the answer in bold, a short explanation and the source, year and license of the facts behind it. Moderators can read the questions aloud without the options for oral rounds.</p>
   </header>
   <div class="teach-actions no-print">

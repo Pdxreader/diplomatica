@@ -13,6 +13,8 @@ export default {
     nav: { countries: '국가', rank: '순위', compare: '비교', holidays: '공휴일', finance: '금융', api: 'API', about: '소개' },
     skip: '본문으로 건너뛰기',
     language: '언어',
+    // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    exchangeRate: '환율',
     themeDark: '다크 모드로 전환', themeLight: '라이트 모드로 전환',
     tagline: '믿고 인용할 수 있는 국가 데이터.',
     baseData: '기본 데이터: CIA 『월드 팩트북』(<em>World Factbook</em>) 최종판(퍼블릭 도메인). 독립적으로 운영되며 어떤 정부와도 관계가 없습니다.',

@@ -29,3 +29,5 @@
   .conv-row input { width: 140px; }
   .conv-row select { max-width: 230px; }
   .conv-out { font-size: 1.3rem; margin: 14px 0 4px; font-family: var(--serif); }
+.fin-flag { width: 24px; height: 18px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); vertical-align: -3px; margin-right: 8px; }
+.fin-flag-lg { width: 48px; height: 36px; vertical-align: -2px; margin-right: 12px; }

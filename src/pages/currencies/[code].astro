@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // One page per currency: what it is, where it is used, the latest central bank rate,
 // its history against the US dollar and a converter.
 import Base from '../../layouts/Base.astro';
@@ -6,9 +7,9 @@ import '../../styles/finance.css';
 import LineChart from '../../components/finance/LineChart.astro';
 import Converter from '../../components/finance/Converter.astro';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
-import { FIN, getCurrencies, getCurrency, longDate, fmtRate, fmtPct, sourceInfo, MAJORS, pairPaths } from '../../lib/finance.js';
-import { SITE, flagEmoji, nameIn, getSources, getLicenses } from '../../lib/data.js';
-import { breadcrumbs, fitDescription } from '../../lib/seo.js';
+import { FIN, getCurrencies, getCurrency, longDate, fmtRate, fmtPct, sourceInfo, MAJORS, pairPaths, currencyFlag, financeCard } from '../../lib/finance.js';
+import { SITE, flagEmoji, nameIn, getSources, getLicenses, getMedia } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, dataset } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return getCurrencies().map((c) => ({ params: { code: c.slug } }));
@@ -40,17 +41,26 @@ const faq = [
   ...(rateLine && !isUsd ? [[`How much is 1 US dollar in ${c.name}?`, `${rateLine} This is the central bank reference rate; banks and card providers usually charge a margin on top.`]] : []),
   ...(c.places.length > 1 ? [[`Which countries use the ${c.name}?`, `${c.places.map((p) => p.name).join(', ')}.`]] : []),
 ];
+const flag = currencyFlag(c);
+const image = financeCard(`currency-${c.slug}`, `${c.name} (${c.code}) on the Diplomatica Factbook${flag ? `, with the flag of ${flag.entity.name}` : ''}`);
 const jsonld = [
   { '@type': 'WebPage', '@id': `${SITE}/currencies/${c.slug}/#page`, url: `${SITE}/currencies/${c.slug}/`, name: title, description, dateModified: c.date || undefined,
-    about: { '@type': 'Thing', name: c.name, alternateName: c.code } },
+    about: { '@type': 'Thing', name: c.name, alternateName: c.code }, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` },
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+  ...(c.series ? [dataset({
+    path: `/currencies/${c.slug}/`, name: isUsd ? 'US dollar reference exchange rates' : `${c.name} (${c.code}) exchange rate history against the US dollar`,
+    description: `${isUsd ? 'The US dollar against the euro' : `Units of ${c.name} per US dollar`}, ${c.series.freq}, from the ${src?.publisher ?? 'central bank'} reference rates, with yearly average official rates. Rates against the US dollar are calculated by Diplomatica.`,
+    keywords: [c.name, c.code, 'exchange rate', `${c.code} to USD`], sourceIds: [c.series.source_id], spatial: c.places.length === 1 ? c.places[0].name : 'World',
+    temporal: pts.length ? `${pts[0][0]}/${lastDate}` : undefined, distribution: [['application/json', `/v1/currencies/${c.slug}.json`], ['text/markdown', `/currencies/${c.slug}.md`]], modified: c.date,
+  })] : []),
   { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  breadcrumbs([['World finance', '/finance/'], ['Currencies', '/currencies/'], [`${c.name} (${c.code})`, `/currencies/${c.slug}/`]]),
+  breadcrumbs([['World Finance', '/finance/'], ['Currencies', '/currencies/'], [`${c.name} (${c.code})`, `/currencies/${c.slug}/`]]),
 ];
 const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="finance">
-  <nav class="breadcrumb"><a href="/finance/">World finance</a> › <a href="/currencies/">Currencies</a> › {c.code}</nav>
-  <h1>{c.name} <span class="muted">({c.code})</span></h1>
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image} markdown={`/currencies/${c.slug}.md`}>
+  <nav class="breadcrumb"><a href="/finance/">World Finance</a> › <a href="/currencies/">Currencies</a> › {c.code}</nav>
+  <h1>{flag && <img class="fin-flag fin-flag-lg" src={flag.path} alt={flag.alt} width="48" height="36" decoding="async" />}{titleCase(c.name)} <span class="muted">({c.code})</span></h1>
   <p class="lede">{lede} {issuerText} {units}</p>
 
   <dl class="facts">
@@ -89,7 +99,7 @@ const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 
   <h2>Where the {c.name} is used</h2>
   <ul class="entity-list">
-    {c.places.map((p) => <li><a href={`/country/${p.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(p.iso2)}</span> {p.name}</a></li>)}
+    {c.places.map((p) => <li><a href={`/country/${p.id}/`}>{getMedia(p.id).flag ? <img class="fin-flag" src={getMedia(p.id).flag.path} alt="" width="24" height="18" loading="lazy" decoding="async" /> : <span class="flag" aria-hidden="true">{flagEmoji(p.iso2)}</span>} {p.name}</a></li>)}
   </ul>
 
   {annual.length > 0 && <>

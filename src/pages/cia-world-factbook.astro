@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { getEntities, publicFields, getSources, CATEGORIES } from '../lib/data.js';
 import { webPage, breadcrumbs } from '../lib/seo.js';
@@ -13,7 +14,7 @@ const sovereign = getEntities().filter((e) => e.kind === 'sovereign').length;
 ---
 <Base title={title} description={description} jsonld={jsonld}>
   <div class="prose">
-    <h1 style="margin-top:40px">{title}</h1>
+    <h1 style="margin-top:40px">{titleCase(title)}</h1>
     <p class="lede">The CIA ended <em>The World Factbook</em> on 4 February 2026 and took its website offline. The Diplomatica Factbook carries its final edition forward: every country, every section, with each fact's source and year, and newer figures added from open official sources.</p>
 
     <h2 id="what-happened">The CIA discontinued the Factbook in February 2026</h2>

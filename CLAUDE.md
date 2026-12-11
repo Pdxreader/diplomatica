@@ -5,3 +5,6 @@
 - Every fact shown or served must carry source, license and period. Don't add values without a `source.json`.
 - New data goes in `datasets/<source-id>/` (see `datasets/README.md`); run `npm test` after.
 - Ask the owner before anything that costs money or goes live (hosting, DNS, paid APIs).
+- Every new page meets the SEO and agent standard in `docs/new-page-checklist.md` before it goes live; `npm run check:seo` enforces most of it.
+- A change to a page that has translations goes into every language version (`/es/ /zh/ /ja/ /ko/ /ar/ /fr/ /pt/ /de/`) in the same PR.
+- English page titles and `<h1>`s use Title Case (`src/lib/title-case.js`); section headings and questions use sentence case.

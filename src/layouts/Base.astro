@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ORG, WEBSITE, GA_ID } from '../lib/seo.js';
+import { titleCase } from '../lib/title-case.js';
 import { LOCALES, ENGLISH, localeOf, dirOf, splitLang, isTranslatable, langPath } from '../i18n/locales.js';
 import { strings, translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
@@ -21,7 +22,8 @@ const rankKeys = translatedRankKeys();
 const alternates = !noindex && isTranslatable(basePath, rankKeys)
   ? [ENGLISH, ...active].map((l) => ({ ...l, href: new URL(langPath(l.code, basePath), Astro.site).href, path: langPath(l.code, basePath) }))
   : [];
-const fullTitle = title ? `${title} | Diplomatica` : (T ? T.homeTitle : 'Diplomatica Factbook: country facts you can cite');
+// English titles use Title Case (see src/lib/title-case.js); other languages keep their own rules.
+const fullTitle = title ? `${lang === 'en' ? titleCase(title) : title} | Diplomatica` : (T ? T.homeTitle : 'Diplomatica Factbook: Country Facts You Can Cite');
 const L = (p) => langPath(lang, p);
 const navHref = (p) => (lang !== 'en' && isTranslatable(p, rankKeys) ? L(p) : p);
 // Banner text for each language, so the browser can offer the version a visitor's browser asks for.

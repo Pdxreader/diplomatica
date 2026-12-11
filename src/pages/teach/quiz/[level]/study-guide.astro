@@ -1,4 +1,5 @@
 ---
+import { titleCase } from '../../../../lib/title-case.js';
 // World Quiz guided study guide for one level: a week-by-week plan, map skills,
 // memory tips, top-ten lists, a study table for every region with "check yourself"
 // questions, and the answers at the back. Every figure in the tables is cited.
@@ -117,7 +118,7 @@ const numbered = tables.map((t) => checks[t.region].map((q) => ({ q, n: ++checkN
   <nav class="breadcrumb"><a href="/teach/">For teachers</a> / <a href="/teach/quiz/">World Quiz</a> / <a href={`/teach/quiz/${lv.id}/`}>{lv.label}</a></nav>
   <header class="teach-hero">
     <p class="eyebrow">{QUIZ_NAME} · {lv.label} · {lv.grades}</p>
-    <h1>{lv.label} study guide</h1>
+    <h1>{titleCase(`${lv.label} study guide`)}</h1>
     <p class="lede">A {weeks.length}-week plan to get ready for a geography or social studies quiz. Study a little most days, check yourself at the end of each region, and take one practice test a week.</p>
   </header>
   <div class="teach-actions no-print">

@@ -10,14 +10,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { getEntity, getLicenses, getSources, history as obsHistory, SITE } from './data.js';
+import { getEntity, getLicenses, getSources, getMedia, history as obsHistory, SITE } from './data.js';
 
 const ROOT = process.cwd();
 const readIf = (p, fallback) => { const f = path.join(ROOT, p); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback; };
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
 
 export const FIN = {
-  hubTitle: 'World finance: currencies, exchange rates and crypto',
+  hubTitle: 'World Finance: currencies, exchange rates and crypto',
   hubLede: 'Exchange rates for the world’s currencies from central banks, and plain-language guides to the major cryptocurrencies, with every figure cited and dated.',
   currenciesTitle: 'World currencies and exchange rates',
   cryptoTitle: 'Cryptocurrencies: prices and plain-language guides',
@@ -209,3 +209,23 @@ export const financeUrl = (p) => `${SITE}${p}`;
 
 // Stablecoins and tokenized gold say what they track; link USD-pegged coins to the dollar page.
 export const peggedCurrency = (c) => (c.pegged_to === 'USD' ? getCurrency('USD') : null);
+
+// ---------- images ----------
+// The flag that stands for a currency: its issuing country, or the only place that
+// uses it, or the EU flag for the euro. Shared currencies with no single issuer (CFA
+// francs, East Caribbean dollar) get none, so no one country's flag stands for all.
+export function currencyFlag(c) {
+  const e = c.issuer ?? (c.places.length === 1 || c.places[0]?.id === 'european-union' ? c.places[0] : null);
+  const f = e && getMedia(e.id).flag;
+  return f ? { path: f.path, alt: `Flag of ${e.name}`, entity: e } : null;
+}
+// Share image (1200x630) for a finance page, made by scripts/media/build-finance-cards.mjs.
+export const FINANCE_CARD_DIR = '/media/cards/finance';
+export function financeCard(name, alt) {
+  const p = `${FINANCE_CARD_DIR}/${name}.jpg`;
+  return fs.existsSync(path.join(ROOT, 'public', p)) ? { path: p, width: 1200, height: 630, alt } : undefined;
+}
+
+// The currency a place uses (its first listed currency), for links from country pages.
+const getByPlace = once(() => { const m = new Map(); for (const c of getCurrencies()) for (const p of c.places) if (!m.has(p.id)) m.set(p.id, c); return m; });
+export const currencyOfPlace = (entityId) => getByPlace().get(entityId) ?? null;

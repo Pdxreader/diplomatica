@@ -5,7 +5,7 @@ const sources = [...getSources().values()];
 const licenses = getLicenses();
 ---
 <Base title="Sources and licenses" description="Where every figure in the Diplomatica Factbook comes from, and the license it is published under.">
-  <h1 style="margin-top:40px">Sources and licenses</h1>
+  <h1 style="margin-top:40px">Sources and Licenses</h1>
   <p class="lede">Every fact names one of these sources. When two sources cover the same field, the page shows the most recent period, and then the source with higher priority. Older values are kept, never overwritten.</p>
   {sources.map((s) => (
     <section id={s.id} class="card" style="padding:18px 20px;margin:16px 0">

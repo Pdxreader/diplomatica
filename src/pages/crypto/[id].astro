@@ -1,10 +1,11 @@
 ---
+import { titleCase } from '../../lib/title-case.js';
 // One page per coin: our plain-language guide, key facts and market data.
 import Base from '../../layouts/Base.astro';
 import '../../styles/finance.css';
 import LineChart from '../../components/finance/LineChart.astro';
 import FinanceNotice from '../../components/finance/FinanceNotice.astro';
-import { FIN, getCoins, getCoin, getCoinCatalog, asOfText, longDate, fmtUsd, fmtPct, fmtCount, peggedCurrency } from '../../lib/finance.js';
+import { FIN, getCoins, getCoin, getCoinCatalog, asOfText, longDate, fmtUsd, fmtPct, fmtCount, peggedCurrency, financeCard } from '../../lib/finance.js';
 import { SITE } from '../../lib/data.js';
 import { breadcrumbs, fitDescription } from '../../lib/seo.js';
 
@@ -26,18 +27,19 @@ const faq = [
   [`Who created ${c.name}?`, `${c.name} was created by ${c.created_by} and launched in ${c.launched}.`],
   ...(supplyCap ? [[`Is there a limit on how many ${c.symbol} can exist?`, `Yes. The maximum supply is ${supplyCap}.${c.circulating ? ` About ${fmtCount(c.circulating)} are in circulation (${longDate(c.as_of)}).` : ''}`]] : c.pegged_to ? [] : [[`Is there a limit on how many ${c.symbol} can exist?`, `${c.name} has no fixed maximum supply.`]]),
 ];
+const image = financeCard(`coin-${c.slug}`, `${c.name} (${c.symbol}) guide on the Diplomatica Factbook`);
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${SITE}/crypto/${c.slug}/#page`, url: `${SITE}/crypto/${c.slug}/`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed,
+  { '@type': 'WebPage', '@id': `${SITE}/crypto/${c.slug}/#page`, url: `${SITE}/crypto/${c.slug}/`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: 1200, height: 630, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}),
     about: { '@type': 'Thing', name: c.name, alternateName: c.symbol, sameAs: d.homepage || undefined } },
   { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  breadcrumbs([['World finance', '/finance/'], ['Crypto', '/crypto/'], [`${c.name} (${c.symbol})`, `/crypto/${c.slug}/`]]),
+  breadcrumbs([['World Finance', '/finance/'], ['Crypto', '/crypto/'], [`${c.name} (${c.symbol})`, `/crypto/${c.slug}/`]]),
 ];
 const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="finance">
-  <nav class="breadcrumb"><a href="/finance/">World finance</a> › <a href="/crypto/">Crypto</a> › {c.symbol}</nav>
+<Base title={title} description={description} jsonld={jsonld} nav="finance" image={image}>
+  <nav class="breadcrumb"><a href="/finance/">World Finance</a> › <a href="/crypto/">Crypto</a> › {c.symbol}</nav>
   <p class="eyebrow">{c.kind}</p>
-  <h1>{c.name} <span class="muted">({c.symbol})</span></h1>
+  <h1>{titleCase(c.name)} <span class="muted">({c.symbol})</span></h1>
   {c.price != null && <p class="coin-head"><span class="price">{fmtUsd(c.price)}</span> <span class={`chg ${cls(c.ch24)}`}>{fmtPct(c.ch24)} in 24 hours</span> <span class="asof">as of {asOfText(c.as_of)}</span></p>}
 
   <h2>What is {c.name}?</h2>

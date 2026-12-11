@@ -4,6 +4,8 @@ export default {
     nav: { countries: '国家', rank: '排名', compare: '比较', holidays: '节假日', finance: '金融', api: 'API', about: '关于' },
     skip: '跳到正文',
     language: '语言',
+    // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    exchangeRate: '汇率',
     themeDark: '切换到深色模式', themeLight: '切换到浅色模式',
     tagline: '可信、可引用的国家数据。',
     baseData: '基础数据：美国中央情报局《世界概况》（<em>World Factbook</em>）最终版（公有领域）。独立运营，不隶属于任何政府。',

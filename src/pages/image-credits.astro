@@ -12,7 +12,7 @@ const maps = rows.filter((r) => r.m.locator_map).length;
 const byLicense = Object.entries(photos.reduce((n, { m }) => ({ ...n, [m.photo.license_name ?? m.photo.license_id]: (n[m.photo.license_name ?? m.photo.license_id] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
 ---
 <Base title="Image credits" description={description} jsonld={jsonld}>
-  <h1 style="margin-top:40px">Image credits</h1>
+  <h1 style="margin-top:40px">Image Credits</h1>
   <p class="lede">Thank you to the photographers and projects whose work illustrates this site. Every image here can be reused under the license shown, crediting its author.</p>
 
   <div class="prose">

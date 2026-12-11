@@ -1,0 +1,72 @@
+---
+// World map for the finance hub: every country shaded by how its currency moved
+// against the US dollar over the past year (central bank reference rates). Server-
+// rendered SVG from data/world-map.json (Natural Earth, public domain), so it works
+// for readers, crawlers and screenshots, with a hover title on every country.
+// The map is Diplomatica's own work (CC BY 4.0), drawn from cited ECB/NBP rates.
+import { worldMap } from '../../lib/charts.js';
+import { getCurrencies, longDate, fmtPct, fxAsOf } from '../../lib/finance.js';
+
+const m = worldMap();
+// One currency per place: the first currency listing it (catalog order puts the legal tender first).
+const byPlace = new Map();
+for (const c of getCurrencies()) for (const p of c.places) if (!byPlace.has(p.id)) byPlace.set(p.id, c);
+
+const CLASSES = [
+  { id: 'd2', test: (v) => v <= -20, text: 'Fell 20% or more' },
+  { id: 'd1', test: (v) => v <= -5, text: 'Fell 5–20%' },
+  { id: 'n', test: (v) => v < 5, text: 'Within 5%' },
+  { id: 'u1', test: (v) => v < 20, text: 'Rose 5–20%' },
+  { id: 'u2', test: () => true, text: 'Rose 20% or more' },
+];
+const classOf = (c) => {
+  if (!c) return 'none';
+  if (c.code === 'USD') return 'usd';
+  const v = c.change?.y1;
+  return v == null ? 'none' : CLASSES.find((k) => k.test(v)).id;
+};
+const tip = (id) => {
+  const c = byPlace.get(id);
+  if (!c) return 'No rate data';
+  if (c.code === 'USD') return `${c.places.find((p) => p.id === id)?.name ?? ''}: US dollar (USD)`;
+  const v = c.change?.y1;
+  const name = c.places.find((p) => p.id === id)?.name ?? '';
+  return `${name}: ${c.name} (${c.code})${v == null ? ', no rate data' : `, ${fmtPct(v)} against the US dollar in a year`}`;
+};
+const counts = Object.fromEntries([...CLASSES.map((k) => k.id), 'usd', 'none'].map((k) => [k, 0]));
+for (const id of Object.keys(m.paths)) counts[classOf(byPlace.get(id))]++;
+const asOf = longDate(fxAsOf());
+const label = `World map: each country shaded by how much its currency rose or fell against the US dollar in the year to ${asOf}`;
+---
+<figure class="cur-map" aria-label={label}>
+  <figcaption class="cm-cap">How the world’s currencies moved against the US dollar in the past year</figcaption>
+  <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={label}>
+    {Object.entries(m.paths).map(([id, d]) => {
+      const c = byPlace.get(id);
+      const path = <path d={d} class={`cm-${classOf(c)}`}><title>{tip(id)}</title></path>;
+      return c ? <a href={`/currencies/${c.slug}/`} aria-label={tip(id)}>{path}</a> : path;
+    })}
+  </svg>
+  <div class="cm-legend">
+    {CLASSES.map((k) => <span><i class={`cm-${k.id}`}></i>{k.text} ({counts[k.id]})</span>)}
+    <span><i class="cm-usd"></i>Uses the US dollar ({counts.usd})</span>
+    <span><i class="cm-none"></i>No rate data</span>
+  </div>
+  <p class="small muted">Change in each currency’s value against the US dollar over 12 months to {asOf}, from European Central Bank and National Bank of Poland reference rates. Map: Diplomatica (CC BY 4.0), borders from Natural Earth (public domain). Select a country to open its currency.</p>
+</figure>
+<style>
+  .cur-map { margin: 22px 0 10px; }
+  .cm-cap { font: 600 1rem var(--sans); margin-bottom: 8px; }
+  .cur-map svg { width: 100%; height: auto; display: block; }
+  .cur-map path { stroke: var(--surface); stroke-width: .5; }
+  .cur-map a:hover path, .cur-map a:focus path { stroke: var(--ink); stroke-width: 1.2; }
+  .cm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin: 8px 0 4px; }
+  .cm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  /* Diverging: warm = weaker against the dollar, teal = stronger. */
+  .cm-d2 { fill: #b4553d; background: #b4553d; } .cm-d1 { fill: #e5a58e; background: #e5a58e; }
+  .cm-n { fill: #e9e4d8; background: #e9e4d8; }
+  .cm-u1 { fill: #8fc9c4; background: #8fc9c4; } .cm-u2 { fill: #1f7a6d; background: #1f7a6d; }
+  .cm-usd { fill: #6d7fa8; background: #6d7fa8; } .cm-none { fill: var(--q-none); background: var(--q-none); }
+  :global(:root[data-theme="dark"]) .cm-n { fill: #4a4f57; background: #4a4f57; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .cm-n { fill: #4a4f57; background: #4a4f57; } }
+</style>
