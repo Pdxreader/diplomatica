@@ -11,7 +11,7 @@ import { fin, fmtRate, fmtUsd, fmtPct, fmtDate, fmtDateTime, currencyName, capNa
 import { langPath } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
 import { SITE } from '../../../lib/data.js';
-import { breadcrumbs, dataset, fitDescription } from '../../../lib/seo.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../../lib/seo.js';
 
 const { lang = 'en' } = Astro.props;
 const F = fin(lang), H = F.hub;
@@ -28,7 +28,7 @@ const modified = [fxAsOf(), cryptoAsOf()].filter(Boolean).sort().at(-1)?.slice(0
 const jsonld = [
   { '@type': 'CollectionPage', '@id': `${SITE}${L('/finance/')}#page`, url: `${SITE}${L('/finance/')}`, name: title, description, inLanguage: lang,
     isPartOf: { '@id': `${SITE}/#website` }, ...(modified ? { dateModified: modified } : {}),
-    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${SITE}${image.path}`, width: image.width, height: image.height, caption: image.alt, creditText: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/' } } : {}) },
+    ...(image ? { primaryImageOfPage: ownImageObject({ path: image.path, width: image.width, height: image.height, alt: image.alt }) } : {}) },
   dataset({
     path: L('/finance/'), name: H.datasetName, description: H.datasetDesc(withRates.length),
     keywords: ['exchange rates', 'currencies', 'foreign exchange', 'ECB reference rates', 'NBP'], sourceIds: ['ecb-eurofxref', 'nbp-rates'],
