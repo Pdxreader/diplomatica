@@ -1,0 +1,91 @@
+---
+// One page per coin: our plain-language guide, key facts and market data.
+import Base from '../../layouts/Base.astro';
+import '../../styles/finance.css';
+import LineChart from '../../components/finance/LineChart.astro';
+import FinanceNotice from '../../components/finance/FinanceNotice.astro';
+import { FIN, getCoins, getCoin, getCoinCatalog, asOfText, longDate, fmtUsd, fmtPct, fmtCount, peggedCurrency } from '../../lib/finance.js';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription } from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return getCoins().map((c) => ({ params: { id: c.slug } }));
+}
+const c = getCoin(Astro.params.id);
+const d = c.details ?? {};
+const cat = getCoinCatalog();
+const related = getCoins().filter((x) => x.kind === c.kind && x.id !== c.id).slice(0, 6);
+const peg = peggedCurrency(c);
+const year = c.pts.filter(([dt]) => dt >= new Date(Date.parse(c.pts.at(-1)?.[0] ?? '2026-01-01') - 365 * 864e5).toISOString().slice(0, 10));
+const first = c.about.split(/(?<=\.)\s/)[0];
+const title = `${c.name} (${c.symbol}): what it is, price and key facts`;
+const description = fitDescription([first, `${c.name} launched in ${c.launched}.`, 'Price, supply and key facts.']);
+const supplyCap = c.max ? `${fmtCount(c.max)} ${c.symbol}` : c.supply_cap ?? null;
+const faq = [
+  [`What is ${c.name}?`, c.about],
+  [`Who created ${c.name}?`, `${c.name} was created by ${c.created_by} and launched in ${c.launched}.`],
+  ...(supplyCap ? [[`Is there a limit on how many ${c.symbol} can exist?`, `Yes. The maximum supply is ${supplyCap}.${c.circulating ? ` About ${fmtCount(c.circulating)} are in circulation (${longDate(c.as_of)}).` : ''}`]] : c.pegged_to ? [] : [[`Is there a limit on how many ${c.symbol} can exist?`, `${c.name} has no fixed maximum supply.`]]),
+];
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}/crypto/${c.slug}/#page`, url: `${SITE}/crypto/${c.slug}/`, name: title, description, dateModified: c.as_of?.slice(0, 10) || cat.reviewed,
+    about: { '@type': 'Thing', name: c.name, alternateName: c.symbol, sameAs: d.homepage || undefined } },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumbs([['World finance', '/finance/'], ['Crypto', '/crypto/'], [`${c.name} (${c.symbol})`, `/crypto/${c.slug}/`]]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance">
+  <nav class="breadcrumb"><a href="/finance/">World finance</a> › <a href="/crypto/">Crypto</a> › {c.symbol}</nav>
+  <p class="eyebrow">{c.kind}</p>
+  <h1>{c.name} <span class="muted">({c.symbol})</span></h1>
+  {c.price != null && <p class="coin-head"><span class="price">{fmtUsd(c.price)}</span> <span class={`chg ${cls(c.ch24)}`}>{fmtPct(c.ch24)} in 24 hours</span> <span class="asof">as of {asOfText(c.as_of)}</span></p>}
+
+  <h2>What is {c.name}?</h2>
+  <p class="lede" style="font-size:1.08rem">{c.about}</p>
+  {peg && <p class="small">Designed to track the <a href={`/currencies/${peg.slug}/`}>US dollar</a>.</p>}
+
+  <dl class="facts">
+    {c.rank && <div class="fact"><dt>Size rank</dt><dd>#{c.rank}<span class="yr">of {getCoins().filter((x) => x.rank).length} coins here</span></dd></div>}
+    {c.market_cap != null && <div class="fact"><dt>Market cap</dt><dd>{fmtUsd(c.market_cap, { compact: true })}</dd></div>}
+    {c.volume != null && <div class="fact"><dt>24h volume</dt><dd>{fmtUsd(c.volume, { compact: true })}</dd></div>}
+    {c.circulating != null && <div class="fact"><dt>Circulating supply</dt><dd>{fmtCount(c.circulating)}<span class="yr">{c.symbol}</span></dd></div>}
+    <div class="fact"><dt>Maximum supply</dt><dd>{supplyCap ?? (c.pegged_to ? 'None (issued on demand)' : 'No fixed cap')}</dd></div>
+    {c.ath != null && <div class="fact"><dt>All-time high</dt><dd>{fmtUsd(c.ath)}<span class="yr">{c.ath_note?.replace('Reached ', '')}</span></dd></div>}
+    {c.ch1y != null && <div class="fact"><dt>1-year change</dt><dd class={`chg ${cls(c.ch1y)}`}>{fmtPct(c.ch1y)}</dd></div>}
+    <div class="fact"><dt>Launched</dt><dd>{c.launched}</dd></div>
+    <div class="fact"><dt>How it reaches agreement</dt><dd style="font-size:1rem">{c.consensus}</dd></div>
+    <div class="fact"><dt>Created by</dt><dd style="font-size:1rem">{c.created_by}</dd></div>
+    {c.pegged_to && <div class="fact"><dt>Tracks</dt><dd>{c.pegged_to}</dd></div>}
+  </dl>
+
+  {year.length > 1 && <>
+    <h2>{c.name} price, past year</h2>
+    <LineChart pts={year} label={`${c.name} price in US dollars`} format={(n) => fmtUsd(n)} />
+    <p class="small muted">Last price of each day (UTC). Past prices do not predict future prices.</p>
+  </>}
+
+  {(d.homepage || d.whitepaper || d.explorer || d.github) && <>
+    <h2>Official links</h2>
+    <ul class="small">
+      {d.homepage && <li>Website: <a href={d.homepage} rel="external nofollow">{d.homepage.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></li>}
+      {d.whitepaper && <li>Whitepaper or documentation: <a href={d.whitepaper} rel="external nofollow">{d.whitepaper.replace(/^https?:\/\//, '').slice(0, 60)}</a></li>}
+      {d.explorer && <li>Block explorer: <a href={d.explorer} rel="external nofollow">{d.explorer.replace(/^https?:\/\//, '').slice(0, 60)}</a></li>}
+      {d.github && <li>Source code: <a href={d.github} rel="external nofollow">{d.github.replace(/^https?:\/\//, '')}</a></li>}
+    </ul>
+    <p class="small muted">Links as listed by CoinGecko. Check addresses carefully: scam sites often copy crypto projects.</p>
+  </>}
+
+  {related.length > 0 && <>
+    <h2>Other coins of this type</h2>
+    <ul class="pill-list">{related.map((r) => <li><a href={`/crypto/${r.slug}/`}>{r.name} ({r.symbol})</a></li>)}</ul>
+  </>}
+
+  <section class="answers"><h2>Quick answers</h2><div class="qa-grid">{faq.slice(1).map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
+
+  <h2>Sources</h2>
+  <ul class="fin-sources small">
+    <li>Guide, launch year, consensus and creators: written by Diplomatica editors, reviewed {longDate(cat.reviewed)}. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    {c.price != null && <li>Price, market cap, volume, supply and history: <a href={c.url} rel="external">CoinGecko</a>, {asOfText(c.as_of)}. <a href="https://www.coingecko.com/en/api" rel="external">{FIN.poweredBy}</a>. Shown under CoinGecko's API terms; not included in our API or data files.</li>}
+  </ul>
+  <FinanceNotice kind="crypto" />
+</Base>

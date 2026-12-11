@@ -1,0 +1,79 @@
+---
+// The major cryptocurrencies: market table and a plain-language primer.
+import Base from '../../layouts/Base.astro';
+import '../../styles/finance.css';
+import FinanceNotice from '../../components/finance/FinanceNotice.astro';
+import { FIN, getCoins, getCoinCatalog, cryptoAsOf, asOfText, fmtUsd, fmtPct, fmtCount } from '../../lib/finance.js';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs } from '../../lib/seo.js';
+
+const coins = getCoins();
+const priced = coins.filter((c) => c.price != null);
+const kinds = [...new Set(coins.map((c) => c.kind))].sort();
+const asOf = cryptoAsOf();
+const total = priced.reduce((s, c) => s + (c.market_cap ?? 0), 0);
+const title = `Cryptocurrency prices and guides: ${coins.length} major coins explained`;
+const description = `Prices and plain-language guides for ${coins.length} major cryptocurrencies, including Bitcoin, Ethereum, Solana and XRP. No meme coins.`;
+const PRIMER = [
+  ['What is a cryptocurrency?', 'A digital asset recorded on a blockchain: a shared ledger copied across many computers, which agree on new entries by following the same rules, so no bank or company has to keep the record.'],
+  ['Coin or token?', 'A coin is native to its own blockchain (bitcoin, ether, SOL) and usually pays its fees. A token is created by a program running on someone else’s blockchain, such as the many tokens on Ethereum.'],
+  ['Proof of work and proof of stake', 'The two main ways networks agree on new blocks. In proof of work, miners compete using computing power and electricity (Bitcoin). In proof of stake, validators lock up coins as a deposit they lose if they cheat (Ethereum since 2022).'],
+  ['Stablecoins', 'Tokens designed to keep a steady price, usually one US dollar. Most are backed by cash and government bonds held by a company; some by other crypto. They can lose their peg if the backing fails.'],
+  ['Layer 2 networks', 'Systems that process transactions away from a main blockchain such as Ethereum and post the results back, to make them cheaper while relying on the main chain for security.'],
+  ['Market capitalization', 'Price multiplied by circulating supply. It describes the size of a coin’s market, not money invested in it, and can change quickly.'],
+  ['Circulating, total and maximum supply', 'Circulating supply is what can be traded now; total supply includes locked coins; maximum supply is the cap set by the rules, if there is one. Bitcoin is capped at 21 million; ether has no cap.'],
+];
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/crypto/#page`, url: `${SITE}/crypto/`, name: title, description, dateModified: asOf?.slice(0, 10) || undefined },
+  { '@type': 'ItemList', name: 'Major cryptocurrencies', numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/crypto/${c.slug}/`, name: `${c.name} (${c.symbol})` })) },
+  { '@type': 'FAQPage', mainEntity: PRIMER.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumbs([['World finance', '/finance/'], ['Crypto', '/crypto/']]),
+];
+const cls = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
+const excluded = getCoinCatalog().excluded;
+---
+<Base title={title} description={description} jsonld={jsonld} nav="finance">
+  <nav class="breadcrumb"><a href="/finance/">World finance</a> › Crypto</nav>
+  <h1>{FIN.cryptoTitle}</h1>
+  <p class="lede">{coins.length} of the largest cryptocurrencies, each with a plain-language guide to what it is, who made it and how it works. We leave out meme coins and wrapped or staked copies of other coins.</p>
+  <FinanceNotice kind="crypto" />
+  {asOf && <p class="asof">Prices as of {asOfText(asOf)}, updated every six hours. Together these coins are worth about {fmtUsd(total, { compact: true })}.</p>}
+  <label for="c-filter" class="visually-hidden">Filter coins</label>
+  <input id="c-filter" class="fin-filter" type="search" placeholder="Filter by name, symbol or type" data-filter="coin-table" />
+  <div class="table-wrap"><table class="fin-table" id="coin-table">
+    <thead><tr><th class="num">#</th><th>Coin</th><th>Type</th><th class="num">Price</th><th class="num">24 hours</th><th class="num">7 days</th><th class="num">Market cap</th><th class="num">24h volume</th><th class="num">Circulating supply</th></tr></thead>
+    <tbody>
+      {coins.map((c) => (
+        <tr data-q={`${c.name} ${c.symbol} ${c.kind}`.toLowerCase()}>
+          <td class="num muted">{c.rank ?? ''}</td>
+          <td><a href={`/crypto/${c.slug}/`}><span class="sym">{c.symbol}</span>{c.name}</a></td>
+          <td class="small muted">{c.kind}</td>
+          <td class="num">{fmtUsd(c.price)}</td>
+          <td class={`num ${cls(c.ch24)}`}>{fmtPct(c.ch24)}</td>
+          <td class={`num ${cls(c.ch7)}`}>{fmtPct(c.ch7)}</td>
+          <td class="num">{fmtUsd(c.market_cap, { compact: true })}</td>
+          <td class="num">{fmtUsd(c.volume, { compact: true })}</td>
+          <td class="num small">{c.circulating ? `${fmtCount(c.circulating)} ${c.symbol}` : ''}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach((inp) => {
+      const rows = document.querySelectorAll(`#${inp.dataset.filter} tbody tr`);
+      inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); rows.forEach((r) => { r.hidden = q && !r.dataset.q.includes(q); }); });
+    });
+  </script>
+  <p class="small muted">Rank is among the coins listed here, by market cap. Price and market data: <a href="https://www.coingecko.com/en/api" rel="external">{FIN.poweredBy}</a>.</p>
+
+  <h2>By type</h2>
+  <ul class="pill-list">{kinds.map((k) => <li><a href={`#type-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{k} ({coins.filter((c) => c.kind === k).length})</a></li>)}</ul>
+  <div class="region-grid">
+    {kinds.map((k) => <div id={`type-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><h3>{k}</h3><ul class="small" style="padding-left:18px">{coins.filter((c) => c.kind === k).map((c) => <li><a href={`/crypto/${c.slug}/`}>{c.name}</a> ({c.symbol})</li>)}</ul></div>)}
+  </div>
+
+  <section class="answers"><h2>Crypto basics</h2><div class="qa-grid">{PRIMER.map(([q, a]) => <div class="qa"><h3>{q}</h3><p>{a}</p></div>)}</div></section>
+
+  <h2>What we leave out</h2>
+  <p class="small">We cover coins with a clear purpose and a large market. We do not list meme coins (coins whose value rests on a joke or a personality, such as Dogecoin and Shiba Inu), or wrapped, bridged and staked copies of coins already listed (such as Wrapped Bitcoin and Lido Staked Ether). {excluded.length} such coins are excluded at the moment.</p>
+</Base>

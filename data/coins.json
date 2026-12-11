@@ -1,0 +1,748 @@
+{
+ "reviewed": "2026-12-10",
+ "license_id": "cc-by-4.0",
+ "author": "Diplomatica editors",
+ "note": "Explainers written by Diplomatica for each coin (CC BY 4.0). Facts that change, such as supply, come from the coingecko dataset. Edit a coin here; the ids are CoinGecko API ids. \"excluded\" lists coins kept out on purpose (meme coins, wrapped or staked copies).",
+ "coins": [
+  {
+   "id": "bitcoin",
+   "symbol": "BTC",
+   "name": "Bitcoin",
+   "kind": "Payments and store of value",
+   "launched": "2009",
+   "consensus": "Proof of work (SHA-256)",
+   "created_by": "Satoshi Nakamoto (a pseudonym)",
+   "about": "Bitcoin was the first cryptocurrency. It runs on a public ledger, the blockchain, kept by thousands of computers with no central bank or company in charge. New bitcoins are created as a reward for miners, who use computing power to add blocks of transactions. The rules cap the supply at 21 million coins, and the reward per block halves about every four years. Many people treat it as a store of value, sometimes called digital gold.",
+   "supply_cap": "21 million BTC"
+  },
+  {
+   "id": "ethereum",
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "kind": "Smart contract platform",
+   "launched": "2015",
+   "consensus": "Proof of stake (since September 2022)",
+   "created_by": "Vitalik Buterin and co-founders",
+   "about": "Ethereum is a blockchain that runs programs called smart contracts, so people can build applications such as exchanges, lending services, games and tokens on top of it. Its coin, ether (ETH), pays the fees for using the network. In September 2022 Ethereum switched from mining to proof of stake (an upgrade known as the Merge), which cut its energy use by more than 99 percent. There is no fixed cap on supply; part of every fee is destroyed."
+  },
+  {
+   "id": "tether",
+   "symbol": "USDT",
+   "name": "Tether",
+   "kind": "Stablecoin",
+   "launched": "2014",
+   "consensus": "Issued by a company (runs on several blockchains)",
+   "created_by": "Tether Limited",
+   "about": "Tether (USDT) is a stablecoin: a token designed to stay worth one US dollar. Tether Limited issues a token when a customer deposits dollars and says it backs every token with reserves, mostly short-term US Treasury bills. It is the largest stablecoin and is used on exchanges and for cross-border payments, especially on the Tron and Ethereum blockchains. Its reserves are reported in attestations by an accounting firm rather than a full audit.",
+   "pegged_to": "USD"
+  },
+  {
+   "id": "ripple",
+   "symbol": "XRP",
+   "name": "XRP",
+   "kind": "Payments",
+   "launched": "2012",
+   "consensus": "XRP Ledger consensus protocol (no mining)",
+   "created_by": "David Schwartz, Jed McCaleb and Arthur Britto",
+   "about": "XRP is the coin of the XRP Ledger, a blockchain designed for fast, low-cost payments between currencies. All 100 billion XRP were created when the ledger launched in 2012, so none are mined. The company Ripple, which holds a large share of the supply, uses XRP in products for banks and payment firms. Transactions settle in a few seconds, confirmed by a set of validators that agree on the order of transactions.",
+   "supply_cap": "100 billion XRP"
+  },
+  {
+   "id": "binancecoin",
+   "symbol": "BNB",
+   "name": "BNB",
+   "kind": "Exchange token and smart contract platform",
+   "launched": "2017",
+   "consensus": "Proof of staked authority (BNB Smart Chain)",
+   "created_by": "Binance",
+   "about": "BNB was launched in 2017 by Binance, the world's largest crypto exchange by trading volume. It began as a discount token for trading fees and is now the coin of BNB Smart Chain, a blockchain compatible with Ethereum's apps. Binance regularly destroys (burns) part of the supply, with a stated aim of reducing it from 200 million to 100 million coins."
+  },
+  {
+   "id": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "kind": "Smart contract platform",
+   "launched": "2020",
+   "consensus": "Proof of stake with proof of history",
+   "created_by": "Anatoly Yakovenko (Solana Labs)",
+   "about": "Solana is a blockchain built for speed and low fees, able to handle thousands of transactions per second. It adds a timekeeping technique called proof of history to proof of stake, so validators agree on the order of events quickly. Solana is widely used for trading, payments, stablecoins and digital collectibles. It went live in 2020 and has had several outages in its early years, which later upgrades aimed to prevent."
+  },
+  {
+   "id": "usd-coin",
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "kind": "Stablecoin",
+   "launched": "2018",
+   "consensus": "Issued by a company (runs on several blockchains)",
+   "created_by": "Circle",
+   "about": "USD Coin (USDC) is a stablecoin designed to stay worth one US dollar, issued by the US company Circle. Each token is backed by cash and short-term US government securities held in reserve, and Circle publishes monthly reports on the reserves. USDC runs on many blockchains, including Ethereum and Solana, and is widely used for payments, trading and lending.",
+   "pegged_to": "USD"
+  },
+  {
+   "id": "tron",
+   "symbol": "TRX",
+   "name": "TRON",
+   "kind": "Smart contract platform",
+   "launched": "2017",
+   "consensus": "Delegated proof of stake",
+   "created_by": "Justin Sun",
+   "about": "TRON is a blockchain founded by Justin Sun in 2017. It runs smart contracts and is known for very cheap transfers, which made it the busiest network for moving the Tether (USDT) stablecoin, especially in Asia, Africa and Latin America. Its coin, TRX, pays for network resources. Blocks are produced by 27 \"super representatives\" elected by people who stake TRX."
+  },
+  {
+   "id": "cardano",
+   "symbol": "ADA",
+   "name": "Cardano",
+   "kind": "Smart contract platform",
+   "launched": "2017",
+   "consensus": "Proof of stake (Ouroboros)",
+   "created_by": "Charles Hoskinson (Input Output)",
+   "about": "Cardano is a proof-of-stake blockchain founded by Charles Hoskinson, one of Ethereum's co-founders. Its development is known for peer-reviewed academic research and formal methods. Smart contracts arrived in 2021. Its coin, ada, is named after Ada Lovelace, the 19th-century mathematician, and its supply is capped at 45 billion.",
+   "supply_cap": "45 billion ADA"
+  },
+  {
+   "id": "hyperliquid",
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "kind": "Trading platform (layer 1)",
+   "launched": "2024",
+   "consensus": "Proof of stake (HyperBFT)",
+   "created_by": "Hyperliquid Labs (Jeff Yan)",
+   "about": "Hyperliquid is a blockchain built to run a high-speed exchange for perpetual futures and other trading, with the order book kept entirely on chain. Its HYPE token launched in November 2024 with a large airdrop to users rather than a sale to investors. HYPE is used to pay fees, to stake with validators and to vote on the network's direction."
+  },
+  {
+   "id": "chainlink",
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "kind": "Oracle network",
+   "launched": "2017",
+   "consensus": "Token on Ethereum; nodes run by independent operators",
+   "created_by": "Sergey Nazarov and Steve Ellis",
+   "about": "Chainlink is a network of \"oracles\": services that bring outside information, such as prices, weather or sports results, onto blockchains so smart contracts can use it. Many lending and trading apps rely on its price feeds. Node operators are paid in LINK, a token on Ethereum with a total supply of one billion. Chainlink also runs a system for moving tokens and messages between blockchains (CCIP).",
+   "supply_cap": "1 billion LINK"
+  },
+  {
+   "id": "stellar",
+   "symbol": "XLM",
+   "name": "Stellar",
+   "kind": "Payments",
+   "launched": "2014",
+   "consensus": "Stellar Consensus Protocol",
+   "created_by": "Jed McCaleb and Joyce Kim (Stellar Development Foundation)",
+   "about": "Stellar is a payment network for sending money across borders cheaply and quickly, including in tokens that represent ordinary currencies. Its coin is the lumen (XLM). It is overseen by the non-profit Stellar Development Foundation and is used by money-transfer companies and for issuing stablecoins. The network agrees on transactions through a voting protocol among trusted nodes rather than mining.",
+   "supply_cap": "about 50 billion XLM"
+  },
+  {
+   "id": "bitcoin-cash",
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "kind": "Payments",
+   "launched": "2017",
+   "consensus": "Proof of work (SHA-256)",
+   "created_by": "Bitcoin developers and miners who split from Bitcoin",
+   "about": "Bitcoin Cash split from Bitcoin in August 2017 (a \"hard fork\") after a long dispute about how to scale. Its supporters raised the block size limit so more transactions fit in each block, aiming to make everyday payments cheaper. Anyone who held bitcoin at the time of the split received the same amount of Bitcoin Cash. Like Bitcoin, it is mined and capped at 21 million coins.",
+   "supply_cap": "21 million BCH"
+  },
+  {
+   "id": "sui",
+   "symbol": "SUI",
+   "name": "Sui",
+   "kind": "Smart contract platform",
+   "launched": "2023",
+   "consensus": "Delegated proof of stake",
+   "created_by": "Mysten Labs",
+   "about": "Sui is a blockchain launched in May 2023 by Mysten Labs, a company founded by former engineers of Meta's Diem digital currency project. It uses the Move programming language and treats assets as objects, which lets many unrelated transactions run in parallel. The SUI token pays fees and is staked to secure the network; supply is capped at 10 billion.",
+   "supply_cap": "10 billion SUI"
+  },
+  {
+   "id": "avalanche-2",
+   "symbol": "AVAX",
+   "name": "Avalanche",
+   "kind": "Smart contract platform",
+   "launched": "2020",
+   "consensus": "Avalanche consensus (proof of stake)",
+   "created_by": "Ava Labs (Emin Gün Sirer)",
+   "about": "Avalanche is a smart contract platform launched in 2020 by Ava Labs, led by the computer scientist Emin Gün Sirer. It confirms transactions in about a second using a consensus method in which validators repeatedly sample each other. Organizations can launch their own linked blockchains on Avalanche, which some banks and game studios have tested. AVAX supply is capped at 720 million.",
+   "supply_cap": "720 million AVAX"
+  },
+  {
+   "id": "hedera-hashgraph",
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "kind": "Smart contract platform",
+   "launched": "2019",
+   "consensus": "Hashgraph (proof of stake)",
+   "created_by": "Leemon Baird and Mance Harmon",
+   "about": "Hedera is a public network built on hashgraph, a way of reaching agreement invented by Leemon Baird that is not a traditional blockchain. It is governed by a council of large companies and universities. Hedera is used for payments, tokens and record-keeping, and it charges small fixed fees in US dollar terms. All 50 billion HBAR were created at launch.",
+   "supply_cap": "50 billion HBAR"
+  },
+  {
+   "id": "leo-token",
+   "symbol": "LEO",
+   "name": "UNUS SED LEO",
+   "kind": "Exchange token",
+   "launched": "2019",
+   "consensus": "Token on Ethereum and other chains",
+   "created_by": "iFinex (Bitfinex)",
+   "about": "UNUS SED LEO is the token of iFinex, the company behind the Bitfinex exchange. It was sold in 2019 to raise money after the company lost access to funds held by a payment processor. Holders get lower trading fees on Bitfinex, and iFinex buys back and destroys tokens using part of its revenue and money it recovers."
+  },
+  {
+   "id": "litecoin",
+   "symbol": "LTC",
+   "name": "Litecoin",
+   "kind": "Payments",
+   "launched": "2011",
+   "consensus": "Proof of work (Scrypt)",
+   "created_by": "Charlie Lee",
+   "about": "Litecoin, created by Charlie Lee in 2011, is one of the oldest cryptocurrencies. It is based on Bitcoin's code but makes blocks four times as often (every 2.5 minutes) and uses a different mining method. Its supply is capped at 84 million coins, four times Bitcoin's. It is often used for payments and to test features later considered for Bitcoin.",
+   "supply_cap": "84 million LTC"
+  },
+  {
+   "id": "the-open-network",
+   "symbol": "TON",
+   "name": "Toncoin",
+   "kind": "Smart contract platform",
+   "launched": "2021",
+   "consensus": "Proof of stake",
+   "created_by": "Designed by Telegram; developed by the TON community",
+   "about": "Toncoin is the coin of The Open Network (TON), a blockchain first designed by the team behind the Telegram messaging app. Telegram dropped the project in 2020 after a legal dispute with the US Securities and Exchange Commission, and independent developers carried it on. TON is now closely tied to Telegram again: its wallet and mini-apps run inside Telegram, which has hundreds of millions of users."
+  },
+  {
+   "id": "monero",
+   "symbol": "XMR",
+   "name": "Monero",
+   "kind": "Privacy coin",
+   "launched": "2014",
+   "consensus": "Proof of work (RandomX)",
+   "created_by": "Community developers (anonymous founder)",
+   "about": "Monero is a cryptocurrency built for privacy. Unlike Bitcoin, where anyone can follow payments on the public ledger, Monero hides the sender, the receiver and the amount using techniques such as ring signatures and one-time addresses. Its mining method is designed to work well on ordinary computers. Because of its privacy, several exchanges have removed it under regulatory pressure."
+  },
+  {
+   "id": "ethena-usde",
+   "symbol": "USDe",
+   "name": "Ethena USDe",
+   "kind": "Stablecoin (synthetic dollar)",
+   "launched": "2024",
+   "consensus": "Token on Ethereum",
+   "created_by": "Ethena Labs",
+   "about": "USDe is a \"synthetic dollar\" from Ethena Labs that aims to stay worth one US dollar without holding dollars in a bank. Instead it holds crypto assets such as ether and bitcoin and offsets their price swings with short positions in futures markets. Its yield comes from staking and from funding payments in those markets, which can turn negative, so it carries different risks from cash-backed stablecoins.",
+   "pegged_to": "USD"
+  },
+  {
+   "id": "dai",
+   "symbol": "DAI",
+   "name": "Dai",
+   "kind": "Stablecoin (crypto-backed)",
+   "launched": "2017",
+   "consensus": "Token on Ethereum",
+   "created_by": "MakerDAO (now Sky)",
+   "about": "Dai is a stablecoin that aims to stay worth one US dollar, created by MakerDAO in 2017. Anyone can create Dai by locking up more crypto than they borrow in a smart contract, so it is backed by collateral on the blockchain rather than by a company's bank account. In 2024 MakerDAO renamed itself Sky and introduced a successor stablecoin, USDS; Dai can be swapped one-for-one.",
+   "pegged_to": "USD"
+  },
+  {
+   "id": "polkadot",
+   "symbol": "DOT",
+   "name": "Polkadot",
+   "kind": "Interoperability network",
+   "launched": "2020",
+   "consensus": "Nominated proof of stake",
+   "created_by": "Gavin Wood (Web3 Foundation, Parity Technologies)",
+   "about": "Polkadot, founded by Ethereum co-founder Gavin Wood, connects many specialised blockchains, called parachains or rollups, to a central relay chain that secures them all. This lets the connected chains pass messages and assets to each other. DOT holders stake to secure the network and vote on upgrades and spending through on-chain governance."
+  },
+  {
+   "id": "crypto-com-chain",
+   "symbol": "CRO",
+   "name": "Cronos",
+   "kind": "Exchange token and smart contract platform",
+   "launched": "2018",
+   "consensus": "Proof of stake",
+   "created_by": "Crypto.com",
+   "about": "Cronos (CRO) is the token of the Crypto.com exchange and payments company and of its Cronos blockchains. Holders get benefits such as card rewards and lower fees in Crypto.com's apps. The Cronos chain is compatible with Ethereum's apps."
+  },
+  {
+   "id": "mantle",
+   "symbol": "MNT",
+   "name": "Mantle",
+   "kind": "Layer 2 network",
+   "launched": "2023",
+   "consensus": "Optimistic rollup on Ethereum",
+   "created_by": "Mantle (formerly BitDAO)",
+   "about": "Mantle is a layer 2 network: a system that processes transactions off Ethereum's main chain and then posts the results back to it, making them cheaper while relying on Ethereum for security. It grew out of BitDAO, an investment group associated with the Bybit exchange, which merged into Mantle in 2023. MNT is used for fees and governance."
+  },
+  {
+   "id": "uniswap",
+   "symbol": "UNI",
+   "name": "Uniswap",
+   "kind": "Decentralized exchange",
+   "launched": "2018",
+   "consensus": "Token on Ethereum",
+   "created_by": "Hayden Adams (Uniswap Labs)",
+   "about": "Uniswap is the largest decentralized exchange: a set of smart contracts that let people swap tokens directly from their own wallets, with no company holding their funds. Instead of an order book, prices come from pools of tokens supplied by users, who earn a share of trading fees. UNI, released in 2020, is the governance token holders use to vote on the protocol's future."
+  },
+  {
+   "id": "aave",
+   "symbol": "AAVE",
+   "name": "Aave",
+   "kind": "Lending protocol",
+   "launched": "2017",
+   "consensus": "Token on Ethereum",
+   "created_by": "Stani Kulechov",
+   "about": "Aave is a lending service run by smart contracts. People deposit crypto to earn interest, and others borrow against collateral, with interest rates set automatically by supply and demand. If a loan's collateral falls too far in value, it is sold automatically to repay the loan. AAVE token holders govern the protocol and can stake to backstop it against losses."
+  },
+  {
+   "id": "bitget-token",
+   "symbol": "BGB",
+   "name": "Bitget Token",
+   "kind": "Exchange token",
+   "launched": "2021",
+   "consensus": "Token on several blockchains",
+   "created_by": "Bitget",
+   "about": "Bitget Token (BGB) is the token of the Bitget crypto exchange. Holders get trading-fee discounts and access to token sales on the exchange, and Bitget periodically destroys part of the supply."
+  },
+  {
+   "id": "near",
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "kind": "Smart contract platform",
+   "launched": "2020",
+   "consensus": "Proof of stake (sharded)",
+   "created_by": "Illia Polosukhin and Alexander Skidanov",
+   "about": "NEAR Protocol is a proof-of-stake blockchain that splits its work across shards, so capacity can grow as usage grows. It aims to be easy to use, with readable account names instead of long addresses. One of its co-founders, Illia Polosukhin, co-wrote the 2017 research paper that introduced the transformer model behind many AI systems, and the project now focuses on AI agents as well."
+  },
+  {
+   "id": "ethena",
+   "symbol": "ENA",
+   "name": "Ethena",
+   "kind": "Governance token",
+   "launched": "2024",
+   "consensus": "Token on Ethereum",
+   "created_by": "Ethena Labs",
+   "about": "ENA is the governance token of Ethena, the protocol behind the USDe synthetic dollar. Holders vote on matters such as which assets back USDe and how risk is managed. It launched in April 2024, partly through an airdrop to early users. Its total supply is 15 billion.",
+   "supply_cap": "15 billion ENA"
+  },
+  {
+   "id": "aptos",
+   "symbol": "APT",
+   "name": "Aptos",
+   "kind": "Smart contract platform",
+   "launched": "2022",
+   "consensus": "Proof of stake",
+   "created_by": "Aptos Labs (Mo Shaikh and Avery Ching)",
+   "about": "Aptos is a blockchain launched in October 2022 by Aptos Labs, whose founders worked on Meta's abandoned Diem digital currency. Like Sui, it uses the Move programming language, which was designed to make digital assets safer to program. It processes many transactions in parallel to keep fees low."
+  },
+  {
+   "id": "internet-computer",
+   "symbol": "ICP",
+   "name": "Internet Computer",
+   "kind": "Smart contract platform",
+   "launched": "2021",
+   "consensus": "Proof of stake (chain-key cryptography)",
+   "created_by": "DFINITY Foundation (Dominic Williams)",
+   "about": "The Internet Computer, built by the Swiss DFINITY Foundation, aims to host entire websites and applications on a blockchain, not just financial transactions. Its programs, called canisters, can serve web pages directly to browsers. ICP tokens are converted into \"cycles\" that pay for computing and storage, and are locked up to vote in the network's governance system."
+  },
+  {
+   "id": "ethereum-classic",
+   "symbol": "ETC",
+   "name": "Ethereum Classic",
+   "kind": "Smart contract platform",
+   "launched": "2015 (split 2016)",
+   "consensus": "Proof of work (Etchash)",
+   "created_by": "Ethereum community members who rejected the 2016 fork",
+   "about": "Ethereum Classic is the original Ethereum blockchain, kept running by people who rejected a 2016 change that reversed a large hack of a project called The DAO. The rest of the community moved to the changed chain, which is today's Ethereum. Ethereum Classic still uses mining and has a fixed supply schedule, capped at about 210.7 million coins.",
+   "supply_cap": "about 210.7 million ETC"
+  },
+  {
+   "id": "okb",
+   "symbol": "OKB",
+   "name": "OKB",
+   "kind": "Exchange token",
+   "launched": "2019",
+   "consensus": "Token on several blockchains",
+   "created_by": "OKX",
+   "about": "OKB is the token of the OKX crypto exchange. Holders get lower trading fees and access to token sales, and it is used for fees on X Layer, OKX's own layer 2 network. OKX has destroyed large amounts of the supply through buybacks and burns."
+  },
+  {
+   "id": "ondo-finance",
+   "symbol": "ONDO",
+   "name": "Ondo",
+   "kind": "Real-world assets",
+   "launched": "2024",
+   "consensus": "Token on Ethereum",
+   "created_by": "Ondo Finance (Nathan Allman)",
+   "about": "Ondo Finance creates tokens backed by traditional investments, such as short-term US Treasury funds and, more recently, stocks, so they can be held and traded on blockchains. This is part of a trend known as tokenized real-world assets. ONDO is the governance token of the Ondo DAO, released for trading in January 2024."
+  },
+  {
+   "id": "polygon-ecosystem-token",
+   "symbol": "POL",
+   "name": "Polygon",
+   "kind": "Layer 2 and scaling network",
+   "launched": "2017 (POL 2024)",
+   "consensus": "Proof of stake",
+   "created_by": "Jaynti Kanani, Sandeep Nailwal and Anurag Arjun",
+   "about": "Polygon is a family of networks that make Ethereum apps cheaper and faster, best known for the Polygon proof-of-stake chain. It started in 2017 as Matic Network; in September 2024 its MATIC token was upgraded to POL, which pays fees and is staked by validators. Polygon is used by payment firms and for tokenized assets."
+  },
+  {
+   "id": "bittensor",
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "kind": "AI network",
+   "launched": "2021",
+   "consensus": "Proof of work-style incentive (Yuma consensus)",
+   "created_by": "Jacob Steeves and Ala Shaabana (Opentensor Foundation)",
+   "about": "Bittensor is a network that pays participants in TAO for providing machine-learning work, such as running AI models, which other participants score. It is organised into many subnets, each focused on a different task. TAO copies Bitcoin's monetary design: supply is capped at 21 million and new issuance halves over time.",
+   "supply_cap": "21 million TAO"
+  },
+  {
+   "id": "kaspa",
+   "symbol": "KAS",
+   "name": "Kaspa",
+   "kind": "Payments",
+   "launched": "2021",
+   "consensus": "Proof of work (GHOSTDAG, kHeavyHash)",
+   "created_by": "Yonatan Sompolinsky and community developers",
+   "about": "Kaspa is a mined cryptocurrency that uses a \"blockDAG\" instead of a single chain of blocks, so blocks made at the same time can all be kept rather than discarded. This lets it produce blocks many times per second. It launched in November 2021 with no pre-mined coins or sale to investors, and its supply is capped at about 28.7 billion KAS.",
+   "supply_cap": "about 28.7 billion KAS"
+  },
+  {
+   "id": "arbitrum",
+   "symbol": "ARB",
+   "name": "Arbitrum",
+   "kind": "Layer 2 network",
+   "launched": "2021 (ARB 2023)",
+   "consensus": "Optimistic rollup on Ethereum",
+   "created_by": "Offchain Labs (Ed Felten, Steven Goldfeder, Harry Kalodner)",
+   "about": "Arbitrum is a layer 2 network for Ethereum built by Offchain Labs. It bundles many transactions, runs them off the main chain and posts the results back, assuming they are valid unless someone proves otherwise (an \"optimistic rollup\"). This makes Ethereum apps much cheaper to use. ARB, released in March 2023, lets holders govern the network.",
+   "supply_cap": "10 billion ARB"
+  },
+  {
+   "id": "cosmos",
+   "symbol": "ATOM",
+   "name": "Cosmos Hub",
+   "kind": "Interoperability network",
+   "launched": "2019",
+   "consensus": "Proof of stake (CometBFT, formerly Tendermint)",
+   "created_by": "Jae Kwon and Ethan Buchman",
+   "about": "Cosmos is a network of independent blockchains that can trade tokens and messages through a shared protocol called IBC, sometimes described as an internet of blockchains. Its software kit is used by many other projects to build their own chains. ATOM is the token of the Cosmos Hub, one of these chains, and is staked to secure it."
+  },
+  {
+   "id": "algorand",
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "kind": "Smart contract platform",
+   "launched": "2019",
+   "consensus": "Pure proof of stake",
+   "created_by": "Silvio Micali",
+   "about": "Algorand was founded by Silvio Micali, an MIT computer scientist and winner of the Turing Award, the top prize in computing. It uses a pure proof-of-stake system in which committees of validators are picked at random by lottery, so transactions finalise in a few seconds without forks. Its supply is capped at 10 billion ALGO.",
+   "supply_cap": "10 billion ALGO"
+  },
+  {
+   "id": "render-token",
+   "symbol": "RENDER",
+   "name": "Render",
+   "kind": "Computing (GPU) network",
+   "launched": "2017",
+   "consensus": "Token on Solana (moved from Ethereum in 2023)",
+   "created_by": "Jules Urbach (OTOY)",
+   "about": "Render Network is a marketplace for graphics processing power. Artists and studios pay in RENDER to have 3D scenes and visual effects rendered on other people's spare graphics cards, and more recently for AI work. It was started by Jules Urbach, founder of the graphics company OTOY, and moved its token from Ethereum to Solana in 2023."
+  },
+  {
+   "id": "vechain",
+   "symbol": "VET",
+   "name": "VeChain",
+   "kind": "Supply chain and enterprise",
+   "launched": "2018",
+   "consensus": "Proof of authority (moving to proof of stake)",
+   "created_by": "Sunny Lu",
+   "about": "VeChain is a blockchain aimed at businesses, used to track goods through supply chains, for example to show where food, wine or luxury items came from. It uses two tokens: VET, which holds value, and VeThor (VTHO), which VET generates and which pays transaction fees, so the cost of using the network stays steady."
+  },
+  {
+   "id": "filecoin",
+   "symbol": "FIL",
+   "name": "Filecoin",
+   "kind": "Decentralized storage",
+   "launched": "2020",
+   "consensus": "Proof of replication and spacetime",
+   "created_by": "Juan Benet (Protocol Labs)",
+   "about": "Filecoin is a market for storing files. People pay in FIL to store data with independent storage providers, who must regularly prove on the blockchain that they still hold it. It was built by Protocol Labs, which also created IPFS, a system for finding files by their content rather than location. Filecoin launched in 2020 after one of the largest token sales of 2017."
+  },
+  {
+   "id": "zcash",
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "kind": "Privacy coin",
+   "launched": "2016",
+   "consensus": "Proof of work (Equihash)",
+   "created_by": "Zooko Wilcox (Electric Coin Company)",
+   "about": "Zcash is a cryptocurrency that lets users choose private transactions. It was the first widely used coin to apply zero-knowledge proofs (zk-SNARKs), a kind of cryptography that proves a payment is valid without revealing who paid whom or how much. Users can also make transparent payments like Bitcoin's. Its supply is capped at 21 million coins.",
+   "supply_cap": "21 million ZEC"
+  },
+  {
+   "id": "optimism",
+   "symbol": "OP",
+   "name": "Optimism",
+   "kind": "Layer 2 network",
+   "launched": "2021 (OP 2022)",
+   "consensus": "Optimistic rollup on Ethereum",
+   "created_by": "Optimism Foundation",
+   "about": "Optimism is a layer 2 network that makes Ethereum apps cheaper by processing transactions off the main chain. Its open-source software, the OP Stack, is used by many other networks, including Coinbase's Base, which together form the \"Superchain\". OP token holders and an elected council govern the project and fund public goods."
+  },
+  {
+   "id": "blockstack",
+   "symbol": "STX",
+   "name": "Stacks",
+   "kind": "Bitcoin layer 2",
+   "launched": "2021",
+   "consensus": "Proof of transfer",
+   "created_by": "Muneeb Ali and Ryan Shea",
+   "about": "Stacks is a network that brings smart contracts and apps to Bitcoin. Its blocks are anchored to Bitcoin's blockchain, and it uses a method called proof of transfer, in which miners spend bitcoin to win the right to make Stacks blocks. STX holders who lock their tokens can earn bitcoin in return."
+  },
+  {
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "name": "Injective",
+   "kind": "Smart contract platform (finance)",
+   "launched": "2021",
+   "consensus": "Proof of stake (Cosmos SDK)",
+   "created_by": "Eric Chen and Albert Chon",
+   "about": "Injective is a blockchain built for financial apps, such as exchanges for spot trading, futures and tokenized assets. It is built with the Cosmos software kit and connects to other blockchains. Part of the fees collected on Injective are used every week to buy and destroy INJ tokens in an auction."
+  },
+  {
+   "id": "the-graph",
+   "symbol": "GRT",
+   "name": "The Graph",
+   "kind": "Data indexing",
+   "launched": "2020",
+   "consensus": "Token on Ethereum and Arbitrum",
+   "created_by": "Yaniv Tal, Jannis Pohlmann and Brandon Ramirez",
+   "about": "The Graph is a service for looking up blockchain data. Apps describe what they need in \"subgraphs\", and independent indexers organise the data so it can be searched quickly, much as a search engine indexes web pages. Indexers, curators and delegators earn and stake GRT for this work."
+  },
+  {
+   "id": "tezos",
+   "symbol": "XTZ",
+   "name": "Tezos",
+   "kind": "Smart contract platform",
+   "launched": "2018",
+   "consensus": "Liquid proof of stake",
+   "created_by": "Arthur and Kathleen Breitman",
+   "about": "Tezos is a proof-of-stake blockchain that can upgrade itself: holders vote on proposed changes, and approved upgrades take effect without splitting the network. It launched in 2018 after a 2017 token sale that raised about $232 million. Tezos is used for digital art and collectibles and by some public bodies for record-keeping."
+  },
+  {
+   "id": "pax-gold",
+   "symbol": "PAXG",
+   "name": "PAX Gold",
+   "kind": "Tokenized gold",
+   "launched": "2019",
+   "consensus": "Token on Ethereum",
+   "created_by": "Paxos",
+   "about": "PAX Gold is a token backed by physical gold. Each PAXG represents one fine troy ounce of a London Good Delivery gold bar held in professional vaults in London, and holders can redeem tokens for gold or cash. It is issued by Paxos, a regulated US trust company, so its price follows the price of gold.",
+   "pegged_to": "Gold (1 troy ounce)"
+  },
+  {
+   "id": "tether-gold",
+   "symbol": "XAUT",
+   "name": "Tether Gold",
+   "kind": "Tokenized gold",
+   "launched": "2020",
+   "consensus": "Token on Ethereum and other chains",
+   "created_by": "Tether",
+   "about": "Tether Gold is a token backed by physical gold, issued by Tether, the company behind the USDT stablecoin. Each XAUT represents one troy ounce of gold on a London Good Delivery bar stored in Switzerland, so its price follows gold. Holders can look up the bar backing their tokens.",
+   "pegged_to": "Gold (1 troy ounce)"
+  },
+  {
+   "id": "paypal-usd",
+   "symbol": "PYUSD",
+   "name": "PayPal USD",
+   "kind": "Stablecoin",
+   "launched": "2023",
+   "consensus": "Token on Ethereum, Solana and other chains",
+   "created_by": "Paxos for PayPal",
+   "about": "PayPal USD is a stablecoin launched by PayPal in August 2023 and issued by Paxos. It is designed to stay worth one US dollar and is backed by dollar deposits, short-term US Treasuries and similar cash equivalents. PayPal and Venmo users in the US can buy, hold and send it in their apps.",
+   "pegged_to": "USD"
+  },
+  {
+   "id": "celestia",
+   "symbol": "TIA",
+   "name": "Celestia",
+   "kind": "Data availability network",
+   "launched": "2023",
+   "consensus": "Proof of stake (Cosmos SDK)",
+   "created_by": "Mustafa Al-Bassam, Ismail Khoffi and John Adler",
+   "about": "Celestia is a \"modular\" blockchain: rather than running apps itself, it stores and publishes the transaction data of other blockchains, such as rollups, so anyone can check it is available. Splitting this job out is meant to make new chains cheaper to launch. It went live in October 2023, and TIA is staked to secure it and pays for data space."
+  },
+  {
+   "id": "worldcoin-wld",
+   "symbol": "WLD",
+   "name": "Worldcoin",
+   "kind": "Identity network",
+   "launched": "2023",
+   "consensus": "Token on Ethereum and World Chain",
+   "created_by": "Tools for Humanity (Sam Altman and Alex Blania)",
+   "about": "Worldcoin, now called World, aims to give every person a digital ID that proves they are a unique human, using a device called the Orb that scans people's irises. People who verify receive WLD tokens. Co-founded by OpenAI's Sam Altman, the project has faced investigations and suspensions by privacy regulators in several countries."
+  },
+  {
+   "id": "lido-dao",
+   "symbol": "LDO",
+   "name": "Lido DAO",
+   "kind": "Liquid staking",
+   "launched": "2020",
+   "consensus": "Token on Ethereum",
+   "created_by": "Lido contributors",
+   "about": "Lido lets people stake ether to help secure Ethereum without locking their coins away: depositors receive stETH, a token they can trade or use elsewhere while it earns staking rewards. It became the largest staking service on Ethereum. LDO is the governance token that holders use to vote on Lido's settings and the operators it uses."
+  },
+  {
+   "id": "quant-network",
+   "symbol": "QNT",
+   "name": "Quant",
+   "kind": "Interoperability",
+   "launched": "2018",
+   "consensus": "Token on Ethereum",
+   "created_by": "Gilbert Verdian",
+   "about": "Quant builds Overledger, software that lets businesses and banks connect their systems to several blockchains at once. Companies pay licence fees in QNT, a token on Ethereum."
+  },
+  {
+   "id": "sei-network",
+   "symbol": "SEI",
+   "name": "Sei",
+   "kind": "Smart contract platform (trading)",
+   "launched": "2023",
+   "consensus": "Proof of stake",
+   "created_by": "Jeff Feng and Jayendra Jog",
+   "about": "Sei is a blockchain designed for trading, with very fast block times and parallel processing. It launched in August 2023 and later added compatibility with Ethereum apps. SEI pays fees and is staked to secure the network."
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "kind": "Decentralized exchange",
+   "launched": "2024",
+   "consensus": "Token on Solana",
+   "created_by": "Jupiter contributors",
+   "about": "Jupiter is the main swap aggregator on Solana: it searches many exchanges to find the best price for a trade. It also offers perpetual futures and token launches. The JUP governance token was handed out to users in an airdrop in January 2024."
+  },
+  {
+   "id": "immutable-x",
+   "symbol": "IMX",
+   "name": "Immutable",
+   "kind": "Gaming network",
+   "launched": "2021",
+   "consensus": "Layer 2 on Ethereum",
+   "created_by": "Robbie Ferguson, James Ferguson and Alex Connolly",
+   "about": "Immutable builds blockchain networks for video games, letting players own and trade in-game items as tokens with low fees. It was founded in Australia by the makers of the card game Gods Unchained. IMX pays fees and is staked by holders."
+  },
+  {
+   "id": "arweave",
+   "symbol": "AR",
+   "name": "Arweave",
+   "kind": "Decentralized storage",
+   "launched": "2018",
+   "consensus": "Proof of access",
+   "created_by": "Sam Williams",
+   "about": "Arweave is a network for storing data permanently. Users pay once, in AR, and the fee goes into an endowment meant to pay miners to keep the data for at least 200 years. It is used to archive websites, documents and app data that should never change."
+  }
+ ],
+ "excluded": [
+  {
+   "id": "dogecoin",
+   "reason": "meme coin"
+  },
+  {
+   "id": "shiba-inu",
+   "reason": "meme coin"
+  },
+  {
+   "id": "pepe",
+   "reason": "meme coin"
+  },
+  {
+   "id": "official-trump",
+   "reason": "meme coin"
+  },
+  {
+   "id": "bonk",
+   "reason": "meme coin"
+  },
+  {
+   "id": "dogwifcoin",
+   "reason": "meme coin"
+  },
+  {
+   "id": "floki",
+   "reason": "meme coin"
+  },
+  {
+   "id": "fartcoin",
+   "reason": "meme coin"
+  },
+  {
+   "id": "pudgy-penguins",
+   "reason": "meme coin"
+  },
+  {
+   "id": "spx6900",
+   "reason": "meme coin"
+  },
+  {
+   "id": "wrapped-bitcoin",
+   "reason": "wrapped copy of another coin"
+  },
+  {
+   "id": "staked-ether",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "wrapped-steth",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "weth",
+   "reason": "wrapped copy of another coin"
+  },
+  {
+   "id": "wrapped-eeth",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "coinbase-wrapped-btc",
+   "reason": "wrapped copy of another coin"
+  },
+  {
+   "id": "jito-staked-sol",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "binance-bridged-usdt-bnb-smart-chain",
+   "reason": "bridged copy of another coin"
+  },
+  {
+   "id": "rocket-pool-eth",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "mantle-staked-ether",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "binance-peg-weth",
+   "reason": "bridged copy of another coin"
+  },
+  {
+   "id": "lombard-staked-btc",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "solv-btc",
+   "reason": "wrapped copy of another coin"
+  },
+  {
+   "id": "kelp-dao-restaked-eth",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "susds",
+   "reason": "staked copy of another coin"
+  },
+  {
+   "id": "ethena-staked-usde",
+   "reason": "staked copy of another coin"
+  }
+ ]
+}

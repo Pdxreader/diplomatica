@@ -1,7 +1,7 @@
 // Chinese (Simplified). AI-assisted translation (Claude), not yet checked by a native speaker.
 export default {
   ui: {
-    nav: { countries: '国家', rank: '排名', compare: '比较', holidays: '节假日', api: 'API', about: '关于' },
+    nav: { countries: '国家', rank: '排名', compare: '比较', holidays: '节假日', finance: '金融', api: 'API', about: '关于' },
     skip: '跳到正文',
     language: '语言',
     themeDark: '切换到深色模式', themeLight: '切换到浅色模式',

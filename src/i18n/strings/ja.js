@@ -1,7 +1,7 @@
 // Japanese. AI-assisted translation (Claude), not yet checked by a native speaker.
 export default {
   ui: {
-    nav: { countries: '国・地域', rank: 'ランキング', compare: '比較', holidays: '祝日', api: 'API', about: '概要' },
+    nav: { countries: '国・地域', rank: 'ランキング', compare: '比較', holidays: '祝日', finance: '金融', api: 'API', about: '概要' },
     skip: '本文へ移動',
     language: '言語',
     themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え',

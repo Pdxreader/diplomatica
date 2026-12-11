@@ -153,5 +153,29 @@
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). Contains public sector information licensed under the Open Government Licence v3.0, from {publisher}, via Diplomatica Factbook.",
     "note": "GOV.UK content, including FCDO travel advice, is published under the Open Government Licence v3.0, which allows commercial reuse with attribution."
+  },
+  {
+    "id": "ecb-reuse",
+    "name": "ECB statistics: free reuse with the source cited",
+    "url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Source: ECB statistics (euro foreign exchange reference rates), via Diplomatica Factbook.",
+    "note": "The ECB lets anyone reuse its published statistics free of charge, including commercially, if the source is cited and the figures are not changed. Rates are stored exactly as published (per euro); rates against other currencies are worked out from them and labelled as derived."
+  },
+  {
+    "id": "nbp-reuse",
+    "name": "Narodowy Bank Polski: re-use of public sector information",
+    "url": "https://static.nbp.pl/dokumenty/regulaminy/regulamin_nbppl_en.pdf",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Source: nbp.pl, data as at {period}, processed by Diplomatica Factbook.",
+    "note": "NBP allows free re-use of the information on nbp.pl if the source (nbp.pl) and the date of the data are given and processing is disclosed. NBP's name and logo may not be used to suggest endorsement."
+  },
+  {
+    "id": "coingecko-api",
+    "name": "CoinGecko API terms (display with credit; no redistribution)",
+    "url": "https://www.coingecko.com/en/api_terms",
+    "commercial": "no",
+    "attribution_template": "{entity}, {label} ({period}). Powered by CoinGecko.",
+    "note": "CoinGecko's API terms require the credit \"Powered by CoinGecko\" and forbid redistributing or syndicating the data. Shown on web pages only; never in the JSON API, the MCP server or bulk files. A stored copy must be refreshed at least every 24 hours."
   }
 ]

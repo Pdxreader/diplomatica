@@ -1,0 +1,17 @@
+[
+ {"key": "finance.rate_per_eur", "label": "Euro reference rate", "description": "Units of the currency per 1 euro, as set by the European Central Bank.", "unit": "units per EUR", "applies_to": "currency"},
+ {"key": "finance.rate_in_pln", "label": "NBP average rate", "description": "Polish zloty per 1 unit of the currency, as set by Narodowy Bank Polski.", "unit": "PLN per unit", "applies_to": "currency"},
+ {"key": "finance.price_usd", "label": "Price", "description": "Price of one coin in US dollars, averaged across exchanges by CoinGecko.", "unit": "USD", "applies_to": "crypto"},
+ {"key": "finance.market_cap_usd", "label": "Market capitalization", "description": "Price times circulating supply.", "unit": "USD", "applies_to": "crypto"},
+ {"key": "finance.fully_diluted_value_usd", "label": "Fully diluted value", "description": "Price times the maximum supply (or total supply where there is no maximum).", "unit": "USD", "applies_to": "crypto"},
+ {"key": "finance.volume_24h_usd", "label": "Trading volume (24 hours)", "description": "Value of the coin traded across tracked exchanges in the last 24 hours.", "unit": "USD", "applies_to": "crypto"},
+ {"key": "finance.change_24h_pct", "label": "Price change (24 hours)", "description": "Change in the US dollar price over the last 24 hours.", "unit": "percent", "applies_to": "crypto"},
+ {"key": "finance.change_7d_pct", "label": "Price change (7 days)", "description": "Change in the US dollar price over the last 7 days.", "unit": "percent", "applies_to": "crypto"},
+ {"key": "finance.change_30d_pct", "label": "Price change (30 days)", "description": "Change in the US dollar price over the last 30 days.", "unit": "percent", "applies_to": "crypto"},
+ {"key": "finance.change_1y_pct", "label": "Price change (1 year)", "description": "Change in the US dollar price over the last year.", "unit": "percent", "applies_to": "crypto"},
+ {"key": "finance.circulating_supply", "label": "Circulating supply", "description": "Coins that exist and are available to trade.", "unit": "coins", "applies_to": "crypto"},
+ {"key": "finance.total_supply", "label": "Total supply", "description": "Coins that exist now, including locked ones, minus any destroyed.", "unit": "coins", "applies_to": "crypto"},
+ {"key": "finance.max_supply", "label": "Maximum supply", "description": "The most coins that can ever exist under the coin's rules, where there is a cap.", "unit": "coins", "applies_to": "crypto"},
+ {"key": "finance.all_time_high_usd", "label": "All-time high", "description": "Highest US dollar price recorded by CoinGecko.", "unit": "USD", "applies_to": "crypto"},
+ {"key": "finance.all_time_low_usd", "label": "All-time low", "description": "Lowest US dollar price recorded by CoinGecko.", "unit": "USD", "applies_to": "crypto"}
+]
