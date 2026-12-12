@@ -1,0 +1,61 @@
+---
+// Countries by continent, in any language: Factbook regions grouped into continents,
+// each country with its capital and latest cited population (with its year).
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, list } from '../../i18n/format.js';
+import { getEntity, flagEmoji } from '../../lib/data.js';
+import { GUIDE_PATHS, continentGroups, sovereignCount, TRANSCONTINENTAL, sourceOf } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), K = G.continents, C = G.cite;
+const L = (p) => langPath(lang, p);
+const groups = continentGroups(lang);
+const n = (v) => num(lang, v, 0);
+const nm = (id) => { const e = getEntity(id); return lang === 'en' ? e.name : placeName(e, lang); };
+const counted = groups.filter((g) => g.sovereign.length).sort((a, b) => b.sovereign.length - a.sovereign.length);
+const x = {
+  sov: n(sovereignCount()),
+  counts: list(lang, counted.map((g) => `${K.names[g.id]} ${n(g.sovereign.length)}`)),
+  ru: nm('russia'),
+  others: list(lang, TRANSCONTINENTAL.filter((id) => id !== 'russia').slice(0, 4).map(nm)),
+};
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const sources = [...new Set(groups.flatMap((g) => [...g.sovereign, ...g.other]).filter((r) => r.pop).map((r) => sourceOf(r.pop).short))];
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.continents} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede(x)} qa={qa} card="countries-by-continent" imageAlt={K.imageAlt}>
+  <h2 id="summary">{K.summaryH}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{K.thContinent}</th><th scope="col" class="num">{K.thCountries}</th><th scope="col" class="num">{K.thTerritories}</th><th scope="col">{K.thRegions}</th></tr></thead>
+      <tbody>{groups.map((g) => <tr><th scope="row"><a href={`#${g.id}`}>{K.names[g.id]}</a></th><td class="num">{n(g.sovereign.length)}</td><td class="num">{n(g.other.length)}</td><td>{g.regions.map((r) => K.regions[r]).join(', ')}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="muted small">{K.note}</p>
+  {groups.map((g) => (
+    <section aria-labelledby={g.id}>
+      <h2 id={g.id}>{K.names[g.id]} ({n(g.sovereign.length)})</h2>
+      {g.sovereign.length > 0 ? (
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">{K.thCountry}</th><th scope="col">{K.thCapital}</th><th scope="col" class="num">{K.thPopulation}</th></tr></thead>
+            <tbody>{g.sovereign.map((r) => <tr><th scope="row">{r.e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span>}<a href={L(`/country/${r.e.id}/`)}>{r.name}</a></th><td>{r.capital ?? '–'}</td><td class="num">{r.pop ? <>{n(r.pop.value_num)} <span class="muted small">({r.pop.period})</span></> : '–'}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ) : <p>{K.none}</p>}
+      {g.other.length > 0 && <p class="small"><strong>{K.otherH}:</strong> {g.other.map((r, i) => <>{i ? ', ' : ''}<a href={L(`/country/${r.e.id}/`)}>{r.name}</a></>)}</p>}
+    </section>
+  ))}
+  <div class="prose">
+    <p class="muted small">{K.source(list(lang, sources))}</p>
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.capitals)}>{G.links.capitals}</a></li>
+      <li><a href={L('/rank/people.population/')}>{lang === 'en' ? 'Countries ranked by population' : `${strings(lang).ui.nav.rank}: ${strings(lang).fields['people.population']}`}</a></li>
+      <li><a href={L(GUIDE_PATHS.population)}>{G.links.population}</a></li>
+    </ul>
+  </div>
+</GuideShell>
