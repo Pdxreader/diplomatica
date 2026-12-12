@@ -5,6 +5,7 @@ import { titleCase } from '../lib/title-case.js';
 import { LOCALES, ENGLISH, localeOf, dirOf, splitLang, isTranslatable, langPath } from '../i18n/locales.js';
 import { strings, translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
+import { guideStrings } from '../i18n/guides.js';
 
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
@@ -16,6 +17,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Language: from the path (/es/..., /ja/...), English at the root.
 const { lang, path: basePath } = splitLang(Astro.url.pathname);
 const T = lang === 'en' ? null : strings(lang).ui;
+const GS = guideStrings(lang).common;
 const active = LOCALES.filter((l) => translatedLangs().includes(l.code));
 // Other language versions of this page, for hreflang links and the language menu.
 const rankKeys = translatedRankKeys();
@@ -198,6 +200,8 @@ const ogImage = new URL(image.path, Astro.site).href;
               <ul>
                 <li><a href={L('/countries/')}>{T.nav.countries}</a></li>
                 <li><a href={L('/rank/')}>{T.nav.rank}</a></li>
+                <li><a href={L('/how-to-cite-country-data/')}>{GS.linkCite}</a></li>
+                <li><a href={L('/country-facts-api-for-ai/')}>{GS.linkAi}</a></li>
                 <li><a href={`/${lang}/llms.txt`}>llms.txt</a></li>
               </ul>
             </nav>
@@ -255,6 +259,8 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/sources/">Sources and licenses</a></li>
               <li><a href="/image-credits/">Image credits</a></li>
               <li><a href="/mcp-server/">MCP server</a></li>
+              <li><a href="/country-facts-api-for-ai/">API for AI assistants</a></li>
+              <li><a href="/how-to-cite-country-data/">How to cite</a></li>
               <li><a href="/llms.txt">llms.txt</a></li>
             </ul>
           </nav>

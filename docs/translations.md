@@ -25,6 +25,12 @@ Airports (`/airports/`, `/airports/{id}/`) are translated too (`/{lang}/airports
 `src/components/airports/`, all text in `src/i18n/airports.js` (one block per language with the same keys;
 `tests/airports.test.mjs` checks). Airport and city names stay as OurAirports writes them.
 
+Two guides are translated too: How to cite country data (`/how-to-cite-country-data/`) and Country
+facts API for AI assistants (`/country-facts-api-for-ai/`), at `/{lang}/...`. Templates in
+`src/components/guides/`, text in `src/i18n/guides/{lang}.js` (same keys as `en.js`; `tests/guides.test.mjs`
+checks), worked examples built from live facts in `src/lib/guides.js`. Each language also shows its local
+citation standard first where there is one: GB/T 7714 (zh), SIST 02 (ja), ABNT (pt), ISO 690 (fr, de).
+
 Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
 
 Long Factbook prose (background, government text and so on) and the full field list stay
