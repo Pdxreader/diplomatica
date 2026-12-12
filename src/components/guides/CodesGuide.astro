@@ -1,0 +1,53 @@
+---
+// Country codes: ISO 3166-1 alpha-2, alpha-3, numeric, UN M49 and CIA GEC, in any language.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num } from '../../i18n/format.js';
+import { getEntity, flagEmoji, SITE } from '../../lib/data.js';
+import { dataset } from '../../lib/seo.js';
+import { GUIDE_PATHS, codeRows, codeStats } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), K = G.codes, C = G.cite;
+const L = (p) => langPath(lang, p);
+const rows = codeRows(lang);
+const st = codeStats();
+const one = (id) => { const e = getEntity(id); return { ...e, name: lang === 'en' ? e.name : placeName(e, lang) }; };
+const x = { places: num(lang, st.places, 0), iso: num(lang, st.iso, 0), gecDiffers: num(lang, st.gecDiffers, 0), noIso: num(lang, st.noIso.length, 0), uk: one('united-kingdom'), de: one('germany') };
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const ld = [{ ...dataset({ path: L(GUIDE_PATHS.codes), name: K.h1, description: K.desc(x), keywords: ['ISO 3166-1', 'alpha-2', 'alpha-3', 'country codes', 'UN M49', 'GEC'], sourceIds: ['cia-factbook-final'], distribution: [['text/csv', '/country-codes.csv'], ['application/json', '/v1/country-codes.json']], spatial: { '@type': 'Place', name: 'World' } }) }];
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.codes} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="country-codes" imageAlt={K.imageAlt} extraLd={ld}>
+  <div class="prose">
+    <h2 id="which">{K.whichH}</h2>
+    <ul>{K.which.map((w) => <li set:html={w} />)}</ul>
+    <h2 id="download">{K.downloadH}</h2>
+    <p set:html={K.download} />
+  </div>
+  <h2 id="codes">{K.tableH}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{K.thPlace}</th><th scope="col" class="code">{K.thAlpha2}</th><th scope="col" class="code">{K.thAlpha3}</th><th scope="col" class="code">{K.thNum}</th><th scope="col" class="code">{K.thM49}</th><th scope="col" class="code">{K.thGec}</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr id={r.e.id}>
+            <th scope="row">{r.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.iso2)} </span>}<a href={L(`/country/${r.e.id}/`)}>{r.name}</a></th>
+            <td class="code">{r.iso2 || '–'}</td><td class="code">{r.iso3 || '–'}</td><td class="code">{r.num || '–'}</td><td class="code">{r.m49 || '–'}</td><td class="code">{r.gec || '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <h2 id="notes">{K.notesH}</h2>
+    <p>{K.notes(x)}</p>
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.capitals)}>{G.links.capitals}</a></li>
+      <li><a href={L(GUIDE_PATHS.continents)}>{G.links.continents}</a></li>
+      <li><a href={L(GUIDE_PATHS.ai)}>{G.common.linkAi}</a></li>
+    </ul>
+  </div>
+</GuideShell>

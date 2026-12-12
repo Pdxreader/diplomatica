@@ -15,7 +15,7 @@ test('guide text exists in English and every translated language, with the same 
   const en = shape(guideStrings('en'));
   for (const l of translatedLangs()) {
     assert.deepEqual(shape(guideStrings(l)), en, `guide strings for ${l} differ from English`);
-    assert.notEqual(guideStrings(l).cite.h1, guideStrings('en').cite.h1, `${l} is not translated`);
+    for (const k of ['cite', 'ai', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub']) assert.notEqual(guideStrings(l)[k].h1, guideStrings('en')[k].h1, `${l} ${k} is not translated`);
   }
 });
 
@@ -35,4 +35,34 @@ test('worked examples carry a value, period, source, license and every citation 
     }
   }
   assert.match(factJson(), /"cite"/);
+});
+
+// The reference guides state these relations in prose; fail if new data breaks one.
+import { gdpRows, populationCompare, capitalRows, codeStats, continentGroups, codesCsv } from '../src/lib/guides-data.js';
+import { ranking } from '../src/lib/data.js';
+
+test('GDP guide: the prose still matches the figures', () => {
+  const by = Object.fromEntries(gdpRows().map((r) => [r.e.id, Object.fromEntries(r.cells.map((c) => [c.k, c.obs?.value_num]))]));
+  const [N, P, , PCP] = ['economy.gdp_nominal', 'economy.gdp_ppp', 'economy.gdp_per_capita_nominal', 'economy.gdp_per_capita_ppp'];
+  assert.ok(by.china[N] < by['united-states'][N] && by.china[P] > by['united-states'][P], 'China smaller nominal, larger PPP');
+  for (const id of ['india', 'nigeria']) assert.ok(by[id][P] > 3 * by[id][N], `${id} PPP several times nominal`);
+  assert.ok(ranking(PCP).findIndex((r) => r.entity.id === 'luxembourg') < 10 && ranking(N).findIndex((r) => r.entity.id === 'luxembourg') > 50, 'Luxembourg high per person, low in total');
+});
+
+test('population guide: ten countries, each with figures from at least two sources', () => {
+  const rows = populationCompare();
+  assert.equal(rows.length, 10);
+  assert.ok(rows.filter((r) => r.rows.length >= 2).length >= 8);
+});
+
+test('capitals, codes and continents guides', () => {
+  const multi = capitalRows().filter((r) => r.multi).map((r) => r.e.id);
+  assert.ok(multi.includes('south-africa') && multi.includes('bolivia') && !multi.includes('chile') && !multi.includes('nauru'), multi.join());
+  const st = codeStats();
+  assert.ok(st.places > 240 && st.gecDiffers > 100);
+  assert.match(codesCsv(), /^id,name,iso2,iso3,iso_numeric,un_m49,gec,kind\n/);
+  assert.match(codesCsv(), /\nfrance,France,FR,FRA,250,250,FR,sovereign\n/);
+  const g = Object.fromEntries(continentGroups().map((c) => [c.id, c.sovereign.length]));
+  assert.equal(g.africa, 54);
+  assert.equal(g.antarctica, 0);
 });

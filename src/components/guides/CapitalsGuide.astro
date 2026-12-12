@@ -1,0 +1,55 @@
+---
+// Capital cities of the world, in any language. Capitals and coordinates from the CIA
+// World Factbook's final edition; time zones from the IANA tz database; translated
+// capital names from Wikidata (src/i18n/names.js).
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, list, period as fmtPeriod } from '../../i18n/format.js';
+import { getEntity, flagEmoji } from '../../lib/data.js';
+import { GUIDE_PATHS, capitalRows } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), K = G.capitals, C = G.cite;
+const L = (p) => langPath(lang, p);
+const rows = capitalRows(lang);
+const sov = rows.filter((r) => r.e.kind === 'sovereign');
+const multi = sov.filter((r) => r.multi);
+const nm = (id) => { const e = getEntity(id); return lang === 'en' ? e.name : placeName(e, lang); };
+const x = { all: num(lang, rows.length, 0), sov: num(lang, sov.length, 0), terr: num(lang, rows.length - sov.length, 0), multi: num(lang, multi.length, 0), multiList: list(lang, multi.map((r) => r.name)), za: nm('south-africa'), nauru: nm('nauru') };
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const tzDate = rows.find((r) => r.tzObs)?.tzObs?.retrieved_at;
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.capitals} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="capital-cities" imageAlt={K.imageAlt}>
+  <div class="prose">
+    <h2 id="more-than-one">{K.multiH}</h2>
+    <p>{K.multiNote}</p>
+    <ul>{multi.map((r) => <li><a href={L(`/country/${r.e.id}/`)}>{r.name}</a>: <span lang="en">{r.full}</span></li>)}</ul>
+  </div>
+  <h2 id="all">{K.tableH}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{K.thPlace}</th><th scope="col">{K.thCapital}</th><th scope="col">{K.thCoords}</th><th scope="col">{K.thTz}</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr id={r.e.id}>
+            <th scope="row">{r.e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span>}<a href={L(`/country/${r.e.id}/`)}>{r.name}</a></th>
+            <td>{r.capital}</td>
+            <td class="small" dir="ltr">{r.coords ?? '–'}</td>
+            <td class="small" dir="ltr">{r.tz ?? '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p class="muted small">{K.source(fmtPeriod(lang, tzDate))}</p>
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.continents)}>{G.links.continents}</a></li>
+      <li><a href={L(GUIDE_PATHS.codes)}>{G.links.codes}</a></li>
+      <li><a href="/teach/quiz/">World Quiz</a></li>
+    </ul>
+  </div>
+</GuideShell>

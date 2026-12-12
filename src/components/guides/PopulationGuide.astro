@@ -1,0 +1,54 @@
+---
+// Why population figures differ: every stored figure for the same year, by source,
+// for the ten most populous countries.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, pct } from '../../i18n/format.js';
+import { flagEmoji } from '../../lib/data.js';
+import { GUIDE_PATHS, populationCompare, sourceOf } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), K = G.population, C = G.cite;
+const L = (p) => langPath(lang, p);
+const YEAR = '2025';
+const rows = populationCompare(10, YEAR);
+const nmE = (e) => (lang === 'en' ? e.name : placeName(e, lang));
+const widest = [...rows].sort((a, b) => b.gapPct - a.gapPct)[0];
+const hiO = widest.rows[0], loO = widest.rows.at(-1);
+const x = { year: YEAR, place: nmE(widest.e), hi: num(lang, hiO.value_num, 0), hiSrc: sourceOf(hiO).short, lo: num(lang, loO.value_num, 0), loSrc: sourceOf(loO).short, pct: pct(lang, widest.gapPct, 1) };
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.population} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="population-figures" imageAlt={K.imageAlt}>
+  <h2 id="table">{K.tableH(YEAR)}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{K.th.country}</th><th scope="col">{K.th.source}</th><th scope="col" class="num">{K.th.value}</th><th scope="col" class="num">{K.th.gap}</th></tr></thead>
+      <tbody>
+        {rows.flatMap((r) => r.rows.map((o, i) => (
+          <tr>
+            {i === 0 && <th scope="row" rowspan={r.rows.length}><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span><a href={L(`/country/${r.e.id}/`)}>{nmE(r.e)}</a></th>}
+            <td><a href={sourceOf(o).url} rel="external">{sourceOf(o).publisher}</a>, <span class="small">{sourceOf(o).dataset}</span></td>
+            <td class="num">{num(lang, o.value_num, 0)}</td>
+            {i === 0 && <td class="num" rowspan={r.rows.length}>{r.rows.length > 1 ? <>{num(lang, r.gap, 0)} <span class="muted small">({pct(lang, r.gapPct, 1)})</span></> : '–'}</td>}
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">{K.tableNote}</p>
+  <div class="prose">
+    <h2 id="why">{K.whyH}</h2>
+    <ul>{K.why.map((w) => <li set:html={w} />)}</ul>
+    <h2 id="report">{K.reportH}</h2>
+    <ul>{K.report.map((w) => <li>{w}</li>)}</ul>
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.cite)}>{G.common.linkCite}</a></li>
+      <li><a href={L(GUIDE_PATHS.continents)}>{G.links.continents}</a></li>
+      <li><a href="/methodology/">{lang === 'en' ? 'Methodology' : strings(lang).ui.methodology}</a></li>
+    </ul>
+  </div>
+</GuideShell>

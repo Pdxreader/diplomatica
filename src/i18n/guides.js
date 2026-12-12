@@ -19,6 +19,17 @@ import { FR } from './guides/fr.js';
 import { PT } from './guides/pt.js';
 import { DE } from './guides/de.js';
 
-const ALL = { en: EN, es: ES, zh: ZH, ja: JA, ko: KO, ar: AR, fr: FR, pt: PT, de: DE };
-export const guideStrings = (lang) => ALL[lang] ?? EN;
+import { EN as EN2 } from './guides/more/en.js';
+import { ES as ES2 } from './guides/more/es.js';
+import { ZH as ZH2 } from './guides/more/zh.js';
+import { JA as JA2 } from './guides/more/ja.js';
+import { KO as KO2 } from './guides/more/ko.js';
+import { AR as AR2 } from './guides/more/ar.js';
+import { FR as FR2 } from './guides/more/fr.js';
+import { PT as PT2 } from './guides/more/pt.js';
+import { DE as DE2 } from './guides/more/de.js';
+
+// The first two guides (cite, ai) and the later reference guides, merged per language.
+const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2], es: [ES, ES2], zh: [ZH, ZH2], ja: [JA, JA2], ko: [KO, KO2], ar: [AR, AR2], fr: [FR, FR2], pt: [PT, PT2], de: [DE, DE2] }).map(([l, [a, b]]) => [l, { ...a, ...b }]));
+export const guideStrings = (lang) => ALL[lang] ?? ALL.en;
 export const GUIDE_LANGS = Object.keys(ALL);

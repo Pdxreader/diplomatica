@@ -17,7 +17,14 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 ## Guides
 - How to cite a country figure (the five parts of a citation, which year to give, APA, MLA, Chicago and AP-style examples built from live facts): ${SITE}/how-to-cite-country-data/
 - Country facts API for AI assistants (choosing between the MCP server, JSON API, Markdown pages and llms.txt; a function-calling tool definition; instructions that make an assistant cite): ${SITE}/country-facts-api-for-ai/
-Both are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
+- How to cite the CIA World Factbook after it ended (final edition, which year and link to use, APA, MLA and Chicago examples): ${SITE}/how-to-cite-cia-world-factbook/
+- Country codes list (ISO 3166-1 alpha-2, alpha-3, numeric, UN M49 and CIA GEC codes): ${SITE}/country-codes/ (CSV: ${SITE}/country-codes.csv; JSON: ${SITE}/v1/country-codes.json)
+- Capital cities of the world (every capital with coordinates and time zone; countries with more than one capital): ${SITE}/capital-cities/
+- Countries by continent (how many countries on each continent, with capitals and populations): ${SITE}/countries-by-continent/
+- GDP explained (nominal, PPP and per capita, with live figures and ranks): ${SITE}/gdp-explained/
+- Why population figures differ between sources (World Bank, UN, CIA Factbook and national offices compared for the ten most populous countries): ${SITE}/why-population-figures-differ/
+- All guides: ${SITE}/guides/
+All guides are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
 
 ## MCP server (for AI assistants and agents)
 - Endpoint (Streamable HTTP, no key): ${SITE}/mcp

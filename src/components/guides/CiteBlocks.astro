@@ -1,0 +1,39 @@
+---
+// Citation cards with copy buttons: an optional sentence, then each style.
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+const { lang = 'en', sentence, styles = [], extra } = Astro.props;
+const C = guideStrings(lang).cite;
+const copy = lang === 'en' ? { copy: 'Copy', done: 'Copied' } : { copy: strings(lang).ui.copy, done: strings(lang).ui.copied };
+---
+<div class="cite-styles">
+  {sentence && (
+    <div class="card cite">
+      <div class="eyebrow">{C.sentenceLabel}</div>
+      <p data-cite>{sentence}</p>
+      <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+    </div>
+  )}
+  {styles.map((s) => (
+    <div class="card cite">
+      <div class="eyebrow">{C.styleNames[s.id]}</div>
+      <p data-cite set:html={s.html} />
+      <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+    </div>
+  ))}
+  {extra && (
+    <div class="card cite">
+      <div class="eyebrow">{extra.label}</div>
+      <p data-cite dir="ltr">{extra.text}</p>
+      <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+    </div>
+  )}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cite-styles [data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const t = b.parentElement?.querySelector('[data-cite]')?.textContent || '';
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(t.trim()); b.textContent = b.dataset.done || 'OK'; } catch { /* the text stays selectable */ }
+    setTimeout(() => (b.textContent = label), 2000);
+  }));
+</script>
