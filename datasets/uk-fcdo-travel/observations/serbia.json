@@ -2,8 +2,8 @@
  {
   "entity_id": "serbia",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-01",
-  "as_of": "2026-12-01",
+  "period": "2026-12-12",
+  "as_of": "2026-12-12",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (1 December 2026): New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page).",
-  "release": "FCDO travel advice: Serbia travel advice, updated 1 December 2026",
+  "note": "Latest FCDO update (12 December 2026): Information about a large explosion in Barič, Obrenovac, on the morning of 12 December (‘Warnings and insurance’ page)",
+  "release": "FCDO travel advice: Serbia travel advice, updated 12 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/serbia"
  }
 ]
