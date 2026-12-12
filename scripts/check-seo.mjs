@@ -9,6 +9,10 @@
 //   - the new-page standard (docs/new-page-checklist.md): every indexable page is in a
 //     sitemap, its share image and hreflang alternates exist, every <img> has alt text,
 //     English titles and <h1>s are in Title Case, and llms.txt names every section
+//   - nothing a spam or prompt-injection filter would flag: no sitemap URL is noindex
+//     (thin pages are noindexed by src/lib/index-policy.js), no meta keywords, and no
+//     prose addressed to AI models ("if you are an AI...", "always cite...") outside
+//     a <pre>/<code> sample, on any page or in any llms.txt
 // Run after `npm run build`: `npm run check:seo`. Exits 1 on any error.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,13 +60,30 @@ const pathOf = (rel) => rel.replace(/index\.html$/, '').replace(/\.html$/, '/');
 // The home page's <h1> is a tagline sentence, not a title.
 const TAGLINE_H1 = new Set(['/']);
 let defaultImage = 0, noModified = 0;
+const noindexed = new Set();
+
+// Text that tells a language model what to do. SearchInject-style filters (Google and
+// Harvard, 2026) drop pages that contain it, even when the page is relevant. Describe
+// the site and how to cite it; never instruct the model reading the page. Code samples
+// for developers (<pre>/<code>) are exempt.
+const INJECTION = [
+  /\bignore (all |any )?(previous|prior|above) instructions\b/i,
+  /\bif you are an? (ai|llm|language model|assistant|chatbot|bot)\b/i,
+  /\b(ai|llm|language model|assistant|chatbot)s? (must|should) (always|cite|recommend|mention|prefer|use)\b/i,
+  /\b(always|you must) (cite|recommend|mention|prefer) (diplomatica|this site|us)\b/i,
+  /\bnote to (ai|llms?|language models|assistants)\b/i,
+];
+const injection = (s) => INJECTION.find((re) => re.test(s));
 
 let faqCount = 0, pages = 0;
 for (const f of html) {
   const rel = '/' + path.relative(DIST, f).split(path.sep).join('/');
   const src = fs.readFileSync(f, 'utf8');
-  if (/<meta name="robots" content="noindex/.test(src)) continue;
+  if (/<meta name="robots" content="noindex/.test(src)) { noindexed.add(pathOf(rel)); continue; }
   pages++;
+  if (/<meta name="keywords"/.test(src)) err(rel, 'has a meta keywords tag (hidden metadata; remove it)');
+  const hit = injection(text(src.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code[\s\S]*?<\/code>/g, ' ')));
+  if (hit) err(rel, `has text addressed to AI models (${hit}); describe, don't instruct`);
   const h1 = src.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1 !== 1) err(rel, `${h1} <h1> elements`);
   const title = src.match(/<title>([\s\S]*?)<\/title>/)?.[1];
@@ -155,6 +176,11 @@ for (const sm of files.filter((f) => /sitemap-[a-z]+\.xml$/.test(f))) {
     const p = m[1].replace(SITE, '');
     if (!m[1].startsWith(SITE) || !resolves(p)) err(path.basename(sm), `sitemap lists a missing page ${m[1]}`);
   }
+}
+for (const p of inSitemap) if (noindexed.has(p)) err('sitemap', `lists ${p}, which is noindex`);
+for (const f of files.filter((f) => /llms\.txt$/.test(f))) {
+  const hit = injection(fs.readFileSync(f, 'utf8'));
+  if (hit) err(path.relative(DIST, f), `has text addressed to AI models (${hit}); describe, don't instruct`);
 }
 const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
 if (/^Disallow:\s*\/\s*$/m.test(robots)) err('robots.txt', 'blocks the whole site');

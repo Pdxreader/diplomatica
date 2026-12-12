@@ -88,7 +88,8 @@ const fr = (n) => fmtRate(lang, n);
   </dl>
   {src && <p class="asof">{T.sourceLine} <a href={src.url} rel="external">{srcLabel}</a>, {date}. {F.license}: <a href={src.license_url}>{src.license}</a>. {c.code !== 'EUR' && c.series.source_id === 'ecb-eurofxref' || c.series.source_id === 'nbp-rates' ? T.derivedShort : ''}</p>}
 
-  <Converter from={isUsd ? 'USD' : c.code} to={isUsd ? 'EUR' : 'USD'} amount={isUsd ? 100 : Math.max(1, amounts[3] ?? 100)} lang={lang} />
+  {/* No converter for a currency without a central bank rate: it would show NaN. */}
+  {(isUsd || c.per_usd) && <Converter from={isUsd ? 'USD' : c.code} to={isUsd ? 'EUR' : 'USD'} amount={isUsd ? 100 : Math.max(1, amounts[3] ?? 100)} lang={lang} />}
 
   {pts.length > 1 && !isUsd && <>
     <h2>{T.chartH(c.code)}</h2>
