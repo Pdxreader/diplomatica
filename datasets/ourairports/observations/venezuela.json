@@ -1,0 +1,56 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "venezuela",
+  "field_key": "transportation.airports_large",
+  "value": 7,
+  "value_num": 7,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "venezuela",
+  "field_key": "transportation.airports_scheduled",
+  "value": 22,
+  "value_num": 22,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "venezuela",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Maiquetía Simón Bolívar International Airport (CCS, Maiquetía)",
+    "Del Caribe Santiago Mariño International Airport (PMV, Isla Margarita)",
+    "La Chinita International Airport (MAR, Maracaibo)",
+    "Arturo Michelena International Airport (VLN, Valencia)",
+    "General José Antonio Anzoategui International Airport (BLA, Barcelona)",
+    "Jacinto Lara International Airport (BRM, Barquisimeto)",
+    "General Manuel Carlos Piar International Airport (PZO, Guyana City)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

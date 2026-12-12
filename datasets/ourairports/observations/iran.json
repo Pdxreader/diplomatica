@@ -1,0 +1,64 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "iran",
+  "field_key": "transportation.airports_large",
+  "value": 15,
+  "value_num": 15,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "iran",
+  "field_key": "transportation.airports_scheduled",
+  "value": 45,
+  "value_num": 45,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "iran",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Isfahan Shahid Beheshti International Airport (IFN, Isfahan)",
+    "Shiraz Shahid Dastghaib International Airport (SYZ, Shiraz)",
+    "Zahedan International Airport (ZAH, Zahedan)",
+    "Qeshm International Airport (GSM, Qeshm(Dayrestan))",
+    "Imam Khomeini International Airport (IKA, Tehran)",
+    "Mehrabad International Airport (THR, Tehran)",
+    "Mashhad International Airport (MHD, Mashhad)",
+    "Ayatollah Hashemi Rafsanjani International Airport (KER, Kerman)",
+    "Bandar Abbas International Airport (BND, Bandar Abbas)",
+    "Payam International Airport (PYK, Karaj)",
+    "Kish International Airport (KIH, Kish Island)",
+    "Tabriz International Airport (TBZ, Tabriz)",
+    "Qasem Soleimani International Airport (AWZ, Ahvaz)",
+    "Abadan Ayatollah Jami International Airport (ABD, Abadan)",
+    "Birjand International Airport (XBJ, Birjand)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

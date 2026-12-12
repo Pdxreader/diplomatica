@@ -1,0 +1,12 @@
+{
+  "id": "ofac-sdn",
+  "publisher": "US Department of the Treasury, Office of Foreign Assets Control (OFAC)",
+  "dataset": "Specially Designated Nationals and Blocked Persons List (SDN), address file",
+  "url": "https://sanctionslist.ofac.treas.gov/Home/static/sdn.html",
+  "license_id": "public-domain-us-gov",
+  "cadence": "OFAC updates the list several times a week; counted monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-11",
+  "short_name": "OFAC SDN list",
+  "refresh": "npm run refresh:sanctions"
+}

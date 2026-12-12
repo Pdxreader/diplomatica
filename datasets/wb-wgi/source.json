@@ -7,7 +7,7 @@
   "license_id": "cc-by-4.0",
   "cadence": "yearly; checked monthly by the Refresh data workflow",
   "priority": 50,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-12",
   "note": "Governance scores (0-100) from the 2025 methodology revision. Latest update seen: 2026-09-25. Citation: World Bank, Worldwide Governance Indicators (www.govindicators.org).",
   "refresh": "npm run refresh:wgi"
 }

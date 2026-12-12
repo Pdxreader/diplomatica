@@ -1,0 +1,9 @@
+---
+import Country from '../../../components/airports/Country.astro';
+import { airportPlaces } from '../../../lib/airports.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => airportPlaces().map((p) => ({ params: { lang, id: p.entity.id } })));
+}
+---
+<Country lang={Astro.params.lang} id={Astro.params.id} />

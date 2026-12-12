@@ -21,6 +21,12 @@ World Finance (`/finance/`, `/currencies/`, `/crypto/`) is translated too (`/{la
 - Coin guides: `data/i18n/finance/{lang}.json` (`about`, prose `created_by`, and the shared `kind` and `consensus` phrases keyed by the English text). When you add or edit a coin in `data/coins.json`, add its translation in all 8 files or the test fails. Names joined by "and" and supply caps like "21 million BTC" are translated automatically.
 - Coin and token names stay as their projects write them (Bitcoin, Solana).
 
+Airports (`/airports/`, `/airports/{id}/`) are translated too (`/{lang}/airports/` ...): templates in
+`src/components/airports/`, all text in `src/i18n/airports.js` (one block per language with the same keys;
+`tests/airports.test.mjs` checks). Airport and city names stay as OurAirports writes them.
+
+Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
+
 Long Factbook prose (background, government text and so on) and the full field list stay
 on the English page; each translated country page links to it. Lessons (`/teach/`),
 the security section and the standard pages stay English for now.

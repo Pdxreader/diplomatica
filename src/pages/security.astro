@@ -18,7 +18,7 @@ const rankGroups = CATEGORIES.filter((c) => SECURITY_CATEGORIES.has(c.id))
 const seenLabel = new Set();
 for (const g of rankGroups) g.fields = g.fields.filter((f) => !seenLabel.has(f.label) && seenLabel.add(f.label));
 const title = 'Military, armed conflict and security data by country';
-const description = `Armed conflicts, conflict deaths, military spending and forces, conscription and a country risk snapshot for ${sovereign.length} countries, every figure cited with its source and year.`;
+const description = `Armed conflicts and deaths, military spending, conscription, sanctions and a risk snapshot for ${sovereign.length} countries, every figure cited with its source and year.`;
 const jsonld = [
   {
     '@type': 'CollectionPage',
@@ -31,6 +31,7 @@ const jsonld = [
       { '@type': 'WebPage', name: 'Armed conflicts in the world', url: `${SITE}/conflicts/` },
       { '@type': 'WebPage', name: 'Country risk snapshot', url: `${SITE}/risk/` },
       { '@type': 'WebPage', name: 'Mandatory military service by country', url: `${SITE}/military-service/` },
+      { '@type': 'WebPage', name: 'Sanctions by country', url: `${SITE}/sanctions/` },
     ],
   },
   breadcrumbs([['Security and conflict', '/security/']]),
@@ -45,6 +46,7 @@ const jsonld = [
   <div class="pillars">
     <a class="card" href="/conflicts/"><h2 style="font-size:1.1rem;margin-top:0">Armed conflicts in the world</h2><p>Every active state-based conflict, deaths by country and the world trend since 1989.</p></a>
     <a class="card" href="/risk/"><h2 style="font-size:1.1rem;margin-top:0">Country risk snapshot</h2><p>Six published indicators for each country, banded by fixed rules you can check.</p></a>
+    <a class="card" href="/sanctions/"><h2 style="font-size:1.1rem;margin-top:0">Sanctions by country</h2><p>US, UK and UN sanctions programs named for each country, with links to the official lists.</p></a>
     <a class="card" href="/military-service/"><h2 style="font-size:1.1rem;margin-top:0">Mandatory military service</h2><p>Which countries have conscription, and for how long.</p></a>
   </div>
 

@@ -7,6 +7,7 @@ export default {
     skip: 'Zum Inhalt springen',
     language: 'Sprache',
     // Link from a country's currency to its exchange-rate page (/currencies/{code}/, English).
+    airports: 'Flughäfen',
     exchangeRate: 'Wechselkurs',
     themeDark: 'Dunkles Design', themeLight: 'Helles Design',
     tagline: 'Verlässliche, zitierfähige Länderdaten.',
@@ -128,9 +129,10 @@ export default {
     'central-asia': 'Zentralasien', 'middle-east': 'Naher Osten', 'north-america': 'Nordamerika', 'east-n-southeast-asia': 'Ost- und Südostasien', world: 'Welt',
   },
   kinds: { sovereign: 'Land', dependency: 'Abhängiges Gebiet', disputed: 'Umstrittenes Gebiet', ocean: 'Ozean', world: 'Welt', other: 'Sonstiges' },
-  categories: { geography: 'Geografie', people: 'Bevölkerung und Gesellschaft', environment: 'Umwelt', government: 'Regierung', economy: 'Wirtschaft', energy: 'Energie', communications: 'Kommunikation', governance: 'Regierungsführung', travel: 'Reisen', derived: 'Kennzahlen' },
+  categories: { transportation: 'Verkehr', geography: 'Geografie', people: 'Bevölkerung und Gesellschaft', environment: 'Umwelt', government: 'Regierung', economy: 'Wirtschaft', energy: 'Energie', communications: 'Kommunikation', governance: 'Regierungsführung', travel: 'Reisen', derived: 'Kennzahlen' },
   keyFacts: { Population: 'Bevölkerung', Capital: 'Hauptstadt', Area: 'Fläche', GDP: 'BIP', 'GDP (PPP)': 'BIP (KKP)', 'GDP per person': 'BIP pro Kopf', 'GDP per person (PPP)': 'BIP pro Kopf (KKP)', 'Real GDP growth': 'Reales BIP-Wachstum', Inflation: 'Inflation', Unemployment: 'Arbeitslosigkeit', 'Life expectancy': 'Lebenserwartung', 'Median age': 'Medianalter', Currency: 'Währung', 'Population density': 'Bevölkerungsdichte' },
   fields: {
+    'transportation.airports_scheduled': 'Flughäfen mit Linienflügen', 'transportation.airports_large': 'Große Flughäfen',
     'people.population': 'Bevölkerung', 'people.median_age': 'Medianalter', 'people.population_growth': 'Bevölkerungswachstum', 'people.urbanization': 'Verstädterung',
     'people.maternal_mortality': 'Müttersterblichkeit', 'people.life_expectancy': 'Lebenserwartung bei Geburt', 'people.health_expenditure': 'Gesundheitsausgaben', 'people.education_expenditure': 'Bildungsausgaben',
     'economy.gdp_ppp': 'BIP (Kaufkraftparität)', 'economy.gdp_growth_real': 'Reales BIP-Wachstum', 'economy.gdp_per_capita_ppp': 'BIP pro Kopf (KKP)', 'economy.gdp_nominal': 'BIP (offizieller Wechselkurs)',
@@ -151,6 +153,7 @@ export default {
     'people.obesity_rate': 'Adipositasrate bei Erwachsenen', 'energy.consumption_per_capita': 'Energieverbrauch pro Kopf', 'derived.population_density': 'Bevölkerungsdichte',
   },
   units: {
+    airports: (v) => `${v} Flughäfen`,
     quarter: (q, y) => `Q${q} ${y}`,
     perMonth: (v) => `${v} im Monat`, perMonthPpp: (v) => `${v} im Monat (KKP)`,
     level: (n) => `Stufe ${n}`,

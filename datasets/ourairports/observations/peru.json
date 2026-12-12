@@ -1,0 +1,57 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "peru",
+  "field_key": "transportation.airports_large",
+  "value": 9,
+  "value_num": 9,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "peru",
+  "field_key": "transportation.airports_scheduled",
+  "value": 25,
+  "value_num": 25,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "peru",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Inca Manco Capac International Airport (JUL, Juliaca)",
+    "Jorge Chávez International Airport (LIM, Lima)",
+    "Alejandro Velasco Astete International Airport (CUZ, Cusco)",
+    "Capitán FAP Carlos Martínez de Pinillos International Airport (TRU, Trujillo)",
+    "Rodríguez Ballón International Airport (AQP, Arequipa)",
+    "Cap FAP David Abenzur Rengifo International Airport (PCL, Pucallpa)",
+    "Capitán FAP José A. Quiñones González International Airport (CIX, Chiclayo)",
+    "Coronel FAP Francisco Secada Vignetta International Airport (IQT, Iquitos)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

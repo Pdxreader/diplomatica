@@ -4,7 +4,7 @@
 // and a small banner offers the translated page when the browser asks for it.
 //
 // Translated pages: home, countries list, every country page, the rankings index,
-// each public (non-security) ranking and the World Finance section. Everything else links to the English page.
+// each public (non-security) ranking, the World Finance section and Airports. Everything else links to the English page.
 
 export const DEFAULT_LANG = 'en';
 
@@ -34,7 +34,9 @@ export function splitLang(pathname) {
 // that know the data, so this file stays free of build-time imports for the browser.
 const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/rank\/$/, /^\/rank\/[a-z_]+\.[a-z0-9_]+\/$/,
   // World Finance: hub, currencies, pairs, compare, crypto guides.
-  /^\/finance\/$/, /^\/currencies\/$/, /^\/currencies\/[a-z]{3}\/$/, /^\/currencies\/compare\/$/, /^\/currencies\/convert\/[a-z]{3}-to-[a-z]{3}\/$/, /^\/crypto\/$/, /^\/crypto\/[a-z0-9-]+\/$/];
+  /^\/finance\/$/, /^\/currencies\/$/, /^\/currencies\/[a-z]{3}\/$/, /^\/currencies\/compare\/$/, /^\/currencies\/convert\/[a-z]{3}-to-[a-z]{3}\/$/, /^\/crypto\/$/, /^\/crypto\/[a-z0-9-]+\/$/,
+  // Airports: hub and one page per country or territory.
+  /^\/airports\/$/, /^\/airports\/[a-z0-9-]+\/$/];
 export const isTranslatable = (path, rankKeys) => {
   if (!TRANSLATED.some((r) => r.test(path))) return false;
   const k = path.match(/^\/rank\/([^/]+)\/$/)?.[1];

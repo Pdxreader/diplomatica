@@ -1,0 +1,54 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "portugal",
+  "field_key": "transportation.airports_large",
+  "value": 5,
+  "value_num": 5,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "portugal",
+  "field_key": "transportation.airports_scheduled",
+  "value": 20,
+  "value_num": 20,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "portugal",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Lisbon Humberto Delgado Airport (LIS, Lisbon)",
+    "Francisco de Sá Carneiro Airport (OPO, Porto)",
+    "Cristiano Ronaldo International Airport (FNC, Funchal)",
+    "João Paulo II Airport (PDL, Ponta Delgada)",
+    "Faro - Gago Coutinho International Airport (FAO, Faro)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

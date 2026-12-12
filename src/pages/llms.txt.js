@@ -12,7 +12,7 @@ export function GET() {
 Diplomatica is independent and not affiliated with the CIA.
 
 ## How to cite
-Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. Military, armed conflict, terrorism, risk and transnational-issue facts are on a separate page per country, ${SITE}/country/{id}/security/#{field_key} (for example ${SITE}/country/ukraine/security/#conflict.deaths_total), with an overview at ${SITE}/security/. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
+Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. Military, armed conflict, sanctions, terrorism, risk and transnational-issue facts are on a separate page per country, ${SITE}/country/{id}/security/#{field_key} (for example ${SITE}/country/ukraine/security/#conflict.deaths_total), with an overview at ${SITE}/security/. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
 
 ## MCP server (for AI assistants and agents)
 - Endpoint (Streamable HTTP, no key): ${SITE}/mcp
@@ -37,7 +37,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Not financial advice. Rates are central bank reference (mid-market) rates.
 
 ## Other languages
-Country pages, rankings, World Finance (currencies and crypto guides) and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/ and ${SITE}/ja/currencies/jpy/). Each has its own guide:
+Country pages, rankings, World Finance (currencies and crypto guides), Airports and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/ and ${SITE}/ja/currencies/jpy/). Each has its own guide:
 ${LOCALES.map((l) => `- ${l.english} (${l.name}): ${SITE}/${l.code}/ and ${SITE}/${l.code}/llms.txt`).join('\n')}
 Country names in every language are in ${SITE}/v1/entities.json ("names"), and the MCP server's search_countries accepts them.
 
@@ -50,9 +50,11 @@ ${rankable}
 - Fields: ${SITE}/fields/ (one page per field with every country's value: ${SITE}/field/{key}/, e.g. ${SITE}/field/people.population/)
 - World Finance hub (currencies, exchange rates, crypto guides): ${SITE}/finance/
 - Alliances and international groups (EU, NATO, G20 and more, with member countries): ${SITE}/groups/ and ${SITE}/groups/{slug}/
+- Airports by country (OurAirports, public domain): ${SITE}/airports/ and one page per country with IATA and ICAO codes, ${SITE}/airports/{id}/ (e.g. ${SITE}/airports/japan/; Markdown: ${SITE}/airports/japan.md; JSON: ${SITE}/v1/airports.json and ${SITE}/v1/airports/{id}.json)
 - Public holidays by country and year (with .ics calendars): ${SITE}/holidays/ and ${SITE}/holidays/{id}/{year}/
 - Which countries have mandatory military service: ${SITE}/military-service/
 - Armed conflicts in the world: ${SITE}/conflicts/
+- Sanctions by country (US OFAC, UK and UN Security Council programs named for each country, with official links; counts of SDN and UK list entries by address country; no names): ${SITE}/sanctions/ and ${SITE}/sanctions/{id}/ (e.g. ${SITE}/sanctions/iran/; JSON: ${SITE}/v1/sanctions.json)
 - Country risk snapshot (conflict, stability, rule of law, travel advisories): ${SITE}/risk/ (JSON: ${SITE}/v1/risk.json)
 - Data and API documentation: ${SITE}/data/
 - Compare two countries: ${SITE}/compare/{a}-vs-{b}/

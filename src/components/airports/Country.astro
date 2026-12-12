@@ -1,0 +1,114 @@
+---
+// Airports in one country or territory, in any language (lang prop): quick answers,
+// counts by type and the list of large, medium and scheduled-service airports with
+// IATA and ICAO codes. Rendered by /airports/{id}/ and /{lang}/airports/{id}/.
+import Base from '../../layouts/Base.astro';
+import { placeAirports, airportsAsOf, airportPath, metres, AIRPORT_TYPES } from '../../lib/airports.js';
+import { airportStrings } from '../../i18n/airports.js';
+import { num, period, list } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
+
+const { lang = 'en', id } = Astro.props;
+const A = airportStrings(lang);
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const p = placeAirports(id);
+const e = p.entity;
+const place = lang === 'en' ? nameIn(e) : placeName(e, lang);
+const asOf = airportsAsOf();
+const fmtCounts = { ...Object.fromEntries(Object.entries(p.counts).map(([k, v]) => [k, n(v)])), total: n(p.total) };
+const mainNames = (max) => {
+  const names = p.main.map((a) => `${a.name}${a.iata ? ` (${a.iata})` : ''}`);
+  return names.length > max ? list(lang, [...names.slice(0, max), A.more(n(names.length - max))]) : list(lang, names);
+};
+const isLarge = p.main.some((a) => a.type === 'large');
+const first = p.main.find((a) => a.iata);
+const qa = [
+  { id: 'how-many', q: A.qaHowManyH(place), a: A.qaHowManyA(place, fmtCounts, n(p.scheduled)) },
+  ...(p.main.length ? [{ id: 'main', q: A.qaMainH(place), a: A.qaMainA(place, mainNames(12), isLarge) }] : []),
+  ...(first ? [{ id: 'code', q: A.qaCodeH(first.name), a: A.qaCodeA(first.name, first.iata, first.icao, first.city) }] : []),
+];
+// Long place names get the short title, so the tab title stays under about 66 characters.
+const title = A.countryTitle(place).length <= 66 ? A.countryTitle(place) : A.countryH1(place);
+const description = fitDescription([A.countryDesc(place, n(p.scheduled), p.main.length ? mainNames(3) : '')]);
+const url = `${SITE}${L(airportPath(id))}`;
+const listed = p.airports;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` } },
+  {
+    '@type': 'ItemList', '@id': `${url}#list`, name: A.datasetName(place), numberOfItems: listed.length,
+    itemListElement: listed.slice(0, 100).map((a, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'Airport', name: a.name, ...(a.iata ? { iataCode: a.iata } : {}), ...(a.icao ? { icaoCode: a.icao } : {}), url: `${url}#${a.anchor}`,
+        geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lon, ...(a.elevation_ft != null ? { elevation: `${metres(a.elevation_ft)} m` } : {}) },
+        ...(a.city ? { address: { '@type': 'PostalAddress', addressLocality: a.city, addressCountry: e.iso2 ?? undefined } } : {}),
+        ...(a.wikipedia ? { sameAs: a.wikipedia } : {}) },
+    })),
+  },
+  dataset({
+    path: L(airportPath(id)), name: A.datasetName(place), description: A.datasetDesc(place, listed.length),
+    keywords: [`airports in ${e.name}`, `${e.name} airport codes`, 'IATA', 'ICAO'], sourceIds: ['ourairports'],
+    distribution: [['application/json', `/v1/airports/${id}.json`]], spatial: { '@type': 'Place', name: e.name }, modified: asOf,
+  }),
+  breadcrumbs([[A.section, L('/airports/')], [placeName(e, lang), L(airportPath(id))]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const typeText = (a) => A.type[a.type] ?? a.type;
+---
+<Base title={title} description={description} jsonld={jsonld} image={{ path: '/media/cards/airports.jpg', width: 1200, height: 630, alt: A.imageAlt }} markdown={lang === 'en' ? `/airports/${id}.md` : undefined}>
+  <nav class="breadcrumb"><a href={L('/airports/')}>{A.section}</a> / {placeName(e, lang)}</nav>
+  <h1>{e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(e.iso2)} </span>}{lang === 'en' ? titleCase(A.countryH1(place)) : A.countryH1(place)}</h1>
+  <p class="lede">{p.scheduled ? A.countryDesc(place, n(p.scheduled), p.main.length ? mainNames(5) : '') : A.noneSched(place)}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-types">
+    <h2 id="h-types">{A.countsH}</h2>
+    <dl class="facts">
+      <div class="fact"><dt>{A.thSched}</dt><dd><a class="fact-val" href={L('/rank/transportation.airports_scheduled/')}>{n(p.scheduled)}</a></dd></div>
+      {AIRPORT_TYPES.map((t) => <div class="fact"><dt>{A.type[t]}</dt><dd><span class="fact-val">{n(p.counts[t])}</span></dd></div>)}
+    </dl>
+  </section>
+
+  {listed.length > 0 && (
+    <section class="section" aria-labelledby="h-list">
+      <h2 id="h-list">{A.listH}</h2>
+      <p class="muted small">{A.listNote}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{A.thAirport}</th><th>{A.thCity}</th><th>{A.thIata}</th><th>{A.thIcao}</th><th>{A.thType}</th><th>{A.thFlights}</th><th class="num">{A.thRunway}</th><th class="num">{A.thElevation}</th></tr></thead>
+          <tbody>
+            {listed.map((a) => (
+              <tr id={a.anchor}>
+                <td>{a.wikipedia ? <a href={a.wikipedia} rel="external">{a.name}</a> : a.name}</td>
+                <td>{a.city ?? ''}</td>
+                <td><code>{a.iata ?? ''}</code></td>
+                <td><code>{a.icao ?? ''}</code></td>
+                <td>{typeText(a)}</td>
+                <td>{a.scheduled ? A.yes : A.no}</td>
+                <td class="num">{a.runway_ft ? A.elevation(n(a.runway_ft), n(metres(a.runway_ft))) : ''}</td>
+                <td class="num">{a.elevation_ft != null ? A.elevation(n(a.elevation_ft), n(metres(a.elevation_ft))) : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <p class="row">
+    <a class="btn btn-sm" href={L(`/country/${e.id}/`)}>{A.countryPage(placeName(e, lang))}</a>
+    <a class="btn btn-sm" href={L('/airports/')}>{A.hubLink}</a>
+    <a class="btn btn-sm" href={`/v1/airports/${id}.json`}>JSON</a>
+  </p>
+  <p class="muted small">{A.source(period(lang, asOf))} <a href="https://ourairports.com/data/" rel="external">ourairports.com/data</a></p>
+</Base>

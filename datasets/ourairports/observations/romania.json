@@ -1,0 +1,61 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "romania",
+  "field_key": "transportation.airports_large",
+  "value": 12,
+  "value_num": 12,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "romania",
+  "field_key": "transportation.airports_scheduled",
+  "value": 16,
+  "value_num": 16,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "romania",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Bucharest Henri Coandă International Airport (OTP, Otopeni)",
+    "Mihail Kogălniceanu International Airport (CND, Constanța)",
+    "Timișoara Traian Vuia International Airport (TSR, Timişoara)",
+    "Bucharest Băneasa Aurel Vlaicu International Airport (BBU, Bucharest)",
+    "Brașov-Ghimbav International Airport (GHV, Brașov (Ghimbav))",
+    "Sibiu International Airport (SBZ, Sibiu)",
+    "Oradea International Airport (OMR, Oradea)",
+    "Bacău George Enescu International  Airport (BCM, Bacău)",
+    "Craiova International Airport (CRA, Craiova)",
+    "Suceava Ștefan cel Mare International Airport (SCV, Suceava)",
+    "Iaşi International Airport (IAS, Iaşi)",
+    "Avram Iancu Cluj International Airport (CLJ, Cluj-Napoca)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

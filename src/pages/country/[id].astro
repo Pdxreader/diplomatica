@@ -1,4 +1,5 @@
 ---
+import { placeAirports } from '../../lib/airports.js';
 import { currencyOfPlace } from '../../lib/finance.js';
 // Country page template. Every country uses it; the United States page is the
 // reference example (it has the most fresh, non-Factbook sources).
@@ -104,6 +105,7 @@ const firstSentence = bgText.split(/(?<=\.)\s/)[0]?.slice(0, 220) ?? '';
 const answers = quickAnswers(e, getEntities()).filter((a) => !isSecurityKey(a.key));
 // Local time (filled in by the browser from the IANA zone) and the latest holiday year page.
 const capZone = firstText(values.get('travel.capital_time_zone')?.value);
+const hasAirports = Boolean(placeAirports(e.id));
 const holidayYear = values.get('travel.public_holidays')?.period;
 const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 const answerGroups = TOPICS.map((t) => ({ ...t, items: answers.filter((a) => a.topic === t.id) })).filter((t) => t.items.length);
@@ -253,6 +255,7 @@ const jsonld = {
         <a class="btn btn-sm" href={`/country/${e.id}.md`}>Markdown</a>
         <a class="btn btn-sm" href="#cite">Cite</a>
         {holidayYear && <a class="btn btn-sm" href={`/holidays/${e.id}/${holidayYear}/`}>Holidays {holidayYear}</a>}
+        {hasAirports && <a class="btn btn-sm" href={`/airports/${e.id}/`}>Airports</a>}
       </div>
     </div>
   </div>
@@ -487,7 +490,7 @@ const jsonld = {
   const securityKeys: string[] = JSON.parse(document.getElementById('security-keys')?.textContent || '[]');
   const target = aliases[h] ?? h;
   const sec = document.querySelector<HTMLAnchorElement>('[data-security-page]');
-  if (sec && (securityKeys.includes(target) || ['risk', 'military', 'conflict', 'terrorism', 'transnational'].includes(target))) location.replace(`${sec.getAttribute('href')}#${target}`);
+  if (sec && (securityKeys.includes(target) || ['risk', 'military', 'conflict', 'sanctions', 'terrorism', 'transnational'].includes(target))) location.replace(`${sec.getAttribute('href')}#${target}`);
   // "Local time: 14:05, Tuesday" in the capital's IANA time zone.
   const lt = document.querySelector<HTMLElement>('[data-localtime]');
   if (lt) {

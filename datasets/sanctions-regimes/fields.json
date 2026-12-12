@@ -1,0 +1,54 @@
+[
+  {
+    "key": "sanctions.country_programs",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "Sanctions programs",
+    "description": "How many country sanctions programs of the United States (OFAC), the United Kingdom and the UN Security Council are named for this place. Thematic programs (terrorism, cyber, human rights) are not counted.",
+    "unit": "programs",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral"
+  },
+  {
+    "key": "sanctions.un_regimes",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "UN Security Council sanctions",
+    "description": "UN Security Council sanctions regimes (each run by a committee) named for this place, with a link to each committee's page.",
+    "unit": null,
+    "value_type": "list",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  },
+  {
+    "key": "sanctions.uk_regimes",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "UK sanctions regimes",
+    "description": "UK sanctions regimes under the Sanctions and Anti-Money Laundering Act 2018 named for this place, with a link to each regime's official guidance.",
+    "unit": null,
+    "value_type": "list",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  },
+  {
+    "key": "sanctions.us_programs",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "US sanctions programs (OFAC)",
+    "description": "US Treasury Office of Foreign Assets Control (OFAC) sanctions programs named for this place, with a link to each program's page.",
+    "unit": null,
+    "value_type": "list",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  }
+]

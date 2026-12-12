@@ -8,10 +8,10 @@ import { getEntity, isSecurityKey, pageUrl, SITE, getFields } from '../src/lib/d
 import { SITEMAPS } from '../src/lib/sitemaps.js';
 import { LESSONS } from '../src/lib/lessons.js';
 
-const SECURITY_PATHS = /\/(security|conflicts|risk|military-service)\/|#(risk|military|conflict)/;
+const SECURITY_PATHS = /\/(security|conflicts|risk|military-service|sanctions)\/|#(risk|military|conflict|sanctions)/;
 
 test('military, conflict, terrorism, risk and transnational fields are security fields', () => {
-  for (const k of ['military.expenditures', 'conflict.deaths_total', 'conflict.military_death_estimates', 'military.conscription']) assert.ok(isSecurityKey(k), k);
+  for (const k of ['military.expenditures', 'conflict.deaths_total', 'conflict.military_death_estimates', 'military.conscription', 'sanctions.country_programs', 'sanctions.us_programs']) assert.ok(isSecurityKey(k), k);
   for (const k of ['people.population', 'economy.gdp_ppp', 'government.capital', 'travel.us_advisory_level']) assert.ok(!isSecurityKey(k), k);
   assert.ok(getFields().some((f) => f.category === 'transnational' && isSecurityKey(f.key)));
 });
@@ -25,7 +25,7 @@ test('fact links point to the security page for security fields only', () => {
 
 test('security pages stay in the sitemap', () => {
   const pages = SITEMAPS.pages().map(([p]) => p);
-  for (const p of ['/security/', '/conflicts/', '/risk/', '/military-service/']) assert.ok(pages.includes(p), p);
+  for (const p of ['/security/', '/conflicts/', '/risk/', '/military-service/', '/sanctions/']) assert.ok(pages.includes(p), p);
   const sec = SITEMAPS.security().map(([p]) => p);
   assert.ok(sec.includes('/country/ukraine/security/') && sec.length > 150, `${sec.length} security pages`);
 });
