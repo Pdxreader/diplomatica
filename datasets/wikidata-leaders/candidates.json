@@ -1882,10 +1882,10 @@
   {
     "entity_id": "israel",
     "role": "hog",
-    "person": "Q43723",
-    "name": "Benjamin Netanyahu",
+    "person": "Q796885",
+    "name": "Gadi Eisenkot",
     "office": "Prime Minister of Israel",
-    "start": "2022-12-29",
+    "start": "2026-12-10",
     "country": "Q801",
     "via": "office"
   },

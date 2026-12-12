@@ -1,0 +1,41 @@
+[
+  {
+    "key": "transportation.airports_scheduled",
+    "aliases": [],
+    "category": "transportation",
+    "label": "Airports with scheduled flights",
+    "description": "Number of airports, heliports and seaplane bases with scheduled passenger service, from the OurAirports open database.",
+    "unit": "airports",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral"
+  },
+  {
+    "key": "transportation.airports_large",
+    "aliases": [],
+    "category": "transportation",
+    "label": "Large airports",
+    "description": "Number of airports that OurAirports classes as large: major airports with heavy traffic, usually international.",
+    "unit": "airports",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral"
+  },
+  {
+    "key": "transportation.major_airports",
+    "aliases": [],
+    "category": "transportation",
+    "label": "Major airports",
+    "description": "Large airports with scheduled passenger service, with their IATA code and the city they serve (OurAirports).",
+    "unit": null,
+    "value_type": "text",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": false,
+    "higher_is": "neutral"
+  }
+]

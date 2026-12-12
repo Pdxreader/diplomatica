@@ -1,0 +1,88 @@
+---
+// Sanctions programs named for one country or territory (US, UK, UN), each with its
+// official page, plus list entries with an address there. Security section, English only.
+import Base from '../../layouts/Base.astro';
+import SecurityNotice from '../../components/SecurityNotice.astro';
+import { sanctionsSource, sanctionsPages, placeSanctions, sanctionsPath, AUTHORITIES } from '../../lib/sanctions.js';
+import { SITE, flagEmoji, nameIn, NameIn, securityPath, formatNumber, currentValue } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+
+export function getStaticPaths() {
+  return sanctionsPages().map((p) => ({ params: { id: p.entity.id } }));
+}
+const S = sanctionsSource();
+const p = placeSanctions(Astro.params.id);
+const e = p.entity;
+const the = nameIn(e), The = NameIn(e);
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const join = (xs) => xs.join(', ').replace(/, ([^,]+)$/, ' and $1');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const who = AUTHORITIES.filter((a) => p[a.id].length);
+const asOfList = [p.sdn, p.ukList].filter(Boolean).map((o) => o.retrieved_at).sort().at(-1);
+const modified = [S.checked, asOfList].filter(Boolean).sort().at(-1);
+const qa = [
+  { id: 'un', q: `Is ${the} under UN sanctions?`, a: p.un.length ? `Yes. The UN Security Council runs ${plural(p.un.length, 'sanctions regime')} for ${the}: ${join(p.un.map((r) => r.name))}.` : `No. The UN Security Council has no sanctions regime named for ${the} (checked ${longDate(S.checked)}), although its ISIL (Da'esh) and Al-Qaida regime applies everywhere.` },
+  { id: 'us', q: `What US sanctions apply to ${the}?`, a: p.us.length ? `The US Treasury's Office of Foreign Assets Control (OFAC) runs ${plural(p.us.length, 'program')} named for ${the}: ${join(p.us.map((r) => r.name))}.` : `OFAC has no sanctions program named for ${the}, but people and companies there can still be listed under thematic programs such as counter-terrorism or Global Magnitsky.` },
+  { id: 'uk', q: `Does the UK have sanctions on ${the}?`, a: p.uk.length ? `Yes. The UK runs ${plural(p.uk.length, 'sanctions regime')} for ${the}: ${join(p.uk.map((r) => r.name))}.` : `The UK has no sanctions regime named for ${the}, though its thematic regimes can list people and companies there.` },
+  ...(p.sdn ? [{ id: 'sdn', q: `How many sanctioned people and companies have an address in ${the}?`, a: `${formatNumber(p.sdn.value_num, 0)} entries on the US SDN list${p.ukList ? ` and ${formatNumber(p.ukList.value_num, 0)} on the UK Sanctions List` : ''} have at least one address in ${the} (counted ${longDate(p.sdn.retrieved_at)}). An address there does not always mean the entry is from ${the}.` }] : []),
+];
+const title = [`${e.name} sanctions: US, UK and UN programs`, `${e.name} sanctions`].find((t) => t.length <= 60) ?? `${e.name} sanctions`;
+const description = fitDescription([`${The} has ${plural(p.count, 'sanctions program')} named for it: ${who.map((a) => `${p[a.id].length} ${a.short}`).join(', ')}.`, 'Each with a link to the official page, checked ' + longDate(S.checked) + '.']);
+const url = `${SITE}${sanctionsPath(e.id)}`;
+const image = { path: '/media/cards/sanctions.jpg', width: 1200, height: 630, alt: 'Sanctions by country: US, UK and UN sanctions programs' };
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: modified,
+    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` }, primaryImageOfPage: ownImageObject(image) },
+  dataset({
+    path: sanctionsPath(e.id), name: `Sanctions programs naming ${the}`, description: `US (OFAC), UK and UN Security Council sanctions programs named for ${the}, with links to the official pages, and counts of sanctions list entries with an address there.`,
+    keywords: [`${e.name} sanctions`, `sanctions on ${e.name}`, 'OFAC', 'UK sanctions', 'UN sanctions'], sourceIds: ['sanctions-regimes', ...(p.sdn ? ['ofac-sdn'] : []), ...(p.ukList ? ['uk-sanctions-list'] : [])],
+    distribution: [['application/json', '/v1/sanctions.json']], spatial: { '@type': 'Place', name: e.name }, modified,
+  }),
+  breadcrumbs([['Security and conflict', '/security/'], ['Sanctions', '/sanctions/'], [e.name, sanctionsPath(e.id)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, dateModified: modified, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const advisory = currentValue(e.id, 'travel.us_advisory_level');
+const others = sanctionsPages().filter((x) => x.entity.id !== e.id).sort((a, b) => a.entity.name.localeCompare(b.entity.name));
+---
+<Base title={title} description={description} jsonld={jsonld} image={image}>
+  <nav class="breadcrumb"><a href="/security/">Security and conflict</a> / <a href="/sanctions/">Sanctions</a> / {e.name}</nav>
+  <SecurityNotice />
+  <h1>{e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(e.iso2)} </span>}{titleCase(`${e.name} sanctions`)}</h1>
+  <p class="lede">{plural(p.count, 'sanctions program')} {p.count === 1 ? 'is' : 'are'} named for {the}: {who.map((a) => `${p[a.id].length} from the ${a.name === 'United States (OFAC)' ? 'United States' : a.name}`).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Checked against the official lists on {longDate(S.checked)}.</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  {AUTHORITIES.filter((a) => p[a.id].length).map((a) => (
+    <section class="section" id={`${a.id}-programs`} aria-labelledby={`h-${a.id}`}>
+      <h2 id={`h-${a.id}`}>{a.name}: {plural(p[a.id].length, a.id === 'us' ? 'program' : 'regime')}</h2>
+      <ul>{p[a.id].map((r) => <li><a href={r.url} rel="external">{r.name}</a>{r.note && <span class="muted"> · {r.note}</span>}</li>)}</ul>
+      <p class="muted small">Source: <a href={S.lists[a.id]} rel="external">{a.listName}</a>, checked {longDate(S.checked)}. Compiled by Diplomatica (CC0).</p>
+    </section>
+  ))}
+
+  {(p.sdn || p.ukList) && (
+    <section class="section" aria-labelledby="h-lists">
+      <h2 id="h-lists">Sanctions list entries with an address in {the}</h2>
+      <dl class="facts">
+        {p.sdn && <div class="fact"><dt>US SDN list (OFAC)</dt><dd><a class="fact-val" href="/rank/sanctions.us_sdn_entries/">{formatNumber(p.sdn.value_num, 0)}</a><span class="yr">{longDate(p.sdn.retrieved_at)} · public domain</span></dd></div>}
+        {p.ukList && <div class="fact"><dt>UK Sanctions List</dt><dd><a class="fact-val" href="/rank/sanctions.uk_list_entries/">{formatNumber(p.ukList.value_num, 0)}</a><span class="yr">{longDate(p.ukList.retrieved_at)} · OGL v3.0</span></dd></div>}
+      </dl>
+      <p class="muted small">People, companies, ships and groups with at least one address in {the}. An address here does not always mean the entry is from {the}, or that a program targets it. Counted by Diplomatica; no names are stored.</p>
+    </section>
+  )}
+
+  <p class="row">
+    <a class="btn btn-sm" href={`${securityPath(e)}#sanctions`}>{The}: security and conflict data</a>
+    {advisory && <a class="btn btn-sm" href={`/country/${e.id}/#travel.us_advisory_level`}>Travel advisory</a>}
+    <a class="btn btn-sm" href="/sanctions/">Sanctions in other countries</a>
+  </p>
+  <p class="muted small">For reference, not legal advice. Sanctions change often: check the official lists before any transaction. European Union sanctions are not included yet.</p>
+
+  <h2>Other countries with sanctions programs</h2>
+  <ul class="chips">{others.map((x) => <li><a class="btn btn-sm" href={sanctionsPath(x.entity.id)}>{x.entity.name}</a></li>)}</ul>
+</Base>

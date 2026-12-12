@@ -1,0 +1,51 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "haiti",
+  "field_key": "sanctions.un_regimes",
+  "url": "https://main.un.org/securitycouncil/en/sanctions/information",
+  "value": {
+   "list": [
+    "<a href=\"https://main.un.org/securitycouncil/en/sanctions/2653\">Haiti (resolution 2653 committee)</a>"
+   ]
+  },
+  "unit": null
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "haiti",
+  "field_key": "sanctions.uk_regimes",
+  "url": "https://www.gov.uk/government/collections/uk-sanctions-regimes-under-the-sanctions-act",
+  "value": {
+   "list": [
+    "<a href=\"https://www.gov.uk/government/publications/haiti-sanctions-guidance\">Haiti sanctions</a>"
+   ]
+  },
+  "unit": null
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "sanctions-regimes",
+  "license_id": "cc0-1.0",
+  "method": "compiled",
+  "retrieved_at": "2026-12-11",
+  "entity_id": "haiti",
+  "field_key": "sanctions.country_programs",
+  "value": 2,
+  "value_num": 2,
+  "unit": "programs",
+  "url": "https://diplomatica.io/sanctions/",
+  "note": "Country sanctions programs of the United States, the United Kingdom and the UN Security Council named for this place. Most target named people, companies and groups rather than the whole country."
+ }
+]

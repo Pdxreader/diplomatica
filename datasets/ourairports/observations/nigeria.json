@@ -1,0 +1,61 @@
+[
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "nigeria",
+  "field_key": "transportation.airports_large",
+  "value": 12,
+  "value_num": 12,
+  "unit": "airports",
+  "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "nigeria",
+  "field_key": "transportation.airports_scheduled",
+  "value": 27,
+  "value_num": 27,
+  "unit": "airports",
+  "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
+ },
+ {
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "ourairports",
+  "license_id": "public-domain-dedication",
+  "method": "reported",
+  "retrieved_at": "2026-12-11",
+  "url": "https://ourairports.com/data/",
+  "entity_id": "nigeria",
+  "field_key": "transportation.major_airports",
+  "value": {
+   "list": [
+    "Murtala Muhammed International Airport (LOS, Lagos)",
+    "Nnamdi Azikiwe International Airport (ABV, Abuja)",
+    "Asaba International Airport (ABB, Asaba)",
+    "Sir Abubakar Tafawa Balewa Bauchi State International Airport (BCU, Bauchi)",
+    "Mallam Aminu Kano International Airport (KAN, Kano)",
+    "Sir Ahmadu Bello International Airport (Birinin Kebbi)",
+    "General Tunde Idiagbon International Airport (ILR, Ilorin/Ogbomosho)",
+    "Maiduguri International Airport (MIU, Maiduguri)",
+    "Sadiq Abubakar III International Airport (SKO, Sokoto)",
+    "Kaduna International Airport (KAD, Kaduna)",
+    "Port Harcourt International Airport (PHC, Port Harcourt)",
+    "Akanu Ibiam International Airport (ENU, Enegu)"
+   ]
+  },
+  "unit": null,
+  "note": "Airports that OurAirports classes as \"large\" and that have scheduled passenger service, with their IATA code and the city they serve, longest runway first."
+ }
+]

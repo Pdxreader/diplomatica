@@ -1,0 +1,128 @@
+---
+// Sanctions by country (security section, English only like the rest of the section):
+// which US, UK and UN Security Council sanctions programmes are named for each place,
+// and how many entries on the US SDN list and the UK Sanctions List have an address there.
+import Base from '../../layouts/Base.astro';
+import SecurityNotice from '../../components/SecurityNotice.astro';
+import { sanctionsSource, sanctionsTable, sanctionsPath, thematic, regimes, AUTHORITIES } from '../../lib/sanctions.js';
+import { SITE, flagEmoji, nameIn, NameIn, securityPath, formatNumber } from '../../lib/data.js';
+import { worldMap } from '../../lib/charts.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+
+const S = sanctionsSource();
+const rows = sanctionsTable().sort((a, b) => b.count - a.count || a.entity.name.localeCompare(b.entity.name));
+const named = rows.filter((r) => r.count > 0);
+const countryRegimes = regimes().filter((r) => r.targets.length);
+const them = regimes().filter((r) => !r.targets.length);
+const un = named.filter((r) => r.un.length);
+const top = named.filter((r) => r.count === named[0]?.count);
+const withSdn = rows.filter((r) => r.sdn?.value_num).sort((a, b) => b.sdn.value_num - a.sdn.value_num);
+const withUk = rows.filter((r) => r.ukList?.value_num).sort((a, b) => b.ukList.value_num - a.ukList.value_num);
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const names = (list) => list.map((r) => nameIn(r.entity)).join(', ').replace(/, ([^,]+)$/, ' and $1');
+const listAsOf = [...withSdn, ...withUk].map((r) => (r.sdn ?? r.ukList).retrieved_at).filter(Boolean).sort().at(-1);
+const modified = [S.checked, listAsOf].filter(Boolean).sort().at(-1);
+
+const title = 'Sanctions by country: US, UK and UN sanctions programs';
+const description = fitDescription([`${named.length} countries and territories have US, UK or UN Security Council sanctions programs named for them.`, 'Every program with a link to the official list, checked ' + longDate(S.checked) + '.']);
+const qa = [
+  { id: 'un', q: 'Which countries are under UN sanctions?', a: `The UN Security Council runs ${countryRegimes.filter((r) => r.authority === 'un').length} sanctions regimes named for a country: ${names(un)}. It also runs one against ISIL (Da'esh) and Al-Qaida wherever they are.` },
+  { id: 'most', q: 'Which countries face the most sanctions programs?', a: `${top.map((r) => NameIn(r.entity)).join(', ').replace(/, ([^,]+)$/, ' and $1')} ${top.length > 1 ? 'have' : 'has'} the most: ${top[0].count} country programs across the US, UK and UN. Next are ${names(named.filter((r) => r.count < top[0].count).slice(0, 5))}.` },
+  { id: 'embargo', q: 'Does a sanctions program mean a country is under a full embargo?', a: 'Usually not. Most programs freeze the assets of named people, companies, ships and groups and ban dealings with them, and some add trade or arms limits. Only a few cover almost all trade with a country or region. Each program page explains its scope.' },
+  ...(withSdn.length ? [{ id: 'sdn', q: 'Which country has the most entries on the US SDN list?', a: `${NameIn(withSdn[0].entity)}: ${formatNumber(withSdn[0].sdn.value_num, 0)} entries on the US Treasury's Specially Designated Nationals list have an address there, followed by ${new Intl.ListFormat('en', { type: 'conjunction' }).format(withSdn.slice(1, 4).map((r) => `${nameIn(r.entity)} (${formatNumber(r.sdn.value_num, 0)})`))}. An address does not always mean the entry is from that country.` }] : []),
+];
+const image = { path: '/media/cards/sanctions.jpg', width: 1200, height: 630, alt: 'Sanctions by country: US, UK and UN sanctions programs' };
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/sanctions/#page`, url: `${SITE}/sanctions/`, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: modified, primaryImageOfPage: ownImageObject(image) },
+  dataset({
+    path: '/sanctions/', name: 'Sanctions programs by country (US, UK, UN)', description: `Which of ${regimes().length} US (OFAC), UK and UN Security Council sanctions programs are named for each country, with links to the official pages, and counts of sanctions list entries with an address in each country.`,
+    keywords: ['sanctions by country', 'sanctioned countries', 'OFAC sanctions programs', 'UK sanctions regimes', 'UN sanctions'],
+    sourceIds: ['sanctions-regimes', 'ofac-sdn', 'uk-sanctions-list'], distribution: [['application/json', '/v1/sanctions.json']], spatial: { '@type': 'Place', name: 'World' }, modified,
+    variables: [{ '@type': 'PropertyValue', name: 'Sanctions programs', propertyID: 'sanctions.country_programs' }, { '@type': 'PropertyValue', name: 'US SDN list entries with an address here', propertyID: 'sanctions.us_sdn_entries' }, { '@type': 'PropertyValue', name: 'UK Sanctions List entries with an address here', propertyID: 'sanctions.uk_list_entries' }],
+  }),
+  breadcrumbs([['Security and conflict', '/security/'], ['Sanctions', '/sanctions/']]),
+  { '@type': 'FAQPage', '@id': `${SITE}/sanctions/#faq`, dateModified: modified, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}/sanctions/#${x.id}` } })) },
+];
+const BANDS = [[1, 1, 'One program'], [2, 2, 'Two'], [3, 4, 'Three or four'], [5, 7, 'Five to seven'], [8, Infinity, 'Eight or more']];
+const band = (n) => BANDS.findIndex(([lo, hi]) => n >= lo && n <= hi);
+const m = worldMap();
+const byId = new Map(named.map((r) => [r.entity.id, r]));
+const link = (r) => (r.count ? sanctionsPath(r.entity.id) : `${securityPath(r.entity)}#sanctions`);
+---
+<Base title={title} description={description} jsonld={jsonld} image={image}>
+  <nav class="breadcrumb"><a href="/security/">Security and conflict</a> / Sanctions</nav>
+  <SecurityNotice />
+  <h1>Sanctions by Country</h1>
+  <p class="lede">The United States, the United Kingdom and the UN Security Council run {countryRegimes.length} sanctions programs named for {named.length} countries and territories, plus {them.length} that target people and groups anywhere for terrorism, cyber attacks, corruption, human rights abuses and similar acts. Lists checked {longDate(S.checked)}.</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <figure class="rank-map" aria-label="World map of country sanctions programs">
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label="World map: countries shaded by how many US, UK and UN sanctions programs are named for them">
+      {Object.entries(m.paths).map(([id, d]) => {
+        const r = byId.get(id);
+        const path = <path d={d} class={r ? `q${band(r.count)}` : 'q-none'}><title>{r ? `${r.entity.name}: ${r.count} program${r.count === 1 ? '' : 's'}` : 'No country program'}</title></path>;
+        return r ? <a href={sanctionsPath(id)}>{path}</a> : path;
+      })}
+    </svg>
+    <figcaption class="rm-legend">
+      <span>Country programs (US, UK and UN):</span>
+      {BANDS.map(([lo, hi, label], i) => <span><i class={`q${i}`}></i>{label}</span>)}
+      <span><i class="q-none"></i>None</span>
+    </figcaption>
+  </figure>
+
+  <section class="section" aria-labelledby="h-table">
+    <h2 id="h-table">Sanctions programs and list entries by country</h2>
+    <p class="muted small">Programs: country programs named for the place. Entries: people, companies, ships and groups on each list with at least one address there{listAsOf ? `, counted ${longDate(listAsOf)}` : ''}.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country or territory</th><th class="num">UN</th><th class="num">UK</th><th class="num">US</th><th class="num">US SDN entries</th><th class="num">UK list entries</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td>{r.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)} </span>}<a href={link(r)}>{r.entity.name}</a></td>
+              <td class="num">{r.un.length || ''}</td>
+              <td class="num">{r.uk.length || ''}</td>
+              <td class="num">{r.us.length || ''}</td>
+              <td class="num">{r.sdn ? formatNumber(r.sdn.value_num, 0) : ''}</td>
+              <td class="num">{r.ukList ? formatNumber(r.ukList.value_num, 0) : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-thematic">
+    <h2 id="h-thematic">Programs not tied to one country</h2>
+    <p>These programs target people and groups wherever they are, so they are not counted for any country above.</p>
+    {AUTHORITIES.map((a) => (
+      <>
+        <h3>{a.name}</h3>
+        <ul>{thematic(a.id).map((r) => <li><a href={r.url} rel="external">{r.name}</a></li>)}</ul>
+      </>
+    ))}
+  </section>
+
+  <section class="section" aria-labelledby="h-method">
+    <h2 id="h-method">How this is made</h2>
+    <p>Diplomatica compared the official program lists of the <a href={S.lists.us} rel="external">US Treasury's Office of Foreign Assets Control</a>, the <a href={S.lists.uk} rel="external">UK government</a> and the <a href={S.lists.un} rel="external">UN Security Council</a> on {longDate(S.checked)} and recorded which country or territory each program is named for (CC0). The entry counts come from the <a href="https://sanctionslist.ofac.treas.gov/Home/static/sdn.html" rel="external">SDN list</a> (public domain) and the <a href="https://www.gov.uk/government/publications/the-uk-sanctions-list" rel="external">UK Sanctions List</a> (Open Government Licence v3.0); we count entries by the countries in their addresses and store no names. European Union sanctions are not included yet.</p>
+    <p class="muted small">This page is for reference, not legal advice. Sanctions change often: check the official lists, or OFAC's and OFSI's search tools, before any transaction. <a href="/v1/sanctions.json">JSON</a> · <a href="/rank/sanctions.country_programs/">Ranking by number of programs</a>{withSdn.length > 0 && <> · <a href="/rank/sanctions.us_sdn_entries/">Ranking by SDN entries</a></>}</p>
+  </section>
+</Base>
+
+<style>
+  .rank-map { margin: 18px 0 8px; }
+  .rank-map svg { width: 100%; height: auto; display: block; }
+  .rank-map path { stroke: var(--surface); stroke-width: .5; }
+  .rank-map a path:hover { stroke: var(--ink); stroke-width: 1.2; }
+  .q0 { fill: var(--q0); background: var(--q0); } .q1 { fill: var(--q1); background: var(--q1); } .q2 { fill: var(--q2); background: var(--q2); }
+  .q3 { fill: var(--q3); background: var(--q3); } .q4 { fill: var(--q4); background: var(--q4); } .q-none { fill: var(--q-none); background: var(--q-none); }
+  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin-top: 8px; }
+  .rm-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>

@@ -1,0 +1,15 @@
+[
+  {
+    "key": "sanctions.uk_list_entries",
+    "aliases": [],
+    "category": "sanctions",
+    "label": "UK Sanctions List entries with an address here",
+    "description": "People, companies, ships and groups on the UK Sanctions List with at least one address in this place. An address here does not mean the entry is from this place or that sanctions target it.",
+    "unit": "entries",
+    "value_type": "number",
+    "factbook_name": null,
+    "tier": "free",
+    "rankable": true,
+    "higher_is": "neutral"
+  }
+]

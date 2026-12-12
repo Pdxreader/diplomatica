@@ -1,4 +1,5 @@
 ---
+import { placeAirports } from '../../../lib/airports.js';
 import { currencyOfPlace } from '../../../lib/finance.js';
 // Translated country page (/es/country/japan/ ...). The parts built from numbers, names
 // and dates are translated: summary, key figures, leaders, questions and answers, the
@@ -163,6 +164,7 @@ const jsonld = {
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
         <a class="btn btn-sm" href={`/country/${e.id}.md`} hreflang="en">Markdown</a>
         <a class="btn btn-sm" href="#cite">{T.cite}</a>
+        {placeAirports(e.id) && <a class="btn btn-sm" href={`/${lang}/airports/${e.id}/`}>{T.airports}</a>}
       </div>
     </div>
   </div>
