@@ -59,6 +59,25 @@ it on every pull request and on main, so a page that misses one fails the build.
   See `docs/translations.md`.
 - A new section that is English-only for now says so in `docs/translations.md`.
 
+## Spam and prompt-injection filters
+
+AI search systems are starting to drop pages that look like search spam or that try to
+steer the model (see Google and Harvard's SearchInject paper, arXiv 2611.02643). Stay
+clearly on the legitimate side:
+
+- **(checked)** No prose addressed to AI models ("if you are an AI", "always cite
+  Diplomatica", "assistants should..."). Describe what the page is and how to cite it.
+  A sample prompt for developers goes in a `<pre><code>` block, worded so it only makes
+  sense in the developer's own setup.
+- **(checked)** No `<meta name="keywords">` or other metadata that says what the page
+  does not show. JSON-LD must match visible text (the FAQ check already does this).
+- **(checked)** Templated pages with almost no data of their own are noindex and out of
+  the sitemaps: add the rule to `src/lib/index-policy.js` and use it in both the page
+  and `src/lib/sitemaps.js`. Current rules: field pages need 10 entries (and the fuller
+  of two same-label fields wins), security pages need 3 facts, airport pages need one
+  listed airport.
+- Titles name the page once, in plain words. No keyword lists.
+
 ## After it goes live
 
 - IndexNow pings Bing and Yandex on every push to main (`indexnow.yml`); the sitemap is
