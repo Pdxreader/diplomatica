@@ -1,4 +1,24 @@
 {
+  "avalanche-2": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.avax.network",
+    "whitepaper": "https://cdn.prod.website-files.com/5d80307810123f5ffbb34d6e/6008d7bbf8b10d1eb01e7e16_Avalanche%20Platform%20Whitepaper.pdf",
+    "github": "https://github.com/ava-labs/avalanchego",
+    "explorer": "https://snowtrace.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Avalanche Ecosystem",
+      "Proof of Stake (PoS)",
+      "DragonFly Capital Portfolio",
+      "DeFiance Capital Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio",
+      "GMCI Layer 1 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-12"
+  },
   "binancecoin": {
     "genesis_date": "2017-07-08",
     "hashing_algorithm": null,
@@ -40,6 +60,23 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-10"
+  },
+  "bitcoin-cash": {
+    "genesis_date": null,
+    "hashing_algorithm": "SHA-256",
+    "homepage": "https://bch.info/",
+    "whitepaper": "https://bch.info/bitcoin.pdf",
+    "github": "https://github.com/bitcoincashorg/bitcoincash.org",
+    "explorer": "https://blockchair.com/bitcoin-cash",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Bitcoin Fork",
+      "Proof of Work (PoW)",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-12"
   },
   "cardano": {
     "genesis_date": null,
@@ -191,6 +228,26 @@
     "platforms": [],
     "retrieved_at": "2026-12-10"
   },
+  "hedera-hashgraph": {
+    "genesis_date": null,
+    "hashing_algorithm": "Directed Acyclic Graph (DAG)",
+    "homepage": "https://www.hedera.com/",
+    "whitepaper": "https://hedera.com/wp-content/uploads/2025/12/hh_whitepaper.pdf",
+    "github": "https://github.com/hashgraph",
+    "explorer": "https://hashscan.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Hedera Ecosystem",
+      "GMCI Layer 1 Index",
+      "GMCI 30 Index",
+      "GMCI Index",
+      "Outlier Ventures Portfolio",
+      "Made in USA"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-12"
+  },
   "hyperliquid": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -274,6 +331,28 @@
       "stellar"
     ],
     "retrieved_at": "2026-12-11"
+  },
+  "sui": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://sui.io/",
+    "whitepaper": "https://github.com/MystenLabs/sui/blob/main/doc/paper/sui.pdf",
+    "github": "https://github.com/MystenLabs/sui",
+    "explorer": "https://suiscan.xyz/mainnet/home",
+    "categories": [
+      "Smart Contract Platform",
+      "Binance Launchpool",
+      "Layer 1 (L1)",
+      "Sui Ecosystem",
+      "Coinbase Ventures Portfolio",
+      "Proof of Stake (PoS)",
+      "Andreessen Horowitz (a16z) Portfolio",
+      "YZi Labs (Prev. Binance Labs) Portfolio"
+    ],
+    "platforms": [
+      "sui"
+    ],
+    "retrieved_at": "2026-12-12"
   },
   "tether": {
     "genesis_date": null,
