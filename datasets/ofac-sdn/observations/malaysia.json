@@ -1,0 +1,17 @@
+[
+ {
+  "entity_id": "malaysia",
+  "field_key": "sanctions.us_sdn_entries",
+  "value": 45,
+  "value_num": 45,
+  "unit": "entries",
+  "period": "2026-12-12",
+  "as_of": "2026-12-12",
+  "source_id": "ofac-sdn",
+  "license_id": "public-domain-us-gov",
+  "method": "computed",
+  "retrieved_at": "2026-12-12",
+  "url": "https://sanctionslist.ofac.treas.gov/Home/static/sdn.html",
+  "note": "Entries on the OFAC Specially Designated Nationals list with at least one address in this place, counted by Diplomatica from the list's address file. An address here does not mean the person, company, vessel or group is from this place or that the sanctions target it."
+ }
+]

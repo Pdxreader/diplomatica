@@ -1,0 +1,17 @@
+[
+ {
+  "entity_id": "qatar",
+  "field_key": "sanctions.uk_list_entries",
+  "value": 5,
+  "value_num": 5,
+  "unit": "entries",
+  "period": "2026-12-12",
+  "as_of": "2026-12-12",
+  "source_id": "uk-sanctions-list",
+  "license_id": "ogl-uk-3.0",
+  "method": "computed",
+  "retrieved_at": "2026-12-12",
+  "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+  "note": "Designations on the UK Sanctions List with at least one address in this place, counted by Diplomatica from the list's CSV edition. An address here does not mean the person, company, ship or group is from this place or that the sanctions target it."
+ }
+]

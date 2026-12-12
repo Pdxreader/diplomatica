@@ -1,0 +1,12 @@
+{
+  "id": "uk-sanctions-list",
+  "publisher": "UK Foreign, Commonwealth and Development Office (FCDO)",
+  "dataset": "The UK Sanctions List (CSV edition)",
+  "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+  "license_id": "ogl-uk-3.0",
+  "cadence": "updated whenever designations change; counted monthly by the Refresh data workflow",
+  "priority": 50,
+  "last_checked": "2026-12-11",
+  "short_name": "UK Sanctions List",
+  "refresh": "npm run refresh:sanctions"
+}
