@@ -103,3 +103,6 @@ export function factJson() {
 }
 
 export const MCP_URL = `${SITE}/mcp`;
+
+// Every citation style for a language, for any set of parts (see example() for the shape).
+export const citeStyles = (lang, parts) => STYLE_ORDER[lang].map((s) => ({ id: s, html: STYLES[s](lang, parts) }));

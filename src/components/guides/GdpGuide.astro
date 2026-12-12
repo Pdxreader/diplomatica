@@ -1,0 +1,67 @@
+---
+// GDP explained: nominal, PPP and per capita, with live cited figures for a few
+// economies and their ranks among sovereign countries.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { usd, num, list } from '../../i18n/format.js';
+import { getEntity, getField, flagEmoji, nameIn } from '../../lib/data.js';
+import { GUIDE_PATHS, GDP_KEYS, gdpRows, topOf, sourceOf } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), K = G.gdp, C = G.cite;
+const L = (p) => langPath(lang, p);
+const nmE = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+const rowName = (e) => (lang === 'en' ? e.name : placeName(e, lang));
+const nm = (id) => nmE(getEntity(id));
+const tn = topOf('economy.gdp_nominal'), tp = topOf('economy.gdp_ppp');
+const x = {
+  topNominal: nmE(tn.entity), topNominalValue: usd(lang, tn.obs.value_num), topNominalYear: tn.obs.period,
+  topPpp: nmE(tp.entity), topPppValue: usd(lang, tp.obs.value_num), topPppYear: tp.obs.period,
+  us: nm('united-states'), cn: nm('china'), in: nm('india'), ng: nm('nigeria'), lu: nm('luxembourg'),
+};
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const rows = gdpRows();
+const sources = [...new Set(rows.flatMap((r) => r.cells.filter((c) => c.obs).map((c) => sourceOf(c.obs).short)))];
+const cols = ['nominal', 'ppp', 'pcNominal', 'pcPpp'];
+const fieldName = (k) => (lang === 'en' ? getField(k).label : strings(lang).fields[k] ?? getField(k).label);
+const rankable = GDP_KEYS.filter((k) => getField(k)?.rankable);
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.gdp} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="gdp-explained" imageAlt={K.imageAlt}>
+  <div class="prose">
+    <h2 id="measures">{K.measuresH}</h2>
+    <dl>{K.measures.map(([t, d]) => <><dt><strong>{t}</strong></dt><dd>{d}</dd></>)}</dl>
+  </div>
+  <h2 id="table">{K.tableH}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{K.th.country}</th>{cols.map((c) => <th scope="col" class="num">{K.th[c]}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span><a href={L(`/country/${r.e.id}/`)}>{rowName(r.e)}</a></th>
+            {r.cells.map((c) => <td class="num">{c.obs ? <>{usd(lang, c.obs.value_num)} <span class="muted small">{c.obs.period}{c.rank ? ` (${num(lang, c.rank.rank, 0)})` : ''}</span></> : '–'}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">{K.tableNote} {K.source(list(lang, sources))}</p>
+  <div class="prose">
+    <h2 id="why">{K.whyH}</h2>
+    <ul>{K.why(x).map((w) => <li>{w}</li>)}</ul>
+    <h2 id="dollars">{K.dollarsH}</h2>
+    <p>{K.dollars}</p>
+    <h2 id="growth">{K.growthH}</h2>
+    <p>{K.growth}</p>
+    <h2 id="rankings">{K.rankH}</h2>
+    <ul>{rankable.map((k) => <li><a href={L(`/rank/${k}/`)}>{fieldName(k)}</a></li>)}</ul>
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.cite)}>{G.common.linkCite}</a></li>
+      <li><a href={L(GUIDE_PATHS.population)}>{G.links.population}</a></li>
+    </ul>
+  </div>
+</GuideShell>
