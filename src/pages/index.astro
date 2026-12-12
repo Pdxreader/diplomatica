@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import { getEntities, getEntity, getFields, flagEmoji, SITE } from '../lib/data.js';
+import HomeMap from '../components/home/HomeMap.astro';
+import HomeStats from '../components/home/HomeStats.astro';
+import HomeCards from '../components/home/HomeCards.astro';
+import { getEntities, getFields, SITE } from '../lib/data.js';
 
 const all = getEntities();
 const sovereign = all.filter((e) => e.kind === 'sovereign');
-const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine']
-  .map(getEntity).filter(Boolean);
+const featured = ['united-states', 'china', 'india', 'brazil', 'germany', 'nigeria', 'japan', 'mexico', 'france', 'indonesia', 'united-kingdom', 'ukraine'];
 const ranks = getFields().filter((f) => f.rankable).slice(0, 12);
 const description = `The successor to the CIA World Factbook: population, GDP, leaders and geography for ${all.length} countries and territories, every figure cited with its source and year.`;
 const jsonld = [{
@@ -20,16 +22,21 @@ const jsonld = [{
 }];
 ---
 <Base jsonld={jsonld} description={description}>
-  <section class="hero">
-    <div class="eyebrow">The Diplomatica Factbook</div>
-    <h1>Every country, in plain facts you can cite.</h1>
-    <p class="lede">Population, economy, government, geography and more for {all.length} countries, territories and oceans. Each figure shows its source and the year it describes, so people and AI assistants can quote it with confidence.</p>
-    <Search autofocus />
+  <section class="hero home-hero">
+    <div>
+      <div class="eyebrow">The Diplomatica Factbook</div>
+      <h1>Every country, in plain facts you can cite.</h1>
+      <p class="lede">Population, economy, government, geography and more for {all.length} countries, territories and oceans. Each figure shows its source and the year it describes, so people and AI assistants can quote it with confidence.</p>
+      <Search autofocus />
+    </div>
+    <HomeMap />
   </section>
 
-  <h2 style="margin-top:8px;font-size:1.2rem">Popular</h2>
+  <HomeStats />
+
+  <h2 style="margin-top:8px;font-size:1.2rem">Popular countries</h2>
+  <HomeCards ids={featured} />
   <div class="chips">
-    {featured.map((e) => <a class="chip" href={`/country/${e.id}/`}><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {e.name}</a>)}
     <a class="chip" href="/countries/">All {sovereign.length} countries and {all.length - sovereign.length} other places →</a>
   </div>
 
