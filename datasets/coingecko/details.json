@@ -270,6 +270,63 @@
     ],
     "retrieved_at": "2026-12-11"
   },
+  "leo-token": {
+    "genesis_date": "2019-05-20",
+    "hashing_algorithm": null,
+    "homepage": "https://www.bitfinex.com/",
+    "whitepaper": "https://www.bitfinex.com/wp-2019-05.pdf",
+    "github": null,
+    "explorer": "https://eosflare.io/account/bitfinexleo1",
+    "categories": [
+      "Exchange-based Tokens",
+      "Centralized Exchange (CEX) Token",
+      "Ethereum Ecosystem",
+      "Sora Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "sora"
+    ],
+    "retrieved_at": "2026-12-12"
+  },
+  "litecoin": {
+    "genesis_date": "2011-10-08",
+    "hashing_algorithm": "Scrypt",
+    "homepage": "https://litecoin.org",
+    "whitepaper": "https://crypto-risk-metrics.com/wp-content/uploads/2025-04-22-White-paper-Litecoin-FFG-D74JZ1VRD.pdf",
+    "github": "https://github.com/litecoin-project/litecoin",
+    "explorer": "https://blockchair.com/litecoin",
+    "categories": [
+      "Infrastructure",
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Proof of Work (PoW)",
+      "GMCI 30 Index",
+      "GMCI Index",
+      "Made in USA",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-12"
+  },
+  "monero": {
+    "genesis_date": "2014-04-18",
+    "hashing_algorithm": "RandomX",
+    "homepage": "https://www.getmonero.org/",
+    "whitepaper": "https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf",
+    "github": "https://github.com/monero-project/monero",
+    "explorer": "https://monero.com/explorer",
+    "categories": [
+      "Smart Contract Platform",
+      "Privacy Coins",
+      "Layer 1 (L1)",
+      "Proof of Work (PoW)",
+      "Galaxy Digital Portfolio",
+      "Privacy"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-12"
+  },
   "ripple": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -385,6 +442,30 @@
       "avalanche"
     ],
     "retrieved_at": "2026-12-10"
+  },
+  "the-open-network": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://ton.org/",
+    "whitepaper": "https://ton.org/whitepaper.pdf",
+    "github": "https://github.com/ton-blockchain/ton",
+    "explorer": "https://tonviewer.com/EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+    "categories": [
+      "Smart Contract Platform",
+      "BNB Chain Ecosystem",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "Animoca Brands Portfolio",
+      "Alleged SEC Securities",
+      "DWF Labs Portfolio",
+      "TON Ecosystem"
+    ],
+    "platforms": [
+      "the-open-network",
+      "ethereum",
+      "binance-smart-chain"
+    ],
+    "retrieved_at": "2026-12-12"
   },
   "tron": {
     "genesis_date": "2017-08-28",
