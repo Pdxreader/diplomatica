@@ -1,0 +1,28 @@
+---
+// The guides hub (/guides/ and /{lang}/guides/): every guide with its description.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { langPath } from '../../i18n/locales.js';
+import { num } from '../../i18n/format.js';
+import { SITE } from '../../lib/data.js';
+import { GUIDE_PATHS, GUIDE_ORDER, codeStats, capitalRows } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), H = G.hub;
+const L = (p) => langPath(lang, p);
+// Descriptions that take numbers get them here.
+const cs = codeStats(), caps = capitalRows(lang);
+const sov = caps.filter((r) => r.e.kind === 'sovereign');
+const x = { places: num(lang, cs.places, 0), all: num(lang, caps.length, 0), multi: num(lang, sov.filter((r) => r.multi).length, 0) };
+const item = (k) => {
+  const t = { cite: [G.common.linkCite, G.cite.desc], ai: [G.common.linkAi, G.ai.desc] }[k] ?? [G.links[k], G[k].desc];
+  return { k, href: L(GUIDE_PATHS[k]), title: t[0], desc: typeof t[1] === 'function' ? t[1](x) : t[1] };
+};
+const items = GUIDE_ORDER.map(item);
+const ld = [{ '@type': 'ItemList', '@id': `${SITE}${L(GUIDE_PATHS.hub)}#list`, name: H.h1, itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title, url: `${SITE}${it.href}` })) }];
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.hub} title={H.title} desc={H.desc} h1={H.h1} lede={H.lede} card="guides" imageAlt={H.imageAlt} extraLd={ld}>
+  <div class="guide-list">
+    {items.map((it) => <a class="card" href={it.href}><h2>{it.title}</h2><p>{it.desc}</p></a>)}
+  </div>
+</GuideShell>

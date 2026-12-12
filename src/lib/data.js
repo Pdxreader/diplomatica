@@ -146,6 +146,11 @@ export function currentValue(entityId, key) {
   return getCurrent().get(entityId)?.get(key) ?? null;
 }
 
+// Every stored observation of one field for one entity, from every source (oldest first).
+export const observationsOf = (entityId, key) => (getObservations().get(entityId) ?? [])
+  .filter((r) => (resolveFieldKey(r.field_key) ?? r.field_key) === key)
+  .sort((a, b) => periodKey(a.period).localeCompare(periodKey(b.period)));
+
 // Every period of one field for one entity, oldest first, from the source that supplies
 // the current value (so a trend never mixes two publishers' methods).
 export function history(entityId, key) {

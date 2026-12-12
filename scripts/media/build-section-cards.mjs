@@ -37,6 +37,13 @@ const jobs = [
   ['sanctions', card({ kicker: 'Security and conflict', title: 'Sanctions by Country', sub: 'Which countries face US, UK and UN sanctions programs, with links to the official lists.', foot: 'From official government and UN sources', side: worldSvg(() => '#9fcfd2') })],
   ['how-to-cite', card({ kicker: 'Guide', title: 'How to Cite Country Data', sub: 'What to include, which year to give, and examples in APA, MLA, Chicago and AP style.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#9fcfd2') })],
   ['ai-api', card({ kicker: 'For AI assistants', title: 'Country Facts API for AI', sub: 'MCP server, JSON API, Markdown and llms.txt. Free, no key, every fact cited.', foot: 'diplomatica.io/mcp', side: worldSvg(() => '#5aa9ae') })],
+  ['guides', card({ kicker: 'Guides', title: 'Guides to Country Data', sub: 'Citing figures, country codes, capitals, continents, GDP and population.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['cite-factbook', card({ kicker: 'Guide', title: 'How to Cite the CIA World Factbook', sub: 'The final edition, which year and link to use, and APA, MLA and Chicago examples.', foot: 'Public-domain final edition, kept with its years', side: worldSvg(() => '#5aa9ae') })],
+  ['country-codes', card({ kicker: 'Reference', title: 'Country Codes List', sub: 'ISO alpha-2, alpha-3 and numeric codes, UN M49 and CIA codes, with CSV and JSON.', foot: 'Every country and territory', side: worldSvg(() => '#9fcfd2') })],
+  ['capital-cities', card({ kicker: 'Reference', title: 'Capital Cities of the World', sub: 'Every capital with its coordinates and time zone, and countries with more than one.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#5aa9ae') })],
+  ['countries-by-continent', card({ kicker: 'Reference', title: 'Countries by Continent', sub: 'How many countries are on each continent, with capitals and populations.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['gdp-explained', card({ kicker: 'Explainer', title: 'GDP Explained', sub: 'Nominal, PPP and per capita: what each measures and which one to cite.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
+  ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
 ];
 const only = new Set(process.argv.slice(2));
 const browser = await chromium.launch();

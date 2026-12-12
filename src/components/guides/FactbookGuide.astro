@@ -1,0 +1,57 @@
+---
+// How to cite the CIA World Factbook, in any language. Examples are built from the
+// Factbook's final-edition records in datasets/cia-factbook.
+import GuideShell from './GuideShell.astro';
+import CiteBlocks from './CiteBlocks.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { getEntity } from '../../lib/data.js';
+import { BUILD_DATE } from '../../lib/seo.js';
+import { example, EXAMPLES, citeStyles } from '../../lib/guides.js';
+import { GUIDE_PATHS, FACTBOOK_ARCHIVE, FACTBOOK_MIRROR, factbookSource, pageUrlOf } from '../../lib/guides-data.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), F = G.factbook, C = G.cite;
+const L = (p) => langPath(lang, p);
+const link = (html) => html.replace(/href="@\//g, `href="${lang === 'en' ? '/' : `/${lang}/`}`);
+const fig = example(lang, EXAMPLES[1]); // Japan, from the final edition
+const jp = getEntity('japan');
+const place = lang === 'en' ? jp.name : placeName(jp, lang);
+const src = factbookSource();
+const entry = citeStyles(lang, { publisher: src.publisher, dataset: src.dataset, title: place, year: '2026', released: '2026-02-04', url: pageUrlOf('japan'), accessed: BUILD_DATE });
+const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a() }));
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.factbook} title={F.title} desc={F.desc} h1={F.h1} lede={F.lede} qa={qa} card="cite-factbook" imageAlt={F.imageAlt}>
+  <div class="prose">
+    <h2 id="entry">{F.entryH}</h2>
+    <p>{F.entryIntro({ place })}</p>
+    <CiteBlocks lang={lang} styles={entry} />
+
+    <h2 id="figure">{F.figureH}</h2>
+    <p>{F.figureIntro(fig)}</p>
+    <CiteBlocks lang={lang} sentence={C.ex2Sentence(fig)} styles={fig.styles} extra={{ label: C.ourCite, text: fig.fact.cite }} />
+    <p class="muted small">{C.accessedNote}</p>
+
+    <h2 id="links">{F.linksH}</h2>
+    <p>{F.linksIntro}</p>
+    <ul>
+      <li><span set:html={F.linkDiplomatica} /> <a href={L('/countries/')}>diplomatica.io/countries/</a></li>
+      <li><span set:html={F.linkMirror} /> <a href={FACTBOOK_MIRROR} rel="external">github.com/factbook/factbook.json</a></li>
+      <li><span set:html={F.linkArchive} /> <a href={FACTBOOK_ARCHIVE} rel="external nofollow">web.archive.org</a></li>
+    </ul>
+
+    <h2 id="kept">{F.keptH}</h2>
+    <p set:html={link(F.kept)} />
+
+    <h2 id="mistakes">{F.mistakesH}</h2>
+    <ul>{F.mistakes.map((m) => <li set:html={m} />)}</ul>
+
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.cite)}>{G.common.linkCite}</a></li>
+      <li><a href={L(GUIDE_PATHS.population)}>{G.links.population}</a></li>
+      <li><a href={L(GUIDE_PATHS.hub)}>{G.links.hub}</a></li>
+    </ul>
+  </div>
+</GuideShell>

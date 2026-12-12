@@ -31,6 +31,13 @@ facts API for AI assistants (`/country-facts-api-for-ai/`), at `/{lang}/...`. Te
 checks), worked examples built from live facts in `src/lib/guides.js`. Each language also shows its local
 citation standard first where there is one: GB/T 7714 (zh), SIST 02 (ja), ABNT (pt), ISO 690 (fr, de).
 
+Six reference guides and the hub follow the same pattern: `/guides/`, `/how-to-cite-cia-world-factbook/`,
+`/country-codes/`, `/capital-cities/`, `/countries-by-continent/`, `/gdp-explained/` and
+`/why-population-figures-differ/`. Text in `src/i18n/guides/more/{lang}.js` (same keys as `more/en.js`,
+merged into `guideStrings()`), live tables from `src/lib/guides-data.js`. Place names are filled in from
+CLDR/Wikidata, so sentences put them after a colon or in parentheses where grammar would need an article
+or particle (fr, pt, de, ko).
+
 Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
 
 Long Factbook prose (background, government text and so on) and the full field list stay
