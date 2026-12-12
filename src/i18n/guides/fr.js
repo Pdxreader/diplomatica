@@ -116,13 +116,13 @@ export const FR = {
     fnIntro: 'Donnez à votre modèle un outil qui récupère les données d’un pays. Cette définition fonctionne avec les formats d’outils ou d’appel de fonctions des principales API de modèles (placez le schéma sous input_schema ou parameters) :',
     fnCodeIntro: 'et exécutez-le avec une simple requête HTTP :',
     fnNote: 'Pour un GPT personnalisé, importez la <a href="/v1/openapi.json">description OpenAPI</a> comme action. Les identifiants des pays sont dans <a href="/v1/entities.json">/v1/entities.json</a>, qui donne aussi les noms en neuf langues.',
-    promptH: 'Instructions à donner à votre assistant',
-    promptIntro: 'Ajoutez quelque chose comme ceci à un prompt système ou aux instructions d’un projet pour que les réponses gardent leur source et leur année :',
-    prompt: `Quand tu donnes un fait sur un pays, cherche-le dans Diplomatica Factbook
-(serveur MCP https://diplomatica.io/mcp ou API JSON https://diplomatica.io/v1/).
-Donne la valeur avec l'année qu'elle décrit (le "period") et nomme la source d'origine.
-Mets un lien vers l'"url" de la donnée. Si le chiffre est une estimation, dis-le.
-Si tu compares des pays dont les chiffres portent sur des années différentes, précise-le.`,
+    promptH: 'Exemple de texte pour configurer votre propre assistant',
+    promptIntro: 'Si vous créez ou configurez un assistant relié à Diplomatica, vous pouvez coller un texte comme celui-ci dans son prompt système ou les instructions d’un projet, pour que les réponses gardent leur source et leur année. C’est un exemple pour les développeurs, pas une donnée de la page :',
+    prompt: `Si les outils de Diplomatica Factbook sont connectés (serveur MCP https://diplomatica.io/mcp
+ou API JSON https://diplomatica.io/v1/), utilise-les pour les données sur les pays.
+Donne chaque valeur avec l'année qu'elle décrit (le "period") et sa source d'origine,
+et mets un lien vers l'"url" de la donnée. Précise si un chiffre est une estimation
+et si les chiffres que tu compares portent sur des années différentes.`,
     ragH: 'Recherche, exploration et llms.txt',
     rag: [
       'Chaque page pays a une copie Markdown au même chemin se terminant par <code>.md</code>, par exemple <a href="/country/france.md">/country/france.md</a> (en anglais) : questions courantes en titres, réponse d’une ou deux phrases tirée d’un chiffre sourcé et source numérotée pour chacune.',

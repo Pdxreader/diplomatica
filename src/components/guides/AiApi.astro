@@ -91,7 +91,7 @@ const code = [
 
     <h2 id="instructions">{A.promptH}</h2>
     <p>{A.promptIntro}</p>
-    <pre class="wrap-pre"><code>{A.prompt}</code></pre>
+    <pre class="wrap-pre" data-nosnippet><code>{A.prompt}</code></pre>
 
     <h2 id="retrieval">{A.ragH}</h2>
     <ul>{A.rag.map((p) => <li set:html={link(p)} />)}</ul>

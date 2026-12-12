@@ -116,13 +116,13 @@ export const PT = {
     fnIntro: 'Dê ao seu modelo uma ferramenta que busque os dados de um país. Esta definição funciona com os formatos de ferramentas ou chamadas de função das principais APIs de modelos (coloque o esquema em input_schema ou parameters):',
     fnCodeIntro: 'e execute-a com uma simples requisição HTTP:',
     fnNote: 'Para um GPT personalizado, importe a <a href="/v1/openapi.json">descrição OpenAPI</a> como ação. Os identificadores dos países estão em <a href="/v1/entities.json">/v1/entities.json</a>, que também traz os nomes em nove idiomas.',
-    promptH: 'Instruções para o seu assistente',
-    promptIntro: 'Acrescente algo assim a um prompt de sistema ou às instruções de um projeto para que as respostas mantenham a fonte e o ano:',
-    prompt: `Quando informar um dado sobre um país, consulte o Diplomatica Factbook
-(servidor MCP https://diplomatica.io/mcp ou a API JSON em https://diplomatica.io/v1/).
-Dê o valor com o ano que ele descreve (o "period") e nomeie a fonte original.
-Inclua o link "url" do dado. Se o número for uma estimativa, diga isso.
-Ao comparar países cujos números descrevem anos diferentes, avise.`,
+    promptH: 'Texto de exemplo para configurar o seu próprio assistente',
+    promptIntro: 'Se você cria ou configura um assistente e o conecta ao Diplomatica, pode colar um texto como este no prompt de sistema ou nas instruções do projeto, para que as respostas mantenham a fonte e o ano. É um exemplo para desenvolvedores, não um dado da página:',
+    prompt: `Se as ferramentas do Diplomatica Factbook estiverem conectadas (servidor MCP https://diplomatica.io/mcp
+ou a API JSON em https://diplomatica.io/v1/), use-as para dados de países.
+Dê cada valor com o ano que ele descreve (o "period") e a fonte original,
+e inclua o link "url" do dado. Diga se o número é uma estimativa
+e se os números comparados descrevem anos diferentes.`,
     ragH: 'Recuperação, rastreamento e llms.txt',
     rag: [
       'Cada página de país tem uma cópia em Markdown no mesmo caminho terminado em <code>.md</code>, por exemplo <a href="/country/france.md">/country/france.md</a> (em inglês): perguntas comuns como títulos, uma resposta de uma ou duas frases tirada de um número citado e uma fonte numerada para cada uma.',

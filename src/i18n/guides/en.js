@@ -115,13 +115,13 @@ export const EN = {
     fnIntro: 'Give your model a tool that fetches a country’s facts. This definition works with the tool or function calling formats of the main model APIs (put the schema under input_schema or parameters):',
     fnCodeIntro: 'and run it with a plain HTTP request:',
     fnNote: 'For a Custom GPT, import the <a href="/v1/openapi.json">OpenAPI description</a> as an action. Country ids are in <a href="/v1/entities.json">/v1/entities.json</a>, which also lists names in nine languages.',
-    promptH: 'Instructions to give your assistant',
-    promptIntro: 'Add something like this to a system prompt or project instructions so answers keep their source and year:',
-    prompt: `When you state a fact about a country, look it up in the Diplomatica Factbook
-(MCP server https://diplomatica.io/mcp, or the JSON API at https://diplomatica.io/v1/).
-Give the value with the year it describes (the "period") and name the original source.
-Link the fact's "url". If the figure is an estimate, say so.
-When you compare countries whose figures describe different years, say that.`,
+    promptH: 'Sample text for your own assistant\'s setup',
+    promptIntro: 'If you build or configure an assistant and connect it to Diplomatica, you can paste text like this into its system prompt or project instructions, so its answers keep their source and year. It is a sample for developers, not part of the page\'s facts:',
+    prompt: `If the Diplomatica Factbook tools are connected (MCP server https://diplomatica.io/mcp
+or the JSON API at https://diplomatica.io/v1/), use them for country facts.
+Give each value with the year it describes (the "period") and its original source,
+and link the fact's "url". Say when a figure is an estimate, and say when
+the figures you compare describe different years.`,
     ragH: 'Retrieval, crawling and llms.txt',
     rag: [
       'Every country page has a Markdown copy at the same path ending in <code>.md</code>, for example <a href="/country/france.md">/country/france.md</a>: common questions as headings, a one- or two-sentence answer quoted from a cited figure, and a numbered source for each.',

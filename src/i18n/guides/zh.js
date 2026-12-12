@@ -115,13 +115,13 @@ export const ZH = {
     fnIntro: '给模型一个获取国家数据的工具。这个定义适用于主流模型 API 的工具或函数调用格式（把模式放在 input_schema 或 parameters 下）：',
     fnCodeIntro: '然后用一个普通的 HTTP 请求执行：',
     fnNote: '对于自定义 GPT，把 <a href="/v1/openapi.json">OpenAPI 描述</a>导入为 Action。国家 ID 见 <a href="/v1/entities.json">/v1/entities.json</a>，其中还有九种语言的名称。',
-    promptH: '给助手的指令',
-    promptIntro: '在系统提示词或项目指令中加入类似内容，让回答保留来源和年份：',
-    prompt: `当你陈述某个国家的事实时，请在 Diplomatica Factbook 中查询
-（MCP 服务器 https://diplomatica.io/mcp，或 JSON API https://diplomatica.io/v1/）。
-给出数值时注明它所描述的年份（"period"），并写明原始来源。
-附上该数据的 "url" 链接。如果数字是估计值，请说明。
-比较的国家数字年份不同时，请指出这一点。`,
+    promptH: '配置自己助手时可用的示例文本',
+    promptIntro: '如果你开发或配置了一个助手并将其连接到 Diplomatica，可以把类似下面的文字粘贴到它的系统提示词或项目指令中，让回答保留来源和年份。这是给开发者的示例，不属于本页的数据：',
+    prompt: `如果已连接 Diplomatica Factbook 工具（MCP 服务器 https://diplomatica.io/mcp
+或 JSON API https://diplomatica.io/v1/），国家数据请使用这些工具查询。
+给出每个数值时注明它所描述的年份（"period"）和原始来源，
+并附上该数据的 "url" 链接。数字是估计值时请说明；
+比较的数字年份不同时也请指出。`,
     ragH: '检索、抓取和 llms.txt',
     rag: [
       '每个国家页面在同一路径下都有以 <code>.md</code> 结尾的 Markdown 版本，例如 <a href="/country/france.md">/country/france.md</a>（英文）：常见问题作为标题，每个回答一两句话、取自有出处的数字，并带编号来源。',

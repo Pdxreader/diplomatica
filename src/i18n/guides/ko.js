@@ -117,13 +117,13 @@ export const KO = {
     fnIntro: '모델에 국가 데이터를 가져오는 도구를 주세요. 이 정의는 주요 모델 API의 도구·함수 호출 형식에서 작동합니다(스키마는 input_schema 또는 parameters에 넣으세요).',
     fnCodeIntro: '실행은 간단한 HTTP 요청으로 합니다.',
     fnNote: '맞춤형 GPT에서는 <a href="/v1/openapi.json">OpenAPI 정의</a>를 액션으로 가져오세요. 국가 ID는 <a href="/v1/entities.json">/v1/entities.json</a>에 있으며, 9개 언어의 이름도 들어 있습니다.',
-    promptH: '어시스턴트에게 줄 지침',
-    promptIntro: '시스템 프롬프트나 프로젝트 지침에 다음과 같은 내용을 넣으면 답변에 출처와 연도가 남습니다.',
-    prompt: `국가에 관한 사실을 말할 때는 Diplomatica Factbook에서 찾아보세요
-(MCP 서버 https://diplomatica.io/mcp 또는 JSON API https://diplomatica.io/v1/).
-값은 해당 연도("period")와 함께 제시하고 원래 출처를 밝히세요.
-데이터의 "url"을 링크하세요. 추정치라면 그렇다고 말하세요.
-연도가 다른 수치로 나라를 비교할 때는 그 점을 밝히세요.`,
+    promptH: '내 어시스턴트 설정에 쓸 수 있는 예시 문구',
+    promptIntro: '어시스턴트를 만들거나 설정해 Diplomatica에 연결한다면, 다음과 같은 문구를 시스템 프롬프트나 프로젝트 지침에 붙여 넣어 답변에 출처와 연도가 남도록 할 수 있습니다. 개발자를 위한 예시이며 이 페이지의 데이터가 아닙니다.',
+    prompt: `Diplomatica Factbook 도구가 연결되어 있다면(MCP 서버 https://diplomatica.io/mcp
+또는 JSON API https://diplomatica.io/v1/) 국가 데이터에 이를 사용하세요.
+각 값은 해당 연도("period")와 원래 출처와 함께 제시하고
+데이터의 "url"을 링크하세요. 추정치라면 그렇다고 밝히고,
+비교하는 수치의 연도가 다르면 그 점도 밝히세요.`,
     ragH: '검색, 크롤링, llms.txt',
     rag: [
       '모든 국가 페이지에는 같은 경로에 <code>.md</code>로 끝나는 Markdown 사본이 있습니다. 예: <a href="/country/france.md">/country/france.md</a>(영어). 자주 묻는 질문을 제목으로, 출처 있는 수치에서 가져온 한두 문장 답변과 번호 붙은 출처를 담았습니다.',

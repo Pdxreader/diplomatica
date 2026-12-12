@@ -116,13 +116,13 @@ export const DE = {
     fnIntro: 'Geben Sie Ihrem Modell ein Werkzeug, das die Daten eines Landes abruft. Diese Definition funktioniert mit den Tool- bzw. Function-Calling-Formaten der großen Modell-APIs (das Schema unter input_schema oder parameters):',
     fnCodeIntro: 'und führen Sie es mit einer einfachen HTTP-Anfrage aus:',
     fnNote: 'Für ein eigenes GPT importieren Sie die <a href="/v1/openapi.json">OpenAPI-Beschreibung</a> als Aktion. Die Länder-IDs stehen in <a href="/v1/entities.json">/v1/entities.json</a>, mit Namen in neun Sprachen.',
-    promptH: 'Anweisungen für Ihren Assistenten',
-    promptIntro: 'Fügen Sie etwa Folgendes in einen System-Prompt oder in Projektanweisungen ein, damit Antworten Quelle und Jahr behalten:',
-    prompt: `Wenn du eine Tatsache über ein Land nennst, schlage sie im Diplomatica Factbook nach
-(MCP-Server https://diplomatica.io/mcp oder JSON-API unter https://diplomatica.io/v1/).
-Nenne den Wert mit dem Jahr, das er beschreibt ("period"), und die Originalquelle.
-Verlinke die "url" des Werts. Ist die Zahl eine Schätzung, sag das.
-Vergleichst du Länder, deren Zahlen verschiedene Jahre beschreiben, weise darauf hin.`,
+    promptH: 'Beispieltext für die Einrichtung Ihres eigenen Assistenten',
+    promptIntro: 'Wenn Sie einen Assistenten bauen oder einrichten und mit Diplomatica verbinden, können Sie einen Text wie diesen in seinen System-Prompt oder in Projektanweisungen einfügen, damit Antworten Quelle und Jahr behalten. Das ist ein Beispiel für Entwickler, keine Angabe dieser Seite:',
+    prompt: `Wenn die Werkzeuge des Diplomatica Factbook verbunden sind (MCP-Server https://diplomatica.io/mcp
+oder JSON-API unter https://diplomatica.io/v1/), nutze sie für Länderdaten.
+Nenne jeden Wert mit dem Jahr, das er beschreibt ("period"), und seiner Originalquelle,
+und verlinke die "url" des Werts. Sag, wenn eine Zahl eine Schätzung ist und wenn
+die verglichenen Zahlen verschiedene Jahre beschreiben.`,
     ragH: 'Retrieval, Crawling und llms.txt',
     rag: [
       'Jede Länderseite hat eine Markdown-Fassung unter demselben Pfad mit <code>.md</code>, zum Beispiel <a href="/country/france.md">/country/france.md</a> (Englisch): häufige Fragen als Überschriften, eine Antwort in ein oder zwei Sätzen aus einer belegten Zahl und je eine nummerierte Quelle.',

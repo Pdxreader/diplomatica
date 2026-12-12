@@ -115,13 +115,13 @@ export const JA = {
     fnIntro: '国のデータを取得するツールをモデルに渡します。この定義は主要なモデル API のツール／関数呼び出し形式で使えます（スキーマは input_schema または parameters に入れます）。',
     fnCodeIntro: '実行はシンプルな HTTP リクエストで行います。',
     fnNote: 'カスタム GPT では <a href="/v1/openapi.json">OpenAPI 定義</a>をアクションとして読み込みます。国の ID は <a href="/v1/entities.json">/v1/entities.json</a> にあり、9言語の名称も含まれます。',
-    promptH: 'アシスタントへの指示',
-    promptIntro: 'システムプロンプトやプロジェクトの指示に次のような文を加えると、回答に出典と年が残ります。',
-    prompt: `国についての事実を述べるときは、Diplomatica Factbook で調べてください
-（MCP サーバー https://diplomatica.io/mcp、または JSON API https://diplomatica.io/v1/）。
-値は対象年（"period"）とともに示し、元の出典を明記してください。
-データの "url" にリンクしてください。推計値ならそう書いてください。
-対象年が異なる国どうしを比べるときは、その旨を述べてください。`,
+    promptH: '自分のアシスタントの設定に使えるサンプル文',
+    promptIntro: 'アシスタントを作成・設定して Diplomatica に接続する場合は、次のような文をシステムプロンプトやプロジェクトの指示に貼り付けると、回答に出典と年が残ります。開発者向けのサンプルで、このページのデータの一部ではありません。',
+    prompt: `Diplomatica Factbook のツールが接続されている場合（MCP サーバー https://diplomatica.io/mcp
+または JSON API https://diplomatica.io/v1/）、国のデータにはそれを使ってください。
+各値は対象年（"period"）と元の出典とともに示し、
+データの "url" にリンクしてください。推計値ならその旨を、
+比べる数値の対象年が異なる場合もその旨を述べてください。`,
     ragH: '検索、クロール、llms.txt',
     rag: [
       '各国のページには、同じパスで <code>.md</code> で終わる Markdown 版があります。例：<a href="/country/france.md">/country/france.md</a>（英語）。よくある質問を見出しにし、出典付きの数値から取った1～2文の回答と番号付きの出典を載せています。',
