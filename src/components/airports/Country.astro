@@ -11,6 +11,7 @@ import { langPath } from '../../i18n/locales.js';
 import { titleCase } from '../../lib/title-case.js';
 import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
 import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
+import { airportsIndexable } from '../../lib/index-policy.js';
 
 const { lang = 'en', id } = Astro.props;
 const A = airportStrings(lang);
@@ -60,7 +61,7 @@ const jsonld = [
 ];
 const typeText = (a) => A.type[a.type] ?? a.type;
 ---
-<Base title={title} description={description} jsonld={jsonld} image={{ path: '/media/cards/airports.jpg', width: 1200, height: 630, alt: A.imageAlt }} markdown={lang === 'en' ? `/airports/${id}.md` : undefined}>
+<Base title={title} description={description} jsonld={jsonld} noindex={!airportsIndexable(id)} image={{ path: '/media/cards/airports.jpg', width: 1200, height: 630, alt: A.imageAlt }} markdown={lang === 'en' ? `/airports/${id}.md` : undefined}>
   <nav class="breadcrumb"><a href={L('/airports/')}>{A.section}</a> / {placeName(e, lang)}</nav>
   <h1>{e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(e.iso2)} </span>}{lang === 'en' ? titleCase(A.countryH1(place)) : A.countryH1(place)}</h1>
   <p class="lede">{p.scheduled ? A.countryDesc(place, n(p.scheduled), p.main.length ? mainNames(5) : '') : A.noneSched(place)}</p>
