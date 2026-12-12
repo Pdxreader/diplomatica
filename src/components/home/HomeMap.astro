@@ -1,0 +1,43 @@
+---
+// Home page hero map: every place shaded by population (quintiles), each one a link
+// to its country page. Server-rendered SVG from data/world-map.json (Natural Earth,
+// public domain; the map is Diplomatica's own work, CC BY 4.0), so it costs no image
+// request, reads in dark mode and is visible to crawlers. Each country's hover title
+// carries its population with source and year.
+import { worldMap } from '../../lib/charts.js';
+import { getEntity } from '../../lib/data.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { homeStrings } from '../../i18n/home.js';
+import { popShort, population, sourceOf } from './pop.js';
+
+const { lang = 'en' } = Astro.props;
+const H = homeStrings(lang);
+const m = worldMap();
+const pops = Object.keys(m.paths).map((id) => [id, population(id)]).filter(([, o]) => o?.value_num != null)
+  .sort((a, b) => a[1].value_num - b[1].value_num);
+const quint = new Map(pops.map(([id], i) => [id, Math.min(4, Math.floor((i / pops.length) * 5))]));
+const popOf = new Map(pops);
+const tip = (id) => {
+  const e = getEntity(id), o = popOf.get(id), name = placeName(e, lang) ?? id;
+  return o ? H.mapTip(name, popShort(lang, o.value_num), sourceOf(o)) : H.mapNoData(name);
+};
+---
+<figure class="home-map">
+  <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={H.mapAria}>
+    {Object.entries(m.paths).map(([id, d]) => {
+      const t = tip(id);
+      const path = <path d={d} class={`hm-q${quint.get(id) ?? 'n'}`}><title>{t}</title></path>;
+      return getEntity(id) ? <a href={langPath(lang, `/country/${id}/`)} aria-label={t} tabindex="-1">{path}</a> : path;
+    })}
+  </svg>
+  <figcaption class="small muted" set:html={H.mapCaption(langPath(lang, '/rank/people.population/'))} />
+</figure>
+<style>
+  .home-map { margin: 0; }
+  .home-map svg { width: 100%; height: auto; display: block; }
+  .home-map path { stroke: var(--bg); stroke-width: .5; transition: fill .15s; }
+  .home-map a:hover path { fill: var(--gold); }
+  .hm-q0 { fill: var(--q0); } .hm-q1 { fill: var(--q1); } .hm-q2 { fill: var(--q2); } .hm-q3 { fill: var(--q3); } .hm-q4 { fill: var(--q4); } .hm-qn { fill: var(--q-none); }
+  .home-map figcaption { margin-top: 6px; }
+</style>

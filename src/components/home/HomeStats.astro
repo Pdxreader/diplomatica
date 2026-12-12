@@ -1,0 +1,32 @@
+---
+// "The Factbook in numbers" row on the home page. Counts come from the data at build time.
+import { getEntities, publicFields, getSources } from '../../lib/data.js';
+import { translatedLangs } from '../../i18n/strings/index.js';
+import { localeOf } from '../../i18n/locales.js';
+import { homeStrings } from '../../i18n/home.js';
+
+const { lang = 'en' } = Astro.props;
+const H = homeStrings(lang);
+const fmt = (n) => new Intl.NumberFormat(localeOf(lang).intl).format(n);
+const stats = [
+  [getEntities().length, H.statPlaces],
+  [publicFields().length, H.statFields],
+  [getSources().size, H.statSources],
+  [translatedLangs().length + 1, H.statLangs],
+];
+---
+<ul class="home-stats" aria-label={H.statsAria}>
+  {stats.map(([n, t]) => <li><b>{fmt(n)}</b> <span>{t}</span></li>)}
+</ul>
+<style>
+  .home-stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 28px; }
+  .home-stats li { padding: 16px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .home-stats li + li { border-inline-start: 1px solid var(--line); }
+  .home-stats b { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; color: var(--accent-ink); }
+  .home-stats span { color: var(--ink-2); font-size: .9rem; }
+  @media (max-width: 760px) {
+    .home-stats { grid-template-columns: repeat(2, 1fr); }
+    .home-stats li:nth-child(3) { border-inline-start: 0; }
+    .home-stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+</style>

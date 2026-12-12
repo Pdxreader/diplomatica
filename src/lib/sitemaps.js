@@ -8,6 +8,7 @@ import { airportPlaces } from './airports.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
+import { fieldPage, securityIndexable, airportsIndexable } from './index-policy.js';
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
@@ -39,7 +40,7 @@ export const SITEMAPS = {
   // Sanctions programs named for each country (security section).
   sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7]),
   // Each country's Security and conflict page (military, conflict, risk).
-  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5]),
+  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
@@ -52,7 +53,7 @@ export const SITEMAPS = {
       ...decks(lv.id).map((d) => [`/teach/quiz/${lv.id}/${d.slug}/`, 0.6]),
     ]),
   ],
-  fields: () => publicFields().map((f) => [`/field/${f.key}/`, 0.6]),
+  fields: () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => [`/field/${f.key}/`, 0.6]),
   // World finance: currencies, major currency pairs and crypto guides.
   finance: () => [
     ['/finance/', 0.8], ['/currencies/', 0.8], ['/currencies/compare/', 0.6], ['/crypto/', 0.8],
@@ -61,7 +62,7 @@ export const SITEMAPS = {
     ...getCoins().map((c) => [`/crypto/${c.slug}/`, 0.7]),
   ],
   // Airports by country (OurAirports): the hub and one page per place.
-  airports: () => [['/airports/', 0.8], ...airportPlaces().map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5])],
+  airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

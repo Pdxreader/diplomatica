@@ -74,7 +74,7 @@ ${rankable}
 - CIA World Factbook alternatives compared (coverage, updates, citations): ${SITE}/cia-world-factbook-alternatives/
 
 ## Every place as Markdown
-Each page below is a plain-text copy of the country page: common questions as headings (population, capital, leader, GDP, languages, borders and more) with a one- or two-sentence answer and a numbered source, the country's position in every ranking, then every field with its period, source and citation URL. Each answer is quoted from a cited figure, never written freehand, so it is safe to quote with its source. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).
+Each page below is a plain-text copy of the country page: common questions as headings (population, capital, leader, GDP, languages, borders and more) with a one- or two-sentence answer and a numbered source, the country's position in every ranking, then every field with its period, source and citation URL. Each answer is quoted from a cited figure, not written freehand, and names its source. The HTML page is at the same path without ".md" (for example ${SITE}/country/france/).
 
 ${Object.entries(kinds).map(([k, title]) => {
   const list = getEntities().filter((e) => e.kind === k);

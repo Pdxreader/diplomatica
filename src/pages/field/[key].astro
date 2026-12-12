@@ -6,6 +6,7 @@ import FieldValue from '../../components/FieldValue.astro';
 import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES, isSecurityKey } from '../../lib/data.js';
 import { fieldSummary, relatedFields } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
+import { fieldPage } from '../../lib/index-policy.js';
 
 export function getStaticPaths() {
   return publicFields().map((f) => ({ params: { key: f.key } }));
@@ -17,6 +18,8 @@ const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).f
 const yr = commonYear(rows.map((r) => r.obs));
 const sum = fieldSummary(f, rows);
 const related = relatedFields(f);
+const policy = fieldPage(f.key);
+const fuller = policy.duplicateOf ? getField(policy.duplicateOf) : null;
 const allSources = getSources();
 const sourceName = (id) => (id === 'cia-factbook-final' ? 'CIA World Factbook (final edition)' : allSources.get(id)?.short_name ?? allSources.get(id)?.publisher ?? allSources.get(id)?.name ?? id);
 const bySource = [...rows.reduce((m, r) => m.set(r.obs.source_id, (m.get(r.obs.source_id) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
@@ -42,17 +45,18 @@ const jsonld = [
   breadcrumbs([['Fields', '/fields/'], [cat?.title ?? f.category, `/fields/#${f.category}`], [f.label, `/field/${f.key}/`]]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld}>
+<Base title={title} description={description} jsonld={jsonld} noindex={!policy.index}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/fields/${f.key}.json`} />
   <nav class="breadcrumb"><a href="/fields/">Fields</a> / <a href={`/fields/#${f.category}`}>{cat?.title}</a> / {f.label}</nav>
   {sec && <SecurityNotice />}
   <h1>{titleCase(`${f.label} by country`)}</h1>
   <p class="lede">
     {f.description && <>{f.description} </>}
-    {rows.length} entries. Key <code>{f.key}</code>{f.unit && <>, unit {f.unit}</>}.
+    {rows.length} {rows.length === 1 ? 'entry' : 'entries'}. Key <code>{f.key}</code>{f.unit && <>, unit {f.unit}</>}.
     {f.rankable && <> <a href={`/rank/${f.key}/`}>See the ranking</a>.</>}
     {' '}<a href={`/v1/fields/${f.key}.json`}>JSON</a>
   </p>
+  {fuller && <p class="small">The same Factbook field is also kept under <a href={`/field/${fuller.key}/`}><code>{fuller.key}</code></a>, which has more entries.</p>}
   <section class="field-overview" aria-label="Overview">
     {sum.top.length > 0 && (
       <p>
