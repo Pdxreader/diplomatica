@@ -8,6 +8,7 @@ import FieldSections from '../../../components/FieldSections.astro';
 import References from '../../../components/References.astro';
 import SecurityNotice from '../../../components/SecurityNotice.astro';
 import { riskSnapshot } from '../../../lib/risk.js';
+import { securityIndexable } from '../../../lib/index-policy.js';
 import { placeSanctions } from '../../../lib/sanctions.js';
 import {
   getEntities, getEntity, currentValues, getSources, getField, nameIn, NameIn, references, SITE, getAliasMap,
@@ -82,7 +83,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`}>
+<Base title={title} description={description} jsonld={jsonld} noindex={!securityIndexable(e.id)} nav="countries" markdown={`/country/${e.id}.md`}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/countries/">Countries</a> / <a href={`/countries/#${e.region_id}`}>{e.region}</a> / <a href={`/country/${e.id}/`}>{e.name}</a> / Security and conflict</nav>
 
