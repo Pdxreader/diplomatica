@@ -421,3 +421,10 @@ tr:last-child td { border-bottom: 0; }
 :lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { font-family: var(--sans); letter-spacing: 0; }
 @media (max-width: 480px) { .nav .optional-sm { display: none; } .site-header .wrap { gap: 10px; } .nav { gap: 12px; } .lang-menu summary, .theme-toggle { width: 34px; height: 34px; padding: 0; justify-content: center; } }
 @media (max-width: 420px) { .brand-mark { display: none; } .brand { font-size: 1.1rem; } .nav { gap: 10px; font-size: .85rem; } .site-header .wrap { gap: 8px; } .lang-menu summary, .theme-toggle { width: 30px; height: 30px; } .lang-menu summary svg, .theme-toggle svg { width: 16px; height: 16px; } }
+
+/* Home hero: headline and search beside the world map (src/components/home/). */
+.home-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 48px 0 24px; }
+.home-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+@media (max-width: 860px) {
+  .home-hero { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+}

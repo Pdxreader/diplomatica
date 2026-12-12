@@ -1,0 +1,50 @@
+---
+// Popular countries on the home page: Commons photo, flag, capital and population.
+// Each photo carries its own credit line (several are CC BY-SA), and the population
+// note names its source, period and license.
+import { getEntity, getMedia } from '../../lib/data.js';
+import { placeName, capitalName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { homeStrings } from '../../i18n/home.js';
+import { popShort, population, sourceNotes } from './pop.js';
+
+const { lang = 'en', ids = [] } = Astro.props;
+const H = homeStrings(lang);
+const cards = ids.map(getEntity).filter(Boolean).map((e) => ({ e, media: getMedia(e.id), pop: population(e.id) }));
+---
+<ul class="home-cards">
+  {cards.map(({ e, media, pop }) => (
+    <li class="hc">
+      <a class="hc-link" href={langPath(lang, `/country/${e.id}/`)}>
+        <span class="hc-ph">
+          {media.photo && <img src={media.photo.path_small} alt={media.photo.alt} width="500" height={Math.round(500 * media.photo.height / media.photo.width)} loading="lazy" decoding="async" />}
+          {media.flag && <img class="hc-flag" src={media.flag.path} alt="" width="36" height="27" />}
+        </span>
+        <span class="hc-body">
+          <strong>{placeName(e, lang)}</strong>
+          <span class="small muted">{[capitalName(e, lang), pop && H.people(popShort(lang, pop.value_num))].filter(Boolean).join(' · ')}</span>
+        </span>
+      </a>
+      {media.photo && (
+        <p class="hc-credit">{H.photo}: <a href={media.photo.source_url}>{media.photo.creator}</a>, {media.photo.license_url ? <a href={media.photo.license_url}>{media.photo.license_name}</a> : media.photo.license_name}, Wikimedia Commons</p>
+      )}
+    </li>
+  ))}
+</ul>
+<p class="small muted">{H.popNote(sourceNotes(cards.map((c) => c.pop)))}</p>
+<style>
+  .home-cards { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .hc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .hc:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+  .hc-link { color: var(--ink); text-decoration: none; flex: 1; }
+  .hc-link:hover strong { text-decoration: underline; }
+  .hc-ph { position: relative; display: block; aspect-ratio: 3 / 2; background: var(--surface-2); }
+  .hc-ph img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-flag { position: absolute; inset-inline-start: 10px; bottom: -13px; width: 36px; height: auto; border-radius: 3px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+  .hc-body { padding: 18px 12px 6px; display: flex; flex-direction: column; gap: 2px; }
+  .hc-credit { margin: 0; padding: 0 12px 10px; font-size: .72rem; color: var(--ink-3); line-height: 1.35; }
+  .hc-credit a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .hc, .hc:hover { transition: none; transform: none; } }
+  @media (max-width: 900px) { .home-cards { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .home-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
