@@ -4,7 +4,8 @@
 // and a small banner offers the translated page when the browser asks for it.
 //
 // Translated pages: home, countries list, every country page, the rankings index,
-// each public (non-security) ranking, the World Finance section and Airports. Everything else links to the English page.
+// each public (non-security) ranking, the World Finance section, Airports and the two guides
+// (how to cite country data, country facts API for AI assistants). Everything else links to the English page.
 
 export const DEFAULT_LANG = 'en';
 
@@ -36,7 +37,9 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // World Finance: hub, currencies, pairs, compare, crypto guides.
   /^\/finance\/$/, /^\/currencies\/$/, /^\/currencies\/[a-z]{3}\/$/, /^\/currencies\/compare\/$/, /^\/currencies\/convert\/[a-z]{3}-to-[a-z]{3}\/$/, /^\/crypto\/$/, /^\/crypto\/[a-z0-9-]+\/$/,
   // Airports: hub and one page per country or territory.
-  /^\/airports\/$/, /^\/airports\/[a-z0-9-]+\/$/];
+  /^\/airports\/$/, /^\/airports\/[a-z0-9-]+\/$/,
+  // Guides: how to cite country data, and the country facts API for AI assistants.
+  /^\/how-to-cite-country-data\/$/, /^\/country-facts-api-for-ai\/$/];
 export const isTranslatable = (path, rankKeys) => {
   if (!TRANSLATED.some((r) => r.test(path))) return false;
   const k = path.match(/^\/rank\/([^/]+)\/$/)?.[1];

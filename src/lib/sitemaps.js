@@ -16,6 +16,8 @@ const translated = (lang) => () => [
   ...[...translatedRankKeys(lang)].map((k) => [`/${lang}/rank/${k}/`, 0.7]),
   // World Finance in the language.
   ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
+  // Guides in the language.
+  [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6],
   // Airports in the language.
   ...SITEMAPS.airports().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
 ];
@@ -28,7 +30,7 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 
 export const SITEMAPS = {
   pages: () => [
-    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6],
+    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7],
     ['/compare/', 0.5], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
