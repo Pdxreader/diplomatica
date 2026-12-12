@@ -1,0 +1,133 @@
+---
+// How to cite country data, in any language (lang prop). Rendered by
+// /how-to-cite-country-data/ and /{lang}/how-to-cite-country-data/.
+// The worked examples quote live, cited observations (src/lib/guides.js), so the
+// figures, years and sources always match the country pages and the API.
+import Base from '../../layouts/Base.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { period as fmtPeriod } from '../../i18n/format.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject, BUILD_DATE } from '../../lib/seo.js';
+import { EXAMPLES, example, CITE_PATH, AI_PATH, GUIDES_MODIFIED } from '../../lib/guides.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), C = G.cite;
+const L = (p) => langPath(lang, p);
+const link = (html) => html.replace(/href="@\//g, `href="${lang === 'en' ? '/' : `/${lang}/`}`);
+const copy = lang === 'en' ? { copy: 'Copy', done: 'Copied' } : { copy: strings(lang).ui.copy, done: strings(lang).ui.copied };
+const [ex1, ex2] = EXAMPLES.map((x) => example(lang, x));
+const qa = C.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(ex1, ex2) }));
+const title = C.title;
+const description = fitDescription([C.desc]);
+const image = { path: '/media/cards/how-to-cite.jpg', width: 1200, height: 630, alt: C.imageAlt };
+const url = `${SITE}${L(CITE_PATH)}`;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: GUIDES_MODIFIED,
+    about: [{ '@type': 'Thing', name: 'Citation' }, { '@type': 'Thing', name: 'Country statistics' }], primaryImageOfPage: ownImageObject(image) },
+  breadcrumbs([['Diplomatica', L('/')], [C.crumb, L(CITE_PATH)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: GUIDES_MODIFIED, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const fmtDate = (iso) => fmtPeriod(lang, iso);
+---
+<Base title={title} description={description} jsonld={jsonld} image={image} nav="data">
+  <div class="prose guide">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {C.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(C.h1) : C.h1}</h1>
+    <p class="lede">{C.lede}</p>
+
+    <section class="answers" aria-labelledby="h-quick">
+      <h2 id="h-quick">{C.quickH}</h2>
+      {qa.map((x) => <div class="qa" id={x.id}><h3>{x.q}</h3><p>{x.a}</p></div>)}
+    </section>
+
+    <h2 id="parts">{C.partsH}</h2>
+    <ol>{C.parts.map((p) => <li set:html={p} />)}</ol>
+
+    {[[ex1, C.ex1H, C.ex1Intro, C.ex1Sentence, C.ex1Note], [ex2, C.ex2H, C.ex2Intro, C.ex2Sentence, C.ex2Note]].map(([ex, H, intro, sentence, note]) => (
+      <section aria-labelledby={`h-${ex.id}`}>
+        <h2 id={`h-${ex.id}`}>{H(ex)}</h2>
+        <p set:html={link(intro(ex))} />
+        <div class="table-wrap">
+          <table class="fact-parts">
+            <tbody>
+              <tr><th scope="row">{C.thValue}</th><td>{ex.shown}</td></tr>
+              <tr><th scope="row">{C.thPeriod}</th><td>{ex.obs.period}</td></tr>
+              <tr><th scope="row">{C.thSource}</th><td><a href={ex.obs.url ?? ex.src.url} rel="external">{ex.src.publisher}, {ex.src.dataset}</a></td></tr>
+              <tr><th scope="row">{C.thReleased}</th><td>{fmtDate(ex.obs.as_of)}</td></tr>
+              <tr><th scope="row">{C.thLicense}</th><td><a href={ex.lic.url} rel="external">{ex.lic.name}</a></td></tr>
+              <tr><th scope="row">{C.thLink}</th><td><a href={ex.fact.url.replace(SITE, '')}><code>{ex.fact.url.replace('https://', '')}</code></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cite-styles">
+          <div class="card cite">
+            <div class="eyebrow">{C.sentenceLabel}</div>
+            <p data-cite>{sentence(ex)}</p>
+            <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+          </div>
+          {ex.styles.map((s) => (
+            <div class="card cite">
+              <div class="eyebrow">{C.styleNames[s.id]}</div>
+              <p data-cite set:html={s.html} />
+              <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+            </div>
+          ))}
+          <div class="card cite">
+            <div class="eyebrow">{C.ourCite}</div>
+            <p data-cite dir="ltr">{ex.fact.cite}</p>
+            <button class="btn btn-sm" type="button" data-copy data-done={copy.done}>{copy.copy}</button>
+          </div>
+        </div>
+        <p class="muted small">{C.accessedNote} {note}</p>
+      </section>
+    ))}
+    {C.localNote && <p>{C.localNote}</p>}
+
+    <h2 id="where">{C.findH}</h2>
+    <ul>{C.find.map((p) => <li set:html={link(p)} />)}</ul>
+
+    <h2 id="dates">{C.datesH}</h2>
+    <p>{C.datesIntro}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{C.thTerm}</th><th scope="col">{C.thMeans}</th><th scope="col">{C.thExample} ({ex1.place})</th></tr></thead>
+        <tbody>{C.dates(ex1, { released: fmtDate(ex1.obs.as_of), accessed: fmtDate(BUILD_DATE) }).map(([t, m, e]) => <tr><th scope="row">{t}</th><td>{m}</td><td>{e}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <h2 id="mistakes">{C.mistakesH}</h2>
+    <ul>{C.mistakes.map((p) => <li set:html={link(p)} />)}</ul>
+
+    <h2 id="tables">{C.manyH}</h2>
+    {C.many.map((p) => <p set:html={link(p)} />)}
+
+    <h2 id="teachers">{C.teachH}</h2>
+    <p set:html={link(C.teach)} />
+
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(AI_PATH)}>{G.common.linkAi}</a></li>
+      <li><a href={L(`/country/${ex1.entity.id}/`)}>{ex1.place}</a>, <a href={L(`/country/${ex2.entity.id}/`)}>{ex2.place}</a></li>
+      <li><a href="/sources/">{lang === 'en' ? 'Sources and licenses' : strings(lang).ui.sources}</a></li>
+    </ul>
+  </div>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const t = b.parentElement?.querySelector('[data-cite]')?.textContent || '';
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(t.trim()); b.textContent = b.dataset.done || 'OK'; } catch { /* the text stays selectable */ }
+    setTimeout(() => (b.textContent = label), 2000);
+  }));
+</script>
+<style>
+  .guide .answers { margin: 20px 0 8px; }
+  .guide .answers h3 { font-size: 1rem; }
+  .cite-styles { display: grid; gap: 10px; margin: 14px 0 6px; }
+  .cite-styles .cite { margin: 0; }
+  .cite-styles .cite p { overflow-wrap: anywhere; }
+  .fact-parts th { width: 15em; font-weight: 600; }
+</style>

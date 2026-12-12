@@ -1,0 +1,8 @@
+---
+import CiteGuide from '../../components/guides/CiteGuide.astro';
+import { translatedLangs } from '../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<CiteGuide lang={Astro.params.lang} />

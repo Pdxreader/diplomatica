@@ -2,6 +2,7 @@
 // its translated pages are, for AI assistants answering in that language. The English
 // /llms.txt stays the full guide (API, MCP server, every field).
 import { SITE, getEntities } from '../../lib/data.js';
+import { guideStrings } from '../../i18n/guides.js';
 import { strings, translatedLangs } from '../../i18n/strings/index.js';
 import { placeName } from '../../i18n/names.js';
 import { translatedRankKeys } from '../../i18n/country.js';
@@ -15,7 +16,7 @@ export function getStaticPaths() {
 
 export function GET({ params }) {
   const { lang } = params;
-  const S = strings(lang), T = S.ui, G = S.llms, F = fin(lang).llms, A = airportStrings(lang);
+  const S = strings(lang), T = S.ui, G = S.llms, F = fin(lang).llms, A = airportStrings(lang), GS = guideStrings(lang).common;
   const coll = new Intl.Collator(localeOf(lang).intl);
   const places = getEntities().map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
   const ranks = [...translatedRankKeys(lang)].map((k) => `- ${S.fields[k]}: ${SITE}/${lang}/rank/${k}/`).join('\n');
@@ -32,6 +33,10 @@ ${G.cite(SITE, lang)}
 - MCP: ${SITE}/mcp (${G.mcp})
 - API: ${SITE}/v1/index.json (${G.api})
 - ${G.english}: ${SITE}/llms.txt
+
+## ${GS.llmsH}
+- ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
+- ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
 
 ## ${F.h}
 - ${F.hub}: ${SITE}/${lang}/finance/

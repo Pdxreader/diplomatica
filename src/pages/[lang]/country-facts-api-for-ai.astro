@@ -1,0 +1,8 @@
+---
+import AiApi from '../../components/guides/AiApi.astro';
+import { translatedLangs } from '../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<AiApi lang={Astro.params.lang} />

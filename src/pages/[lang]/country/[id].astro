@@ -21,6 +21,7 @@ import { localeOf } from '../../../i18n/locales.js';
 import { placeName, capitalName } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
 import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
+import { guideStrings } from '../../../i18n/guides.js';
 
 export function getStaticPaths() {
   return translatedLangs().flatMap((lang) => getEntities().map((e) => ({ params: { lang, id: e.id } })));
@@ -345,7 +346,7 @@ const jsonld = {
         <a class="btn" href={`/v1/entities/${e.id}.json`}>JSON</a>
       </div>
     </div>
-    <p class="muted small">{T.reuseNote}</p>
+    <p class="muted small">{T.reuseNote} <a href={`/${lang}/how-to-cite-country-data/`}>{guideStrings(lang).common.linkCite}</a></p>
   </section>
 </Base>
 <script>

@@ -1,0 +1,116 @@
+---
+// Country facts API for AI assistants, in any language (lang prop). Rendered by
+// /country-facts-api-for-ai/ and /{lang}/country-facts-api-for-ai/. An overview that
+// helps an assistant builder choose between the MCP server, the JSON API, the Markdown
+// pages and llms.txt; the detailed references stay on /data/ and /mcp-server/.
+import Base from '../../layouts/Base.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { num } from '../../i18n/format.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { counts, factJson, MCP_URL, CITE_PATH, AI_PATH, GUIDES_MODIFIED } from '../../lib/guides.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), A = G.ai;
+const L = (p) => langPath(lang, p);
+const link = (html) => html.replace(/href="@\//g, `href="${lang === 'en' ? '/' : `/${lang}/`}`);
+const c0 = counts();
+const c = { places: num(lang, c0.places, 0), fields: num(lang, c0.fields, 0) };
+const qa = A.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(c) }));
+const title = A.title;
+const description = fitDescription([A.desc]);
+const image = { path: '/media/cards/ai-api.jpg', width: 1200, height: 630, alt: A.imageAlt };
+const url = `${SITE}${L(AI_PATH)}`;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: GUIDES_MODIFIED,
+    primaryImageOfPage: ownImageObject(image),
+    mainEntity: { '@type': 'WebAPI', '@id': `${SITE}/data/#api`, name: 'Diplomatica Factbook API', description: A.desc, documentation: `${SITE}/data/`, url: `${SITE}/v1/index.json`, isAccessibleForFree: true, provider: { '@id': `${SITE}/#org` } } },
+  breadcrumbs([['Diplomatica', L('/')], [A.crumb, L(AI_PATH)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: GUIDES_MODIFIED, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const llms = lang === 'en' ? '/llms.txt' : `/${lang}/llms.txt`;
+const tool = `{
+  "name": "get_country_facts",
+  "description": "Cited facts about a country or territory from the Diplomatica Factbook. Each fact has value, period (year), source, license, cite and url.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "description": "Country id, e.g. france, united-states, japan" },
+      "category": { "type": "string", "description": "Optional: people, economy, government, geography ..." }
+    },
+    "required": ["id"]
+  }
+}`;
+const code = [
+  'async function getCountryFacts({ id, category }) {',
+  '  const res = await fetch("https://diplomatica.io/v1/entities/" + id + ".json");',
+  '  if (!res.ok) return { error: "No country with id " + id };',
+  '  const { facts } = await res.json();          // facts grouped by category',
+  '  return category ? facts[category] : facts;   // each: value, period, source, license, cite, url',
+  '}',
+].join('\n');
+---
+<Base title={title} description={description} jsonld={jsonld} image={image} nav="data">
+  <div class="prose guide">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {A.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(A.h1) : A.h1}</h1>
+    <p class="lede">{A.lede(c)}</p>
+
+    <section class="answers" aria-labelledby="h-quick">
+      <h2 id="h-quick">{A.quickH}</h2>
+      {qa.map((x) => <div class="qa" id={x.id}><h3>{x.q}</h3><p>{x.a}</p></div>)}
+    </section>
+
+    <h2 id="choose">{A.chooseH}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{A.thInterface}</th><th scope="col">{A.thBest}</th><th scope="col">{A.thStart}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{A.rows.mcp[0]}</th><td>{A.rows.mcp[1]}</td><td dir="ltr"><code>{MCP_URL}</code> · <a href="/mcp-server/">/mcp-server/</a></td></tr>
+          <tr><th scope="row">{A.rows.api[0]}</th><td>{A.rows.api[1]}</td><td dir="ltr"><a href="/v1/index.json"><code>/v1/index.json</code></a> · <a href="/v1/openapi.json">OpenAPI</a> · <a href="/data/">/data/</a></td></tr>
+          <tr><th scope="row">{A.rows.md[0]}</th><td>{A.rows.md[1]}</td><td dir="ltr"><a href="/country/france.md"><code>/country/&#123;id&#125;.md</code></a></td></tr>
+          <tr><th scope="row">{A.rows.llms[0]}</th><td>{A.rows.llms[1]}</td><td dir="ltr"><a href={llms}><code>{llms}</code></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="fact">{A.factH}</h2>
+    <p>{A.factIntro}</p>
+    <pre dir="ltr"><code>{factJson()}</code></pre>
+    <dl>{A.fields.map(([k, d]) => <><dt><code>{k}</code></dt><dd>{d}</dd></>)}</dl>
+
+    <h2 id="function-calling">{A.fnH}</h2>
+    <p>{A.fnIntro}</p>
+    <pre dir="ltr"><code>{tool}</code></pre>
+    <p>{A.fnCodeIntro}</p>
+    <pre dir="ltr"><code>{code}</code></pre>
+    <p set:html={link(A.fnNote)} />
+
+    <h2 id="instructions">{A.promptH}</h2>
+    <p>{A.promptIntro}</p>
+    <pre class="wrap-pre" data-nosnippet><code>{A.prompt}</code></pre>
+
+    <h2 id="retrieval">{A.ragH}</h2>
+    <ul>{A.rag.map((p) => <li set:html={link(p)} />)}</ul>
+
+    <h2 id="limits">{A.limitsH}</h2>
+    <ul>{A.limits.map((p) => <li set:html={link(p)} />)}</ul>
+
+    <h2 id="related">{A.relatedH}</h2>
+    <ul>
+      <li><a href={L(CITE_PATH)}>{G.common.linkCite}</a></li>
+      <li><a href="/mcp-server/">{lang === 'en' ? 'MCP server setup' : strings(lang).ui.mcp}</a></li>
+      <li><a href="/data/">{lang === 'en' ? 'Data and API reference' : strings(lang).ui.nav.api}</a></li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .guide .answers { margin: 20px 0 8px; }
+  .guide .answers h3 { font-size: 1rem; }
+  .guide dt { margin-top: 8px; }
+  .guide dd { margin: 2px 0 0 0; color: var(--ink-2); }
+  .wrap-pre { white-space: pre-wrap; }
+</style>
