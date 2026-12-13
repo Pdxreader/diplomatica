@@ -127,6 +127,7 @@ export default {
     mcp: 'MCP 서버, 키 불필요. 항목 이름은 영어',
     api: 'JSON API, 키 불필요. 언어별 국가 이름은 "names" 필드에 있습니다',
     english: '영어 전체 안내',
+    runBy: (c, n, u) => c ? `${c}에서 운영하며 설립자는 ${n}입니다(${u}, 영어).` : `운영자는 설립자 ${n}입니다(${u}, 영어).`,
   },
   stamp: (parts) => ` (${parts.join(', ')})`,
   rankNote: (r, of, l) => ` ${l} 기준 ${of}개국 중 ${r}위입니다.`,
