@@ -22,6 +22,8 @@ import { placeName, capitalName } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
 import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
 import { guideStrings } from '../../../i18n/guides.js';
+import { widgetStrings } from '../../../i18n/widgets.js';
+import { hasCard, countrySnippet } from '../../../lib/widgets.js';
 
 export function getStaticPaths() {
   return translatedLangs().flatMap((lang) => getEntities().map((e) => ({ params: { lang, id: e.id } })));
@@ -31,6 +33,7 @@ const { lang, id } = Astro.params;
 const S = strings(lang), T = S.ui;
 const hreflang = localeOf(lang).hreflang;
 const e = getEntity(id);
+const WS = widgetStrings(lang);
 const cur = currencyOfPlace(e.id);
 const n = placeName(e, lang);
 const values = currentValues(e.id);
@@ -347,6 +350,14 @@ const jsonld = {
       </div>
     </div>
     <p class="muted small">{T.reuseNote} <a href={`/${lang}/how-to-cite-country-data/`}>{guideStrings(lang).common.linkCite}</a></p>
+    {hasCard(lang, e.id) && (
+      <details class="embed-box">
+        <summary>{WS.embedCountry}</summary>
+        <p class="small">{WS.embedP}</p>
+        <textarea readonly rows="4">{countrySnippet(lang, e)}</textarea>
+        <p class="small"><a href={`/${lang}/widgets/`}>{WS.embedMore}</a></p>
+      </details>
+    )}
   </section>
 </Base>
 <script>

@@ -10,12 +10,14 @@ import { placeName } from '../../../i18n/names.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { value as fmtValue, period as fmtPeriod } from '../../../i18n/format.js';
 import fs from 'node:fs';
+import { widgetStrings } from '../../../i18n/widgets.js';
+import { rankSnippet } from '../../../lib/widgets.js';
 
 export function getStaticPaths() {
   return translatedLangs().flatMap((lang) => [...translatedRankKeys(lang)].map((key) => ({ params: { lang, key } })));
 }
 const { lang, key } = Astro.params;
-const S = strings(lang), T = S.ui;
+const S = strings(lang), T = S.ui, WS = widgetStrings(lang);
 const hreflang = localeOf(lang).hreflang;
 const f = getField(key);
 const label = S.fields[key];
@@ -70,7 +72,17 @@ const jsonld = [
       </div>
     </section>
   )}
-  {rows.length >= 10 && <section aria-label={T.chartCap(15, label)}><RankChart f={f} rows={rows} lang={lang} /></section>}
+  {rows.length >= 10 && (
+    <section aria-label={T.chartCap(15, label)}>
+      <RankChart f={f} rows={rows} lang={lang} />
+      <details class="embed-box">
+        <summary>{WS.embedRank}</summary>
+        <p class="small">{WS.embedP}</p>
+        <textarea readonly rows="3">{rankSnippet(lang, key)}</textarea>
+        <p class="small"><a href={`/${lang}/widgets/`}>{WS.embedMore}</a></p>
+      </details>
+    </section>
+  )}
   <h2 class="visually-hidden">{T.rankH1(label)}</h2>
   <div class="table-wrap">
     <table>

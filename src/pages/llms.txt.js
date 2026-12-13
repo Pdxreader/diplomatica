@@ -24,6 +24,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - GDP explained (nominal, PPP and per capita, with live figures and ranks): ${SITE}/gdp-explained/
 - Why population figures differ between sources (World Bank, UN, CIA Factbook and national offices compared for the ten most populous countries): ${SITE}/why-population-figures-differ/
 - All guides: ${SITE}/guides/
+- Free embeddable widgets for other websites (a country fact card for any country and top-10 ranking charts, as iframe code with a credit link; every figure shows its period, source and license; 9 languages): ${SITE}/widgets/ (card data: ${SITE}/embed/data/cards-en.json)
 All guides are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
 
 ## MCP server (for AI assistants and agents)
