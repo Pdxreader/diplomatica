@@ -122,6 +122,7 @@ export default {
     mcp: 'servidor MCP, sem chave; os nomes dos campos estão em inglês',
     api: 'API JSON, sem chave; os nomes dos países em cada idioma estão no campo "names"',
     english: 'Guia completo em inglês',
+    runBy: (c, n, u) => c ? `É gerido pela ${c}, fundada por ${n} (${u}, em inglês).` : `É dirigido pelo seu fundador, ${n} (${u}, em inglês).`,
   },
   stamp: (parts) => ` (${parts.join(', ')})`,
   rankNote: (r, of, l) => ` Posição: ${r}º de ${of} países em ${lc(l)}.`,

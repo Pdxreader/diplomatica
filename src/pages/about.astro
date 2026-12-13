@@ -1,18 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getEntities, publicFields, getSources } from '../lib/data.js';
-import { webPage, CONTACT_EMAIL } from '../lib/seo.js';
-const description = 'Why the Diplomatica Factbook exists, where its data comes from, how it stays trustworthy, and who it is for.';
-const jsonld = [webPage('AboutPage', '/about/', 'About the Diplomatica Factbook', description)];
+import HomeMap from '../components/home/HomeMap.astro';
+import HomeStats from '../components/home/HomeStats.astro';
+import HomeCards from '../components/home/HomeCards.astro';
+import { SITE, getEntities, publicFields, getSources } from '../lib/data.js';
+import { webPage, ownImageObject, CONTACT_EMAIL, FOUNDER, FOUNDER_PERSON, COMPANY } from '../lib/seo.js';
+const description = 'Why the Diplomatica Factbook exists, who runs it, where its data comes from, how it stays trustworthy, and who it is for.';
+const MODIFIED = '2026-12-13';
+const image = { path: '/media/cards/about.jpg', width: 1200, height: 630, alt: 'About the Diplomatica Factbook: who runs it, where the data comes from, and how every figure stays cited' };
+// Photos from four continents, reused from the country pages (Wikimedia Commons, credited on each card).
+const worldPhotos = ['japan', 'brazil', 'nigeria', 'france'];
+const jsonld = [
+  { ...webPage('AboutPage', '/about/', 'About the Diplomatica Factbook', description, MODIFIED), mainEntity: { '@id': `${SITE}/#org` }, primaryImageOfPage: ownImageObject(image) },
+  { ...FOUNDER_PERSON, description: `${FOUNDER.jobTitle} of the Diplomatica Factbook, ${FOUNDER.bio}.`, worksFor: { '@id': `${SITE}/#org` } },
+];
 ---
-<Base title="About" description={description} nav="about" jsonld={jsonld}>
+<Base title="About" description={description} nav="about" jsonld={jsonld} image={image}>
   <div class="prose">
     <h1 style="margin-top:40px">About the Diplomatica Factbook</h1>
     <p class="lede">For more than sixty years, <em>The World Factbook</em> was where students, journalists, travelers and analysts went for quick, reliable facts about every country. The CIA shut it down on 4 February 2026.</p>
     <p>The Diplomatica Factbook keeps that resource alive and builds on it. We start from the Factbook's final edition, which is in the public domain, and add fresher figures from open official sources over time. Today it covers {getEntities().length} countries, territories and oceans across {publicFields().length} fields, from {getSources().size} sources.</p>
+  </div>
+  <div class="about-wide">
+    <HomeMap />
+    <HomeStats />
+  </div>
+  <div class="prose">
 
     <h2 id="independence">Independent</h2>
     <p>Diplomatica is independent. We are not affiliated with, or endorsed by, the CIA, the U.S. government, the World Bank, the United Nations or any other government or publisher whose data we use. Naming a source means we took a figure from it, not that it reviewed our work.</p>
+
+    <h2 id="who-runs-diplomatica">Who runs Diplomatica</h2>
+    {COMPANY
+      ? <p>Diplomatica is run by {COMPANY}. It was founded by {FOUNDER.name}, who started the Diplomatica Factbook.</p>
+      : <p>Diplomatica is run by its founder, {FOUNDER.name}. {FOUNDER.name.split(' ')[0]} started the Diplomatica Factbook and is {FOUNDER.bio}.</p>}
+    <p>Questions, corrections and press requests go to {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="/contact/">the contact page</a>}.</p>
+
+  </div>
+  <div class="about-wide about-photos">
+    <HomeCards ids={worldPhotos} />
+  </div>
+  <div class="prose">
 
     <h2 id="trust">How we keep it trustworthy</h2>
     <ul>
@@ -39,3 +67,8 @@ const jsonld = [webPage('AboutPage', '/about/', 'About the Diplomatica Factbook'
     </ul>
   </div>
 </Base>
+<style>
+  .about-wide { max-width: 60em; margin: 24px 0; }
+  .about-photos :global(.home-cards) { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 640px) { .about-photos :global(.home-cards) { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -118,6 +118,7 @@ export default {
     mcp: 'MCP 服务器，无需密钥；字段名称为英文',
     api: 'JSON API，无需密钥；各语言的国家名称在 "names" 字段中',
     english: '完整英文指南',
+    runBy: (c, n, u) => c ? `由 ${c} 运营，创始人为 ${n}（${u}，英文）。` : `由创始人 ${n} 运营（${u}，英文）。`,
   },
   stamp: (parts) => `（${parts.join('，')}）`,
   rankNote: (r, of, l) => `在 ${of} 个国家的${l}排名中位列第 ${r}。`,
