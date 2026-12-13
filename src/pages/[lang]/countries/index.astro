@@ -25,7 +25,7 @@ const jsonld = [{
 <Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld}>
   <h1 style="margin-top:40px">{T.countriesH1}</h1>
   <p class="lede" set:html={T.countriesLede(all.length)} />
-  <Search lang={lang} />
+  <Search lang={lang} filter />
   {regions.map(([rid, rname]) => {
     const list = all.filter((e) => e.region_id === rid).map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
     return (

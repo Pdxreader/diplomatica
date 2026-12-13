@@ -1,0 +1,142 @@
+---
+// Section bar for long country pages (every language). It sits under the key figures
+// and sticks below the site header while reading; once stuck it also shows the place's
+// name and two headline figures. The link for the section in view is highlighted.
+//
+// On phones the long sections (each marked data-collapsible) start closed behind their
+// headings, with a button to open each one and one to open them all. Everything stays in
+// the HTML: closing only hides it after the page loads (hidden="until-found", so
+// find-in-page still opens it where browsers support that), and search engines, AI
+// agents and readers without JavaScript get the whole page. A link to
+// anything inside a closed section (#people.population, #ref-3) opens it first.
+import { searchStrings } from '../i18n/search.js';
+
+interface Props { lang?: string; name: string; flag?: string; flagEmoji?: string; links: { href: string; label: string }[]; facts?: { label: string; text: string }[] }
+const { lang = 'en', name, flag, flagEmoji, links, facts = [] } = Astro.props;
+const P = searchStrings(lang).page;
+---
+<div class="page-bar-sentinel" aria-hidden="true"></div>
+<nav class="page-bar" aria-label={P.nav} data-page-bar data-expand={P.expand} data-collapse={P.collapse}>
+  <a class="pb-name" href="#main" title={P.top}>
+    {flag ? <img src={flag} width="24" height="18" alt="" /> : flagEmoji && <span aria-hidden="true">{flagEmoji}</span>}
+    <span>{name}</span>
+  </a>
+  {facts.length > 0 && (
+    <span class="pb-facts" aria-hidden="true">{facts.map((f) => <span><span class="muted">{f.label}</span> {f.text}</span>)}</span>
+  )}
+  <ol class="pb-links">
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ol>
+  <button type="button" class="pb-toggle" data-pb-toggle hidden aria-pressed="false">{P.expand}</button>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-page-bar]');
+  if (bar) {
+    const sentinel = document.querySelector<HTMLElement>('.page-bar-sentinel')!;
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const offset = () => (header?.offsetHeight ?? 60);
+
+    // Highlight the section in view and keep its link visible in the scrolling row.
+    const list = bar.querySelector<HTMLElement>('.pb-links')!;
+    const links = [...bar.querySelectorAll<HTMLAnchorElement>('.pb-links a')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+    const sections = targets.map((t) => t.closest('section') ?? t);
+    let current = -1;
+    const spy = () => {
+      // "stuck": the bar has reached the top, so show the name and headline figures.
+      bar.classList.toggle('stuck', sentinel.getBoundingClientRect().top < offset() + 1);
+      const y = offset() + bar.offsetHeight + 24;
+      let i = -1;
+      sections.forEach((s, k) => { if (s.getBoundingClientRect().top <= y) i = k; });
+      if (i === current) return;
+      current = i;
+      links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      const a = links[i];
+      if (a) {
+        const left = a.offsetLeft - list.offsetLeft;
+        if (left < list.scrollLeft || left + a.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollTo({ left: left - 16, behavior: 'smooth' });
+      }
+    };
+    let ticking = false;
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, { passive: true });
+    spy();
+
+    // Collapsible sections on phones.
+    const phone = matchMedia('(max-width: 760px)');
+    const toggleAll = bar.querySelector<HTMLButtonElement>('[data-pb-toggle]')!;
+    const collapsible = [...document.querySelectorAll<HTMLElement>('[data-collapsible]')];
+    let n = 0;
+    const headOf = (s: HTMLElement) => (s.querySelector(':scope > .section-head') ?? s.querySelector(':scope > h2')) as HTMLElement | null;
+    // Closed parts use hidden="until-found": still found by find-in-page where supported.
+    const setOpen = (s: HTMLElement, open: boolean) => {
+      s.classList.toggle('is-collapsed', !open);
+      for (const c of s.children) {
+        if (c.classList.contains('collapse-head')) continue;
+        if (!open && !c.hasAttribute('hidden')) { c.setAttribute('hidden', 'until-found'); (c as HTMLElement).dataset.cbHidden = ''; }
+        else if (open && (c as HTMLElement).dataset.cbHidden != null) { c.removeAttribute('hidden'); delete (c as HTMLElement).dataset.cbHidden; }
+      }
+      s.querySelector(':scope [data-collapse-btn]')?.setAttribute('aria-expanded', String(open));
+    };
+    const syncAll = () => {
+      const anyClosed = collapsible.some((s) => s.classList.contains('is-collapsed'));
+      toggleAll.textContent = anyClosed ? bar.dataset.expand! : bar.dataset.collapse!;
+      toggleAll.setAttribute('aria-pressed', String(!anyClosed));
+    };
+    const enhance = () => {
+      for (const s of collapsible) {
+        const head = headOf(s);
+        const h2 = head?.matches('h2') ? head : head?.querySelector('h2');
+        if (!head || !h2 || h2.querySelector('[data-collapse-btn]')) continue;
+        head.classList.add('collapse-head');
+        // The heading keeps its text and id; a button inside it opens and closes the section.
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'collapse-btn';
+        btn.dataset.collapseBtn = '';
+        btn.id = `cb-${++n}`;
+        btn.append(...h2.childNodes);
+        h2.append(btn);
+        btn.addEventListener('click', () => { setOpen(s, s.classList.contains('is-collapsed')); syncAll(); });
+        setOpen(s, false);
+      }
+      toggleAll.hidden = !collapsible.length;
+      syncAll();
+    };
+    const unenhance = () => {
+      for (const s of collapsible) {
+        const btn = s.querySelector<HTMLButtonElement>('[data-collapse-btn]');
+        if (btn) { btn.replaceWith(...btn.childNodes); }
+        setOpen(s, true);
+        headOf(s)?.classList.remove('collapse-head');
+      }
+      toggleAll.hidden = true;
+    };
+    toggleAll.addEventListener('click', () => {
+      const open = collapsible.some((s) => s.classList.contains('is-collapsed'));
+      collapsible.forEach((s) => setOpen(s, open));
+      syncAll();
+    });
+    // Open the section that holds a link's target, then go there.
+    const reveal = (id: string, scroll: boolean) => {
+      const t = id && document.getElementById(id);
+      if (!t) return;
+      const s = t.closest<HTMLElement>('[data-collapsible]');
+      if (s?.classList.contains('is-collapsed')) { setOpen(s, true); syncAll(); scroll = true; }
+      if (scroll) t.scrollIntoView();
+    };
+    const apply = () => {
+      if (phone.matches) { enhance(); reveal(decodeURIComponent(location.hash.slice(1)), false); } else unenhance();
+    };
+    apply();
+    if (location.hash) requestAnimationFrame(() => reveal(decodeURIComponent(location.hash.slice(1)), true));
+    phone.addEventListener('change', apply);
+    addEventListener('hashchange', () => reveal(decodeURIComponent(location.hash.slice(1)), true));
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      if (a) reveal(decodeURIComponent(a.hash.slice(1)), false);
+    });
+    // Find-in-page: open a section when the browser finds text in it (where supported).
+    document.addEventListener('beforematch', (e) => { const s = (e.target as HTMLElement).closest<HTMLElement>('[data-collapsible]'); if (s) { setOpen(s, true); syncAll(); } }, true);
+  }
+</script>
