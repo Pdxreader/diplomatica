@@ -22,6 +22,8 @@ import { placeName, capitalName } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
 import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
 import { guideStrings } from '../../../i18n/guides.js';
+import { freshnessStrings } from '../../../i18n/freshness.js';
+import { changesOf, isNumericChange, changesSince, licenseShort } from '../../../lib/changes.js';
 
 export function getStaticPaths() {
   return translatedLangs().flatMap((lang) => getEntities().map((e) => ({ params: { lang, id: e.id } })));
@@ -54,6 +56,12 @@ const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
 const shownAll = groups.flatMap((g) => g.rows.map((r) => r.obs));
 const fresh = shownAll.filter((o) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null && S.fields[o.field_key]);
+// What changed recently: figures with a translated label that a newer or revised figure replaced.
+const FS = freshnessStrings(lang);
+const CHANGES_SHOWN = 10;
+const changeLog = changesOf(e.id, { security: false }).filter((c) => isNumericChange(c) && S.fields[c.field_key]);
+const recentChanges = changeLog.slice(0, CHANGES_SHOWN);
+const sideMeta = (r, withLicense) => [P(r), shortSourceOf(r), withLicense && licenseShort(r.license_id)].filter(Boolean).join(', ');
 const rk = translatedRankKeys(lang);
 const rankRows = rankingsFor(e).filter((x) => rk.has(x.f.key));
 
@@ -160,7 +168,7 @@ const jsonld = {
     {summary && <p class="lede summary">{summary}</p>}
     <div class="page-meta">
       <div>{T.lastUpdated} <time datetime={updated}>{fmtPeriod(lang, updated)}</time></div>
-      <div>{T.factsCount(quoted.length)} · <a href="#references">{T.sourcesCount(refs.length)}</a></div>
+      <div>{T.factsCount(quoted.length)} · <a href="#references">{T.refsCount(refs.length, new Set(quoted.map((o) => o.source_id)).size)}</a></div>
       <div class="row">
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
         <a class="btn btn-sm" href={`/country/${e.id}.md`} hreflang="en">Markdown</a>
@@ -274,6 +282,34 @@ const jsonld = {
           </tbody>
         </table>
       </div>
+    </section>
+  )}
+
+  {recentChanges.length > 0 && (
+    <section class="changes" aria-labelledby="changes">
+      <div class="section-head">
+        <h2 id="changes">{FS.country.h}</h2>
+        <p class="src">{FS.country.note(fmtPeriod(lang, changesSince()))} <a href={`/${lang}/freshness/`}>{FS.country.link}</a></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">{FS.th.date}</th><th scope="col">{FS.th.indicator}</th><th scope="col">{FS.th.before}</th><th scope="col">{FS.th.now}</th></tr></thead>
+          <tbody>
+            {recentChanges.map((c) => {
+              const f = getField(c.field_key);
+              return (
+                <tr>
+                  <td><time datetime={c.date}>{fmtPeriod(lang, c.date)}</time></td>
+                  <th scope="row">{S.fields[c.field_key]}</th>
+                  <td>{fmtValue(lang, c.prev, f)} <span class="muted small">({sideMeta(c.prev)})</span></td>
+                  <td>{fmtValue(lang, c.next, f)} <span class="muted small">({sideMeta(c.next, true)})</span></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {changeLog.length > CHANGES_SHOWN && <p class="muted small">{FS.country.more(CHANGES_SHOWN, changeLog.length)}</p>}
     </section>
   )}
 
