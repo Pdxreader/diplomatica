@@ -21,6 +21,16 @@ World Finance (`/finance/`, `/currencies/`, `/crypto/`) is translated too (`/{la
 - Coin guides: `data/i18n/finance/{lang}.json` (`about`, prose `created_by`, and the shared `kind` and `consensus` phrases keyed by the English text). When you add or edit a coin in `data/coins.json`, add its translation in all 8 files or the test fails. Names joined by "and" and supply caps like "21 million BTC" are translated automatically.
 - Coin and token names stay as their projects write them (Bitcoin, Solana).
 
+Site search works in every language: the header button (or `/`, Ctrl/Cmd+K) opens it on
+every page, `/{lang}/search/?q=` shows full results, and the box on the home and countries
+pages uses it too (the countries box also filters the list). Text is in `src/i18n/search.js`
+(one block per language with the same keys; `tests/search.test.mjs` checks), including the
+words people type for key figures and leaders (`factWords`, `leaderWords`). The index files
+(`/search/{lang}.json`) are built after the site by `scripts/build-search-index.mjs` from
+each language's own built pages, so a new translated page is searchable with no extra work.
+The country page section bar and collapsible sections (`src/components/PageBar.astro`) use
+the `page` block of the same file.
+
 Airports (`/airports/`, `/airports/{id}/`) are translated too (`/{lang}/airports/` ...): templates in
 `src/components/airports/`, all text in `src/i18n/airports.js` (one block per language with the same keys;
 `tests/airports.test.mjs` checks). Airport and city names stay as OurAirports writes them.
