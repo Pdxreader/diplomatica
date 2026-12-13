@@ -1,0 +1,27 @@
+---
+// Home page row of links to how the data is made: methodology, freshness, downloads and
+// API, sources and licenses, the naming note, and the CIA World Factbook alternatives
+// compared. Pages without a translated version link to English and say so.
+import { qualityStrings } from '../../i18n/quality.js';
+import { langPath } from '../../i18n/locales.js';
+const { lang = 'en' } = Astro.props;
+const Q = qualityStrings(lang);
+const en = lang === 'en' ? {} : { hreflang: 'en' };
+const links = [
+  [Q.trustMethod, '/methodology/', en],
+  [Q.trustFresh, langPath(lang, '/freshness/'), {}],
+  [Q.trustData, '/data/#downloads', en],
+  [Q.trustSources, '/sources/', en],
+  [Q.trustNames, '/methodology/#names', en],
+  [Q.trustAlt, '/cia-world-factbook-alternatives/', en],
+];
+---
+<section class="home-trust" aria-labelledby="home-trust-h">
+  <h2 id="home-trust-h" style="font-size:1.2rem">{Q.trustH}</h2>
+  <ul class="chips">
+    {links.map(([label, href, attrs]) => <li><a class="chip" href={href} {...attrs}>{label}{attrs.hreflang ? Q.en : ''}</a></li>)}
+  </ul>
+</section>
+<style>
+  .home-trust ul { list-style: none; padding: 0; }
+</style>

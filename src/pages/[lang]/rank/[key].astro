@@ -10,6 +10,8 @@ import { placeName } from '../../../i18n/names.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { value as fmtValue, period as fmtPeriod } from '../../../i18n/format.js';
 import fs from 'node:fs';
+import RankYears from '../../../components/RankYears.astro';
+import { yearOf } from '../../../i18n/quality.js';
 import { widgetStrings } from '../../../i18n/widgets.js';
 import { rankSnippet } from '../../../lib/widgets.js';
 
@@ -84,12 +86,13 @@ const jsonld = [
     </section>
   )}
   <h2 class="visually-hidden">{T.rankH1(label)}</h2>
+  {!levels && <RankYears rows={rows} lang={lang} />}
   <div class="table-wrap">
-    <table>
+    <table data-rank-table>
       <thead><tr><th class="num">#</th><th>{T.thCountry}</th><th class="num">{label}</th><th class="num">{T.thYear}</th></tr></thead>
       <tbody>
         {rows.map((r) => (
-          <tr>
+          <tr data-year={yearOf(r.obs)}>
             <td class="num">{r.rank}</td>
             <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={`/${lang}/country/${r.entity.id}/`}>{nm(r.entity)}</a></td>
             <td class="num">{v(r)}</td>

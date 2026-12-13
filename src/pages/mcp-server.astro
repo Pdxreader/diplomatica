@@ -49,6 +49,6 @@ const jsonConfig = `{
     </ul>
 
     <h2 id="limits">Limits and reuse</h2>
-    <p>The server is free. Please cache answers where you can; heavy automated use may be rate limited. Prefer bulk access? The same data is in the <a href="/data/">JSON API</a>, and <a href="/llms.txt">llms.txt</a> describes it for agents. The <a href="/country-facts-api-for-ai/">overview for AI assistants</a> compares the MCP server with the API and Markdown pages and gives instructions that make an assistant cite its sources. Reuse follows our <a href="/terms/">terms</a> and each fact's license.</p>
+    <p>The server is free and needs no key, and we set no per-user rate limit. It runs as a Cloudflare Pages Function on Cloudflare's free plan, which allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the server can return errors until the reset. There is no uptime guarantee, so please cache answers where you can. See <a href="/data/#limits">limits and uptime</a>. Prefer bulk access? The same data is in the <a href="/data/">JSON API</a>, and <a href="/llms.txt">llms.txt</a> describes it for agents. The <a href="/country-facts-api-for-ai/">overview for AI assistants</a> compares the MCP server with the API and Markdown pages and gives instructions that make an assistant cite its sources. Reuse follows our <a href="/terms/">terms</a> and each fact's license.</p>
   </div>
 </Base>

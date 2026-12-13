@@ -7,6 +7,7 @@ import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
 import { valueBlocks } from '../../lib/display.js';
 import { changesOf, changeValues, licenseShort } from '../../lib/changes.js';
 import { shortSource } from '../../lib/country-page.js';
+import { qualityStrings, hasNameNote } from '../../i18n/quality.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
@@ -54,6 +55,11 @@ export function GET({ params }) {
   const updated = rows.map((r) => r.o.retrieved_at).filter(Boolean).sort().at(-1);
   if (updated) out.push(`Last updated: ${updated}.`, '');
   out.push(`From the Diplomatica Factbook. Every figure lists the period it describes and a numbered source (see "Sources" at the end). Cite the page URL with the field anchor, for example ${pageUrl(e, 'people.population')}.`, '');
+  const Q = qualityStrings('en');
+  const plain = (html) => md(html.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, (_, h, t) => `${t}: ${h.startsWith('/') ? SITE + h : h}`));
+  if (hasNameNote(e)) out.push(plain(Q.nameNote('/methodology/#names')), '');
+  const legacy = rows.filter(({ o }) => o.source_id === FACTBOOK).length;
+  if (legacy) out.push(plain(Q.legacyNote(legacy, '/methodology/#current')), '');
 
   const fresh = rows.filter(({ o }) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null);
   if (fresh.length) {
@@ -101,7 +107,7 @@ export function GET({ params }) {
     for (const { o, f } of cr) {
       const blocks = typeof o.value === 'object' && o.value ? valueBlocks(f.key, o.value) : [{ type: 'p', html: formatNum(o, f) || String(o.value ?? '') }];
       const src = sources.get(o.source_id);
-      const meta = [o.period && `period ${o.period}`, o.method && o.method !== 'reported' && o.method !== 'factbook_final' && o.method, src && `source [${refOf(o).n}] ${src.short_name ?? src.publisher}`].filter(Boolean).join('; ');
+      const meta = [o.period && `period ${o.period}`, o.method && o.method !== 'reported' && o.method !== 'factbook_final' && o.method, src && `source [${refOf(o).n}] ${o.source_id === FACTBOOK ? 'CIA World Factbook, final edition' : src.short_name ?? src.publisher}`].filter(Boolean).join('; ');
       out.push(`### ${f.label}`, '');
       out.push(...blockLines(blocks));
       if (o.note) out.push(`> ${o.note}`, '');

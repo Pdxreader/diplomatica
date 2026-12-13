@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
 import HomeMap from '../../components/home/HomeMap.astro';
 import HomeStats from '../../components/home/HomeStats.astro';
+import HomeTrust from '../../components/home/HomeTrust.astro';
 import HomeCards from '../../components/home/HomeCards.astro';
 import { homeStrings } from '../../i18n/home.js';
 import { getEntities, getFields, SITE } from '../../lib/data.js';
@@ -46,6 +47,7 @@ const jsonld = [{
   </section>
 
   <HomeStats lang={lang} />
+  <HomeTrust lang={lang} />
 
   <h2 style="margin-top:8px;font-size:1.2rem">{homeStrings(lang).popularCountries}</h2>
   <HomeCards lang={lang} ids={featured} />
