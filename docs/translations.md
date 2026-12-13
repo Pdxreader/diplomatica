@@ -85,3 +85,12 @@ CLDR names carry no article.
 3. Add names for the places in `MANUAL` (`src/i18n/names.js`) and the Wikidata code in
    `scripts/i18n/wikidata-names.mjs` if it differs.
 4. `npm test`, `npm run build`, `npm run check:seo`.
+
+## Widgets
+
+`/widgets/` and the embeddable widgets are in all nine languages. Text is in
+`src/i18n/widgets/{lang}.js` (same keys as `en.js`; `tests/widgets.test.mjs` checks). The country
+card is one page, `/embed/country/?c={id}&lang={lang}&theme=dark|auto`, filled from
+`/embed/data/cards-{lang}.json` (built from `src/lib/widgets.js`), so it adds one file per
+language rather than one per country. Translated ranking charts are at `/embed/{lang}/rank/{key}/`
+for each translated ranking. Embed pages are noindex and stay out of the sitemaps.
