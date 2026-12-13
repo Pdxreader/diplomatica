@@ -1,0 +1,779 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "67,000 (2021 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "118 (2021 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2022",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "66,425 (2022)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "119 (2022)"
+     }
+    ]
+   },
+   "value_num": 119,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "economy.exchange_rates",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Danish kroner (DKK) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2024",
+      "text": "6.894 (2024 est.)"
+     },
+     {
+      "label": "Exchange rates 2023",
+      "text": "6.89 (2023 est.)"
+     },
+     {
+      "label": "Exchange rates 2022",
+      "text": "7.076 (2022 est.)"
+     },
+     {
+      "label": "Exchange rates 2021",
+      "text": "6.287 (2021 est.)"
+     },
+     {
+      "label": "Exchange rates 2020",
+      "text": "6.542 (2020 est.)"
+     }
+    ]
+   },
+   "value_num": 6.894,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Danish kroner (DKK) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2025",
+      "text": "6.622 (2025)"
+     }
+    ]
+   },
+   "value_num": 6.622,
+   "unit": "local currency units per US dollar",
+   "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "figures may not total 100% due to non-allocated consumption not captured in sector-reported data",
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "16.6% (2023 est.)"
+     },
+     {
+      "label": "industry",
+      "text": "18.4% (2023 est.)"
+     },
+     {
+      "label": "services",
+      "text": "61% (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "16.6% (2023)"
+     },
+     {
+      "label": "industry",
+      "text": "18.4% (2023)"
+     },
+     {
+      "label": "services",
+      "text": "61% (2023)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "13.6% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "solar",
+      "text": "0.2% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "85.8% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "biomass and waste",
+      "text": "0.5% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2024-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "other fossil fuels",
+      "text": "16.7% of total generation (2024)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "78.3% of total generation (2024)"
+     },
+     {
+      "label": "solar",
+      "text": "0.2% of total generation (2024)"
+     },
+     {
+      "label": "biomass and waste",
+      "text": "5% of total generation (2024)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "environment.co2_emissions",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 594100,
+   "value_num": 594100,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "527,000 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "12 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "527,000 metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 527000,
+   "unit": "metric tonnes"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "greenland",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "87.9% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.41% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "88.6% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.28% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 88.6,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "communications.internet_users",
+  "kind": "source",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "70% (2017 est.)"
+     }
+    ]
+   },
+   "value_num": 70,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2017",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 69.5,
+   "value_num": 69.5,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "economy.exports",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$1.357 billion (2023 est.)",
+    "note": "GDP expenditure basis - exports of goods and services in current dollars"
+   },
+   "value_num": 1357000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1357184773,
+   "value_num": 1357184773,
+   "unit": "USD",
+   "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "economy.gdp_nominal",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$3.327 billion (2023 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 3327000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 3326543974,
+   "value_num": 3326543974,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$71,000 (2023 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 71000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 71038,
+   "value_num": 71038,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "economy.gdp_ppp",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$4.04 billion (2023 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 4040000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 4039549554,
+   "value_num": 4039549554,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "economy.imports",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$1.7 billion (2023 est.)",
+    "note": "GDP expenditure basis - imports of goods and services in current dollars"
+   },
+   "value_num": 1700000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1699579793,
+   "value_num": 1699579793,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "527,000 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "12 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "527,000 metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 527000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 594100,
+   "value_num": 594100,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "74.5 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "71.8 years"
+     },
+     {
+      "label": "female",
+      "text": "77.3 years"
+     }
+    ]
+   },
+   "value_num": 74.5,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 70.3,
+   "value_num": 70.3,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "35.6 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "35.9 years"
+     },
+     {
+      "label": "female",
+      "text": "34.7 years"
+     }
+    ]
+   },
+   "value_num": 35.6,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 35.1,
+   "value_num": 35.1,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "57,751 (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "29,843"
+     },
+     {
+      "label": "female",
+      "text": "27,908"
+     }
+    ]
+   },
+   "value_num": 57751,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 56831,
+   "value_num": 56831,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "greenland",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "-0.08% (2025 est.)"
+   },
+   "value_num": -0.08,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": -0.01,
+   "value_num": -0.01,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

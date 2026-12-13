@@ -11,12 +11,14 @@ const fmt = (n) => new Intl.NumberFormat(localeOf(lang).intl).format(n);
 const stats = [
   [getEntities().length, H.statPlaces],
   [publicFields().length, H.statFields],
-  [getSources().size, H.statSources],
+  // Source datasets (one per datasets/ folder, listed on /sources/). A country page counts
+  // its individual references (each release cited), so its number is usually higher.
+  [getSources().size, H.statSources, '/sources/'],
   [translatedLangs().length + 1, H.statLangs],
 ];
 ---
 <ul class="home-stats" aria-label={H.statsAria}>
-  {stats.map(([n, t]) => <li><b>{fmt(n)}</b> <span>{t}</span></li>)}
+  {stats.map(([n, t, href]) => <li>{href ? <a href={href}><b>{fmt(n)}</b> <span>{t}</span></a> : <><b>{fmt(n)}</b> <span>{t}</span></>}</li>)}
 </ul>
 <style>
   .home-stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 28px; }
@@ -24,6 +26,8 @@ const stats = [
   .home-stats li + li { border-inline-start: 1px solid var(--line); }
   .home-stats b { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; color: var(--accent-ink); }
   .home-stats span { color: var(--ink-2); font-size: .9rem; }
+  .home-stats a { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; }
+  .home-stats a:hover span { text-decoration: underline; }
   @media (max-width: 760px) {
     .home-stats { grid-template-columns: repeat(2, 1fr); }
     .home-stats li:nth-child(3) { border-inline-start: 0; }

@@ -5,6 +5,8 @@ import { getEntities, getEntity, getField, getSources, currentValues, formatNum,
 import { quickAnswers, TOPICS } from '../../lib/answers.js';
 import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
 import { valueBlocks } from '../../lib/display.js';
+import { changesOf, changeValues, licenseShort } from '../../lib/changes.js';
+import { shortSource } from '../../lib/country-page.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
@@ -58,6 +60,19 @@ export function GET({ params }) {
     out.push('## Latest official figures', '', '| Indicator | Value | Period | Source |', '| --- | --- | --- | --- |');
     for (const { o, f } of fresh) out.push(`| ${f.label} | ${formatNum(o, f)} | ${o.period ?? ''} | ${sources.get(o.source_id)?.short_name ?? sources.get(o.source_id)?.publisher} [${refOf(o).n}] |`);
     out.push('');
+  }
+
+  // Recent changes: figures that a newer or revised figure replaced (both sides cited).
+  const changes = changesOf(e.id).slice(0, 12);
+  if (changes.length) {
+    out.push('## What changed recently?', '', '| Date | Indicator | Before | Now |', '| --- | --- | --- | --- |');
+    const meta = (r, lic) => [r.period, shortSource(r), lic && licenseShort(r.license_id)].filter(Boolean).join(', ');
+    for (const c of changes) {
+      const v = changeValues(c);
+      for (const k of ['prev', 'next']) v[k] = v[k].replace(/\|/g, '/');
+      out.push(`| ${c.date} | ${getField(c.field_key).label} | ${v.prev} (${meta(c.prev)}) | ${v.next} (${meta(c.next, true)}) |`.replace(/\n/g, ' '));
+    }
+    out.push('', `Full change log: ${SITE}/v1/entities/${e.id}.json ("changes"). Freshness of every source: ${SITE}/freshness/`, '');
   }
 
   // Questions as headings with a direct answer under each, as on the HTML page.

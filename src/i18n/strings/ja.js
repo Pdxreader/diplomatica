@@ -41,7 +41,7 @@ export default {
 
     breadcrumb: '国・地域',
     lastUpdated: '最終更新',
-    factsCount: (n) => `${n} 件のデータ`, sourcesCount: (n) => `${n} 件の出典`, freshCount: (n) => `うち ${n} 件は 2026 年発表`,
+    factsCount: (n) => `${n} 件のデータ`, refsCount: (n, d) => `${d} のデータセットから ${n} 件の出典`, freshCount: (n) => `うち ${n} 件は 2026 年発表`,
     cite: '引用', keyFigures: '主要データ',
     whereIs: (n) => `${n}の位置`,
     mapAlt: (n) => `${n}の位置を示す地図`, flagAlt: (n) => `${n}の国旗`,

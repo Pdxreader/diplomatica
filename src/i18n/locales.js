@@ -41,6 +41,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Guides: how to cite country data, and the country facts API for AI assistants.
   /^\/how-to-cite-country-data\/$/, /^\/country-facts-api-for-ai\/$/,
   /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
+  // Data freshness and coverage.
+  /^\/freshness\/$/,
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/];
 export const isTranslatable = (path, rankKeys) => {
