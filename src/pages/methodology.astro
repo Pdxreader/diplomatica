@@ -15,7 +15,7 @@ const sources = [...getSources().values()].sort((a, b) => b.priority - a.priorit
     <p class="lede">The short version: every fact is a record with a source, a license and a period. We never overwrite a record, we show the newest period, and we say plainly when we calculated something ourselves.</p>
 
     <h2 id="coverage">What we cover</h2>
-    <p>{getEntities().length} places in {publicFields().length} fields: {kinds.map(([k, n], i) => <>{i ? (i === kinds.length - 1 ? ' and ' : ', ') : ''}{n} {PLURAL[k] ?? k}</>)}. The list of places and their codes follows the final edition of the CIA <em>World Factbook</em>, so a place being listed does not mean we take a view on its status.</p>
+    <p>{getEntities().length} places in {publicFields().length} fields: {kinds.map(([k, n], i) => <>{i ? (i === kinds.length - 1 ? ' and ' : ', ') : ''}{n} {PLURAL[k] ?? k}</>)}. The list of places and their codes follows the final edition of the CIA <em>World Factbook</em>, so a place being listed does not mean we take a view on its status (see <a href="#names">names and disputed places</a>).</p>
 
     <h2 id="model">How a fact is stored</h2>
     <p>Each fact is an <strong>observation</strong>: one value, for one place and one field, for one period, from one source, under one license. It also records when the source published it (<code>as_of</code>), when we retrieved it, and how it was made (<code>method</code>: reported by the source, from the Factbook's final edition, or derived by us). Field keys like <code>people.population</code> never change once published.</p>
@@ -57,8 +57,19 @@ const sources = [...getSources().values()].sort((a, b) => b.priority - a.priorit
     <h2 id="risk">Armed conflict and the risk snapshot</h2>
     <p>Armed conflict figures come unchanged from the Uppsala Conflict Data Program (UCDP): which state-based conflicts were active in its latest year, their intensity, and deaths in organized violence per country since 1989. The <a href="/risk/">risk snapshot</a> on each country page puts six published indicators (UCDP conflict, three World Bank governance scores, and the US and UK travel advisories) into four bands by fixed rules listed on that page. It has no hidden weights and no overall score, and each band links to the value, source and year it comes from.</p>
 
-    <h2 id="borders">Borders, names and disputed places</h2>
-    <p>Place names follow the Factbook's final edition. Our locator maps use Natural Earth's de facto boundaries. Neither implies any position on disputed territory or political status.</p>
+    <h2 id="names">Names, borders and disputed places</h2>
+    <p id="borders">Our list of places, and the English name of each, starts from the final edition of the CIA <em>World Factbook</em>, which followed U.S. government naming conventions. We keep those names so that each page matches the Factbook's records, and so that links and API ids stay stable. Listing a place, giving it a page, counting it or ranking it is not a position on its status, its borders or its name. Names in other languages come from <a href="https://cldr.unicode.org/" rel="external">Unicode CLDR</a>, the reference most software uses, and from Wikidata.</p>
+    <p>For counts and rankings each place has one kind: country, dependency, disputed territory, ocean or other. These kinds are practical groupings. They follow how sources publish figures, and they don't decide any question of sovereignty.</p>
+    <p>Some entries need a word of explanation:</p>
+    <ul>
+      <li><strong><a href="/country/taiwan/">Taiwan</a></strong> has its own entry, as in the Factbook. It publishes its own statistics, and the World Bank does not publish figures for it. Newer figures on its page come from its official statistics agency and from UN estimates, which list it as "China, Taiwan Province of China". It is grouped with countries in rankings.</li>
+      <li><strong><a href="/country/kosovo/">Kosovo</a></strong> has its own entry, as in the Factbook. Its code <code>XK</code> is not an official ISO 3166 code; it is the user-assigned code the World Bank and the European Union use.</li>
+      <li><strong>The <a href="/country/west-bank/">West Bank</a> and the <a href="/country/gaza-strip/">Gaza Strip</a></strong> are two entries, as in the Factbook. Some sources report them only together, as "West Bank and Gaza" or "State of Palestine", so we don't show those combined figures on either page. Facts tied to their shared ISO code <code>PS</code>, such as time zones and public holidays, appear on both. Population figures for each come from the Palestinian Central Bureau of Statistics.</li>
+      <li><strong><a href="/country/western-sahara/">Western Sahara</a></strong> is listed as a disputed territory, as in the Factbook. Few sources publish figures for it.</li>
+      <li><strong><a href="/country/burma/">Burma</a></strong> is the name the Factbook and the U.S. government use. The United Nations and most other sources use <strong>Myanmar</strong>, and both names find the page in our search and API.</li>
+      <li><strong>The <a href="/country/paracel-islands/">Paracel Islands</a> and the <a href="/country/spratly-islands/">Spratly Islands</a></strong> are listed as disputed territories, as in the Factbook.</li>
+    </ul>
+    <p>Our locator maps use Natural Earth's boundaries, which show who controls an area on the ground rather than any legal claim. Neither the maps nor the names imply a view on disputed territory or political status. Some sources group places differently; the conflict data, for example, records the West Bank and Gaza under Israel. When a source does this, the page that uses it says so. If you think a name or note here is wrong or unclear, please <a href="/corrections/">tell us</a>.</p>
 
     <h2 id="licenses">Licenses</h2>
     <p>Every fact carries its source's license. Facts whose commercial reuse needs checking are labeled "review" and kept out of any paid bulk files until cleared. See <a href="/sources/#licenses">licenses</a> and <a href="/terms/#reuse">reusing our data</a>.</p>

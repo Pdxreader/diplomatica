@@ -1,0 +1,42 @@
+---
+// Mixed-year notice for a ranking, with a filter that keeps only the countries whose
+// figure describes the most common year and renumbers them among themselves. The full
+// table stays in the HTML for crawlers; the filter only hides rows in the browser.
+// Rows of the table it controls need data-year, and their first cell is the rank.
+import { qualityStrings, yearMix } from '../i18n/quality.js';
+const { rows, lang = 'en' } = Astro.props;
+const Q = qualityStrings(lang);
+const mix = yearMix(rows);
+---
+{mix && (
+  <div class="rank-years small" data-rank-years data-year={mix.top} data-on={Q.sameYearOn(mix.nTop, mix.top)}>
+    <p class="muted">{Q.mixedYears(mix.years, mix.lo, mix.hi, mix.top, mix.nTop, mix.total)}</p>
+    <label><input type="checkbox" data-same-year /> {Q.sameYear(mix.top)}</label>
+    <p class="muted" data-same-year-status aria-live="polite"></p>
+  </div>
+)}
+<style>
+  .rank-years { margin: 8px 0 12px; }
+  .rank-years p { margin: 0 0 4px; }
+  .rank-years label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rank-years]').forEach((box) => {
+    const table = box.parentElement?.querySelector<HTMLTableElement>('table[data-rank-table]');
+    const input = box.querySelector<HTMLInputElement>('[data-same-year]');
+    const status = box.querySelector<HTMLElement>('[data-same-year-status]');
+    if (!table || !input || !status) return;
+    const year = box.dataset.year;
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const original = rows.map((r) => r.cells[0].textContent);
+    input.addEventListener('change', () => {
+      let n = 0;
+      rows.forEach((r, i) => {
+        const keep = !input.checked || r.dataset.year === year;
+        r.hidden = !keep;
+        r.cells[0].textContent = input.checked ? (keep ? String(++n) : '') : original[i];
+      });
+      status.textContent = input.checked ? box.dataset.on || '' : '';
+    });
+  });
+</script>

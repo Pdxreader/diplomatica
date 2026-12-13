@@ -12,6 +12,7 @@ import { currencyOfPlace } from '../../lib/finance.js';
 import Base from '../../layouts/Base.astro';
 import FieldSections from '../../components/FieldSections.astro';
 import References from '../../components/References.astro';
+import { qualityStrings, hasNameNote } from '../../i18n/quality.js';
 import { FACTBOOK, showPeriod, METHOD_NOTE, shortSource, fieldGroups } from '../../lib/country-page.js';
 import {
   getEntities, getEntity, publicFields, getField, getMedia, getSources, getLicenses, currentValues, rankOf, getAliasMap,
@@ -67,6 +68,9 @@ const primaryImage = media.photo ?? media.locator_map ?? media.card;
 const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
 const hasSecurity = [...values.keys()].some(isSecurityKey);
 const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
+const Q = qualityStrings('en');
+// Values carried over from the Factbook's final edition, labeled as such on the page.
+const legacyCount = shown.filter((o) => o.source_id === FACTBOOK).length;
 
 // Numbered references, in the order facts appear on the page.
 const { refs, of: refOf } = references(shown);
@@ -257,6 +261,7 @@ const PB = searchStrings('en').page;
       </p>
     </div>
   </header>
+  {hasNameNote(e) && <p class="small muted name-note" set:html={Q.nameNote('/methodology/#names')} />}
 
   <div class="summary-row">
     {summary && <p class="lede summary">{summary}</p>}
@@ -284,8 +289,8 @@ const PB = searchStrings('en').page;
             <dd>
               <a class="fact-val" href={`#${k.key}`}>{k.text}</a>
               <span class="yr">
-                {[!k.noPeriod && k.obs?.period && showPeriod(k.obs.period), k.obs && k.obs.source_id !== FACTBOOK && k.key !== 'government.capital' && shortSource(k.obs)].filter(Boolean).join(' · ')}
-                {k.rank && <>{k.obs?.period ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
+                {[!k.noPeriod && k.obs?.period && showPeriod(k.obs.period), k.obs && k.key !== 'government.capital' && (k.obs.source_id === FACTBOOK ? Q.legacyLabel : shortSource(k.obs))].filter(Boolean).join(' · ')}
+                {k.rank && <>{(k.obs?.period && !k.noPeriod) || (k.obs && k.key !== 'government.capital') ? ' · ' : ''}<a href={`/rank/${k.key}/`}>#{k.rank.rank} of {k.rank.of}</a></>}
                 {k.label === 'Currency' && cur && <> · <a href={`/currencies/${cur.slug}/`}>Exchange rate</a></>}
               </span>
             </dd>
@@ -294,6 +299,7 @@ const PB = searchStrings('en').page;
       </dl>
     </section>
   )}
+  {legacyCount > 0 && <p class="small muted legacy-note" set:html={Q.legacyNote(legacyCount, '/methodology/#current')} />}
 
   <PageBar name={e.name} flag={media.flag?.path} flagEmoji={flagEmoji(e.iso2)}
     facts={facts.filter((k) => ['Population', 'Capital'].includes(k.label) && k.text).map((k) => ({ label: k.label, text: k.text }))}

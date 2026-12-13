@@ -130,7 +130,7 @@ the figures you compare describe different years.`,
     ],
     limitsH: 'Limits, licenses and credit',
     limits: [
-      'The API and MCP server are free. Please cache what you can; heavy automated use may be rate limited. For bulk files or higher volumes, <a href="/contact/">contact us</a>.',
+      'The API and MCP server are free, with no key and no per-user rate limit. The API is static files on Cloudflare, cached for up to an hour. The MCP server shares Cloudflare’s free-plan quota of 100,000 requests a day for the whole site (reset at midnight UTC), so it can return errors on a very busy day while the API keeps working. There is no uptime guarantee. Please cache what you can and use the <a href="/data/#downloads">bulk downloads</a>; details are in <a href="/data/#limits">limits and uptime</a>.',
       'Figures under CC BY 4.0, such as World Bank data, need credit to the original publisher: keep the source in the answer. Public-domain and CC0 figures can be reused freely. See <a href="/sources/">sources and licenses</a>.',
       'Cryptocurrency prices are shown on web pages only and are not part of the API.',
     ],

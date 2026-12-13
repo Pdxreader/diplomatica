@@ -19,7 +19,7 @@ export const METHOD_NOTE = { estimate: 'estimate', forecast: 'forecast', derived
 export const metaFor = (obs) => [obs.period && showPeriod(obs.period), METHOD_NOTE[obs.method]].filter(Boolean).join(', ');
 export const shortSource = (obs) => {
   const s = getSources().get(obs.source_id);
-  return obs.source_id === FACTBOOK ? 'CIA World Factbook' : s?.short_name ?? s?.publisher ?? obs.source_id;
+  return obs.source_id === FACTBOOK ? 'CIA World Factbook, final edition' : s?.short_name ?? s?.publisher ?? obs.source_id;
 };
 
 // Fields grouped by category in catalog order, for the categories `keep` accepts. Values
