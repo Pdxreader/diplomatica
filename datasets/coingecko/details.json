@@ -1,4 +1,40 @@
 {
+  "aave": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://aave.com/",
+    "whitepaper": "https://github.com/aave/aave-protocol/blob/master/docs/Aave_Protocol_Whitepaper_v1_0.pdf",
+    "github": "https://github.com/aave/aave-protocol",
+    "explorer": "https://etherscan.io/token/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+    "categories": [
+      "Decentralized Finance (DeFi)",
+      "Yield Farming",
+      "BNB Chain Ecosystem",
+      "Lending/Borrowing Protocols",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem",
+      "Near Protocol Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "solana",
+      "base",
+      "hydration",
+      "harmony-shard-0",
+      "huobi-token",
+      "fantom",
+      "near-protocol",
+      "energi",
+      "sora",
+      "polygon-pos",
+      "binance-smart-chain",
+      "arbitrum-one",
+      "optimistic-ethereum",
+      "avalanche"
+    ],
+    "retrieved_at": "2026-12-13"
+  },
   "avalanche-2": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -77,6 +113,27 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-12"
+  },
+  "bitget-token": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://partner.bitget.com/bg/2LAE9K",
+    "whitepaper": "https://www.bitget.com/cdnstatic/files/BGB-whitepaper-en.pdf",
+    "github": "https://github.com/BitgetLimited",
+    "explorer": "https://etherscan.io/token/0x54d2252757e1672eead234d27b1270728ff90581",
+    "categories": [
+      "Exchange-based Tokens",
+      "Centralized Exchange (CEX) Token",
+      "Ethereum Ecosystem",
+      "DragonFly Capital Portfolio",
+      "Morph L2 Ecosystem",
+      "Made in China"
+    ],
+    "platforms": [
+      "ethereum",
+      "morph-l2"
+    ],
+    "retrieved_at": "2026-12-13"
   },
   "cardano": {
     "genesis_date": null,
@@ -402,6 +459,29 @@
     "platforms": [],
     "retrieved_at": "2026-12-12"
   },
+  "mantle": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://group.mantle.xyz/",
+    "whitepaper": "https://docs.mantle.xyz/network/introduction/overview",
+    "github": "https://github.com/mantlenetworkio",
+    "explorer": "https://etherscan.io/token/0x3c3a81e81dc49a522a592e7622a7e711c06bf354",
+    "categories": [
+      "Smart Contract Platform",
+      "Ethereum Ecosystem",
+      "Layer 2 (L2)",
+      "Mantle Ecosystem",
+      "DWF Labs Portfolio",
+      "DragonFly Capital Portfolio",
+      "GMCI Layer 2 Index",
+      "GMCI 30 Index"
+    ],
+    "platforms": [
+      "ethereum",
+      "mantle"
+    ],
+    "retrieved_at": "2026-12-13"
+  },
   "monero": {
     "genesis_date": "2014-04-18",
     "hashing_algorithm": "RandomX",
@@ -599,6 +679,43 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-10"
+  },
+  "uniswap": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://uniswap.org/",
+    "whitepaper": "https://blog.uniswap.org/uni",
+    "github": "https://github.com/Uniswap/uniswap-v3-core",
+    "explorer": "https://etherscan.io/token/0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Yield Farming",
+      "Automated Market Maker (AMM)",
+      "BNB Chain Ecosystem",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "unichain",
+      "near-protocol",
+      "polygon-pos",
+      "arbitrum-one",
+      "optimistic-ethereum",
+      "avalanche",
+      "xdai",
+      "base",
+      "binance-smart-chain",
+      "celo",
+      "world-chain",
+      "soneium",
+      "x-layer",
+      "zora-network",
+      "robinhood"
+    ],
+    "retrieved_at": "2026-12-13"
   },
   "usd-coin": {
     "genesis_date": null,

@@ -24,7 +24,7 @@
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 25
+      "market_cap_rank": 24
     },
     {
       "id": "ripple-usd",
@@ -111,15 +111,15 @@
       "market_cap_rank": 55
     },
     {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
-      "market_cap_rank": 56
-    },
-    {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
+      "market_cap_rank": 56
+    },
+    {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
       "market_cap_rank": 57
     },
     {
@@ -129,15 +129,15 @@
       "market_cap_rank": 58
     },
     {
-      "id": "venice-token",
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "market_cap_rank": 59
-    },
-    {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
       "market_cap_rank": 60
     },
     {
@@ -186,30 +186,30 @@
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 77
+      "market_cap_rank": 76
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 78
+      "market_cap_rank": 77
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 81
-    },
-    {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
       "market_cap_rank": 82
     },
     {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
       "market_cap_rank": 84
     },
     {
@@ -228,24 +228,24 @@
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 88
+      "market_cap_rank": 89
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 91
-    },
-    {
-      "id": "nexo",
-      "symbol": "NEXO",
-      "name": "NEXO",
       "market_cap_rank": 90
     },
     {
       "id": "lighter",
       "symbol": "LIT",
       "name": "Lighter",
+      "market_cap_rank": 91
+    },
+    {
+      "id": "nexo",
+      "symbol": "NEXO",
+      "name": "NEXO",
       "market_cap_rank": 92
     },
     {
@@ -264,7 +264,7 @@
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 96
+      "market_cap_rank": 95
     },
     {
       "id": "eutbl",
@@ -273,15 +273,15 @@
       "market_cap_rank": 97
     },
     {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 98
-    },
-    {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
+      "market_cap_rank": 98
+    },
+    {
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 99
     },
     {
