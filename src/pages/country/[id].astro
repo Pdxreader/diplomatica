@@ -223,6 +223,9 @@ const jsonld = {
     },
   ],
 };
+import { hasCard, countrySnippet } from '../../lib/widgets.js';
+import { widgetStrings } from '../../i18n/widgets.js';
+const WS = widgetStrings('en');
 ---
 <Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
@@ -475,6 +478,14 @@ const jsonld = {
           </div>
         </div>
         <p class="muted small">Every fact has its own link (click its label) and a ready-made citation, source, license and period in the JSON. Public-domain and CC0 facts may be reused freely; see each source's license above. <a href="/how-to-cite-country-data/">How to cite a figure in APA, MLA or Chicago style</a>.</p>
+        {hasCard('en', e.id) && (
+          <details class="embed-box">
+            <summary>{WS.embedCountry}</summary>
+            <p class="small">{WS.embedP}</p>
+            <textarea readonly rows="4">{countrySnippet('en', e)}</textarea>
+            <p class="small"><a href="/widgets/">{WS.embedMore}</a></p>
+          </details>
+        )}
       </section>
     </article>
   </div>
