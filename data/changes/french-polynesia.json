@@ -1,0 +1,797 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "334,000 (2023 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "119 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "333,905 (2023)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "119 (2023)"
+     }
+    ]
+   },
+   "value_num": 119,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.exchange_rates",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Comptoirs Francais du Pacifique francs (XPF) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2024",
+      "text": "110.306 (2024 est.)"
+     },
+     {
+      "label": "Exchange rates 2023",
+      "text": "110.347 (2023 est.)"
+     },
+     {
+      "label": "Exchange rates 2022",
+      "text": "113.474 (2022 est.)"
+     },
+     {
+      "label": "Exchange rates 2021",
+      "text": "100.88 (2021 est.)"
+     },
+     {
+      "label": "Exchange rates 2020",
+      "text": "104.711 (2020 est.)"
+     }
+    ]
+   },
+   "value_num": 110.306,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Comptoirs Francais du Pacifique francs (XPF) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2025",
+      "text": "105.864 (2025)"
+     }
+    ]
+   },
+   "value_num": 105.864,
+   "unit": "local currency units per US dollar",
+   "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "source",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "figures may not total 100% due to non-allocated consumption not captured in sector-reported data",
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "2.2% (2020 est.)"
+     },
+     {
+      "label": "industry",
+      "text": "10.6% (2020 est.)"
+     },
+     {
+      "label": "services",
+      "text": "75.9% (2020 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2020",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "2.2% (2020)"
+     },
+     {
+      "label": "industry",
+      "text": "10.6% (2020)"
+     },
+     {
+      "label": "services",
+      "text": "75.9% (2020)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "66% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "solar",
+      "text": "7% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "27% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2024-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "other fossil fuels",
+      "text": "60.1% of total generation (2024)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "24.3% of total generation (2024)"
+     },
+     {
+      "label": "solar",
+      "text": "15.6% of total generation (2024)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "environment.co2_emissions",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 973900,
+   "value_num": 973900,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "1.01 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "1.01 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 1010000,
+   "unit": "metric tonnes"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "french-polynesia",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "62.3% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.65% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "61.8% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.3% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 61.8,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "communications.internet_users",
+  "kind": "source",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "73% (2017 est.)"
+     }
+    ]
+   },
+   "value_num": 73,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2017",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 72.7,
+   "value_num": 72.7,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.exports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$162 million (2021 est.)",
+    "note": "balance of payments - exports of goods and services in current dollars"
+   },
+   "value_num": 162000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1158591620,
+   "value_num": 1158591620,
+   "unit": "USD",
+   "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "3% (2023 est.)",
+    "note": "annual GDP % growth based on constant local currency"
+   },
+   "value_num": 3,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1.1,
+   "value_num": 1.1,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.gdp_nominal",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$6.563 billion (2024 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 6563000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 6323716355,
+   "value_num": 6323716355,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.imports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$1.66 billion (2021 est.)",
+    "note": "balance of payments - imports of goods and services in current dollars"
+   },
+   "value_num": 1660000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 2918236639,
+   "value_num": 2918236639,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "119,100 (2024 est.)",
+    "note": "number of people ages 15 or older who are employed or seeking work"
+   },
+   "value_num": 119100,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 120628,
+   "value_num": 120628,
+   "unit": "people",
+   "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "11.8% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 11.8,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 11.7,
+   "value_num": 11.7,
+   "unit": "percent",
+   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "1.01 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "1.01 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 1010000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 973900,
+   "value_num": 973900,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "78.9 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "76.6 years"
+     },
+     {
+      "label": "female",
+      "text": "81.3 years"
+     }
+    ]
+   },
+   "value_num": 78.9,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 84.2,
+   "value_num": 84.2,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "35.8 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "35 years"
+     },
+     {
+      "label": "female",
+      "text": "35.6 years"
+     }
+    ]
+   },
+   "value_num": 35.8,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 36.1,
+   "value_num": 36.1,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "305,507 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "156,084"
+     },
+     {
+      "label": "female",
+      "text": "149,423"
+     }
+    ]
+   },
+   "value_num": 305507,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 282465,
+   "value_num": 282465,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "french-polynesia",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.63% (2025 est.)"
+   },
+   "value_num": 0.63,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.23,
+   "value_num": 0.23,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

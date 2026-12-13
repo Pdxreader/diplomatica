@@ -44,6 +44,7 @@ const jobs = [
   ['countries-by-continent', card({ kicker: 'Reference', title: 'Countries by Continent', sub: 'How many countries are on each continent, with capitals and populations.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['gdp-explained', card({ kicker: 'Explainer', title: 'GDP Explained', sub: 'Nominal, PPP and per capita: what each measures and which one to cite.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
 ];
 const only = new Set(process.argv.slice(2));
 const browser = await chromium.launch();

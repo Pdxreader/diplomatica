@@ -1,0 +1,483 @@
+[
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "derived.population_density",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 655.9,
+   "value_num": 655.9,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 642.4,
+   "value_num": 642.4,
+   "unit": "people per sq km"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.28% (2023 est.)",
+    "note": "annual GDP % growth based on constant local currency"
+   },
+   "value_num": 1.28,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-27",
+   "retrieved_at": "2026-12-03",
+   "source_id": "tw-dgbas",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": 8.94,
+   "value_num": 8.94,
+   "unit": "percent",
+   "release": "GDP: Preliminary Estimate for 2026Q3, and Outlook for 2026-27, released 27 November 2026",
+   "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10854/236907/enewstotal11511.pdf"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "economy.gdp_nominal",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$611.391 billion (2023 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 611391000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-27",
+   "retrieved_at": "2026-12-03",
+   "source_id": "tw-dgbas",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": 924172000000,
+   "value_num": 924172000000,
+   "unit": "USD",
+   "release": "GDP: Preliminary Estimate for 2026Q3, and Outlook for 2026-27, released 27 November 2026",
+   "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10854/236907/enewstotal11511.pdf"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "economy.inflation_cpi",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.2% (2024 est.)",
+    "note": "annual % change based on consumer prices"
+   },
+   "value_num": 2.2,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-01-07",
+   "retrieved_at": "2026-12-03",
+   "source_id": "tw-dgbas",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": 1.66,
+   "value_num": 1.66,
+   "unit": "percent",
+   "release": "Consumer price index, December 2025 and full year, released 7 January 2026 (as reported by Focus Taiwan/CNA)",
+   "url": "https://focustaiwan.tw/business/202601070027"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "3.4% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 3.4,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-01-22",
+   "retrieved_at": "2026-12-03",
+   "source_id": "tw-dgbas",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": 3.35,
+   "value_num": 3.35,
+   "unit": "percent",
+   "release": "Manpower survey, December 2025 and full year, released 22 January 2026 (as reported by Focus Taiwan/CNA)",
+   "url": "https://focustaiwan.tw/business/202601220018"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.birth_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "7.22 births/1,000 population (2025 est.)"
+   },
+   "value_num": 7.22,
+   "unit": "births per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 5.4,
+   "value_num": 5.4,
+   "unit": "births per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.death_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "8.18 deaths/1,000 population (2025 est.)"
+   },
+   "value_num": 8.18,
+   "unit": "deaths per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 8.9,
+   "value_num": 8.9,
+   "unit": "deaths per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.fertility_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.12 children born/woman (2025 est.)"
+   },
+   "value_num": 1.12,
+   "unit": "children per woman"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 0.86,
+   "value_num": 0.86,
+   "unit": "children per woman",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.infant_mortality",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.8 deaths/1,000 live births (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "4.2 deaths/1,000 live births"
+     },
+     {
+      "label": "female",
+      "text": "3.5 deaths/1,000 live births"
+     }
+    ]
+   },
+   "value_num": 3.8,
+   "unit": "deaths per 1,000 live births"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 3,
+   "value_num": 3,
+   "unit": "deaths per 1,000 live births",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.life_expectancy",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "81.6 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "78.6 years"
+     },
+     {
+      "label": "female",
+      "text": "84.7 years"
+     }
+    ]
+   },
+   "value_num": 81.6,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 80.9,
+   "value_num": 80.9,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "45.1 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "43.6 years"
+     },
+     {
+      "label": "female",
+      "text": "45.5 years"
+     }
+    ]
+   },
+   "value_num": 45.1,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 44.8,
+   "value_num": 44.8,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "23,600,776 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "11,596,835"
+     },
+     {
+      "label": "female",
+      "text": "12,003,941"
+     }
+    ]
+   },
+   "value_num": 23600776,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 23112793,
+   "value_num": 23112793,
+   "unit": "people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "taiwan",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.02% (2025 est.)"
+   },
+   "value_num": 0.02,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": -0.44,
+   "value_num": -0.44,
+   "unit": "percent",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ }
+]

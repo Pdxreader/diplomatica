@@ -22,6 +22,7 @@ import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../.
 import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
 import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
 import { nameCase } from '../../lib/display.js';
+import { changesOf, changeValues, changesSince, licenseShort } from '../../lib/changes.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
@@ -92,6 +93,13 @@ const fresh = shown
   .filter((o) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived')
   .map((o) => ({ obs: o, f: getField(o.field_key) }));
 const freshTable = fresh.filter(({ obs }) => obs.value_num != null);
+
+// What changed recently: values on this page that a newer or revised figure replaced
+// (data/changes, built from the data history by scripts/build-changes.mjs).
+const CHANGES_SHOWN = 12;
+const changeLog = changesOf(e.id, { security: false });
+const recentChanges = changeLog.slice(0, CHANGES_SHOWN).map((c) => ({ c, f: getField(c.field_key), v: changeValues(c), onPage: values.has(c.field_key) }));
+const sideMeta = (r, withLicense) => [r.period && showPeriod(r.period), shortSource(r), withLicense && licenseShort(r.license_id)].filter(Boolean).join(', ');
 
 // Leaders: a curated field, else the Factbook's executive branch.
 const leaderObs = values.get('government.leaders') ?? values.get('government.executive_branch');
@@ -249,7 +257,7 @@ const jsonld = {
     <div class="page-meta">
       {updated && <div>Last updated <time datetime={updated}>{showDate(updated)}</time></div>}
       {capZone && <div data-localtime={capZone} hidden></div>}
-      <div>{shown.length} facts · <a href="#references">{refs.length} sources</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
+      <div>{shown.length} facts · <a href="#references">{refs.length} references from {usedSources.length} {usedSources.length === 1 ? 'dataset' : 'datasets'}</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
       <div class="row">
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>
         <a class="btn btn-sm" href={`/country/${e.id}.md`}>Markdown</a>
@@ -384,6 +392,32 @@ const jsonld = {
     </section>
   )}
 
+  {recentChanges.length > 0 && (
+    <section class="changes" aria-labelledby="changes">
+      <div class="section-head">
+        <h2 id="changes">What changed recently?</h2>
+        <p class="src">Figures on this page that a newer or revised figure replaced since {showPeriod(changesSince())}. Each side shows its own period and source. <a href="/freshness/">How current is the data?</a></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Recent changes to figures for {the}, with the previous and new value, period and source</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Indicator</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+          <tbody>
+            {recentChanges.map(({ c, f, v, onPage }) => (
+              <tr>
+                <td><time datetime={c.date}>{showPeriod(c.date)}</time></td>
+                <th scope="row">{onPage ? <a href={`#${f.key}`}>{f.label}</a> : f.label}</th>
+                <td>{v.prev} <span class="muted small">({sideMeta(c.prev)})</span></td>
+                <td>{v.next} <span class="muted small">({sideMeta(c.next, true)})</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {changeLog.length > CHANGES_SHOWN && <p class="muted small">Showing the {CHANGES_SHOWN} most recent of {changeLog.length} changes. The full log is under <code>changes</code> in <a href={`/v1/entities/${e.id}.json`}>this page's JSON</a>.</p>}
+    </section>
+  )}
+
   {rankRows.length > 0 && (
     <section class="ranks" aria-labelledby="rankings">
       <div class="section-head">
@@ -416,6 +450,7 @@ const jsonld = {
       <ol>
         {answerGroups.length > 0 && <li><a href="#questions">Questions</a></li>}
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
+        {recentChanges.length > 0 && <li><a href="#changes">Recent changes</a></li>}
         {rankRows.length > 0 && <li><a href="#rankings">Rankings</a></li>}
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
         <li><a href="#related">Related</a></li>

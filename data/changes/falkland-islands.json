@@ -1,0 +1,243 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "falkland-islands",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "73.9% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "wind",
+      "text": "26.1% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2023-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "other fossil fuels",
+      "text": "99.3% of total generation (2023)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "falkland-islands",
+  "field_key": "people.birth_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2012",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "10.9 births/1,000 population (2012 est.)"
+   },
+   "value_num": 10.9,
+   "unit": "births per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 10.4,
+   "value_num": 10.4,
+   "unit": "births per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "falkland-islands",
+  "field_key": "people.death_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2012",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "4.9 deaths/1,000 population (2012 est.)"
+   },
+   "value_num": 4.9,
+   "unit": "deaths per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 8,
+   "value_num": 8,
+   "unit": "deaths per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "falkland-islands",
+  "field_key": "people.life_expectancy",
+  "kind": "new_period",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "(2017 est.) 77.9"
+     },
+     {
+      "label": "male",
+      "text": "75.6"
+     },
+     {
+      "label": "female",
+      "text": "79.6"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 79.6,
+   "value_num": 79.6,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "falkland-islands",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "data include all persons usually resident in the islands at the time of the 2021 census",
+    "items": [
+     {
+      "label": "total",
+      "text": "3,142 (2021)"
+     },
+     {
+      "label": "male",
+      "text": "1,645"
+     },
+     {
+      "label": "female",
+      "text": "1,497"
+     }
+    ]
+   },
+   "value_num": 3142,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 3469,
+   "value_num": 3469,
+   "unit": "people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "falkland-islands",
+  "field_key": "people.population_growth",
+  "kind": "new_period",
+  "prev": {
+   "period": "2014",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.01% (2014 est.)"
+   },
+   "value_num": 0.01,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": -0.11,
+   "value_num": -0.11,
+   "unit": "percent",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ }
+]
