@@ -50,7 +50,7 @@ export default {
 
     breadcrumb: '국가',
     lastUpdated: '최종 업데이트',
-    factsCount: (n) => `데이터 ${n}건`, sourcesCount: (n) => `출처 ${n}곳`, freshCount: (n) => `2026년 발표 ${n}건`,
+    factsCount: (n) => `데이터 ${n}건`, refsCount: (n, d) => `데이터셋 ${d}개에서 출처 ${n}건`, freshCount: (n) => `2026년 발표 ${n}건`,
     cite: '인용', keyFigures: '주요 수치',
     whereIs: (n) => `${n}의 위치`,
     mapAlt: (n) => `${n} 위치 지도`, flagAlt: (n) => `${n} 국기`,

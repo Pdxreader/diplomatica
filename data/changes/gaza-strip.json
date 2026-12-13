@@ -1,0 +1,50 @@
+[
+ {
+  "date": "2026-12-03",
+  "entity_id": "gaza-strip",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "2,184,652 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "1,108,222"
+     },
+     {
+      "label": "female",
+      "text": "1,076,430"
+     }
+    ]
+   },
+   "value_num": 2184652,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025-12",
+   "as_of": "2025-12-31",
+   "retrieved_at": "2026-12-03",
+   "source_id": "ps-pcbs",
+   "license_id": "pcbs-terms",
+   "method": "estimate",
+   "value": {
+    "text": "about 2.13 million (end of 2025)"
+   },
+   "value_num": 2130000,
+   "unit": "people",
+   "release": "A brief on the status of the Palestinian people at the end of 2025, released 31 December 2025",
+   "url": "https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PalPeopleEnd2025E.pdf"
+  },
+  "commit": "7624d2f"
+ }
+]

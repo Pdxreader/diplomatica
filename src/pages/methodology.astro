@@ -40,6 +40,7 @@ const sources = [...getSources().values()].sort((a, b) => b.priority - a.priorit
 
     <h2 id="updates">How data is updated</h2>
     <p>An automated job checks the World Bank, the UN and Wikidata each month and proposes the changes as a reviewable update. A person reviews it before it goes live. Some national figures, such as U.S. federal statistics and Taiwan's and Palestine's official figures, are entered by hand from the publisher's release, with a link to that release. The Factbook's final edition is frozen and does not change.</p>
+    <p>Every time a value shown on a country page is replaced by a newer or revised figure, the change is logged with both values, their periods and their sources. Each country page lists its recent changes under "What changed recently?", and <a href="/freshness/">Data freshness and coverage</a> shows when each source was last checked and the latest changes across the site.</p>
 
     <h2 id="leaders">Heads of state and government</h2>
     <p>Leader names come from the Factbook's final edition, updated from Wikidata. Because anyone can edit Wikidata, a new name only appears if the Factbook already names the same person in the same role, or if we have checked the change against a news or official report and recorded that link. Unconfirmed changes wait for review, and the page keeps the last confirmed name.</p>

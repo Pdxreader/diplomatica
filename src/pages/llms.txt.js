@@ -41,6 +41,8 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 - One field for every entity: ${SITE}/v1/fields/{key}.json
 - Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
+- Freshness of every source (coverage, newest period, last check): ${SITE}/v1/freshness.json
+- Latest changes to values on country pages (previous and current value, each with period, source and license): ${SITE}/v1/changes.json; one country's full change log is under "changes" in ${SITE}/v1/entities/{id}.json
 
 ## World Finance (currencies and crypto)
 - Currencies, the places that use them and central bank rates (ECB, National Bank of Poland): ${SITE}/currencies/ (JSON: ${SITE}/v1/currencies.json; one currency with a year of history: ${SITE}/v1/currencies/{code}.json, e.g. ${SITE}/v1/currencies/jpy.json)
@@ -72,6 +74,7 @@ ${rankable}
 - Data and API documentation: ${SITE}/data/
 - Compare two countries: ${SITE}/compare/{a}-vs-{b}/
 - Sources: ${SITE}/sources/
+- Data freshness and coverage (how recent the facts are, when each source was last checked, latest changes): ${SITE}/freshness/ (also in every translated language, e.g. ${SITE}/es/freshness/)
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Terms of use, including how to reuse and cite our data: ${SITE}/terms/
 - Corrections: ${SITE}/corrections/
