@@ -1,0 +1,179 @@
+---
+// The widgets page (/widgets/ and /{lang}/widgets/): pick a country card or a ranking
+// chart, see a live preview and copy the code. The code shown before any script runs is
+// the default choice, so the page is complete without JavaScript.
+import Base from '../../layouts/Base.astro';
+import { SITE, getEntities } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+import { langPath, localeOf, LOCALES, ENGLISH } from '../../i18n/locales.js';
+import { widgetStrings, WIDGET_LANGS } from '../../i18n/widgets.js';
+import { cardCountries, rankEmbedKeys, rankLabel, countrySnippet, rankSnippet, CARD_HEIGHT, RANK_HEIGHT } from '../../lib/widgets.js';
+
+const WIDGETS_MODIFIED = '2026-12-13';
+const { lang = 'en' } = Astro.props;
+const W = widgetStrings(lang);
+const L = (p) => langPath(lang, p);
+const url = `${SITE}${L('/widgets/')}`;
+const description = fitDescription([W.desc]);
+const image = { path: '/media/cards/widgets.jpg', width: 1200, height: 630, alt: W.imageAlt };
+const countries = cardCountries(lang);
+const coll = new Intl.Collator(localeOf(lang).intl);
+const sortKeys = (l) => rankEmbedKeys(l).map((k) => [k, rankLabel(l, k)]).sort((a, b) => coll.compare(a[1], b[1]));
+const defCountry = countries.find((c) => c.id === 'japan') ?? countries[0];
+const defKey = 'people.population';
+const langs = [ENGLISH, ...LOCALES].filter((l) => WIDGET_LANGS.includes(l.code));
+// What the browser needs to rebuild the code for any language: ranking labels and the
+// snippet wording, with {n} where the name goes.
+const client = {
+  site: SITE, cardH: CARD_HEIGHT, rankH: RANK_HEIGHT,
+  ranks: Object.fromEntries(WIDGET_LANGS.map((l) => [l, Object.fromEntries(sortKeys(l))])),
+  snip: Object.fromEntries(WIDGET_LANGS.map((l) => { const X = widgetStrings(l); return [l, { ct: X.snipCountryTitle('{n}'), cc: X.snipCountryCredit('{n}'), rt: X.snipRankTitle('{n}'), rc: X.snipRankCredit('{n}'), src: X.snipSource }]; })),
+  copied: W.copied, copy: W.copy,
+};
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: W.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: WIDGETS_MODIFIED, primaryImageOfPage: ownImageObject(image) },
+  breadcrumbs([['Diplomatica', L('/')], [W.crumb, L('/widgets/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: WIDGETS_MODIFIED, mainEntity: W.qa.map(([q, a], i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a, url: `${url}#q${i + 1}` } })) },
+];
+const defEntity = getEntities().find((e) => e.id === defCountry.id);
+const themeOpts = ['light', 'dark', 'auto'];
+---
+<Base title={W.title} description={description} jsonld={jsonld} image={image}>
+  <div class="widgets">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {W.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(W.h1) : W.h1}</h1>
+    <p class="lede">{W.lede}</p>
+
+    <section class="wbuild" aria-labelledby="h-card" data-kind="country">
+      <h2 id="h-card">{W.countryH}</h2>
+      <p>{W.countryP(countries.length)}</p>
+      <div class="wgrid">
+        <div class="wcontrols">
+          <label>{W.pickCountry}
+            <select data-pick="c">{countries.map((c) => <option value={c.id} selected={c.id === defCountry.id}>{c.name}</option>)}</select>
+          </label>
+          <label>{W.pickLang}
+            <select data-pick="lang">{langs.map((l) => <option value={l.code} selected={l.code === lang}>{l.name}</option>)}</select>
+          </label>
+          <label>{W.pickTheme}
+            <select data-pick="theme">{themeOpts.map((t) => <option value={t}>{W.themes[t]}</option>)}</select>
+          </label>
+          <label class="wcode">{W.code}
+            <textarea readonly rows="6" data-code>{countrySnippet(lang, defEntity)}</textarea>
+          </label>
+          <button type="button" class="btn" data-copy>{W.copy}</button>
+        </div>
+        <figure class="wpreview">
+          <figcaption>{W.preview}</figcaption>
+          <iframe data-preview src={`/embed/country/?c=${defCountry.id}${lang === 'en' ? '' : `&lang=${lang}`}`} title={W.snipCountryTitle(defCountry.name)} width="100%" height={CARD_HEIGHT} style="border:0;max-width:520px" loading="lazy"></iframe>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wbuild" aria-labelledby="h-rank" data-kind="rank">
+      <h2 id="h-rank">{W.rankH}</h2>
+      <p>{W.rankP}</p>
+      <div class="wgrid wide">
+        <div class="wcontrols">
+          <label>{W.pickRank}
+            <select data-pick="key">{sortKeys(lang).map(([k, l]) => <option value={k} selected={k === defKey}>{l}</option>)}</select>
+          </label>
+          <label>{W.pickLang}
+            <select data-pick="lang">{langs.map((l) => <option value={l.code} selected={l.code === lang}>{l.name}</option>)}</select>
+          </label>
+          <label>{W.pickTheme}
+            <select data-pick="theme">{themeOpts.map((t) => <option value={t}>{W.themes[t]}</option>)}</select>
+          </label>
+          <label class="wcode">{W.code}
+            <textarea readonly rows="6" data-code>{rankSnippet(lang, defKey)}</textarea>
+          </label>
+          <button type="button" class="btn" data-copy>{W.copy}</button>
+        </div>
+        <figure class="wpreview">
+          <figcaption>{W.preview}</figcaption>
+          <iframe data-preview src={`/embed/${lang === 'en' ? '' : `${lang}/`}rank/${defKey}/`} title={W.snipRankTitle(rankLabel(lang, defKey))} width="100%" height={RANK_HEIGHT} style="border:0" loading="lazy"></iframe>
+        </figure>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-how">
+      <h2 id="h-how">{W.howH}</h2>
+      <ol>{W.how.map((s) => <li>{s}</li>)}</ol>
+    </section>
+
+    <section class="answers prose" aria-labelledby="h-quick">
+      <h2 id="h-quick">{W.quickH}</h2>
+      {W.qa.map(([q, a], i) => <div class="qa" id={`q${i + 1}`}><h3>{q}</h3><p>{a}</p></div>)}
+    </section>
+
+    <section class="prose" aria-labelledby="h-terms">
+      <h2 id="h-terms">{W.termsH}</h2>
+      <p set:html={W.terms} />
+    </section>
+  </div>
+  <script type="application/json" id="widget-data" set:html={JSON.stringify(client).replace(/</g, '\\u003c')} />
+  <script is:inline>
+    (() => {
+      const D = JSON.parse(document.getElementById('widget-data').textContent);
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const lp = (l, p) => (l === 'en' ? p : `/${l}${p}`);
+      const names = {};
+      const namesFor = (l) => names[l] ?? (names[l] = fetch(`/embed/data/cards-${l}.json`).then((r) => r.json()).then((d) => Object.fromEntries(Object.entries(d.countries).map(([id, c]) => [id, c.name]))));
+      for (const box of document.querySelectorAll('.wbuild')) {
+        const kind = box.dataset.kind;
+        const pick = (k) => box.querySelector(`[data-pick="${k}"]`);
+        const code = box.querySelector('[data-code]');
+        const frame = box.querySelector('[data-preview]');
+        const update = async () => {
+          const l = pick('lang').value, theme = pick('theme').value, S = D.snip[l];
+          const th = theme === 'light' ? '' : `theme=${theme}`;
+          let path, title, credit, href, height, style;
+          if (kind === 'country') {
+            const id = pick('c').value;
+            const n = (await namesFor(l))[id] ?? pick('c').selectedOptions[0].textContent;
+            path = `/embed/country/?${[`c=${id}`, l !== 'en' && `lang=${l}`, th].filter(Boolean).join('&')}`;
+            title = S.ct.replace('{n}', n); credit = S.cc.replace('{n}', n); href = lp(l, `/country/${id}/`); height = D.cardH; style = 'border:0;max-width:520px';
+          } else {
+            // Keep the indicator list in the chosen language; fall back to English
+            // where a ranking has no translated chart.
+            const sel = pick('key'), cur = sel.value, ranks = D.ranks[l];
+            if (sel.dataset.lang !== l) {
+              sel.replaceChildren(...Object.entries(ranks).map(([k, t]) => new Option(t, k, false, k === cur)));
+              sel.dataset.lang = l;
+              if (!ranks[cur]) sel.value = 'people.population';
+            }
+            const k = sel.value, n = ranks[k];
+            path = `/embed/${l === 'en' ? '' : `${l}/`}rank/${k}/${th ? `?${th}` : ''}`;
+            title = S.rt.replace('{n}', n); credit = S.rc.replace('{n}', n); href = lp(l, `/rank/${k}/`); height = D.rankH; style = 'border:0';
+          }
+          code.value = `<iframe src="${D.site}${esc(path)}" title="${esc(title)}" width="100%" height="${height}" style="${style}" loading="lazy"></iframe>\n<p>${esc(S.src)}: <a href="${D.site}${href}">${esc(credit)}</a></p>`;
+          frame.src = path; frame.title = title;
+        };
+        box.querySelector('[data-pick="lang"]').closest('.wcontrols').addEventListener('change', update);
+        const btn = box.querySelector('[data-copy]');
+        btn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(code.value); } catch { code.select(); document.execCommand('copy'); }
+          btn.textContent = D.copied; setTimeout(() => { btn.textContent = D.copy; }, 1600);
+        });
+        code.addEventListener('focus', () => code.select());
+      }
+    })();
+  </script>
+</Base>
+<style is:global>
+  .widgets .wbuild { margin: 28px 0 8px; }
+  .widgets .wgrid { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .widgets .wgrid.wide { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); }
+  .widgets .wcontrols { display: grid; gap: 12px; }
+  .widgets .wcontrols label { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; color: var(--ink-2); }
+  .widgets .wcontrols select { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .widgets .wcontrols textarea { width: 100%; box-sizing: border-box; font: .78rem var(--mono); font-weight: 400; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; }
+  .widgets .btn { justify-self: start; font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); cursor: pointer; }
+  .widgets .wpreview { margin: 0; padding: 14px; background: var(--surface-2); border-radius: var(--radius); }
+  .widgets .wpreview figcaption { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin-bottom: 8px; }
+  .widgets .wpreview iframe { display: block; background: transparent; }
+  .widgets .prose { max-width: 46em; }
+  .widgets .answers h3 { font-size: 1rem; }
+  @media (max-width: 760px) { .widgets .wgrid, .widgets .wgrid.wide { grid-template-columns: 1fr; } }
+</style>
