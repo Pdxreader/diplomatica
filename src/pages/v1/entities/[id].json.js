@@ -1,6 +1,7 @@
 import { getEntities, getEntity, currentValues, getField, fact, CATEGORIES, getSources, getLicenses, getMedia, SITE } from '../../../lib/data.js';
 import { translatedLangs } from '../../../i18n/strings/index.js';
 import { placeName, capitalName } from '../../../i18n/names.js';
+import { changesOf, changeForApi } from '../../../lib/changes.js';
 
 export function getStaticPaths() {
   return getEntities().map((e) => ({ params: { id: e.id } }));
@@ -26,6 +27,8 @@ export function GET({ params }) {
     facts,
     // Images, each with its creator, source and license (CC BY-SA photos keep that license).
     images: Object.values(getMedia(e.id)).map(({ entity_id, ...m }) => ({ ...m, url: `${SITE}${m.path}`, ...(m.path_small ? { url_small: `${SITE}${m.path_small}` } : {}) })),
+    // Values that a newer or revised figure replaced, newest first, with both sides cited.
+    changes: changesOf(e.id).map(changeForApi),
     sources: used.map(({ dir, ...s }) => ({ ...s, license: getLicenses().get(s.license_id) })),
   };
   return new Response(JSON.stringify(body));

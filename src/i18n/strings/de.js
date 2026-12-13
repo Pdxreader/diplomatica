@@ -43,7 +43,7 @@ export default {
 
     breadcrumb: 'Länder',
     lastUpdated: 'Zuletzt aktualisiert',
-    factsCount: (n) => `${n} Angaben`, sourcesCount: (n) => `${n} Quellen`, freshCount: (n) => `${n} aus Veröffentlichungen von 2026`,
+    factsCount: (n) => `${n} Angaben`, refsCount: (n, d) => `${n} Belege aus ${d} Datensätzen`, freshCount: (n) => `${n} aus Veröffentlichungen von 2026`,
     cite: 'Zitieren', keyFigures: 'Eckdaten',
     whereIs: (n) => `${n}: Lage`,
     mapAlt: (n) => `Lagekarte: ${n}`, flagAlt: (n) => `Flagge: ${n}`,

@@ -190,3 +190,13 @@ four times a day and commits straight to main.
 
 `data/currencies.json` (which places use which currency) is built by `npm run build:currencies` from the Factbook.
 `data/coins.json` holds the coin list and our CC BY 4.0 explainers; edit it by hand.
+
+## Change log
+
+`data/changes/{entity}.json` records every value a country page showed that a newer or
+revised figure replaced (both sides keep their period, source and license). It is built
+from the git history of this folder by `node scripts/build-changes.mjs`, which the
+"Change log" workflow runs after datasets change on main (and the travel advisory
+workflow runs before it commits). Country pages show it under "What changed recently?",
+and `/freshness/` and `/v1/changes.json` show the latest changes site-wide. You do not
+need to run it by hand; if you do, it only adds entries it has not recorded yet.

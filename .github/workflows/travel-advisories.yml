@@ -29,6 +29,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run refresh:travel
+      # Record changed advisory levels in data/changes/ (country pages, /freshness/).
+      - run: node scripts/build-changes.mjs --worktree
       - run: npm test
       - name: Commit
         env:
@@ -38,7 +40,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datasets/us-state-travel datasets/uk-fcdo-travel
           if git diff --cached --quiet; then echo "No advisory changes."; exit 0; fi
-          changed=$(git diff --cached --name-only | sed -E 's#.*/([^/]+)\.json#\1#' | sort -u | tr '\n' ' ')
+          git add data/changes
+          changed=$(git diff --cached --name-only -- datasets | sed -E 's#.*/([^/]+)\.json#\1#' | sort -u | tr '\n' ' ')
           msg="Travel advisories changed ($(date -u +%Y-%m-%d)): ${changed}"
           if [ "${GITHUB_REF_NAME}" = "main" ] && [ "${REVIEW_FIRST}" = "true" ]; then
             branch="data-travel/$(date -u +%Y-%m-%d)"

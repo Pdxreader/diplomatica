@@ -41,7 +41,7 @@ export default {
 
     breadcrumb: '国家',
     lastUpdated: '最近更新',
-    factsCount: (n) => `${n} 项数据`, sourcesCount: (n) => `${n} 个来源`, freshCount: (n) => `${n} 项来自 2026 年发布`,
+    factsCount: (n) => `${n} 项数据`, refsCount: (n, d) => `${n} 条引用，来自 ${d} 个数据集`, freshCount: (n) => `${n} 项来自 2026 年发布`,
     cite: '引用', keyFigures: '主要数据',
     whereIs: (n) => `${n}在哪里`,
     mapAlt: (n) => `${n}位置图`, flagAlt: (n) => `${n}国旗`,

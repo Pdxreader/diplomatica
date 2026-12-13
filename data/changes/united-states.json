@@ -1,0 +1,1155 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "391 million (2024 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "113 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "391 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "113 (2024)"
+     }
+    ]
+   },
+   "value_num": 113,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "economy.current_account_balance",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "-$1.134 trillion (2024 est.)",
+    "note": "balance of payments - net trade and primary/secondary income in current dollars"
+   },
+   "value_num": -1134000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -1177068000000,
+   "value_num": -1177068000000,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government debt as a % of GDP",
+    "items": [
+     {
+      "label": "Public debt 2023",
+      "text": "114.8% of GDP (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 114.8,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 115.8,
+   "value_num": 115.8,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "people.education_expenditure",
+  "kind": "source",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "5.4% of GDP (2021 est.)"
+     },
+     {
+      "label": "Education expenditure (% national budget)",
+      "text": "11.3% national budget (2021 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2021",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "5.4% of GDP (2021)"
+     }
+    ]
+   },
+   "value_num": 5.4,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "people.health_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "16.6% of GDP (2022)"
+     },
+     {
+      "label": "Health expenditure (as % of national budget)",
+      "text": "24.7% of national budget (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "16.7% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 16.7,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SH.XPD.CHEX.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "83.3% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.96% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "80.2% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.61% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 80.2,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "united-states",
+  "field_key": "transnational.refugees_and_idps",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "3,619,495 (2024 est.)"
+     },
+     {
+      "label": "IDPs",
+      "text": "21,737 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2025-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "unhcr",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "457,647 (2025)"
+     },
+     {
+      "label": "asylum-seekers",
+      "text": "3,718,945 (2025)"
+     },
+     {
+      "label": "refugees from this country, living abroad",
+      "text": "3,667 (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "people",
+   "release": "UNHCR Refugee Data Finder, 2025 end-year population statistics",
+   "url": "https://www.unhcr.org/refugee-statistics/download/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "93% (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 93,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 94.7,
+   "value_num": 94.7,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.budget",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government revenues (excluding grants) and expenditures converted to US dollars at average official exchange rate for year indicated",
+    "items": [
+     {
+      "label": "revenues",
+      "text": "$4.877 trillion (2023 est.)"
+     },
+     {
+      "label": "expenditures",
+      "text": "$6.857 trillion (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-11-09",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-cbo",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "revenues",
+      "text": "$5.403 trillion (FY2026; 16.8% of GDP)"
+     },
+     {
+      "label": "expenditures",
+      "text": "$7.396 trillion (FY2026; 22.9% of GDP)"
+     },
+     {
+      "label": "net interest on the public debt",
+      "text": "$1.142 trillion (up 11.1%)"
+     }
+    ],
+    "note": "Federal fiscal year 2026 ran from 1 October 2025 to 30 September 2026. Figures reflect the September 2026 Monthly Treasury Statement."
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Monthly Budget Review: Summary for Fiscal Year 2026, released 9 November 2026",
+   "url": "https://www.cbo.gov/publication/61986"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.exports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$3.191 trillion (2024 est.)",
+    "note": "balance of payments - exports of goods and services in current dollars"
+   },
+   "value_num": 3191000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-02-19",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bea-ita",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "$3.432 trillion (2025)",
+    "note": "goods and services, balance of payments basis; up $199.8 billion from 2024"
+   },
+   "value_num": 3432300000000,
+   "unit": "USD",
+   "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+   "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.fx_reserves",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$910.037 billion (2024 est.)",
+    "note": "holdings of gold (year-end prices)/foreign exchange/special drawing rights in current dollars"
+   },
+   "value_num": 910037000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 1385447111477,
+   "value_num": 1385447111477,
+   "unit": "USD",
+   "release": "World Development Indicators: Total reserves (includes gold, current US$) (FI.RES.TOTL.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.8% (2024 est.)",
+    "note": "annual GDP % growth based on constant local currency"
+   },
+   "value_num": 2.8,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-04-09",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bea-nipa",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "2.1% (2025)"
+   },
+   "value_num": 2.1,
+   "unit": "percent",
+   "release": "GDP (Third Estimate), 4th Quarter and Year 2025, released 9 April 2026",
+   "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-4th"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.gdp_nominal",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$29.185 trillion (2024 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 29185000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-09-30",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bea-nipa",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "$30.861 trillion (2025)",
+    "items": [
+     {
+      "label": "2024",
+      "text": "$29.381 trillion"
+     },
+     {
+      "label": "latest quarter (Q3 2026, annual rate)",
+      "text": "$33.056 trillion"
+     }
+    ]
+   },
+   "value_num": 30861292000000,
+   "unit": "USD",
+   "release": "GDP annual series (BEA NIPA Table 1.1.5, read via FRED), as updated 30 September 2026; Q3 2026 level from the second estimate, 25 November 2026",
+   "url": "https://fred.stlouisfed.org/series/GDPA"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$75,500 (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 75500,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 76931,
+   "value_num": 76931,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.gdp_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$25.676 trillion (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 25676000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 26293957026094,
+   "value_num": 26293957026094,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.imports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$4.108 trillion (2024 est.)",
+    "note": "balance of payments - imports of goods and services in current dollars"
+   },
+   "value_num": 4107999999999.9995,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-02-19",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bea-ita",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "$4.334 trillion (2025)",
+    "note": "goods and services, balance of payments basis; up $197.8 billion from 2024"
+   },
+   "value_num": 4333800000000,
+   "unit": "USD",
+   "release": "U.S. International Trade in Goods and Services, December and Annual 2025, released 19 February 2026",
+   "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.inflation_cpi",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.9% (2024 est.)",
+    "note": "annual % change based on consumer prices"
+   },
+   "value_num": 2.9,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2026-09",
+   "as_of": "2026-10-14",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cpi",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "3.7% (12 months to September 2026)",
+    "items": [
+     {
+      "label": "core (less food and energy)",
+      "text": "2.6%"
+     },
+     {
+      "label": "October 2026, month on month",
+      "text": "+0.4% (seasonally adjusted)"
+     }
+    ],
+    "note": "BLS did not publish 12-month changes for October 2026: no prices were collected in October 2025 because of the federal government shutdown. The November 2026 CPI is due 10 December 2026."
+   },
+   "value_num": 3.7,
+   "unit": "percent",
+   "release": "Consumer Price Index, September 2026, released 14 October 2026",
+   "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "174.174 million (2024 est.)",
+    "note": "number of people ages 15 or older who are employed or seeking work"
+   },
+   "value_num": 174174000,
+   "unit": null
+  },
+  "next": {
+   "period": "2026-10",
+   "as_of": "2026-11-06",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "170.683 million (October 2026, ages 16 and over)"
+   },
+   "value_num": 170683000,
+   "unit": "people",
+   "release": "The Employment Situation, October 2026, released 6 November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "4.2% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 4.2,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2026-10",
+   "as_of": "2026-11-06",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "4.1% (October 2026, seasonally adjusted)",
+    "items": [
+     {
+      "label": "unemployed people",
+      "text": "7.1 million"
+     },
+     {
+      "label": "nonfarm payroll jobs added in October",
+      "text": "+165,000 (preliminary)"
+     }
+    ]
+   },
+   "value_num": 4.1,
+   "unit": "percent",
+   "release": "The Employment Situation, October 2026, released 6 November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "4.795 billion metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "777.302 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "2.258 billion metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from consumed natural gas",
+      "text": "1.76 billion metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 4795000000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-07-21",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-eia",
+   "license_id": "public-domain-us-gov",
+   "method": "estimate",
+   "value": {
+    "text": "4.904 billion metric tonnes of CO2 (2025, energy-related)",
+    "note": "Up 2% (about 115 million metric tons) from 4.789 billion in 2024. Preliminary."
+   },
+   "value_num": 4904000000,
+   "unit": "metric tonnes",
+   "release": "U.S. Energy-Related Carbon Dioxide Emissions, 2025, released 21 July 2026",
+   "url": "https://www.eia.gov/environment/emissions/carbon/"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "military.expenditures",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "3.2% of GDP (2025 est.)"
+   },
+   "value_num": 3.2,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 3.1,
+   "value_num": 3.1,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "military.personnel_strengths",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "approximately 1.28 million active duty Armed Forces (450,000 Army; 334,000 Navy; 317,000 Air Force; 10,000 Space Force; 168,000 Marine Corps); 42,000 Coast Guard) (2025)"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-dod-manpower",
+   "license_id": "public-domain-us-gov",
+   "method": "estimate",
+   "value": {
+    "text": "about 1.30 million active-duty personnel (FY2026 planned end strength)",
+    "items": [
+     {
+      "label": "Army",
+      "text": "454,000"
+     },
+     {
+      "label": "Navy",
+      "text": "344,600"
+     },
+     {
+      "label": "Air Force",
+      "text": "321,500"
+     },
+     {
+      "label": "Marine Corps",
+      "text": "172,300"
+     },
+     {
+      "label": "Space Force",
+      "text": "10,400"
+     }
+    ],
+    "note": "FY2024 actual: 1,280,624 active-duty personnel."
+   },
+   "value_num": 1302800,
+   "unit": "people",
+   "release": "Defense Manpower Profile Report, FY2026 (prepared January 2026), Table 1-1",
+   "url": "https://prhome.war.gov/Portals/52/Documents/OED/FY2026%20Annual%20Defense%20Manpower%20Profile%20Report.pdf"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "80.9 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "78.7 years"
+     },
+     {
+      "label": "female",
+      "text": "83.1 years"
+     }
+    ]
+   },
+   "value_num": 80.9,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-01-29",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-cdc-nchs",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "79.0 years (2024)"
+     },
+     {
+      "label": "male",
+      "text": "76.5 years"
+     },
+     {
+      "label": "female",
+      "text": "81.4 years"
+     }
+    ],
+    "note": "Up from 78.4 years in 2023, a record high."
+   },
+   "value_num": 79,
+   "unit": "years",
+   "release": "Mortality in the United States, 2024 (NCHS Data Brief No. 548), released 29 January 2026",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db548.htm"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "39.5 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "37.8 years"
+     },
+     {
+      "label": "female",
+      "text": "40 years"
+     }
+    ]
+   },
+   "value_num": 39.5,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 38.5,
+   "value_num": 38.5,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "338,016,259 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "167,543,554"
+     },
+     {
+      "label": "female",
+      "text": "170,472,705"
+     }
+    ]
+   },
+   "value_num": 338016259,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-01-27",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-census-pep",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "341,784,857 (resident population, July 1, 2025)"
+   },
+   "value_num": 341784857,
+   "unit": "people",
+   "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+   "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "united-states",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.45% (2025 est.)"
+   },
+   "value_num": 0.45,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-01-27",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-census-pep",
+   "license_id": "public-domain-us-gov",
+   "method": "derived",
+   "value": {
+    "text": "0.52% (July 1, 2024 to July 1, 2025)"
+   },
+   "value_num": 0.52,
+   "unit": "percent",
+   "release": "Vintage 2025 national and state population estimates (NST-EST2025), released 27 January 2026",
+   "url": "https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+  },
+  "commit": "c077908"
+ }
+]

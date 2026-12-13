@@ -6,7 +6,8 @@ const licenses = getLicenses();
 ---
 <Base title="Sources and licenses" description="Where every figure in the Diplomatica Factbook comes from, and the license it is published under.">
   <h1 style="margin-top:40px">Sources and Licenses</h1>
-  <p class="lede">Every fact names one of these sources. When two sources cover the same field, the page shows the most recent period, and then the source with higher priority. Older values are kept, never overwritten.</p>
+  <p class="lede">Diplomatica draws on these {sources.length} source datasets. Every fact names one of them. When two sources cover the same field, the page shows the most recent period, and then the source with higher priority. Older values are kept, never overwritten.</p>
+  <p>A country page counts its references instead: each release it cites (one BLS jobs report, one Census estimate) is a separate numbered reference, so a page such as the United States lists more references than there are datasets here. How recent each source is, and what it covers, is on <a href="/freshness/">Data freshness and coverage</a>.</p>
   {sources.map((s) => (
     <section id={s.id} class="card" style="padding:18px 20px;margin:16px 0">
       <h2 style="margin:0 0 4px;font-size:1.25rem">{s.dataset}</h2>
