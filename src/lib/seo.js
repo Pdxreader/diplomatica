@@ -87,6 +87,12 @@ export const WEBSITE = {
   description: 'Clear, cited facts about every country, for people and AI agents. Successor to the CIA World Factbook.',
   publisher: { '@id': `${SITE}/#org` },
   inLanguage: 'en',
+  // Site search (/search/?q=...), for search engines and agents that open it directly.
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/search/?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export function breadcrumbs(items) {

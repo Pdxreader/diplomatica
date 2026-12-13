@@ -20,6 +20,8 @@ import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { placeName, capitalName } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
+import PageBar from '../../../components/PageBar.astro';
+import { searchStrings } from '../../../i18n/search.js';
 import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
 import { guideStrings } from '../../../i18n/guides.js';
 import { freshnessStrings } from '../../../i18n/freshness.js';
@@ -49,6 +51,7 @@ const region = S.regions[e.region_id] ?? e.region;
 const P = (o) => (o?.period ? fmtPeriod(lang, o.period) : '');
 
 const facts = keyFacts(lang, e);
+const PB = searchStrings(lang).page;
 const L = leaders(lang, e);
 const qa = answers(lang, e).filter((a) => !isSecurityKey(a.key));
 const topics = ['basics', 'travel', 'people', 'economy', 'government', 'geography']
@@ -202,6 +205,20 @@ const jsonld = {
     </section>
   )}
 
+  <PageBar lang={lang} name={n} flag={media.flag?.path} flagEmoji={flagEmoji(e.iso2)}
+    facts={facts.filter((k) => ['people.population', 'government.capital'].includes(k.key) && k.text).map((k) => ({ label: k.label, text: k.text }))}
+    links={[
+      media.locator_map && { href: '#where', label: PB.map },
+      L.lines.length > 0 && { href: '#leaders', label: PB.leaders },
+      topics.length > 0 && { href: '#questions', label: PB.questions },
+      fresh.length > 0 && { href: '#latest', label: PB.latest },
+      rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
+      { href: '#h-english', label: PB.english },
+      (borders.length > 0 || near.length > 0 || regionList.length > 0) && { href: '#related', label: PB.related },
+      { href: '#references', label: PB.sources },
+      { href: '#cite', label: PB.cite },
+    ].filter(Boolean)} />
+
   {media.locator_map && (
     <section class="where" aria-labelledby="where">
       <figure class="locator">
@@ -258,7 +275,7 @@ const jsonld = {
   )}
 
   {fresh.length > 0 && (
-    <section class="latest" aria-labelledby="latest">
+    <section class="latest" aria-labelledby="latest" data-collapsible>
       <div class="section-head">
         <h2 id="latest">{T.latestH}</h2>
         <p class="src">{T.latestNote}</p>
@@ -317,7 +334,7 @@ const jsonld = {
   )}
 
   {rankRows.length > 0 && (
-    <section class="ranks" aria-labelledby="rankings">
+    <section class="ranks" aria-labelledby="rankings" data-collapsible>
       <div class="section-head">
         <h2 id="rankings">{T.ranksH(n)}</h2>
         <p class="src">{T.ranksNote}</p>
@@ -348,7 +365,7 @@ const jsonld = {
   </section>
 
   {(borders.length > 0 || near.length > 0 || regionList.length > 0) && (
-    <section class="section related" id="related" aria-labelledby="h-related">
+    <section class="section related" id="related" aria-labelledby="h-related" data-collapsible>
       <h2 id="h-related">{T.nearH(n)}</h2>
       {borders.length > 0 && (<><h3>{T.bordering(n)}</h3><ul class="chips">{borders.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
       {near.length > 0 && (<><h3>{borders.length ? T.alsoNearby : T.closest(n)}</h3><ul class="chips">{near.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
@@ -357,7 +374,7 @@ const jsonld = {
     </section>
   )}
 
-  <section class="section" id="references" aria-labelledby="h-references">
+  <section class="section" id="references" aria-labelledby="h-references" data-collapsible>
     <h2 id="h-references">{T.sourcesH}</h2>
     <p class="muted small">{T.sourcesNote}</p>
     <ol class="refs">

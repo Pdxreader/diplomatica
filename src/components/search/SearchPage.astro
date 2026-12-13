@@ -1,0 +1,31 @@
+---
+// /search/ and /{lang}/search/: the full results page behind the header search and the
+// SearchAction in the site's JSON-LD. Results are built in the browser from the search
+// index, so the page is noindex (search result pages are not for search engines) and
+// stays out of the sitemaps; every result it links to is in them.
+import Base from '../../layouts/Base.astro';
+import Search from '../Search.astro';
+import { searchStrings } from '../../i18n/search.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { SITE } from '../../lib/data.js';
+
+const { lang = 'en' } = Astro.props;
+const SS = searchStrings(lang);
+const url = `${SITE}${langPath(lang, '/search/')}`;
+const jsonld = [{
+  '@type': ['WebPage', 'SearchResultsPage'], '@id': url, url, name: SS.title, description: SS.description,
+  inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` },
+}];
+---
+<Base title={SS.title} description={SS.description} noindex jsonld={jsonld}>
+  <div class="search-page">
+    <h1 style="margin-top:40px">{SS.title}</h1>
+    <p class="lede">{SS.intro}</p>
+    <Search lang={lang} variant="page" autofocus id="search-page" />
+    <ul class="search-examples">
+      <li class="muted">{SS.tryLabel}:</li>
+      {SS.examples.map((q) => <li><a class="btn btn-sm" href={`${langPath(lang, '/search/')}?q=${encodeURIComponent(q)}`}>{q}</a></li>)}
+    </ul>
+    <noscript><p>{SS.noscript} <a href={langPath(lang, '/countries/')}>{SS.browse}</a></p></noscript>
+  </div>
+</Base>
