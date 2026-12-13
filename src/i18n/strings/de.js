@@ -120,6 +120,7 @@ export default {
     mcp: 'MCP-Server ohne Schlüssel; Feldnamen auf Englisch',
     api: 'JSON-API ohne Schlüssel; Ländernamen in jeder Sprache im Feld "names"',
     english: 'Vollständiger Leitfaden auf Englisch',
+    runBy: (c, n, u) => c ? `Betrieben wird es von ${c}, gegründet von ${n} (${u}, auf Englisch).` : `Betrieben wird es von seinem Gründer ${n} (${u}, auf Englisch).`,
   },
   stamp: (parts) => ` (${parts.join(', ')})`,
   rankNote: (r, of, l) => ` Rang ${r} von ${of} Ländern (${l}).`,

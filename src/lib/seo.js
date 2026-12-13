@@ -30,6 +30,25 @@ export const CONTACT_EMAIL = 'hello@diplomatica.io';
 // Bump it with any change to their wording; it is shown on each page.
 export const POLICY_DATE = '2026-12-03';
 
+// Who runs Diplomatica, shown on /about/, in /llms.txt and the translated llms.txt files,
+// and as the Organization's founder in every page's JSON-LD. The founder asked to be named for now
+// (2026-12-13). When the company exists, set COMPANY to its legal name and the About page
+// and llms.txt say the company runs the site, with the founder still credited.
+export const FOUNDER = {
+  name: 'Jedidiah Duffield',
+  jobTitle: 'Founder',
+  bio: 'passionate about global data and about the people and the world we live in',
+};
+export const COMPANY = '';
+
+export const FOUNDER_PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE}/about/#founder`,
+  name: FOUNDER.name,
+  jobTitle: FOUNDER.jobTitle,
+  url: `${SITE}/about/#who-runs-diplomatica`,
+};
+
 export const ORG = {
   '@type': 'Organization',
   '@id': `${SITE}/#org`,
@@ -38,6 +57,8 @@ export const ORG = {
   logo: `${SITE}/favicon.svg`,
   description: 'Diplomatica publishes the Diplomatica Factbook: clear, cited facts about every country, for people and AI agents.',
   foundingDate: '2026',
+  founder: FOUNDER_PERSON,
+  ...(COMPANY ? { legalName: COMPANY } : {}),
   publishingPrinciples: `${SITE}/methodology/`,
   ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, url: `${SITE}/contact/`, availableLanguage: 'en' } } : {}),
 };

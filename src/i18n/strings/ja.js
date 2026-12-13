@@ -118,6 +118,7 @@ export default {
     mcp: 'MCP サーバー、キー不要。項目名は英語',
     api: 'JSON API、キー不要。各言語の国名は "names" にあります',
     english: '英語の完全ガイド',
+    runBy: (c, n, u) => c ? `運営は ${c}、創設者は ${n} です（${u}、英語）。` : `創設者の ${n} が運営しています（${u}、英語）。`,
   },
   stamp: (parts) => `（${parts.join('、')}）`,
   rankNote: (r, of, l) => `${l}では ${of} か国中 ${r} 位です。`,
