@@ -1,0 +1,347 @@
+[
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "derived.population_density",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 112.7,
+   "value_num": 112.7,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 78.8,
+   "value_num": 78.8,
+   "unit": "people per sq km"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.birth_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "11.63 births/1,000 population (2025 est.)"
+   },
+   "value_num": 11.63,
+   "unit": "births per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 8.6,
+   "value_num": 8.6,
+   "unit": "births per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.death_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "6.13 deaths/1,000 population (2025 est.)"
+   },
+   "value_num": 6.13,
+   "unit": "deaths per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 8.3,
+   "value_num": 8.3,
+   "unit": "deaths per 1,000 people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.fertility_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.71 children born/woman (2025 est.)"
+   },
+   "value_num": 1.71,
+   "unit": "children per woman"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 1.4,
+   "value_num": 1.4,
+   "unit": "children per woman",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.infant_mortality",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.8 deaths/1,000 live births (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "3.8 deaths/1,000 live births"
+     },
+     {
+      "label": "female",
+      "text": "3.9 deaths/1,000 live births"
+     }
+    ]
+   },
+   "value_num": 3.8,
+   "unit": "deaths per 1,000 live births"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 10.8,
+   "value_num": 10.8,
+   "unit": "deaths per 1,000 live births",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.life_expectancy",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "81.1 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "78.2 years"
+     },
+     {
+      "label": "female",
+      "text": "84.2 years"
+     }
+    ]
+   },
+   "value_num": 81.1,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 78.9,
+   "value_num": 78.9,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "36.9 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "35.5 years"
+     },
+     {
+      "label": "female",
+      "text": "37.3 years"
+     }
+    ]
+   },
+   "value_num": 36.9,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 38.2,
+   "value_num": 38.2,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "15,998 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "8,217"
+     },
+     {
+      "label": "female",
+      "text": "7,781"
+     }
+    ]
+   },
+   "value_num": 15998,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 11194,
+   "value_num": 11194,
+   "unit": "people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.19% (2025 est.)"
+   },
+   "value_num": 0.19,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": -0.73,
+   "value_num": -0.73,
+   "unit": "percent",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ }
+]

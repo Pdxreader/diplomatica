@@ -1,0 +1,813 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "10,300 (2022 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "87 (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2022",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "10,287 (2022)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "87 (2022)"
+     }
+    ]
+   },
+   "value_num": 87,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "economy.current_account_balance",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$1.923 million (2023 est.)",
+    "note": "balance of payments - net trade and primary/secondary income in current dollars"
+   },
+   "value_num": 1923000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 9730154,
+   "value_num": 9730154,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "economy.exchange_rates",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Australian dollars (AUD) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2024",
+      "text": "1.515 (2024 est.)"
+     },
+     {
+      "label": "Exchange rates 2023",
+      "text": "1.505 (2023 est.)"
+     },
+     {
+      "label": "Exchange rates 2022",
+      "text": "1.442 (2022 est.)"
+     },
+     {
+      "label": "Exchange rates 2021",
+      "text": "1.331 (2021 est.)"
+     },
+     {
+      "label": "Exchange rates 2020",
+      "text": "1.453 (2020 est.)"
+     }
+    ]
+   },
+   "value_num": 1.515,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Australian dollars (AUD) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2025",
+      "text": "1.552 (2025)"
+     }
+    ]
+   },
+   "value_num": 1.552,
+   "unit": "local currency units per US dollar",
+   "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "economy.remittances",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.6% of GDP (2023 est.)",
+    "note": "personal transfers and compensation between resident and non-resident individuals/households/entities"
+   },
+   "value_num": 0.6,
+   "unit": "%"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1.3,
+   "value_num": 1.3,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "88% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "solar",
+      "text": "12% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2024-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "other fossil fuels",
+      "text": "74.9% of total generation (2024)"
+     },
+     {
+      "label": "solar",
+      "text": "24.3% of total generation (2024)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "people.health_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "13.1% of GDP (2021)"
+     },
+     {
+      "label": "Health expenditure (as % of national budget)",
+      "text": "11.8% of national budget (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "18.2% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 18.2,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SH.XPD.CHEX.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "100% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.18% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "100% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.65% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 100,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "nauru",
+  "field_key": "transnational.refugees_and_idps",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "95 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": 95,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2025-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "unhcr",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "5 (2025)"
+     },
+     {
+      "label": "asylum-seekers",
+      "text": "92 (2025)"
+     },
+     {
+      "label": "refugees from this country, living abroad",
+      "text": "5 (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "people",
+   "release": "UNHCR Refugee Data Finder, 2025 end-year population statistics",
+   "url": "https://www.unhcr.org/refugee-statistics/download/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "82% (2020 est.)"
+     }
+    ]
+   },
+   "value_num": 82,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 83,
+   "value_num": 83,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.exports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$64.931 million (2023 est.)",
+    "note": "balance of payments - exports of goods and services in current dollars"
+   },
+   "value_num": 64931000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 108730615,
+   "value_num": 108730615,
+   "unit": "USD",
+   "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.8% (2024 est.)",
+    "note": "annual GDP % growth based on constant local currency"
+   },
+   "value_num": 1.8,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 2.1,
+   "value_num": 2.1,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.gdp_nominal",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$160.351 million (2024 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 160351000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 176040044,
+   "value_num": 176040044,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$12,600 (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 12600,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 12135,
+   "value_num": 12135,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.gdp_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$150.581 million (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 150581000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 145922077,
+   "value_num": 145922077,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "economy.imports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$150.193 million (2023 est.)",
+    "note": "balance of payments - imports of goods and services in current dollars"
+   },
+   "value_num": 150193000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 182512104,
+   "value_num": 182512104,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "68.6 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "65 years"
+     },
+     {
+      "label": "female",
+      "text": "72.3 years"
+     }
+    ]
+   },
+   "value_num": 68.6,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 62.3,
+   "value_num": 62.3,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "28.2 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "27.3 years"
+     },
+     {
+      "label": "female",
+      "text": "28.4 years"
+     }
+    ]
+   },
+   "value_num": 28.2,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 20.2,
+   "value_num": 20.2,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "9,930 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "4,874"
+     },
+     {
+      "label": "female",
+      "text": "5,056"
+     }
+    ]
+   },
+   "value_num": 9930,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 12025,
+   "value_num": 12025,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "nauru",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.37% (2025 est.)"
+   },
+   "value_num": 0.37,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.65,
+   "value_num": 0.65,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

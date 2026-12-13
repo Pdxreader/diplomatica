@@ -1,0 +1,860 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "20.2 million (2024 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "71 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "20.2 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "71 (2024)"
+     }
+    ]
+   },
+   "value_num": 71,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "economy.current_account_balance",
+  "kind": "new_period",
+  "prev": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "-$3.87 billion (2016 est.)",
+    "note": "balance of payments - net trade and primary/secondary income in current dollars"
+   },
+   "value_num": -3870000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 569000000,
+   "value_num": 569000000,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "21.6% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "78.3% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2024-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "natural gas",
+      "text": "4.5% of total generation (2024)"
+     },
+     {
+      "label": "other fossil fuels",
+      "text": "4.4% of total generation (2024)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "91.1% of total generation (2024)"
+     },
+     {
+      "label": "wind",
+      "text": "0% of total generation (2024)"
+     },
+     {
+      "label": "solar",
+      "text": "0% of total generation (2024)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "environment.co2_emissions",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 96411400,
+   "value_num": 96411400,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "76.73 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "179,000 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "27.928 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from consumed natural gas",
+      "text": "48.623 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 76730000,
+   "unit": "metric tonnes"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "people.health_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "4% of GDP (2021)"
+     },
+     {
+      "label": "Health expenditure (as % of national budget)",
+      "text": "6% of national budget (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "3.8% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 3.8,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SH.XPD.CHEX.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "88.4% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "1.16% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "89.3% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.43% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 89.3,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "venezuela",
+  "field_key": "transnational.refugees_and_idps",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "20,911 (2024 est.)"
+     },
+     {
+      "label": "IDPs",
+      "text": "2,338 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2025-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "unhcr",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "refugees",
+      "text": "14,333 (2025)"
+     },
+     {
+      "label": "asylum-seekers",
+      "text": "1,577 (2025)"
+     },
+     {
+      "label": "refugees from this country, living abroad",
+      "text": "417,010 (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "people",
+   "release": "UNHCR Refugee Data Finder, 2025 end-year population statistics",
+   "url": "https://www.unhcr.org/refugee-statistics/download/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "62% (2017 est.)"
+     }
+    ]
+   },
+   "value_num": 62,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 76.7,
+   "value_num": 76.7,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.exports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2018",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$83.401 billion (2018 est.)",
+    "note": "balance of payments - exports of goods and services in current dollars"
+   },
+   "value_num": 83401000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 14852682003,
+   "value_num": 14852682003,
+   "unit": "USD",
+   "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.fx_reserves",
+  "kind": "source",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$9.794 billion (2017 est.)",
+    "note": "holdings of gold (year-end prices)/foreign exchange/special drawing rights in current dollars"
+   },
+   "value_num": 9794000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2017",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 9794062065,
+   "value_num": 9794062065,
+   "unit": "USD",
+   "release": "World Development Indicators: Total reserves (includes gold, current US$) (FI.RES.TOTL.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "new_period",
+  "prev": {
+   "period": "2018",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "-19.67% (2018 est.)",
+    "note": "annual GDP % growth based on constant local currency"
+   },
+   "value_num": -19.67,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1.6,
+   "value_num": 1.6,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.gdp_nominal",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$139.395 billion (2023 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 139395000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 99661244156,
+   "value_num": 99661244156,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.imports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2018",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$18.432 billion (2018 est.)",
+    "note": "balance of payments - imports of goods and services in current dollars"
+   },
+   "value_num": 18432000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 10074121350,
+   "value_num": 10074121350,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "11.136 million (2024 est.)",
+    "note": "number of people ages 15 or older who are employed or seeking work"
+   },
+   "value_num": 11136000,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 11118416,
+   "value_num": 11118416,
+   "unit": "people",
+   "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "5.5% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 5.5,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 5.3,
+   "value_num": 5.3,
+   "unit": "percent",
+   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "76.73 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "179,000 metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "27.928 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from consumed natural gas",
+      "text": "48.623 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 76730000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 96411400,
+   "value_num": 96411400,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "74.5 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "71.5 years"
+     },
+     {
+      "label": "female",
+      "text": "77.7 years"
+     }
+    ]
+   },
+   "value_num": 74.5,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 72.7,
+   "value_num": 72.7,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "31.3 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "30.3 years"
+     },
+     {
+      "label": "female",
+      "text": "31.7 years"
+     }
+    ]
+   },
+   "value_num": 31.3,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 29.4,
+   "value_num": 29.4,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "31,755,435 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "15,808,263"
+     },
+     {
+      "label": "female",
+      "text": "15,947,172"
+     }
+    ]
+   },
+   "value_num": 31755435,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 28516896,
+   "value_num": 28516896,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "venezuela",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.88% (2025 est.)"
+   },
+   "value_num": 0.88,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.39,
+   "value_num": 0.39,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

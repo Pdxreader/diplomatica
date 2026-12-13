@@ -1,0 +1,110 @@
+[
+ {
+  "date": "2026-12-03",
+  "entity_id": "tokelau",
+  "field_key": "derived.population_density",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 204.4,
+   "value_num": 204.4,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 217.3,
+   "value_num": 217.3,
+   "unit": "people per sq km"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "tokelau",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "2,453 (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "1,201 (2024 est.)"
+     },
+     {
+      "label": "female",
+      "text": "1,252 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": 2453,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 2608,
+   "value_num": 2608,
+   "unit": "people",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "tokelau",
+  "field_key": "people.population_growth",
+  "kind": "new_period",
+  "prev": {
+   "period": "2019",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "-0.01% (2019 est.)"
+   },
+   "value_num": -0.01,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 3.68,
+   "value_num": 3.68,
+   "unit": "percent",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ }
+]

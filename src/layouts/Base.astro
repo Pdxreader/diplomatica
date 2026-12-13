@@ -6,6 +6,7 @@ import { LOCALES, ENGLISH, localeOf, dirOf, splitLang, isTranslatable, langPath 
 import { strings, translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
 import { guideStrings } from '../i18n/guides.js';
+import { freshnessStrings } from '../i18n/freshness.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { searchStrings } from '../i18n/search.js';
 import Search from '../components/Search.astro';
@@ -22,6 +23,7 @@ const { lang, path: basePath } = splitLang(Astro.url.pathname);
 const T = lang === 'en' ? null : strings(lang).ui;
 const GS = guideStrings(lang).common;
 const SS = searchStrings(lang);
+const FS = freshnessStrings(lang);
 const active = LOCALES.filter((l) => translatedLangs().includes(l.code));
 // Other language versions of this page, for hreflang links and the language menu.
 const rankKeys = translatedRankKeys();
@@ -226,6 +228,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href="/mcp-server/" hreflang="en">{T.mcp}</a></li>
                 <li><a href="/methodology/" hreflang="en">{T.methodology}</a></li>
                 <li><a href="/sources/" hreflang="en">{T.sources}</a></li>
+                <li><a href={L('/freshness/')}>{FS.linkText}</a></li>
                 <li><a href="/groups/" hreflang="en">{T.groups}</a></li>
                 <li><a href="/teach/" hreflang="en">{T.lessons}</a></li>
               </ul>
@@ -271,6 +274,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/data/">API</a></li>
               <li><a href="/methodology/">Methodology</a></li>
               <li><a href="/sources/">Sources and licenses</a></li>
+              <li><a href="/freshness/">Data freshness</a></li>
               <li><a href="/image-credits/">Image credits</a></li>
               <li><a href="/mcp-server/">MCP server</a></li>
               <li><a href="/country-facts-api-for-ai/">API for AI assistants</a></li>

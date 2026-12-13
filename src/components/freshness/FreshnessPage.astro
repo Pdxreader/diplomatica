@@ -1,0 +1,202 @@
+---
+// Data Freshness and Coverage (/freshness/ and /{lang}/freshness/): how recent the facts on
+// country pages are, when each source was last checked, what each covers, and the latest
+// values that changed (from data/changes, see scripts/build-changes.mjs). Every figure is
+// counted from the data at build time.
+import Base from '../../layouts/Base.astro';
+import { freshnessStrings, FRESHNESS_PATH } from '../../i18n/freshness.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, pct, period as fmtPeriod, value as fmtValue } from '../../i18n/format.js';
+import { getEntity, getField, SITE } from '../../lib/data.js';
+import { shortSource, showPeriod, FACTBOOK } from '../../lib/country-page.js';
+import { allChanges, latestChanges, changeValues, isNumericChange, sourceFreshness, freshnessTotals, licenseShort } from '../../lib/changes.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+
+const { lang = 'en' } = Astro.props;
+const F = freshnessStrings(lang);
+const S = lang === 'en' ? null : strings(lang);
+const L = (p) => langPath(lang, p);
+const N = (n) => num(lang, n, 0);
+// English dates and periods read as on country pages ("8 Dec 2026"); other languages use Intl.
+const per = (p) => (lang === 'en' ? showPeriod(p) : fmtPeriod(lang, p));
+const D = (d) => (d ? per(d) : '–');
+const t = freshnessTotals();
+const rows = sourceFreshness().filter((r) => r.facts);
+const label = (k) => (lang === 'en' ? getField(k)?.label : S.fields[k]) ?? getField(k)?.label ?? k;
+const place = (id) => { const e = getEntity(id); return lang === 'en' ? e.name : placeName(e, lang); };
+
+// Changes this language can show: every change in English; figures with a translated label elsewhere.
+const shownChanges = latestChanges(25, (c) => lang === 'en' || (isNumericChange(c) && S.fields[c.field_key]));
+const side = (c, r) => (lang === 'en' ? changeValues(c)[r === c.prev ? 'prev' : 'next'] : fmtValue(lang, r, getField(c.field_key)));
+const latest = allChanges().find((c) => lang === 'en' || S.fields[c.field_key]);
+const withYear = t.byYear.filter((b) => b.key !== 'none').reduce((s, b) => s + b.n, 0);
+const recent = t.byYear.filter((b) => b.key === '2026' || b.key === '2025').reduce((s, b) => s + b.n, 0);
+const x = {
+  facts: N(t.facts), places: N(t.places), sources: N(t.sources), freshPct: pct(lang, (100 * t.fresh) / t.facts, 0), recent: N(recent),
+  checked: D(t.lastChecked), changes30: N(t.changes30), places30: N(t.changedPlaces30),
+  latestLabel: latest ? label(latest.field_key) : '', latestPlace: latest ? place(latest.entity_id) : '', latestDate: latest ? D(latest.date) : '',
+};
+const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const tiles = [[x.facts, F.tiles.facts], [x.freshPct, F.tiles.fresh], [x.checked, F.tiles.checked], [x.changes30, F.tiles.changes]];
+const maxYear = Math.max(...t.byYear.map((b) => b.n));
+
+const path = FRESHNESS_PATH;
+const url = `${SITE}${L(path)}`;
+const description = fitDescription([F.desc(x)]);
+const image = { path: '/media/cards/freshness.jpg', width: 1200, height: 630, alt: F.imageAlt };
+const modified = t.lastChecked ?? undefined;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: F.title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: modified, mainEntity: { '@id': `${SITE}${L(path)}#dataset` }, primaryImageOfPage: ownImageObject(image) },
+  breadcrumbs([['Diplomatica', L('/')], [F.crumb, '/data/'], [F.title, L(path)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: modified, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
+  {
+    ...dataset({
+      path: L(path),
+      name: `${F.title}: Diplomatica Factbook`,
+      description: F.lede(x),
+      keywords: ['data freshness', 'data coverage', 'change log', 'country data', 'sources'],
+      sourceIds: rows.map((r) => r.source.id),
+      distribution: [['application/json', '/v1/freshness.json'], ['application/json', '/v1/changes.json']],
+      modified,
+      spatial: { '@type': 'Place', name: 'World' },
+    }),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+];
+---
+<Base title={F.title} description={description} jsonld={jsonld} image={image}>
+  <div class="freshness">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href={L('/')}>Diplomatica</a> / <a href="/data/">{F.crumb}</a> / {F.title}</nav>
+    <h1>{lang === 'en' ? titleCase(F.h1) : F.h1}</h1>
+    <p class="lede">{F.lede(x)}</p>
+
+    <ul class="fresh-tiles">
+      {tiles.map(([n, txt]) => <li><b>{n}</b> <span>{txt}</span></li>)}
+    </ul>
+
+    <section class="answers prose" aria-labelledby="h-quick">
+      <h2 id="h-quick">{F.quickH}</h2>
+      {qa.map((q) => <div class="qa" id={q.id}><h3>{q.q}</h3><p>{q.a}</p></div>)}
+    </section>
+
+    <section aria-labelledby="h-years">
+      <h2 id="h-years">{F.yearsH}</h2>
+      <p class="muted small">{F.yearsNote}</p>
+      <div class="table-wrap">
+        <table class="years">
+          <thead><tr><th scope="col">{F.th.year}</th><th scope="col" class="num">{F.th.facts}</th><th scope="col"><span class="visually-hidden">%</span></th></tr></thead>
+          <tbody>
+            {t.byYear.map((b) => (
+              <tr>
+                <th scope="row">{F.years[b.key]}</th>
+                <td class="num">{N(b.n)} <span class="muted small">({pct(lang, (100 * b.n) / t.facts, 0)})</span></td>
+                <td class="barcell"><span class="hbar" style={`width:${Math.max(0.5, (100 * b.n) / maxYear)}%`} aria-hidden="true"></span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-sources">
+      <h2 id="h-sources">{F.sourcesH}</h2>
+      <p class="muted small" set:html={F.sourcesNote} />
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col">{F.th.source}</th><th scope="col" class="num">{F.th.places}</th><th scope="col" class="num">{F.th.fields}</th><th scope="col" class="num">{F.th.facts}</th>
+            <th scope="col">{F.th.newest}</th><th scope="col">{F.th.typical}</th><th scope="col">{F.th.checked}</th><th scope="col">{F.th.updates}</th><th scope="col">{F.th.license}</th>
+          </tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr id={`src-${r.source.id}`}>
+                <th scope="row"><a href={`/sources/#${r.source.id}`} lang="en">{r.source.short_name ?? r.source.publisher}</a><br /><span class="muted small" lang="en">{r.source.dataset}</span></th>
+                <td class="num">{N(r.places)}</td>
+                <td class="num">{N(r.fields)}</td>
+                <td class="num">{N(r.facts)}</td>
+                <td>{r.latest ? per(r.latest) : '–'}</td>
+                <td>{r.medianYear ?? '–'}</td>
+                <td>{r.source.id === FACTBOOK ? '–' : D(r.checked)}</td>
+                <td class="small">{r.source.id === FACTBOOK ? F.frozen : <span lang="en">{String(r.source.cadence ?? '').split(/;|\. /)[0]}</span>}</td>
+                <td class="small" lang="en">{licenseShort(r.source.license_id)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-topics">
+      <h2 id="h-topics">{F.topicsH}</h2>
+      <p class="muted small">{F.topicsNote}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">{F.th.topic}</th><th scope="col" class="num">{F.th.fields}</th><th scope="col" class="num">{F.th.places}</th><th scope="col" class="num">{F.th.facts}</th><th scope="col" class="num">{F.th.fresh}</th></tr></thead>
+          <tbody>
+            {t.categories.map((c) => (
+              <tr>
+                <th scope="row">{F.categories[c.id] ?? c.title}</th>
+                <td class="num">{N(c.fields)}</td>
+                <td class="num">{N(c.places)}</td>
+                <td class="num">{N(c.facts)}</td>
+                <td class="num">{N(c.fresh)} <span class="muted small">({pct(lang, (100 * c.fresh) / c.facts, 0)})</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {shownChanges.length > 0 && (
+      <section aria-labelledby="h-changes">
+        <h2 id="h-changes">{F.changesH}</h2>
+        <p class="muted small">{F.changesNote(D(t.since))}</p>
+        <div class="table-wrap">
+          <table class="changes-table">
+            <thead><tr><th scope="col">{F.th.date}</th><th scope="col">{F.th.place}</th><th scope="col">{F.th.indicator}</th><th scope="col">{F.th.before}</th><th scope="col">{F.th.now}</th></tr></thead>
+            <tbody>
+              {shownChanges.map((c) => (
+                <tr>
+                  <td><time datetime={c.date}>{D(c.date)}</time></td>
+                  <td><a href={L(`/country/${c.entity_id}/`)}>{place(c.entity_id)}</a></td>
+                  <td>{label(c.field_key)}</td>
+                  <td>{side(c, c.prev)} <span class="muted small">({[c.prev.period && per(c.prev.period), shortSource(c.prev)].filter(Boolean).join(', ')})</span></td>
+                  <td>{side(c, c.next)} <span class="muted small">({[c.next.period && per(c.next.period), shortSource(c.next), licenseShort(c.next.license_id)].filter(Boolean).join(', ')})</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="prose" aria-labelledby="h-get">
+      <h2 id="h-get">{F.getH}</h2>
+      <ul>{F.get.map((g) => <li set:html={g} />)}</ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .freshness .answers { margin: 20px 0 8px; }
+  .freshness .answers h3 { font-size: 1rem; }
+  .freshness .prose { max-width: 46em; }
+  .fresh-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 16px 0 24px; }
+  .fresh-tiles li { padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .fresh-tiles li + li { border-inline-start: 1px solid var(--line); }
+  .fresh-tiles b { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; color: var(--accent-ink); }
+  .fresh-tiles span { color: var(--ink-2); font-size: .9rem; }
+  @media (max-width: 760px) {
+    .fresh-tiles { grid-template-columns: repeat(2, 1fr); }
+    .fresh-tiles li:nth-child(3) { border-inline-start: 0; }
+    .fresh-tiles li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  .freshness .table-wrap:has(.years) { max-width: 720px; }
+  .years { width: 100%; }
+  .years .barcell { width: 50%; }
+  .hbar { display: block; height: 10px; background: var(--chart-bar); border-radius: 0 4px 4px 0; }
+  [dir='rtl'] .hbar { border-radius: 4px 0 0 4px; }
+  .changes-table td { vertical-align: top; }
+</style>
