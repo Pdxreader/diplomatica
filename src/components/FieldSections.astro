@@ -33,7 +33,7 @@ const trendOf = (key) => {
 };
 ---
 {groups.map((g) => (
-  <section class="section" id={g.id} aria-labelledby={`h-${g.id}`}>
+  <section class="section" id={g.id} aria-labelledby={`h-${g.id}`} data-collapsible>
     <h2 id={`h-${g.id}`}>{g.id === 'intro' ? `About ${the}` : g.id === 'conflict' ? `${g.title} in ${the}` : `${g.title} of ${the}`}</h2>
     <dl class="fields">
       {g.rows.map(({ obs, f }) => {

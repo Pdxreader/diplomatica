@@ -225,7 +225,10 @@ const jsonld = {
 };
 import { hasCard, countrySnippet } from '../../lib/widgets.js';
 import { widgetStrings } from '../../i18n/widgets.js';
+import PageBar from '../../components/PageBar.astro';
+import { searchStrings } from '../../i18n/search.js';
 const WS = widgetStrings('en');
+const PB = searchStrings('en').page;
 ---
 <Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
@@ -283,6 +286,20 @@ const WS = widgetStrings('en');
       </dl>
     </section>
   )}
+
+  <PageBar name={e.name} flag={media.flag?.path} flagEmoji={flagEmoji(e.iso2)}
+    facts={facts.filter((k) => ['Population', 'Capital'].includes(k.label) && k.text).map((k) => ({ label: k.label, text: k.text }))}
+    links={[
+      media.locator_map && { href: '#where', label: PB.map },
+      leaderItems.length > 0 && { href: '#leaders', label: PB.leaders },
+      answerGroups.length > 0 && { href: '#questions', label: PB.questions },
+      freshTable.length > 0 && { href: '#latest', label: PB.latest },
+      rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
+      groups.length > 0 && { href: `#${groups[0].id}`, label: PB.facts },
+      { href: '#related', label: PB.related },
+      { href: '#references', label: PB.sources },
+      { href: '#cite', label: PB.cite },
+    ].filter(Boolean)} />
 
   {media.locator_map && (
     <section class="where" aria-labelledby="where">
@@ -358,7 +375,7 @@ const WS = widgetStrings('en');
   )}
 
   {freshTable.length > 0 && (
-    <section class="latest" aria-labelledby="latest">
+    <section class="latest" aria-labelledby="latest" data-collapsible>
       <div class="section-head">
         <h2 id="latest">Latest official figures</h2>
         <p class="src">Newer than the final CIA World Factbook. Numbers in brackets link to each release.</p>
@@ -388,7 +405,7 @@ const WS = widgetStrings('en');
   )}
 
   {rankRows.length > 0 && (
-    <section class="ranks" aria-labelledby="rankings">
+    <section class="ranks" aria-labelledby="rankings" data-collapsible>
       <div class="section-head">
         <h2 id="rankings">How does {the} rank among countries?</h2>
         <p class="src">Out of the sovereign countries with data. Each ranking lists every country.</p>
@@ -430,7 +447,7 @@ const WS = widgetStrings('en');
     <article>
       <FieldSections e={e} groups={groups} refOf={refOf} />
 
-      <section class="section related" id="related" aria-labelledby="h-related">
+      <section class="section related" id="related" aria-labelledby="h-related" data-collapsible>
         <h2 id="h-related">Countries near {the}</h2>
         {borders.length > 0 && (
           <>

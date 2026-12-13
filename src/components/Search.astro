@@ -1,76 +1,254 @@
 ---
-import { getEntities, flagEmoji } from '../lib/data.js';
-import { placeName } from '../i18n/names.js';
-import { strings } from '../i18n/strings/index.js';
-// lang: 'en' searches English names; a translated page searches its own names first,
-// then the English ones, and links to its own country pages.
-const { autofocus = false, lang = 'en' } = Astro.props;
-const S = lang === 'en' ? null : strings(lang);
-const items = getEntities().map((e) => ({
-  i: lang === 'en' ? `/country/${e.id}/` : `/${lang}/country/${e.id}/`,
-  n: lang === 'en' ? e.name : placeName(e, lang),
-  r: S ? S.regions[e.region_id] ?? e.region : e.region,
-  c: [lang === 'en' ? null : e.name, e.iso2, e.iso3, e.gec, e.name_official, e.name_local].filter(Boolean).join(' '),
-  f: flagEmoji(e.iso2),
-}));
+// Site search box: countries, key facts, leaders, rankings, fields, currencies, crypto,
+// airports, holidays, guides and lessons, in the page's language. It loads the prebuilt
+// index (dist/search/{lang}.json, written by scripts/build-search-index.mjs) the first
+// time someone types or focuses it, and matches in the browser (src/lib/search-engine.js).
+//
+// variant:
+//   'dropdown' (default): results open under the box (home, countries list, header dialog)
+//   'page': results fill the page below the box (/search/)
+// filter: also narrows the countries list on the same page to the matching countries.
+// Without JavaScript the box is a plain form that opens /search/?q=.
+import { getEntities } from '../lib/data.js';
+import { searchStrings } from '../i18n/search.js';
+import { langPath, dirOf } from '../i18n/locales.js';
+
+const { autofocus = false, lang = 'en', variant = 'dropdown', filter = false, id = 'search' } = Astro.props;
+const SS = searchStrings(lang);
 const total = getEntities().length;
+// Text the script needs, in this language.
+const ui = {
+  lang, none: SS.none, hint: SS.hint, loading: SS.loading, failed: SS.failed, all: SS.all, english: SS.english,
+  keyFacts: SS.keyFacts, leaders: SS.leaders, openCountry: SS.openCountry, groups: SS.groups,
+  searchPage: langPath(lang, '/search/'),
+};
 ---
-<div class="search" data-search>
+<form class:list={['search', `search-${variant}`]} data-search={variant} data-filter={filter ? '' : undefined} action={langPath(lang, '/search/')} method="get" role="search" dir={dirOf(lang)}>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input type="search" placeholder={S ? S.ui.searchPlaceholder(total) : `Search ${total} countries and territories`} aria-label={S ? S.ui.searchLabel : 'Search countries'} autocomplete="off" autofocus={autofocus} />
-  <ul class="search-results" role="listbox"></ul>
-  <script type="application/json" set:html={JSON.stringify(items)}></script>
-</div>
+  <input type="search" name="q" id={`${id}-input`} placeholder={SS.placeholder} aria-label={SS.label} autocomplete="off" spellcheck="false" enterkeyhint="search"
+    autofocus={autofocus} role="combobox" aria-expanded="false" aria-controls={`${id}-results`} aria-autocomplete="list" data-total={total} />
+  <div class="search-results" id={`${id}-results`} aria-label={SS.label}></div>
+  <p class="visually-hidden" aria-live="polite" data-search-status></p>
+  <script type="application/json" data-search-ui set:html={JSON.stringify(ui)}></script>
+</form>
+
 <script>
-  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  document.querySelectorAll<HTMLElement>('[data-search]').forEach((root) => {
-    const input = root.querySelector('input')!;
-    const list = root.querySelector('ul')!;
-    const items = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent || '[]');
-    let active = -1;
-    const render = () => {
-      const q = norm(input.value.trim());
-      active = -1;
-      if (!q) { list.innerHTML = ''; return; }
-      const scored = items
-        .map((it: any) => {
-          const n = norm(it.n);
-          const extra = norm(it.c);
-          const s = n.startsWith(q) || n.replace(/^the /, '').startsWith(q) ? 0 : extra.split(' ').includes(q) ? 1 : n.includes(q) ? 2 : extra.includes(q) ? 3 : 9;
-          return [s, it];
-        })
-        .filter(([s]: any) => s < 9)
-        .sort((a: any, b: any) => a[0] - b[0] || a[1].n.localeCompare(b[1].n, document.documentElement.lang))
-        .slice(0, 8);
-      list.innerHTML = '';
-      for (const [, it] of scored as any) {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = it.i;
-        a.innerHTML = `<span class="flag"></span><span></span><span class="r"></span>`;
-        (a.children[0] as HTMLElement).textContent = it.f;
-        (a.children[1] as HTMLElement).textContent = it.n;
-        (a.children[2] as HTMLElement).textContent = it.r;
-        li.appendChild(a);
-        list.appendChild(li);
-      }
+  import { prepare, search } from '../lib/search-engine.js';
+
+  type Db = ReturnType<typeof prepare>;
+  // The raw index per language is fetched once; it is prepared again when airports arrive.
+  const raw = new Map<string, Promise<any>>();
+  const prepared = new Map<string, Db>();
+  let airports: Promise<any> | null = null;
+  let airportsLoaded: any = null;
+
+  async function load(lang: string): Promise<Db> {
+    if (!raw.has(lang)) {
+      const p = fetch(`/search/${lang}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+      raw.set(lang, p);
+      p.catch(() => raw.delete(lang));
+    }
+    const index = await raw.get(lang)!;
+    const key = `${lang}:${airportsLoaded ? 1 : 0}`;
+    if (!prepared.has(key)) prepared.set(key, prepare(index, airportsLoaded));
+    return prepared.get(key)!;
+  }
+  function loadAirports(onReady: () => void) {
+    if (airportsLoaded) return;
+    if (!airports) airports = fetch('/search/airports.json').then((r) => r.json()).then((a) => { airportsLoaded = a; return a; }).catch(() => null);
+    airports.then((a) => { if (a) onReady(); });
+  }
+
+  const el = (tag: string, cls?: string, text?: string) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  function answerCard(a: any, ui: any) {
+    const c = a.country;
+    const card = el('div', 'sr-answer');
+    const head = el('a', 'sr-answer-head') as HTMLAnchorElement;
+    head.href = c.url;
+    head.append(el('span', 'flag', c.flag), el('strong', '', c.name), el('span', 'r', c.sub));
+    card.append(head);
+    const fact = (f: any, big = false) => {
+      const row = el('a', big ? 'sr-fact big' : 'sr-fact') as HTMLAnchorElement;
+      row.href = f.url;
+      row.append(el('span', 'l', f.label), el('span', 'v', f.value));
+      if (f.meta) row.append(el('span', 'm', f.meta));
+      return row;
     };
-    input.addEventListener('input', render);
+    if (a.focus) card.append(fact(a.focus, true));
+    if (a.asksLeaders || (!a.focus && a.leaders.length)) {
+      const box = el('a', 'sr-leaders') as HTMLAnchorElement;
+      box.href = a.leadersUrl;
+      box.append(el('span', 'l', ui.leaders));
+      for (const l of a.leaders.slice(0, 3)) {
+        const p = el('span', 'who');
+        p.append(el('b', '', l.who), document.createTextNode(' · ' + l.role));
+        box.append(p);
+      }
+      if (a.leadersMeta) box.append(el('span', 'm', a.leadersMeta));
+      card.append(box);
+    }
+    if (!a.focus && !a.asksLeaders) {
+      const grid = el('div', 'sr-facts');
+      const want = ['people.population', 'government.capital', 'economy.gdp_nominal', 'economy.gdp_ppp', 'geography.area'];
+      const picks = want.map((k) => c.facts.find((f: any) => f.key === k)).filter(Boolean).slice(0, 3);
+      for (const f of picks) grid.append(fact(f));
+      if (picks.length) { card.append(el('span', 'sr-label', ui.keyFacts), grid); }
+    }
+    const open = el('a', 'sr-open', ui.openCountry + ' →') as HTMLAnchorElement;
+    open.href = c.url;
+    card.append(open);
+    return card;
+  }
+
+  function render(root: HTMLElement, db: Db | null, ui: any, error = false) {
+    const input = root.querySelector('input')!;
+    const box = root.querySelector<HTMLElement>('.search-results')!;
+    const status = root.querySelector<HTMLElement>('[data-search-status]')!;
+    const page = root.dataset.search === 'page';
+    const q = input.value.trim();
+    box.replaceChildren();
+    if (!q) { input.setAttribute('aria-expanded', 'false'); status.textContent = ''; filterList(root, null); return; }
+    input.setAttribute('aria-expanded', 'true');
+    if (error) { box.append(el('p', 'sr-empty', ui.failed)); return; }
+    if (!db) { box.append(el('p', 'sr-empty', ui.loading)); return; }
+    const r = search(db, q, { limit: page ? 12 : 3 });
+    if (r.answer) box.append(answerCard(r.answer, ui));
+    const groups = page ? r.groups : r.groups.slice(0, 5);
+    for (const g of groups) {
+      const sec = el('div', 'sr-group');
+      sec.append(el('p', 'sr-label', ui.groups[g.type] ?? g.type));
+      const ul = el('ul');
+      for (const it of g.items) {
+        const li = el('li');
+        const a = el('a') as HTMLAnchorElement;
+        a.href = it.url;
+        if (it.flag) a.append(el('span', 'flag', it.flag));
+        a.append(el('span', 'n', it.name));
+        if (it.english) { const b = el('span', 'badge', ui.english); a.lang = 'en'; a.append(b); }
+        if (it.sub) a.append(el('span', 'r', it.sub));
+        li.append(a);
+        ul.append(li);
+      }
+      sec.append(ul);
+      box.append(sec);
+    }
+    if (!r.answer && !groups.length) {
+      const p = el('p', 'sr-empty');
+      p.append(document.createTextNode(`${ui.none} “${q}”. `), el('span', 'muted', ui.hint));
+      box.append(p);
+    } else if (!page) {
+      const all = el('a', 'sr-all', ui.all + ' →') as HTMLAnchorElement;
+      all.href = `${ui.searchPage}?q=${encodeURIComponent(q)}`;
+      box.append(all);
+    }
+    status.textContent = String(r.total + (r.answer ? 1 : 0));
+    filterList(root, r, db);
+  }
+
+  // On the countries list: show only the countries the query matches.
+  function filterList(root: HTMLElement, r: any, db?: Db) {
+    if (!root.hasAttribute('data-filter')) return;
+    const items = document.querySelectorAll<HTMLLIElement>('.entity-list li');
+    let ids: Set<string> | null = null;
+    if (r && db) {
+      ids = new Set<string>();
+      if (r.answer) ids.add(r.answer.country.id);
+      for (const g of search(db, r.q, { limit: 400 }).groups) if (g.type === 'country') for (const it of g.items) ids.add(it.id);
+    }
+    items.forEach((li) => {
+      const id = li.querySelector('a')?.getAttribute('href')?.match(/\/country\/([^/]+)\//)?.[1];
+      li.hidden = !!ids && !!id && !ids.has(id);
+    });
+    document.querySelectorAll<HTMLElement>('.entity-list').forEach((ul) => {
+      const sec = ul.closest('section');
+      if (sec) sec.hidden = !!ids && ![...ul.children].some((li) => !(li as HTMLElement).hidden);
+    });
+  }
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const ui = JSON.parse(root.querySelector('[data-search-ui]')!.textContent || '{}');
+    const input = root.querySelector('input')!;
+    const box = root.querySelector<HTMLElement>('.search-results')!;
+    let db: Db | null = null;
+    let failed = false;
+    let active = -1;
+    const run = () => { active = -1; render(root, db, ui, failed); };
+    const start = () => {
+      if (db) return;
+      load(ui.lang).then((d) => { db = d; failed = false; run(); }).catch(() => { failed = true; run(); });
+    };
+    input.addEventListener('focus', start, { once: true });
+    input.addEventListener('input', () => {
+      start();
+      if (input.value.trim().length >= 3 && !airportsLoaded) loadAirports(async () => { db = await load(ui.lang); run(); });
+      run();
+      if (root.dataset.search === 'page') {
+        const u = new URL(location.href);
+        if (input.value.trim()) u.searchParams.set('q', input.value.trim()); else u.searchParams.delete('q');
+        history.replaceState(null, '', u);
+      }
+    });
+    root.addEventListener('submit', (e) => {
+      // With results showing, Enter opens the highlighted (or first) one.
+      const links = [...box.querySelectorAll<HTMLAnchorElement>('a')];
+      if (!links.length || !input.value.trim()) { if (root.dataset.search === 'page') e.preventDefault(); return; }
+      e.preventDefault();
+      location.href = (links[active] || links[0]).href;
+    });
     input.addEventListener('keydown', (e) => {
-      const links = [...list.querySelectorAll('a')];
-      if (!links.length) return;
+      const links = [...box.querySelectorAll<HTMLAnchorElement>('a')];
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!links.length) return;
         e.preventDefault();
         active = (active + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
         links.forEach((l, i) => l.classList.toggle('active', i === active));
         links[active].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        location.href = (links[active] || links[0]).href;
-      } else if (e.key === 'Escape') {
-        list.innerHTML = '';
+      } else if (e.key === 'Escape' && root.dataset.search === 'dropdown' && input.value && !root.closest('dialog')) {
+        input.value = '';
+        run();
       }
     });
-    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) list.innerHTML = ''; });
-  });
+    if (root.dataset.search === 'dropdown' && !root.closest('dialog')) {
+      document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) box.replaceChildren(), input.setAttribute('aria-expanded', 'false'); });
+      input.addEventListener('focus', () => { if (input.value.trim() && !box.children.length) run(); });
+    }
+    // /search/?q=...: search straight away.
+    if (root.dataset.search === 'page') {
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { input.value = q; start(); loadAirports(async () => { db = await load(ui.lang); run(); }); run(); }
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-search]').forEach(setup);
+
+  // The header's search button opens a dialog; "/" or Ctrl/Cmd+K does too.
+  const dialog = document.querySelector<HTMLDialogElement>('#search-dialog');
+  if (dialog) {
+    const open = () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      const input = dialog.querySelector('input')!;
+      input.focus();
+      input.select();
+    };
+    document.querySelectorAll<HTMLElement>('[data-search-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+    document.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        open();
+      }
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+  }
 </script>
