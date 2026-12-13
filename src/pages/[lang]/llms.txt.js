@@ -3,6 +3,7 @@
 // /llms.txt stays the full guide (API, MCP server, every field).
 import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
+import { widgetStrings } from '../../i18n/widgets.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 import { freshnessStrings } from '../../i18n/freshness.js';
 import { strings, translatedLangs } from '../../i18n/strings/index.js';
@@ -41,6 +42,7 @@ ${G.cite(SITE, lang)}
 - ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
 - ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
+- ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
 
 ## ${F.h}
 - ${F.hub}: ${SITE}/${lang}/finance/

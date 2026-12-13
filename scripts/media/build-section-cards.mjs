@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// Airports, Sanctions and the two guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// Airports, Sanctions, Widgets and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -43,6 +43,7 @@ const jobs = [
   ['capital-cities', card({ kicker: 'Reference', title: 'Capital Cities of the World', sub: 'Every capital with its coordinates and time zone, and countries with more than one.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#5aa9ae') })],
   ['countries-by-continent', card({ kicker: 'Reference', title: 'Countries by Continent', sub: 'How many countries are on each continent, with capitals and populations.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['gdp-explained', card({ kicker: 'Explainer', title: 'GDP Explained', sub: 'Nominal, PPP and per capita: what each measures and which one to cite.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
+  ['widgets', card({ kicker: 'Free widgets', title: 'Country Data Widgets for Your Site', sub: 'Country fact cards and ranking charts to paste into any page, in nine languages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
 ];

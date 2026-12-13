@@ -1,0 +1,57 @@
+---
+// Embeddable ranking chart in a translated language (/embed/es/rank/people.population/):
+// the top 10 countries with names, values and labels in the language, the year and the
+// source, and a credit link to the translated ranking. Mirrors src/pages/embed/rank/[key].astro.
+import '../../../../styles/global.css';
+import RankChart from '../../../../components/RankChart.astro';
+import { getField, ranking, getSources, SITE } from '../../../../lib/data.js';
+import { commonYear } from '../../../../lib/seo.js';
+import { strings, translatedLangs } from '../../../../i18n/strings/index.js';
+import { translatedRankKeys } from '../../../../i18n/country.js';
+import { localeOf, dirOf } from '../../../../i18n/locales.js';
+import { widgetStrings } from '../../../../i18n/widgets.js';
+import { num } from '../../../../i18n/format.js';
+
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => [...translatedRankKeys(lang)].map((key) => ({ params: { lang, key } })));
+}
+const { lang, key } = Astro.params;
+const S = strings(lang), T = S.ui, W = widgetStrings(lang);
+const f = getField(key);
+const label = S.fields[key];
+const rows = ranking(key);
+const levels = f.unit === 'level (1-4)';
+const yr = commonYear(rows.slice(0, 10).map((r) => r.obs));
+const srcs = [...new Set(rows.slice(0, 10).map((r) => { const s = getSources().get(r.obs.source_id); return s?.id === 'cia-factbook-final' ? 'CIA World Factbook' : s?.short_name ?? s?.publisher; }).filter(Boolean))];
+const h1 = levels ? T.rankH1(label) : `${T.chartCap(10, label)}${yr ? ` (${yr})` : ''}`;
+---
+<!doctype html>
+<html lang={localeOf(lang).hreflang} dir={dirOf(lang)}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <script is:inline>
+    (() => { const t = new URLSearchParams(location.search).get('theme'); if (t !== 'dark' && t !== 'auto') document.documentElement.dataset.theme = 'light'; else if (t === 'dark') document.documentElement.dataset.theme = 'dark'; })();
+  </script>
+  <link rel="canonical" href={`${SITE}/${lang}/rank/${key}/`} />
+  <title>{h1} | Diplomatica</title>
+  <base target="_blank" />
+</head>
+<body class="embed">
+  <main>
+    <h1>{h1}</h1>
+    <RankChart f={f} rows={rows} top={10} showMap={levels} compact lang={lang} />
+    <p class="foot">{W.rankSource}: {srcs.join(', ')}. <a href={`${SITE}/${lang}/rank/${key}/`}>{W.rankFull(num(lang, rows.length, 0))}</a></p>
+  </main>
+  <style is:global>
+    body.embed { margin: 0; background: var(--surface); }
+    body.embed main { padding: 28px 36px 20px; max-width: 1200px; }
+    body.embed h1 { font-size: 1.7rem; margin: 0 0 4px; }
+    body.embed .rc-cap { display: none; }
+    body.embed .rank-map svg { max-height: 285px; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+    body.embed .rm-legend { font-size: .8rem; }
+    body.embed .foot { color: var(--ink-3); font-size: .9rem; margin: 14px 0 0; }
+  </style>
+</body>
+</html>
