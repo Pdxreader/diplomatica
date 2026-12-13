@@ -131,7 +131,7 @@ e se os números comparados descrevem anos diferentes.`,
     ],
     limitsH: 'Limites, licenças e crédito',
     limits: [
-      'A API e o servidor MCP são gratuitos. Use cache sempre que puder; uso automatizado intenso pode ser limitado. Para arquivos completos ou volumes maiores, <a href="/contact/">fale conosco</a>.',
+      'A API e o servidor MCP são gratuitos, sem chave e sem limite de uso por usuário. A API são arquivos estáticos no Cloudflare, em cache por até uma hora. O servidor MCP divide com o site inteiro a cota do plano gratuito do Cloudflare de 100.000 solicitações por dia (zerada à meia-noite UTC), então pode dar erros num dia de uso muito alto, enquanto a API continua funcionando. Não há garantia de disponibilidade. Use cache sempre que puder e prefira os <a href="/data/#downloads" hreflang="en">downloads completos</a>; os detalhes estão em <a href="/data/#limits" hreflang="en">limites e disponibilidade</a> (em inglês).',
       'Números sob CC BY 4.0, como os do Banco Mundial, exigem crédito à fonte original: mantenha a fonte na resposta. Números de domínio público e CC0 podem ser reutilizados livremente. Veja <a href="/sources/">fontes e licenças</a>.',
       'Os preços de criptomoedas aparecem só nas páginas web e não fazem parte da API.',
     ],

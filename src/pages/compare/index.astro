@@ -12,8 +12,12 @@ const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f
     <span class="muted">vs</span>
     <select name="b" aria-label="Second country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
   </form>
+  <p class="small muted" data-mix hidden>Each country's figure is its latest, so the two can describe different years or come from different publishers. Rows marked <span class="mix-flag">different years</span> or <span class="mix-flag">different sources</span> need care: a small gap may come from timing or method rather than a real difference. See <a href="/methodology/#current">which value a page shows</a>.</p>
   <div class="table-wrap"><table data-out><tbody><tr><td class="muted">Loading…</td></tr></tbody></table></div>
   <script type="application/json" id="compare-keys" set:html={JSON.stringify(keys)}></script>
+<style is:global>
+  .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }
+</style>
 </Base>
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-compare]')!;
@@ -47,20 +51,30 @@ const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f
     }
     return headlineOf(f.value).split('\n')[0].replace(/\s*\((?:[^()]*?\b)?(?:19|20)\d{2}(?:\s*est\.?)?\)\s*$/, '') || '—';
   };
+  const mixOut = document.querySelector<HTMLElement>('[data-mix]')!;
+  const yearOf = (f: any) => String(f?.period ?? '').match(/^\d{4}/)?.[0] ?? '';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   async function render() {
     const [a, b] = await Promise.all([load(selA.value), load(selB.value)]);
     const fa = flat(a), fb = flat(b);
     history.replaceState(null, '', `/compare/${a.entity.id}-vs-${b.entity.id}/`);
     document.title = `${a.entity.name} vs ${b.entity.name} · Diplomatica Factbook`;
+    let mixed = 0;
     const rows = keys.filter((k) => fa.has(k) || fb.has(k)).map((k) => {
       const x = fa.get(k), y = fb.get(k);
       const label = (x || y).label;
-      const cell = (f: any, e: any) => `<td class="num">${esc(fmt(f))}${f?.period ? ` <span class="muted">(${esc(f.period)})</span>` : ''}</td>`;
-      return `<tr><td><a href="/field/${k}/">${esc(label)}</a></td>${cell(x, a)}${cell(y, b)}</tr>`;
+      const cell = (f: any, e: any) => `<td class="num">${esc(fmt(f))}${f?.period ? ` <span class="muted">(${esc(f.period)})</span>` : ''}${f?.source?.name ? `<br><span class="small muted">${esc(f.source.id === 'cia-factbook-final' ? 'CIA Factbook, final edition' : f.source.name.split(',')[0])}</span>` : ''}</td>`;
+      // Flag rows where both sides have a figure but they describe different years or come from different sources.
+      const flags = x && y ? [yearOf(x) && yearOf(y) && yearOf(x) !== yearOf(y) && 'different years', x.source?.id && y.source?.id && x.source.id !== y.source.id && 'different sources'].filter(Boolean) : [];
+      if (flags.length) mixed++;
+      return `<tr><td><a href="/field/${k}/">${esc(label)}</a>${flags.map((t) => ` <span class="mix-flag">${t}</span>`).join('')}</td>${cell(x, a)}${cell(y, b)}</tr>`;
     });
+    mixOut.hidden = mixed === 0;
     out.innerHTML = `<thead><tr><th>Field</th><th class="num"><a href="/country/${a.entity.id}/">${esc(a.entity.name)}</a></th><th class="num"><a href="/country/${b.entity.id}/">${esc(b.entity.name)}</a></th></tr></thead><tbody>${rows.join('')}</tbody>`;
   }
   form.addEventListener('change', render);
   render();
 </script>
+<style is:global>
+  .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }
+</style>

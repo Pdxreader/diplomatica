@@ -7,6 +7,8 @@ import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE, fitDescription 
 import { SITE, pageUrl, isSecurityKey } from '../../lib/data.js';
 import RankChart from '../../components/RankChart.astro';
 import fs from 'node:fs';
+import RankYears from '../../components/RankYears.astro';
+import { yearOf } from '../../i18n/quality.js';
 // Share image drawn from the embed chart (scripts/media/build-chart-cards.mjs), when one exists.
 const cardPath = `/media/charts/${Astro.params.key}.jpg`;
 const image = fs.existsSync(`public${cardPath}`) ? { path: cardPath, width: 1200, height: 630, alt: getField(Astro.params.key).unit === 'level (1-4)' ? `World map of ${getField(Astro.params.key).label}s` : `Bar chart of the top 10 countries by ${getField(Astro.params.key).label}` } : undefined;
@@ -79,7 +81,7 @@ const jsonld = [
   <nav class="breadcrumb">{isSecurityKey(f.key) ? <a href="/security/">Security and conflict</a> : <a href="/rank/">Rankings</a>} / {f.label}</nav>
   {isSecurityKey(f.key) && <SecurityNotice />}
   <h1>{titleCase(`Countries ranked by ${f.label}`)}</h1>
-  <p class="lede">{levels ? `${rows.length} sovereign countries, from Level 1 (exercise normal precautions) to Level 4 (do not travel). Each advisory shows the date it was last updated.` : `${rows.length} sovereign countries${f.unit ? `, in ${f.unit}` : ''}. ${dir} Years differ by country, so check the year column before comparing close values.`} <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
+  <p class="lede">{levels ? `${rows.length} sovereign countries, from Level 1 (exercise normal precautions) to Level 4 (do not travel). Each advisory shows the date it was last updated.` : `${rows.length} sovereign countries${f.unit ? `, in ${f.unit}` : ''}. ${dir}`} <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
   {f.key.startsWith('military.conscription') && <p class="small">Only countries with compulsory or selective service that set a standard term are listed. <a href="/military-service/">See which countries have mandatory military service</a>.</p>}
   <p class="muted small">Last updated <time datetime={lastUpdated}>{new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>. Figures come from each country's page, with the same sources.</p>
   {qa.length > 0 && (
@@ -103,12 +105,13 @@ const jsonld = [
     </section>
   )}
   <h2 class="visually-hidden">Full ranking</h2>
+  {!levels && <RankYears rows={rows} />}
   <div class="table-wrap">
-    <table>
+    <table data-rank-table>
       <thead><tr><th class="num">#</th><th>Country</th><th class="num">{f.label}</th><th class="num">Year</th></tr></thead>
       <tbody>
         {rows.map((r) => (
-          <tr>
+          <tr data-year={yearOf(r.obs)}>
             <td class="num">{r.rank}</td>
             <td><span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span> <a href={pageUrl(r.entity, f.key).replace(SITE, '')}>{r.entity.name}</a></td>
             <td class="num">{formatNum(r.obs, f)}</td>

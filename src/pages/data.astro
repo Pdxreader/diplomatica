@@ -66,8 +66,27 @@ const example = `{
     <h2>One fact</h2>
     <pre>{example}</pre>
 
+    <h2 id="downloads">Bulk downloads</h2>
+    <p>The whole dataset can be fetched without crawling every page:</p>
+    <ul>
+      <li><strong>Open snapshot</strong> (CSV, one row per fact, with period, source, license and citation): on <a href="https://doi.org/10.5281/zenodo.24967034" rel="external">Zenodo</a> (DOI 10.5281/zenodo.24967034, all versions), <a href="https://huggingface.co/datasets/jedduffield/diplomatica-factbook" rel="external">Hugging Face</a> and <a href="https://www.kaggle.com/datasets/gsegdmoney/diplomatica-factbook-open-country-facts" rel="external">Kaggle</a>. It holds only facts whose license allows any reuse, including commercial, without conditions, and it is a dated copy, so it can be older than this site. Each upload says the date of its snapshot.</li>
+      <li><strong>Every value of one field</strong> for all places: <code>/v1/fields/&#123;key&#125;.json</code>, for example <a href="/v1/fields/people.population.json"><code>/v1/fields/people.population.json</code></a>.</li>
+      <li><strong>Everything about one place</strong>: <code>/v1/entities/&#123;id&#125;.json</code>. The list of all places is <a href="/v1/entities.json"><code>/v1/entities.json</code></a>.</li>
+      <li><strong>Country codes</strong> (ISO, CIA and others) as <a href="/country-codes.csv">CSV</a>.</li>
+    </ul>
+
+    <h2 id="limits">Limits and uptime</h2>
+    <ul>
+      <li>No key and no signup. We don't set a per-user rate limit today.</li>
+      <li>The JSON API, the Markdown pages and llms.txt are static files served by Cloudflare. Responses under <code>/v1/</code> may be cached for up to an hour, so a new figure can take that long to appear.</li>
+      <li>The <a href="/mcp-server/">MCP server</a> runs as a Cloudflare Pages Function on Cloudflare's free plan. That plan allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the MCP server can return errors until the reset. The JSON API keeps working, because static files don't count toward that quota.</li>
+      <li>Figures change only when the site is rebuilt. Exchange rates are checked several times a day, travel advisories daily, and most other sources monthly. <a href="/freshness/">Data freshness</a> shows when each source was last checked.</li>
+      <li>There is no uptime guarantee or service-level agreement. Cloudflare may block traffic that looks like an attack.</li>
+      <li>Please cache responses and use the bulk downloads rather than requesting every endpoint. For higher volumes or anything else, <a href="/contact/">contact us</a>.</li>
+    </ul>
+
     <h2>Reuse</h2>
-    <p>The Factbook-derived data is public domain. Please cite the Diplomatica Factbook and link the fact's <code>url</code> when you use it, so readers can check it. Bulk downloads, history back to 1990, change alerts and higher rate limits are planned as paid plans.</p>
+    <p>The Factbook-derived data is public domain. Other sources keep their own license, shown with each fact. Please cite the Diplomatica Factbook and link the fact's <code>url</code> when you use it, so readers can check it. Fuller bulk files (every license and history back to 1990) and change alerts are planned as paid plans; the free API stays free.</p>
     <p>For AI assistants and crawlers, <a href="/llms.txt">/llms.txt</a> summarizes how to use the site. New to it? Start with the <a href="/country-facts-api-for-ai/">overview for AI assistants</a>, and see <a href="/how-to-cite-country-data/">how to cite country data</a> for citation examples.</p>
   </div>
 </Base>
