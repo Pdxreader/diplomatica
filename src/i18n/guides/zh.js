@@ -130,7 +130,7 @@ export const ZH = {
     ],
     limitsH: '限制、许可和署名',
     limits: [
-      'API 和 MCP 服务器免费。请尽量缓存；大量自动化访问可能会被限速。如需批量文件或更大用量，请<a href="/contact/">联系我们</a>。',
+      'API 和 MCP 服务器免费，无需密钥，也不按用户限速。API 是托管在 Cloudflare 上的静态文件，最多缓存一小时。MCP 服务器与全站共用 Cloudflare 免费套餐每天 100,000 次请求的额度（UTC 午夜重置），因此在访问量极大的日子可能报错，而 API 仍可正常使用。我们不提供可用性保证。请尽量缓存，并使用<a href="/data/#downloads" hreflang="en">批量下载</a>；详情见<a href="/data/#limits" hreflang="en">限制与可用性</a>（英文）。',
       '采用 CC BY 4.0 的数字（如世界银行数据）须注明原始发布机构：请在回答中保留来源。公有领域和 CC0 数字可自由使用。参见<a href="/sources/">来源与许可</a>。',
       '加密货币价格只在网页上显示，不属于 API。',
     ],

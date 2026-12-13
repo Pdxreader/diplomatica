@@ -13,6 +13,7 @@ import {
   SITE, references, isSecurityKey, securityPath, pageUrl,
 } from '../../../lib/data.js';
 import { FACTBOOK, fieldGroups } from '../../../lib/country-page.js';
+import { qualityStrings, hasNameNote } from '../../../i18n/quality.js';
 import { SECURITY_CATEGORIES } from '../../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../../lib/seo.js';
 import { nearby, sameRegion, rankingsFor } from '../../../lib/related.js';
@@ -72,6 +73,7 @@ const rk = translatedRankKeys(lang);
 const rankRows = rankingsFor(e).filter((x) => rk.has(x.f.key));
 
 // Numbered references for what this page quotes.
+const Q = qualityStrings(lang);
 const quoted = [...facts.map((k) => k.obs), L.obs, ...qa.map((a) => a.obs), ...fresh, ...rankRows.map((r) => r.obs)].filter(Boolean);
 const { refs, of: refOf } = references(quoted);
 const ref = (o) => { const r = o && refOf(o); return r ? { n: r.n, href: `#ref-${r.n}` } : null; };
@@ -169,6 +171,7 @@ const jsonld = {
       </p>
     </div>
   </header>
+  {hasNameNote(e) && <p class="small muted name-note" set:html={Q.nameNote('/methodology/#names')} />}
 
   <div class="summary-row">
     {summary && <p class="lede summary">{summary}</p>}
@@ -194,8 +197,8 @@ const jsonld = {
             <dd>
               <span class="fact-val">{k.text}</span>
               <span class="yr">
-                {[!k.noPeriod && P(k.obs), k.obs && k.obs.source_id !== FACTBOOK && !k.noPeriod && shortSourceOf(k.obs)].filter(Boolean).join(' · ')}
-                {k.rank && rk.has(k.key) && <>{!k.noPeriod && P(k.obs) ? ' · ' : ''}<a href={`/${lang}/rank/${k.key}/`}><bdi dir="ltr">#{k.rank.rank} / {k.rank.of}</bdi></a></>}
+                {[!k.noPeriod && P(k.obs), k.obs && !k.noPeriod && (k.obs.source_id === FACTBOOK ? Q.legacyLabel : shortSourceOf(k.obs))].filter(Boolean).join(' · ')}
+                {k.rank && rk.has(k.key) && <>{!k.noPeriod && (P(k.obs) || k.obs) ? ' · ' : ''}<a href={`/${lang}/rank/${k.key}/`}><bdi dir="ltr">#{k.rank.rank} / {k.rank.of}</bdi></a></>}
                 {(k.key === 'economy.currency' || k.key === 'economy.exchange_rates') && cur && <> · <a href={`/${lang}/currencies/${cur.slug}/`}>{T.exchangeRate}</a></>}
               </span>
             </dd>
@@ -204,6 +207,7 @@ const jsonld = {
       </dl>
     </section>
   )}
+  {(() => { const n = new Set(quoted.filter((o) => o.source_id === FACTBOOK)).size; return n > 0 && <p class="small muted legacy-note" set:html={Q.legacyNote(n, '/methodology/#current')} />; })()}
 
   <PageBar lang={lang} name={n} flag={media.flag?.path} flagEmoji={flagEmoji(e.iso2)}
     facts={facts.filter((k) => ['people.population', 'government.capital'].includes(k.key) && k.text).map((k) => ({ label: k.label, text: k.text }))}

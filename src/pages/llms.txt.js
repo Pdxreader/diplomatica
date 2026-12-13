@@ -41,7 +41,8 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 - One entity, all current facts grouped by category: ${SITE}/v1/entities/{id}.json (example: ${SITE}/v1/entities/japan.json)
 - Field catalog (${publicFields().length} fields): ${SITE}/v1/fields.json
 - One field for every entity: ${SITE}/v1/fields/{key}.json
-- Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json
+- Ranking of sovereign states: ${SITE}/v1/fields/{key}/ranking.json (its "periods" object says whether rows describe different years)
+- Limits: no key and no per-user rate limit; static JSON cached up to an hour; the MCP server shares a free-plan quota of 100,000 requests a day for the whole site; no uptime guarantee. Details and bulk downloads: ${SITE}/data/#limits, ${SITE}/data/#downloads
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 - Freshness of every source (coverage, newest period, last check): ${SITE}/v1/freshness.json
 - Latest changes to values on country pages (previous and current value, each with period, source and license): ${SITE}/v1/changes.json; one country's full change log is under "changes" in ${SITE}/v1/entities/{id}.json
@@ -78,6 +79,8 @@ ${rankable}
 - Sources: ${SITE}/sources/
 - Data freshness and coverage (how recent the facts are, when each source was last checked, latest changes): ${SITE}/freshness/ (also in every translated language, e.g. ${SITE}/es/freshness/)
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
+- Names, borders and disputed places (Taiwan, Kosovo, West Bank, Gaza Strip, Western Sahara, Burma/Myanmar; listing is not a position on status): ${SITE}/methodology/#names
+- Values from the CIA World Factbook's final edition carry "method": "factbook_final"; most are 2023 to 2025 estimates that will not be updated, and newer official figures replace them when published.
 - Terms of use, including how to reuse and cite our data: ${SITE}/terms/
 - Corrections: ${SITE}/corrections/
 - About Diplomatica (who runs it): ${SITE}/about/; contact: ${SITE}/contact/

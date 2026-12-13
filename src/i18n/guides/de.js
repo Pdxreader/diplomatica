@@ -131,7 +131,7 @@ die verglichenen Zahlen verschiedene Jahre beschreiben.`,
     ],
     limitsH: 'Grenzen, Lizenzen und Quellenangabe',
     limits: [
-      'API und MCP-Server sind kostenlos. Bitte cachen Sie, was Sie können; starke automatisierte Nutzung kann begrenzt werden. Für Komplettdateien oder größere Mengen <a href="/contact/">schreiben Sie uns</a>.',
+      'API und MCP-Server sind kostenlos, ohne Schlüssel und ohne Limit pro Nutzer. Die API besteht aus statischen Dateien bei Cloudflare, die bis zu einer Stunde zwischengespeichert werden. Der MCP-Server teilt sich mit der ganzen Website das Kontingent des kostenlosen Cloudflare-Tarifs von 100.000 Anfragen pro Tag (Rücksetzung um Mitternacht UTC); an einem sehr starken Tag kann er daher Fehler liefern, während die API weiter funktioniert. Eine Verfügbarkeit wird nicht garantiert. Bitte cachen Sie, was Sie können, und nutzen Sie die <a href="/data/#downloads" hreflang="en">Komplett-Downloads</a>; Einzelheiten unter <a href="/data/#limits" hreflang="en">Grenzen und Verfügbarkeit</a> (auf Englisch).',
       'Zahlen unter CC BY 4.0, etwa Weltbank-Daten, verlangen eine Nennung des ursprünglichen Herausgebers: Behalten Sie die Quelle in der Antwort. Gemeinfreie und CC0-Zahlen sind frei verwendbar. Siehe <a href="/sources/">Quellen und Lizenzen</a>.',
       'Kryptowährungskurse stehen nur auf den Webseiten und sind nicht Teil der API.',
     ],

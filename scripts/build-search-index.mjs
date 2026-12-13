@@ -102,6 +102,7 @@ function countryFacts(page, id) {
 
 fs.mkdirSync(OUT, { recursive: true });
 const sizes = {};
+const EN_REGION = new Intl.DisplayNames('en', { type: 'region', fallback: 'none' });
 for (const lang of LANGS) {
   const S = lang === 'en' ? null : strings(lang);
   const prefix = lang === 'en' ? '' : `/${lang}`;
@@ -112,7 +113,9 @@ for (const lang of LANGS) {
     const page = byPath.get(p);
     const name = lang === 'en' ? e.name : placeName(e, lang);
     const capital = lang === 'en' ? e.capital : capitalName(e, lang);
-    const aliases = [...new Set([e.name, e.name_official, e.name_local, e.iso2, e.iso3, e.gec, capital, e.capital].filter((x) => x && x !== name))].join('|');
+    // The common English name from Unicode CLDR too, so "Myanmar" finds Burma.
+    const cldr = e.iso2 && e.iso2 !== 'XK' ? EN_REGION.of(e.iso2) : null;
+    const aliases = [...new Set([e.name, e.name_official, e.name_local, cldr, ...(cldr ? cldr.split(/ \(|\)/) : []), e.iso2, e.iso3, e.gec, capital, e.capital].map((x) => x?.trim()).filter((x) => x && x !== name))].join('|');
     const region = S ? S.regions[e.region_id] ?? e.region : e.region;
     const { facts, leaders, lmeta } = page ? countryFacts(page, e.id) : { facts: [], leaders: [], lmeta: -1 };
     return [e.id, name, p, flagEmoji(e.iso2) || '', region || '', aliases, facts, leaders, lmeta, e.kind === 'sovereign' ? 1 : 0];
