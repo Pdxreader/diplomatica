@@ -1,9 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getEntities, publicFields, getSources } from '../lib/data.js';
-import { webPage, CONTACT_EMAIL } from '../lib/seo.js';
-const description = 'Why the Diplomatica Factbook exists, where its data comes from, how it stays trustworthy, and who it is for.';
-const jsonld = [webPage('AboutPage', '/about/', 'About the Diplomatica Factbook', description)];
+import { SITE, getEntities, publicFields, getSources } from '../lib/data.js';
+import { webPage, CONTACT_EMAIL, FOUNDER, FOUNDER_PERSON, COMPANY } from '../lib/seo.js';
+const description = 'Why the Diplomatica Factbook exists, who runs it, where its data comes from, how it stays trustworthy, and who it is for.';
+const MODIFIED = '2026-12-13';
+const jsonld = [
+  { ...webPage('AboutPage', '/about/', 'About the Diplomatica Factbook', description, MODIFIED), mainEntity: { '@id': `${SITE}/#org` } },
+  { ...FOUNDER_PERSON, description: `${FOUNDER.jobTitle} of the Diplomatica Factbook, ${FOUNDER.bio}.`, worksFor: { '@id': `${SITE}/#org` } },
+];
 ---
 <Base title="About" description={description} nav="about" jsonld={jsonld}>
   <div class="prose">
@@ -13,6 +17,12 @@ const jsonld = [webPage('AboutPage', '/about/', 'About the Diplomatica Factbook'
 
     <h2 id="independence">Independent</h2>
     <p>Diplomatica is independent. We are not affiliated with, or endorsed by, the CIA, the U.S. government, the World Bank, the United Nations or any other government or publisher whose data we use. Naming a source means we took a figure from it, not that it reviewed our work.</p>
+
+    <h2 id="who-runs-diplomatica">Who runs Diplomatica</h2>
+    {COMPANY
+      ? <p>Diplomatica is run by {COMPANY}. It was founded by {FOUNDER.name}, who started the Diplomatica Factbook.</p>
+      : <p>Diplomatica is run by its founder, {FOUNDER.name}. {FOUNDER.name.split(' ')[0]} started the Diplomatica Factbook and is {FOUNDER.bio}.</p>}
+    <p>Questions, corrections and press requests go to {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="/contact/">the contact page</a>}.</p>
 
     <h2 id="trust">How we keep it trustworthy</h2>
     <ul>

@@ -11,6 +11,7 @@ import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
 import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
+import { FOUNDER, COMPANY } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return translatedLangs().map((lang) => ({ params: { lang } }));
@@ -26,7 +27,7 @@ export function GET({ params }) {
 
 > ${T.homeDesc(getEntities().length)}
 
-${G.intro}
+${G.intro} ${G.runBy(COMPANY, FOUNDER.name, `${SITE}/about/#who-runs-diplomatica`)}
 
 ## ${G.citeH}
 ${G.cite(SITE, lang)}
