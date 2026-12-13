@@ -1,0 +1,542 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "north-korea",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "6.35 million (2022 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "24 (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2022",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "6.4 million (2022)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "24 (2022)"
+     }
+    ]
+   },
+   "value_num": 24,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "north-korea",
+  "field_key": "energy.electricity_generation_sources",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "fossil fuels",
+      "text": "36.9% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "solar",
+      "text": "0.6% of total installed capacity (2023 est.)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "62.5% of total installed capacity (2023 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2024-12-31",
+   "retrieved_at": "2026-12-08",
+   "source_id": "ember",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "coal",
+      "text": "34.1% of total generation (2024)"
+     },
+     {
+      "label": "other fossil fuels",
+      "text": "2.6% of total generation (2024)"
+     },
+     {
+      "label": "hydroelectricity",
+      "text": "62.7% of total generation (2024)"
+     },
+     {
+      "label": "solar",
+      "text": "0.6% of total generation (2024)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent",
+   "release": "Ember, Yearly Electricity Data (2026-12 download)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "north-korea",
+  "field_key": "environment.co2_emissions",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 66239400,
+   "value_num": 66239400,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "55.744 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "52.985 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "2.759 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 55744000,
+   "unit": "metric tonnes"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "north-korea",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "63.2% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.85% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "64.2% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.79% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 64.2,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "17.637 million (2024 est.)",
+    "note": "number of people ages 15 or older who are employed or seeking work"
+   },
+   "value_num": 17637000,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 17696854,
+   "value_num": 17696854,
+   "unit": "people",
+   "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.9% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 2.9,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 3.5,
+   "value_num": 3.5,
+   "unit": "percent",
+   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "energy.electricity_access",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "electrification - total population",
+      "text": "54.7% (2022 est.)"
+     }
+    ]
+   },
+   "value_num": 54.7,
+   "unit": "%"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 61.4,
+   "value_num": 61.4,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Access to electricity (% of population) (EG.ELC.ACCS.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "55.744 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from coal and metallurgical coke",
+      "text": "52.985 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "2.759 million metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 55744000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 66239400,
+   "value_num": 66239400,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "73.5 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "70.2 years"
+     },
+     {
+      "label": "female",
+      "text": "77 years"
+     }
+    ]
+   },
+   "value_num": 73.5,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 73.7,
+   "value_num": 73.7,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "36.2 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "34.5 years"
+     },
+     {
+      "label": "female",
+      "text": "37.4 years"
+     }
+    ]
+   },
+   "value_num": 36.2,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 36.5,
+   "value_num": 36.5,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "26,402,841 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "12,884,269"
+     },
+     {
+      "label": "female",
+      "text": "13,518,572"
+     }
+    ]
+   },
+   "value_num": 26402841,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 26571036,
+   "value_num": 26571036,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "north-korea",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.4% (2025 est.)"
+   },
+   "value_num": 0.4,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.27,
+   "value_num": 0.27,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

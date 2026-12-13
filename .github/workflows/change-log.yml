@@ -1,0 +1,46 @@
+name: Change log
+# Keeps data/changes/ (the "What changed recently?" tables on country pages, /freshness/
+# and /v1/changes.json) up to date. scripts/build-changes.mjs compares the values pages
+# show at each commit since data/changes/meta.json `through` and records every value that
+# changed. Runs after anything that changes datasets/ lands on main (a merged refresh pull
+# request, a hand edit), and daily as a backstop. It commits only data/changes/ to main.
+# Safe to re-run: a change is recorded once.
+on:
+  push:
+    branches: [main]
+    paths: ['datasets/**', 'data/entities.json']
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: change-log
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/build-changes.mjs
+      - run: npm test
+      - name: Commit
+        run: |
+          git config user.name "diplomatica-refresh[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/changes
+          if git diff --cached --quiet; then echo "No new changes."; exit 0; fi
+          git commit -q -m "Change log ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

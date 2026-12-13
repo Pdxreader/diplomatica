@@ -48,7 +48,7 @@ export default {
     // Country page
     breadcrumb: 'Países',
     lastUpdated: 'Última actualización',
-    factsCount: (n) => `${n} datos`, sourcesCount: (n) => `${n} fuentes`, freshCount: (n) => `${n} de publicaciones de 2026`,
+    factsCount: (n) => `${n} datos`, refsCount: (n, d) => `${n} referencias de ${d} conjuntos de datos`, freshCount: (n) => `${n} de publicaciones de 2026`,
     cite: 'Citar', keyFigures: 'Cifras clave',
     whereIs: (n) => `Dónde está ${n}`,
     mapAlt: (n) => `Mapa de localización de ${n}`, flagAlt: (n) => `Bandera de ${n}`,
