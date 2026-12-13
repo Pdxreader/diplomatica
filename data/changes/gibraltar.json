@@ -1,0 +1,478 @@
+[
+ {
+  "date": "2026-12-08",
+  "entity_id": "gibraltar",
+  "field_key": "communications.mobile_phones",
+  "kind": "source",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "36,700 (2022 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "98 (2022 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2022",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "36,708 (2022)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "98 (2022)"
+     }
+    ]
+   },
+   "value_num": 98,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "gibraltar",
+  "field_key": "economy.exchange_rates",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Gibraltar pounds (GIP) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2024",
+      "text": "0.782 (2024 est.)"
+     },
+     {
+      "label": "Exchange rates 2023",
+      "text": "0.805 (2023 est.)"
+     },
+     {
+      "label": "Exchange rates 2022",
+      "text": "0.811 (2022 est.)"
+     },
+     {
+      "label": "Exchange rates 2021",
+      "text": "0.727 (2021 est.)"
+     },
+     {
+      "label": "Exchange rates 2020",
+      "text": "0.78 (2020 est.)"
+     }
+    ]
+   },
+   "value_num": 0.782,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Gibraltar pounds (GIP) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2025",
+      "text": "0.759 (2025)"
+     }
+    ]
+   },
+   "value_num": 0.759,
+   "unit": "local currency units per US dollar",
+   "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "gibraltar",
+  "field_key": "environment.co2_emissions",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 635100,
+   "value_num": 635100,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "15.608 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "15.458 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from consumed natural gas",
+      "text": "150,000 metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 15608000,
+   "unit": "metric tonnes"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-08",
+  "entity_id": "gibraltar",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "100% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "0.45% annual rate of change (2015-20 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "100% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "2.01% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 100,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "6b3132e"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "communications.internet_users",
+  "kind": "source",
+  "prev": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "94% (2016 est.)"
+     }
+    ]
+   },
+   "value_num": 94,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2016",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 94.4,
+   "value_num": 94.4,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "environment.co2_emissions",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total emissions",
+      "text": "15.608 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from petroleum and other liquids",
+      "text": "15.458 million metric tonnes of CO2 (2023 est.)"
+     },
+     {
+      "label": "from consumed natural gas",
+      "text": "150,000 metric tonnes of CO2 (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 15608000,
+   "unit": "metric tonnes"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 635100,
+   "value_num": 635100,
+   "unit": "metric tonnes",
+   "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "people.life_expectancy",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "80.9 years (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "78.1 years"
+     },
+     {
+      "label": "female",
+      "text": "83.8 years"
+     }
+    ]
+   },
+   "value_num": 80.9,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 83.6,
+   "value_num": 83.6,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "people.median_age",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "37.1 years (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "36.2 years"
+     },
+     {
+      "label": "female",
+      "text": "37.5 years"
+     }
+    ]
+   },
+   "value_num": 37.1,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2024-07-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "un-wpp",
+   "license_id": "cc-by-3.0-igo",
+   "method": "estimate",
+   "value": 38.8,
+   "value_num": 38.8,
+   "unit": "years",
+   "release": "World Population Prospects 2024, released 11 July 2024",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  "commit": "7624d2f"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "people.population",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "29,733 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "14,923"
+     },
+     {
+      "label": "female",
+      "text": "14,810"
+     }
+    ]
+   },
+   "value_num": 29733,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 40126,
+   "value_num": 40126,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "c077908"
+ },
+ {
+  "date": "2026-12-03",
+  "entity_id": "gibraltar",
+  "field_key": "people.population_growth",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.16% (2025 est.)"
+   },
+   "value_num": 0.16,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2.01,
+   "value_num": 2.01,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "c077908"
+ }
+]

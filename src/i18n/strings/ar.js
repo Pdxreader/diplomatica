@@ -41,7 +41,7 @@ export default {
 
     breadcrumb: 'الدول',
     lastUpdated: 'آخر تحديث',
-    factsCount: (n) => `${n} معلومة`, sourcesCount: (n) => `${n} مصدرًا`, freshCount: (n) => `${n} من إصدارات 2026`,
+    factsCount: (n) => `${n} معلومة`, refsCount: (n, d) => `${n} مرجعًا من ${d} مجموعة بيانات`, freshCount: (n) => `${n} من إصدارات 2026`,
     cite: 'استشهد', keyFigures: 'أرقام رئيسية',
     whereIs: (n) => `أين تقع ${n}`,
     mapAlt: (n) => `خريطة موقع ${n}`, flagAlt: (n) => `علم ${n}`,

@@ -1,0 +1,51 @@
+[
+ {
+  "date": "2026-12-03",
+  "entity_id": "west-bank",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "approximately 468,300 Israeli settlers live in the West Bank (2022); approximately 236,600 Israeli settlers live in East Jerusalem (2021)",
+    "items": [
+     {
+      "label": "total",
+      "text": "3,310,554 (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "1,682,493"
+     },
+     {
+      "label": "female",
+      "text": "1,628,061"
+     }
+    ]
+   },
+   "value_num": 3310554,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025-12",
+   "as_of": "2025-12-31",
+   "retrieved_at": "2026-12-03",
+   "source_id": "ps-pcbs",
+   "license_id": "pcbs-terms",
+   "method": "estimate",
+   "value": {
+    "text": "about 3.43 million (end of 2025)"
+   },
+   "value_num": 3430000,
+   "unit": "people",
+   "release": "A brief on the status of the Palestinian people at the end of 2025, released 31 December 2025",
+   "url": "https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PalPeopleEnd2025E.pdf"
+  },
+  "commit": "7624d2f"
+ }
+]
