@@ -208,6 +208,99 @@
     ],
     "retrieved_at": "2026-12-11"
   },
+  "crypto-com-chain": {
+    "genesis_date": "2018-11-14",
+    "hashing_algorithm": "Ethash",
+    "homepage": "https://cronos.org/",
+    "whitepaper": "https://whitepaper.cronos.org/",
+    "github": "https://github.com/crypto-org-chain/chain-main",
+    "explorer": "https://etherscan.io/token/0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b",
+    "categories": [
+      "Smart Contract Platform",
+      "Exchange-based Tokens",
+      "Centralized Exchange (CEX) Token",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "GMCI Layer 1 Index",
+      "GMCI 30 Index",
+      "GMCI Index"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-13"
+  },
+  "dai": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://makerdao.com/",
+    "whitepaper": "https://makerdao.com/en/whitepaper/",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x6b175474e89094c44da98b954eedeac495271d0f",
+    "categories": [
+      "Stablecoins",
+      "Decentralized Finance (DeFi)",
+      "USD Stablecoin",
+      "Ethereum Ecosystem",
+      "Crypto-backed Stablecoin",
+      "Fiat-backed Stablecoin"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-13"
+  },
+  "ethena-usde": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://app.ethena.fi/",
+    "whitepaper": "https://ethena-labs.gitbook.io/",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "BNB Chain Ecosystem",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Metis Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "monad",
+      "plasma",
+      "metis-andromeda",
+      "swellchain",
+      "kava",
+      "berachain",
+      "mantle",
+      "x-layer",
+      "binance-smart-chain",
+      "hyperevm",
+      "mode",
+      "fraxtal",
+      "the-open-network",
+      "hyperliquid",
+      "aptos",
+      "solana",
+      "base",
+      "megaeth",
+      "avalanche",
+      "blast",
+      "optimistic-ethereum",
+      "arbitrum-one",
+      "manta-pacific",
+      "morph-l2",
+      "scroll",
+      "zircuit",
+      "robinhood",
+      "linea",
+      "zksync"
+    ],
+    "retrieved_at": "2026-12-13"
+  },
   "ethereum": {
     "genesis_date": "2015-07-30",
     "hashing_algorithm": "Ethash",
@@ -326,6 +419,26 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-12"
+  },
+  "polkadot": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://polkadot.com/",
+    "whitepaper": "https://polkadot.com/papers/Polkadot-whitepaper.pdf",
+    "github": "https://github.com/paritytech/polkadot-sdk",
+    "explorer": "https://polkadot.subscan.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Polkadot Ecosystem",
+      "Proof of Stake (PoS)",
+      "Layer 0 (L0)",
+      "Pantera Capital Portfolio",
+      "GMCI 30 Index",
+      "GMCI Index",
+      "Made in USA"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-13"
   },
   "ripple": {
     "genesis_date": null,
