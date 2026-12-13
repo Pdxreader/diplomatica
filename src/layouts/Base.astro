@@ -7,6 +7,8 @@ import { strings, translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
 import { guideStrings } from '../i18n/guides.js';
 import { widgetStrings } from '../i18n/widgets.js';
+import { searchStrings } from '../i18n/search.js';
+import Search from '../components/Search.astro';
 
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
@@ -19,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const { lang, path: basePath } = splitLang(Astro.url.pathname);
 const T = lang === 'en' ? null : strings(lang).ui;
 const GS = guideStrings(lang).common;
+const SS = searchStrings(lang);
 const active = LOCALES.filter((l) => translatedLangs().includes(l.code));
 // Other language versions of this page, for hreflang links and the language menu.
 const rankKeys = translatedRankKeys();
@@ -116,6 +119,10 @@ const ogImage = new URL(image.path, Astro.site).href;
           <a class="optional-sm" href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>{T ? T.nav.api : 'API'}</a>
           <a class="optional" href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>{T ? T.nav.about : 'About'}</a>
         </nav>
+        <a class="search-btn" href={L('/search/')} data-search-open aria-label={SS.label} title={SS.shortcut} aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>{SS.button}</span><kbd aria-hidden="true">/</kbd>
+        </a>
         <details class="lang-menu">
           <summary aria-label={T ? T.language : 'Language'} title={T ? T.language : 'Language'}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 5.9 3.8 9.5s-1.3 6.8-3.8 9.5M12 2.5C9.5 5.2 8.2 8.4 8.2 12s1.3 6.8 3.8 9.5"/></svg>
@@ -186,6 +193,10 @@ const ogImage = new URL(image.path, Astro.site).href;
     <main class="wrap" id="main" tabindex="-1">
       <slot />
     </main>
+    <dialog class="search-dialog" id="search-dialog" aria-label={SS.label}>
+      <Search lang={lang} id="search-dialog" />
+      <div class="search-dialog-foot"><span>{SS.shortcut}</span><button type="button" data-search-close>{SS.close}</button></div>
+    </dialog>
     {T ? (
       <footer class="site-footer">
         <div class="wrap">
