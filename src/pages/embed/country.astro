@@ -1,0 +1,98 @@
+---
+// Embeddable country fact card: /embed/country/?c=japan&lang=es&theme=dark.
+// One page for every country and language (the hosting plan has a file limit), filled
+// in the browser from /embed/data/cards-{lang}.json. Each fact shows its period, source
+// and license, and the card links to the full country page. No cookies, no analytics.
+import '../../styles/global.css';
+import { SITE } from '../../lib/data.js';
+import { WIDGET_LANGS } from '../../lib/widgets.js';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <script is:inline>
+    // Light unless the embedding site asks for ?theme=dark or ?theme=auto (follow the reader).
+    (() => { const t = new URLSearchParams(location.search).get('theme'); if (t !== 'auto') document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; })();
+  </script>
+  <link rel="canonical" href={`${SITE}/widgets/`} />
+  <title>Country Facts | Diplomatica</title>
+  <base target="_blank" />
+</head>
+<body class="embed-card">
+  <article class="card" data-langs={WIDGET_LANGS.join(' ')}>
+    <header>
+      <img class="flag" alt="" width="56" height="42" hidden />
+      <h1>Country Facts</h1>
+    </header>
+    <dl class="wf-list"></dl>
+    <p class="msg" hidden></p>
+    <noscript><p class="msg"><a href={`${SITE}/countries/`}>Country facts at diplomatica.io</a></p></noscript>
+    <footer>
+      <a class="more" href={`${SITE}/countries/`}>diplomatica.io</a>
+      <a class="brand" href={`${SITE}/`}>Diplomatica Factbook</a>
+    </footer>
+  </article>
+  <script is:inline>
+    (() => {
+      const q = new URLSearchParams(location.search);
+      const card = document.querySelector('.card');
+      const langs = card.dataset.langs.split(' ');
+      const lang = langs.includes(q.get('lang')) ? q.get('lang') : 'en';
+      const id = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      const $ = (s) => card.querySelector(s);
+      const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+      fetch(`/embed/data/cards-${lang}.json`).then((r) => r.json()).then((d) => {
+        document.documentElement.lang = d.locale;
+        document.documentElement.dir = d.dir;
+        const c = d.countries[id];
+        $('.brand').href = lang === 'en' ? 'https://diplomatica.io/' : `https://diplomatica.io/${lang}/`;
+        $('.brand').textContent = d.text.via;
+        if (!c) { const m = $('.msg'); m.hidden = false; m.textContent = d.text.missing; $('.more').href = 'https://diplomatica.io/widgets/'; return; }
+        document.title = `${c.name} | Diplomatica`;
+        $('h1').textContent = c.name;
+        if (c.flag) { const f = $('.flag'); f.src = c.flag; f.hidden = false; }
+        const dl = $('.wf-list');
+        for (const [label, text, period, source, license] of c.facts) {
+          const row = el('div', 'wf');
+          row.append(el('dt', null, label));
+          const dd = el('dd');
+          dd.append(el('span', 'v', text));
+          const meta = el('span', 'm', [period, source].filter(Boolean).join(' · ') + ' · ');
+          const url = d.licenses[license];
+          const lic = el(url ? 'a' : 'span', null, license);
+          if (url) { lic.href = url; lic.rel = 'license'; }
+          meta.append(lic);
+          dd.append(meta);
+          row.append(dd);
+          dl.append(row);
+        }
+        $('.more').href = c.url;
+        $('.more').textContent = `${d.text.more.replace('{name}', c.name)} ${d.dir === 'rtl' ? '←' : '→'}`;
+      }).catch(() => { const m = $('.msg'); m.hidden = false; m.textContent = 'diplomatica.io'; });
+    })();
+  </script>
+  <style is:global>
+    body.embed-card { margin: 0; background: transparent; font-family: var(--sans); color: var(--ink); }
+    .embed-card .card { box-sizing: border-box; max-width: 520px; min-height: 100vh; margin: 0; padding: 18px 20px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; }
+    .embed-card header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .embed-card .flag { width: 56px; height: 42px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); flex: none; }
+    .embed-card h1 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; margin: 0; }
+    .embed-card .wf-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; flex: 1; align-content: start; }
+    .embed-card .wf { border-top: 1px solid var(--line); padding-top: 7px; min-width: 0; }
+    .embed-card dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+    .embed-card dd { margin: 0; }
+    .embed-card .v { display: block; font-family: var(--sans); font-size: 1.1rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+    .embed-card .m { display: block; font-family: var(--sans); font-size: .68rem; line-height: 1.3; color: var(--ink-3); margin-top: 2px; }
+    .embed-card .m a { color: inherit; }
+    .embed-card .msg { color: var(--ink-2); }
+    .embed-card footer { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: .85rem; }
+    .embed-card footer a { color: var(--accent); }
+    .embed-card .more { font-weight: 600; }
+    .embed-card .brand { color: var(--ink-3) !important; font-size: .78rem; text-decoration: none; }
+    @media (max-width: 380px) { .embed-card .card { padding: 12px 14px 10px; } .embed-card header { margin-bottom: 8px; } .embed-card .flag { width: 44px; height: 33px; } .embed-card .wf-list { gap: 6px 12px; } .embed-card .v { font-size: .98rem; } .embed-card .m { font-size: .64rem; } .embed-card h1 { font-size: 1.3rem; } .embed-card footer { font-size: .8rem; margin-top: 8px; padding-top: 8px; } .embed-card .brand { display: none; } }
+  </style>
+</body>
+</html>

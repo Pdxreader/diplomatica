@@ -1,0 +1,62 @@
+// English text for the embeddable widgets: the /widgets/ page, the country card
+// (/embed/country/), the translated ranking embeds and the "embed" boxes on country and
+// ranking pages. Every language file has the same keys (tests/widgets.test.mjs checks).
+export const EN = {
+  link: 'Widgets for your site',
+  title: 'Free Country Data Widgets for Your Website',
+  h1: 'Free Country Data Widgets',
+  desc: 'Free embeddable country fact cards and ranking charts for your website or blog. Every figure shows its source, license and year, and updates on its own.',
+  imageAlt: 'Free country data widgets: country fact cards and ranking charts',
+  lede: 'Add a country fact card or a ranking chart to your website, blog, class page or newsletter archive. Pick what you want, copy the code and paste it into your page. Every figure carries its source, license and year, and the widgets update when our data does.',
+  crumb: 'Widgets',
+  countryH: 'Country fact card',
+  countryP: (n) => `Capital, population, area, GDP and life expectancy for any of ${n} countries and territories, with the flag and a link to the full country page.`,
+  rankH: 'Ranking chart',
+  rankP: 'The top 10 countries for an indicator such as population, GDP or life expectancy, as a bar chart with the year and source.',
+  pickCountry: 'Country',
+  pickRank: 'Indicator',
+  pickLang: 'Language',
+  pickTheme: 'Colors',
+  themes: { light: 'Light', dark: 'Dark', auto: "Follow the reader's setting" },
+  preview: 'Preview',
+  code: 'Paste this code into your page',
+  copy: 'Copy code',
+  copied: 'Copied',
+  howH: 'How to add a widget',
+  how: [
+    'Choose a country or an indicator above, and the language and colors.',
+    'Copy the code. It is an iframe plus one line of credit text with a link.',
+    'Paste it into your page as HTML. In WordPress, use a Custom HTML block; in Squarespace, a Code block; in Wix, Embed code; in Google Sites, Embed.',
+  ],
+  termsH: 'Terms of use',
+  terms: 'The widgets are free for any site, including commercial ones. Please keep the credit line under the widget: it names the source and links to the page the figures come from. Most figures are public domain or CC BY 4.0; each one shows its own license, and our <a href="/sources/" hreflang="en">sources page</a> lists them all.',
+  quickH: 'Quick answers',
+  qa: [
+    ['Are the widgets free?', 'Yes. There is no sign-up, no key and no charge, for personal, school and commercial sites alike. We only ask that you keep the credit line with its link.'],
+    ['Do the figures update?', 'Yes. The widget reads our current data each time it loads, so when a new population or GDP release reaches Diplomatica, your page shows it without any change on your side. Each figure keeps its own year so readers can see how recent it is.'],
+    ['Do the widgets track my readers?', 'No. The widgets set no cookies and run no analytics or advertising code. They load a page and a small data file from diplomatica.io, and nothing else.'],
+    ['Can I change the size or colors?', 'Change the width and height in the code to fit your layout. Choose light, dark, or follow the reader’s system setting above. The card works from about 300 pixels wide.'],
+    ['Which languages are available?', 'English, Spanish, Chinese, Japanese, Korean, Arabic, French, Portuguese and German. Country names, numbers and dates follow the language you choose.'],
+  ],
+  // Inside the widgets.
+  card: {
+    more: (n) => `More about ${n} at diplomatica.io`,
+    via: 'Diplomatica Factbook',
+    missing: 'Choose a country at diplomatica.io/widgets/',
+    capitalOf: 'Capital',
+  },
+  rankSource: 'Source',
+  rankFull: (n) => `Full ranking of ${n} countries at diplomatica.io`,
+  // Snippet text (goes on other people's pages).
+  snipCountryTitle: (n) => `${n} country facts (Diplomatica)`,
+  snipCountryCredit: (n) => `${n} country facts, Diplomatica Factbook`,
+  snipRankTitle: (l) => `${l} by country (Diplomatica)`,
+  snipRankCredit: (l) => `${l} by country, Diplomatica Factbook`,
+  snipSource: 'Source',
+  // Boxes on country and ranking pages.
+  embedCountry: 'Embed a fact card for this country',
+  embedRank: 'Embed or share this chart',
+  embedP: 'Free to use with a link back. Paste this into your page:',
+  embedMore: 'More widgets, languages and colors',
+  llms: 'Free embeddable country fact cards and top-10 ranking charts (iframe code, 9 languages, every figure with its source, license and year)',
+};
