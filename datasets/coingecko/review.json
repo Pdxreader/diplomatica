@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -78,7 +78,7 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 46
+      "market_cap_rank": 45
     },
     {
       "id": "falcon-finance",
@@ -99,27 +99,27 @@
       "market_cap_rank": 51
     },
     {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 54
+    },
+    {
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
-      "market_cap_rank": 54
+      "market_cap_rank": 55
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 55
+      "market_cap_rank": 56
     },
     {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
-      "market_cap_rank": 56
-    },
-    {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
       "market_cap_rank": 57
     },
     {
@@ -147,15 +147,15 @@
       "market_cap_rank": 61
     },
     {
-      "id": "aster-2",
-      "symbol": "ASTER",
-      "name": "Aster",
-      "market_cap_rank": 63
-    },
-    {
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
+      "market_cap_rank": 63
+    },
+    {
+      "id": "aster-2",
+      "symbol": "ASTER",
+      "name": "Aster",
       "market_cap_rank": 64
     },
     {
@@ -174,7 +174,7 @@
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 74
+      "market_cap_rank": 73
     },
     {
       "id": "gatechain-token",
@@ -189,21 +189,21 @@
       "market_cap_rank": 76
     },
     {
+      "id": "pi-network",
+      "symbol": "PI",
+      "name": "Pi Network",
+      "market_cap_rank": 77
+    },
+    {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 77
+      "market_cap_rank": 78
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 82
-    },
-    {
-      "id": "pi-network",
-      "symbol": "PI",
-      "name": "Pi Network",
       "market_cap_rank": 83
     },
     {
@@ -228,24 +228,24 @@
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 90
-    },
-    {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 91
+      "market_cap_rank": 89
     },
     {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
+      "market_cap_rank": 91
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 92
     },
     {
@@ -270,7 +270,7 @@
       "id": "eutbl",
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
-      "market_cap_rank": 97
+      "market_cap_rank": 96
     },
     {
       "id": "xdce-crowd-sale",

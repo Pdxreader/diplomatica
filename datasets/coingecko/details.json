@@ -35,6 +35,28 @@
     ],
     "retrieved_at": "2026-12-13"
   },
+  "aptos": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://aptosfoundation.org",
+    "whitepaper": "https://github.com/aptos-labs/developer-docs/blob/main/static/papers/Aptos-Whitepaper.pdf",
+    "github": "https://github.com/aptos-labs",
+    "explorer": "https://aptscan.ai/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Aptos Ecosystem",
+      "FTX Holdings",
+      "Coinbase Ventures Portfolio",
+      "Multicoin Capital Portfolio",
+      "Proof of Stake (PoS)",
+      "DragonFly Capital Portfolio"
+    ],
+    "platforms": [
+      "aptos"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
   "avalanche-2": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -307,6 +329,46 @@
     ],
     "retrieved_at": "2026-12-13"
   },
+  "ethena": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.ethena.fi/",
+    "whitepaper": "https://ethena-labs.gitbook.io/",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x57e114b691db790c35207b2e685d4a43181e6061",
+    "categories": [
+      "Decentralized Finance (DeFi)",
+      "Binance Launchpool",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Metis Ecosystem",
+      "Optimism Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "mantle",
+      "metis-andromeda",
+      "fraxtal",
+      "kava",
+      "zircuit",
+      "swellchain",
+      "morph-l2",
+      "mode",
+      "the-open-network",
+      "base",
+      "arbitrum-one",
+      "blast",
+      "optimistic-ethereum",
+      "avalanche",
+      "solana",
+      "manta-pacific",
+      "scroll",
+      "zksync"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
   "ethena-usde": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -420,6 +482,30 @@
     ],
     "retrieved_at": "2026-12-11"
   },
+  "internet-computer": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://internetcomputer.org/",
+    "whitepaper": "https://internetcomputer.org/whitepaper.pdf",
+    "github": "https://github.com/dfinity/ic",
+    "explorer": "https://dashboard.internetcomputer.org/canister/ryjl3-tyaaa-aaaaa-aaaba-cai",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "Infrastructure",
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "Internet Computer Ecosystem",
+      "Base Ecosystem",
+      "Alleged SEC Securities"
+    ],
+    "platforms": [
+      "internet-computer",
+      "base",
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
   "leo-token": {
     "genesis_date": "2019-05-20",
     "hashing_algorithm": null,
@@ -499,6 +585,26 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-12"
+  },
+  "near": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://near.org/",
+    "whitepaper": "https://near.org/papers/the-official-near-white-paper/",
+    "github": "https://github.com/nearprotocol/nearcore",
+    "explorer": "https://nearblocks.io",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Near Protocol Ecosystem",
+      "Alleged SEC Securities",
+      "FTX Holdings",
+      "Data Availability",
+      "Coinbase Ventures Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-14"
   },
   "polkadot": {
     "genesis_date": null,
