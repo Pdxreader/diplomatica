@@ -1,0 +1,10 @@
+---
+// A drawn image on a page (src/lib/page-images.js): fixed width and height so the page
+// doesn't shift, lazy loading below the fold, alt text, and a visible caption that
+// names what the image shows and credits its sources and licence (in the slot).
+const { img, alt = img.alt, caption, eager = false, max = 820 } = Astro.props;
+---
+<figure class="locator page-fig" style={`max-width:${max}px`}>
+  <img src={img.path} width={img.width} height={img.height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchpriority: 'high' } : {})} />
+  <figcaption>{caption && <strong>{caption}. </strong>}<slot /></figcaption>
+</figure>

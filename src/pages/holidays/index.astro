@@ -17,7 +17,7 @@ const jsonld = [
   breadcrumbs([['Public holidays', '/holidays/']]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="holidays">
+<Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <h1 style="margin-top:40px">Public Holidays by Country</h1>
   <p class="lede">Every national public holiday in {years.join(' and ')} for {rows.length} countries and territories, with the weekday, long weekends, one-day bridges and a calendar file you can import.</p>
   <p class="small">Most holidays in {latest}: {counts.slice(0, 5).map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. Fewest nationwide: {counts.slice(-3).reverse().map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. <a href="/rank/travel.public_holiday_count/">Full ranking</a>.</p>
