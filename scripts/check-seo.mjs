@@ -60,6 +60,10 @@ const pathOf = (rel) => rel.replace(/index\.html$/, '').replace(/\.html$/, '/');
 // The home page's <h1> is a tagline sentence, not a title.
 const TAGLINE_H1 = new Set(['/']);
 let defaultImage = 0, noModified = 0;
+// Indexable pages with no content image (an <img> with alt text, or an inline <svg role="img">
+// inside <main>), counted by section. A warning for now: new pages should have one
+// (docs/new-page-checklist.md, Images).
+const noImage = new Map();
 const noindexed = new Set();
 
 // Text that tells a language model what to do. SearchInject-style filters (Google and
@@ -104,6 +108,11 @@ for (const f of html) {
   for (const m of src.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) if (!resolves(decode(m[1]).replace(SITE, '') || '/')) err(rel, `hreflang alternate ${m[1]} does not exist`);
   for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) err(rel, `<img> without alt text: ${m[0].slice(0, 90)}`);
   if (!/"dateModified"/.test(src)) noModified++;
+  const main = src.split(/<main\b/)[1] ?? '';
+  if (!/<img\b[^>]*\salt="[^"]+"/.test(main) && !/<svg\b[^>]*role="img"/.test(main)) {
+    const sec = p.split('/').filter((x) => x && !LANGS.has(x))[0] ?? '(home)';
+    noImage.set(sec, (noImage.get(sec) ?? 0) + 1);
+  }
   const lang = p.split('/')[1];
   if (!LANGS.has(lang)) {
     const t = title && decode(title).replace(/ \| Diplomatica$/, '');
@@ -192,6 +201,11 @@ for (const seg of new Set([...inSitemap].map((u) => u.split('/')[1]).filter((x) 
   if (!llms.includes(`/${seg}/`) && !llms.includes(`/${seg}.`)) err('llms.txt', `does not mention the /${seg}/ section`);
 }
 if (defaultImage) warn.push(`${defaultImage} pages use the generic /og.png share image (pages in a section should have their own card)`);
+if (noImage.size) {
+  const total = [...noImage.values()].reduce((a, b) => a + b, 0);
+  const top = [...noImage].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `/${k}/ ${n}`).join(', ');
+  warn.unshift(`${total} indexable pages have no content image with alt text (see docs/new-page-checklist.md, Images). Most: ${top}`);
+}
 if (noModified) warn.push(`${noModified} pages have no dateModified in their JSON-LD`);
 
 const unique = [...new Set(errors)];
