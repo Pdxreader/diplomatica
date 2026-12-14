@@ -24,7 +24,7 @@
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 24
+      "market_cap_rank": 26
     },
     {
       "id": "ripple-usd",
@@ -60,7 +60,7 @@
       "id": "spiko-amundi-overnight-swap-fund-eur",
       "symbol": "EURSAFO",
       "name": "Spiko Amundi Overnight Swap Fund (EUR)",
-      "market_cap_rank": 37
+      "market_cap_rank": 36
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
@@ -78,7 +78,7 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 45
+      "market_cap_rank": 44
     },
     {
       "id": "falcon-finance",
@@ -117,15 +117,15 @@
       "market_cap_rank": 56
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 57
-    },
-    {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
+      "market_cap_rank": 57
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 58
     },
     {
@@ -177,21 +177,21 @@
       "market_cap_rank": 73
     },
     {
+      "id": "pi-network",
+      "symbol": "PI",
+      "name": "Pi Network",
+      "market_cap_rank": 75
+    },
+    {
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 75
+      "market_cap_rank": 76
     },
     {
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 76
-    },
-    {
-      "id": "pi-network",
-      "symbol": "PI",
-      "name": "Pi Network",
       "market_cap_rank": 77
     },
     {
@@ -201,15 +201,15 @@
       "market_cap_rank": 78
     },
     {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 83
-    },
-    {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
       "market_cap_rank": 84
     },
     {
@@ -222,7 +222,7 @@
       "id": "kucoin-shares",
       "symbol": "KCS",
       "name": "KuCoin",
-      "market_cap_rank": 86
+      "market_cap_rank": 87
     },
     {
       "id": "beldex",
@@ -234,7 +234,7 @@
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 89
+      "market_cap_rank": 90
     },
     {
       "id": "nexo",
@@ -270,7 +270,7 @@
       "id": "eutbl",
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
-      "market_cap_rank": 96
+      "market_cap_rank": 97
     },
     {
       "id": "xdce-crowd-sale",

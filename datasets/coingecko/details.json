@@ -440,6 +440,22 @@
     "platforms": [],
     "retrieved_at": "2026-12-10"
   },
+  "ethereum-classic": {
+    "genesis_date": "2015-07-30",
+    "hashing_algorithm": "Ethash",
+    "homepage": "https://ethereumclassic.org",
+    "whitepaper": null,
+    "github": "https://github.com/ethereumclassic/ethereumclassic.github.io",
+    "explorer": "https://etc.tokenview.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Proof of Work (PoW)",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-14"
+  },
   "hedera-hashgraph": {
     "genesis_date": null,
     "hashing_algorithm": "Directed Acyclic Graph (DAG)",
@@ -606,6 +622,52 @@
     "platforms": [],
     "retrieved_at": "2026-12-14"
   },
+  "okb": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.okx.com/",
+    "whitepaper": null,
+    "github": null,
+    "explorer": "https://ethplorer.io/address/0x75231f58b43240c9718dd58b4967c5114342a86c",
+    "categories": [
+      "Smart Contract Platform",
+      "Exchange-based Tokens",
+      "Centralized Exchange (CEX) Token",
+      "Ethereum Ecosystem",
+      "Layer 2 (L2)",
+      "Sora Ecosystem",
+      "OKT Chain Ecosystem",
+      "GMCI 30 Index"
+    ],
+    "platforms": [
+      "ethereum",
+      "okex-chain",
+      "sora"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
+  "ondo-finance": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://ondo.foundation/",
+    "whitepaper": "https://blog.ondo.foundation/unlocking-ondo-a-proposal-from-the-ondo-foundation/",
+    "github": "https://github.com/ondoprotocol/ondo-protocol",
+    "explorer": "https://etherscan.io/address/0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+    "categories": [
+      "Decentralized Finance (DeFi)",
+      "Ethereum Ecosystem",
+      "Real World Assets (RWA)",
+      "Coinbase Ventures Portfolio",
+      "Pantera Capital Portfolio",
+      "GMCI DeFi Index",
+      "RWA Protocol",
+      "GMCI Index"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
   "polkadot": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -625,6 +687,26 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-13"
+  },
+  "polygon-ecosystem-token": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://polygon.technology/",
+    "whitepaper": "https://polygon.technology/papers/pol-whitepaper",
+    "github": "https://github.com/0xpolygon",
+    "explorer": "https://etherscan.io/token/0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
+    "categories": [
+      "Smart Contract Platform",
+      "Polygon Ecosystem",
+      "Ethereum Ecosystem",
+      "Layer 2 (L2)",
+      "Zero Knowledge (ZK)"
+    ],
+    "platforms": [
+      "ethereum",
+      "polygon-pos"
+    ],
+    "retrieved_at": "2026-12-14"
   },
   "ripple": {
     "genesis_date": null,
