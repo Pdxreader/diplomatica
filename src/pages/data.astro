@@ -1,8 +1,12 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { ownImageObject as pageOwnImage } from '../lib/seo.js';
 import Base from '../layouts/Base.astro';
 import { SITE, getEntities, publicFields, getSources } from '../lib/data.js';
 import { licenseUrl, BUILD_DATE } from '../lib/seo.js';
-const jsonld = [{
+const pageImg = { path: '/media/cards/ai-api.jpg', width: 1200, height: 630, alt: 'Country facts API for AI assistants: MCP server, JSON API and Markdown' };
+const jsonld = [
+  { ...pageOwnImage(pageImg), representativeOfPage: true },{
   '@type': 'DataCatalog',
   '@id': `${SITE}/data/#catalog`,
   name: 'Diplomatica Factbook',
@@ -35,6 +39,7 @@ const example = `{
   <div class="prose">
     <h1 style="margin-top:40px">Data and API</h1>
     <p class="lede">Everything on this site is also JSON. No key is needed. Each fact comes with its source, license, period and a ready-made citation, so agents and apps can quote it exactly.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Image: Diplomatica, CC BY 4.0, drawn from Natural Earth (public domain).</PageFigure>
 
     <h2>Endpoints</h2>
     <div class="table-wrap">

@@ -1,4 +1,5 @@
 ---
+import CardFigure from '../CardFigure.astro';
 // Data Freshness and Coverage (/freshness/ and /{lang}/freshness/): how recent the facts on
 // country pages are, when each source was last checked, what each covers, and the latest
 // values that changed (from data/changes, see scripts/build-changes.mjs). Every figure is
@@ -72,6 +73,7 @@ const jsonld = [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href={L('/')}>Diplomatica</a> / <a href="/data/">{F.crumb}</a> / {F.title}</nav>
     <h1>{lang === 'en' ? titleCase(F.h1) : F.h1}</h1>
     <p class="lede">{F.lede(x)}</p>
+    <CardFigure image={image} lang={lang} />
 
     <ul class="fresh-tiles">
       {tiles.map(([n, txt]) => <li><b>{n}</b> <span>{txt}</span></li>)}

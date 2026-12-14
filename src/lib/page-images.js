@@ -289,3 +289,181 @@ export function capitalsMapSvg() {
     credit: 'Capitals: CIA World Factbook final edition. Map: Diplomatica, from Natural Earth. CC BY 4.0',
   });
 }
+
+// ---- Field maps (/field/{key}/) --------------------------------------------------
+// Numbers: five quantile classes, as on ranking pages. Lists and text: the four items
+// countries list most often. Anything else: which places have an entry.
+import { getField, publicFields, ranking, formatNum, getEntities, currentValue } from './data.js';
+import { classes } from './charts.js';
+import { listItems } from './field-summary.js';
+import { fieldPage } from './index-policy.js';
+import { commonYear } from './seo.js';
+
+const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let fieldSlugs;
+// Descriptive file names from the field's label; the category is added when two labels match.
+const fieldSlug = (key) => {
+  if (!fieldSlugs) {
+    fieldSlugs = new Map();
+    const fs2 = publicFields();
+    const count = new Map();
+    for (const f of fs2) count.set(slugify(f.label), (count.get(slugify(f.label)) ?? 0) + 1);
+    for (const f of fs2) { const s = slugify(f.label); fieldSlugs.set(f.key, `${count.get(s) > 1 ? `${s}-${slugify(f.key.replace('.', ' '))}` : s}-by-country-map`); }
+  }
+  return fieldSlugs.get(key);
+};
+export const fieldImagePath = (key) => `/media/fields/${fieldSlug(key)}.svg`;
+export const fieldMapKeys = () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => f.key);
+const SEQ = ['#d6ebe8', '#9fcfd2', '#5aa9ae', '#1f7f87', '#0b4a52'];
+const CAT = ['#0e5a63', '#c0392b', '#e0a030', '#6a5acd'];
+const textOf = (obs) => obs.value?.text ?? (typeof obs.value === 'string' ? obs.value : null);
+
+function fieldModel(key) {
+  const f = getField(key);
+  const rows = getEntities().map((e) => ({ entity: e, obs: currentValue(e.id, key) })).filter((r) => r.obs);
+  const year = commonYear(rows.map((r) => r.obs));
+  if (f.rankable) {
+    const r = ranking(key);
+    if (r.length >= 10) {
+      const { classOf, legend } = classes(r, f);
+      return { f, year, kind: 'scale', n: r.length, fill: (id) => classOf(id), legend: legend.map((l, i) => ({ color: SEQ[i], text: `${l.from} to ${l.to}` })) };
+    }
+  }
+  const lists = new Map(rows.map((r) => [r.entity.id, new Set(textOf(r.obs) ? listItems(textOf(r.obs)) : [])]));
+  const freq = new Map();
+  for (const s of lists.values()) for (const it of s) freq.set(it, (freq.get(it) ?? 0) + 1);
+  const top = [...freq].filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([it]) => it);
+  const has = new Set(rows.map((r) => r.entity.id));
+  if (top.length >= 2) {
+    return {
+      f, year, kind: 'items', n: rows.length, top,
+      fill: (id) => { if (!has.has(id)) return null; const i = top.findIndex((t) => lists.get(id).has(t)); return i < 0 ? 'other' : `c${i}`; },
+      legend: [...top.map((t, i) => ({ color: CAT[i], text: `${t} (${freq.get(t)})` })), { color: '#cfc8b8', text: 'other entry' }],
+    };
+  }
+  return { f, year, kind: 'coverage', n: rows.length, fill: (id) => (has.has(id) ? 'other' : null), legend: [{ color: '#0e5a63', text: `has an entry (${rows.length})` }] };
+}
+
+export function fieldImage(key) {
+  const m = fieldModel(key), label = m.f.label;
+  const what = m.kind === 'scale' ? `${label} by country${m.year ? ` (${m.year})` : ''}, shaded in five groups from lowest to highest`
+    : m.kind === 'items' ? `${label} by country: the ${m.top.length} entries listed most often (${m.top.join(', ')})`
+    : `places with an entry for ${label.charAt(0).toLowerCase() + label.slice(1)} (${m.n})`;
+  return {
+    path: fieldImagePath(key), width: 1000, height: worldMap().height + 24 + 30 * Math.ceil(m.legend.length / 3),
+    name: `World map of ${label.charAt(0).toLowerCase() + label.slice(1)} by country`,
+    alt: `World map of ${what}.`,
+    caption: `${label} by country${m.year ? `, ${m.year}` : ''}`,
+  };
+}
+
+export function fieldMapSvg(key) {
+  const m = fieldModel(key), wm = worldMap(), img = fieldImage(key);
+  const cls = (id) => { const c = m.fill(id); return c == null ? 'lo' : m.kind === 'scale' ? `s${c}` : c === 'other' ? (m.kind === 'coverage' ? 'c0' : 'ot') : c; };
+  const groups = new Map();
+  for (const [id, d] of Object.entries(wm.paths)) { const c = cls(id); groups.set(c, (groups.get(c) ?? '') + d); }
+  const legendY = wm.height + 6;
+  const legend = m.legend.map((l, i) => {
+    const x = 12 + (i % 3) * 330, y = legendY + Math.floor(i / 3) * 30;
+    return `<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${l.color}"/><text class="lg" x="${x + 24}" y="${y + 13}">${esc(l.text.length > 44 ? `${l.text.slice(0, 42)}…` : l.text)}</text>`;
+  }).join('');
+  const css = [...SEQ.map((c, i) => `.s${i}{fill:${c}}`), ...CAT.map((c, i) => `.c${i}{fill:${c}}`), '.ot{fill:#cfc8b8}', '.lo{fill:#ece8de}'].join('');
+  const src = m.f.rankable ? 'Values: each country\'s latest cited figure' : 'Entries: each country\'s cited entry';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${img.width} ${img.height}" width="${img.width}" height="${img.height}" role="img" aria-labelledby="t d">
+<title id="t">${esc(img.name)}</title>
+<desc id="d">${esc(img.alt)}</desc>
+<style>.bg{fill:#f8f6f1}.c path{stroke:#f8f6f1;stroke-width:.5}${css}.lg{font:400 13px ${FONT};fill:#33373d}.cr{font:400 11px ${FONT};fill:#6f747c}
+@media (prefers-color-scheme:dark){.bg{fill:#121417}.c path{stroke:#121417}.lo{fill:#2b3035}.ot{fill:#4a4f57}.lg{fill:#ecebe6}.cr{fill:#8e9399}}</style>
+<rect class="bg" width="${img.width}" height="${img.height}"/>
+<g class="c">${[...groups].map(([c, d]) => `<path class="${c}" d="${d}"/>`).join('')}</g>
+${legend}
+<text class="cr" x="${img.width - 8}" y="${img.height - 8}" text-anchor="end">${esc(`${src}, with source and year on diplomatica.io/field/${key}/. Map: Diplomatica, Natural Earth. CC BY 4.0`)}</text>
+</svg>
+`;
+}
+
+// ---- Existing locator maps (security and sanctions pages) ----------------------------
+export function locatorImageObject(m, about) {
+  return { ...drawnImageObject({ ...m, name: m.alt, caption: m.alt }, { about }), acquireLicensePage: `${SITE}/image-credits/#maps` };
+}
+
+// ---- Lesson maps (/teach/{slug}/) -------------------------------------------------------
+export const lessonImagePath = (slug) => `/media/teach/${slug}-countries-map.svg`;
+export function lessonMapSvg(ids, title, credit) {
+  const set = new Set(ids);
+  const pts = ids.map((id) => getEntity(id)).filter((e) => e?.centroid).map((e) => { const [x, y] = worldXY(e.centroid[1], e.centroid[0]); return `<text class="lb" x="${x.toFixed(1)}" y="${(y - 9).toFixed(1)}">${esc(e.name)}</text>`; }).join('');
+  return worldSvg({
+    title, desc: `${title}: ${ids.map((id) => getEntity(id)?.name).filter(Boolean).join(', ')}.`,
+    fill: (id) => (set.has(id) ? 'hi' : 'lo'),
+    extra: `<style>${LAND}.lb{font:700 13px ${FONT};fill:#1a1d21;text-anchor:middle;paint-order:stroke;stroke:#f8f6f1;stroke-width:3.5px;stroke-linejoin:round}@media (prefers-color-scheme:dark){.lb{fill:#ecebe6;stroke:#121417}}</style><g>${pts}</g>`,
+    credit,
+  });
+}
+
+// ---- World maps for hubs: regions, ISO codes -------------------------------------------
+export const REGIONS_IMAGE_PATH = '/media/maps/world-countries-by-region.svg';
+export const CODES_IMAGE_PATH = '/media/maps/world-map-iso-country-codes.svg';
+const REGION_COLORS = { Africa: '#e0a030', Europe: '#5aa9ae', 'Middle East': '#c97b5a', 'Central Asia': '#a58bc9', 'South Asia': '#d0607a', 'East and Southeast Asia': '#c0392b', 'North America': '#0e5a63', 'Central America and the Caribbean': '#3f9a6b', 'South America': '#7fb04a', 'Australia and Oceania': '#3b7fc4', Antarctica: '#b9c2c9' };
+export const regionsImage = () => ({ path: REGIONS_IMAGE_PATH, width: 1000, height: worldMap().height + 24 + 60, alt: 'World map of the countries of the world, coloured by region.', name: 'Countries of the world by region' });
+export function regionsMapSvg() {
+  const m = worldMap(), H = m.height + 24 + 60;
+  const regionOf = new Map(getEntities().map((e) => [e.id, e.region]));
+  const names = Object.keys(REGION_COLORS).filter((r) => r !== 'Antarctica');
+  const legend = names.map((r, i) => { const x = 12 + (i % 4) * 245, y = m.height + 4 + Math.floor(i / 4) * 26; return `<rect x="${x}" y="${y}" width="14" height="14" rx="3" fill="${REGION_COLORS[r]}"/><text class="lg" x="${x + 20}" y="${y + 12}">${esc(r)}</text>`; }).join('');
+  const groups = new Map();
+  for (const [id, d] of Object.entries(m.paths)) { const c = REGION_COLORS[regionOf.get(id)] ?? '#e3ded1'; groups.set(c, (groups.get(c) ?? '') + d); }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 ${H}" width="1000" height="${H}" role="img" aria-labelledby="t">
+<title id="t">Countries of the world by region</title>
+<style>.bg{fill:#f8f6f1}.c path{stroke:#f8f6f1;stroke-width:.5}.lg{font:400 13px ${FONT};fill:#33373d}.cr{font:400 11px ${FONT};fill:#6f747c}
+@media (prefers-color-scheme:dark){.bg{fill:#121417}.c path{stroke:#121417}.lg{fill:#ecebe6}.cr{fill:#8e9399}}</style>
+<rect class="bg" width="1000" height="${H}"/>
+<g class="c">${[...groups].map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('')}</g>
+${legend}
+<text class="cr" x="992" y="${H - 6}" text-anchor="end">Regions: CIA World Factbook. Map: Diplomatica, Natural Earth. CC BY 4.0</text>
+</svg>
+`;
+}
+
+// Label each country large enough to hold it with its ISO 3166-1 alpha-2 code, at the
+// middle of its biggest outline on the map.
+export const codesImage = () => ({ path: CODES_IMAGE_PATH, width: 1000, height: worldMap().height + 24, alt: 'World map with each larger country labelled with its two-letter ISO 3166-1 country code.', name: 'World map of ISO country codes' });
+export function codesMapSvg() {
+  const m = worldMap();
+  const labels = [];
+  for (const [id, d] of Object.entries(m.paths)) {
+    const e = id.startsWith('_') ? null : getEntity(id);
+    if (!e?.iso2) continue;
+    let best = null;
+    for (const ring of d.split('M').filter(Boolean)) {
+      const pts = ring.replace(/Z$/, '').split('L').map((p) => p.split(',').map(Number));
+      let a = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]);
+      a = Math.abs(a / 2);
+      if (!best || a > best.a) { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); best = { a, x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 }; }
+    }
+    if (best && best.a > 30) labels.push({ ...best, t: e.iso2 });
+  }
+  // Biggest first; skip a label that would overlap one already placed.
+  const placedBoxes = [];
+  const kept = labels.sort((a, b) => b.a - a.a).filter((l) => {
+    const b = [l.x - 9, l.y - 5, l.x + 9, l.y + 5];
+    if (placedBoxes.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return false;
+    placedBoxes.push(b); return true;
+  }).map((l) => `<text class="cd" x="${l.x.toFixed(1)}" y="${(l.y + 4).toFixed(1)}">${l.t}</text>`);
+  return worldSvg({
+    title: 'World map of ISO country codes', desc: 'Two-letter ISO 3166-1 alpha-2 codes on a world map.', fill: () => 'lo',
+    extra: `<style>${LAND}.cd{font:700 10px ${FONT};fill:#0b4a52;text-anchor:middle}@media (prefers-color-scheme:dark){.cd{fill:#8fd6db}}</style><g>${kept.join('')}</g>`,
+    credit: 'Codes: ISO 3166-1 as listed by the CIA World Factbook. Map: Diplomatica, Natural Earth. CC BY 4.0',
+  });
+}
+
+export function lessonImage(lesson) {
+  const ids = lesson.table?.rows ?? [];
+  if (!ids.length) return null;
+  const names = ids.map((id) => getEntity(id)?.name).filter(Boolean);
+  return {
+    path: lessonImagePath(lesson.slug), width: 1000, height: worldMap().height + 24, ids,
+    name: `${lesson.title}: countries in the lesson`,
+    alt: `World map highlighting the ${names.length} countries students look up in this lesson: ${names.join(', ')}.`,
+    caption: `Countries in this lesson: ${names.join(', ')}`,
+  };
+}

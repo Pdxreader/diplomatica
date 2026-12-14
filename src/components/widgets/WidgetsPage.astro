@@ -1,4 +1,5 @@
 ---
+import CardFigure from '../CardFigure.astro';
 // The widgets page (/widgets/ and /{lang}/widgets/): pick a country card or a ranking
 // chart, see a live preview and copy the code. The code shown before any script runs is
 // the default choice, so the page is complete without JavaScript.
@@ -44,6 +45,7 @@ const themeOpts = ['light', 'dark', 'auto'];
     <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {W.crumb}</nav>
     <h1>{lang === 'en' ? titleCase(W.h1) : W.h1}</h1>
     <p class="lede">{W.lede}</p>
+    <CardFigure image={image} lang={lang} />
 
     <section class="wbuild" aria-labelledby="h-card" data-kind="country">
       <h2 id="h-card">{W.countryH}</h2>

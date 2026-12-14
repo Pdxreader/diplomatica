@@ -73,3 +73,16 @@ test('drawn ImageObjects carry the licence fields', () => {
   const o = drawnImageObject(holidayImage('japan', [...holidayYears().get('japan').keys()][0]));
   for (const k of ['contentUrl', 'creator', 'creditText', 'copyrightNotice', 'license', 'acquireLicensePage', 'width', 'height', 'caption']) assert.ok(o[k], k);
 });
+
+test('every indexed field page has its own world map with a unique file name', async () => {
+  const { fieldMapKeys, fieldImage, fieldMapSvg, regionsMapSvg, codesMapSvg, lessonImage } = await import('../src/lib/page-images.js');
+  const { LESSONS } = await import('../src/lib/lessons.js');
+  const keys = fieldMapKeys();
+  assert.ok(keys.length > 150, `only ${keys.length} field maps`);
+  const paths = keys.map((k) => fieldImage(k).path);
+  assert.equal(new Set(paths).size, paths.length, 'field map file names are unique');
+  for (const k of [keys[0], 'economy.gdp_nominal', 'government.government_type'].filter((k) => keys.includes(k))) wellFormed(fieldMapSvg(k), k);
+  wellFormed(regionsMapSvg(), 'regions');
+  wellFormed(codesMapSvg(), 'codes');
+  for (const l of LESSONS) assert.ok(lessonImage(l)?.alt, `lesson ${l.slug} has a map`);
+});

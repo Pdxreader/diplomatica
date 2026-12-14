@@ -3,8 +3,10 @@
 // official page, plus list entries with an address there. Security section, English only.
 import Base from '../../layouts/Base.astro';
 import SecurityNotice from '../../components/SecurityNotice.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import { locatorImageObject } from '../../lib/page-images.js';
 import { sanctionsSource, sanctionsPages, placeSanctions, sanctionsPath, AUTHORITIES } from '../../lib/sanctions.js';
-import { SITE, flagEmoji, nameIn, NameIn, securityPath, formatNumber, currentValue } from '../../lib/data.js';
+import { getMedia, SITE, flagEmoji, nameIn, NameIn, securityPath, formatNumber, currentValue } from '../../lib/data.js';
 import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { titleCase } from '../../lib/title-case.js';
 
@@ -31,9 +33,10 @@ const title = [`${e.name} sanctions: US, UK and UN programs`, `${e.name} sanctio
 const description = fitDescription([`${The} has ${plural(p.count, 'sanctions program')} named for it: ${who.map((a) => `${p[a.id].length} ${a.short}`).join(', ')}.`, 'Each with a link to the official page, checked ' + longDate(S.checked) + '.']);
 const url = `${SITE}${sanctionsPath(e.id)}`;
 const image = { path: '/media/cards/sanctions.jpg', width: 1200, height: 630, alt: 'Sanctions by country: US, UK and UN sanctions programs' };
+const locMap = getMedia(e.id).locator_map;
 const jsonld = [
   { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: modified,
-    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` }, primaryImageOfPage: ownImageObject(image) },
+    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` }, primaryImageOfPage: locMap ? locatorImageObject(locMap, { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` }) : ownImageObject(image) },
   dataset({
     path: sanctionsPath(e.id), name: `Sanctions programs naming ${the}`, description: `US (OFAC), UK and UN Security Council sanctions programs named for ${the}, with links to the official pages, and counts of sanctions list entries with an address there.`,
     keywords: [`${e.name} sanctions`, `sanctions on ${e.name}`, 'OFAC', 'UK sanctions', 'UN sanctions'], sourceIds: ['sanctions-regimes', ...(p.sdn ? ['ofac-sdn'] : []), ...(p.ukList ? ['uk-sanctions-list'] : [])],
@@ -50,6 +53,8 @@ const others = sanctionsPages().filter((x) => x.entity.id !== e.id).sort((a, b) 
   <SecurityNotice />
   <h1>{e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(e.iso2)} </span>}{titleCase(`${e.name} sanctions`)}</h1>
   <p class="lede">{plural(p.count, 'sanctions program')} {p.count === 1 ? 'is' : 'are'} named for {the}: {who.map((a) => `${p[a.id].length} from the ${a.name === 'United States (OFAC)' ? 'United States' : a.name}`).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Checked against the official lists on {longDate(S.checked)}.</p>
+
+  {locMap && <PageFigure img={locMap} caption={`Where ${the} is`} max={520}>Map: Diplomatica, drawn from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain) · <a href="/image-credits/#maps">CC BY 4.0</a></PageFigure>}
 
   <section class="answers" aria-label="Questions and answers">
     <div class="qa-grid">

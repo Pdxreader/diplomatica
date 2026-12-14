@@ -10,7 +10,7 @@ const median = (xs) => {
 };
 
 // "coal, grapes, tropical fruits (2023)" -> ['coal', 'grapes', 'tropical fruits']
-function listItems(text) {
+export function listItems(text) {
   return String(text)
     .replace(/\([^)]*\)/g, '')
     .split(/[,;]/)

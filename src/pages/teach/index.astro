@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
 // Free classroom lessons: the list, by school level, with PDF downloads.
 import Base from '../../layouts/Base.astro';
 import '../../styles/teach.css';
@@ -16,7 +19,9 @@ const qa = [
   ['Do students need accounts or devices?', 'No accounts. The lessons work best with one device per pair, but each one can be taught by projecting the Diplomatica pages and handing out the printed worksheet.'],
   ['Can I translate or change a lesson?', 'Yes. The licence lets you translate, shorten, or rewrite any lesson, as long as you credit "Diplomatica Factbook" and link to the original.'],
 ];
+const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 const jsonld = [
+  { ...drawnImageObject(pageImg), representativeOfPage: true },
   { '@type': 'CollectionPage', '@id': `${SITE}/teach/#page`, url: `${SITE}/teach/`, name: title, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: LESSONS_DATE, publisher: { '@id': ORG['@id'] },
     mainEntity: { '@type': 'ItemList', numberOfItems: LESSONS.length, itemListElement: LESSONS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/teach/${l.slug}/`, name: l.title })) } },
   breadcrumbs([['For teachers', '/teach/']]),
@@ -28,6 +33,7 @@ const jsonld = [
     <p class="eyebrow">For teachers</p>
     <h1>Free Lesson Plans for Every Grade</h1>
     <p class="lede">Ready-to-teach geography and social studies lessons built on the Diplomatica Factbook. Each one has a teacher guide, a printable student worksheet and an answer key whose every figure names its source and year. Free for any school, anywhere, under <a href={LESSON_LICENSE.url}>CC BY 4.0</a>.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
   </header>
 
   <div class="teach-meta">
