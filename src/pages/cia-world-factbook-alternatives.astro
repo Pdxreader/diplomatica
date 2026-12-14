@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../lib/page-images.js';
+import { imageStrings } from '../i18n/images.js';
 import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { getEntities } from '../lib/data.js';
@@ -62,7 +65,9 @@ const sites = [
   },
 ];
 
+const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 const jsonld = [
+  { ...drawnImageObject(pageImg), representativeOfPage: true },
   { ...webPage('WebPage', '/cia-world-factbook-alternatives/', title, description, MODIFIED),
     mainEntity: { '@type': 'ItemList', name: 'CIA World Factbook alternatives', itemListElement: sites.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url })) } },
   breadcrumbs([['Home', '/'], ['What happened to the CIA World Factbook?', '/cia-world-factbook/'], ['Alternatives compared', '/cia-world-factbook-alternatives/']]),
@@ -73,6 +78,7 @@ const jsonld = [
     <nav class="breadcrumb" style="margin-top:24px"><a href="/cia-world-factbook/">What happened to the CIA World Factbook?</a> / Alternatives</nav>
     <h1>{titleCase(title)}</h1>
     <p class="lede">There is no official replacement. The CIA discontinued <em>The World Factbook</em> on 4 February 2026 and named no successor. Because the Factbook is public domain, several free sites now carry its final edition forward. They differ in whether they add newer data, how they cite it, and whether software and AI assistants can read it.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
     <p>We run one of these sites, the Diplomatica Factbook, so read this with that in mind. Every statement about the other sites is what that site says on its own homepage, checked on {CHECKED}. "Not stated" means its homepage does not say, not that the site lacks the feature. To correct an entry, use the <a href="/contact/">contact page</a>.</p>
 
     <h2 id="at-a-glance">At a glance</h2>

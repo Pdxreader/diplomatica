@@ -12,7 +12,8 @@ import { GUIDE_PATHS } from './guides-data.js';
 const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population'].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
 import { fieldPage, securityIndexable, airportsIndexable } from './index-policy.js';
-import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH } from './page-images.js';
+import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH, fieldImagePath, lessonImage, REGIONS_IMAGE_PATH, CODES_IMAGE_PATH } from './page-images.js';
+const mapOf = (id) => { const m = getMedia(id).locator_map; return m ? [m.path] : []; };
 
 // Drawn maps on guide pages, for the image sitemap (same images in every language).
 const guideImages = (p) => (p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : []);
@@ -46,14 +47,14 @@ export const SITEMAPS = {
   ],
   countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, imagesOf(e.id)]),
   // Sanctions programs named for each country (security section).
-  sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7]),
+  sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7, mapOf(p.entity.id)]),
   // Each country's Security and conflict page (military, conflict, risk).
-  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5]),
+  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5, mapOf(e.id)]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7, [holidayImagePath(id, y)]])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
   lessons: () => [
-    ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7]),
+    ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7, lessonImage(l) ? [lessonImage(l).path] : []]),
     ['/teach/quiz/', 0.8],
     ...QUIZ_LEVELS.flatMap((lv) => [
       [`/teach/quiz/${lv.id}/`, 0.8], [`/teach/quiz/${lv.id}/study-guide/`, 0.7], [`/teach/quiz/${lv.id}/question-bank/`, 0.7],
@@ -61,7 +62,7 @@ export const SITEMAPS = {
       ...decks(lv.id).map((d) => [`/teach/quiz/${lv.id}/${d.slug}/`, 0.6]),
     ]),
   ],
-  fields: () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => [`/field/${f.key}/`, 0.6]),
+  fields: () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => [`/field/${f.key}/`, 0.6, [fieldImagePath(f.key)]]),
   // World finance: currencies, major currency pairs and crypto guides.
   finance: () => [
     ['/finance/', 0.8], ['/currencies/', 0.8], ['/currencies/compare/', 0.6], ['/crypto/', 0.8],

@@ -64,6 +64,8 @@ let defaultImage = 0, noModified = 0;
 // inside <main>), counted by section. A warning for now: new pages should have one
 // (docs/new-page-checklist.md, Images).
 const noImage = new Map();
+// Policy and contact pages need no picture.
+const NO_IMAGE_OK = new Set(['/privacy/', '/terms/', '/contact/', '/accessibility/', '/corrections/', '/image-credits/', '/sources/', '/methodology/']);
 const noindexed = new Set();
 
 // Text that tells a language model what to do. SearchInject-style filters (Google and
@@ -109,7 +111,7 @@ for (const f of html) {
   for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) err(rel, `<img> without alt text: ${m[0].slice(0, 90)}`);
   if (!/"dateModified"/.test(src)) noModified++;
   const main = src.split(/<main\b/)[1] ?? '';
-  if (!/<img\b[^>]*\salt="[^"]+"/.test(main) && !/<svg\b[^>]*role="img"/.test(main)) {
+  if (!NO_IMAGE_OK.has(p) && !/<img\b[^>]*\salt="[^"]+"/.test(main) && !/<svg\b[^>]*role="img"/.test(main)) {
     const sec = p.split('/').filter((x) => x && !LANGS.has(x))[0] ?? '(home)';
     noImage.set(sec, (noImage.get(sec) ?? 0) + 1);
   }

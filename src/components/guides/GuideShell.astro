@@ -10,18 +10,25 @@ import { SITE } from '../../lib/data.js';
 import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { GUIDES_MODIFIED } from '../../lib/guides.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
+import PageFigure from '../PageFigure.astro';
+import { imageStrings } from '../../i18n/images.js';
 
-const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown, images = [] } = Astro.props;
+const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown, images = [], figure } = Astro.props;
 const G = guideStrings(lang);
 const L = (p) => langPath(lang, p);
 const description = fitDescription([desc]);
 const image = { path: `/media/cards/${card}.jpg`, width: 1200, height: 630, alt: imageAlt };
 const url = `${SITE}${L(path)}`;
+// A content image at the top: the page's own figure (a map or chart) if it passes one,
+// otherwise the guide's card, unless the page draws its own maps in the body (images).
+const I = imageStrings(lang);
+const fig = figure ?? (images.length ? null : { img: image, alt: imageAlt, credit: I.cardCredit });
+const figLd = fig && (fig.ld ?? ownImageObject({ ...fig.img, alt: fig.alt }));
 const isHub = path === GUIDE_PATHS.hub;
 const jsonld = [
   { '@type': isHub ? 'CollectionPage' : 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: GUIDES_MODIFIED,
     // Drawn images on the page (maps) come first; the share card is the fallback.
-    primaryImageOfPage: images[0] ?? ownImageObject(image), ...(images.length ? { image: images } : {}) },
+    primaryImageOfPage: images[0] ?? figLd ?? ownImageObject(image), ...(images.length ? { image: images } : {}) },
   breadcrumbs(isHub ? [['Diplomatica', L('/')], [G.links.hub, L(path)]] : [['Diplomatica', L('/')], [G.links.hub, L(GUIDE_PATHS.hub)], [h1, L(path)]]),
   ...(qa.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: GUIDES_MODIFIED, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) }] : []),
   ...extraLd,
@@ -32,6 +39,7 @@ const jsonld = [
     <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {isHub ? G.links.hub : <><a href={L(GUIDE_PATHS.hub)}>{G.links.hub}</a> / {h1}</>}</nav>
     <h1>{lang === 'en' ? titleCase(h1) : h1}</h1>
     <p class="lede">{lede}</p>
+    {fig && <PageFigure img={fig.img} alt={fig.alt} caption={fig.caption} max={720}>{fig.credit}{fig.href && <>{' '}<a href={fig.href}>{fig.hrefText}</a>.</>}</PageFigure>}
     {qa.length > 0 && (
       <section class="answers prose" aria-labelledby="h-quick">
         <h2 id="h-quick">{G.cite.quickH}</h2>
