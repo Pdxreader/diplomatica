@@ -1,0 +1,33 @@
+---
+// The compare hub in a translated language: the curated country vs country pages.
+// The interactive tool (pick any two places) is on the English page.
+import Base from '../../../layouts/Base.astro';
+import PopularPairs from '../../../components/versus/PopularPairs.astro';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+import { versusStrings } from '../../../i18n/versus.js';
+import { qualityStrings } from '../../../i18n/quality.js';
+import { getPairs } from '../../../lib/versus.js';
+import { SITE } from '../../../lib/data.js';
+import { breadcrumbs, fitDescription, BUILD_DATE } from '../../../lib/seo.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const V = versusStrings(lang);
+const n = getPairs().length;
+const path = `/${lang}/compare/`;
+const description = fitDescription([V.hubDesc(n)]);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}${path}#page`, url: `${SITE}${path}`, name: V.hubTitle, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: BUILD_DATE },
+  breadcrumbs([[V.section, path]]),
+];
+---
+<Base title={V.hubTitle} description={description} jsonld={jsonld} nav="compare" image={{ path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt }}>
+  <h1 style="margin-top:40px">{V.hubH1}</h1>
+  <p class="lede">{V.hubLede(n)}</p>
+  <PopularPairs lang={lang} />
+  <section class="section" aria-labelledby="h-tool">
+    <h2 id="h-tool">{V.toolH}</h2>
+    <p><a class="btn btn-sm" href="/compare/" hreflang="en">{V.toolLink}{qualityStrings(lang).en}</a></p>
+  </section>
+</Base>

@@ -12,6 +12,8 @@ import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
 import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
+import { versusStrings } from '../../i18n/versus.js';
+import { getPair } from '../../lib/versus.js';
 import { FOUNDER, COMPANY } from '../../lib/seo.js';
 
 export function getStaticPaths() {
@@ -54,6 +56,10 @@ ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].ma
 ## ${A.section}
 - ${A.hubH1}: ${SITE}/${lang}/airports/ (API: ${SITE}/v1/airports.json)
 - ${A.countryH1(placeName(getEntities().find((e) => e.id === 'japan'), lang))}: ${SITE}/${lang}/airports/japan/
+
+## ${versusStrings(lang).section}
+- ${versusStrings(lang).hubH1}: ${SITE}/${lang}/compare/ (API: ${SITE}/v1/compare.json)
+- ${versusStrings(lang).pairH1(placeName(getPair('japan-vs-south-korea').a, lang), placeName(getPair('japan-vs-south-korea').b, lang))}: ${SITE}/${lang}/compare/japan-vs-south-korea/
 
 ## ${T.nav.rank}
 ${ranks}

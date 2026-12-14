@@ -75,7 +75,7 @@ ${rankable}
 - Sanctions by country (US OFAC, UK and UN Security Council programs named for each country, with official links; counts of SDN and UK list entries by address country; no names): ${SITE}/sanctions/ and ${SITE}/sanctions/{id}/ (e.g. ${SITE}/sanctions/iran/; JSON: ${SITE}/v1/sanctions.json)
 - Country risk snapshot (conflict, stability, rule of law, travel advisories): ${SITE}/risk/ (JSON: ${SITE}/v1/risk.json)
 - Data and API documentation: ${SITE}/data/
-- Compare two countries: ${SITE}/compare/{a}-vs-{b}/
+- Country vs country comparisons (curated popular pairs, every figure with its year and source, quick answers on population, area, GDP and life expectancy): ${SITE}/compare/ and ${SITE}/compare/{a}-vs-{b}/ (e.g. ${SITE}/compare/japan-vs-south-korea/; Markdown: ${SITE}/compare/japan-vs-south-korea.md; JSON: ${SITE}/v1/compare.json and ${SITE}/v1/compare/{a}-vs-{b}.json). Any other pair: ${SITE}/compare/?a={id}&b={id}
 - Sources: ${SITE}/sources/
 - Data freshness and coverage (how recent the facts are, when each source was last checked, latest changes): ${SITE}/freshness/ (also in every translated language, e.g. ${SITE}/es/freshness/)
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/

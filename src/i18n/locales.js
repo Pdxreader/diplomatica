@@ -5,7 +5,8 @@
 //
 // Translated pages: home, countries list, every country page, the rankings index,
 // each public (non-security) ranking, the World Finance section, Airports and the two guides
-// (how to cite country data, country facts API for AI assistants). Everything else links to the English page.
+// (how to cite country data, country facts API for AI assistants) and the curated
+// country vs country pages. Everything else links to the English page.
 
 export const DEFAULT_LANG = 'en';
 
@@ -43,6 +44,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
+  // Country vs country: hub and the curated pairs (src/lib/versus.js).
+  /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/];
 export const isTranslatable = (path, rankKeys) => {
