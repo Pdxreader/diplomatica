@@ -35,6 +35,12 @@ Airports (`/airports/`, `/airports/{id}/`) are translated too (`/{lang}/airports
 `src/components/airports/`, all text in `src/i18n/airports.js` (one block per language with the same keys;
 `tests/airports.test.mjs` checks). Airport and city names stay as OurAirports writes them.
 
+Country vs country pages (`/compare/`, `/compare/{a}-vs-{b}/`) are translated for the curated pairs in
+`src/lib/versus.js` (`/{lang}/compare/...`): templates in `src/components/versus/`, text in
+`src/i18n/versus.js` (`tests/versus.test.mjs` checks the keys). The interactive tool for any other pair
+stays English at `/compare/?a=...&b=...`; old `/compare/{a}-vs-{b}/` links for other pairs are sent there
+by the 404 page.
+
 Two guides are translated too: How to cite country data (`/how-to-cite-country-data/`) and Country
 facts API for AI assistants (`/country-facts-api-for-ai/`), at `/{lang}/...`. Templates in
 `src/components/guides/`, text in `src/i18n/guides/{lang}.js` (same keys as `en.js`; `tests/guides.test.mjs`

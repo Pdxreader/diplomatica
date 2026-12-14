@@ -1,0 +1,9 @@
+---
+import Pair from '../../../components/versus/Pair.astro';
+import { getPairs } from '../../../lib/versus.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => getPairs().map((p) => ({ params: { lang, pair: p.slug } })));
+}
+---
+<Pair lang={Astro.params.lang} slug={Astro.params.pair} />

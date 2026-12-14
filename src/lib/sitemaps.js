@@ -5,13 +5,14 @@ import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
 import { getCurrencies, getCoins, pairPaths } from './finance.js';
 import { airportPlaces } from './airports.js';
+import { getPairs } from './versus.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
 // Guides beyond the first two (how to cite, API for AI), and the guides hub.
 const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population'].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
-import { fieldPage, securityIndexable, airportsIndexable } from './index-policy.js';
+import { fieldPage, securityIndexable, airportsIndexable, versusIndexable } from './index-policy.js';
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
@@ -23,6 +24,8 @@ const translated = (lang) => () => [
   // Guides in the language.
   [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6]), [`/${lang}/widgets/`, 0.6],
   [`/${lang}/freshness/`, 0.5],
+  // Country vs country pages in the language.
+  ...SITEMAPS.compare().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
   // Airports in the language.
   ...SITEMAPS.airports().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
 ];
@@ -36,7 +39,7 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7], ...GUIDE_EXTRA.map((p) => [p, 0.7]),
-    ['/widgets/', 0.7], ['/compare/', 0.5], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
+    ['/widgets/', 0.7], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],
@@ -67,6 +70,8 @@ export const SITEMAPS = {
   ],
   // Airports by country (OurAirports): the hub and one page per place.
   airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5])],
+  // Country vs country: the hub and each curated pair.
+  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

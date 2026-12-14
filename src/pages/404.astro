@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
+import { getPairs } from '../lib/versus.js';
+// Old or hand-typed /compare/{a}-vs-{b}/ links for pairs without their own page: send
+// them to the curated page in the other order, or to the comparison tool.
+const pairSlugs = getPairs().map((p) => p.slug);
 ---
 <Base title="Page not found" description="This page does not exist. Search for a country or browse all countries." noindex>
   <h1>Page Not Found</h1>
@@ -14,5 +18,18 @@ import Search from '../components/Search.astro';
     <li><a href="/data/">Free JSON API</a></li>
     <li><a href="/about/">About the Diplomatica Factbook</a></li>
   </ul>
+  <script is:inline type="application/json" id="pair-slugs" set:html={JSON.stringify(pairSlugs)}></script>
+  <script is:inline>
+    (() => {
+      const m = location.pathname.match(/^(\/[a-z]{2})?\/compare\/([a-z0-9-]+?)-vs-([a-z0-9-]+)\/?$/);
+      if (!m) return;
+      const slugs = JSON.parse(document.getElementById('pair-slugs').textContent);
+      const lang = m[1] ?? '';
+      for (const [x, y] of [[m[2], m[3]], [m[3], m[2]]]) {
+        if (slugs.includes(`${x}-vs-${y}`)) { location.replace(`${lang}/compare/${x}-vs-${y}/`); return; }
+      }
+      location.replace(`/compare/?a=${m[2]}&b=${m[3]}`);
+    })();
+  </script>
   <p>If a link on our site brought you here, please <a href="/contact/">tell us</a> so we can fix it.</p>
 </Base>

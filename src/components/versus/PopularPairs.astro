@@ -1,0 +1,21 @@
+---
+// The curated country vs country pages, grouped by region, for the /compare/ hubs.
+import { getPairs, VERSUS_GROUPS } from '../../lib/versus.js';
+import { versusStrings } from '../../i18n/versus.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+
+const { lang = 'en' } = Astro.props;
+const V = versusStrings(lang);
+const name = (e) => (lang === 'en' ? e.name : placeName(e, lang));
+const groups = VERSUS_GROUPS.map((g) => ({ id: g, pairs: getPairs().filter((p) => p.group === g) })).filter((g) => g.pairs.length);
+---
+<section class="section" aria-labelledby="h-popular">
+  <h2 id="h-popular">{V.popularH}</h2>
+  {groups.map((g) => (
+    <>
+      <h3 id={`pairs-${g.id}`}>{V.groups[g.id]}</h3>
+      <ul class="chips">{g.pairs.map((p) => <li><a class="btn btn-sm" href={langPath(lang, `/compare/${p.slug}/`)}>{V.pairH1(name(p.a), name(p.b))}</a></li>)}</ul>
+    </>
+  ))}
+</section>
