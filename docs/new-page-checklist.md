@@ -24,12 +24,6 @@ it on every pull request and on main, so a page that misses one fails the build.
   own 1200x630 card rather than the generic `/og.png` (the check counts pages that still
   use it). Cards are drawn by scripts in `scripts/media/`, from our own work, Natural
   Earth and MIT flags only, so they stay CC BY 4.0. Static cards carry no figures that go stale.
-- Give the page an image of its own when its data can be drawn: a map, calendar or chart
-  built at build time from the page's data (`src/lib/page-images.js`, served from
-  `src/pages/media/`), shown with `src/components/PageFigure.astro` (width and height,
-  lazy loading, translated alt text, a visible caption with credit and licence), described
-  by `drawnImageObject()` as the page's `primaryImageOfPage`, and listed in the image
-  sitemap (third item of the path's row in `src/lib/sitemaps.js`).
 - JSON-LD in the page's `@graph`: a `WebPage`/`CollectionPage` node with `inLanguage`,
   `isPartOf` the website and `dateModified`; `BreadcrumbList`; `FAQPage` when the page has
   quick answers **(checked: questions must be visible headings, answers visible text)**;
@@ -38,6 +32,37 @@ it on every pull request and on main, so a page that misses one fails the build.
   (an `ImageObject`; use `ownImageObject()` from `src/lib/seo.js` for images we made) when the page
   has its own image **(checked: creator, creditText, copyrightNotice, license, acquireLicensePage)**.
 - Every figure shows its source, license and "as of" date on the page (CLAUDE.md rule).
+
+## Images
+
+Standard practice (Jed, 2026-12-14): every page or content change that goes live is
+optimized for search and agentic search, and that includes its images. `check:seo` warns
+(and counts by section) when an indexable page has no content image.
+
+- **Relevant image.** Prefer one drawn from the page's own data at build time (map,
+  calendar, chart) in `src/lib/page-images.js`, served from `src/pages/media/`, so it
+  changes with the data. Otherwise use our own work, Natural Earth, MIT flags, or an
+  openly licensed photo (public domain, CC0, CC BY, CC BY-SA, via the Commons photo
+  approval flow). No image whose licence we can't state.
+- **Descriptive file name** in lowercase words: `japan-public-holidays-2027.svg`,
+  `airports-in-france.svg`, not `img1.svg`.
+- **Alt text** that says what the image shows (place, subject, year, what is marked),
+  in every language version of the page (`src/i18n/images.js` or the section's strings).
+  **(checked: every `<img>` has `alt`)**
+- **A visible caption** that names the image and credits its sources and licence; source,
+  licence and period also appear inside a drawn image's own footer.
+- **Set size and loading**: `width` and `height` on the `<img>`, `loading="lazy"` and
+  `decoding="async"` below the fold (`fetchpriority="high"` only for a hero image).
+  `src/components/PageFigure.astro` does all of this.
+- **Modern format**: SVG for drawn images, WebP (with a 500px `srcset` copy) for photos,
+  1200x630 JPEG only for share cards.
+- **ImageObject** as the page's `primaryImageOfPage` (and `image`), with creator,
+  creditText, copyrightNotice, license and acquireLicensePage: `drawnImageObject()` for
+  drawn images, `ownImageObject()` for cards. **(checked)**
+- **Image sitemap**: add the image path as the third item of the page's row in
+  `src/lib/sitemaps.js`, for every language version.
+- **Credits page**: new kinds of image get a line on `/image-credits/`.
+- Check the file count: Cloudflare Pages allows 20,000 files per deploy.
 
 ## Agents
 
