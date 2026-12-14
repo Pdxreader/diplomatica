@@ -7,6 +7,7 @@ import { strings, translatedLangs } from '../i18n/strings/index.js';
 import { translatedRankKeys } from '../i18n/country.js';
 import { guideStrings } from '../i18n/guides.js';
 import { freshnessStrings } from '../i18n/freshness.js';
+import { monitorStrings } from '../i18n/monitor.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { searchStrings } from '../i18n/search.js';
 import Search from '../components/Search.astro';
@@ -14,6 +15,8 @@ import Search from '../components/Search.astro';
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
   jsonld, nav = '', noindex = false, ogType = 'website', markdown,
+  // Feeds for this page (RSS, JSON Feed), as autodiscovery links: [{ type, href, title }].
+  feeds = [],
   // Share image: a path under public/, with its size and alt text.
   image = { path: '/og.png', width: 1200, height: 630, alt: 'Diplomatica Factbook: every country, in plain facts you can cite' },
 } = Astro.props;
@@ -64,6 +67,7 @@ const ogImage = new URL(image.path, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" href={lang === 'en' ? '/llms.txt' : `/${lang}/llms.txt`} title="Guide for AI agents (llms.txt)" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
+    {feeds.map((f) => <link rel="alternate" type={f.type} href={f.href} title={f.title} />)}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
@@ -229,6 +233,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href="/methodology/" hreflang="en">{T.methodology}</a></li>
                 <li><a href="/sources/" hreflang="en">{T.sources}</a></li>
                 <li><a href={L('/freshness/')}>{FS.linkText}</a></li>
+                <li><a href={L('/world-monitor/')}>{monitorStrings(lang).linkText}</a></li>
                 <li><a href="/groups/" hreflang="en">{T.groups}</a></li>
                 <li><a href="/teach/" hreflang="en">{T.lessons}</a></li>
               </ul>
@@ -275,6 +280,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/methodology/">Methodology</a></li>
               <li><a href="/sources/">Sources and licenses</a></li>
               <li><a href="/freshness/">Data freshness</a></li>
+              <li><a href="/world-monitor/">World Monitor</a></li>
               <li><a href="/image-credits/">Image credits</a></li>
               <li><a href="/mcp-server/">MCP server</a></li>
               <li><a href="/country-facts-api-for-ai/">API for AI assistants</a></li>

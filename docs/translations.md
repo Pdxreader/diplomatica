@@ -104,3 +104,13 @@ card is one page, `/embed/country/?c={id}&lang={lang}&theme=dark|auto`, filled f
 `/embed/data/cards-{lang}.json` (built from `src/lib/widgets.js`), so it adds one file per
 language rather than one per country. Translated ranking charts are at `/embed/{lang}/rank/{key}/`
 for each translated ranking. Embed pages are noindex and stay out of the sitemaps.
+
+## World Monitor
+
+`/world-monitor/` and its feeds (`feed.xml` RSS, `feed.json` JSON Feed) are in all nine
+languages (`/{lang}/world-monitor/feed.xml` ...). Text is in `src/i18n/monitor.js` (same keys
+in every language; `tests/monitor.test.mjs` checks). Event titles, roles, place names and
+numbers are translated; source names and text values (a travel advisory's wording, a
+Factbook text) stay in English and carry `lang="en"` on the page. The Security Monitor
+(`/security/monitor/`: sanctions, military and conflict data) is English only, like the rest
+of the security section.
