@@ -19,6 +19,7 @@ export function GET() {
       licenses: `${SITE}/v1/licenses.json`,
       freshness: `${SITE}/v1/freshness.json`,
       changes: `${SITE}/v1/changes.json`,
+      monitor: `${SITE}/v1/monitor.json`,
       risk: `${SITE}/v1/risk.json`,
       sanctions: `${SITE}/v1/sanctions.json`,
       currencies: `${SITE}/v1/currencies.json`,

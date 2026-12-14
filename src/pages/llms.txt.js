@@ -31,7 +31,7 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 
 ## MCP server (for AI assistants and agents)
 - Endpoint (Streamable HTTP, no key): ${SITE}/mcp
-- Tools: search_countries, get_country, get_facts, rank_countries, list_fields. Every fact returned has source, license, period and a cite string.
+- Tools: search_countries, get_country, get_facts, rank_countries, list_fields, recent_changes. Every fact returned has source, license, period and a cite string.
 - Setup guide: ${SITE}/mcp-server/
 
 ## API (no key needed)
@@ -46,6 +46,7 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 - Freshness of every source (coverage, newest period, last check): ${SITE}/v1/freshness.json
 - Latest changes to values on country pages (previous and current value, each with period, source and license): ${SITE}/v1/changes.json; one country's full change log is under "changes" in ${SITE}/v1/entities/{id}.json
+- World Monitor events (leader changes, travel advisories, sanctions, new sources, data refreshes; each with the changes behind it): ${SITE}/v1/monitor.json
 
 ## World Finance (currencies and crypto)
 - Currencies, the places that use them and central bank rates (ECB, National Bank of Poland): ${SITE}/currencies/ (JSON: ${SITE}/v1/currencies.json; one currency with a year of history: ${SITE}/v1/currencies/{code}.json, e.g. ${SITE}/v1/currencies/jpy.json)
@@ -78,6 +79,7 @@ ${rankable}
 - Compare two countries: ${SITE}/compare/{a}-vs-{b}/
 - Sources: ${SITE}/sources/
 - Data freshness and coverage (how recent the facts are, when each source was last checked, latest changes): ${SITE}/freshness/ (also in every translated language, e.g. ${SITE}/es/freshness/)
+- World Monitor (what changed in the world's country data: new leaders, travel advisories, new sources, data refreshes; newest first): ${SITE}/world-monitor/ (RSS: ${SITE}/world-monitor/feed.xml; JSON Feed: ${SITE}/world-monitor/feed.json; also in every translated language, e.g. ${SITE}/es/world-monitor/). Sanctions, military and conflict changes: ${SITE}/security/monitor/ (RSS: ${SITE}/security/monitor/feed.xml)
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Names, borders and disputed places (Taiwan, Kosovo, West Bank, Gaza Strip, Western Sahara, Burma/Myanmar; listing is not a position on status): ${SITE}/methodology/#names
 - Values from the CIA World Factbook's final edition carry "method": "factbook_final"; most are 2023 to 2025 estimates that will not be updated, and newer official figures replace them when published.

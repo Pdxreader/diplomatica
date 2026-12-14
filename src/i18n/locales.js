@@ -43,6 +43,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
+  // World Monitor (what changed in the data; the Security Monitor stays English).
+  /^\/world-monitor\/$/,
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/];
 export const isTranslatable = (path, rankKeys) => {

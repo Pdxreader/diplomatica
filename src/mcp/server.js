@@ -5,12 +5,12 @@
 // Runs as a Cloudflare Pages Function (functions/mcp.js). `loadJson(path)` reads a
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.0.1', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.1.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
-Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal).
+Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -50,6 +50,13 @@ export const TOOLS = [
     description: 'The field catalog: keys, labels, units and categories. Filter by category, by words in the label, or to rankable (numeric) fields.',
     inputSchema: { type: 'object', properties: { category: { type: 'string', description: 'Only fields in this category, e.g. "economy" or "people".' }, query: { type: 'string', description: 'Words to match in the label or key, e.g. "gdp".' }, rankable_only: { type: 'boolean', default: false, description: 'true to return only numeric fields that rank_countries can use.' } } },
     annotations: { title: 'List fields', ...READ_ONLY },
+  },
+  {
+    name: 'recent_changes',
+    title: 'Recent changes (World Monitor)',
+    description: 'What changed recently in the country data, newest first: changes of head of state or government, US and UK travel advisory changes, sanctions updates, new sources and data refreshes. Each event lists the changes behind it with both values, periods, sources and licenses. Filter by country or event type.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Only events for this country (id, name or ISO code). Data refreshes that include it count.' }, type: { type: 'string', enum: ['leader', 'advisory', 'sanctions', 'source', 'update'], description: 'Only this kind of event.' }, limit: { type: 'integer', minimum: 1, maximum: 50, default: 10, description: 'Most events to return (1-50, default 10).' } } },
+    annotations: { title: 'Recent changes', ...READ_ONLY },
   },
 ];
 
@@ -150,6 +157,20 @@ export function createServer(loadJson) {
       const r = await get(`/v1/fields/${f.key}/ranking.json`);
       const rows = order === 'asc' ? [...r.data].reverse() : r.data;
       return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, Math.min(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
+    },
+    async recent_changes({ country, type, limit = 10 }) {
+      const m = await get('/v1/monitor.json');
+      const e = country ? await findEntity(country) : null;
+      const list = m.data.filter((ev) => (!type || ev.type === type) && (!e || ev.entity?.id === e.id || ev.changes.some((c) => c.entity === e.id)));
+      const pick = (ev) => {
+        const changes = e ? ev.changes.filter((c) => c.entity === e.id) : ev.changes.slice(0, 5);
+        return {
+          date: ev.date, type: ev.type, title: ev.title, summary: ev.summary, places: ev.places, changes_total: ev.changes_total,
+          changes: changes.map((c) => ({ country: c.name, field: c.field, label: c.label, previous: { value: c.previous.value, period: c.previous.period, source: c.previous.source.name, license: c.previous.license.name ?? c.previous.license.id }, current: { value: c.current.value, period: c.current.period, source: c.current.source.name, license: c.current.license.name ?? c.current.license.id }, url: c.url })),
+          url: ev.url, cite: ev.cite,
+        };
+      };
+      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, Math.min(limit, 50)).map(pick) };
     },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);
