@@ -24,6 +24,12 @@ it on every pull request and on main, so a page that misses one fails the build.
   own 1200x630 card rather than the generic `/og.png` (the check counts pages that still
   use it). Cards are drawn by scripts in `scripts/media/`, from our own work, Natural
   Earth and MIT flags only, so they stay CC BY 4.0. Static cards carry no figures that go stale.
+- Give the page an image of its own when its data can be drawn: a map, calendar or chart
+  built at build time from the page's data (`src/lib/page-images.js`, served from
+  `src/pages/media/`), shown with `src/components/PageFigure.astro` (width and height,
+  lazy loading, translated alt text, a visible caption with credit and licence), described
+  by `drawnImageObject()` as the page's `primaryImageOfPage`, and listed in the image
+  sitemap (third item of the path's row in `src/lib/sitemaps.js`).
 - JSON-LD in the page's `@graph`: a `WebPage`/`CollectionPage` node with `inLanguage`,
   `isPartOf` the website and `dateModified`; `BreadcrumbList`; `FAQPage` when the page has
   quick answers **(checked: questions must be visible headings, answers visible text)**;

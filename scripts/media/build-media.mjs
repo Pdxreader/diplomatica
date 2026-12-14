@@ -9,6 +9,8 @@
 // - Natural Earth 5.1.2 (public domain): country shapes, label points, capitals.
 // - flag-icons 7.5.0 (MIT): flag SVGs, keyed by ISO 3166-1 alpha-2.
 // The maps are drawn here, so they are Diplomatica's own work (CC BY 4.0).
+// After redrawing maps, run scripts/media/build-map-frames.mjs so the airport maps
+// (drawn on top of these at build time) stay aligned.
 import fs from 'node:fs';
 import path from 'node:path';
 import { nameIn } from '../../src/lib/data.js';
@@ -119,13 +121,22 @@ const ringsAt = (pts) => {
   return kept.map(([x, y]) => `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14"/>`).join('');
 };
 const NE_A3 = { kosovo: 'KOS' };
+// The Natural Earth 1:50m shape for an entity, or null.
+export const featureFor = (e, world50) => {
+  const a3 = NE_A3[e.id] ?? e.iso3;
+  return a3 ? world50.features.find((x) => x.properties.ISO_A3_EH === a3 || x.properties.ADM0_A3 === a3) ?? null : null;
+};
+export { W as MAP_W, H as MAP_H, cached, NE };
 const NO_MAP = new Set(['ocean', 'world']);
 // Does a centred neighbour label (about 7 px per character) overlap a box?
 const hits = (l, b) => { const hw = l.t.length * 3.6; return l.x + hw > b[0] && l.x - hw < b[2] && l.y + 4 > b[1] && l.y - 13 < b[3]; };
 
 // feature is the Natural Earth shape, or null for places too small for Natural
 // Earth's 1:50m data: those get a marker at the entity's centroid instead.
-function locatorMap(e, feature, world50, world110, capital) {
+// The locator map's view: projection centre and the frame in projected units. Saved
+// to data/map-frames.json (scripts/media/build-map-frames.mjs) so pages can draw extra
+// points, such as airports, on top of the same map at build time.
+export function mapFrame(e, feature) {
   const main = feature ? mainParts(feature) : [];
   // Centre on the mean of the parts' centres as 3D vectors, so places that cross
   // the 180th meridian (Kiribati, Fiji) don't get centred on the other side of the world.
@@ -139,6 +150,12 @@ function locatorMap(e, feature, world50, world110, capital) {
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   if (w / h > W / H) h = w * (H / W); else w = h * (W / H);
   w *= 1.36; h *= 1.36;
+  return { center, cx, cy, w, h, main };
+}
+
+function locatorMap(e, feature, world50, world110, capital) {
+  const { center, cx, cy, w, h, main } = mapFrame(e, feature);
+  const proj = laea(center);
   const k = W / w;
   const tf = ([x, y]) => [(x - (cx - w / 2)) * k, (y - (cy - h / 2)) * k];
   const inView = (pts) => { const b = bboxOf(pts); return b[2] > -20 && b[0] < W + 20 && b[3] > -20 && b[1] < H + 20; };
@@ -319,8 +336,7 @@ async function main() {
       continue;
     }
 
-    const a3 = NE_A3[id] ?? e.iso3;
-    const f = a3 ? world50.features.find((x) => x.properties.ISO_A3_EH === a3 || x.properties.ADM0_A3 === a3) ?? null : null;
+    const f = featureFor(e, world50);
     if (!f && (!e.centroid || NO_MAP.has(e.kind))) { console.warn(`no map for ${id}`); continue; }
     if (!f) console.warn(`marker map for ${id}`);
     const capF = f && places.features.find((p) => p.properties.adm0cap === 1 && p.properties.adm0_a3 === f.properties.ADM0_A3);
@@ -340,4 +356,5 @@ async function main() {
   console.log(`media: ${ids.length} entities, ${keep.length} images in manifest`);
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+// Run only when called as a script (build-map-frames.mjs imports the helpers above).
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main().catch((err) => { console.error(err); process.exit(1); });

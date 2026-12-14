@@ -11,7 +11,7 @@ import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { GUIDES_MODIFIED } from '../../lib/guides.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 
-const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown } = Astro.props;
+const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown, images = [] } = Astro.props;
 const G = guideStrings(lang);
 const L = (p) => langPath(lang, p);
 const description = fitDescription([desc]);
@@ -19,7 +19,9 @@ const image = { path: `/media/cards/${card}.jpg`, width: 1200, height: 630, alt:
 const url = `${SITE}${L(path)}`;
 const isHub = path === GUIDE_PATHS.hub;
 const jsonld = [
-  { '@type': isHub ? 'CollectionPage' : 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: GUIDES_MODIFIED, primaryImageOfPage: ownImageObject(image) },
+  { '@type': isHub ? 'CollectionPage' : 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: GUIDES_MODIFIED,
+    // Drawn images on the page (maps) come first; the share card is the fallback.
+    primaryImageOfPage: images[0] ?? ownImageObject(image), ...(images.length ? { image: images } : {}) },
   breadcrumbs(isHub ? [['Diplomatica', L('/')], [G.links.hub, L(path)]] : [['Diplomatica', L('/')], [G.links.hub, L(GUIDE_PATHS.hub)], [h1, L(path)]]),
   ...(qa.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: GUIDES_MODIFIED, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) }] : []),
   ...extraLd,
