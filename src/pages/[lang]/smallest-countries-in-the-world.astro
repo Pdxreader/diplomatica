@@ -1,0 +1,8 @@
+---
+import ListGuide from '../../components/guides/ListGuide.astro';
+import { translatedLangs } from '../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<ListGuide lang={Astro.params.lang} k="smallest" />

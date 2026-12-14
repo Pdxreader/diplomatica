@@ -24,6 +24,14 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Countries by continent (how many countries on each continent, with capitals and populations): ${SITE}/countries-by-continent/
 - GDP explained (nominal, PPP and per capita, with live figures and ranks): ${SITE}/gdp-explained/
 - Why population figures differ between sources (World Bank, UN, CIA Factbook and national offices compared for the ten most populous countries): ${SITE}/why-population-figures-differ/
+- Largest economies in the world (top 20 by nominal GDP, with GDP at PPP and per person): ${SITE}/largest-economies-in-the-world/
+- Richest countries in the world (top 20 by GDP per person at PPP, with market-rate figures): ${SITE}/richest-countries-in-the-world/
+- Most populous countries (top 20 by population, with density, source and year): ${SITE}/most-populous-countries/
+- Largest countries by area (top 20, sq km and sq mi; United States vs China area explained): ${SITE}/largest-countries-by-area/
+- Smallest countries in the world (20 smallest by area; smallest on each continent): ${SITE}/smallest-countries-in-the-world/
+- Landlocked countries (every country with no coastline, by continent; doubly landlocked countries): ${SITE}/landlocked-countries/
+- Countries with the most time zones (every country with more than one, UTC offset ranges, IANA tz database): ${SITE}/countries-with-the-most-time-zones/
+- Life expectancy by country (20 highest and 20 lowest, with source and year): ${SITE}/life-expectancy-by-country/
 - All guides: ${SITE}/guides/
 - Free embeddable widgets for other websites (a country fact card for any country and top-10 ranking charts, as iframe code with a credit link; every figure shows its period, source and license; 9 languages): ${SITE}/widgets/ (card data: ${SITE}/embed/data/cards-en.json)
 All guides are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
