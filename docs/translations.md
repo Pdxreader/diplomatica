@@ -48,6 +48,13 @@ merged into `guideStrings()`), live tables from `src/lib/guides-data.js`. Place 
 CLDR/Wikidata, so sentences put them after a colon or in parentheses where grammar would need an article
 or particle (fr, pt, de, ko).
 
+Eight list guides answer common searches the same way: `/largest-economies-in-the-world/`,
+`/richest-countries-in-the-world/`, `/most-populous-countries/`, `/largest-countries-by-area/`,
+`/smallest-countries-in-the-world/`, `/landlocked-countries/`, `/countries-with-the-most-time-zones/` and
+`/life-expectancy-by-country/`. One template (`src/components/guides/ListGuide.astro`), data and prose
+numbers from `src/lib/list-guides.js`, text under the `lists` key in `src/i18n/guides/lists/{lang}.js`.
+`tests/list-guides.test.mjs` checks the text in every language and the facts the prose states in words.
+
 Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
 
 Long Factbook prose (background, government text and so on) and the full field list stay

@@ -1,0 +1,89 @@
+---
+// A list guide (largest economies, most populous countries, landlocked countries ...),
+// in any language: quick answers built from live data, one or two tables of cited
+// figures, notes on the figures, links to the full rankings and related guides.
+// Data: src/lib/list-guides.js. Text: src/i18n/guides/lists/{lang}.js.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { num, usd, list } from '../../i18n/format.js';
+import { SITE, getField, flagEmoji, ranking } from '../../lib/data.js';
+import { GUIDE_PATHS, sourceOf } from '../../lib/guides-data.js';
+import { LIST_CARDS, listContext, rowName, continentName, fmtOffset } from '../../lib/list-guides.js';
+
+const { lang = 'en', k } = Astro.props;
+const G = guideStrings(lang), K = G.lists[k], M = G.lists.common;
+const L = (p) => langPath(lang, p);
+const { data, x } = listContext(k, lang);
+const v = (s) => (typeof s === 'function' ? s(x) : s);
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const n0 = (n) => num(lang, n, 0);
+const yr = (obs) => obs?.period ?? (obs?.as_of ? obs.as_of.slice(0, 4) : '');
+const fieldName = (key) => (lang === 'en' ? getField(key).label : strings(lang).fields[key] ?? getField(key).label);
+const linkTitle = (key) => (key === 'cite' ? G.common.linkCite : key === 'ai' ? G.common.linkAi : G.lists[key]?.link ?? G.links[key]);
+
+// One table cell: the formatted value, its year and, where it has one, its rank.
+const fmt = (col, c) => {
+  if (!c) return null;
+  switch (col) {
+    case 'gdp': case 'ppp': case 'pcNominal': case 'pcPpp': return c.n == null ? null : { t: usd(lang, c.n), y: yr(c.obs), r: col === 'gdp' || col === 'pcPpp' ? null : c.rank };
+    case 'population': return c.n == null ? null : { t: n0(c.n), y: yr(c.obs) };
+    case 'density': return c.n == null ? null : { t: num(lang, c.n, 1), y: yr(c.obs) };
+    case 'area': return c.n == null ? null : { t: num(lang, c.n, c.n < 10 ? 2 : 0) };
+    case 'areaMi': return c.n == null ? null : { t: num(lang, c.n, c.n < 10 ? 2 : 0) };
+    case 'zones': return { t: n0(c.n) };
+    case 'years': return { t: num(lang, c.n, 1), y: yr(c.obs) };
+    case 'offsets': return c.mins.length ? { t: c.mins.length > 1 ? M.to(fmtOffset(c.mins[0]), fmtOffset(c.mins[c.mins.length - 1])) : fmtOffset(c.mins[0]) } : null;
+    case 'source': return { t: sourceOf(c.obs).short };
+    case 'continent': return { t: continentName(lang, c.id) };
+    default: return null;
+  }
+};
+const numeric = new Set(['rank', 'gdp', 'ppp', 'pcNominal', 'pcPpp', 'population', 'density', 'area', 'areaMi', 'zones', 'years']);
+const sources = [...new Set(data.tables.flatMap((t) => t.rows.flatMap((r) => Object.values(r.cells).filter((c) => c?.obs).map((c) => sourceOf(c.obs).short))))];
+const pageUrl = `${SITE}${L(GUIDE_PATHS[k])}`;
+// The first table as an ItemList, so agents can read the order without parsing HTML.
+const first = data.tables[0];
+const ld = [{ '@type': 'ItemList', '@id': `${pageUrl}#list`, name: K.tables[first.id].h, numberOfItems: first.rows.length, itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: first.rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: rowName(r.e, lang), url: `${SITE}${L(`/country/${r.e.id}/`)}` })) }];
+const rankLinks = data.rankKeys.filter((key) => getField(key)?.rankable).map((key) => ({ href: L(`/rank/${key}/`), text: M.full(fieldName(key), n0(ranking(key).length)) }));
+---
+<GuideShell lang={lang} path={GUIDE_PATHS[k]} title={v(K.title)} desc={v(K.desc)} h1={K.h1} lede={v(K.lede)} qa={qa} card={LIST_CARDS[k]} imageAlt={K.imageAlt} extraLd={ld}>
+  {data.tables.map((t) => (
+    <section aria-labelledby={`t-${t.id}`}>
+      <h2 id={`t-${t.id}`}>{K.tables[t.id].h}</h2>
+      <p class="muted small">{K.tables[t.id].intro}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{t.cols.map((c) => <th scope="col" class={numeric.has(c) ? 'num' : undefined}>{M.th[c]}</th>)}</tr></thead>
+          <tbody>
+            {t.rows.map((r) => (
+              <tr>
+                {t.cols.map((c) => {
+                  if (c === 'rank') return <td class="num">{n0(r.rank)}</td>;
+                  if (c === 'country') return <th scope="row">{r.e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span>}<a href={L(`/country/${r.e.id}/`)}>{rowName(r.e, lang)}</a>{r.doubly && <span class="muted small"> ({M.doubly})</span>}</th>;
+                  const f = fmt(c, r.cells[c]);
+                  return <td class={numeric.has(c) ? 'num' : undefined}>{f ? <>{f.t}{f.y && <span class="muted small"> {f.y}</span>}{f.r && <span class="muted small"> ({n0(f.r)})</span>}</> : '–'}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <div class="prose">
+    <p class="muted small">{M.sources(list(lang, sources))}</p>
+    <h2 id="about">{M.aboutH}</h2>
+    {K.about.map((p) => <p>{p}</p>)}
+    {rankLinks.length > 0 && <>
+      <h2 id="rankings">{M.fullH}</h2>
+      <ul>{rankLinks.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>
+    </>}
+    <h2 id="related">{G.cite.relatedH}</h2>
+    <ul>
+      {data.related.map((key) => <li><a href={L(GUIDE_PATHS[key])}>{linkTitle(key)}</a></li>)}
+      <li><a href={L(GUIDE_PATHS.hub)}>{G.links.hub}</a></li>
+    </ul>
+  </div>
+</GuideShell>
