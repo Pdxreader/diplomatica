@@ -49,5 +49,9 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "hyparquet": "^1.35.1",
+    "hyparquet-writer": "^0.18.9"
   }
 }
