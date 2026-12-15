@@ -58,3 +58,26 @@ test('every tool argument has a description', () => {
     }
   }
 });
+
+test('server card and AI catalog describe the remote server (SEP-2127)', async () => {
+  const { serverCard } = await import('../src/pages/mcp/server-card.js');
+  const { SERVER_INFO } = await import('../src/mcp/server.js');
+  const serverJson = JSON.parse(fs.readFileSync('server.json', 'utf8'));
+  const card = serverCard();
+  assert.equal(card.$schema, 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json');
+  assert.equal(card.name, serverJson.name);
+  assert.equal(card.version, SERVER_INFO.version);
+  assert.ok(card.description && card.remotes[0].type === 'streamable-http' && card.remotes[0].url === 'https://diplomatica.io/mcp');
+  assert.ok(card.remotes[0].supportedProtocolVersions.includes('2025-11-25'));
+  const { GET } = await import('../src/pages/.well-known/ai-catalog.json.js');
+  const catalog = await GET().json();
+  assert.equal(catalog.entries[0].type, 'application/mcp-server-card+json');
+  assert.equal(catalog.entries[0].url, 'https://diplomatica.io/mcp/server-card');
+});
+
+test('every OpenAPI operation has a tag and the spec names a contact', { skip: !built && 'no dist/ build' }, () => {
+  const spec = JSON.parse(fs.readFileSync(path.join(DIST, 'v1/openapi.json'), 'utf8'));
+  const names = new Set(spec.tags.map((t) => t.name));
+  for (const [p, item] of Object.entries(spec.paths)) assert.ok(item.get.tags?.length && names.has(item.get.tags[0]), p);
+  assert.equal(spec.info.contact.email, 'hello@diplomatica.io');
+});
