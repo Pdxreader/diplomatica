@@ -8,8 +8,9 @@ import { airportPlaces } from './airports.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
+import { LIST_ORDER } from './list-guide-paths.js';
 // Guides beyond the first two (how to cite, API for AI), and the guides hub.
-const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population'].map((k) => GUIDE_PATHS[k]);
+const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', ...LIST_ORDER].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
 import { fieldPage, securityIndexable, airportsIndexable } from './index-policy.js';
 import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH, fieldImagePath, lessonImage, REGIONS_IMAGE_PATH, CODES_IMAGE_PATH } from './page-images.js';

@@ -41,6 +41,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Guides: how to cite country data, and the country facts API for AI assistants.
   /^\/how-to-cite-country-data\/$/, /^\/country-facts-api-for-ai\/$/,
   /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
+  // List guides (src/lib/list-guide-paths.js).
+  /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
   // Embeddable widgets (country card, ranking chart).
