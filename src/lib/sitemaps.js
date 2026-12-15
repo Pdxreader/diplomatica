@@ -31,7 +31,7 @@ const translated = (lang) => () => [
   [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6, guideImages(p)]), [`/${lang}/widgets/`, 0.6],
   [`/${lang}/freshness/`, 0.5],
   // Country vs country pages in the language.
-  ...SITEMAPS.compare().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
+  ...SITEMAPS.compare().map(([p, pr, im]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), im ?? []]),
   // Airports in the language.
   ...SITEMAPS.airports().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
 ];
@@ -79,7 +79,7 @@ export const SITEMAPS = {
   // Airports by country (OurAirports): the hub and one page per place.
   airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5, airportImage(p.entity.id) ? [airportImage(p.entity.id).path] : []])],
   // Country vs country: the hub and each curated pair.
-  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6])],
+  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

@@ -11,7 +11,7 @@ import { langPath } from '../../i18n/locales.js';
 import { titleCase } from '../../lib/title-case.js';
 import { SITE, flagEmoji, getMedia } from '../../lib/data.js';
 import { strings } from '../../i18n/strings/index.js';
-import { breadcrumbs, dataset, fitDescription, yearSpan } from '../../lib/seo.js';
+import { breadcrumbs, dataset, fitDescription, yearSpan, ownImageObject } from '../../lib/seo.js';
 import { placeName } from '../../i18n/names.js';
 import { qualityStrings } from '../../i18n/quality.js';
 
@@ -31,9 +31,14 @@ const description = fitDescription([V.pairDesc(A, B, v.short('population'), v.sh
 const image = { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
 const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
 const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
+// Both countries' locator maps (Natural Earth, already on the country pages).
+const UI = en ? null : strings(lang).ui;
+const maps = [a, b].map((e) => ({ e, m: getMedia(e.id).locator_map })).filter((x) => x.m);
+const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
+const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
 const jsonld = [
   { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: v.modified,
-    about: [placeNode(a), placeNode(b)] },
+    about: [placeNode(a), placeNode(b)], ...(maps.length ? { image: maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) })) } : {}) },
   dataset({
     path, name: V.datasetName(A, B), description: V.datasetDesc(A, B, v.rows.length),
     keywords: [`${a.name} vs ${b.name}`, `${a.name} and ${b.name} compared`, 'country comparison'], sourceIds: v.sourceIds,
@@ -46,11 +51,6 @@ const jsonld = [
 ];
 const flag = (e) => (e.iso2 ? `${flagEmoji(e.iso2)} ` : '');
 const others = [a, b].map((e) => ({ e, pairs: v.related(e) })).filter((x) => x.pairs.length);
-// Both countries' locator maps (Natural Earth, already on the country pages).
-const UI = en ? null : strings(lang).ui;
-const maps = [a, b].map((e) => ({ e, m: getMedia(e.id).locator_map })).filter((x) => x.m);
-const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
-const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
 const pairName = (p) => V.pairH1(v.title(p.a), v.title(p.b));
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="compare" noindex={!pairIndexable(pair)} image={image} markdown={en ? `/compare/${slug}.md` : undefined}>
