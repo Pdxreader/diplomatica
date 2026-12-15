@@ -2,6 +2,31 @@
  "note": "Built by scripts/build-monitor-sources.mjs from git history: when each source dataset was added (the starting set is left out).",
  "data": [
   {
+   "source_id": "advisory-consensus",
+   "date": "2026-12-15",
+   "commit": "9e5061a"
+  },
+  {
+   "source_id": "ca-travel-advice",
+   "date": "2026-12-15",
+   "commit": "9e5061a"
+  },
+  {
+   "source_id": "cn-state-council-holidays",
+   "date": "2026-12-15",
+   "commit": "9e5061a"
+  },
+  {
+   "source_id": "jp-mofa-anzen",
+   "date": "2026-12-15",
+   "commit": "9e5061a"
+  },
+  {
+   "source_id": "nl-reisadvies",
+   "date": "2026-12-15",
+   "commit": "9e5061a"
+  },
+  {
    "source_id": "ofac-sdn",
    "date": "2026-12-12",
    "commit": "5ceeab5"
