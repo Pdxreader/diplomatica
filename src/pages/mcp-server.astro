@@ -10,10 +10,16 @@ const title = 'Diplomatica MCP server for AI assistants';
 const description = 'Connect Claude, ChatGPT, Cursor or any MCP client to the Diplomatica Factbook: free, no key, read-only, with a source and citation on every fact.';
 const URL_MCP = `${SITE}/mcp`;
 const pageImg = { path: '/media/cards/ai-api.jpg', width: 1200, height: 630, alt: 'Country facts API for AI assistants: MCP server, JSON API and Markdown' };
+const LISTINGS = [
+  ['Official MCP Registry', 'https://registry.modelcontextprotocol.io/v0/servers?search=io.diplomatica/factbook', 'listed as io.diplomatica/factbook'],
+  ['Glama', 'https://glama.ai/mcp/connectors/io.diplomatica/factbook', 'connector page with tool quality and uptime scores'],
+  ['Postman', 'https://www.postman.com/diplomatica/diplomatica-factbook-api', 'public workspace for the JSON API'],
+  ['RapidAPI', 'https://rapidapi.com/jedduffield/api/diplomatica-factbook1', 'free listing of the JSON API'],
+];
 const jsonld = [
   { ...pageOwnImage(pageImg), representativeOfPage: true },
   { ...webPage('WebPage', '/mcp-server/', title, description, '2026-12-06') },
-  { '@type': 'SoftwareApplication', '@id': `${SITE}/mcp-server/#app`, name: 'Diplomatica Factbook MCP server', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${SITE}/mcp-server/`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` }, description },
+  { '@type': 'SoftwareApplication', '@id': `${SITE}/mcp-server/#app`, name: 'Diplomatica Factbook MCP server', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${SITE}/mcp-server/`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` }, sameAs: [LISTINGS[1][1]], description },
   breadcrumbs([['Home', '/'], ['API', '/data/'], ['MCP server', '/mcp-server/']]),
 ];
 const claudeCode = `claude mcp add --transport http diplomatica ${URL_MCP}`;
@@ -52,6 +58,11 @@ const jsonConfig = `{
       <li>"Which five countries have the largest GDP? Cite your source."</li>
       <li>"Compare the languages and government type of Belgium and Switzerland."</li>
       <li>"Which countries changed leaders or travel advisory levels this month?"</li>
+    </ul>
+
+    <h2 id="listings">Where it is listed</h2>
+    <ul>
+      {LISTINGS.map(([name, href, note]) => <li><a href={href} rel="noopener">{name}</a>: {note}</li>)}
     </ul>
 
     <h2 id="limits">Limits and reuse</h2>
