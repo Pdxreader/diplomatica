@@ -81,17 +81,19 @@ license_name: mixed-open-licenses
 license_link: ${SITE}/sources/
 pretty_name: Diplomatica Factbook
 language: [en]
-tags: [countries, geography, demographics, economics, factbook, world-factbook, open-data]
+tags: [countries, geography, demographics, economics, factbook, world-factbook, open-data, parquet, mcp]
 task_categories: [question-answering, table-question-answering]
 size_categories: [${rows.length < 1e5 ? '10K<n<100K' : '100K<n<1M'}]
 configs:
   - config_name: facts
-    data_files: facts.csv
+    data_files: facts.parquet
     default: true
   - config_name: entities
-    data_files: entities.csv
+    data_files: entities.parquet
   - config_name: fields
-    data_files: fields.csv
+    data_files: fields.parquet
+  - config_name: sources
+    data_files: sources.parquet
 ---
 
 # ${title}
@@ -112,6 +114,26 @@ Website: ${SITE} · API: ${SITE}/data/ · MCP server: ${SITE}/mcp-server/ · Sna
 The Parquet files hold the same rows as the CSV files, with \`value_num\` stored as a number, for Amazon Athena, DuckDB, pandas and Spark.
 
 Each fact row has \`period\` (the year the figure describes; most values are estimates), \`source\`, \`license_id\`, a ready-made \`cite\` string and the fact's permanent \`url\`. \`value_text\` is the value as published; \`value_num\` is its number where there is one.
+
+## Quick start
+
+\`\`\`python
+import pandas as pd
+facts = pd.read_parquet("https://huggingface.co/datasets/jedduffield/diplomatica-factbook/resolve/main/facts.parquet")
+facts[(facts.entity_id == "japan") & (facts.field_key == "people.population")][["value_num", "period", "cite"]]
+\`\`\`
+
+\`\`\`sql
+-- DuckDB
+SELECT entity_name, value_num, period
+FROM 'https://huggingface.co/datasets/jedduffield/diplomatica-factbook/resolve/main/facts.parquet'
+WHERE field_key = 'economy.gdp_per_capita_ppp' AND kind = 'sovereign'
+ORDER BY value_num DESC LIMIT 10;
+\`\`\`
+
+Or \`datasets.load_dataset("jedduffield/diplomatica-factbook", "facts")\`.
+
+Starter notebooks (explore the snapshot; call the API and MCP server) are in \`notebooks/\`. The same facts are live, with no key, in the JSON API (${SITE}/v1/) and the MCP server (${SITE}/mcp). Ready-made n8n, LangChain, CrewAI and Claude templates: https://github.com/Pdxreader/diplomatica-examples
 
 ## Licenses
 
