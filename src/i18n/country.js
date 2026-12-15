@@ -52,26 +52,32 @@ function parseDay(s) {
 
 // Head of state and head of government, with names in this language where Wikidata has them.
 export function leaders(lang, e) {
-  const T = strings(lang).ui;
-  const v = currentValues(e.id);
-  const obs = v.get('government.leaders');
+  const obs = currentValues(e.id).get('government.leaders');
   if (!obs?.value?.items) return { obs: null, lines: [] };
+  return { obs, lines: leaderLines(lang, e.id, obs.value.items) };
+}
+
+// The head of state and government lines of a "Current leaders" value (its items), with
+// translated role names and, where Wikidata has them, translated person names. Used by
+// country pages and the World Monitor (which reads both sides of a change).
+export function leaderLines(lang, entityId, items) {
+  const T = strings(lang).ui;
   const lines = [];
-  for (const it of obs.value.items) {
+  for (const it of items ?? []) {
     const both = /head of state and government/i.test(it.label);
     const role = both ? 'both' : /head of state/i.test(it.label) ? 'hos' : /head of government/i.test(it.label) ? 'hog' : null;
     if (!role) continue;
     const text = firstText(it);
     const en = text.split(/, since /)[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
     const sinceIso = parseDay(text.split(/, since /)[1]);
-    const cand = candidates.find((c) => c.entity_id === e.id && c.name === en);
+    const cand = candidates.find((c) => c.entity_id === entityId && c.name === en);
     const qid = cand?.person ?? EXTRA_PEOPLE[en];
     lines.push({
       role, roleText: role === 'both' ? `${T.hos} / ${T.hog}` : T[role],
-      name: personName(qid, lang, en), en, since: sinceIso ? fmtPeriod(lang, sinceIso) : null,
+      name: personName(qid, lang, en), en, since: sinceIso ? fmtPeriod(lang, sinceIso) : null, sinceIso,
     });
   }
-  return { obs, lines };
+  return lines;
 }
 
 const CURRENCY_FIX = { RMB: 'CNY' };

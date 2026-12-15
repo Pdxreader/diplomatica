@@ -4,12 +4,14 @@
 // compared. Pages without a translated version link to English and say so.
 import { qualityStrings } from '../../i18n/quality.js';
 import { langPath } from '../../i18n/locales.js';
+import { monitorStrings } from '../../i18n/monitor.js';
 const { lang = 'en' } = Astro.props;
 const Q = qualityStrings(lang);
 const en = lang === 'en' ? {} : { hreflang: 'en' };
 const links = [
   [Q.trustMethod, '/methodology/', en],
   [Q.trustFresh, langPath(lang, '/freshness/'), {}],
+  [monitorStrings(lang).linkText, langPath(lang, '/world-monitor/'), {}],
   [Q.trustData, '/data/#downloads', en],
   [Q.trustSources, '/sources/', en],
   [Q.trustNames, '/methodology/#names', en],

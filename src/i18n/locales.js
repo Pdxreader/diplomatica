@@ -45,6 +45,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
+  // World Monitor (what changed in the data; the Security Monitor stays English).
+  /^\/world-monitor\/$/,
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/];
 export const isTranslatable = (path, rankKeys) => {
