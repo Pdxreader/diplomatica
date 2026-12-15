@@ -1,4 +1,6 @@
 ---
+import PageFigure from '../../components/PageFigure.astro';
+import { ownImageObject as pageOwnImage } from '../../lib/seo.js';
 // Hub: every country's public holidays, by year, with the number of days and a link to each year's page.
 import Base from '../../layouts/Base.astro';
 import { getEntities, flagEmoji, SITE } from '../../lib/data.js';
@@ -12,14 +14,17 @@ const rows = getEntities().filter((e) => holidayYears().has(e.id)).map((e) => ({
 const counts = rows.map((r) => ({ e: r.e, n: holidayCount(r.by.get(latest)?.rows ?? []) })).filter((r) => r.e.kind === 'sovereign' && r.n).sort((a, b) => b.n - a.n);
 const title = `Public holidays ${latest} by country: dates for ${rows.length} countries and territories`;
 const description = `Every public holiday in ${years.join(' and ')} for ${rows.length} countries and territories, with weekdays, long weekends and calendar files.`;
+const pageImg = { path: '/media/charts/travel.public_holiday_count.jpg', width: 1200, height: 630, alt: 'Bar chart of the ten countries with the most public holidays in a year' };
 const jsonld = [
+  { ...pageOwnImage(pageImg), representativeOfPage: true },
   { '@type': 'CollectionPage', '@id': `${SITE}/holidays/#page`, url: `${SITE}/holidays/`, name: title, description },
   breadcrumbs([['Public holidays', '/holidays/']]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="holidays">
+<Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <h1 style="margin-top:40px">Public Holidays by Country</h1>
   <p class="lede">Every national public holiday in {years.join(' and ')} for {rows.length} countries and territories, with the weekday, long weekends, one-day bridges and a calendar file you can import.</p>
+  <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Chart: Diplomatica, CC BY 4.0, from the cited figures on the ranking page.</PageFigure>
   <p class="small">Most holidays in {latest}: {counts.slice(0, 5).map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. Fewest nationwide: {counts.slice(-3).reverse().map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. <a href="/rank/travel.public_holiday_count/">Full ranking</a>.</p>
   <div class="table-wrap">
     <table>

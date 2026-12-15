@@ -5,6 +5,9 @@ import { getFields, CATEGORIES, ranking, SITE } from '../../../lib/data.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { translatedRankKeys } from '../../../i18n/country.js';
 import { localeOf } from '../../../i18n/locales.js';
+import PageFigure from '../../../components/PageFigure.astro';
+import { imageStrings } from '../../../i18n/images.js';
+import { ownImageObject } from '../../../lib/seo.js';
 
 export function getStaticPaths() {
   return translatedLangs().map((lang) => ({ params: { lang } }));
@@ -13,11 +16,14 @@ const { lang } = Astro.params;
 const S = strings(lang), T = S.ui;
 const rk = translatedRankKeys(lang);
 const groups = CATEGORIES.map((c) => ({ ...c, fields: getFields().filter((f) => rk.has(f.key) && f.category === c.id) })).filter((g) => g.fields.length);
-const jsonld = [{ '@type': 'CollectionPage', '@id': `${SITE}/${lang}/rank/`, url: `${SITE}/${lang}/rank/`, name: T.rankIndexTitle, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` } }];
+const I = imageStrings(lang);
+const chart = { path: '/media/charts/people.population.jpg', width: 1200, height: 630, alt: I.popAlt };
+const jsonld = [{ '@type': 'CollectionPage', primaryImageOfPage: ownImageObject(chart), '@id': `${SITE}/${lang}/rank/`, url: `${SITE}/${lang}/rank/`, name: T.rankIndexTitle, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` } }];
 ---
 <Base title={T.rankIndexTitle} description={T.rankIndexDesc} nav="rank" jsonld={jsonld}>
   <h1 style="margin-top:40px">{T.rankIndexH1}</h1>
   <p class="lede">{T.rankIndexLede}</p>
+  <PageFigure img={chart} max={560}>{I.chartCredit}</PageFigure>
   {groups.map((g) => (
     <section>
       <h2 style="font-size:1.3rem">{S.categories[g.id] ?? g.title}</h2>

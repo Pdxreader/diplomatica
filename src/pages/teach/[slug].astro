@@ -9,6 +9,8 @@ import { LESSONS, LEVELS, LESSON_LICENSE, LESSONS_DATE, getLesson, levelOf, pdfP
 import { getEntity, getMedia, getLicenses, SITE } from '../../lib/data.js';
 import { breadcrumbs, ORG, fitDescription } from '../../lib/seo.js';
 import fs from 'node:fs';
+import PageFigure from '../../components/PageFigure.astro';
+import { lessonImage, drawnImageObject } from '../../lib/page-images.js';
 
 export function getStaticPaths() {
   return LESSONS.map((l) => ({ params: { slug: l.slug } }));
@@ -28,6 +30,7 @@ const items = lesson.worksheet.map((w, i) => ({ ...w, n: i + 1, answer: lesson.a
 const flagOf = (id) => getMedia(id).flag;
 const flagCredits = [...new Set((items.find((w) => w.flags)?.flags ?? []).map((id) => flagOf(id)).filter(Boolean).map((m) => `${m.creator}, ${getLicenses().get(m.license_id)?.name ?? m.license_id}`))];
 const tableItem = items.find((w) => w.table);
+const map = lessonImage(lesson);
 
 const jsonld = [
   {
@@ -50,6 +53,7 @@ const jsonld = [
     educationalAlignment: lesson.c3.map(([code, text]) => ({ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', educationalFramework: 'C3 Framework for Social Studies State Standards', targetName: code, targetDescription: text })),
     ...(hasPdf ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE}${pdf}`, encodingFormat: 'application/pdf' } } : {}),
     isBasedOn: lesson.pages.map(([href]) => `${SITE}${href}`),
+    ...(map ? { image: drawnImageObject(map) } : {}),
   },
   breadcrumbs([['For teachers', '/teach/'], [lesson.title, `/teach/${lesson.slug}/`]]),
 ];
@@ -69,6 +73,8 @@ const jsonld = [
     <a class="btn" href="#worksheet">Student worksheet</a>
     <a class="btn" href="#answer-key">Answer key</a>
   </div>
+
+  {map && <PageFigure class="no-print" img={map} caption={map.caption}>Highlighted on the map. Map: Diplomatica, <a href="/image-credits/#drawn">CC BY 4.0</a>, from Natural Earth (public domain).</PageFigure>}
 
   <section class="guide prose" aria-labelledby="guide">
     <h2 id="guide">Teacher guide</h2>

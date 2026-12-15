@@ -1,4 +1,5 @@
 ---
+import CardFigure from '../CardFigure.astro';
 // How to cite country data, in any language (lang prop). Rendered by
 // /how-to-cite-country-data/ and /{lang}/how-to-cite-country-data/.
 // The worked examples quote live, cited observations (src/lib/guides.js), so the
@@ -37,6 +38,7 @@ const fmtDate = (iso) => fmtPeriod(lang, iso);
     <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {C.crumb}</nav>
     <h1>{lang === 'en' ? titleCase(C.h1) : C.h1}</h1>
     <p class="lede">{C.lede}</p>
+    <CardFigure image={image} lang={lang} />
 
     <section class="answers" aria-labelledby="h-quick">
       <h2 id="h-quick">{C.quickH}</h2>
