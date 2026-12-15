@@ -1,0 +1,231 @@
+---
+// World Monitor (/world-monitor/ and /{lang}/world-monitor/) and the English-only Security
+// Monitor (/security/monitor/): what changed in the site's country data, newest first.
+// Events come from src/lib/monitor.js (the change log in data/changes plus new sources);
+// text from src/i18n/monitor.js. Feeds: feed.xml (RSS) and feed.json (JSON Feed) beside
+// each page, and /v1/monitor.json.
+import Base from '../../layouts/Base.astro';
+import SecurityNotice from '../SecurityNotice.astro';
+import { monitorStrings, SECURITY_MONITOR, describeEvent, dateIn } from '../../i18n/monitor.js';
+import { langPath } from '../../i18n/locales.js';
+import { num } from '../../i18n/format.js';
+import { SITE, getSources } from '../../lib/data.js';
+import { licenseShort } from '../../lib/changes.js';
+import { sectionEvents, monitorTotals, sourceCoverage, MONITOR_PATH, SECURITY_MONITOR_PATH, EVENT_TYPES } from '../../lib/monitor.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+
+const { lang = 'en', section = 'main' } = Astro.props;
+const security = section === 'security';
+const M = monitorStrings(lang);
+const SM = security ? { ...M, ...SECURITY_MONITOR } : M;
+const L = (p) => langPath(lang, p);
+const N = (n) => num(lang, n, 0);
+const D = (d) => dateIn(lang, d);
+
+const PAGE_LIMIT = 100;
+const all = sectionEvents(section);
+const events = all.slice(0, PAGE_LIMIT).map((ev) => ({ ev, d: describeEvent(lang, ev) }));
+const t = monitorTotals(section);
+const path = security ? SECURITY_MONITOR_PATH : L(MONITOR_PATH);
+const url = `${SITE}${path}`;
+const feedBase = security ? SECURITY_MONITOR_PATH : L(MONITOR_PATH);
+const feeds = [
+  { type: 'application/rss+xml', href: `${feedBase}feed.xml`, title: SM.feedTitle },
+  { type: 'application/feed+json', href: `${feedBase}feed.json`, title: SM.feedTitle },
+];
+
+// Group by day for the timeline.
+const days = [];
+for (const e of events) {
+  if (days.at(-1)?.date !== e.ev.date) days.push({ date: e.ev.date, items: [] });
+  days.at(-1).items.push(e);
+}
+const typesShown = EVENT_TYPES.filter((ty) => events.some((e) => e.ev.type === ty));
+
+const leadersList = all.filter((e) => e.type === 'leader').slice(0, 3).map((e) => `${describeEvent(lang, e).title} (${D(e.date)})`).join('; ');
+const x = {
+  figures: N(t.figures), since: D(t.since), leaders: N(t.leaders),
+  latestDate: D(t.latest), latestTitle: events[0]?.d.title ?? '',
+  leaderList: leadersList,
+  rss: `${SITE}${feedBase}feed.xml`, json: `${SITE}${feedBase}feed.json`, api: `${SITE}/v1/monitor.json`,
+};
+const qa = security ? [] : M.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const tiles = security
+  ? [[N(t.events30), SM.tiles.events30], [N(t.sanctions), SM.tiles.sanctions], [N(all.filter((e) => e.type === 'source').length), SM.tiles.sources], [N(t.figures), SM.tiles.figures]]
+  : [[N(t.events30), M.tiles.events30], [N(t.leaders), M.tiles.leaders], [N(t.advisories), M.tiles.advisories], [N(t.figures), M.tiles.figures]];
+
+const description = fitDescription([SM.desc(x)]);
+const image = { path: `/media/cards/${security ? 'security-monitor' : 'world-monitor'}.jpg`, width: 1200, height: 630, alt: SM.imageAlt };
+const modified = t.latest ?? undefined;
+const crumbs = security
+  ? [['Diplomatica', '/'], ['Security and conflict', '/security/'], [SM.title, path]]
+  : [['Diplomatica', L('/')], [M.crumb, '/data/'], [M.title, path]];
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: SM.title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: modified, mainEntity: { '@id': `${url}#dataset` }, primaryImageOfPage: ownImageObject(image) },
+  breadcrumbs(crumbs),
+  ...(qa.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: modified, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) }] : []),
+  {
+    ...dataset({
+      path,
+      name: `${SM.title}: Diplomatica Factbook`,
+      description: SM.lede,
+      keywords: security ? ['sanctions changes', 'conflict data', 'military data', 'change log'] : ['world leaders', 'travel advisories', 'country data', 'change log', 'data updates'],
+      sourceIds: [...new Set(all.flatMap((e) => e.sources ?? [e.source_id]))],
+      distribution: [['application/rss+xml', `${feedBase}feed.xml`], ['application/feed+json', `${feedBase}feed.json`], ['application/json', '/v1/monitor.json']],
+      modified,
+      spatial: { '@type': 'Place', name: 'World' },
+    }),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+];
+---
+<Base title={SM.title} description={description} jsonld={jsonld} image={image} feeds={feeds}>
+  <div class="monitor">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      {crumbs.slice(0, -1).map(([n, p]) => <><a href={p}>{n}</a> / </>)}{SM.title}
+    </nav>
+    {security && <SecurityNotice />}
+    <h1>{lang === 'en' ? titleCase(SM.h1) : SM.h1}</h1>
+    <p class="lede">{SM.lede}</p>
+
+    <ul class="mon-tiles">
+      {tiles.map(([n, txt]) => <li><b>{n}</b> <span>{txt}</span></li>)}
+    </ul>
+
+    <section class="mon-follow" aria-labelledby="h-follow">
+      <h2 id="h-follow">{M.followH}</h2>
+      <ul class="chips">
+        <li><a class="chip" href={`${feedBase}feed.xml`} type="application/rss+xml"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="5" cy="19" r="2.2" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> {M.follow.rss}</a></li>
+        <li><a class="chip" href={`${feedBase}feed.json`} type="application/feed+json">{M.follow.json}</a></li>
+        <li><a class="chip" href="/v1/monitor.json" type="application/json">{M.follow.api}</a></li>
+      </ul>
+      <p class="muted small">{M.followNote}</p>
+    </section>
+
+    {qa.length > 0 && (
+      <section class="answers prose" aria-labelledby="h-quick">
+        <h2 id="h-quick">{M.quickH}</h2>
+        {qa.map((q) => <div class="qa" id={q.id}><h3>{q.q}</h3><p>{q.a}</p></div>)}
+      </section>
+    )}
+
+    <section aria-labelledby="h-latest">
+      <h2 id="h-latest">{M.latestH}</h2>
+      <p class="muted small">{M.latestNote(D(t.since))}</p>
+      {typesShown.length > 1 && (
+        <div class="mon-filter" role="group" aria-label={M.filterLabel} hidden>
+          <span class="muted small">{M.filterLabel}:</span>
+          <button type="button" class="chip" data-type="" aria-pressed="true">{M.all}</button>
+          {typesShown.map((ty) => <button type="button" class="chip" data-type={ty} aria-pressed="false">{M.types[ty]}</button>)}
+        </div>
+      )}
+      {days.map((day) => (
+        <div class="mon-day" data-day>
+          <h3><time datetime={day.date}>{D(day.date)}</time></h3>
+          {day.items.map(({ ev, d }) => (
+            <article class="mon-event" id={ev.id} data-type={ev.type}>
+              <p class="mon-badge"><span class={`badge badge-${ev.type}`}>{M.types[ev.type]}</span></p>
+              <h4><a href={d.href}>{d.title}</a></h4>
+              <p class="mon-summary">{d.summary}</p>
+              {d.rows.length > 0 && (
+                <div class="table-wrap">
+                  <table class="mon-table">
+                    {ev.type === 'update' && d.rows.length > 1 && <caption>{M.examples}</caption>}
+                    <thead><tr><th scope="col">{M.th.place}</th><th scope="col">{M.th.indicator}</th><th scope="col">{M.th.before}</th><th scope="col">{M.th.now}</th></tr></thead>
+                    <tbody>
+                      {d.rows.map((r) => (
+                        <tr>
+                          <th scope="row"><a href={security ? `/country/${r.entity}/security/` : L(`/country/${r.entity}/`)}>{r.place}</a></th>
+                          <td>{r.label}</td>
+                          <td><span lang={r.before.textLang ?? undefined}>{r.before.text}</span> <span class="muted small">({r.before.note})</span></td>
+                          <td><span lang={r.now.textLang ?? undefined}>{r.now.text}</span> <span class="muted small">({r.now.note})</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {ev.type === 'source' && (
+                <div class="table-wrap">
+                  <table class="mon-table">
+                    <thead><tr><th scope="col">{M.th.source}</th><th scope="col">{M.th.coverage}</th><th scope="col">{M.th.license}</th></tr></thead>
+                    <tbody>
+                      {ev.sources.map((id) => { const c = sourceCoverage().get(id); const s = getSources().get(id); return (
+                        <tr>
+                          <th scope="row"><a href={`/sources/#${id}`} lang="en">{s.short_name ?? s.publisher}</a></th>
+                          <td>{M.s.sourceCover(N(c.facts), N(c.places.size))}</td>
+                          <td lang="en">{licenseShort(s.license_id)}</td>
+                        </tr>
+                      ); })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <p class="muted small" set:html={security ? SM.mainNote : M.securityNote} />
+
+    <section class="prose" aria-labelledby="h-get">
+      <h2 id="h-get">{M.getH}</h2>
+      <ul>{SM.get.map((g) => <li set:html={g} />)}</ul>
+    </section>
+  </div>
+</Base>
+<script>
+  // Filter entries by type. Without JavaScript every entry shows and the buttons stay hidden.
+  const bar = document.querySelector('.mon-filter');
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-type]');
+      if (!b) return;
+      const ty = b.dataset.type;
+      bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('.mon-event').forEach((a) => { a.hidden = !!ty && a.dataset.type !== ty; });
+      document.querySelectorAll('[data-day]').forEach((d) => { d.hidden = ![...d.querySelectorAll('.mon-event')].some((a) => !a.hidden); });
+    });
+  }
+</script>
+<style>
+  .monitor .prose { max-width: 46em; }
+  .monitor .answers h3 { font-size: 1rem; }
+  .mon-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 16px 0 24px; }
+  .mon-tiles li { padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .mon-tiles li + li { border-inline-start: 1px solid var(--line); }
+  .mon-tiles b { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; color: var(--accent-ink); }
+  .mon-tiles span { color: var(--ink-2); font-size: .9rem; }
+  @media (max-width: 760px) {
+    .mon-tiles { grid-template-columns: repeat(2, 1fr); }
+    .mon-tiles li:nth-child(3) { border-inline-start: 0; }
+    .mon-tiles li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  .mon-follow h2 { font-size: 1.1rem; }
+  .monitor .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .monitor .chip svg { vertical-align: -2px; color: #e07b1a; }
+  .mon-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+  .mon-filter[hidden] { display: none; }
+  .mon-filter button { cursor: pointer; font: inherit; font-size: .88rem; }
+  .mon-filter button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mon-day h3 { font-size: 1rem; margin: 26px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .mon-event { padding: 10px 0 14px; border-bottom: 1px dashed var(--line); }
+  .mon-event:last-child { border-bottom: 0; }
+  .mon-event h4 { font-size: 1.05rem; margin: 4px 0; line-height: 1.35; }
+  .mon-event h4 a { color: var(--ink); }
+  .mon-summary { margin: 2px 0 8px; color: var(--ink-2); max-width: 56em; }
+  .mon-badge { margin: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); }
+  .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .badge-leader::before { background: #3b7dd8; }
+  .badge-advisory::before { background: #e08a1e; }
+  .badge-sanctions::before { background: #c0394d; }
+  .badge-source::before { background: #2f9a6c; }
+  .badge-update::before { background: #2a8f99; }
+  .mon-table { font-size: .9rem; }
+  .mon-table caption { text-align: start; font-size: .82rem; color: var(--ink-2); padding-bottom: 2px; }
+  .mon-table td, .mon-table th { vertical-align: top; }
+</style>

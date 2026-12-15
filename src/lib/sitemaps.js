@@ -52,6 +52,8 @@ export const SITEMAPS = {
   // Each country's Security and conflict page (military, conflict, risk).
   security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5, mapOf(e.id)]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
+  // World Monitor in every language, and the English Security Monitor (security section).
+  monitor: () => [['/world-monitor/', 0.7], ...translatedLangs().map((l) => [`/${l}/world-monitor/`, 0.6]), ['/security/monitor/', 0.6]],
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7, [holidayImagePath(id, y)]])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
   lessons: () => [
