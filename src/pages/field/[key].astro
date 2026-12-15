@@ -7,6 +7,9 @@ import { publicFields, getField, getEntities, getSources, currentValue, flagEmoj
 import { fieldSummary, relatedFields } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 import { fieldPage } from '../../lib/index-policy.js';
+import { fieldImage, drawnImageObject } from '../../lib/page-images.js';
+import PageFigure from '../../components/PageFigure.astro';
+import { SITE } from '../../lib/data.js';
 
 export function getStaticPaths() {
   return publicFields().map((f) => ({ params: { key: f.key } }));
@@ -30,7 +33,11 @@ const description = fitDescription([
   f.description && `${f.description.replace(/\.$/, '')}.`.replace(/^./, (c) => c.toUpperCase()),
   'Each value shows its year and source, free to cite and download as JSON.',
 ]);
+// World map of the field (indexed field pages only; noindexed ones get no image file).
+const map = policy.index ? fieldImage(f.key) : null;
+const mapLd = map && drawnImageObject(map);
 const jsonld = [
+  ...(map ? [{ '@type': 'WebPage', '@id': `${SITE}/field/${f.key}/#page`, url: `${SITE}/field/${f.key}/`, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: mapLd }] : []),
   dataset({
     path: `/field/${f.key}/`,
     name: `${f.label} by country`,
@@ -75,6 +82,11 @@ const jsonld = [
       Each country entry links to its full profile with the citation.
     </p>
   </section>
+  {map && (
+    <PageFigure img={map} caption={map.caption}>
+      {f.rankable ? 'Darker means higher; grey means no figure.' : 'Grey means no entry.'} Map: Diplomatica, <a href="/image-credits/#drawn">CC BY 4.0</a>, from the entries below and Natural Earth (public domain). <a href={map.path}>Open the full-size map</a>.
+    </PageFigure>
+  )}
   <dl class="fields">
     {rows.map(({ e, obs }) => (
       <div class="field" id={e.id}>

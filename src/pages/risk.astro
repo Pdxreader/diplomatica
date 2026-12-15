@@ -1,4 +1,6 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { ownImageObject as pageOwnImage } from '../lib/seo.js';
 // Country risk snapshot for every sovereign country: six published indicators, each
 // banded by a fixed rule (src/lib/risk.js). No composite score; every band links to
 // the country page, where the value carries its source, licence and period.
@@ -13,7 +15,9 @@ const count = (dim, band) => rows.filter((r) => r.snap.dims.find((d) => d.id ===
 const sources = getSources();
 const title = 'Country risk snapshot: conflict, stability and travel advice';
 const description = `Risk snapshot for ${rows.length} countries: armed conflict, political stability, rule of law, corruption and US and UK travel advice, banded by published rules.`;
+const pageImg = { path: '/media/charts/travel.us_advisory_level.jpg', width: 1200, height: 630, alt: 'World map of US State Department travel advisory levels by country' };
 const jsonld = [
+  { ...pageOwnImage(pageImg), representativeOfPage: true },
   { '@type': 'CollectionPage', '@id': `${SITE}/risk/#page`, url: `${SITE}/risk/`, name: title, description },
   dataset({
     path: '/risk/', name: 'Country risk snapshot', description,
@@ -30,6 +34,7 @@ const jsonld = [
   <SecurityNotice />
   <h1>Country Risk Snapshot</h1>
   <p class="lede">Six published indicators for {rows.length} countries, each put in one of four bands by a fixed rule you can check below. There is no secret weighting and no single score: click a country to see each value with its source and year.</p>
+  <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Chart: Diplomatica, CC BY 4.0, from the cited figures on the ranking page.</PageFigure>
 
   <section class="section" id="table" aria-labelledby="h-table">
     <h2 id="h-table" class="visually-hidden">All countries</h2>

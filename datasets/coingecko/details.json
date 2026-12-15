@@ -57,6 +57,30 @@
     ],
     "retrieved_at": "2026-12-14"
   },
+  "arbitrum": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://arbitrum.io/",
+    "whitepaper": null,
+    "github": "https://github.com/ArbitrumFoundation/docs",
+    "explorer": "https://arbiscan.io/token/0x912ce59144191c1204e64559fe8253a0e49e6548",
+    "categories": [
+      "Smart Contract Platform",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Arbitrum Nova Ecosystem",
+      "Layer 2 (L2)",
+      "eGirl Capital Portfolio",
+      "Rollup",
+      "Alameda Research Portfolio"
+    ],
+    "platforms": [
+      "arbitrum-one",
+      "arbitrum-nova",
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-14"
+  },
   "avalanche-2": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -156,6 +180,25 @@
       "morph-l2"
     ],
     "retrieved_at": "2026-12-13"
+  },
+  "bittensor": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://bittensor.com/",
+    "whitepaper": "https://bittensor.com/whitepaper",
+    "github": "https://github.com/opentensor/BitTensor",
+    "explorer": "https://taostats.io/",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "DePIN",
+      "Bittensor Ecosystem",
+      "Polychain Capital Portfolio",
+      "Quantum-Resistant"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-14"
   },
   "cardano": {
     "genesis_date": null,
@@ -286,6 +329,37 @@
       "zksync"
     ],
     "retrieved_at": "2026-12-11"
+  },
+  "cosmos": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://cosmos.network/",
+    "whitepaper": "https://docs.cosmos.network/",
+    "github": "https://github.com/cosmos",
+    "explorer": "https://www.mintscan.io/cosmos",
+    "categories": [
+      "Smart Contract Platform",
+      "BNB Chain Ecosystem",
+      "Cosmos Ecosystem",
+      "Terra Ecosystem",
+      "Canto Ecosystem",
+      "Alleged SEC Securities",
+      "Osmosis Ecosystem",
+      "Paradigm Portfolio"
+    ],
+    "platforms": [
+      "cosmos",
+      "evmos",
+      "dungeon-chain",
+      "osmosis",
+      "canto",
+      "terra-2",
+      "kava",
+      "archway",
+      "mantra",
+      "binance-smart-chain"
+    ],
+    "retrieved_at": "2026-12-14"
   },
   "crypto-com-chain": {
     "genesis_date": "2018-11-14",
@@ -520,6 +594,25 @@
       "base",
       "ethereum"
     ],
+    "retrieved_at": "2026-12-14"
+  },
+  "kaspa": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://kaspa.org/",
+    "whitepaper": "https://eprint.iacr.org/2018/104.pdf",
+    "github": "https://github.com/kaspanet/kaspad",
+    "explorer": "https://kaspa.stream/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Wallets",
+      "Proof of Work (PoW)",
+      "Kaspa Ecosystem",
+      "Made in USA",
+      "Directed Acyclic Graph (DAG)"
+    ],
+    "platforms": [],
     "retrieved_at": "2026-12-14"
   },
   "leo-token": {
