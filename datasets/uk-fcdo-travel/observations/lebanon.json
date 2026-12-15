@@ -2,8 +2,8 @@
  {
   "entity_id": "lebanon",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-08",
-  "as_of": "2026-12-08",
+  "period": "2026-12-15",
+  "as_of": "2026-12-15",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (8 December 2026): New information about demonstrations in Lebanon impacting access to Beirut-Rafic Hariri International Airport ('Warnings and insurance' page)",
-  "release": "FCDO travel advice: Lebanon travel advice, updated 8 December 2026",
+  "note": "Latest FCDO update (15 December 2026): Updated information about areas of Beirut and its southern suburbs where FCDO advises against all travel or all but essential travel, including Tariq el Jdideh, Bachoura, Mazra’a, Zekak al Blat, Jnah, Bir Hassan and areas of route 51. Additional information about ongoing Hizballah protests (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Lebanon travel advice, updated 15 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/lebanon"
  }
 ]
