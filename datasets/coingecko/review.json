@@ -102,7 +102,7 @@
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 53
+      "market_cap_rank": 54
     },
     {
       "id": "bfusd",
@@ -114,30 +114,30 @@
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "market_cap_rank": 56
-    },
-    {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
       "market_cap_rank": 57
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
-      "market_cap_rank": 58
+      "market_cap_rank": 56
     },
     {
-      "id": "htx-dao",
-      "symbol": "HTX",
-      "name": "HTX DAO",
-      "market_cap_rank": 59
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
+      "market_cap_rank": 58
     },
     {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "htx-dao",
+      "symbol": "HTX",
+      "name": "HTX DAO",
       "market_cap_rank": 60
     },
     {
@@ -150,7 +150,7 @@
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
-      "market_cap_rank": 63
+      "market_cap_rank": 62
     },
     {
       "id": "aster-2",
@@ -162,7 +162,7 @@
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
-      "market_cap_rank": 66
+      "market_cap_rank": 67
     },
     {
       "id": "pump-fun",
@@ -183,16 +183,22 @@
       "market_cap_rank": 75
     },
     {
-      "id": "gho",
-      "symbol": "GHO",
-      "name": "GHO",
-      "market_cap_rank": 76
-    },
-    {
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
+      "market_cap_rank": 76
+    },
+    {
+      "id": "gho",
+      "symbol": "GHO",
+      "name": "GHO",
       "market_cap_rank": 77
+    },
+    {
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "market_cap_rank": 79
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
@@ -201,16 +207,10 @@
       "market_cap_rank": 80
     },
     {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 82
-    },
-    {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 83
+      "market_cap_rank": 84
     },
     {
       "id": "midnight-3",
@@ -222,7 +222,7 @@
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
       "id": "usual-usd",
@@ -240,7 +240,7 @@
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 91
+      "market_cap_rank": 90
     },
     {
       "id": "lighter",
@@ -255,33 +255,33 @@
       "market_cap_rank": 93
     },
     {
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
+      "market_cap_rank": 94
+    },
+    {
       "id": "eutbl",
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
-      "market_cap_rank": 94
+      "market_cap_rank": 95
     },
     {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 95
-    },
-    {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 96
-    },
-    {
-      "id": "kucoin-shares",
-      "symbol": "KCS",
-      "name": "KuCoin",
-      "market_cap_rank": 98
+      "market_cap_rank": 97
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
+      "market_cap_rank": 98
+    },
+    {
+      "id": "kucoin-shares",
+      "symbol": "KCS",
+      "name": "KuCoin",
       "market_cap_rank": 99
     },
     {

@@ -220,6 +220,26 @@
     "platforms": [],
     "retrieved_at": "2026-12-14"
   },
+  "blockstack": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "http://stacks.co/",
+    "whitepaper": "https://gaia.blockstack.org/hub/1AxyPunHHAHiEffXWESKfbvmBpGQv138Fp/stacks.pdf",
+    "github": "https://github.com/stacks-network",
+    "explorer": "https://explorer.stacks.co/",
+    "categories": [
+      "Infrastructure",
+      "Smart Contract Platform",
+      "Layer 2 (L2)",
+      "Bitcoin Sidechains",
+      "Stacks Ecosystem",
+      "SideChain",
+      "GMCI Layer 2 Index",
+      "GMCI 30 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-15"
+  },
   "cardano": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -612,6 +632,34 @@
     ],
     "retrieved_at": "2026-12-11"
   },
+  "injective-protocol": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://injective.com",
+    "whitepaper": "https://injective.com/Injective-A-Finance-Native-Layer-1-Blockchain.pdf",
+    "github": "https://github.com/InjectiveLabs/injective-helix-demo",
+    "explorer": "https://explorer.injective.network/",
+    "categories": [
+      "Smart Contract Platform",
+      "Decentralized Finance (DeFi)",
+      "BNB Chain Ecosystem",
+      "Cosmos Ecosystem",
+      "Solana Ecosystem",
+      "Layer 1 (L1)",
+      "Ethereum Ecosystem",
+      "Real World Assets (RWA)"
+    ],
+    "platforms": [
+      "ethereum",
+      "cosmos",
+      "injective",
+      "osmosis",
+      "secret",
+      "binance-smart-chain",
+      "solana"
+    ],
+    "retrieved_at": "2026-12-15"
+  },
   "internet-computer": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -800,6 +848,28 @@
       "ethereum"
     ],
     "retrieved_at": "2026-12-14"
+  },
+  "optimism": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.optimism.io",
+    "whitepaper": "https://docs.optimism.io/",
+    "github": "https://github.com/ethereum-optimism/optimism",
+    "explorer": "https://optimistic.etherscan.io/token/0x4200000000000000000000000000000000000042",
+    "categories": [
+      "Smart Contract Platform",
+      "Optimism Ecosystem",
+      "Layer 2 (L2)",
+      "Paradigm Portfolio",
+      "Rollup",
+      "Andreessen Horowitz (a16z) Portfolio",
+      "GMCI Layer 2 Index",
+      "GMCI Index"
+    ],
+    "platforms": [
+      "optimistic-ethereum"
+    ],
+    "retrieved_at": "2026-12-15"
   },
   "polkadot": {
     "genesis_date": null,
@@ -1135,6 +1205,26 @@
     "platforms": [
       "vechain"
     ],
+    "retrieved_at": "2026-12-15"
+  },
+  "zcash": {
+    "genesis_date": "2016-10-28",
+    "hashing_algorithm": "Equihash",
+    "homepage": "https://zcash.com/",
+    "whitepaper": "https://zips.z.cash/protocol/protocol.pdf",
+    "github": "https://github.com/zcash/zcash",
+    "explorer": "https://zecblock.com/",
+    "categories": [
+      "Smart Contract Platform",
+      "Privacy Coins",
+      "Layer 1 (L1)",
+      "Zero Knowledge (ZK)",
+      "Proof of Work (PoW)",
+      "Pantera Capital Portfolio",
+      "Made in USA",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [],
     "retrieved_at": "2026-12-15"
   }
 }
