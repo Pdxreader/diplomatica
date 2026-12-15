@@ -35,6 +35,26 @@
     ],
     "retrieved_at": "2026-12-13"
   },
+  "algorand": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://algorand.foundation/",
+    "whitepaper": "https://www.algorand.com/technology/white-papers",
+    "github": "https://github.com/algorand/go-algorand",
+    "explorer": "https://allo.info/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Algorand Ecosystem",
+      "Real World Assets (RWA)",
+      "DWF Labs Portfolio",
+      "Multicoin Capital Portfolio",
+      "Proof of Stake (PoS)",
+      "GMCI Layer 1 Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-15"
+  },
   "aptos": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -530,6 +550,26 @@
     "platforms": [],
     "retrieved_at": "2026-12-14"
   },
+  "filecoin": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://filecoin.io/",
+    "whitepaper": "https://docs.filecoin.io/",
+    "github": "https://github.com/filecoin-project/lotus",
+    "explorer": "https://filfox.info/en",
+    "categories": [
+      "Infrastructure",
+      "Smart Contract Platform",
+      "Storage",
+      "Layer 1 (L1)",
+      "DePIN",
+      "Alleged SEC Securities",
+      "Pantera Capital Portfolio",
+      "GMCI DePIN Index"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-15"
+  },
   "hedera-hashgraph": {
     "genesis_date": null,
     "hashing_algorithm": "Directed Acyclic Graph (DAG)",
@@ -801,6 +841,29 @@
     ],
     "retrieved_at": "2026-12-14"
   },
+  "render-token": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://renderfoundation.com",
+    "whitepaper": "https://renderfoundation.com/whitepaper",
+    "github": "https://github.com/rendernetwork",
+    "explorer": "https://solscan.io/token/rndrizkt3mk1iimdxrdwabcf7zg7ar5t4nud4ekhbof",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "NFT",
+      "Metaverse",
+      "Solana Ecosystem",
+      "Ethereum Ecosystem",
+      "DePIN",
+      "Multicoin Capital Portfolio",
+      "Alameda Research Portfolio"
+    ],
+    "platforms": [
+      "ethereum",
+      "solana"
+    ],
+    "retrieved_at": "2026-12-15"
+  },
   "ripple": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -1054,5 +1117,24 @@
       "elysium-kinetiq"
     ],
     "retrieved_at": "2026-12-10"
+  },
+  "vechain": {
+    "genesis_date": "2017-08-15",
+    "hashing_algorithm": null,
+    "homepage": "https://www.vechain.org",
+    "whitepaper": "https://vechain.org/wp-content/uploads/2023/10/vechain-whitepaper-3-0.pdf",
+    "github": "https://github.com/vechain/thor",
+    "explorer": "https://vechainstats.com/",
+    "categories": [
+      "Internet of Things (IOT)",
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "VeChain Ecosystem",
+      "Made in China"
+    ],
+    "platforms": [
+      "vechain"
+    ],
+    "retrieved_at": "2026-12-15"
   }
 }
