@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 // One country vs country page, in any language (lang prop): quick answers on
 // population, area, economy, income and life expectancy, then every shared figure side
 // by side with its year and source, flags where the two describe different years or
@@ -28,7 +29,12 @@ const more = v.rows.length - 2;
 const title = V.pairTitle(A, B).length <= 66 ? V.pairTitle(A, B) : V.pairTitleShort(A, B);
 const h1 = V.pairH1(A, B);
 const description = fitDescription([V.pairDesc(A, B, v.short('population'), v.short('economy'), more), V.lede(A, B, v.rows.length).split(/(?<=[.。])\s*/)[1]]);
-const image = { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
+// The pair's own share card (scripts/media/build-pair-cards.mjs): what Substack and other
+// newsletter tools show when a writer pastes this page's link.
+const pairCard = `/media/cards/compare/${slug}.jpg`;
+const image = fs.existsSync(`public${pairCard}`)
+  ? { path: pairCard, width: 1200, height: 630, alt: V.pairCardAlt(A, B) }
+  : { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
 const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
 const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
 // Both countries' locator maps (Natural Earth, already on the country pages).
@@ -37,7 +43,7 @@ const maps = [a, b].map((e) => ({ e, m: getMedia(e.id).locator_map })).filter((x
 const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
 const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: v.modified,
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: v.modified, primaryImageOfPage: ownImageObject(image),
     about: [placeNode(a), placeNode(b)], ...(maps.length ? { image: maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) })) } : {}) },
   dataset({
     path, name: V.datasetName(A, B), description: V.datasetDesc(A, B, v.rows.length),

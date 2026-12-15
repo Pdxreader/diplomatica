@@ -26,6 +26,15 @@ export const DE = {
     'Kopieren Sie den Code. Er besteht aus einem iframe und einer Quellenzeile mit Link.',
     'Fügen Sie ihn als HTML in Ihre Seite ein. In WordPress mit einem Block „Individuelles HTML“, in Squarespace mit einem Code-Block, in Wix mit „Code einbetten“, in Google Sites mit „Einbetten“.',
   ],
+  newsH: 'Substack, Medium und andere Newsletter',
+  newsP: 'Einige Newsletter-Plattformen, darunter Substack und Medium, akzeptieren keinen Einbettungscode. So zeigen Sie dort trotzdem dieselben Zahlen:',
+  news: [
+    'Fügen Sie den Link zu einer Länder-, Ranking- oder Vergleichsseite allein in eine Zeile ein. Substack und die meisten Newsletter-Tools machen daraus eine Vorschaukarte mit Karte oder Diagramm und dem Seitentitel.',
+    'Oder laden Sie die Bildversion Ihres Widgets herunter (der Link unter dem Code), fügen Sie sie als Bild ein und nutzen Sie die Quellenzeile mit ihrem Link als Bildunterschrift.',
+    'Ghost, WordPress und die meisten Website-Baukästen übernehmen den Code direkt. Nutzen Sie in Ghost eine HTML-Karte.',
+  ],
+  imgLink: 'Bildversion für Newsletter (JPEG)',
+  imgNote: 'Das Bild zeigt englischen Text und aktualisiert sich nicht. Das Live-Widget schon.',
   termsH: 'Nutzungsbedingungen',
   terms: 'Die Widgets sind für jede Website kostenlos, auch für kommerzielle. Bitte behalten Sie die Quellenzeile unter dem Widget bei: Sie nennt die Quelle und verlinkt die Seite, von der die Zahlen stammen. Die meisten Zahlen sind gemeinfrei oder stehen unter CC BY 4.0; jede zeigt ihre eigene Lizenz, und unsere <a href="/sources/" hreflang="en">Quellenseite</a> listet alle auf.',
   quickH: 'Kurze Antworten',
@@ -35,6 +44,7 @@ export const DE = {
     ['Verfolgen die Widgets meine Leser?', 'Nein. Die Widgets setzen keine Cookies und führen keinen Analyse- oder Werbecode aus. Sie laden eine Seite und eine kleine Datendatei von diplomatica.io, sonst nichts.'],
     ['Kann ich Größe oder Farben ändern?', 'Ändern Sie Breite und Höhe im Code passend zu Ihrem Layout. Wählen Sie hell, dunkel oder nach der Systemeinstellung des Lesers. Der Steckbrief funktioniert ab etwa 300 Pixel Breite.'],
     ['Welche Sprachen gibt es?', 'Englisch, Spanisch, Chinesisch, Japanisch, Koreanisch, Arabisch, Französisch, Portugiesisch und Deutsch. Ländernamen, Zahlen und Daten folgen der gewählten Sprache.'],
+    ['Kann ich ein Widget in einem Substack-Newsletter nutzen?', 'Substack akzeptiert keinen iframe-Code. Fügen Sie den Seitenlink allein in eine Zeile ein, um eine Vorschaukarte zu erhalten, oder laden Sie die Bildversion hoch und behalten Sie die Quellenzeile mit ihrem Link als Bildunterschrift.'],
   ],
   card: {
     more: (n) => `Mehr über ${n} auf diplomatica.io`,

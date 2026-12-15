@@ -28,6 +28,15 @@ export const EN = {
     'Copy the code. It is an iframe plus one line of credit text with a link.',
     'Paste it into your page as HTML. In WordPress, use a Custom HTML block; in Squarespace, a Code block; in Wix, Embed code; in Google Sites, Embed.',
   ],
+  newsH: 'Substack, Medium and other newsletters',
+  newsP: 'Some newsletter platforms, including Substack and Medium, do not accept embed code. Two ways to show the same facts there:',
+  news: [
+    'Paste the link to a country, ranking or comparison page on its own line. Substack and most newsletter tools turn it into a preview card with the map or chart and the page title.',
+    'Or download the image version of your widget (the link under the code), add it as a picture and use the credit line, with its link, as the caption.',
+    'Ghost, WordPress and most website builders accept the code itself. In Ghost, use an HTML card.',
+  ],
+  imgLink: 'Image version for newsletters (JPEG)',
+  imgNote: 'The image shows English text and does not update. The live widget does.',
   termsH: 'Terms of use',
   terms: 'The widgets are free for any site, including commercial ones. Please keep the credit line under the widget: it names the source and links to the page the figures come from. Most figures are public domain or CC BY 4.0; each one shows its own license, and our <a href="/sources/" hreflang="en">sources page</a> lists them all.',
   quickH: 'Quick answers',
@@ -37,6 +46,7 @@ export const EN = {
     ['Do the widgets track my readers?', 'No. The widgets set no cookies and run no analytics or advertising code. They load a page and a small data file from diplomatica.io, and nothing else.'],
     ['Can I change the size or colors?', 'Change the width and height in the code to fit your layout. Choose light, dark, or follow the reader’s system setting above. The card works from about 300 pixels wide.'],
     ['Which languages are available?', 'English, Spanish, Chinese, Japanese, Korean, Arabic, French, Portuguese and German. Country names, numbers and dates follow the language you choose.'],
+    ['Can I use a widget in a Substack newsletter?', 'Substack does not accept iframe code. Paste the page link on its own line to get a preview card, or upload the image version and keep the credit line with its link as the caption.'],
   ],
   // Inside the widgets.
   card: {

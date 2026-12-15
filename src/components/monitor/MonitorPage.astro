@@ -101,6 +101,8 @@ const jsonld = [
         <li><a class="chip" href="/v1/monitor.json" type="application/json">{M.follow.api}</a></li>
       </ul>
       <p class="muted small">{M.followNote}</p>
+      <h3 id="chat-tools">{M.chatH}</h3>
+      <ul class="mon-chat">{M.chat.map((h) => <li set:html={h.replaceAll('{rss}', x.rss)} />)}</ul>
     </section>
 
     {qa.length > 0 && (
@@ -205,6 +207,10 @@ const jsonld = [
     .mon-tiles li:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
   .mon-follow h2 { font-size: 1.1rem; }
+  .mon-follow h3 { font-size: 1rem; margin: 18px 0 4px; }
+  .mon-chat { max-width: 46em; padding-inline-start: 1.2em; }
+  .mon-chat li { margin: 6px 0; }
+  .mon-chat code { overflow-wrap: anywhere; }
   .monitor .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
   .monitor .chip svg { vertical-align: -2px; color: #e07b1a; }
   .mon-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
