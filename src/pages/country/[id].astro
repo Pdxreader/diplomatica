@@ -22,6 +22,7 @@ import {
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../lib/seo.js';
 import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
 import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
+import { pairsWith, comparePath } from '../../lib/versus.js';
 import { nameCase } from '../../lib/display.js';
 import { changesOf, changeValues, changesSince, licenseShort } from '../../lib/changes.js';
 
@@ -125,7 +126,9 @@ const leaderAnswer = answers.find((a) => a.topic === 'basics' && /^Who leads/.te
 const rankRows = rankingsFor(e).filter((x) => !isSecurityKey(x.f.key));
 const { borders, near } = nearby(e);
 const region = sameRegion(e);
-const compareWith = [...borders, ...near].filter((x) => x.kind === 'sovereign' || e.kind !== 'sovereign').slice(0, 6);
+// Curated comparisons first (they have their own pages), then neighbours in the tool.
+const curatedWith = pairsWith(e.id).map((p) => (p.a.id === e.id ? p.b : p.a));
+const compareWith = [...new Map([...curatedWith, ...[...borders, ...near].filter((x) => x.kind === 'sovereign' || e.kind !== 'sovereign')].map((x) => [x.id, x])).values()].slice(0, Math.max(6, curatedWith.length));
 const num = (k) => (values.get(k)?.value_num != null ? formatNum(values.get(k), getField(k)) : null);
 const per = (k) => (values.get(k)?.period ? ` (${showPeriod(values.get(k).period)})` : '');
 const gdpKey = values.get('economy.gdp_nominal')?.value_num != null ? 'economy.gdp_nominal' : 'economy.gdp_ppp';
@@ -511,7 +514,7 @@ const PB = searchStrings('en').page;
         {compareWith.length > 0 && (
           <>
             <h3>Compare {the} side by side</h3>
-            <ul class="compare-links">{compareWith.map((x) => <li><a href={`/compare/${e.id}-vs-${x.id}/`}>{e.name} vs {x.name}</a></li>)}</ul>
+            <ul class="compare-links">{compareWith.map((x) => <li><a href={comparePath(e.id, x.id)}>{e.name} vs {x.name}</a></li>)}</ul>
           </>
         )}
         {hasSecurity && (

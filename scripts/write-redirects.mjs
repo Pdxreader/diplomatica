@@ -17,7 +17,6 @@ const STATIC = `# Let the API also answer without ".json", matching the spec's G
 # don't work either: Pages stops applying rewrites after about 100.
 /v1/entities/:id/         /v1/entities/:id.json            200
 /v1/fields/:key/          /v1/fields/:key.json             200
-/compare/*                /compare/                        200
 /rankings/*               /rank/                           301
 `;
 

@@ -28,6 +28,8 @@ export function GET() {
       crypto_guides: `${SITE}/v1/crypto.json`,
       airports: `${SITE}/v1/airports.json`,
       airports_in_place: `${SITE}/v1/airports/{id}.json`,
+      comparisons: `${SITE}/v1/compare.json`,
+      comparison: `${SITE}/v1/compare/{a}-vs-{b}.json`,
     },
   }));
 }
