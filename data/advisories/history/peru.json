@@ -2,6 +2,8 @@
  "entity_id": "peru",
  "snapshots": [
   {"issuer":"uk","level_native":2,"level_text":"The FCDO advises against all but essential travel to parts of the country.","level_norm":2,"regional":true,"issued_at":"2026-11-26","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/peru","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
-  {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to risk of crime, unrest, kidnapping, and terrorism)","level_norm":2,"regional":false,"issued_at":"2026-09-03","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.per.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+  {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to risk of crime, unrest, kidnapping, and terrorism)","level_norm":2,"regional":false,"issued_at":"2026-09-03","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.per.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"},
+  {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution (with regional advisories)","level_norm":2,"regional":true,"issued_at":"2026-12-10","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/peru","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
+  {"issuer":"nl","level_native":4,"level_text":"Red: do not travel (highest colour; other areas lower)","level_norm":4,"regional":true,"issued_at":"2026-12-10","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/peru","source_id":"nl-reisadvies","license_id":"cc0-1.0"}
  ]
 }
