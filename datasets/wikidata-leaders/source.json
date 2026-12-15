@@ -6,7 +6,7 @@
   "license_id": "cc0-community",
   "cadence": "checked monthly by the Refresh data workflow",
   "priority": 40,
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-12",
   "short_name": "Wikidata",
   "refresh": "npm run refresh:leaders (then review review.json, add checked changes to approved.json, and run npm run refresh:leaders -- --offline)"
 }

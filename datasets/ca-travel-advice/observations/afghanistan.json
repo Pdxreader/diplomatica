@@ -2,8 +2,8 @@
  {
   "entity_id": "afghanistan",
   "field_key": "travel.ca_advisory_level",
-  "period": "2026-12-15",
-  "as_of": "2026-12-15",
+  "period": "2026-12-10",
+  "as_of": "2026-12-10",
   "source_id": "ca-travel-advice",
   "license_id": "ogl-canada-2.0",
   "method": "reported",
@@ -14,7 +14,7 @@
   "value_num": 3,
   "unit": "level (0-3)",
   "note": "Government of Canada risk level for Canadians: 0 take normal security precautions, 1 exercise a high degree of caution, 2 avoid non-essential travel, 3 avoid all travel. \"Regional advisories\" means some areas carry a different level.",
-  "release": "Travel advice and advisories: Afghanistan, updated 15 December 2026",
+  "release": "Travel advice and advisories: Afghanistan, updated 10 December 2026",
   "url": "https://travel.gc.ca/destinations/afghanistan",
   "regional": false
  }
