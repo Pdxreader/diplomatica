@@ -153,7 +153,8 @@ const JP_ALIAS = {
   パレスチナ: ['west-bank', 'gaza-strip'], コートジボワール: ['cote-divoire'], バチカン: ['holy-see'], ミクロネシア: ['micronesia'], セントクリストファー・ネービス: ['saint-kitts-and-nevis'],
   ドミニカ国: ['dominica'], ドミニカ共和国: ['dominican-republic'], 中国: ['china'], 台湾: ['taiwan'], ロシア: ['russia'], ベラルーシ: ['belarus'], カーボヴェルデ: ['cabo-verde'],
   東ティモール: ['timor-leste'], エスワティニ: ['eswatini'], 北マケドニア: ['north-macedonia'], チェコ: ['czechia'], ボスニア・ヘルツェゴビナ: ['bosnia-and-herzegovina'],
-  サントメ・プリンシペ: ['sao-tome-and-principe'], セントビンセント: ['saint-vincent-and-the-grenadines'], トリニダード・トバゴ: ['trinidad-and-tobago'],
+  サントメ・プリンシペ: ['sao-tome-and-principe'], 南アフリカ共和国: ['south-africa'], サモア独立国: ['samoa'], 米領サモア: ['american-samoa'], タヒチ: ['french-polynesia'],
+  北マケドニア共和国: ['north-macedonia'], 中央アフリカ: ['central-african-republic'], 北マリアナ諸島: ['northern-mariana-islands'], 米領バージン諸島: ['virgin-islands'], セントビンセント: ['saint-vincent-and-the-grenadines'], トリニダード・トバゴ: ['trinidad-and-tobago'],
 };
 const jpNorm = (s) => String(s ?? '').normalize('NFKC').replace(/[・\s　]/g, '').replace(/ヴェ/g, 'ベ').replace(/ヴィ/g, 'ビ').replace(/ヴ/g, 'ブ');
 const JP_NAMES = (() => {
@@ -168,6 +169,18 @@ const JP_NAMES = (() => {
   }
   return m;
 })();
+// MOFA names can hold alternates and a territory note: "英国／イギリス／…", "アメリカ合衆国／米国（グアム）",
+// "サモア（米領）". Try the whole name, then the note in brackets, then each alternate without the note.
+function jpTargets(name) {
+  const special = { 'サモア（米領）': '米領サモア', 'バージン諸島（米国領）': '米領バージン諸島' };
+  const notes = [...name.matchAll(/（([^）]*)）/g)].map((m) => m[1]);
+  const parts = name.split('／').map((x) => x.replace(/（[^）]*）/g, ''));
+  for (const c of [special[name], name, ...notes, ...parts]) {
+    const hit = c && JP_NAMES.get(jpNorm(c));
+    if (hit) return hit;
+  }
+  return [];
+}
 const xmlTag = (s, t) => s.match(new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`))?.[1]?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim() ?? '';
 async function fetchText(url) {
   for (let i = 0; i < 3; i++) {
@@ -192,7 +205,8 @@ async function jp() {
   const rows = new Map(), unmatched = [];
   const flag = (x) => /^(1|y|yes|true)$/i.test(x);
   for (const [cd, name] of countries) {
-    const targets = (JP_NAMES.get(jpNorm(name)) ?? []).filter((x) => ids.has(x));
+    if (/ハワイ/.test(name)) continue; // Hawaii has its own file; the mainland US file (1000) stands for the US
+    const targets = jpTargets(name).filter((x) => ids.has(x));
     if (!targets.length) { unmatched.push(`${cd} ${name}`); continue; }
     const xml = await fetchText(`${BASE}/country/${cd}A.xml`);
     await new Promise((r) => setTimeout(r, 120)); // be polite to MOFA
