@@ -185,7 +185,7 @@ async function jp() {
   const all = await fetchText(`${BASE}/area/00A.xml`);
   if (!all) throw new Error('MOFA all-regions file missing');
   const countries = new Map();
-  for (const [, block] of all.matchAll(/<country>([\s\S]*?)<\/country>/g)) {
+  for (const [, block] of all.matchAll(/<country(?:\s[^>]*)?>([\s\S]*?)<\/country>/g)) {
     const cd = xmlTag(block, 'cd'), name = xmlTag(block, 'name');
     if (/^\d{4}$/.test(cd) && name) countries.set(cd, name);
   }
@@ -199,7 +199,9 @@ async function jp() {
     if (!xml) continue;
     const levels = [1, 2, 3, 4].filter((n) => flag(xmlTag(xml, `riskLevel${n}`)));
     const level = Math.max(0, ...levels);
-    const regional = levels.length > 1;
+    // Several levels, or a level that names only some areas (riskSubText without 全土, "whole country").
+    const sub = xmlTag(xml, 'riskSubText');
+    const regional = levels.length > 1 || (level > 0 && !!sub && !/全土/.test(sub));
     const stamp = (xmlTag(xml, 'riskLeaveDate') || xml.match(/lastModified="([^"]+)"/)?.[1] || '').replace(/\//g, '-').slice(0, 10);
     const date = /^\d{4}-\d{2}-\d{2}$/.test(stamp) ? stamp : TODAY;
     const lead = xmlTag(xml, 'riskTitle');
