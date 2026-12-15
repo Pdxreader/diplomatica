@@ -12,6 +12,11 @@ import { GUIDE_PATHS } from './guides-data.js';
 const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population'].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
 import { fieldPage, securityIndexable, airportsIndexable } from './index-policy.js';
+import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH, fieldImagePath, lessonImage, REGIONS_IMAGE_PATH, CODES_IMAGE_PATH } from './page-images.js';
+const mapOf = (id) => { const m = getMedia(id).locator_map; return m ? [m.path] : []; };
+
+// Drawn maps on guide pages, for the image sitemap (same images in every language).
+const guideImages = (p) => (p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : []);
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
@@ -21,10 +26,10 @@ const translated = (lang) => () => [
   // World Finance in the language.
   ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
   // Guides in the language.
-  [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6]), [`/${lang}/widgets/`, 0.6],
+  [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6, guideImages(p)]), [`/${lang}/widgets/`, 0.6],
   [`/${lang}/freshness/`, 0.5],
   // Airports in the language.
-  ...SITEMAPS.airports().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
+  ...SITEMAPS.airports().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
 ];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
@@ -35,21 +40,21 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 
 export const SITEMAPS = {
   pages: () => [
-    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7], ...GUIDE_EXTRA.map((p) => [p, 0.7]),
+    ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7], ...GUIDE_EXTRA.map((p) => [p, 0.7, guideImages(p)]),
     ['/widgets/', 0.7], ['/compare/', 0.5], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],
   countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, imagesOf(e.id)]),
   // Sanctions programs named for each country (security section).
-  sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7]),
+  sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7, mapOf(p.entity.id)]),
   // Each country's Security and conflict page (military, conflict, risk).
-  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5]),
+  security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5, mapOf(e.id)]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
-  holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7])),
+  holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7, [holidayImagePath(id, y)]])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
   lessons: () => [
-    ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7]),
+    ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7, lessonImage(l) ? [lessonImage(l).path] : []]),
     ['/teach/quiz/', 0.8],
     ...QUIZ_LEVELS.flatMap((lv) => [
       [`/teach/quiz/${lv.id}/`, 0.8], [`/teach/quiz/${lv.id}/study-guide/`, 0.7], [`/teach/quiz/${lv.id}/question-bank/`, 0.7],
@@ -57,7 +62,7 @@ export const SITEMAPS = {
       ...decks(lv.id).map((d) => [`/teach/quiz/${lv.id}/${d.slug}/`, 0.6]),
     ]),
   ],
-  fields: () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => [`/field/${f.key}/`, 0.6]),
+  fields: () => publicFields().filter((f) => fieldPage(f.key).index).map((f) => [`/field/${f.key}/`, 0.6, [fieldImagePath(f.key)]]),
   // World finance: currencies, major currency pairs and crypto guides.
   finance: () => [
     ['/finance/', 0.8], ['/currencies/', 0.8], ['/currencies/compare/', 0.6], ['/crypto/', 0.8],
@@ -66,7 +71,7 @@ export const SITEMAPS = {
     ...getCoins().map((c) => [`/crypto/${c.slug}/`, 0.7]),
   ],
   // Airports by country (OurAirports): the hub and one page per place.
-  airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5])],
+  airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5, airportImage(p.entity.id) ? [airportImage(p.entity.id).path] : []])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

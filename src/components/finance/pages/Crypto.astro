@@ -1,4 +1,5 @@
 ---
+import CardFigure from '../../CardFigure.astro';
 // The major cryptocurrencies, in any language: market table and a plain-language
 // primer. Rendered by /crypto/ and /{lang}/crypto/.
 import Base from '../../../layouts/Base.astro';
@@ -37,6 +38,7 @@ const kid = (k) => `type-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   <nav class="breadcrumb"><a href={L('/finance/')}>{F.worldFinance}</a> › {F.crypto}</nav>
   <h1>{lang === 'en' ? titleCase(T.h1) : T.h1}</h1>
   <p class="lede">{T.lede(coins.length)}</p>
+  <CardFigure image={image} lang={lang} />
   <FinanceNotice kind="crypto" lang={lang} />
   {asOf && <p class="asof">{T.asOf(fmtDateTime(lang, asOf), fmtUsd(lang, total, { compact: true }))}</p>}
   <label for="c-filter" class="visually-hidden">{T.filterLabel}</label>

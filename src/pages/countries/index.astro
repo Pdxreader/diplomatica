@@ -1,16 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
-import { getEntities, flagEmoji, KIND_LABEL } from '../../lib/data.js';
+import { getEntities, flagEmoji, KIND_LABEL, SITE } from '../../lib/data.js';
+import PageFigure from '../../components/PageFigure.astro';
+import { regionsImage, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
+const I = imageStrings('en');
+const rmap = { ...regionsImage(), alt: I.regionsAlt, caption: I.regionsCaption, name: I.regionsCaption };
+const jsonld = [{ '@type': 'CollectionPage', '@id': `${SITE}/countries/#page`, url: `${SITE}/countries/`, name: 'Countries of the world: facts and data', inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: drawnImageObject(rmap) }];
 
 const all = getEntities();
 const regions = [...new Map(all.map((e) => [e.region_id, e.region])).entries()]
   .sort((a, b) => (a[0] === 'world') - (b[0] === 'world') || (a[0] === 'oceans') - (b[0] === 'oceans') || a[1].localeCompare(b[1]));
 ---
-<Base title="Countries of the world: facts and data" description={`Facts on all ${all.length} countries, dependencies, territories and oceans, grouped by region: population, GDP, capital and more, each with its source and year.`} nav="countries">
+<Base title="Countries of the world: facts and data" description={`Facts on all ${all.length} countries, dependencies, territories and oceans, grouped by region: population, GDP, capital and more, each with its source and year.`} nav="countries" jsonld={jsonld}>
   <h1 style="margin-top:40px">Countries and Territories</h1>
   <p class="lede">{all.length} entries, grouped by region the way the CIA <em>World Factbook</em> grouped them.</p>
   <Search filter />
+  <PageFigure img={rmap} caption={rmap.caption} max={760}>{I.regionsCredit} <a href={rmap.path}>Open the full-size map</a>.</PageFigure>
   {regions.map(([rid, rname]) => {
     const list = all.filter((e) => e.region_id === rid);
     return (

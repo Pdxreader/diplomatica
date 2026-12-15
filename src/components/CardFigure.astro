@@ -1,0 +1,8 @@
+---
+// The section's own card (public/media/cards/) shown as the page's content image, for
+// pages whose subject has no map or chart of its own. Our work, CC BY 4.0.
+import PageFigure from './PageFigure.astro';
+import { imageStrings } from '../i18n/images.js';
+const { image, lang = 'en' } = Astro.props;
+---
+<PageFigure img={image} alt={image.alt} max={640}>{imageStrings(lang).cardCredit}</PageFigure>

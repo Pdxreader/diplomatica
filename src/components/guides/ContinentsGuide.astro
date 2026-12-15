@@ -9,6 +9,9 @@ import { placeName } from '../../i18n/names.js';
 import { num, list } from '../../i18n/format.js';
 import { getEntity, flagEmoji } from '../../lib/data.js';
 import { GUIDE_PATHS, continentGroups, sovereignCount, TRANSCONTINENTAL, sourceOf } from '../../lib/guides-data.js';
+import { continentImage, continentIds, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
+import PageFigure from '../PageFigure.astro';
 
 const { lang = 'en' } = Astro.props;
 const G = guideStrings(lang), K = G.continents, C = G.cite;
@@ -24,9 +27,16 @@ const x = {
   others: list(lang, TRANSCONTINENTAL.filter((id) => id !== 'russia').slice(0, 4).map(nm)),
 };
 const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+// One map per continent that has countries, with alt text in the page's language.
+const I = imageStrings(lang);
+const maps = new Map(continentIds().map((c) => {
+  const g = groups.find((x) => x.id === c), img = continentImage(c);
+  return [c, { ...img, alt: I.continentAlt(K.names[c], n(g.sovereign.length)), caption: I.continentCaption(K.names[c]), name: I.continentCaption(K.names[c]) }];
+}));
+const images = [...maps.values()].map((m) => drawnImageObject(m, { lang }));
 const sources = [...new Set(groups.flatMap((g) => [...g.sovereign, ...g.other]).filter((r) => r.pop).map((r) => sourceOf(r.pop).short))];
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.continents} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede(x)} qa={qa} card="countries-by-continent" imageAlt={K.imageAlt}>
+<GuideShell lang={lang} path={GUIDE_PATHS.continents} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede(x)} qa={qa} card="countries-by-continent" imageAlt={K.imageAlt} images={images}>
   <h2 id="summary">{K.summaryH}</h2>
   <div class="table-wrap">
     <table>
@@ -38,6 +48,7 @@ const sources = [...new Set(groups.flatMap((g) => [...g.sovereign, ...g.other]).
   {groups.map((g) => (
     <section aria-labelledby={g.id}>
       <h2 id={g.id}>{K.names[g.id]} ({n(g.sovereign.length)})</h2>
+      {maps.has(g.id) && <PageFigure img={maps.get(g.id)} caption={maps.get(g.id).caption} max={640}>{I.credit}{' '}<a href={maps.get(g.id).path}>{I.open}</a>.</PageFigure>}
       {g.sovereign.length > 0 ? (
         <div class="table-wrap">
           <table>

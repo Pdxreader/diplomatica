@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../../../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../../../lib/page-images.js';
+import { imageStrings } from '../../../i18n/images.js';
 import { titleCase } from '../../../lib/title-case.js';
 // Diplomatica World Quiz: free geography and social studies quiz prep, by level.
 import Base from '../../../layouts/Base.astro';
@@ -21,7 +24,9 @@ const qa = [
   ['Can I copy, change or translate the questions?', `Yes. Question text, guides and layouts are ${LESSON_LICENSE.name}. Credit "${QUIZ_NAME}, Diplomatica Factbook" with a link. Photos and flag images keep their own licenses, shown next to them.`],
   ['Is there military or war content?', 'Not in the middle school set. The high school set has one optional round on alliances, military service laws and defense spending, with a teacher note. It is never used in the numbered practice tests, and no question anywhere asks about wars or casualties.'],
 ];
+const pageImg = { ...capitalsImage(), alt: imageStrings('en').capitalsAlt(capitalsImage().count), caption: 'Capital cities of the world', name: 'Capital cities of the world' };
 const jsonld = [
+  { ...drawnImageObject(pageImg), representativeOfPage: true },
   { '@type': 'CollectionPage', '@id': `${SITE}/teach/quiz/#page`, url: `${SITE}/teach/quiz/`, name: title, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] },
     hasPart: levels.map((l) => ({ '@type': 'LearningResource', name: `${QUIZ_NAME}: ${l.label}`, url: `${SITE}/teach/quiz/${l.id}/`, educationalLevel: l.grades, learningResourceType: ['study guide', 'practice test', 'question bank', 'flashcards'], isAccessibleForFree: true, license: LESSON_LICENSE.url })) },
   breadcrumbs([['For teachers', '/teach/'], ['World Quiz', '/teach/quiz/']]),
@@ -34,6 +39,7 @@ const jsonld = [
     <p class="eyebrow">Free quiz prep · Grades 6 to 12</p>
     <h1>{titleCase(QUIZ_NAME)}</h1>
     <p class="lede">Get a team ready for a geography bee, a social studies quiz or a class challenge. Each level has a guided study plan, numbered practice tests, printable question cards and a big question bank. Every answer names its source and year. It's all free under <a href={LESSON_LICENSE.url}>CC BY 4.0</a>.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Capitals: CIA World Factbook final edition (public domain). Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
   </header>
 
   <div class="stat-row">

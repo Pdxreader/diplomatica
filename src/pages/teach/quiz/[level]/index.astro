@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../../../../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../../../../lib/page-images.js';
+import { imageStrings } from '../../../../i18n/images.js';
 import { titleCase } from '../../../../lib/title-case.js';
 // One level of the World Quiz: study guide, practice tests, card decks, question bank
 // and an on-screen practice quiz that reads /teach/quiz/{level}.json.
@@ -25,7 +28,9 @@ const fmt = (n) => n.toLocaleString('en-US');
 const url = `${SITE}/teach/quiz/${lv.id}/`;
 const title = `${lv.label} geography quiz prep: ${fmt(bank.length)} free questions`;
 const description = `Free ${lv.label.toLowerCase()} geography bee and social studies quiz prep (${lv.grades.toLowerCase()}): study guide, ${tests.length} practice tests, question cards and ${fmt(bank.length)} cited questions. CC BY 4.0.`;
+const pageImg = { ...capitalsImage(), alt: imageStrings('en').capitalsAlt(capitalsImage().count), caption: 'Capital cities of the world', name: 'Capital cities of the world' };
 const jsonld = [
+  { ...drawnImageObject(pageImg), representativeOfPage: true },
   { '@type': 'LearningResource', '@id': `${url}#resource`, url, name: `${QUIZ_NAME}: ${lv.label}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, creator: { '@id': ORG['@id'] },
     educationalLevel: `${lv.label} (${lv.grades})`, learningResourceType: ['study guide', 'practice test', 'question bank', 'flashcards', 'quiz'], audience: { '@type': 'EducationalAudience', educationalRole: ['teacher', 'student'] },
     about: groups.map((g) => g.topic.name) },
@@ -39,6 +44,7 @@ const testsPack = quizPdf(lv.id, 'all-tests');
     <p class="eyebrow">{QUIZ_NAME} · {lv.grades} · {lv.ages}</p>
     <h1>{titleCase(`${lv.label} quiz prep`)}</h1>
     <p class="lede">{lv.blurb} Start with the study guide, check progress with the practice tests, and drill with the cards and the on-screen quiz.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Capitals: CIA World Factbook final edition (public domain). Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
   </header>
   <div class="stat-row">
     <div><strong>{fmt(bank.length)}</strong>questions</div>

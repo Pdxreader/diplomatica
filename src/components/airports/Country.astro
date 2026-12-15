@@ -12,6 +12,8 @@ import { titleCase } from '../../lib/title-case.js';
 import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
 import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
 import { airportsIndexable } from '../../lib/index-policy.js';
+import { airportImage, drawnImageObject } from '../../lib/page-images.js';
+import PageFigure from '../PageFigure.astro';
 
 const { lang = 'en', id } = Astro.props;
 const A = airportStrings(lang);
@@ -38,9 +40,14 @@ const title = A.countryTitle(place).length <= 66 ? A.countryTitle(place) : A.cou
 const description = fitDescription([A.countryDesc(place, n(p.scheduled), p.main.length ? mainNames(3) : '')]);
 const url = `${SITE}${L(airportPath(id))}`;
 const listed = p.airports;
+// Map of the listed airports, drawn on the country's locator map (one SVG for all languages).
+const map = airportImage(id);
+const mapAlt = map && A.mapAlt(place, n(map.count), map.scope);
+const mapLd = map && drawnImageObject({ ...map, alt: mapAlt, name: A.mapCaption(place), caption: A.mapCaption(place) }, { lang, about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` } });
 const jsonld = [
   { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
-    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` } },
+    about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` },
+    ...(mapLd ? { primaryImageOfPage: { '@id': mapLd['@id'] }, image: mapLd } : {}) },
   {
     '@type': 'ItemList', '@id': `${url}#list`, name: A.datasetName(place), numberOfItems: listed.length,
     itemListElement: listed.slice(0, 100).map((a, i) => ({
@@ -79,6 +86,15 @@ const typeText = (a) => A.type[a.type] ?? a.type;
       {AIRPORT_TYPES.map((t) => <div class="fact"><dt>{A.type[t]}</dt><dd><span class="fact-val">{n(p.counts[t])}</span></dd></div>)}
     </dl>
   </section>
+
+  {map && (
+    <section class="section" aria-labelledby="h-map">
+      <h2 id="h-map">{A.mapH}</h2>
+      <PageFigure img={map} alt={mapAlt} caption={A.mapCaption(place)}>
+        {A.mapCredit}{' '}<a href={map.path}>{A.mapOpen}</a>.
+      </PageFigure>
+    </section>
+  )}
 
   {listed.length > 0 && (
     <section class="section" aria-labelledby="h-list">

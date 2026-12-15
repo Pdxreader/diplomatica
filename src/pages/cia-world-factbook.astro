@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../lib/page-images.js';
+import { imageStrings } from '../i18n/images.js';
 import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { getEntities, publicFields, getSources, CATEGORIES } from '../lib/data.js';
@@ -6,7 +9,9 @@ import { webPage, breadcrumbs } from '../lib/seo.js';
 const title = 'What happened to the CIA World Factbook?';
 const description = 'The CIA shut down The World Factbook on 4 February 2026. Here is what happened, where its data lives now, and how to find and cite each Factbook section on Diplomatica.';
 const MODIFIED = '2026-12-06';
+const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 const jsonld = [
+  { ...drawnImageObject(pageImg), representativeOfPage: true },
   { ...webPage('WebPage', '/cia-world-factbook/', title, description, MODIFIED), about: { '@type': 'CreativeWork', name: 'The World Factbook', author: { '@type': 'GovernmentOrganization', name: 'Central Intelligence Agency' } } },
   breadcrumbs([['Home', '/'], [title, '/cia-world-factbook/']]),
 ];
@@ -16,6 +21,7 @@ const sovereign = getEntities().filter((e) => e.kind === 'sovereign').length;
   <div class="prose">
     <h1 style="margin-top:40px">{titleCase(title)}</h1>
     <p class="lede">The CIA ended <em>The World Factbook</em> on 4 February 2026 and took its website offline. The Diplomatica Factbook carries its final edition forward: every country, every section, with each fact's source and year, and newer figures added from open official sources.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
 
     <h2 id="what-happened">The CIA discontinued the Factbook in February 2026</h2>
     <p>The CIA announced on its website on Wednesday, 4 February 2026, that it would no longer publish <em>The World Factbook</em>. It gave no reason. Within days the site was gone, and links to it across the web stopped working.</p>
