@@ -18,6 +18,7 @@ const jsonld = [
 <Base title={V.hubTitle} description={description} jsonld={jsonld} nav="compare" image={{ path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt }}>
   <h1 style="margin-top:40px">Compare Countries</h1>
   <p class="lede">Pick any two places to see their figures side by side, or open one of the {pairs.length} popular comparisons below, such as <a href="/compare/japan-vs-south-korea/">Japan vs South Korea</a>. Every figure shows its year and source.</p>
+  <img class="hub-card" src="/media/cards/compare.jpg" width="1200" height="630" alt={V.imageAlt} loading="lazy" decoding="async" style="width:100%;max-width:600px;height:auto;border-radius:8px;margin:0 0 24px" />
   <h2>{V.toolH}</h2>
   <form class="chips" data-compare style="align-items:center;margin-bottom:24px">
     <select name="a" aria-label="First country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
