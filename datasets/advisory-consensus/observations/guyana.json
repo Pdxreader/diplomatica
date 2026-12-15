@@ -9,12 +9,12 @@
   "method": "derived",
   "retrieved_at": "2026-12-15",
   "value": {
-   "text": "Level 2 (increased caution) across 4 governments; highest level 3 (avoid non-essential travel) from United States"
+   "text": "Level 2 (increased caution) across 5 governments; highest level 3 (avoid non-essential travel) from United States"
   },
   "value_num": 2,
   "unit": "level (1-4)",
-  "note": "Median of 4 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, United States, Canada, Netherlands.",
-  "release": "Diplomatica comparison of United Kingdom, United States, Canada, Netherlands travel advisories",
+  "note": "Median of 5 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, United States, Canada, Japan, Netherlands.",
+  "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands travel advisories",
   "url": "https://diplomatica.io/travel-advisories/"
  }
 ]
