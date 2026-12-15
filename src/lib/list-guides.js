@@ -1,0 +1,240 @@
+// Data for the "list" guides: answer pages for common searches, such as the largest
+// economies, the most populous countries or the landlocked countries. Every row and
+// every number in the prose is read from cited observations (current_value view), so
+// the pages match the country pages, the rankings and the API. Text lives in
+// src/i18n/guides/lists/{lang}.js; tests/list-guides.test.mjs checks that the prose
+// still matches the data.
+import { getEntities, getEntity, currentValue, ranking, rankOf, nameIn } from './data.js';
+import { placeName } from '../i18n/names.js';
+import { strings } from '../i18n/strings/index.js';
+import { num, usd, list } from '../i18n/format.js';
+import { guideStrings } from '../i18n/guides.js';
+import { CONTINENTS, sourceOf } from './guides-data.js';
+import { LIST_PATHS, LIST_ORDER, LIST_CARDS } from './list-guide-paths.js';
+
+export { LIST_PATHS, LIST_ORDER, LIST_CARDS };
+
+const KM2_TO_MI2 = 0.386102;
+const TOP = 20;
+
+// Names: row names as in tables; sentence names (English "the United States").
+const rowName = (e, lang) => (lang === 'en' ? e.name : placeName(e, lang));
+const sentName = (e, lang) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+
+// ---- Shared readers ----
+const pop = (e) => currentValue(e.id, 'people.population');
+// Total area in sq km. The Factbook rounds the Holy See's total to 0, so its land area
+// (0.44 sq km) is used where the total is 0.
+export function areaOf(e) {
+  const obs = currentValue(e.id, 'geography.area');
+  if (!obs) return null;
+  if (obs.value_num > 0) return { n: obs.value_num, obs };
+  const land = obs.value?.items?.find((i) => i.label === 'land')?.text?.match(/([\d.,]+)\s*sq km/);
+  return land ? { n: Number(land[1].replace(/,/g, '')), obs } : null;
+}
+// Land area only (the Factbook's "land" line), for the United States vs China question.
+export function landAreaOf(e) {
+  const obs = currentValue(e.id, 'geography.area');
+  const m = obs?.value?.items?.find((i) => i.label === 'land')?.text?.match(/([\d.,]+)\s*(million)?\s*sq km/);
+  return m ? Number(m[1].replace(/,/g, '')) * (m[2] ? 1e6 : 1) : null;
+}
+export const continentOf = (e) => CONTINENTS.find((c) => c.regions.includes(e.region))?.id ?? null;
+// Standard UTC offsets (in minutes) of every IANA zone listed for a country.
+export function offsetsOf(e) {
+  const obs = currentValue(e.id, 'travel.time_zones');
+  const mins = (obs?.value?.list ?? []).map((s) => s.match(/UTC([+-−])(\d\d):(\d\d)/)).filter(Boolean)
+    .map((m) => (m[1] === '+' ? 1 : -1) * (Number(m[2]) * 60 + Number(m[3])));
+  return { obs, mins: [...new Set(mins)].sort((a, b) => a - b) };
+}
+export const isLandlocked = (e) => /landlocked/i.test(JSON.stringify(currentValue(e.id, 'geography.coastline')?.value ?? ''));
+export const isDoublyLandlocked = (e) => /doubly landlocked/i.test(JSON.stringify(currentValue(e.id, 'geography.coastline')?.value ?? ''));
+const world = () => getEntities().find((e) => e.kind === 'world');
+const sovereign = () => getEntities().filter((e) => e.kind === 'sovereign');
+
+// ---- The guides: raw rows and the facts their prose states ----
+// Each returns { tables: [{ id, cols, rows }], facts, rankKeys, related }.
+// A row is { e, rank, cells: { col: { n, obs, rank } } }.
+const cell = (e, key) => { const obs = currentValue(e.id, key); return obs ? { n: obs.value_num, obs, rank: rankOf(e.id, key)?.rank } : null; };
+
+export const LIST_DATA = {
+  economies: () => {
+    const r = ranking('economy.gdp_nominal');
+    const p = ranking('economy.gdp_ppp');
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'gdp', 'ppp', 'pcNominal'], rows: r.slice(0, TOP).map((x) => ({ e: x.entity, rank: x.rank, cells: { gdp: { n: x.obs.value_num, obs: x.obs }, ppp: cell(x.entity, 'economy.gdp_ppp'), pcNominal: cell(x.entity, 'economy.gdp_per_capita_nominal') } })) }],
+      facts: { top: r.slice(0, 3), pppTop: p[0], trillion: r.filter((x) => x.obs.value_num >= 1e12), world: currentValue(world().id, 'economy.gdp_nominal') },
+      rankKeys: ['economy.gdp_nominal', 'economy.gdp_ppp'],
+      related: ['gdp', 'richest', 'populous'],
+    };
+  },
+  richest: () => {
+    const r = ranking('economy.gdp_per_capita_ppp');
+    const nominal = ranking('economy.gdp_per_capita_nominal');
+    const big = r.find((x) => (pop(x.entity)?.value_num ?? 0) > 1e6);
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'pcPpp', 'pcNominal', 'population'], rows: r.slice(0, TOP).map((x) => ({ e: x.entity, rank: x.rank, cells: { pcPpp: { n: x.obs.value_num, obs: x.obs }, pcNominal: cell(x.entity, 'economy.gdp_per_capita_nominal'), population: cell(x.entity, 'people.population') } })) }],
+      facts: { top: r.slice(0, 3), big, nominalTop: nominal[0], us: r.find((x) => x.entity.id === 'united-states'), poorest: r[r.length - 1] },
+      rankKeys: ['economy.gdp_per_capita_ppp', 'economy.gdp_per_capita_nominal'],
+      related: ['gdp', 'economies', 'lifeexp'],
+    };
+  },
+  populous: () => {
+    const r = ranking('people.population');
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'population', 'density', 'source'], rows: r.slice(0, TOP).map((x) => ({ e: x.entity, rank: x.rank, cells: { population: { n: x.obs.value_num, obs: x.obs }, density: cell(x.entity, 'derived.population_density'), source: { obs: x.obs } } })) }],
+      facts: { top: r.slice(0, 3), over100m: r.filter((x) => x.obs.value_num >= 1e8), least: r[r.length - 1], world: currentValue(world().id, 'people.population') },
+      rankKeys: ['people.population', 'derived.population_density'],
+      related: ['population', 'largest', 'continents'],
+    };
+  },
+  largest: () => {
+    const r = sovereign().map((e) => ({ e, a: areaOf(e) })).filter((x) => x.a).sort((a, b) => b.a.n - a.a.n);
+    const w = currentValue(world().id, 'geography.area');
+    const worldLand = landAreaOf(world());
+    const us = getEntity('united-states'), cn = getEntity('china');
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'area', 'areaMi', 'population'], rows: r.slice(0, TOP).map((x, i) => ({ e: x.e, rank: i + 1, cells: { area: { n: x.a.n, obs: x.a.obs }, areaMi: { n: x.a.n * KM2_TO_MI2, obs: x.a.obs }, population: cell(x.e, 'people.population') } })) }],
+      facts: {
+        top: r.slice(0, 3), over1m: r.filter((x) => x.a.n >= 1e6), worldLand, worldObs: w,
+        us: { e: us, total: areaOf(us).n, land: landAreaOf(us) }, cn: { e: cn, total: areaOf(cn).n, land: landAreaOf(cn) },
+      },
+      rankKeys: ['geography.area', 'derived.population_density'],
+      related: ['smallest', 'continents', 'populous'],
+    };
+  },
+  smallest: () => {
+    const r = sovereign().map((e) => ({ e, a: areaOf(e) })).filter((x) => x.a).sort((a, b) => a.a.n - b.a.n);
+    const pr = ranking('people.population');
+    // The smallest country on each continent that has countries.
+    const byContinent = CONTINENTS.map((c) => ({ id: c.id, x: r.find((x) => continentOf(x.e) === c.id) })).filter((c) => c.x);
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'area', 'areaMi', 'population'], rows: r.slice(0, TOP).map((x, i) => ({ e: x.e, rank: i + 1, cells: { area: { n: x.a.n, obs: x.a.obs }, areaMi: { n: x.a.n * KM2_TO_MI2, obs: x.a.obs }, population: cell(x.e, 'people.population') } })) }],
+      facts: { top: r.slice(0, 5).map((x) => ({ e: x.e, n: x.a.n, pop: pop(x.e) })), byContinent, least: pr.slice(-3).reverse() },
+      rankKeys: ['geography.area', 'people.population'],
+      related: ['largest', 'populous', 'continents'],
+    };
+  },
+  landlocked: () => {
+    const rows = sovereign().filter(isLandlocked).map((e) => ({ e, a: areaOf(e), c: continentOf(e) })).sort((a, b) => (b.a?.n ?? 0) - (a.a?.n ?? 0));
+    const counts = CONTINENTS.map((c) => ({ id: c.id, rows: rows.filter((r) => r.c === c.id) })).filter((c) => c.rows.length);
+    const byPop = [...rows].sort((a, b) => (pop(b.e)?.value_num ?? 0) - (pop(a.e)?.value_num ?? 0));
+    return {
+      tables: [{ id: 'all', cols: ['rank', 'country', 'continent', 'area', 'population'], rows: rows.map((x, i) => ({ e: x.e, rank: i + 1, doubly: isDoublyLandlocked(x.e), cells: { continent: { id: x.c }, area: { n: x.a?.n, obs: x.a?.obs }, population: cell(x.e, 'people.population') } })) }],
+      facts: { count: rows.length, sov: sovereign().length, counts, largest: rows[0], mostPop: byPop[0], doubly: rows.filter((r) => isDoublyLandlocked(r.e)), caspian: ['kazakhstan', 'turkmenistan', 'azerbaijan'].map(getEntity).filter((e) => e && isLandlocked(e)) },
+      rankKeys: ['geography.area'],
+      related: ['continents', 'largest', 'smallest'],
+    };
+  },
+  timezones: () => {
+    const r = ranking('travel.time_zone_count');
+    const multi = r.filter((x) => x.obs.value_num >= 2);
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'zones', 'offsets'], rows: multi.map((x) => ({ e: x.entity, rank: x.rank, cells: { zones: { n: x.obs.value_num, obs: x.obs }, offsets: { mins: offsetsOf(x.entity).mins, obs: offsetsOf(x.entity).obs } } })) }],
+      facts: { top: r[0], multi, one: r.filter((x) => x.obs.value_num === 1), us: r.find((x) => x.entity.id === 'united-states'), cn: r.find((x) => x.entity.id === 'china'), in: getEntity('india') },
+      rankKeys: ['travel.time_zone_count'],
+      related: ['capitals', 'largest', 'continents'],
+    };
+  },
+  lifeexp: () => {
+    const r = ranking('people.life_expectancy');
+    const row = (x) => ({ e: x.entity, rank: x.rank, cells: { years: { n: x.obs.value_num, obs: x.obs }, source: { obs: x.obs } } });
+    return {
+      tables: [
+        { id: 'highest', cols: ['rank', 'country', 'years', 'source'], rows: r.slice(0, TOP).map(row) },
+        { id: 'lowest', cols: ['rank', 'country', 'years', 'source'], rows: r.slice(-TOP).map(row) },
+      ],
+      facts: { top: r[0], big: r.filter((x, i, all) => (pop(x.entity)?.value_num ?? 0) > 5e7 && x.obs.value_num === all.find((y) => (pop(y.entity)?.value_num ?? 0) > 5e7).obs.value_num), bottom: r[r.length - 1], count: r.length, us: r.find((x) => x.entity.id === 'united-states'), world: currentValue(world().id, 'people.life_expectancy') },
+      rankKeys: ['people.life_expectancy'],
+      related: ['richest', 'populous', 'population'],
+    };
+  },
+};
+
+// ---- The context object for a guide's prose (x), in a language ----
+// Names are already in the language, numbers already formatted.
+const unitText = (lang, unit, n, digits) => {
+  const t = num(lang, n, digits);
+  if (lang === 'en') return { 'sq km': `${t} sq km`, years: `${t} years`, 'sq mi': `${t} sq mi` }[unit] ?? `${t} ${unit}`;
+  if (unit === 'sq mi') return `${t} mi²`;
+  return strings(lang).units[unit]?.(t, n) ?? `${t} ${unit}`;
+};
+export const fmtArea = (lang, n) => unitText(lang, 'sq km', n, n < 10 ? 2 : 0);
+export const fmtAreaMi = (lang, n) => unitText(lang, 'sq mi', n, n < 10 ? 2 : 0);
+export const fmtYears = (lang, n) => unitText(lang, 'years', n, 1);
+const pctOf = (lang, a, b) => `${num(lang, (a / b) * 100, 1)}%`.replace(/^(.*)%$/, (m) => (lang === 'fr' || lang === 'de' ? m.replace('%', ' %') : m));
+export const fmtOffset = (mins) => {
+  const s = mins < 0 ? '−' : '+';
+  const a = Math.abs(mins), h = Math.floor(a / 60), m = a % 60;
+  return `UTC${s}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
+};
+
+export function listContext(key, lang) {
+  const d = LIST_DATA[key]();
+  const F = d.facts;
+  const n0 = (v) => num(lang, v, 0);
+  const nm = (e) => sentName(e, lang);
+  const names = (rows, f = (x) => x.entity ?? x.e) => list(lang, rows.map((x) => nm(f(x))));
+  const C = (id) => continentName(lang, id);
+  const x = {
+    economies: () => ({
+      n1: nm(F.top[0].entity), v1: usd(lang, F.top[0].obs.value_num), y1: F.top[0].obs.period,
+      n2: nm(F.top[1].entity), v2: usd(lang, F.top[1].obs.value_num), n3: nm(F.top[2].entity), v3: usd(lang, F.top[2].obs.value_num),
+      pppTop: nm(F.pppTop.entity), pppV: usd(lang, F.pppTop.obs.value_num), pppY: F.pppTop.obs.period,
+      trillion: n0(F.trillion.length), trillionList: names(F.trillion),
+      worldV: usd(lang, F.world.value_num), worldY: F.world.period,
+    }),
+    richest: () => ({
+      n1: nm(F.top[0].entity), v1: usd(lang, F.top[0].obs.value_num), y1: F.top[0].obs.period, n2: nm(F.top[1].entity), n3: nm(F.top[2].entity),
+      big: nm(F.big.entity), bigV: usd(lang, F.big.obs.value_num), bigRank: n0(F.big.rank),
+      nn1: nm(F.nominalTop.entity), nv1: usd(lang, F.nominalTop.obs.value_num), ny1: F.nominalTop.obs.period,
+      us: nm(F.us.entity), usRank: n0(F.us.rank), usV: usd(lang, F.us.obs.value_num), usY: F.us.obs.period,
+      poorest: nm(F.poorest.entity), poorestV: usd(lang, F.poorest.obs.value_num), poorestY: F.poorest.obs.period,
+    }),
+    populous: () => ({
+      n1: nm(F.top[0].entity), v1: n0(F.top[0].obs.value_num), y1: F.top[0].obs.period, s1: sourceOf(F.top[0].obs).short,
+      n2: nm(F.top[1].entity), v2: n0(F.top[1].obs.value_num), n3: nm(F.top[2].entity), v3: n0(F.top[2].obs.value_num),
+      over100m: n0(F.over100m.length), over100mList: names(F.over100m),
+      least: nm(F.least.entity), leastV: n0(F.least.obs.value_num), leastY: F.least.obs.period,
+      worldV: n0(F.world.value_num), worldY: F.world.period,
+    }),
+    largest: () => ({
+      n1: nm(F.top[0].e), v1: fmtArea(lang, F.top[0].a.n), v1mi: fmtAreaMi(lang, F.top[0].a.n * KM2_TO_MI2), share: pctOf(lang, F.top[0].a.n, F.worldLand),
+      ratio: num(lang, F.top[0].a.n / F.top[1].a.n, 1), n2: nm(F.top[1].e), v2: fmtArea(lang, F.top[1].a.n), n3: nm(F.top[2].e), v3: fmtArea(lang, F.top[2].a.n),
+      over1m: n0(F.over1m.length),
+      us: nm(F.us.e), usV: fmtArea(lang, F.us.total), usLand: fmtArea(lang, F.us.land), cn: nm(F.cn.e), cnV: fmtArea(lang, F.cn.total), cnLand: fmtArea(lang, F.cn.land),
+    }),
+    smallest: () => ({
+      n1: nm(F.top[0].e), v1: fmtArea(lang, F.top[0].n), p1: n0(F.top[0].pop?.value_num), p1y: F.top[0].pop?.period,
+      top5: list(lang, F.top.map((t) => `${nm(t.e)} (${fmtArea(lang, t.n)})`)),
+      byContinent: F.byContinent.map((c) => `${C(c.id)}: ${nm(c.x.e)}`).join({ zh: '；', ja: '；', ar: '؛ ' }[lang] ?? '; '),
+      least: list(lang, F.least.map((t) => `${nm(t.entity)} (${n0(t.obs.value_num)})`)), leastY: F.least[0].obs.period,
+    }),
+    landlocked: () => ({
+      count: n0(F.count), sov: n0(F.sov),
+      counts: list(lang, F.counts.map((c) => `${C(c.id)} ${n0(c.rows.length)}`)),
+      largest: nm(F.largest.e), largestV: fmtArea(lang, F.largest.a.n),
+      mostPop: nm(F.mostPop.e), mostPopV: n0(pop(F.mostPop.e)?.value_num), mostPopY: pop(F.mostPop.e)?.period,
+      doubly: list(lang, F.doubly.map((r) => nm(r.e))),
+      sa: list(lang, (F.counts.find((c) => c.id === 'south-america')?.rows ?? []).map((r) => nm(r.e))),
+      caspian: list(lang, F.caspian.map(nm)),
+    }),
+    timezones: () => ({
+      n1: nm(F.top.entity), c1: n0(F.top.obs.value_num), multi: n0(F.multi.length), one: n0(F.one.length),
+      us: nm(F.us.entity), usC: n0(F.us.obs.value_num), cn: nm(F.cn.entity), cnC: n0(F.cn.obs.value_num), in: nm(F.in),
+      release: F.top.obs.release ?? 'IANA tz database',
+    }),
+    lifeexp: () => ({
+      n1: nm(F.top.entity), v1: fmtYears(lang, F.top.obs.value_num), y1: F.top.obs.period, s1: sourceOf(F.top.obs).short,
+      big: names(F.big), bigV: fmtYears(lang, F.big[0].obs.value_num),
+      low: nm(F.bottom.entity), lowV: fmtYears(lang, F.bottom.obs.value_num), lowY: F.bottom.obs.period,
+      gap: num(lang, F.top.obs.value_num - F.bottom.obs.value_num, 0), count: n0(F.count),
+      us: nm(F.us.entity), usRank: n0(F.us.rank), usV: fmtYears(lang, F.us.obs.value_num), usY: F.us.obs.period,
+      worldV: fmtYears(lang, F.world.value_num), worldY: F.world.period,
+    }),
+  }[key]();
+  return { data: d, x };
+}
+
+// Continent names come from the countries-by-continent guide's text.
+export const continentName = (lang, id) => guideStrings(lang).continents.names[id] ?? id;
+export { rowName };

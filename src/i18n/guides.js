@@ -29,7 +29,18 @@ import { FR as FR2 } from './guides/more/fr.js';
 import { PT as PT2 } from './guides/more/pt.js';
 import { DE as DE2 } from './guides/more/de.js';
 
+// The list guides (largest economies, most populous countries ...), under the key `lists`.
+import { EN as EN3 } from './guides/lists/en.js';
+import { ES as ES3 } from './guides/lists/es.js';
+import { ZH as ZH3 } from './guides/lists/zh.js';
+import { JA as JA3 } from './guides/lists/ja.js';
+import { KO as KO3 } from './guides/lists/ko.js';
+import { AR as AR3 } from './guides/lists/ar.js';
+import { FR as FR3 } from './guides/lists/fr.js';
+import { PT as PT3 } from './guides/lists/pt.js';
+import { DE as DE3 } from './guides/lists/de.js';
+
 // The first two guides (cite, ai) and the later reference guides, merged per language.
-const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2], es: [ES, ES2], zh: [ZH, ZH2], ja: [JA, JA2], ko: [KO, KO2], ar: [AR, AR2], fr: [FR, FR2], pt: [PT, PT2], de: [DE, DE2] }).map(([l, [a, b]]) => [l, { ...a, ...b }]));
+const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2, EN3], es: [ES, ES2, ES3], zh: [ZH, ZH2, ZH3], ja: [JA, JA2, JA3], ko: [KO, KO2, KO3], ar: [AR, AR2, AR3], fr: [FR, FR2, FR3], pt: [PT, PT2, PT3], de: [DE, DE2, DE3] }).map(([l, [a, b, c]]) => [l, { ...a, ...b, ...c }]));
 export const guideStrings = (lang) => ALL[lang] ?? ALL.en;
 export const GUIDE_LANGS = Object.keys(ALL);
