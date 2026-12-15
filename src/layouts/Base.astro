@@ -119,7 +119,7 @@ const ogImage = new URL(image.path, Astro.site).href;
         <nav class="nav" aria-label={T ? T.nav.countries : 'Main'}>
           <a href={navHref('/countries/')} aria-current={nav === 'countries' ? 'page' : undefined}>{T ? T.nav.countries : 'Countries'}</a>
           <a href={navHref('/rank/')} aria-current={nav === 'rank' ? 'page' : undefined}>{T ? T.nav.rank : 'Rankings'}</a>
-          <a class="optional" href="/compare/" aria-current={nav === 'compare' ? 'page' : undefined}>{T ? T.nav.compare : 'Compare'}</a>
+          <a class="optional" href={navHref('/compare/')} aria-current={nav === 'compare' ? 'page' : undefined}>{T ? T.nav.compare : 'Compare'}</a>
           <a class="optional" href="/holidays/" aria-current={nav === 'holidays' ? 'page' : undefined}>{T ? T.nav.holidays : 'Holidays'}</a>
           <a class="optional" href={navHref('/finance/')} aria-current={nav === 'finance' ? 'page' : undefined}>{T ? T.nav.finance : 'Finance'}</a>
           <a class="optional-sm" href="/data/" aria-current={nav === 'data' ? 'page' : undefined}>{T ? T.nav.api : 'API'}</a>

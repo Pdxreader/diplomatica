@@ -17,6 +17,8 @@ import { qualityStrings, hasNameNote } from '../../../i18n/quality.js';
 import { SECURITY_CATEGORIES } from '../../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../../lib/seo.js';
 import { nearby, sameRegion, rankingsFor } from '../../../lib/related.js';
+import { pairsWith } from '../../../lib/versus.js';
+import { versusStrings } from '../../../i18n/versus.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { placeName, capitalName } from '../../../i18n/names.js';
@@ -80,6 +82,9 @@ const ref = (o) => { const r = o && refOf(o); return r ? { n: r.n, href: `#ref-$
 
 const { borders, near } = nearby(e);
 const regionList = sameRegion(e);
+// Curated country vs country pages that include this place.
+const VS = versusStrings(lang);
+const versus = pairsWith(e.id);
 const hasSecurity = [...values.keys()].some(isSecurityKey);
 const updated = countryUpdated(e.id);
 
@@ -368,11 +373,12 @@ const jsonld = {
     <p><a class="btn" href={`/country/${e.id}/`} hreflang="en">{T.englishLink(n)}</a></p>
   </section>
 
-  {(borders.length > 0 || near.length > 0 || regionList.length > 0) && (
+  {(borders.length > 0 || near.length > 0 || regionList.length > 0 || versus.length > 0) && (
     <section class="section related" id="related" aria-labelledby="h-related" data-collapsible>
       <h2 id="h-related">{T.nearH(n)}</h2>
       {borders.length > 0 && (<><h3>{T.bordering(n)}</h3><ul class="chips">{borders.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
       {near.length > 0 && (<><h3>{borders.length ? T.alsoNearby : T.closest(n)}</h3><ul class="chips">{near.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
+      {versus.length > 0 && (<><h3>{VS.compareWith(n)}</h3><ul class="chips">{versus.map((p) => <li><a class="btn btn-sm" href={`/${lang}/compare/${p.slug}/`}>{VS.pairH1(placeName(p.a, lang), placeName(p.b, lang))}</a></li>)}</ul></>)}
       {regionList.length > 0 && (<><h3>{T.sameRegion(region)}</h3><ul class="chips">{regionList.map((x) => <li><a class="btn btn-sm" href={`/${lang}/country/${x.id}/`}>{placeName(x, lang)}</a></li>)}</ul></>)}
       {hasSecurity && <p class="small"><a href={securityPath(e)} hreflang="en" data-security-page>{T.securityLink(n)}</a> <span class="muted">{T.securityNote}</span></p>}
     </section>

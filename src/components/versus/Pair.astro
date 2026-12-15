@@ -1,0 +1,128 @@
+---
+// One country vs country page, in any language (lang prop): quick answers on
+// population, area, economy, income and life expectancy, then every shared figure side
+// by side with its year and source, flags where the two describe different years or
+// come from different publishers, and the sources and licenses used.
+// Rendered by /compare/{a}-vs-{b}/ and /{lang}/compare/{a}-vs-{b}/.
+import Base from '../../layouts/Base.astro';
+import { getPair, pairIndexable } from '../../lib/versus.js';
+import { pairView } from './view.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, flagEmoji, getMedia } from '../../lib/data.js';
+import { strings } from '../../i18n/strings/index.js';
+import { breadcrumbs, dataset, fitDescription, yearSpan, ownImageObject } from '../../lib/seo.js';
+import { placeName } from '../../i18n/names.js';
+import { qualityStrings } from '../../i18n/quality.js';
+
+const { lang = 'en', slug } = Astro.props;
+const pair = getPair(slug);
+const v = pairView(pair, lang);
+const { V, A, B, a, b } = v;
+const en = lang === 'en';
+const L = (p) => langPath(lang, p);
+const path = L(`/compare/${slug}/`);
+const url = `${SITE}${path}`;
+const more = v.rows.length - 2;
+// Long names get the short title, so the tab title stays under about 80 characters.
+const title = V.pairTitle(A, B).length <= 66 ? V.pairTitle(A, B) : V.pairTitleShort(A, B);
+const h1 = V.pairH1(A, B);
+const description = fitDescription([V.pairDesc(A, B, v.short('population'), v.short('economy'), more), V.lede(A, B, v.rows.length).split(/(?<=[.。])\s*/)[1]]);
+const image = { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
+const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
+const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
+// Both countries' locator maps (Natural Earth, already on the country pages).
+const UI = en ? null : strings(lang).ui;
+const maps = [a, b].map((e) => ({ e, m: getMedia(e.id).locator_map })).filter((x) => x.m);
+const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
+const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: v.modified,
+    about: [placeNode(a), placeNode(b)], ...(maps.length ? { image: maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) })) } : {}) },
+  dataset({
+    path, name: V.datasetName(A, B), description: V.datasetDesc(A, B, v.rows.length),
+    keywords: [`${a.name} vs ${b.name}`, `${a.name} and ${b.name} compared`, 'country comparison'], sourceIds: v.sourceIds,
+    distribution: [['application/json', `/v1/compare/${slug}.json`], ['text/markdown', `/compare/${slug}.md`]],
+    temporal: yearSpan(allObs), spatial: `${a.name}; ${b.name}`, modified: v.modified,
+  }),
+  breadcrumbs([[V.section, L('/compare/')], [h1, path]]),
+  ...(v.headlines.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: v.modified,
+    mainEntity: v.headlines.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) }] : []),
+];
+const flag = (e) => (e.iso2 ? `${flagEmoji(e.iso2)} ` : '');
+const others = [a, b].map((e) => ({ e, pairs: v.related(e) })).filter((x) => x.pairs.length);
+const pairName = (p) => V.pairH1(v.title(p.a), v.title(p.b));
+---
+<Base title={title} description={description} jsonld={jsonld} nav="compare" noindex={!pairIndexable(pair)} image={image} markdown={en ? `/compare/${slug}.md` : undefined}>
+  <nav class="breadcrumb"><a href={L('/compare/')}>{V.section}</a> / {h1}</nav>
+  <h1><span class="flag" aria-hidden="true">{flag(a)}</span>{en ? titleCase(h1) : h1}<span class="flag" aria-hidden="true"> {flag(b)}</span></h1>
+  <p class="lede">{V.lede(A, B, v.rows.length)}</p>
+  {maps.length === 2 && (
+    <figure class="versus-maps">
+      <div>{maps.map((x) => <a href={L(`/country/${x.e.id}/`)}><img src={x.m.path} width={x.m.width} height={x.m.height} alt={mapAlt(x)} loading="lazy" decoding="async" /></a>)}</div>
+      <figcaption class="small muted">{mapCredit}</figcaption>
+    </figure>
+  )}
+
+  {v.headlines.length > 0 && (
+    <section class="answers" aria-label="Questions and answers">
+      <div class="qa-grid">
+        {v.headlines.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="h-table">
+    <h2 id="h-table">{V.tableH}</h2>
+    {v.rows.some((r) => r.diffYears || r.diffSources) && <p class="small muted">{V.mixNote}</p>}
+    <div class="table-wrap">
+      <table class="versus">
+        <thead><tr><th>{V.thField}</th><th class="num"><a href={L(`/country/${a.id}/`)}>{A}</a></th><th class="num"><a href={L(`/country/${b.id}/`)}>{B}</a></th></tr></thead>
+        <tbody>
+          {v.rows.map((r) => (
+            <tr id={r.key}>
+              <td>{r.href ? <a href={r.href}>{r.label}</a> : r.label}{r.diffYears && <> <span class="mix-flag">{V.flagYears}</span></>}{r.diffSources && <> <span class="mix-flag">{V.flagSources}</span></>}</td>
+              {r.cells.map((c) => (
+                <td class="num">{c ? <>{c.text}{c.period && <> <span class="muted">({c.period})</span></>}<br /><span class="small muted">{c.source}</span></> : '—'}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-sources">
+    <h2 id="h-sources">{V.sourcesH}</h2>
+    <p class="small muted">{V.sourcesNote}</p>
+    <ul class="small">
+      {v.sources.map((s) => (
+        <li>{s.url ? <a href={s.url} rel="external">{s.name}</a> : s.name}{s.licenses.length > 0 && <> · {s.licenses.map((l, i) => <>{i > 0 && ', '}{l.url ? <a href={l.url} rel="external license">{l.name}</a> : l.name}</>)}</>}</li>
+      ))}
+    </ul>
+  </section>
+
+  {others.length > 0 && (
+    <section class="section" aria-labelledby="h-more">
+      {others.map((x, i) => (
+        <>
+          {i === 0 ? <h2 id="h-more">{V.moreH(v.inline(x.e))}</h2> : <h2>{V.moreH(v.inline(x.e))}</h2>}
+          <ul class="chips">{x.pairs.map((p) => <li><a class="btn btn-sm" href={L(`/compare/${p.slug}/`)}>{pairName(p)}</a></li>)}</ul>
+        </>
+      ))}
+    </section>
+  )}
+
+  <p class="row">
+    <a class="btn btn-sm" href={L(`/country/${a.id}/`)}>{V.countryLink(en ? v.inline(a) : placeName(a, lang))}</a>
+    <a class="btn btn-sm" href={L(`/country/${b.id}/`)}>{V.countryLink(en ? v.inline(b) : placeName(b, lang))}</a>
+    <a class="btn btn-sm" href={`/compare/?a=${a.id}&b=${b.id}`}>{V.toolLink}{qualityStrings(lang).en}</a>
+    <a class="btn btn-sm" href={`/v1/compare/${slug}.json`}>JSON</a>
+  </p>
+</Base>
+<style is:global>
+  .versus-maps { margin: 8px 0 24px; }
+  .versus-maps > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .versus-maps img { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }
+</style>

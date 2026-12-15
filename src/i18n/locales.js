@@ -5,7 +5,8 @@
 //
 // Translated pages: home, countries list, every country page, the rankings index,
 // each public (non-security) ranking, the World Finance section, Airports and the two guides
-// (how to cite country data, country facts API for AI assistants). Everything else links to the English page.
+// (how to cite country data, country facts API for AI assistants) and the curated
+// country vs country pages. Everything else links to the English page.
 
 export const DEFAULT_LANG = 'en';
 
@@ -45,6 +46,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
+  // Country vs country: hub and the curated pairs (src/lib/versus.js).
+  /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // World Monitor (what changed in the data; the Security Monitor stays English).
   /^\/world-monitor\/$/,
   // Embeddable widgets (country card, ranking chart).

@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, Holidays, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, Compare, Holidays, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -47,6 +47,7 @@ const jobs = [
   ['gdp-explained', card({ kicker: 'Explainer', title: 'GDP Explained', sub: 'Nominal, PPP and per capita: what each measures and which one to cite.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
   ['widgets', card({ kicker: 'Free widgets', title: 'Country Data Widgets for Your Site', sub: 'Country fact cards and ranking charts to paste into any page, in nine languages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['compare', card({ kicker: 'Compare', title: 'Country vs Country', sub: 'Two countries side by side: population, economy, health and more, every figure with its year and source.', foot: 'Popular comparisons in nine languages', side: worldSvg((id) => (id === 'brazil' ? '#0e5a63' : id === 'india' ? '#c9a227' : '#cfe3e4')) })],
   ['largest-economies-in-the-world', card({ kicker: 'Ranking guide', title: 'Largest Economies in the World', sub: 'The 20 largest economies by GDP, with PPP and per person figures.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
   ['richest-countries-in-the-world', card({ kicker: 'Ranking guide', title: 'Richest Countries in the World', sub: 'GDP per person at purchasing power parity and at market exchange rates.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['most-populous-countries', card({ kicker: 'Ranking guide', title: 'Most Populous Countries', sub: 'The 20 countries with the most people, with density and sources.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],

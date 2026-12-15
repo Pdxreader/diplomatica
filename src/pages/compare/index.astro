@@ -1,20 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getEntities, getFields, isSecurityKey } from '../../lib/data.js';
+import PopularPairs from '../../components/versus/PopularPairs.astro';
+import { getEntities, SITE } from '../../lib/data.js';
+import { getPairs, compareKeys } from '../../lib/versus.js';
+import { versusStrings } from '../../i18n/versus.js';
+import { breadcrumbs, fitDescription, BUILD_DATE } from '../../lib/seo.js';
+const V = versusStrings('en');
 const opts = getEntities().map((e) => ({ id: e.id, name: e.name }));
-const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f.tier !== 'premium' && !isSecurityKey(f.key)).map((f) => f.key)];
+const keys = compareKeys();
+const pairs = getPairs().map((p) => ({ slug: p.slug, a: p.a.id, b: p.b.id, name: `${p.a.name} vs ${p.b.name}` }));
+const description = fitDescription([V.hubDesc(pairs.length)]);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${SITE}/compare/#page`, url: `${SITE}/compare/`, name: V.hubTitle, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: BUILD_DATE },
+  breadcrumbs([[V.section, '/compare/']]),
+];
 ---
-<Base title="Compare countries" description="Compare two countries side by side: population, economy, health, energy and more, each with its year and source." nav="compare">
+<Base title={V.hubTitle} description={description} jsonld={jsonld} nav="compare" image={{ path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt }}>
   <h1 style="margin-top:40px">Compare Countries</h1>
-  <p class="lede">Pick two places to see their headline figures side by side. Share the link: it looks like <code>/compare/france-vs-germany/</code>.</p>
+  <p class="lede">Pick any two places to see their figures side by side, or open one of the {pairs.length} popular comparisons below, such as <a href="/compare/japan-vs-south-korea/">Japan vs South Korea</a>. Every figure shows its year and source.</p>
+  <img class="hub-card" src="/media/cards/compare.jpg" width="1200" height="630" alt={V.imageAlt} loading="lazy" decoding="async" style="width:100%;max-width:600px;height:auto;border-radius:8px;margin:0 0 24px" />
+  <h2>{V.toolH}</h2>
   <form class="chips" data-compare style="align-items:center;margin-bottom:24px">
     <select name="a" aria-label="First country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
     <span class="muted">vs</span>
     <select name="b" aria-label="Second country" class="btn">{opts.map((o) => <option value={o.id}>{o.name}</option>)}</select>
   </form>
   <p class="small muted" data-mix hidden>Each country's figure is its latest, so the two can describe different years or come from different publishers. Rows marked <span class="mix-flag">different years</span> or <span class="mix-flag">different sources</span> need care: a small gap may come from timing or method rather than a real difference. See <a href="/methodology/#current">which value a page shows</a>.</p>
+  <p data-full hidden><a class="btn btn-sm" href="/compare/"></a></p>
   <div class="table-wrap"><table data-out><tbody><tr><td class="muted">Loading…</td></tr></tbody></table></div>
   <script type="application/json" id="compare-keys" set:html={JSON.stringify(keys)}></script>
+  <script type="application/json" id="compare-pairs" set:html={JSON.stringify(pairs)}></script>
+  <PopularPairs lang="en" />
 <style is:global>
   .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }
 </style>
@@ -23,6 +39,9 @@ const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f
   const form = document.querySelector<HTMLFormElement>('[data-compare]')!;
   const out = document.querySelector<HTMLTableElement>('[data-out]')!;
   const keys: string[] = JSON.parse(document.getElementById('compare-keys')!.textContent || '[]');
+  const pairs: { slug: string; a: string; b: string; name: string }[] = JSON.parse(document.getElementById('compare-pairs')!.textContent || '[]');
+  const full = document.querySelector<HTMLElement>('[data-full]')!;
+  const fullLink = full.querySelector('a')!;
   const selA = form.elements.namedItem('a') as HTMLSelectElement;
   const selB = form.elements.namedItem('b') as HTMLSelectElement;
   const fromPath = location.pathname.match(/\/compare\/([a-z0-9-]+?)-vs-([a-z0-9-]+)\/?$/);
@@ -57,7 +76,11 @@ const keys = ['government.capital', ...getFields().filter((f) => f.rankable && f
   async function render() {
     const [a, b] = await Promise.all([load(selA.value), load(selB.value)]);
     const fa = flat(a), fb = flat(b);
-    history.replaceState(null, '', `/compare/${a.entity.id}-vs-${b.entity.id}/`);
+    // Curated pairs have their own page; any other pair is shared as /compare/?a=...&b=...
+    const curated = pairs.find((p) => (p.a === a.entity.id && p.b === b.entity.id) || (p.a === b.entity.id && p.b === a.entity.id));
+    history.replaceState(null, '', `/compare/?a=${a.entity.id}&b=${b.entity.id}`);
+    full.hidden = !curated;
+    if (curated) { fullLink.href = `/compare/${curated.slug}/`; fullLink.textContent = `Full page: ${curated.name}, with quick answers →`; }
     document.title = `${a.entity.name} vs ${b.entity.name} · Diplomatica Factbook`;
     let mixed = 0;
     const rows = keys.filter((k) => fa.has(k) || fb.has(k)).map((k) => {

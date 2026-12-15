@@ -50,3 +50,7 @@ export const securityIndexable = (id) => securityFactCount(id) >= MIN_SECURITY_F
 
 // /airports/{id}/ (every language) is indexed only when it lists at least one airport.
 export const airportsIndexable = (id) => (placeAirports(id)?.airports.length ?? 0) > 0;
+
+// /compare/{a}-vs-{b}/ (every language) is indexed only when the two places share at
+// least MIN_SHARED_ROWS figures (src/lib/versus.js); all curated pairs do today.
+export { pairIndexable as versusIndexable } from './versus.js';
