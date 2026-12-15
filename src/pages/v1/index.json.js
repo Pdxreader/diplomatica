@@ -30,6 +30,14 @@ export function GET() {
       airports_in_place: `${SITE}/v1/airports/{id}.json`,
       comparisons: `${SITE}/v1/compare.json`,
       comparison: `${SITE}/v1/compare/{a}-vs-{b}.json`,
+      calendars_status: `${SITE}/v1/calendars/status.json`,
+      calendar: `${SITE}/v1/calendars/{id}.json`,
+      workdays: `${SITE}/v1/workdays/{id}/{check|next|previous|add|between}`,
+      workdays_batch: `POST ${SITE}/v1/workdays/batch`,
+      advisories: `${SITE}/v1/advisories.json`,
+      advisories_in_place: `${SITE}/v1/advisories/{id}.json`,
+      advisory_changes: `${SITE}/v1/advisories/changes.json`,
+      advisory_history: `${SITE}/v1/advisories/history/{id}?issuer=&since=`,
     },
   }));
 }

@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-15",
+  "entity_id": "senegal",
+  "field_key": "travel.advisory_consensus",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-10-15",
+   "as_of": "2026-10-15",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 1 (normal precautions): all 2 governments agree"
+   },
+   "value_num": 1,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-10-15",
+   "as_of": "2026-10-15",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 4 governments; highest level 3 (avoid non-essential travel) from Netherlands"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Netherlands travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  }
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "senegal",
   "field_key": "communications.mobile_phones",

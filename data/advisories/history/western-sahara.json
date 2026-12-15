@@ -1,0 +1,7 @@
+{
+ "entity_id": "western-sahara",
+ "snapshots": [
+  {"issuer":"uk","level_native":3,"level_text":"The FCDO advises against all travel to parts of the country.","level_norm":3,"regional":true,"issued_at":"2026-06-29","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/western-sahara","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"jp","level_native":4,"level_text":"Level 4: evacuate and do not travel (highest level; other areas lower)","level_norm":4,"regional":true,"issued_at":"2025-02-19","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2025T019.html","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+ ]
+}

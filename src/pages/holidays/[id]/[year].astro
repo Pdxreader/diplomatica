@@ -4,7 +4,8 @@ import { titleCase } from '../../../lib/title-case.js';
 // one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
 import Base from '../../../layouts/Base.astro';
 import { getEntity, currentValues, flagEmoji, nameIn, NameIn, possessive, SITE } from '../../../lib/data.js';
-import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate } from '../../../lib/holidays.js';
+import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate, isExtraDayOff, makeupDays, calendarYear } from '../../../lib/holidays.js';
+import { getLicenses } from '../../../lib/data.js';
 import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
 import { holidayImage, drawnImageObject } from '../../../lib/page-images.js';
 import PageFigure from '../../../components/PageFigure.astro';
@@ -15,14 +16,19 @@ export function getStaticPaths() {
 const { id, year } = Astro.params;
 const e = getEntity(id);
 const { obs, rows } = holidaysFor(id, year);
-const src = holidaySource();
+const src = holidaySource(obs);
+const lic = getLicenses().get(obs.license_id);
+const official = obs.source_id !== 'public-holidays';
+const makeup = makeupDays(id, year);
+const cy = calendarYear(id, year);
+const dayOfWeek = (iso) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const values = currentValues(id);
 const weekend = values.get('travel.weekend_days')?.value?.text ?? 'Saturday and Sunday';
 const n = holidayCount(rows);
 const the = nameIn(e), The = NameIn(e);
 const { breaks, bridges } = longBreaks(rows, weekend);
 const years = [...holidayYears().get(id).keys()].sort();
-const onWeekend = rows.filter((r) => weekend.includes(r.day) && !r.names.every((x) => /observed/i.test(x)));
+const onWeekend = rows.filter((r) => weekend.includes(r.day) && !r.names.every(isExtraDayOff));
 const first = rows[0], last = rows.at(-1);
 const title = `${The} public holidays ${year}: all ${n} dates`;
 const description = fitDescription([
@@ -36,6 +42,8 @@ const qa = [
   { id: 'how-many', q: `How many public holidays does ${the} have in ${year}?`, a: `${The} has ${n} public holidays in ${year}, from ${first.names[0]} on ${first.day} ${first.label} to ${last.names[0]} on ${last.day} ${last.label} (${src.short_name}).` },
   breaks.length ? { id: 'long-weekends', q: `What are the long weekends in ${the} in ${year}?`, a: `${breaks.length === 1 ? 'There is one break' : `There are ${breaks.length} breaks`} of three days or more: ${listText(breaks.slice(0, 6).map((b) => `${shortDate(b.from)} to ${shortDate(b.to)} (${b.days} days, ${b.names[0]})`))}${breaks.length > 6 ? ', and more below' : ''}.` } : null,
   { id: 'weekend', q: `Which ${year} holidays in ${the} fall on a weekend?`, a: onWeekend.length ? `${listText(onWeekend.map((r) => `${r.names[0]} (${r.day} ${r.label})`))}. Some countries give a substitute day off; where they do, it is listed as "observed".` : `None of ${possessive(the)} ${year} public holidays fall on a weekend (${weekend}).` },
+  makeup.length ? { id: 'makeup-workdays', q: `Which weekend days are working days in ${the} in ${year}?`, a: `${makeup.length === 1 ? 'One weekend day is a working day' : `${makeup.length} weekend days are working days`} in ${year}, to make up for weekdays given off next to holidays: ${listText(makeup.map((m) => `${dayOfWeek(m.date)} ${shortDate(m.date)}`))}${official ? ` (${src.short_name})` : ''}.` } : null,
+  cy ? { id: 'working-days', q: `How many working days does ${the} have in ${year}?`, a: `${cy.working_days} working days, counting weekdays outside the ${weekend} weekend, minus public holidays and days off${makeup.length ? ', plus make-up working days' : ''}. ${cy.status === 'predicted' ? 'This is predicted from holiday rules; an official announcement can change it.' : `Confirmed by ${src.short_name}${cy.notice?.number ? ` ${cy.notice.number}` : ''}.`}` } : null,
 ].filter(Boolean);
 const path = `/holidays/${id}/${year}/`;
 const cal = holidayImage(id, year);
@@ -52,7 +60,8 @@ const jsonld = [
 <Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <nav class="breadcrumb"><a href="/holidays/">Public holidays</a> / <a href={`/country/${id}/`}>{e.name}</a> / {year}</nav>
   <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {titleCase(`${The} public holidays ${year}`)}</h1>
-  <p class="lede">{The} has <strong>{n} public holidays</strong> in {year}. The weekend is {weekend}. <span data-next hidden></span></p>
+  <p class="lede">{The} has <strong>{n} public holidays</strong> in {year}. The weekend is {weekend}.{cy && <> There are <strong>{cy.working_days} working days</strong>{makeup.length ? <>, including <strong>{makeup.length} make-up working day{makeup.length === 1 ? '' : 's'}</strong> on the weekend</> : ''}.</>} <span data-next hidden></span></p>
+  {cy && <p class="small"><span class="badge">{cy.status === 'predicted' ? 'Predicted' : 'Official'}</span> {cy.status === 'predicted' ? 'Dates are calculated from holiday rules. Governments can still move or add days.' : <>Confirmed by the <a href={cy.notice.url} rel="external">{cy.notice.title_en}</a>{cy.notice.number ? ` (${cy.notice.number})` : ''}, published {shortDate(cy.notice.published)} {cy.notice.published.slice(0, 4)}.</>} <a href="/business-day-api/">Business-day API</a></p>}
   <p class="chips">
     {years.map((y) => (y === year ? <span class="btn btn-sm" aria-current="page">{y}</span> : <a class="btn btn-sm" href={`/holidays/${id}/${y}/`}>{y}</a>))}
     <a class="btn btn-sm" href={`/holidays/${id}/${year}.ics`} download>Add to calendar (.ics)</a>
@@ -74,8 +83,25 @@ const jsonld = [
   </div>
   <p class="muted small">{obs.note} Grey rows fall on the weekend.</p>
 
+  {makeup.length > 0 && (
+    <section>
+      <h2 id="makeup-workdays-list">Make-up working days in {year}</h2>
+      <p>These weekend days are normal working days for offices, schools and banks. Each one pays back a weekday given off next to a holiday.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Day</th><th>Makes up for</th></tr></thead>
+          <tbody>
+            {makeup.map((m) => (
+              <tr><td><time datetime={m.date}>{shortDate(m.date)}</time></td><td>{dayOfWeek(m.date)}</td><td>{m.observes ? `Day off on ${dayOfWeek(m.observes)} ${shortDate(m.observes)}` : '—'}{m.name && m.name !== 'Make-up working day' ? ` (${m.name.replace(/^Make-up working day for /, '')})` : ''}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
   <PageFigure img={cal} caption={cal.caption}>
-    Holidays are filled in; weekend days are grey. Image: Diplomatica, <a href="/image-credits/#drawn">CC BY 4.0</a>, from the dates above (<a href={src.url}>python-holidays</a>, MIT). <a href={cal.path}>Open the full-size calendar</a>.
+    Holidays are filled in; weekend days are grey{makeup.length ? '; make-up working days have an orange box' : ''}. Image: Diplomatica, <a href="/image-credits/#drawn">CC BY 4.0</a>, from the dates above (<a href={obs.url ?? src.url}>{src.short_name}</a>, {lic?.name}). <a href={cal.path}>Open the full-size calendar</a>.
   </PageFigure>
 
   {breaks.length > 0 && (
@@ -103,7 +129,9 @@ const jsonld = [
   </section>
 
   <h2>Source</h2>
-  <p class="small">Dates from the <a href={src.url}>{src.dataset}</a> ({obs.release}, MIT License), checked {obs.retrieved_at}. Holiday rules come from each country's laws and official announcements, collected by the python-holidays project. Spot an error? <a href="/corrections/">Tell us</a>. Also as <a href={`/v1/entities/${id}.json`}>JSON</a>.</p>
+  {official
+    ? <p class="small">Dates from the <a href={obs.url}>{obs.release}</a> ({src.publisher}; {lic?.name}), checked {obs.retrieved_at}. Spot an error? <a href="/corrections/">Tell us</a>. Also as <a href={`/v1/calendars/${id}.json`}>business-day calendar JSON</a> and <a href={`/v1/entities/${id}.json`}>JSON</a>.</p>
+    : <p class="small">Dates from the <a href={src.url}>{src.dataset}</a> ({obs.release}, MIT License), checked {obs.retrieved_at}. Holiday rules come from each country's laws and official announcements, collected by the python-holidays project. Spot an error? <a href="/corrections/">Tell us</a>. Also as <a href={`/v1/calendars/${id}.json`}>business-day calendar JSON</a> and <a href={`/v1/entities/${id}.json`}>JSON</a>.</p>}
 </Base>
 <script>
   // Highlight the next holiday (and today's, if any) in the visitor's own date.

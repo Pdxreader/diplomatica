@@ -5,6 +5,7 @@ import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
 import { getCurrencies, getCoins, pairPaths } from './finance.js';
 import { airportPlaces } from './airports.js';
+import { ADVISORY_MAP_PATH } from './advisories.js';
 import { getPairs } from './versus.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
@@ -30,6 +31,8 @@ const translated = (lang) => () => [
   // Guides in the language.
   [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6, guideImages(p)]), [`/${lang}/widgets/`, 0.6],
   [`/${lang}/freshness/`, 0.5],
+  // Travel advisories and the business-day API in the language (same drawn images as English).
+  [`/${lang}/travel-advisories/`, 0.7, [ADVISORY_MAP_PATH]], [`/${lang}/business-day-api/`, 0.6, [holidayImagePath('china', 2027)]],
   // Country vs country pages in the language.
   ...SITEMAPS.compare().map(([p, pr, im]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), im ?? []]),
   // Airports in the language.
@@ -45,7 +48,7 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7], ...GUIDE_EXTRA.map((p) => [p, 0.7, guideImages(p)]),
-    ['/widgets/', 0.7], ['/holidays/', 0.8], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
+    ['/widgets/', 0.7], ['/holidays/', 0.8], ['/travel-advisories/', 0.8, [ADVISORY_MAP_PATH]], ['/business-day-api/', 0.7, [holidayImagePath('china', 2027)]], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],

@@ -1,0 +1,12 @@
+{
+  "id": "nl-reisadvies",
+  "publisher": "Ministry of Foreign Affairs of the Netherlands (Nederland Wereldwijd)",
+  "dataset": "Reisadviezen (travel advice) open data API",
+  "url": "https://www.nederlandwereldwijd.nl/open-data",
+  "license_id": "cc0-1.0",
+  "cadence": "updated several times a week; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-15",
+  "short_name": "Netherlands MFA",
+  "refresh": "npm run refresh:travel"
+}

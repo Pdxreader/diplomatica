@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-15",
+  "entity_id": "honduras",
+  "field_key": "travel.advisory_consensus",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-11-05",
+   "as_of": "2026-11-05",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 2 governments; highest level 3 (avoid non-essential travel) from United States"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-11-05",
+   "as_of": "2026-11-05",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 3 (avoid non-essential travel) across 4 governments; highest level 3 (avoid non-essential travel) from United States, Netherlands"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Netherlands travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  }
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "honduras",
   "field_key": "communications.mobile_phones",

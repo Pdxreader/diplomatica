@@ -9,6 +9,8 @@
     "import:factbook": "node scripts/import-factbook.mjs",
     "build:derived": "node scripts/build-derived.mjs",
     "build:sanctions": "node scripts/build-sanctions.mjs",
+    "build:notices": "node scripts/build-calendar-notices.mjs",
+    "build:advisories": "node scripts/build-advisories.mjs",
     "data": "npm run import:factbook && npm run build:derived",
     "dev": "astro dev",
     "build": "astro build && node scripts/write-redirects.mjs && node scripts/build-search-index.mjs",

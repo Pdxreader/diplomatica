@@ -1,0 +1,21 @@
+[
+ {
+  "entity_id": "uzbekistan",
+  "field_key": "travel.nl_travel_colour",
+  "period": "2026-10-06",
+  "as_of": "2026-10-06",
+  "source_id": "nl-reisadvies",
+  "license_id": "cc0-1.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-15",
+  "value": {
+   "text": "Orange: only necessary travel (highest colour; other areas lower)"
+  },
+  "value_num": 3,
+  "unit": "colour (1-4)",
+  "note": "Netherlands Ministry of Foreign Affairs travel advice colour, the highest named for any part of the country: green (1) no special risks, yellow (2) pay attention, orange (3) only necessary travel, red (4) do not travel. Read from the advice text.",
+  "release": "Reisadvies Oezbekistan, updated 6 October 2026",
+  "url": "https://www.nederlandwereldwijd.nl/reisadvies/oezbekistan",
+  "regional": true
+ }
+]

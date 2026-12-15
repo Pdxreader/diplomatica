@@ -1,9 +1,10 @@
 // World maps drawn from data/world-map.json: one per continent (/media/maps/countries-in-{continent}.svg)
-// the capital cities, regions and ISO code maps. Locator maps in the same
+// the capital cities, regions, ISO code and travel advisory maps. Locator maps in the same
 // folder are static files in public/media/maps/.
 import { continentIds, continentMapSvg, capitalsMapSvg, regionsMapSvg, codesMapSvg } from '../../../lib/page-images.js';
+import { advisoryMapSvg } from '../../../lib/advisories.js';
 
-const OTHER = { 'world-capital-cities': capitalsMapSvg, 'world-countries-by-region': regionsMapSvg, 'world-map-iso-country-codes': codesMapSvg };
+const OTHER = { 'world-capital-cities': capitalsMapSvg, 'world-countries-by-region': regionsMapSvg, 'world-map-iso-country-codes': codesMapSvg, 'world-travel-advisory-levels': advisoryMapSvg };
 
 export function getStaticPaths() {
   return [

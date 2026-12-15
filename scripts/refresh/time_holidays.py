@@ -9,6 +9,12 @@ scripts/refresh/time-holidays.mjs writes the dataset files. Run it through `npm 
 - Public holidays come from the `holidays` package (MIT). National public holidays only, no
   regional ones; holidays that follow a lunar calendar are marked "(estimated)" by the package
   and stay marked on the site.
+- Business-day calendars ("calendar" in the output): one row per day that differs from the
+  normal week (holiday, observed substitute day, bridge day off from a weekend swap, make-up
+  workday) for last year to two years ahead, plus working-day counts and make-up workday
+  lists as observation rows. Every library row has status "predicted": it comes from rules,
+  not from that year's official notice. Official notices (datasets/cn-state-council-holidays)
+  override these rows at build time (src/lib/calendars.js).
 """
 import json, sys, os, re, zoneinfo
 from datetime import datetime, timedelta, timezone, date
@@ -93,7 +99,65 @@ def name_key(s):
     return ''.join(ch for ch in s.lower() if ch.isalnum())
 
 
-tz_rows, hol_rows = [], []
+CAL_YEARS = list(range(YEARS[0] - 1, YEARS[0] + 3))
+SUBST_RE = re.compile(r'^Day off \(substituted from (\d\d)/(\d\d)/(\d{4})\)$')
+OBSERVED_RE = re.compile(r'\(observed\)|substitute holiday|alternative holiday|in lieu', re.I)
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def calendar_for(cc, kw):
+    """Day rows for CAL_YEARS: holiday, observed, bridge (day off from a weekend swap), makeup_workday."""
+    try:
+        en = holidays.country_holidays(cc, years=CAL_YEARS, language='en_US', **kw)
+    except (NotImplementedError, KeyError):
+        en = holidays.country_holidays(cc, years=CAL_YEARS, **kw)
+    local = holidays.country_holidays(cc, years=CAL_YEARS, **kw)
+    days = []
+    for d in sorted(en.keys()):
+        names = en.get_list(d)
+        lnames = local.get_list(d)
+        for i, n in enumerate(names):
+            ln = lnames[i] if i < len(lnames) and lnames[i] != n else None
+            m = SUBST_RE.match(n)
+            row = {'date': d.isoformat()}
+            if m:
+                row.update(kind='bridge', name='Day off (weekend swap)', observes=f"{m.group(3)}-{m.group(1)}-{m.group(2)}")
+            elif OBSERVED_RE.search(n):
+                base = re.sub(r'\s*\(observed\)', '', n).strip()
+                row.update(kind='observed', name=n, holiday_id=f"{cc.lower()}-{slug(base)}")
+            else:
+                row.update(kind='holiday', name=n, holiday_id=f"{cc.lower()}-{slug(re.sub(r' [(]estimated[)]', '', n))}")
+            if ln:
+                row['local_name'] = ln
+            days.append(row)
+    swaps = {r['observes']: r['date'] for r in days if r['kind'] == 'bridge'}
+    for d in sorted(getattr(en, 'weekend_workdays', set()) or set()):
+        if d.year in CAL_YEARS:
+            row = {'date': d.isoformat(), 'kind': 'makeup_workday', 'name': 'Make-up working day'}
+            if d.isoformat() in swaps:
+                row['observes'] = swaps[d.isoformat()]
+            days.append(row)
+    days.sort(key=lambda r: (r['date'], r['kind']))
+    return sorted(en.weekend), days
+
+
+def working_days(year, weekend, days):
+    """Working days in a year: weekdays outside the weekend, minus days off, plus make-up workdays."""
+    off = {r['date'] for r in days if r['kind'] in ('holiday', 'observed', 'bridge')}
+    work = {r['date'] for r in days if r['kind'] == 'makeup_workday'}
+    n, d = 0, date(year, 1, 1)
+    while d.year == year:
+        iso = d.isoformat()
+        if iso in work or (d.weekday() not in weekend and iso not in off):
+            n += 1
+        d += timedelta(days=1)
+    return n
+
+
+tz_rows, hol_rows, calendars = [], [], {}
 retrieved = os.environ.get('RETRIEVED_AT') or datetime.now(timezone.utc).date().isoformat()
 START = date.fromisoformat(retrieved)
 supported = holidays.list_supported_countries()
@@ -166,8 +230,14 @@ for e in entities:
                              'url': 'https://github.com/vacanza/holidays', 'field_key': 'travel.weekend_days',
                              'value': {'text': ' and '.join(names)}, 'value_num': None, 'unit': None,
                              'note': 'The usual weekly days off for offices and schools. Some regions or sectors differ.'})
+        kw = {'subdiv': SUBDIV[cc][0]} if cc in SUBDIV else {}
+        weekend, cal_days = calendar_for(cc, kw)
+        if cal_days:
+            calendars[eid] = {'entity_id': eid, 'iso2': cc, 'subdivision': f"{cc}-{SUBDIV[cc][0]}" if cc in SUBDIV else None,
+                              'weekend': [i + 1 for i in weekend], 'years': CAL_YEARS, 'status': 'predicted',
+                              'source_id': 'public-holidays', 'license_id': 'mit', 'release': f"python-holidays {holidays.__version__}",
+                              'url': 'https://github.com/vacanza/holidays', 'as_of': retrieved, 'days': cal_days}
         for y in YEARS:
-            kw = {'subdiv': SUBDIV[cc][0]} if cc in SUBDIV else {}
             try:
                 h = holidays.country_holidays(cc, years=y, language='en_US', **kw)
             except (NotImplementedError, KeyError):
@@ -192,6 +262,15 @@ for e in entities:
                              })
             hol_rows.append({**base, 'field_key': 'travel.public_holiday_count', 'value': len(counted), 'value_num': len(counted), 'unit': 'days',
                              'note': 'Dates in the year that are public holidays. Two holidays on one date count once; substitute days for holidays that fall on a weekend are not counted.'})
+            if cal_days:
+                wd = working_days(y, weekend, cal_days)
+                hol_rows.append({**base, 'field_key': 'travel.working_days_count', 'value': wd, 'value_num': wd, 'unit': 'days',
+                                 'note': 'Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it.'})
+                mk = [r['date'] for r in cal_days if r['kind'] == 'makeup_workday' and r['date'].startswith(str(y))]
+                if mk:
+                    lst = [f"{int(x[8:])} {MONTHS[int(x[5:7]) - 1]} ({DAYS[date.fromisoformat(x).weekday()]})" for x in mk]
+                    hol_rows.append({**base, 'field_key': 'travel.makeup_workdays', 'value': {'list': lst, 'ordered': True}, 'value_num': len(mk), 'unit': 'days',
+                                     'note': 'Weekend days that are working days, to make up for a weekday given off next to a holiday.'})
 
-json.dump({'tz': tz_rows, 'holidays': hol_rows, 'meta': {'tz_version': TZ_VERSION, 'holidays_version': holidays.__version__, 'years': YEARS}},
+json.dump({'tz': tz_rows, 'holidays': hol_rows, 'calendars': calendars, 'meta': {'tz_version': TZ_VERSION, 'holidays_version': holidays.__version__, 'years': YEARS}},
           sys.stdout, default=str, ensure_ascii=False)

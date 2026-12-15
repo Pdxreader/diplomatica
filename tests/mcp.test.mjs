@@ -78,6 +78,6 @@ test('server card and AI catalog describe the remote server (SEP-2127)', async (
 test('every OpenAPI operation has a tag and the spec names a contact', { skip: !built && 'no dist/ build' }, () => {
   const spec = JSON.parse(fs.readFileSync(path.join(DIST, 'v1/openapi.json'), 'utf8'));
   const names = new Set(spec.tags.map((t) => t.name));
-  for (const [p, item] of Object.entries(spec.paths)) assert.ok(item.get.tags?.length && names.has(item.get.tags[0]), p);
+  for (const [p, item] of Object.entries(spec.paths)) for (const [m, op] of Object.entries(item)) assert.ok(op.tags?.length && names.has(op.tags[0]), `${m} ${p}`);
   assert.equal(spec.info.contact.email, 'hello@diplomatica.io');
 });

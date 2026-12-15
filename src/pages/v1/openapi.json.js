@@ -27,14 +27,15 @@ const TAGS = [
   ['Changes', 'Freshness, changed values and the World Monitor event feed'],
   ['Security', 'Risk snapshot and sanctions programs by country'],
   ['Finance', 'Currencies, central bank reference rates and crypto guides'],
-  ['Travel', 'Airports by country'],
+  ['Travel', 'Airports by country and travel advisories from five governments'],
+  ['Business days', 'Business-day calendars and working-day math, with make-up workdays and official notices'],
   ['Reference', 'Sources and licenses'],
 ];
 const TAG_OF = {
   listEntities: 'Countries', getEntity: 'Countries', listFields: 'Fields', getField: 'Fields', rankCountries: 'Fields',
   getFreshness: 'Changes', listChanges: 'Changes', worldMonitor: 'Changes', listSources: 'Reference', listLicenses: 'Reference',
   riskSnapshot: 'Security', sanctionsByCountry: 'Security', listCurrencies: 'Finance', getCurrency: 'Finance', currencyHistory: 'Finance',
-  listCryptoGuides: 'Finance', airportsByCountry: 'Travel', getAirports: 'Travel', listComparisons: 'Comparisons', getComparison: 'Comparisons',
+  listCryptoGuides: 'Finance', airportsByCountry: 'Travel', getAirports: 'Travel', calendarStatus: 'Business days', getCalendar: 'Business days', workdays: 'Business days', workdaysBatch: 'Business days', travelAdvisories: 'Travel', getAdvisories: 'Travel', advisoryChanges: 'Travel', advisoryHistory: 'Travel', listComparisons: 'Comparisons', getComparison: 'Comparisons',
 };
 
 export function GET() {
@@ -43,7 +44,7 @@ export function GET() {
     info: {
       title: 'Diplomatica Factbook API',
       version: '1.0.0',
-      description: `Free, read-only JSON about ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, the open successor to the CIA World Factbook. No key. Every fact carries source, license, period and a citation. Files are static and cached for an hour.`,
+      description: `Free, read-only JSON about ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, the open successor to the CIA World Factbook. No key. Every fact carries source, license, period and a citation. Files are static and cached for an hour, except the business-day math (/v1/workdays/) and advisory history endpoints, which compute answers from those files.`,
       contact: { name: 'Diplomatica', url: `${SITE}/contact/`, email: CONTACT_EMAIL },
       'x-logo': { url: `${SITE}/icon-512.png`, altText: 'Diplomatica Factbook' },
       termsOfService: `${SITE}/terms/`,
@@ -71,10 +72,18 @@ export function GET() {
       '/v1/airports/{id}.json': { get: { operationId: 'getAirports', summary: 'One country\'s large and medium airports and any airport with scheduled passenger flights: name, type, IATA and ICAO codes, city, coordinates, elevation', parameters: [idParam], responses: ok('Airports in a place', { type: 'object' }) } },
       '/v1/compare.json': { get: { operationId: 'listComparisons', summary: 'Curated country vs country comparisons (e.g. japan-vs-south-korea) with links to each page, its Markdown and its JSON', responses: ok('Comparisons', { type: 'object' }) } },
       '/v1/compare/{pair}.json': { get: { operationId: 'getComparison', summary: 'Two places\'s latest figure for every compared field, each with source, license, period and cite string, flagged where the two describe different years or sources. Only curated pairs listed in /v1/compare.json', parameters: [{ name: 'pair', in: 'path', required: true, schema: { type: 'string', example: 'japan-vs-south-korea' } }], responses: ok('Comparison', { type: 'object' }) } },
+      '/v1/calendars/status.json': { get: { operationId: 'calendarStatus', summary: 'Every business-day calendar with each year\'s status (predicted from holiday rules, or announced/gazetted by an official notice) and working-day count', responses: ok('Calendar status', { type: 'object' }) } },
+      '/v1/calendars/{id}.json': { get: { operationId: 'getCalendar', summary: 'One country\'s business-day calendar for four years: holidays, observed and swapped days off, make-up working days (China\'s 调休), the weekend, per-day status and sources', parameters: [idParam], responses: ok('Business-day calendar', { type: 'object' }) } },
+      '/v1/workdays/{id}/{op}': { get: { operationId: 'workdays', summary: 'Business-day math (dynamic): op is check (date), next or previous (date, inclusive), add (date, days) or between (start, end). Optional weekend override and require=confirmed|gazetted (422 calendar_not_confirmed if a year is still predicted). Every answer carries the status and sources of the years it used', parameters: [idParam, { name: 'op', in: 'path', required: true, schema: { type: 'string', enum: ['check', 'next', 'previous', 'add', 'between'] } }, { name: 'date', in: 'query', schema: { type: 'string', format: 'date', example: '2027-01-31' } }, { name: 'days', in: 'query', schema: { type: 'integer', example: 3 } }, { name: 'start', in: 'query', schema: { type: 'string', format: 'date' } }, { name: 'end', in: 'query', schema: { type: 'string', format: 'date' } }, { name: 'weekend', in: 'query', schema: { type: 'string', example: 'fri,sat' } }, { name: 'require', in: 'query', schema: { type: 'string', enum: ['confirmed', 'gazetted'] } }, { name: 'inclusive', in: 'query', schema: { type: 'boolean' } }], responses: ok('Business-day answer', { type: 'object' }) } },
+      '/v1/workdays/batch': { post: { operationId: 'workdaysBatch', summary: 'Up to 1,000 business-day calls in one request: {"requests":[{"country":"china","op":"check","date":"2027-01-31"}]}', requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { requests: { type: 'array', maxItems: 1000, items: { type: 'object' } } } } } } }, responses: ok('Batch results', { type: 'object' }) } },
+      '/v1/advisories.json': { get: { operationId: 'travelAdvisories', summary: 'Latest travel advisory for every place from the US, UK, Canadian, Japanese and Dutch governments, each with its own wording and on one shared 1-4 scale, plus the median level', responses: ok('Travel advisories', { type: 'object' }) } },
+      '/v1/advisories/{id}.json': { get: { operationId: 'getAdvisories', summary: 'One place\'s travel advisories: latest per government, median level, full history since 8 December 2026 and level changes', parameters: [idParam], responses: ok('Travel advisories for a place', { type: 'object' }) } },
+      '/v1/advisories/changes.json': { get: { operationId: 'advisoryChanges', summary: 'Every travel advisory level change since history began, newest first. Filter dynamically with GET /v1/advisories/changes?since=&issuer=&country=&min_level=', responses: ok('Advisory changes', { type: 'object' }) } },
+      '/v1/advisories/history/{id}': { get: { operationId: 'advisoryHistory', summary: 'Travel advisory history for one place (dynamic), filtered by issuer (us, uk, ca, jp, nl), since and until', parameters: [idParam, { name: 'issuer', in: 'query', schema: { type: 'string' } }, { name: 'since', in: 'query', schema: { type: 'string', format: 'date' } }, { name: 'until', in: 'query', schema: { type: 'string', format: 'date' } }], responses: ok('Advisory history', { type: 'object' }) } },
       '/v1/licenses.json': { get: { operationId: 'listLicenses', summary: 'Licenses and whether commercial reuse is allowed', responses: ok('Licenses', { type: 'object' }) } },
     },
     components: { schemas: { Fact: fact } },
   };
-  for (const item of Object.values(spec.paths)) item.get.tags = [TAG_OF[item.get.operationId]];
+  for (const item of Object.values(spec.paths)) for (const op of Object.values(item)) op.tags = [TAG_OF[op.operationId]];
   return new Response(JSON.stringify(spec, null, 2));
 }

@@ -185,5 +185,26 @@
     "commercial": "no",
     "attribution_template": "{entity}, {label} ({period}). Powered by CoinGecko.",
     "note": "CoinGecko's API terms require the credit \"Powered by CoinGecko\" and forbid redistributing or syndicating the data. Shown on web pages only; never in the JSON API, the MCP server or bulk files. A stored copy must be refreshed at least every 24 hours."
+  },
+  {
+    "id": "public-domain-prc-official",
+    "name": "Not subject to copyright (PRC state document)",
+    "url": "https://www.wipo.int/wipolex/en/text/198977",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Official state document, excluded from copyright by Article 5 of the Copyright Law of the People's Republic of China."
+  },
+  {
+    "id": "ogl-canada-2.0",
+    "name": "Open Government Licence – Canada 2.0",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Contains information licensed under the Open Government Licence – Canada. {publisher}, {dataset}, via Diplomatica Factbook."
+  },
+  {
+    "id": "mofa-japan-opendata",
+    "name": "MOFA Overseas Safety Information Open Data terms (compatible with CC BY 4.0)",
+    "url": "https://www.ezairyu.mofa.go.jp/html/opendata/support/terms.html",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Source: Ministry of Foreign Affairs of Japan, Overseas Safety Information Open Data (外務省 海外安全情報オープンデータ), processed by Diplomatica Factbook."
   }
 ]

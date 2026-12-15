@@ -1,0 +1,141 @@
+---
+// Travel advisories compared, in any language (lang prop): what the US, UK, Canadian,
+// Japanese and Dutch governments advise for every country, on one 1-4 scale, with a map
+// of the median level, the latest changes and links to each government's full advice.
+// Rendered by /travel-advisories/ and /{lang}/travel-advisories/. Data: src/lib/advisories.js.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { advisoryPlaces, advisoryChanges, activeIssuers, issuerSource, advisoriesAsOf, historySince, advisoryMapImage, LEVEL_COLORS } from '../../lib/advisories.js';
+import { advisoryStrings } from '../../i18n/advisories.js';
+import { num, period, list } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+
+const { lang = 'en' } = Astro.props;
+const A = advisoryStrings(lang);
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const nm = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+const pn = (e) => placeName(e, lang);
+const issuers = activeIssuers();
+const govList = list(lang, issuers.map((i) => A.govs[i.id]));
+const places = advisoryPlaces();
+const withConsensus = places.filter((p) => p.consensus);
+const asOf = advisoriesAsOf();
+const since = historySince();
+const changes = advisoryChanges();
+const byName = (a, b) => (lang === 'en' ? a.entity.name.localeCompare(b.entity.name) : pn(a.entity).localeCompare(pn(b.entity), lang));
+const rows = [...places].sort(byName);
+const avoid = withConsensus.filter((p) => p.consensus.median === 4).sort(byName);
+const placeById = new Map(places.map((p) => [p.entity.id, p]));
+const changeLine = (c) => A.changeText(pn(placeById.get(c.entity_id).entity), A.govs[c.issuer], n(c.before.level_norm), n(c.after.level_norm), period(lang, c.date));
+const qa = [
+  { id: 'do-not-travel', q: A.qaAvoidH, a: avoid.length ? A.qaAvoidA(list(lang, avoid.map((p) => nm(p.entity))), n(avoid.length)) : A.qaAvoidNone },
+  { id: 'scales', q: A.qaScaleH, a: A.qaScaleA },
+  { id: 'recent-changes', q: A.qaChangesH, a: changes.length ? A.qaChangesA(n(changes.length), period(lang, since), changeLine(changes[0])) : A.qaChangesNone(period(lang, since)) },
+];
+const title = A.title;
+const description = fitDescription([A.desc(n(places.length), govList)]);
+const card = { path: '/media/cards/travel-advisories.jpg', width: 1200, height: 630, alt: A.imageAlt };
+const map = { ...advisoryMapImage(), alt: A.mapAlt(n(withConsensus.length), govList), caption: A.mapCaption };
+const mapLd = drawnImageObject(map, { lang });
+const url = `${SITE}${L('/travel-advisories/')}`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    primaryImageOfPage: { '@id': mapLd['@id'] }, image: mapLd },
+  dataset({
+    path: L('/travel-advisories/'), name: A.datasetName, description: A.datasetDesc(places.length),
+    keywords: ['travel advisories', 'travel advice by country', 'State Department travel advisory', 'FCDO travel advice', 'travel.gc.ca', 'MOFA danger level', 'reisadvies'],
+    sourceIds: issuers.map((i) => i.source).concat('advisory-consensus'),
+    distribution: [['application/json', '/v1/advisories.json'], ['application/json', '/v1/advisories/changes.json']], spatial: { '@type': 'Place', name: 'World' }, modified: asOf,
+    temporal: since && asOf ? `${since}/${asOf}` : undefined,
+    variables: issuers.map((i) => ({ '@type': 'PropertyValue', name: i.name, propertyID: i.field })).concat({ '@type': 'PropertyValue', name: 'Median level across governments', propertyID: 'travel.advisory_consensus' }),
+  }),
+  breadcrumbs([[A.section, L('/travel-advisories/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const cell = (s) => (s ? `${n(s.level_norm)}${s.regional ? '*' : ''}` : A.noData);
+---
+<Base title={title} description={description} jsonld={jsonld} image={card} markdown={lang === 'en' ? '/travel-advisories.md' : undefined}>
+  <nav class="breadcrumb">{A.section}</nav>
+  <h1>{lang === 'en' ? titleCase(A.h1) : A.h1}</h1>
+  <p class="lede">{A.lede(n(places.length), govList)}</p>
+  <p class="small muted">{A.updated(period(lang, asOf))} {A.historyNote(period(lang, since))}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <PageFigure img={map} caption={A.mapCaption} eager={false} max={1000}>
+    {[1, 2, 3, 4].map((lv) => <span class="lvl"><i style={`background:${LEVEL_COLORS[lv]}`}></i>{n(lv)} {A.levels[lv]}</span>)} {A.mapCredit} <a href={map.path}>{A.mapOpen}</a>.
+  </PageFigure>
+
+  <section class="section" aria-labelledby="h-scale">
+    <h2 id="h-scale">{A.scaleH}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{A.thGov}</th><th>{A.thScale}</th></tr></thead>
+        <tbody>{issuers.map((i) => <tr><td>{A.govs[i.id]}</td><td>{A.scales[i.id]}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="small muted">{A.scaleNote}</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-all">
+    <h2 id="h-all">{A.tableH}</h2>
+    <div class="table-wrap">
+      <table class="adv">
+        <thead><tr><th>{A.thPlace}</th><th class="num">{A.thMedian}</th>{issuers.map((i) => <th class="num">{A.govs[i.id]}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((p) => (
+            <tr id={p.entity.id}>
+              <td>{p.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(p.entity.iso2)}</span>} <a href={L(`/country/${p.entity.id}/`)}>{pn(p.entity)}</a></td>
+              <td class="num">{p.consensus ? <span class="lv" style={`--c:${LEVEL_COLORS[p.consensus.median]}`}>{n(p.consensus.median)}</span> : A.noData}</td>
+              {issuers.map((i) => {
+                const s = p.latest.get(i.id);
+                return <td class="num">{s ? <a href={s.url} rel="external nofollow" title={`${s.level_text ?? ''}${s.regional ? ` (${A.regional})` : ''}`}>{cell(s)}</a> : A.noData}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">{A.scaleNote}</p>
+  </section>
+
+  {changes.length > 0 && (
+    <section class="section" aria-labelledby="h-changes">
+      <h2 id="h-changes">{A.changesH}</h2>
+      <ul>{changes.slice(0, 20).map((c) => <li><a href={c.url} rel="external nofollow">{changeLine(c)}</a></li>)}</ul>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="h-api">
+    <h2 id="h-api">{A.apiH}</h2>
+    <p>{A.apiText}</p>
+    <p class="row"><a class="btn btn-sm" href="/v1/advisories.json">/v1/advisories.json</a> <a class="btn btn-sm" href="/v1/advisories/japan.json">/v1/advisories/&#123;id&#125;.json</a> <a class="btn btn-sm" href="/v1/advisories/changes.json">/v1/advisories/changes.json</a> <a class="btn btn-sm" href={L('/rank/travel.advisory_consensus/')}>{A.mapCaption}</a></p>
+    <pre><code>GET {SITE}/v1/advisories/history/japan?issuer=us&amp;since={since}
+GET {SITE}/v1/advisories/changes?since={since}&amp;min_level=3</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="h-sources">
+    <h2 id="h-sources">{A.sourcesH}</h2>
+    <ul class="small">
+      {issuers.map(issuerSource).map((s) => <li>{A.govs[s.id]}: <a href={s.url} rel="external">{s.publisher}, {s.dataset}</a> ({s.license && <a href={s.license.url} rel="external license">{s.license.name}</a>})</li>)}
+    </ul>
+    <p class="small"><strong>{A.disclaimer}</strong></p>
+  </section>
+</Base>
+
+<style>
+  .adv td.num, .adv th.num { text-align: center; }
+  .lv { display: inline-block; min-width: 1.8em; padding: 1px 6px; border-radius: 4px; background: var(--c); color: #fff; font-weight: 700; }
+  .lvl { display: inline-flex; align-items: center; margin-right: 12px; white-space: nowrap; }
+  .lvl i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; }
+</style>

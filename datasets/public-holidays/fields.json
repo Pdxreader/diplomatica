@@ -37,5 +37,44 @@
   "tier": "free",
   "rankable": false,
   "higher_is": "neutral"
+ },
+ {
+  "key": "travel.working_days_count",
+  "aliases": [],
+  "category": "travel",
+  "label": "Working days in the year",
+  "description": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days (weekend days that are worked). National calendar; regional holidays are not included.",
+  "unit": "days",
+  "value_type": "number",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": true,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "travel.makeup_workdays",
+  "aliases": [],
+  "category": "travel",
+  "label": "Make-up working days",
+  "description": "Weekend days that are official working days, to make up for a weekday given off next to a holiday (in China, 调休).",
+  "unit": null,
+  "value_type": "list",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": false,
+  "higher_is": "neutral"
+ },
+ {
+  "key": "travel.calendar_status",
+  "aliases": [],
+  "category": "travel",
+  "label": "Holiday calendar status",
+  "description": "Whether the year's holiday and working-day calendar is confirmed by an official notice or predicted from holiday rules.",
+  "unit": null,
+  "value_type": "text",
+  "factbook_name": null,
+  "tier": "free",
+  "rankable": false,
+  "higher_is": "neutral"
  }
 ]

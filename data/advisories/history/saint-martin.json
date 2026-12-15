@@ -1,0 +1,7 @@
+{
+ "entity_id": "saint-martin",
+ "snapshots": [
+  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2025-12-10","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-12-01","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/saint-martin","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"}
+ ]
+}

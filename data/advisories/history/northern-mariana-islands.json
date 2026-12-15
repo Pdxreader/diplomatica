@@ -1,0 +1,7 @@
+{
+ "entity_id": "northern-mariana-islands",
+ "snapshots": [
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-11-13","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/northern-marianas","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-15","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+ ]
+}

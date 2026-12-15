@@ -6,8 +6,8 @@
 // alt text, a visible caption and credit, and an ImageObject carrying the licence.
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, getEntity, currentValues, nameIn, NameIn } from './data.js';
-import { holidaysFor, holidayCount, holidaySource } from './holidays.js';
+import { SITE, getEntity, currentValues, nameIn, NameIn, getLicenses } from './data.js';
+import { holidaysFor, holidayCount, holidaySource, isExtraDayOff, makeupDays } from './holidays.js';
 import { placeAirports } from './airports.js';
 import { capitalRows, continentGroups, CONTINENTS } from './guides-data.js';
 
@@ -59,7 +59,7 @@ export function holidayImage(id, year) {
     name: `${NameIn(e)} public holidays ${year} calendar`,
     alt: `${year} calendar for ${nameIn(e)} with its ${n} public holidays highlighted and named under each month.`,
     caption: `Calendar of public holidays in ${e.name}, ${year}`,
-    basedOn: holidaySource()?.url,
+    basedOn: holidaySource(h.obs)?.url,
   };
 }
 
@@ -68,12 +68,14 @@ export function holidayImage(id, year) {
 export function holidayCalendarSvg(id, year) {
   const e = getEntity(id);
   const { obs, rows } = holidaysFor(id, year);
-  const src = holidaySource();
+  const src = holidaySource(obs);
+  const lic = getLicenses().get(obs.license_id)?.name ?? 'MIT License';
   const weekend = weekendOf(id);
   const n = holidayCount(rows);
   const byDate = new Map();
   for (const r of rows) byDate.set(r.date, [...(byDate.get(r.date) ?? []), ...r.names]);
-  const observedOnly = (d) => byDate.get(d)?.every((x) => /observed/i.test(x));
+  const observedOnly = (d) => byDate.get(d)?.every(isExtraDayOff);
+  const makeup = new Set(makeupDays(id, year).map((d) => d.date));
   const W = 1200, H = 940, MX = 40, top = 118, colW = 280, rowH = 262, cell = 36;
   let body = '';
   for (let m = 0; m < 12; m++) {
@@ -88,30 +90,32 @@ export function holidayCalendarSvg(id, year) {
       const iso = `${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const dow = DAYS[(first.getUTCDay() + 6 + d - 1) % 7];
       if (byDate.has(iso)) body += `<circle class="${observedOnly(iso) ? 'obs' : 'hol'}" cx="${cx}" cy="${cy - 4.5}" r="10"/>`;
-      const cls = byDate.has(iso) ? (observedOnly(iso) ? 'd do' : 'd dh') : weekend.includes(dow) ? 'd we' : 'd';
+      if (makeup.has(iso)) body += `<rect class="mk" x="${cx - 11}" y="${cy - 16}" width="22" height="22" rx="3"/>`;
+      const cls = byDate.has(iso) ? (observedOnly(iso) ? 'd do' : 'd dh') : makeup.has(iso) ? 'd dm' : weekend.includes(dow) ? 'd we' : 'd';
       body += `<text class="${cls}" x="${cx}" y="${cy}">${d}</text>`;
     }
     // Holiday names for the month, up to three lines.
-    const names = rows.filter((r) => +r.date.slice(5, 7) === m + 1).map((r) => `${+r.date.slice(8, 10)} ${r.names.join(' / ')}`);
+    const names = [...rows.map((r) => [r.date, r.names.join(' / ')]), ...[...makeup].map((d) => [d, 'Working day (make-up)'])]
+      .filter(([d]) => +d.slice(5, 7) === m + 1).sort(([a], [b]) => a.localeCompare(b)).map(([d, t]) => `${+d.slice(8, 10)} ${t}`);
     const shown = names.length > 3 ? [...names.slice(0, 2), `+${names.length - 2} more`] : names;
     shown.forEach((t, i) => { body += `<text class="nm" x="${x0}" y="${y0 + 192 + i * 17}">${esc(t.length > 38 ? `${t.slice(0, 36)}…` : t)}</text>`; });
   }
   const title = `${NameIn(e)} public holidays ${year}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}: calendar</title>
-<desc id="d">${esc(`${n} public holidays in ${e.name} in ${year}: ${rows.map((r) => `${r.label}, ${r.names.join(' / ')}`).join('; ')}. Weekend: ${weekend}. Source: ${src.dataset}, ${obs.release} (MIT License).`)}</desc>
+<desc id="d">${esc(`${n} public holidays in ${e.name} in ${year}: ${rows.map((r) => `${r.label}, ${r.names.join(' / ')}`).join('; ')}. ${makeup.size ? ` Make-up working days: ${[...makeup].join(', ')}.` : ''} Weekend: ${weekend}. Source: ${src.dataset}, ${obs.release} (${lic}).`)}</desc>
 <style>
 .bg{fill:#f8f6f1}.bar{fill:#0e5a63}.h1{font:700 40px Georgia,"DejaVu Serif",serif;fill:#1a1d21}.sub{font:400 19px ${FONT};fill:#4a4f57}
 .mon{font:700 18px ${FONT};fill:#0e5a63}.dow{font:600 12px ${FONT};fill:#6f747c;text-anchor:middle}
 .d{font:500 14px ${FONT};fill:#1a1d21;text-anchor:middle}.we{fill:#9a9ea5}.dh{fill:#fff;font-weight:700}.do{fill:#0e5a63;font-weight:700}
-.hol{fill:#0e5a63}.obs{fill:none;stroke:#0e5a63;stroke-width:1.6}.nm{font:400 12.5px ${FONT};fill:#33373d}
+.hol{fill:#0e5a63}.obs{fill:none;stroke:#0e5a63;stroke-width:1.6}.mk{fill:none;stroke:#b4530b;stroke-width:1.8;stroke-dasharray:3 2}.dm{fill:#b4530b;font-weight:700}.nm{font:400 12.5px ${FONT};fill:#33373d}
 .ft{font:400 14px ${FONT};fill:#6f747c}.brand{font:700 15px ${FONT};fill:#0e5a63}
 </style>
 <rect class="bg" width="${W}" height="${H}"/><rect class="bar" width="${W}" height="8"/>
 <text class="h1" x="${MX}" y="62">${esc(title)}</text>
-<text class="sub" x="${MX}" y="92">${n} public holidays. Holidays are filled; weekend days (${esc(weekend)}) are grey.</text>
+<text class="sub" x="${MX}" y="92">${n} public holidays. Holidays are filled; weekend days (${esc(weekend)}) are grey.${makeup.size ? ' Make-up working days have an orange box.' : ''}</text>
 ${body}
-<text class="ft" x="${MX}" y="${H - 22}">Dates: ${esc(obs.release ?? src.short_name)} (MIT License), checked ${esc(obs.retrieved_at ?? '')}. Image CC BY 4.0. diplomatica.io/holidays/${esc(id)}/${year}/</text>
+<text class="ft" x="${MX}" y="${H - 22}">Dates: ${esc(src.short_name ?? src.publisher)} (${esc(lic)}), checked ${esc(obs.retrieved_at ?? '')}. Image CC BY 4.0. diplomatica.io/holidays/${esc(id)}/${year}/</text>
 <text class="brand" x="${W - MX}" y="${H - 22}" text-anchor="end">Diplomatica Factbook</text>
 </svg>
 `;
