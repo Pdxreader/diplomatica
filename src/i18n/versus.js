@@ -55,6 +55,7 @@ const en = {
   datasetName: (A, B) => `${A} vs ${B}: country figures compared`,
   datasetDesc: (A, B, n) => `${n} figures for ${A} and ${B} (population, economy, health, energy and more), each with its year, source and license.`,
   imageAlt: 'Compare countries side by side: two countries on a world map',
+  pairCardAlt: (A, B) => `${A} vs ${B}: maps and flags of both countries, Diplomatica Factbook`,
 };
 
 const es = {
@@ -103,6 +104,7 @@ const es = {
   datasetName: (A, B) => `${A} vs. ${B}: datos de los dos países comparados`,
   datasetDesc: (A, B, n) => `${n} cifras de ${A} y ${B} (población, economía, salud, energía y más), cada una con su año, su fuente y su licencia.`,
   imageAlt: 'Comparar países frente a frente: dos países en un mapa del mundo',
+  pairCardAlt: (A, B) => `${A} vs. ${B}: mapas y banderas de ambos países, Diplomatica Factbook`,
 };
 
 const zh = {
@@ -151,6 +153,7 @@ const zh = {
   datasetName: (A, B) => `${A}与${B}：国家数据对比`,
   datasetDesc: (A, B, n) => `${A}与${B}的${n}项数据（人口、经济、健康、能源等），每项均注明年份、来源和许可。`,
   imageAlt: '国家对比：世界地图上的两个国家',
+  pairCardAlt: (A, B) => `${A}与${B}对比：两国的地图和国旗，Diplomatica Factbook`,
 };
 
 const ja = {
@@ -199,6 +202,7 @@ const ja = {
   datasetName: (A, B) => `${A}と${B}：国のデータの比較`,
   datasetDesc: (A, B, n) => `${A}と${B}の${n}項目のデータ（人口、経済、健康、エネルギーなど）。各データに年、出典、ライセンスを付けています。`,
   imageAlt: '国の比較：世界地図上の2つの国',
+  pairCardAlt: (A, B) => `${A}と${B}の比較：両国の地図と国旗、Diplomatica Factbook`,
 };
 
 const ko = {
@@ -247,6 +251,7 @@ const ko = {
   datasetName: (A, B) => `${A} 대 ${B}: 국가 수치 비교`,
   datasetDesc: (A, B, n) => `${A}와(과) ${B}의 수치 ${n}개(인구, 경제, 보건, 에너지 등). 각 수치에 연도, 출처, 라이선스를 표시합니다.`,
   imageAlt: '국가 비교: 세계 지도 위의 두 나라',
+  pairCardAlt: (A, B) => `${A} 대 ${B}: 두 나라의 지도와 국기, Diplomatica Factbook`,
 };
 
 const ar = {
@@ -295,6 +300,7 @@ const ar = {
   datasetName: (A, B) => `${A} مقابل ${B}: مقارنة بيانات البلدين`,
   datasetDesc: (A, B, n) => `${n} رقمًا عن ${A} و${B} (السكان والاقتصاد والصحة والطاقة وغيرها)، لكل منها سنته ومصدره وترخيصه.`,
   imageAlt: 'مقارنة الدول: بلدان على خريطة العالم',
+  pairCardAlt: (A, B) => `${A} مقابل ${B}: خريطتا البلدين وعلماهما، Diplomatica Factbook`,
 };
 
 const fr = {
@@ -343,6 +349,7 @@ const fr = {
   datasetName: (A, B) => `${A} vs ${B} : données des deux pays comparées`,
   datasetDesc: (A, B, n) => `${n} chiffres pour ${A} et ${B} (population, économie, santé, énergie et plus), chacun avec son année, sa source et sa licence.`,
   imageAlt: 'Comparer des pays côte à côte : deux pays sur une carte du monde',
+  pairCardAlt: (A, B) => `${A} et ${B} : cartes et drapeaux des deux pays, Diplomatica Factbook`,
 };
 
 const pt = {
@@ -391,6 +398,7 @@ const pt = {
   datasetName: (A, B) => `${A} vs. ${B}: dados dos dois países comparados`,
   datasetDesc: (A, B, n) => `${n} números de ${A} e ${B} (população, economia, saúde, energia e mais), cada um com seu ano, sua fonte e sua licença.`,
   imageAlt: 'Comparar países lado a lado: dois países em um mapa-múndi',
+  pairCardAlt: (A, B) => `${A} x ${B}: mapas e bandeiras dos dois países, Diplomatica Factbook`,
 };
 
 const de = {
@@ -439,6 +447,7 @@ const de = {
   datasetName: (A, B) => `${A} vs. ${B}: Länderdaten im Vergleich`,
   datasetDesc: (A, B, n) => `${n} Werte für ${A} und ${B} (Bevölkerung, Wirtschaft, Gesundheit, Energie und mehr), jeweils mit Jahr, Quelle und Lizenz.`,
   imageAlt: 'Länder vergleichen: zwei Länder auf einer Weltkarte',
+  pairCardAlt: (A, B) => `${A} und ${B}: Karten und Flaggen beider Länder, Diplomatica Factbook`,
 };
 
 const ALL = { en, es, zh, ja, ko, ar, fr, pt, de };

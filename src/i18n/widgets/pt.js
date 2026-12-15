@@ -26,6 +26,15 @@ export const PT = {
     'Copie o código. É um iframe mais uma linha de crédito com um link.',
     'Cole na sua página como HTML. No WordPress, use um bloco HTML personalizado; no Squarespace, um bloco de código; no Wix, Incorporar código; no Google Sites, Incorporar.',
   ],
+  newsH: 'Substack, Medium e outros boletins',
+  newsP: 'Algumas plataformas de boletins, como o Substack e o Medium, não aceitam código de incorporação. Há duas maneiras de mostrar os mesmos dados nelas:',
+  news: [
+    'Cole o link de uma página de país, ranking ou comparação sozinho em uma linha. O Substack e a maioria das ferramentas de boletins o transformam em um cartão de prévia com o mapa ou o gráfico e o título da página.',
+    'Ou baixe a versão em imagem do seu widget (o link abaixo do código), adicione-a como imagem e use a linha de crédito, com o link, como legenda.',
+    'O Ghost, o WordPress e a maioria dos criadores de sites aceitam o código como está. No Ghost, use um cartão HTML.',
+  ],
+  imgLink: 'Versão em imagem para boletins (JPEG)',
+  imgNote: 'A imagem mostra texto em inglês e não se atualiza. O widget ao vivo, sim.',
   termsH: 'Termos de uso',
   terms: 'Os widgets são gratuitos para qualquer site, inclusive comerciais. Mantenha a linha de crédito abaixo do widget: ela nomeia a fonte e aponta para a página de onde vêm os números. A maioria dos números é de domínio público ou CC BY 4.0; cada um mostra a sua licença, e a nossa <a href="/sources/" hreflang="en">página de fontes</a> lista todas.',
   quickH: 'Respostas rápidas',
@@ -35,6 +44,7 @@ export const PT = {
     ['Os widgets rastreiam os meus leitores?', 'Não. Os widgets não usam cookies nem executam código de análise ou publicidade. Carregam uma página e um pequeno arquivo de dados de diplomatica.io, e nada mais.'],
     ['Posso mudar o tamanho ou as cores?', 'Mude a largura e a altura no código para ajustar ao seu layout. Escolha claro, escuro ou conforme a configuração do sistema do leitor. A ficha funciona a partir de cerca de 300 pixels de largura.'],
     ['Quais idiomas estão disponíveis?', 'Inglês, espanhol, chinês, japonês, coreano, árabe, francês, português e alemão. Nomes de países, números e datas seguem o idioma escolhido.'],
+    ['Posso usar um widget em um boletim do Substack?', 'O Substack não aceita código iframe. Cole o link da página sozinho em uma linha para obter um cartão de prévia, ou envie a versão em imagem e mantenha a linha de crédito com o link como legenda.'],
   ],
   card: {
     more: (n) => `Mais sobre ${n} em diplomatica.io`,
