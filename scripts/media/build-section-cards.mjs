@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, Compare, Holidays, Sanctions, Widgets and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, Compare, Holidays, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -33,6 +33,8 @@ const card = ({ kicker, title, sub, foot, side }) => `<!doctype html><html><head
 <div class="wrap"><div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div><p class="brand">Diplomatica Factbook<br><span>${esc(foot)}</span></p></div></body></html>`;
 
 const jobs = [
+  ['world-monitor', card({ kicker: 'Open data', title: 'World Monitor', sub: 'What changed in the world’s country data: new leaders, travel advisories and new official figures.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
+  ['security-monitor', card({ kicker: 'Security and conflict', title: 'Security Monitor', sub: 'What changed in sanctions, military and conflict data, newest first.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#9fcfd2') })],
   ['airports', card({ kicker: 'Airports', title: 'Airports by Country', sub: 'Every country’s airports with IATA and ICAO codes, and which have scheduled flights.', foot: 'Open data from OurAirports, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['sanctions', card({ kicker: 'Security and conflict', title: 'Sanctions by Country', sub: 'Which countries face US, UK and UN sanctions programs, with links to the official lists.', foot: 'From official government and UN sources', side: worldSvg(() => '#9fcfd2') })],
   ['how-to-cite', card({ kicker: 'Guide', title: 'How to Cite Country Data', sub: 'What to include, which year to give, and examples in APA, MLA, Chicago and AP style.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#9fcfd2') })],
@@ -46,6 +48,14 @@ const jobs = [
   ['widgets', card({ kicker: 'Free widgets', title: 'Country Data Widgets for Your Site', sub: 'Country fact cards and ranking charts to paste into any page, in nine languages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['compare', card({ kicker: 'Compare', title: 'Country vs Country', sub: 'Two countries side by side: population, economy, health and more, every figure with its year and source.', foot: 'Popular comparisons in nine languages', side: worldSvg((id) => (id === 'brazil' ? '#0e5a63' : id === 'india' ? '#c9a227' : '#cfe3e4')) })],
+  ['largest-economies-in-the-world', card({ kicker: 'Ranking guide', title: 'Largest Economies in the World', sub: 'The 20 largest economies by GDP, with PPP and per person figures.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
+  ['richest-countries-in-the-world', card({ kicker: 'Ranking guide', title: 'Richest Countries in the World', sub: 'GDP per person at purchasing power parity and at market exchange rates.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['most-populous-countries', card({ kicker: 'Ranking guide', title: 'Most Populous Countries', sub: 'The 20 countries with the most people, with density and sources.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
+  ['largest-countries-by-area', card({ kicker: 'Ranking guide', title: 'Largest Countries by Area', sub: 'The 20 largest countries in square kilometres and square miles.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#9fcfd2') })],
+  ['smallest-countries-in-the-world', card({ kicker: 'Ranking guide', title: 'Smallest Countries in the World', sub: 'The 20 smallest countries, and the smallest on each continent.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#5aa9ae') })],
+  ['landlocked-countries', card({ kicker: 'Reference', title: 'Landlocked Countries', sub: 'Every country with no coastline, by continent, and the two doubly landlocked.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#9fcfd2') })],
+  ['countries-with-the-most-time-zones', card({ kicker: 'Reference', title: 'Countries with the Most Time Zones', sub: 'Every country that spans more than one time zone, with its UTC offsets.', foot: 'From the IANA tz database', side: worldSvg(() => '#5aa9ae') })],
+  ['life-expectancy-by-country', card({ kicker: 'Ranking guide', title: 'Life Expectancy by Country', sub: 'The countries with the highest and the lowest life expectancy at birth.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['about', card({ kicker: 'About', title: 'About the Diplomatica Factbook', sub: 'Who runs it, where the data comes from, and how every figure stays cited.', foot: 'Independent, free, open data for people and AI', side: worldSvg(() => '#9fcfd2') })],
   ['holidays', card({ kicker: 'Public holidays', title: 'Public Holidays by Country', sub: 'Every national holiday with its weekday, long weekends and a calendar for each year.', foot: 'Dates from python-holidays, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],

@@ -42,10 +42,14 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Guides: how to cite country data, and the country facts API for AI assistants.
   /^\/how-to-cite-country-data\/$/, /^\/country-facts-api-for-ai\/$/,
   /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
+  // List guides (src/lib/list-guide-paths.js).
+  /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
   // Country vs country: hub and the curated pairs (src/lib/versus.js).
   /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
+  // World Monitor (what changed in the data; the Security Monitor stays English).
+  /^\/world-monitor\/$/,
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/];
 export const isTranslatable = (path, rankKeys) => {

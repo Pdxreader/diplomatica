@@ -4,6 +4,7 @@
 // pages always match the country pages and the API.
 import { getEntities, getEntity, currentValue, observationsOf, getSources, getLicenses, rankOf, ranking, SITE } from './data.js';
 import { placeName, capitalName } from '../i18n/names.js';
+import { LIST_PATHS, LIST_ORDER } from './list-guide-paths.js';
 
 export const GUIDE_PATHS = {
   cite: '/how-to-cite-country-data/',
@@ -15,9 +16,11 @@ export const GUIDE_PATHS = {
   gdp: '/gdp-explained/',
   population: '/why-population-figures-differ/',
   hub: '/guides/',
+  // Answer pages for common searches (src/lib/list-guides.js).
+  ...LIST_PATHS,
 };
 // Order on the hub page.
-export const GUIDE_ORDER = ['cite', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai'];
+export const GUIDE_ORDER = ['cite', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
 
 const nm = (e, lang) => (lang === 'en' ? e.name : placeName(e, lang));
 const collate = (lang) => new Intl.Collator(lang === 'zh' ? 'zh-CN' : lang).compare;

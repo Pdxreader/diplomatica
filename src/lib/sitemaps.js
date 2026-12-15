@@ -9,8 +9,9 @@ import { getPairs } from './versus.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
+import { LIST_ORDER } from './list-guide-paths.js';
 // Guides beyond the first two (how to cite, API for AI), and the guides hub.
-const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population'].map((k) => GUIDE_PATHS[k]);
+const GUIDE_EXTRA = ['hub', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', ...LIST_ORDER].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
 import { fieldPage, securityIndexable, airportsIndexable, versusIndexable } from './index-policy.js';
 import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH, fieldImagePath, lessonImage, REGIONS_IMAGE_PATH, CODES_IMAGE_PATH } from './page-images.js';
@@ -54,6 +55,8 @@ export const SITEMAPS = {
   // Each country's Security and conflict page (military, conflict, risk).
   security: () => getEntities().filter((e) => [...currentValues(e.id).keys()].some(isSecurityKey) && securityIndexable(e.id)).map((e) => [securityPath(e), e.kind === 'sovereign' ? 0.7 : 0.5, mapOf(e.id)]),
   rankings: () => publicFields().filter((f) => f.rankable).map((f) => [`/rank/${f.key}/`, 0.8]),
+  // World Monitor in every language, and the English Security Monitor (security section).
+  monitor: () => [['/world-monitor/', 0.7], ...translatedLangs().map((l) => [`/${l}/world-monitor/`, 0.6]), ['/security/monitor/', 0.6]],
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7, [holidayImagePath(id, y)]])),
   groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
   lessons: () => [

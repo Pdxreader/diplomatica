@@ -5,7 +5,9 @@ import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { widgetStrings } from '../../i18n/widgets.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
+import { LIST_ORDER } from '../../lib/list-guide-paths.js';
 import { freshnessStrings } from '../../i18n/freshness.js';
+import { monitorStrings } from '../../i18n/monitor.js';
 import { strings, translatedLangs } from '../../i18n/strings/index.js';
 import { placeName } from '../../i18n/names.js';
 import { translatedRankKeys } from '../../i18n/country.js';
@@ -39,12 +41,14 @@ ${G.cite(SITE, lang)}
 - MCP: ${SITE}/mcp (${G.mcp})
 - API: ${SITE}/v1/index.json (${G.api})
 - ${freshnessStrings(lang).linkText}: ${SITE}/${lang}/freshness/ (API: ${SITE}/v1/freshness.json, ${SITE}/v1/changes.json)
+- ${monitorStrings(lang).linkText}: ${SITE}/${lang}/world-monitor/ (RSS: ${SITE}/${lang}/world-monitor/feed.xml, JSON Feed: ${SITE}/${lang}/world-monitor/feed.json, API: ${SITE}/v1/monitor.json)
 - ${G.english}: ${SITE}/llms.txt
 
 ## ${GS.llmsH}
 - ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
 - ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
+${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
 
 ## ${F.h}

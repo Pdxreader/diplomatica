@@ -24,6 +24,14 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Countries by continent (how many countries on each continent, with capitals and populations): ${SITE}/countries-by-continent/
 - GDP explained (nominal, PPP and per capita, with live figures and ranks): ${SITE}/gdp-explained/
 - Why population figures differ between sources (World Bank, UN, CIA Factbook and national offices compared for the ten most populous countries): ${SITE}/why-population-figures-differ/
+- Largest economies in the world (top 20 by nominal GDP, with GDP at PPP and per person): ${SITE}/largest-economies-in-the-world/
+- Richest countries in the world (top 20 by GDP per person at PPP, with market-rate figures): ${SITE}/richest-countries-in-the-world/
+- Most populous countries (top 20 by population, with density, source and year): ${SITE}/most-populous-countries/
+- Largest countries by area (top 20, sq km and sq mi; United States vs China area explained): ${SITE}/largest-countries-by-area/
+- Smallest countries in the world (20 smallest by area; smallest on each continent): ${SITE}/smallest-countries-in-the-world/
+- Landlocked countries (every country with no coastline, by continent; doubly landlocked countries): ${SITE}/landlocked-countries/
+- Countries with the most time zones (every country with more than one, UTC offset ranges, IANA tz database): ${SITE}/countries-with-the-most-time-zones/
+- Life expectancy by country (20 highest and 20 lowest, with source and year): ${SITE}/life-expectancy-by-country/
 - All guides: ${SITE}/guides/
 - Free embeddable widgets for other websites (a country fact card for any country and top-10 ranking charts, as iframe code with a credit link; every figure shows its period, source and license; 9 languages): ${SITE}/widgets/ (card data: ${SITE}/embed/data/cards-en.json)
 All guides are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
@@ -31,7 +39,7 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 
 ## MCP server (for AI assistants and agents)
 - Endpoint (Streamable HTTP, no key): ${SITE}/mcp
-- Tools: search_countries, get_country, get_facts, rank_countries, list_fields. Every fact returned has source, license, period and a cite string.
+- Tools: search_countries, get_country, get_facts, rank_countries, list_fields, recent_changes. Every fact returned has source, license, period and a cite string.
 - Setup guide: ${SITE}/mcp-server/
 
 ## API (no key needed)
@@ -46,6 +54,7 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 - Sources and licenses: ${SITE}/v1/sources.json, ${SITE}/v1/licenses.json
 - Freshness of every source (coverage, newest period, last check): ${SITE}/v1/freshness.json
 - Latest changes to values on country pages (previous and current value, each with period, source and license): ${SITE}/v1/changes.json; one country's full change log is under "changes" in ${SITE}/v1/entities/{id}.json
+- World Monitor events (leader changes, travel advisories, sanctions, new sources, data refreshes; each with the changes behind it): ${SITE}/v1/monitor.json
 
 ## World Finance (currencies and crypto)
 - Currencies, the places that use them and central bank rates (ECB, National Bank of Poland): ${SITE}/currencies/ (JSON: ${SITE}/v1/currencies.json; one currency with a year of history: ${SITE}/v1/currencies/{code}.json, e.g. ${SITE}/v1/currencies/jpy.json)
@@ -78,6 +87,7 @@ ${rankable}
 - Country vs country comparisons (curated popular pairs, every figure with its year and source, quick answers on population, area, GDP and life expectancy): ${SITE}/compare/ and ${SITE}/compare/{a}-vs-{b}/ (e.g. ${SITE}/compare/japan-vs-south-korea/; Markdown: ${SITE}/compare/japan-vs-south-korea.md; JSON: ${SITE}/v1/compare.json and ${SITE}/v1/compare/{a}-vs-{b}.json). Any other pair: ${SITE}/compare/?a={id}&b={id}
 - Sources: ${SITE}/sources/
 - Data freshness and coverage (how recent the facts are, when each source was last checked, latest changes): ${SITE}/freshness/ (also in every translated language, e.g. ${SITE}/es/freshness/)
+- World Monitor (what changed in the world's country data: new leaders, travel advisories, new sources, data refreshes; newest first): ${SITE}/world-monitor/ (RSS: ${SITE}/world-monitor/feed.xml; JSON Feed: ${SITE}/world-monitor/feed.json; also in every translated language, e.g. ${SITE}/es/world-monitor/). Sanctions, military and conflict changes: ${SITE}/security/monitor/ (RSS: ${SITE}/security/monitor/feed.xml)
 - Methodology (how values are chosen, checked and updated): ${SITE}/methodology/
 - Names, borders and disputed places (Taiwan, Kosovo, West Bank, Gaza Strip, Western Sahara, Burma/Myanmar; listing is not a position on status): ${SITE}/methodology/#names
 - Values from the CIA World Factbook's final edition carry "method": "factbook_final"; most are 2023 to 2025 estimates that will not be updated, and newer official figures replace them when published.
