@@ -1,4 +1,5 @@
 ---
+import CardFigure from '../CardFigure.astro';
 // Country facts API for AI assistants, in any language (lang prop). Rendered by
 // /country-facts-api-for-ai/ and /{lang}/country-facts-api-for-ai/. An overview that
 // helps an assistant builder choose between the MCP server, the JSON API, the Markdown
@@ -58,6 +59,7 @@ const code = [
     <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {A.crumb}</nav>
     <h1>{lang === 'en' ? titleCase(A.h1) : A.h1}</h1>
     <p class="lede">{A.lede(c)}</p>
+    <CardFigure image={image} lang={lang} />
 
     <section class="answers" aria-labelledby="h-quick">
       <h2 id="h-quick">{A.quickH}</h2>

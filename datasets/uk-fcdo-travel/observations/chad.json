@@ -2,19 +2,19 @@
  {
   "entity_id": "chad",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-11-04",
-  "as_of": "2026-11-04",
+  "period": "2026-12-14",
+  "as_of": "2026-12-14",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
-  "retrieved_at": "2026-12-08",
+  "retrieved_at": "2026-12-15",
   "value": {
-   "text": "The FCDO advises against all travel to parts of the country."
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (4 November 2026): This travel advice has been reviewed for accuracy with changes made throughout, including updated information about applying for a visa, terrorism in Chad, terrorist kidnapping, political situation, robbery, protecting yourself and your belongings, Ramadan, driving standards and security, travelling outside N'Djamena, regional risks, health risks you may face in Chad, including Dengue and emergency numbers if your require police, ambulance or fire services ('Entry requirements', 'Safety and security', 'Regional risks', 'Health' and 'Getting help' pages).",
-  "release": "FCDO travel advice: Chad travel advice, updated 4 November 2026",
+  "note": "Latest FCDO update (14 December 2026): FCDO now advises against all travel to within 80km of Chad’s northern border with Libya. FCDO now advises against all but essential travel to Borkou, Ennedi Ouest and Ennedi Est Provinces (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Chad travel advice, updated 14 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/chad"
  }
 ]
