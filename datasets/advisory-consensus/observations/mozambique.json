@@ -2,19 +2,19 @@
  {
   "entity_id": "mozambique",
   "field_key": "travel.advisory_consensus",
-  "period": "2026-08-20",
-  "as_of": "2026-08-20",
+  "period": "2026-12-01",
+  "as_of": "2026-12-01",
   "source_id": "advisory-consensus",
   "license_id": "cc-by-4.0",
   "method": "derived",
   "retrieved_at": "2026-12-15",
   "value": {
-   "text": "Level 3 (avoid non-essential travel) across 2 governments; highest level 3 (avoid non-essential travel) from United Kingdom"
+   "text": "Level 3 (avoid non-essential travel) across 4 governments; highest level 4 (do not travel) from Netherlands"
   },
   "value_num": 3,
   "unit": "level (1-4)",
-  "note": "Median of 2 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, United States.",
-  "release": "Diplomatica comparison of United Kingdom, United States travel advisories",
+  "note": "Median of 4 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, United States, Canada, Netherlands.",
+  "release": "Diplomatica comparison of United Kingdom, United States, Canada, Netherlands travel advisories",
   "url": "https://diplomatica.io/travel-advisories/"
  }
 ]

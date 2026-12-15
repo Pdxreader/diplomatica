@@ -2,6 +2,8 @@
  "entity_id": "brazil",
  "snapshots": [
   {"issuer":"uk","level_native":2,"level_text":"The FCDO advises against all but essential travel to parts of the country.","level_norm":2,"regional":true,"issued_at":"2026-11-17","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/brazil","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
-  {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to crime and kidnapping)","level_norm":2,"regional":false,"issued_at":"2026-08-30","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bra.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+  {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to crime and kidnapping)","level_norm":2,"regional":false,"issued_at":"2026-08-30","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bra.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"},
+  {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution (with regional advisories)","level_norm":2,"regional":true,"issued_at":"2026-11-30","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/brazil","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
+  {"issuer":"nl","level_native":2,"level_text":"Yellow: safety risks, pay attention","level_norm":2,"regional":false,"issued_at":"2026-12-02","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/brazilie","source_id":"nl-reisadvies","license_id":"cc0-1.0"}
  ]
 }

@@ -1,0 +1,6 @@
+{
+ "entity_id": "guam",
+ "snapshots": [
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-11-13","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/guam","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"}
+ ]
+}

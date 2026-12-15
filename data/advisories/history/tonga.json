@@ -2,6 +2,8 @@
  "entity_id": "tonga",
  "snapshots": [
   {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-12-02","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/tonga","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
-  {"issuer":"us","level_native":1,"level_text":"Level 1: Exercise normal precautions","level_norm":1,"regional":false,"issued_at":"2024-12-01","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tonga-travel-advisory.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+  {"issuer":"us","level_native":1,"level_text":"Level 1: Exercise normal precautions","level_norm":1,"regional":false,"issued_at":"2024-12-01","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tonga-travel-advisory.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"},
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-11-23","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/tonga","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
+  {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-12-02","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/tonga","source_id":"nl-reisadvies","license_id":"cc0-1.0"}
  ]
 }
