@@ -1,4 +1,7 @@
 ---
+import PageFigure from '../../../../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../../../../lib/page-images.js';
+import { imageStrings } from '../../../../i18n/images.js';
 import { titleCase } from '../../../../lib/title-case.js';
 // A World Quiz practice test (test-N) or a deck of question cards (cards-*).
 // Tests print the questions, then the answer key on its own page. Card decks print
@@ -32,7 +35,13 @@ const title = `${lv.label} geography quiz: ${name.toLowerCase()} (free, with ans
 const description = test
   ? `Free printable ${lv.label.toLowerCase()} geography quiz (${test.stage.toLowerCase()} level): ${test.questions.length} multiple-choice questions with an answer key that cites every source.`
   : `${deck.cards.length} free printable ${deck.name.toLowerCase()} question cards for ${lv.label.toLowerCase()} geography quiz practice, with answers and sources on the back.`;
+// Card decks get a world map on screen (capitals deck: capital cities; others: regions).
+const I = imageStrings('en');
+const deckImg = !deck ? null : /capital/.test(deck.slug)
+  ? { ...capitalsImage(), alt: I.capitalsAlt(capitalsImage().count), caption: I.capitalsCaption, name: I.capitalsCaption, credit: I.capitalsCredit }
+  : { ...regionsImage(), alt: I.regionsAlt, caption: I.regionsCaption, name: I.regionsCaption, credit: I.regionsCredit };
 const jsonld = [
+  ...(deckImg ? [{ ...drawnImageObject(deckImg), representativeOfPage: true }] : []),
   test
     ? { '@type': 'Quiz', '@id': `${url}#quiz`, url, name: `${QUIZ_NAME}: ${lv.label} ${name}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, numberOfQuestions: test.questions.length, about: [...new Set(test.questions.map((q) => getTopic(q.topic).name))] }
     : { '@type': 'LearningResource', '@id': `${url}#cards`, url, name: `${QUIZ_NAME}: ${lv.label} ${name}`, description, inLanguage: 'en', isAccessibleForFree: true, license: LESSON_LICENSE.url, dateModified: QUIZ_DATE, publisher: { '@id': ORG['@id'] }, educationalLevel: lv.grades, learningResourceType: 'flashcards' },
@@ -57,6 +66,7 @@ const topicTag = (q) => getTopic(q.topic).name;
       {test && <a class="btn" href="#answer-key">Answer key</a>}
       <a class="btn" href={`/teach/quiz/${lv.id}/`}>All {lv.label.toLowerCase()} materials</a>
     </div>
+    {deckImg && <PageFigure class="no-print" img={deckImg} caption={deckImg.caption} max={720}>{deckImg.credit}</PageFigure>}
 
     {test && (
       <>

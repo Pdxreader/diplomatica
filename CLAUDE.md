@@ -6,5 +6,6 @@
 - New data goes in `datasets/<source-id>/` (see `datasets/README.md`); run `npm test` after.
 - Ask the owner before anything that costs money or goes live (hosting, DNS, paid APIs).
 - Every new page meets the SEO and agent standard in `docs/new-page-checklist.md` before it goes live; `npm run check:seo` enforces most of it.
+- Every page and content change that goes live is optimized for search and agentic search, images included: a relevant data-driven or openly licensed image with a descriptive file name, translated alt text, set size, lazy loading, ImageObject credits and an image sitemap entry (checklist section "Images").
 - A change to a page that has translations goes into every language version (`/es/ /zh/ /ja/ /ko/ /ar/ /fr/ /pt/ /de/`) in the same PR.
 - English page titles and `<h1>`s use Title Case (`src/lib/title-case.js`); section headings and questions use sentence case.

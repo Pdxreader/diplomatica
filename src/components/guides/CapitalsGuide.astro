@@ -9,6 +9,9 @@ import { placeName } from '../../i18n/names.js';
 import { num, list, period as fmtPeriod } from '../../i18n/format.js';
 import { getEntity, flagEmoji } from '../../lib/data.js';
 import { GUIDE_PATHS, capitalRows } from '../../lib/guides-data.js';
+import { capitalsImage, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
+import PageFigure from '../PageFigure.astro';
 
 const { lang = 'en' } = Astro.props;
 const G = guideStrings(lang), K = G.capitals, C = G.cite;
@@ -19,9 +22,12 @@ const multi = sov.filter((r) => r.multi);
 const nm = (id) => { const e = getEntity(id); return lang === 'en' ? e.name : placeName(e, lang); };
 const x = { all: num(lang, rows.length, 0), sov: num(lang, sov.length, 0), terr: num(lang, rows.length - sov.length, 0), multi: num(lang, multi.length, 0), multiList: list(lang, multi.map((r) => r.name)), za: nm('south-africa'), nauru: nm('nauru') };
 const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const I = imageStrings(lang);
+const capMap = (() => { const img = capitalsImage(); return { ...img, alt: I.capitalsAlt(num(lang, img.count, 0)), caption: I.capitalsCaption, name: I.capitalsCaption }; })();
 const tzDate = rows.find((r) => r.tzObs)?.tzObs?.retrieved_at;
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.capitals} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="capital-cities" imageAlt={K.imageAlt}>
+<GuideShell lang={lang} path={GUIDE_PATHS.capitals} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="capital-cities" imageAlt={K.imageAlt} images={[drawnImageObject(capMap, { lang })]}>
+  <PageFigure img={capMap} caption={capMap.caption}>{I.capitalsCredit}{' '}<a href={capMap.path}>{I.open}</a>.</PageFigure>
   <div class="prose">
     <h2 id="more-than-one">{K.multiH}</h2>
     <p>{K.multiNote}</p>

@@ -1,6 +1,8 @@
 ---
 // Country codes: ISO 3166-1 alpha-2, alpha-3, numeric, UN M49 and CIA GEC, in any language.
 import GuideShell from './GuideShell.astro';
+import { codesImage, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { langPath } from '../../i18n/locales.js';
 import { placeName } from '../../i18n/names.js';
@@ -18,8 +20,10 @@ const one = (id) => { const e = getEntity(id); return { ...e, name: lang === 'en
 const x = { places: num(lang, st.places, 0), iso: num(lang, st.iso, 0), gecDiffers: num(lang, st.gecDiffers, 0), noIso: num(lang, st.noIso.length, 0), uk: one('united-kingdom'), de: one('germany') };
 const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
 const ld = [{ ...dataset({ path: L(GUIDE_PATHS.codes), name: K.h1, description: K.desc(x), keywords: ['ISO 3166-1', 'alpha-2', 'alpha-3', 'country codes', 'UN M49', 'GEC'], sourceIds: ['cia-factbook-final'], distribution: [['text/csv', '/country-codes.csv'], ['application/json', '/v1/country-codes.json']], spatial: { '@type': 'Place', name: 'World' } }) }];
+const I = imageStrings(lang);
+const codesFig = (() => { const img = codesImage(); const alt = I.codesAlt; return { img, alt, caption: I.codesCaption, credit: I.codesCredit, ld: drawnImageObject({ ...img, alt, caption: I.codesCaption, name: I.codesCaption }, { lang }) }; })();
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.codes} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="country-codes" imageAlt={K.imageAlt} extraLd={ld}>
+<GuideShell lang={lang} path={GUIDE_PATHS.codes} title={K.title} desc={K.desc(x)} h1={K.h1} lede={K.lede(x)} qa={qa} card="country-codes" imageAlt={K.imageAlt} extraLd={ld} figure={codesFig}>
   <div class="prose">
     <h2 id="which">{K.whichH}</h2>
     <ul>{K.which.map((w) => <li set:html={w} />)}</ul>

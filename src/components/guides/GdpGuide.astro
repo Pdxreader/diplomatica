@@ -2,6 +2,7 @@
 // GDP explained: nominal, PPP and per capita, with live cited figures for a few
 // economies and their ranks among sovereign countries.
 import GuideShell from './GuideShell.astro';
+import { imageStrings } from '../../i18n/images.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { strings } from '../../i18n/strings/index.js';
 import { langPath } from '../../i18n/locales.js';
@@ -28,8 +29,10 @@ const sources = [...new Set(rows.flatMap((r) => r.cells.filter((c) => c.obs).map
 const cols = ['nominal', 'ppp', 'pcNominal', 'pcPpp'];
 const fieldName = (k) => (lang === 'en' ? getField(k).label : strings(lang).fields[k] ?? getField(k).label);
 const rankable = GDP_KEYS.filter((k) => getField(k)?.rankable);
+const I = imageStrings(lang);
+const chartFig = { img: { path: '/media/charts/economy.gdp_nominal.jpg', width: 1200, height: 630 }, alt: I.gdpAlt, credit: I.chartCredit, };
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.gdp} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="gdp-explained" imageAlt={K.imageAlt}>
+<GuideShell lang={lang} path={GUIDE_PATHS.gdp} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="gdp-explained" imageAlt={K.imageAlt} figure={chartFig}>
   <div class="prose">
     <h2 id="measures">{K.measuresH}</h2>
     <dl>{K.measures.map(([t, d]) => <><dt><strong>{t}</strong></dt><dd>{d}</dd></>)}</dl>

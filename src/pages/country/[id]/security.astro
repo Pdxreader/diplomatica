@@ -7,12 +7,14 @@ import Base from '../../../layouts/Base.astro';
 import FieldSections from '../../../components/FieldSections.astro';
 import References from '../../../components/References.astro';
 import SecurityNotice from '../../../components/SecurityNotice.astro';
+import PageFigure from '../../../components/PageFigure.astro';
+import { locatorImageObject } from '../../../lib/page-images.js';
 import { riskSnapshot } from '../../../lib/risk.js';
 import { securityIndexable } from '../../../lib/index-policy.js';
 import { placeSanctions } from '../../../lib/sanctions.js';
 import {
   getEntities, getEntity, currentValues, getSources, getField, nameIn, NameIn, references, SITE, getAliasMap,
-  SECURITY_CATEGORIES, isSecurityKey, securityPath,
+  SECURITY_CATEGORIES, isSecurityKey, securityPath, getMedia,
 } from '../../../lib/data.js';
 import { showPeriod, shortSource, fieldGroups } from '../../../lib/country-page.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated, fitDescription } from '../../../lib/seo.js';
@@ -44,6 +46,8 @@ const topics = [risk && 'risk snapshot', has('military') && 'military', has('con
 const description = fitDescription([`${e.name} security data: ${topics.join(', ')}.`, 'Every figure cited with its source and year.']);
 const pageCitation = `Diplomatica Factbook, "${e.name}: military, conflict and security." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
 
+// The country's locator map, as on its main page.
+const locMap = getMedia(e.id).locator_map;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -78,6 +82,7 @@ const jsonld = {
       about: { '@id': `${SITE}/country/${e.id}/#entity` },
       mainEntity: { '@id': `${url}#dataset` },
       ...(updated ? { dateModified: updated } : {}),
+      ...(locMap ? { primaryImageOfPage: locatorImageObject(locMap, { '@id': `${SITE}/country/${e.id}/#entity` }) } : {}),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`], ['Security and conflict', path]]),
     },
   ],
@@ -95,6 +100,8 @@ const jsonld = {
   </header>
 
   <SecurityNotice />
+
+  {locMap && <PageFigure img={locMap} caption={`Where ${the} is`} max={520}>Map: Diplomatica, drawn from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain) · <a href="/image-credits/#maps">CC BY 4.0</a></PageFigure>}
 
   {risk && (
     <section class="risk" aria-labelledby="risk">

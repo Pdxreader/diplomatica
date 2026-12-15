@@ -6,6 +6,8 @@ import Base from '../../../layouts/Base.astro';
 import { getEntity, currentValues, flagEmoji, nameIn, NameIn, possessive, SITE } from '../../../lib/data.js';
 import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate } from '../../../lib/holidays.js';
 import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
+import { holidayImage, drawnImageObject } from '../../../lib/page-images.js';
+import PageFigure from '../../../components/PageFigure.astro';
 
 export function getStaticPaths() {
   return [...holidayYears()].flatMap(([id, years]) => [...years.keys()].filter((y) => years.get(y).rows.length).map((year) => ({ params: { id, year } })));
@@ -36,14 +38,18 @@ const qa = [
   { id: 'weekend', q: `Which ${year} holidays in ${the} fall on a weekend?`, a: onWeekend.length ? `${listText(onWeekend.map((r) => `${r.names[0]} (${r.day} ${r.label})`))}. Some countries give a substitute day off; where they do, it is listed as "observed".` : `None of ${possessive(the)} ${year} public holidays fall on a weekend (${weekend}).` },
 ].filter(Boolean);
 const path = `/holidays/${id}/${year}/`;
+const cal = holidayImage(id, year);
+const calLd = drawnImageObject(cal, { about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${id}/` } });
 const jsonld = [
+  { '@type': 'WebPage', '@id': `${SITE}${path}#page`, url: `${SITE}${path}`, name: title, description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` },
+    dateModified: obs.retrieved_at, primaryImageOfPage: { '@id': calLd['@id'] }, image: calLd },
   { '@type': 'ItemList', '@id': `${SITE}${path}#list`, name: `Public holidays in ${e.name}, ${year}`, numberOfItems: rows.length,
     itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.names.join(' / ')}: ${r.day} ${r.label} ${year}` })) },
   breadcrumbs([['Public holidays', '/holidays/'], [e.name, `/country/${id}/`], [year, path]]),
   { '@type': 'FAQPage', '@id': `${SITE}${path}#faq`, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}${path}#${x.id}` } })) },
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="holidays">
+<Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <nav class="breadcrumb"><a href="/holidays/">Public holidays</a> / <a href={`/country/${id}/`}>{e.name}</a> / {year}</nav>
   <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {titleCase(`${The} public holidays ${year}`)}</h1>
   <p class="lede">{The} has <strong>{n} public holidays</strong> in {year}. The weekend is {weekend}. <span data-next hidden></span></p>
@@ -67,6 +73,10 @@ const jsonld = [
     </table>
   </div>
   <p class="muted small">{obs.note} Grey rows fall on the weekend.</p>
+
+  <PageFigure img={cal} caption={cal.caption}>
+    Holidays are filled in; weekend days are grey. Image: Diplomatica, <a href="/image-credits/#drawn">CC BY 4.0</a>, from the dates above (<a href={src.url}>python-holidays</a>, MIT). <a href={cal.path}>Open the full-size calendar</a>.
+  </PageFigure>
 
   {breaks.length > 0 && (
     <section>

@@ -2,6 +2,7 @@
 // Why population figures differ: every stored figure for the same year, by source,
 // for the ten most populous countries.
 import GuideShell from './GuideShell.astro';
+import { imageStrings } from '../../i18n/images.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { strings } from '../../i18n/strings/index.js';
 import { langPath } from '../../i18n/locales.js';
@@ -20,8 +21,10 @@ const widest = [...rows].sort((a, b) => b.gapPct - a.gapPct)[0];
 const hiO = widest.rows[0], loO = widest.rows.at(-1);
 const x = { year: YEAR, place: nmE(widest.e), hi: num(lang, hiO.value_num, 0), hiSrc: sourceOf(hiO).short, lo: num(lang, loO.value_num, 0), loSrc: sourceOf(loO).short, pct: pct(lang, widest.gapPct, 1) };
 const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const I = imageStrings(lang);
+const chartFig = { img: { path: '/media/charts/people.population.jpg', width: 1200, height: 630 }, alt: I.popAlt, credit: I.chartCredit, };
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.population} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="population-figures" imageAlt={K.imageAlt}>
+<GuideShell lang={lang} path={GUIDE_PATHS.population} title={K.title} desc={K.desc} h1={K.h1} lede={K.lede} qa={qa} card="population-figures" imageAlt={K.imageAlt} figure={chartFig}>
   <h2 id="table">{K.tableH(YEAR)}</h2>
   <div class="table-wrap">
     <table>
