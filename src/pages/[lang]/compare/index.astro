@@ -25,6 +25,7 @@ const jsonld = [
 <Base title={V.hubTitle} description={description} jsonld={jsonld} nav="compare" image={{ path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt }}>
   <h1 style="margin-top:40px">{V.hubH1}</h1>
   <p class="lede">{V.hubLede(n)}</p>
+  <img class="hub-card" src="/media/cards/compare.jpg" width="1200" height="630" alt={V.imageAlt} loading="lazy" decoding="async" style="width:100%;max-width:600px;height:auto;border-radius:8px;margin:0 0 24px" />
   <PopularPairs lang={lang} />
   <section class="section" aria-labelledby="h-tool">
     <h2 id="h-tool">{V.toolH}</h2>
