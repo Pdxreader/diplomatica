@@ -22,7 +22,8 @@ Each workflow skips with a note until its secrets are set, so nothing fails befo
 10 GB free and then $6.95/TB a month; 30 days of copies is about 9 GB, so expect
 $0 to $0.10 a month. Netlify reads the same `_redirects` and `_headers` files as
 Cloudflare Pages, so the site works there unchanged; `netlify/functions/mcp.mjs`
-is the Netlify twin of `functions/mcp.js`. Netlify Free gives 300 credits a month:
+is the Netlify twin of `functions/mcp.js`, and `workdays.mjs` and `advisories.mjs`
+are the twins of `functions/v1/workdays/` and `functions/v1/advisories/`. Netlify Free gives 300 credits a month:
 a production deploy costs 15, so weekly deploys use about 60, and traffic costs
 20 credits per GB. That is fine for a standby, but during a long failover with real
 traffic, upgrade Netlify (Personal plan) or move to another host. When Free credits

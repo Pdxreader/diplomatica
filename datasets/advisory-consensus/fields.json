@@ -1,0 +1,3 @@
+[
+ {"key": "travel.advisory_consensus", "aliases": [], "category": "travel", "label": "Travel advisory level across governments", "description": "The median of the travel advisory levels that the US, UK, Canadian, Japanese and Dutch governments give the country, on one 1-4 scale (1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel), with the highest level and the number of governments.", "unit": "level (1-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": true, "higher_is": "worse"}
+]

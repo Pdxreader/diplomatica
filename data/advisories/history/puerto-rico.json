@@ -1,0 +1,8 @@
+{
+ "entity_id": "puerto-rico",
+ "snapshots": [
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-12-01","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/puerto-rico","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-15","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"nl","level_native":2,"level_text":"Yellow: safety risks, pay attention","level_norm":2,"regional":false,"issued_at":"2026-10-27","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/puerto-rico","source_id":"nl-reisadvies","license_id":"cc0-1.0"}
+ ]
+}

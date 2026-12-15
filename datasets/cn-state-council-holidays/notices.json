@@ -1,0 +1,42 @@
+[
+ {
+  "entity_id": "china",
+  "year": 2027,
+  "title": "国务院办公厅关于2027年部分节假日安排的通知",
+  "title_en": "Notice of the General Office of the State Council on the arrangement of some holidays in 2027",
+  "number": "国办发明电〔2026〕10号",
+  "published": "2026-11-05",
+  "url": "https://www.news.cn/politics/20261105/f90cd6ad4df94ab4833b141e52ccfc13/c.html",
+  "status": "gazetted",
+  "weekend": [6, 7],
+  "periods": [
+   { "id": "cn-new-year-s-day", "name": "New Year's Day", "local_name": "元旦", "off": ["2027-01-01", "2027-01-03"], "statutory": ["2027-01-01"], "makeup": [] },
+   { "id": "cn-spring-festival", "name": "Spring Festival", "local_name": "春节", "off": ["2027-02-05", "2027-02-13"], "statutory": ["2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08"], "makeup": ["2027-01-31", "2027-02-14"] },
+   { "id": "cn-tomb-sweeping-day", "name": "Tomb-Sweeping Day (Qingming)", "local_name": "清明节", "off": ["2027-04-03", "2027-04-05"], "statutory": ["2027-04-05"], "makeup": [] },
+   { "id": "cn-labor-day", "name": "Labour Day", "local_name": "劳动节", "off": ["2027-05-01", "2027-05-05"], "statutory": ["2027-05-01", "2027-05-02"], "makeup": ["2027-05-08"] },
+   { "id": "cn-dragon-boat-festival", "name": "Dragon Boat Festival", "local_name": "端午节", "off": ["2027-06-09", "2027-06-09"], "statutory": ["2027-06-09"], "makeup": [] },
+   { "id": "cn-mid-autumn-festival", "name": "Mid-Autumn Festival", "local_name": "中秋节", "off": ["2027-09-15", "2027-09-15"], "statutory": ["2027-09-15"], "makeup": [] },
+   { "id": "cn-national-day", "name": "National Day", "local_name": "国庆节", "off": ["2027-10-01", "2027-10-07"], "statutory": ["2027-10-01", "2027-10-02", "2027-10-03"], "makeup": ["2027-09-26", "2027-10-09"] }
+  ]
+ },
+ {
+  "entity_id": "china",
+  "year": 2026,
+  "title": "国务院办公厅关于2026年部分节假日安排的通知",
+  "title_en": "Notice of the General Office of the State Council on the arrangement of some holidays in 2026",
+  "number": null,
+  "published": "2025-11-04",
+  "url": "https://www.news.cn/politics/20251104/88bcffd88ae249e58c699b8772548e3d/c.html",
+  "status": "gazetted",
+  "weekend": [6, 7],
+  "periods": [
+   { "id": "cn-new-year-s-day", "name": "New Year's Day", "local_name": "元旦", "off": ["2026-01-01", "2026-01-03"], "statutory": ["2026-01-01"], "makeup": ["2026-01-04"] },
+   { "id": "cn-spring-festival", "name": "Spring Festival", "local_name": "春节", "off": ["2026-02-15", "2026-02-23"], "statutory": ["2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19"], "makeup": ["2026-02-14", "2026-02-28"] },
+   { "id": "cn-tomb-sweeping-day", "name": "Tomb-Sweeping Day (Qingming)", "local_name": "清明节", "off": ["2026-04-04", "2026-04-06"], "statutory": ["2026-04-05"], "makeup": [] },
+   { "id": "cn-labor-day", "name": "Labour Day", "local_name": "劳动节", "off": ["2026-05-01", "2026-05-05"], "statutory": ["2026-05-01", "2026-05-02"], "makeup": ["2026-05-09"] },
+   { "id": "cn-dragon-boat-festival", "name": "Dragon Boat Festival", "local_name": "端午节", "off": ["2026-06-19", "2026-06-21"], "statutory": ["2026-06-19"], "makeup": [] },
+   { "id": "cn-mid-autumn-festival", "name": "Mid-Autumn Festival", "local_name": "中秋节", "off": ["2026-09-25", "2026-09-27"], "statutory": ["2026-09-25"], "makeup": [] },
+   { "id": "cn-national-day", "name": "National Day", "local_name": "国庆节", "off": ["2026-10-01", "2026-10-07"], "statutory": ["2026-10-01", "2026-10-02", "2026-10-03"], "makeup": ["2026-09-20", "2026-10-10"] }
+  ]
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "entity_id": "uruguay",
+ "iso2": "UY",
+ "subdivision": null,
+ "weekend": [
+  6,
+  7
+ ],
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-15",
+ "days": [
+  {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"uy-new-year-s-day","local_name":"Año Nuevo"},
+  {"date":"2025-05-01","kind":"holiday","name":"Workers' Day","holiday_id":"uy-workers-day","local_name":"Día de los Trabajadores"},
+  {"date":"2025-07-18","kind":"holiday","name":"Constitution Day","holiday_id":"uy-constitution-day","local_name":"Jura de la Constitución"},
+  {"date":"2025-08-25","kind":"holiday","name":"Independence Declaration Day","holiday_id":"uy-independence-declaration-day","local_name":"Declaratoria de la Independencia"},
+  {"date":"2025-12-25","kind":"holiday","name":"Family Day","holiday_id":"uy-family-day","local_name":"Día de la Familia"},
+  {"date":"2026-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"uy-new-year-s-day","local_name":"Año Nuevo"},
+  {"date":"2026-05-01","kind":"holiday","name":"Workers' Day","holiday_id":"uy-workers-day","local_name":"Día de los Trabajadores"},
+  {"date":"2026-07-18","kind":"holiday","name":"Constitution Day","holiday_id":"uy-constitution-day","local_name":"Jura de la Constitución"},
+  {"date":"2026-08-25","kind":"holiday","name":"Independence Declaration Day","holiday_id":"uy-independence-declaration-day","local_name":"Declaratoria de la Independencia"},
+  {"date":"2026-12-25","kind":"holiday","name":"Family Day","holiday_id":"uy-family-day","local_name":"Día de la Familia"},
+  {"date":"2027-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"uy-new-year-s-day","local_name":"Año Nuevo"},
+  {"date":"2027-05-01","kind":"holiday","name":"Workers' Day","holiday_id":"uy-workers-day","local_name":"Día de los Trabajadores"},
+  {"date":"2027-07-18","kind":"holiday","name":"Constitution Day","holiday_id":"uy-constitution-day","local_name":"Jura de la Constitución"},
+  {"date":"2027-08-25","kind":"holiday","name":"Independence Declaration Day","holiday_id":"uy-independence-declaration-day","local_name":"Declaratoria de la Independencia"},
+  {"date":"2027-12-25","kind":"holiday","name":"Family Day","holiday_id":"uy-family-day","local_name":"Día de la Familia"},
+  {"date":"2028-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"uy-new-year-s-day","local_name":"Año Nuevo"},
+  {"date":"2028-05-01","kind":"holiday","name":"Workers' Day","holiday_id":"uy-workers-day","local_name":"Día de los Trabajadores"},
+  {"date":"2028-07-18","kind":"holiday","name":"Constitution Day","holiday_id":"uy-constitution-day","local_name":"Jura de la Constitución"},
+  {"date":"2028-08-25","kind":"holiday","name":"Independence Declaration Day","holiday_id":"uy-independence-declaration-day","local_name":"Declaratoria de la Independencia"},
+  {"date":"2028-12-25","kind":"holiday","name":"Family Day","holiday_id":"uy-family-day","local_name":"Día de la Familia"}
+ ]
+}

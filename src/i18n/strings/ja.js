@@ -139,7 +139,7 @@ export default {
     'economy.current_account_balance': '経常収支', 'economy.exports': '輸出', 'economy.imports': '輸入', 'economy.fx_reserves': '外貨準備（金を含む）', 'economy.debt_external': '対外債務',
     'economy.exchange_rates': '為替レート', 'energy.electricity_access': '電力へのアクセス', 'communications.mobile_phones': '携帯電話契約数', 'communications.internet_users': 'インターネット利用者',
     'travel.time_zone_count': 'タイムゾーンの数', 'travel.utc_offset': 'UTC との時差', 'economy.average_monthly_earnings_ppp': '平均月収（購買力平価）', 'economy.average_monthly_earnings_usd': '平均月収（米ドル）',
-    'economy.minimum_wage_monthly_usd': '月額最低賃金（米ドル）', 'people.average_weekly_hours': '週平均労働時間', 'travel.public_holiday_count': '祝日の数', 'travel.uk_fcdo_advice': '英国の渡航情報（FCDO）',
+    'economy.minimum_wage_monthly_usd': '月額最低賃金（米ドル）', 'people.average_weekly_hours': '週平均労働時間', 'travel.public_holiday_count': '祝日の数', 'travel.working_days_count': '年間営業日数', 'travel.makeup_workdays': '振替出勤日', 'travel.calendar_status': '祝日カレンダーの確定状況', 'travel.ca_advisory_level': 'カナダの渡航勧告レベル', 'travel.jp_danger_level': '外務省 危険レベル', 'travel.nl_travel_colour': 'オランダの渡航情報カラー', 'travel.advisory_consensus': '各国政府の渡航勧告レベル（中央値）', 'travel.uk_fcdo_advice': '英国の渡航情報（FCDO）',
     'travel.us_advisory_level': '米国の渡航勧告レベル', 'economy.gdp_per_capita_nominal': '1 人あたり GDP（名目ドル）', 'economy.labor_force_participation': '労働参加率', 'environment.forest_area': '森林面積',
     'environment.ghg_emissions': '温室効果ガス排出量', 'people.drinking_water': '基本的な飲料水へのアクセス', 'people.net_migration': '純移動数', 'governance.control_of_corruption': '汚職の抑制',
     'governance.government_effectiveness': '政府の有効性', 'governance.political_stability': '政治的安定と暴力の不在', 'governance.regulatory_quality': '規制の質', 'governance.rule_of_law': '法の支配',
@@ -165,7 +165,7 @@ export default {
     'children per woman': (v) => `女性 1 人あたり ${v} 人`, 'subscriptions per 100 people': (v) => `100 人あたり ${v}`, 'physicians per 1,000 people': (v) => `人口千人あたり医師 ${v} 人`,
     'per 1,000 people': (v) => `千人あたり ${v}`, 'million tonnes CO2e': (v) => `${v} 百万トン（CO2 換算）`, 'metric tonnes': (v) => `${v} トン`,
     'hours per week': (v) => `週 ${v} 時間`, days: (v) => `${v} 日`, 'time zones': (v) => `${v} 個`, 'hours from UTC': (v) => `UTC との差 ${v} 時間`,
-    Btu: (v) => `${v} Btu`, 'local currency units per US dollar': (v) => `1 米ドルあたり ${v}（現地通貨）`, months: (v) => `${v} か月`, 'warning level (0-4)': (v) => `レベル ${v}（4 段階）`, 'bbl/day': (v) => `日量 ${v} バレル`,
+    Btu: (v) => `${v} Btu`, 'local currency units per US dollar': (v) => `1 米ドルあたり ${v}（現地通貨）`, months: (v) => `${v} か月`, 'warning level (0-4)': (v) => `レベル ${v}（4 段階）`, 'level (0-3)': (v) => `レベル ${v}（0〜3）`, 'level (0-4)': (v) => `レベル ${v}（0〜4）`, 'colour (1-4)': (v) => `カラー ${v}（1〜4）`, 'bbl/day': (v) => `日量 ${v} バレル`,
   },
   qa: {
     population: ({ n, v, s, r }) => [`${n}の人口は？`, `${n}の人口は ${v} 人です${s}。${r}`],

@@ -1,0 +1,3 @@
+[
+ {"key": "travel.nl_travel_colour", "aliases": [], "category": "travel", "label": "Netherlands travel advice colour", "description": "The colour code of the Dutch government's travel advice, the highest given for any part of the country: green (1), yellow (2), orange (3, only necessary travel) or red (4, do not travel).", "unit": "colour (1-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]

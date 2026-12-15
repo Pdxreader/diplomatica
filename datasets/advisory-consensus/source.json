@@ -1,0 +1,12 @@
+{
+  "id": "advisory-consensus",
+  "publisher": "Diplomatica",
+  "dataset": "Travel advisory levels compared across governments (US, UK, Canada, Japan, Netherlands)",
+  "url": "https://diplomatica.io/travel-advisories/",
+  "license_id": "cc-by-4.0",
+  "cadence": "rebuilt daily after the travel advisories refresh (npm run build:advisories)",
+  "priority": 20,
+  "last_checked": "2026-12-15",
+  "short_name": "Diplomatica advisory comparison",
+  "refresh": "npm run build:advisories"
+}

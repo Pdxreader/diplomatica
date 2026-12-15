@@ -1,0 +1,3 @@
+[
+ {"key": "travel.ca_advisory_level", "aliases": [], "category": "travel", "label": "Canada travel advice level", "description": "The Government of Canada's risk level for the country, from 0 (take normal security precautions) to 3 (avoid all travel), and whether some regions carry a different level.", "unit": "level (0-3)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]

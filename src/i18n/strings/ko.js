@@ -148,7 +148,7 @@ export default {
     'economy.current_account_balance': '경상수지', 'economy.exports': '수출', 'economy.imports': '수입', 'economy.fx_reserves': '외환 및 금 보유액', 'economy.debt_external': '대외 부채',
     'economy.exchange_rates': '환율', 'energy.electricity_access': '전력 접근성', 'communications.mobile_phones': '이동전화 가입', 'communications.internet_users': '인터넷 이용자',
     'travel.time_zone_count': '시간대 수', 'travel.utc_offset': 'UTC 시차', 'economy.average_monthly_earnings_ppp': '평균 월 소득(구매력 평가)', 'economy.average_monthly_earnings_usd': '평균 월 소득(미국 달러)',
-    'economy.minimum_wage_monthly_usd': '월 최저임금(미국 달러)', 'people.average_weekly_hours': '주당 평균 근로시간', 'travel.public_holiday_count': '공휴일 수', 'travel.uk_fcdo_advice': '영국 여행 권고(FCDO)',
+    'economy.minimum_wage_monthly_usd': '월 최저임금(미국 달러)', 'people.average_weekly_hours': '주당 평균 근로시간', 'travel.public_holiday_count': '공휴일 수', 'travel.working_days_count': '연간 근무일수', 'travel.makeup_workdays': '대체 근무일', 'travel.calendar_status': '공휴일 달력 확정 여부', 'travel.ca_advisory_level': '캐나다 여행 경보 단계', 'travel.jp_danger_level': '일본 외무성 위험 레벨', 'travel.nl_travel_colour': '네덜란드 여행 권고 색상', 'travel.advisory_consensus': '정부별 여행 경보 종합 단계', 'travel.uk_fcdo_advice': '영국 여행 권고(FCDO)',
     'travel.us_advisory_level': '미국 여행 경보 단계', 'economy.gdp_per_capita_nominal': '1인당 GDP(경상 달러)', 'economy.labor_force_participation': '경제활동 참가율', 'environment.forest_area': '산림 면적',
     'environment.ghg_emissions': '온실가스 배출량', 'people.drinking_water': '기본 식수 접근성', 'people.net_migration': '순이동', 'governance.control_of_corruption': '부패 통제',
     'governance.government_effectiveness': '정부 효과성', 'governance.political_stability': '정치적 안정과 폭력 부재', 'governance.regulatory_quality': '규제 품질', 'governance.rule_of_law': '법치',
@@ -174,7 +174,7 @@ export default {
     'children per woman': (v) => `여성 1명당 ${v}명`, 'subscriptions per 100 people': (v) => `100명당 ${v}`, 'physicians per 1,000 people': (v) => `인구 1,000명당 의사 ${v}명`,
     'per 1,000 people': (v) => `1,000명당 ${v}`, 'million tonnes CO2e': (v) => `${v}백만 톤(CO2 환산)`, 'metric tonnes': (v) => `${v}톤`,
     'hours per week': (v) => `주 ${v}시간`, days: (v) => `${v}일`, 'time zones': (v) => `${v}개`, 'hours from UTC': (v) => `UTC와 ${v}시간 차`,
-    Btu: (v) => `${v} Btu`, 'local currency units per US dollar': (v) => `1달러당 ${v}(현지 통화)`, months: (v) => `${v}개월`, 'warning level (0-4)': (v) => `${v}단계(4단계 중)`, 'bbl/day': (v) => `하루 ${v}배럴`,
+    Btu: (v) => `${v} Btu`, 'local currency units per US dollar': (v) => `1달러당 ${v}(현지 통화)`, months: (v) => `${v}개월`, 'warning level (0-4)': (v) => `${v}단계(4단계 중)`, 'level (0-3)': (v) => `${v}단계 (0-3)`, 'level (0-4)': (v) => `${v}단계 (0-4)`, 'colour (1-4)': (v) => `색상 ${v} (1-4)`, 'bbl/day': (v) => `하루 ${v}배럴`,
   },
   qa: {
     population: ({ n, v, s, r }) => [`${n}의 인구는?`, `${n}의 인구는 ${v}명입니다${s}.${r}`],

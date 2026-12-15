@@ -1,0 +1,3 @@
+[
+ {"key": "travel.jp_danger_level", "aliases": [], "category": "travel", "label": "Japan danger level (MOFA)", "description": "The highest danger level Japan's Ministry of Foreign Affairs has issued for any part of the country, from 1 (exercise caution) to 4 (evacuate); 0 when none is issued.", "unit": "level (0-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]
