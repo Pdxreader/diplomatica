@@ -46,6 +46,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
+  // Travel advisories compared, and the business-day API docs.
+  /^\/travel-advisories\/$/, /^\/business-day-api\/$/,
   // Country vs country: hub and the curated pairs (src/lib/versus.js).
   /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // World Monitor (what changed in the data; the Security Monitor stays English).

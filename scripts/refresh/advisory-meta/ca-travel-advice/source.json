@@ -1,0 +1,12 @@
+{
+  "id": "ca-travel-advice",
+  "publisher": "Global Affairs Canada",
+  "dataset": "Country Travel Advice and Advisories",
+  "url": "https://open.canada.ca/data/en/dataset/bef2ebb3-ca9a-485f-aaff-5dc36eb89426",
+  "license_id": "ogl-canada-2.0",
+  "cadence": "updated several times a week; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-15",
+  "short_name": "Global Affairs Canada",
+  "refresh": "npm run refresh:travel"
+}

@@ -14,6 +14,8 @@ import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
 import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
+import { advisoryStrings } from '../../i18n/advisories.js';
+import { workdayStrings } from '../../i18n/workdays.js';
 import { versusStrings } from '../../i18n/versus.js';
 import { getPair } from '../../lib/versus.js';
 import { FOUNDER, COMPANY } from '../../lib/seo.js';
@@ -60,6 +62,12 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 ## ${A.section}
 - ${A.hubH1}: ${SITE}/${lang}/airports/ (API: ${SITE}/v1/airports.json)
 - ${A.countryH1(placeName(getEntities().find((e) => e.id === 'japan'), lang))}: ${SITE}/${lang}/airports/japan/
+
+## ${advisoryStrings(lang).section}
+- ${advisoryStrings(lang).h1}: ${SITE}/${lang}/travel-advisories/ (API: ${SITE}/v1/advisories.json)
+
+## ${workdayStrings(lang).section}
+- ${workdayStrings(lang).h1}: ${SITE}/${lang}/business-day-api/ (API: ${SITE}/v1/workdays/china/check?date=2027-01-31, ${SITE}/v1/calendars/china.json)
 
 ## ${versusStrings(lang).section}
 - ${versusStrings(lang).hubH1}: ${SITE}/${lang}/compare/ (API: ${SITE}/v1/compare.json)

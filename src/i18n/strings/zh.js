@@ -139,7 +139,7 @@ export default {
     'economy.current_account_balance': '经常账户余额', 'economy.exports': '出口', 'economy.imports': '进口', 'economy.fx_reserves': '外汇和黄金储备', 'economy.debt_external': '外债',
     'economy.exchange_rates': '汇率', 'energy.electricity_access': '电力普及率', 'communications.mobile_phones': '移动电话用户', 'communications.internet_users': '互联网用户',
     'travel.time_zone_count': '时区数量', 'travel.utc_offset': 'UTC 时差', 'economy.average_monthly_earnings_ppp': '平均月收入（购买力平价）', 'economy.average_monthly_earnings_usd': '平均月收入（美元）',
-    'economy.minimum_wage_monthly_usd': '月最低工资（美元）', 'people.average_weekly_hours': '平均每周工作时长', 'travel.public_holiday_count': '公共假日天数', 'travel.uk_fcdo_advice': '英国旅行建议（FCDO）',
+    'economy.minimum_wage_monthly_usd': '月最低工资（美元）', 'people.average_weekly_hours': '平均每周工作时长', 'travel.public_holiday_count': '公共假日天数', 'travel.working_days_count': '全年工作日', 'travel.makeup_workdays': '调休上班日', 'travel.calendar_status': '节假日安排状态', 'travel.ca_advisory_level': '加拿大旅行警告级别', 'travel.jp_danger_level': '日本外务省危险级别', 'travel.nl_travel_colour': '荷兰旅行建议颜色', 'travel.advisory_consensus': '各国政府旅行警告综合级别', 'travel.uk_fcdo_advice': '英国旅行建议（FCDO）',
     'travel.us_advisory_level': '美国旅行警示级别', 'economy.gdp_per_capita_nominal': '人均 GDP（现价美元）', 'economy.labor_force_participation': '劳动参与率', 'environment.forest_area': '森林面积',
     'environment.ghg_emissions': '温室气体排放', 'people.drinking_water': '基本饮用水普及率', 'people.net_migration': '净移民', 'governance.control_of_corruption': '腐败控制',
     'governance.government_effectiveness': '政府效能', 'governance.political_stability': '政治稳定与无暴力', 'governance.regulatory_quality': '监管质量', 'governance.rule_of_law': '法治',
@@ -165,7 +165,7 @@ export default {
     'children per woman': (v) => `每名女性 ${v} 个孩子`, 'subscriptions per 100 people': (v) => `每百人 ${v}`, 'physicians per 1,000 people': (v) => `每千人 ${v} 名医生`,
     'per 1,000 people': (v) => `每千人 ${v}`, 'million tonnes CO2e': (v) => `${v} 百万吨二氧化碳当量`, 'metric tonnes': (v) => `${v} 吨`,
     'hours per week': (v) => `每周 ${v} 小时`, days: (v) => `${v} 天`, 'time zones': (v) => `${v} 个时区`, 'hours from UTC': (v) => `与 UTC 相差 ${v} 小时`,
-    Btu: (v) => `${v} 英热单位`, 'local currency units per US dollar': (v) => `每美元兑 ${v} 本币`, months: (v) => `${v} 个月`, 'warning level (0-4)': (v) => `${v} 级（共 4 级）`, 'bbl/day': (v) => `每天 ${v} 桶`,
+    Btu: (v) => `${v} 英热单位`, 'local currency units per US dollar': (v) => `每美元兑 ${v} 本币`, months: (v) => `${v} 个月`, 'warning level (0-4)': (v) => `${v} 级（共 4 级）`, 'level (0-3)': (v) => `${v} 级（共 3 级）`, 'level (0-4)': (v) => `${v} 级（共 4 级）`, 'colour (1-4)': (v) => `颜色 ${v}（共 4 级）`, 'bbl/day': (v) => `每天 ${v} 桶`,
   },
   qa: {
     population: ({ n, v, s, r }) => [`${n}的人口是多少？`, `${n}的人口为 ${v}${s}。${r}`],

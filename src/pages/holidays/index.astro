@@ -24,6 +24,7 @@ const jsonld = [
 <Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <h1 style="margin-top:40px">Public Holidays by Country</h1>
   <p class="lede">Every national public holiday in {years.join(' and ')} for {rows.length} countries and territories, with the weekday, long weekends, one-day bridges and a calendar file you can import.</p>
+  <p class="small">For working days, make-up workdays (China's 调休) and date math such as "add 10 working days", see the <a href="/business-day-api/">business-day API</a>.</p>
   <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Chart: Diplomatica, CC BY 4.0, from the cited figures on the ranking page.</PageFigure>
   <p class="small">Most holidays in {latest}: {counts.slice(0, 5).map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. Fewest nationwide: {counts.slice(-3).reverse().map((r, i) => <>{i ? ', ' : ''}<a href={`/holidays/${r.e.id}/${latest}/`}>{r.e.name}</a> ({r.n})</>)}. <a href="/rank/travel.public_holiday_count/">Full ranking</a>.</p>
   <div class="table-wrap">

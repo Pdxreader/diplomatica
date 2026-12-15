@@ -1,6 +1,8 @@
 name: Travel advisories
-# Daily refresh of US State Department travel advisory levels (public domain) and
-# UK FCDO travel advice warnings (Open Government Licence v3.0) into datasets/.
+# Daily refresh of government travel advisories into datasets/: US State Department
+# (public domain), UK FCDO (OGL v3.0), Global Affairs Canada (OGL-Canada), Japan MOFA
+# (MOFA open data terms) and the Netherlands (CC0). Then build:advisories appends changes
+# to data/advisories/history/ and rebuilds the consensus level (datasets/advisory-consensus).
 # Advisories change several times a week, so on main this commits straight to main
 # (only datasets/us-state-travel and datasets/uk-fcdo-travel, and only after the
 # tests pass), which redeploys the site. Every change is a commit, so git history
@@ -29,6 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run refresh:travel
+      - run: npm run build:advisories
       # Record changed advisory levels in data/changes/ (country pages, /freshness/).
       - run: node scripts/build-changes.mjs --worktree
       - run: npm test
@@ -39,9 +42,11 @@ jobs:
           git config user.name "diplomatica-refresh[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datasets/us-state-travel datasets/uk-fcdo-travel
+          for d in ca-travel-advice jp-mofa-anzen nl-reisadvies advisory-consensus; do [ -d "datasets/$d" ] && git add "datasets/$d"; done
+          git add data/advisories
           if git diff --cached --quiet; then echo "No advisory changes."; exit 0; fi
           git add data/changes
-          changed=$(git diff --cached --name-only -- datasets | sed -E 's#.*/([^/]+)\.json#\1#' | sort -u | tr '\n' ' ')
+          changed=$(git diff --cached --name-only -- datasets ':!datasets/advisory-consensus' | sed -E 's#.*/([^/]+)\.json#\1#' | sort -u | tr '\n' ' ')
           msg="Travel advisories changed ($(date -u +%Y-%m-%d)): ${changed}"
           if [ "${GITHUB_REF_NAME}" = "main" ] && [ "${REVIEW_FIRST}" = "true" ]; then
             branch="data-travel/$(date -u +%Y-%m-%d)"

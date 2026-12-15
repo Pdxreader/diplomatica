@@ -1,0 +1,7 @@
+{
+ "entity_id": "el-salvador",
+ "snapshots": [
+  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-11-05","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/el-salvador","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"us","level_native":1,"level_text":"Level 1: Exercise normal precautions","level_norm":1,"regional":false,"issued_at":"2026-06-24","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.slv.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "entity_id": "greenland",
+ "snapshots": [
+  {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to environmental hazards posed by extreme weather conditions and limited emergency services)","level_norm":2,"regional":false,"issued_at":"2026-11-22","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grl.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+ ]
+}

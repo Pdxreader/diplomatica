@@ -2,10 +2,12 @@
 // (datasets/public-holidays). Each list item reads "1 January (Friday): New Year's Day".
 import { getEntities, currentValues, getSources } from './data.js';
 import fs from 'node:fs';
+import { getCalendar } from './calendars.js';
 import path from 'node:path';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const DIR = path.join(process.cwd(), 'datasets/public-holidays/observations');
+// python-holidays first; an official notice (higher priority) replaces its year.
+const DIRS = ['datasets/public-holidays/observations', 'datasets/cn-state-council-holidays/observations'].map((d) => path.join(process.cwd(), d));
 
 let cache;
 // entity id -> Map(year -> { obs, rows: [{ date, day, names }] })
@@ -13,8 +15,7 @@ export function holidayYears() {
   if (cache) return cache;
   cache = new Map();
   const ids = new Set(getEntities().map((e) => e.id));
-  if (!fs.existsSync(DIR)) return cache;
-  for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
+  for (const DIR of DIRS.filter((d) => fs.existsSync(d))) for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
     for (const obs of JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))) {
       if (obs.field_key !== 'travel.public_holidays' || !ids.has(obs.entity_id)) continue;
       const year = String(obs.period);
@@ -33,11 +34,19 @@ export function holidayYears() {
 
 export const holidayYearList = () => [...new Set([...holidayYears().values()].flatMap((m) => [...m.keys()]))].sort();
 export const holidaysFor = (id, year) => holidayYears().get(id)?.get(String(year)) ?? null;
-export const holidayCount = (rows) => new Set(rows.filter((r) => !r.names.every((n) => /observed/i.test(n))).map((r) => r.date)).size;
-export const holidaySource = () => getSources().get('public-holidays');
+// Observed and swapped days off are not counted as holidays of their own.
+export const isExtraDayOff = (name) => /\(observed\)|\(swapped day off\)/i.test(name);
+export const holidayCount = (rows) => new Set(rows.filter((r) => !r.names.every(isExtraDayOff)).map((r) => r.date)).size;
+export const holidaySource = (obs) => getSources().get(obs?.source_id ?? 'public-holidays');
 
-// RFC 5545 calendar of one country's holidays for one year (all-day events).
-export function icsFor(e, year, rows, site) {
+// Make-up working days (weekend days that are worked) in one year, from the business-day calendar.
+export const makeupDays = (id, year) => (getCalendar(id)?.days ?? []).filter((d) => d.kind === 'makeup_workday' && d.date.startsWith(String(year)));
+// The business-day calendar's facts for one year: working days, status and source.
+export const calendarYear = (id, year) => getCalendar(id)?.years.find((y) => y.year === +year) ?? null;
+
+// RFC 5545 calendar of one country's holidays for one year (all-day events), plus its
+// make-up working days as events marked "Working day".
+export function icsFor(e, year, rows, site, makeup = []) {
   const esc = (s) => s.replace(/[\;,]/g, (c) => `\\${c}`);
   const d = (iso) => iso.replace(/-/g, '');
   const next = (iso) => { const t = new Date(`${iso}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
@@ -45,6 +54,10 @@ export function icsFor(e, year, rows, site) {
   for (const r of rows) {
     lines.push('BEGIN:VEVENT', `UID:${r.date}-${e.id}@diplomatica.io`, `DTSTAMP:${d(r.date)}T000000Z`, `DTSTART;VALUE=DATE:${d(r.date)}`, `DTEND;VALUE=DATE:${next(r.date)}`,
       `SUMMARY:${esc(r.names.join(' / '))} (${esc(e.name)})`, `URL:${site}/holidays/${e.id}/${year}/`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  }
+  for (const m of makeup) {
+    lines.push('BEGIN:VEVENT', `UID:${m.date}-${e.id}-workday@diplomatica.io`, `DTSTAMP:${d(m.date)}T000000Z`, `DTSTART;VALUE=DATE:${d(m.date)}`, `DTEND;VALUE=DATE:${next(m.date)}`,
+      `SUMMARY:${esc(`Working day (make-up${m.observes ? ` for ${shortDate(m.observes)}` : ''})`)} (${esc(e.name)})`, `URL:${site}/holidays/${e.id}/${year}/`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   return lines.join('\r\n') + '\r\n';

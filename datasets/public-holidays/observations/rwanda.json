@@ -128,5 +128,37 @@
   "value_num": null,
   "unit": null,
   "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ },
+ {
+  "entity_id": "rwanda",
+  "period": "2027",
+  "as_of": "2026-12-15",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-15",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.working_days_count",
+  "value": 247,
+  "value_num": 247,
+  "unit": "days",
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+ },
+ {
+  "entity_id": "rwanda",
+  "period": "2026",
+  "as_of": "2026-12-15",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-15",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.working_days_count",
+  "value": 246,
+  "value_num": 246,
+  "unit": "days",
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
  }
 ]

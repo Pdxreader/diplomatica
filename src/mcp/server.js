@@ -5,12 +5,15 @@
 // Runs as a Cloudflare Pages Function (functions/mcp.js). `loadJson(path)` reads a
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.1.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
+
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.2.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
+For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -57,6 +60,48 @@ export const TOOLS = [
     description: 'What changed recently in the country data, newest first: changes of head of state or government, US and UK travel advisory changes, sanctions updates, new sources and data refreshes. Each event lists the changes behind it with both values, periods, sources and licenses. Filter by country or event type.',
     inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Only events for this country (id, name or ISO code). Data refreshes that include it count.' }, type: { type: 'string', enum: ['leader', 'advisory', 'sanctions', 'source', 'update'], description: 'Only this kind of event.' }, limit: { type: 'integer', minimum: 1, maximum: 50, default: 10, description: 'Most events to return (1-50, default 10).' } } },
     annotations: { title: 'Recent changes', ...READ_ONLY },
+  },
+  {
+    name: 'is_working_day',
+    title: 'Is it a working day?',
+    description: 'Whether a date is a working day in a country, and why (weekend, public holiday, observed substitute day, swapped day off, or make-up working day on a weekend, as with China\'s 调休). Says whether the year is predicted from rules or confirmed by an official notice, with the source.',
+    inputSchema: { type: 'object', required: ['country', 'date'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "china", "CN".' }, date: { type: 'string', description: 'Date as YYYY-MM-DD, e.g. "2027-01-31".' } } },
+    annotations: { title: 'Is it a working day?', ...READ_ONLY },
+  },
+  {
+    name: 'add_working_days',
+    title: 'Add working days',
+    description: 'The date that is N working days after (or, with negative N, before) a start date in a country, skipping weekends and public holidays and counting make-up working days. The start date is not counted.',
+    inputSchema: { type: 'object', required: ['country', 'date', 'days'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, date: { type: 'string', description: 'Start date, YYYY-MM-DD.' }, days: { type: 'integer', minimum: -2500, maximum: 2500, description: 'Working days to add (negative to go back).' } } },
+    annotations: { title: 'Add working days', ...READ_ONLY },
+  },
+  {
+    name: 'count_working_days',
+    title: 'Count working days',
+    description: 'How many working days fall between two dates (both included) in a country, with the holidays and make-up working days in the range.',
+    inputSchema: { type: 'object', required: ['country', 'start', 'end'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, start: { type: 'string', description: 'First date, YYYY-MM-DD.' }, end: { type: 'string', description: 'Last date, YYYY-MM-DD.' } } },
+    annotations: { title: 'Count working days', ...READ_ONLY },
+  },
+  {
+    name: 'get_holiday_calendar',
+    title: 'Get a holiday calendar',
+    description: 'A country\'s business-day calendar for one year: public holidays, observed and swapped days off, make-up working days, the weekend, the working-day count, and whether the year is predicted or confirmed by an official notice.',
+    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, year: { type: 'integer', description: 'Year, e.g. 2027. Defaults to the current year.' } } },
+    annotations: { title: 'Get a holiday calendar', ...READ_ONLY },
+  },
+  {
+    name: 'get_travel_advisories',
+    title: 'Get travel advisories',
+    description: 'Current travel advice for a country from the US, UK, Canadian, Japanese and Dutch governments, each on its own scale and on one shared 1-4 scale (1 normal precautions to 4 do not travel), with the median level and links to the full advice. Without a country, lists places at or above min_level.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty to list places.' }, min_level: { type: 'integer', minimum: 1, maximum: 4, default: 4, description: 'When listing, only places whose median level is at least this (default 4).' } } },
+    annotations: { title: 'Get travel advisories', ...READ_ONLY },
+  },
+  {
+    name: 'get_advisory_history',
+    title: 'Get travel advisory history',
+    description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government.',
+    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
+    annotations: { title: 'Get travel advisory history', ...READ_ONLY },
   },
 ];
 
@@ -108,6 +153,20 @@ export function createServer(loadJson) {
   async function entityFacts(id) {
     const body = await get(`/v1/entities/${id}.json`);
     return { body, all: Object.values(body.facts).flat() };
+  }
+
+  async function calendarFor(q) {
+    const e = await findEntity(q);
+    let raw;
+    try { raw = await get(`/v1/calendars/${e.id}.json`); } catch { throw new ToolError(`No business-day calendar for ${e.name}.`); }
+    return { raw, cal: makeCalendar(raw) };
+  }
+  // Business-day answers carry the calendar's status and sources for the years they touch.
+  function withCalendar(raw, cal, a, b, body) {
+    const years = statusesBetween(cal, a, b);
+    return { country: raw.entity.name, id: raw.entity.id, ...body, status: years,
+      sources: Object.keys(years).map((y) => raw.years.find((x) => x.year === +y)).filter(Boolean).map((y) => ({ year: y.year, status: y.status, source: raw.sources[y.source_id]?.name, license: raw.sources[y.source_id]?.license?.name, url: y.notice?.url ?? raw.sources[y.source_id]?.url })),
+      calendar: raw.url, cite: raw.cite };
   }
 
   const tools = {
@@ -172,6 +231,47 @@ export function createServer(loadJson) {
       };
       return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, Math.min(limit, 50)).map(pick) };
     },
+    async is_working_day({ country, date }) {
+      const { raw, cal } = await calendarFor(country);
+      return withCalendar(raw, cal, date, date, dayInfo(cal, date));
+    },
+    async add_working_days({ country, date, days }) {
+      const { raw, cal } = await calendarFor(country);
+      const r = addWorkingDays(cal, date, Number(days));
+      return withCalendar(raw, cal, date, r.date, { date, days: Number(days), result: r.date, result_day: r.info, holidays_skipped: r.skipped });
+    },
+    async count_working_days({ country, start, end }) {
+      const { raw, cal } = await calendarFor(country);
+      return withCalendar(raw, cal, start, end, countWorkingDays(cal, start, end));
+    },
+    async get_holiday_calendar({ country, year }) {
+      const { raw } = await calendarFor(country);
+      const y = Number(year ?? new Date().getUTCFullYear());
+      const info = raw.years.find((x) => x.year === y);
+      if (!info) throw new ToolError(`The ${raw.entity.name} calendar covers ${raw.years.map((x) => x.year).join(', ')}.`);
+      const src = raw.sources[info.source_id];
+      return { country: raw.entity.name, id: raw.entity.id, year: y, status: info.status, weekend: raw.weekend_names, working_days: info.working_days,
+        days: raw.days.filter((d) => d.date.startsWith(String(y))).map(({ source_id, license_id, ...d }) => d),
+        source: src?.name, license: src?.license?.name, url: info.notice?.url ?? src?.url, notice: info.notice, calendar: raw.url, cite: raw.cite };
+    },
+    async get_travel_advisories({ country, min_level = 4 }) {
+      const all = await get('/v1/advisories.json');
+      if (country) {
+        const e = await findEntity(country);
+        const p = all.data.find((x) => x.entity_id === e.id);
+        if (!p) throw new ToolError(`No travel advisories for ${e.name}.`);
+        return { ...p, scale: all.scale, retrieved_at: all.retrieved_at, sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite };
+      }
+      const list = all.data.filter((p) => (p.consensus?.level ?? 0) >= min_level).sort((a, b) => b.consensus.level - a.consensus.level || a.name.localeCompare(b.name));
+      return { min_level, count: list.length, scale: all.scale, retrieved_at: all.retrieved_at, page: all.page, results: list.map((p) => ({ country: p.name, id: p.entity_id, consensus: p.consensus, advisories: p.advisories.map((a) => ({ government: a.government, level: a.level, native_text: a.native_text, url: a.url })) })) };
+    },
+    async get_advisory_history({ country, issuer, since }) {
+      const e = await findEntity(country);
+      let p;
+      try { p = await get(`/v1/advisories/${e.id}.json`); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
+      const keep = (x, d) => (!issuer || x.issuer === issuer) && (!since || d >= since);
+      return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
+    },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);
       const list = (await fields()).filter((f) => f.tier !== 'premium' && (!category || f.category === category) && (!rankable_only || f.rankable) && (!n || norm(`${f.label} ${f.key}`).includes(n)));
@@ -199,7 +299,7 @@ export function createServer(loadJson) {
           const data = await fn(params.arguments ?? {});
           return ok({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data, isError: false });
         } catch (err) {
-          if (err instanceof ToolError) return ok({ content: [{ type: 'text', text: err.message }], isError: true });
+          if (err instanceof ToolError || err instanceof CalendarError) return ok({ content: [{ type: 'text', text: err.message }], isError: true });
           return ok({ content: [{ type: 'text', text: 'The Diplomatica data could not be read. Try again shortly.' }], isError: true });
         }
       }

@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, Compare, Holidays, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, Business-day API, Compare, Holidays, Travel advisories, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -57,6 +57,8 @@ const jobs = [
   ['countries-with-the-most-time-zones', card({ kicker: 'Reference', title: 'Countries with the Most Time Zones', sub: 'Every country that spans more than one time zone, with its UTC offsets.', foot: 'From the IANA tz database', side: worldSvg(() => '#5aa9ae') })],
   ['life-expectancy-by-country', card({ kicker: 'Ranking guide', title: 'Life Expectancy by Country', sub: 'The countries with the highest and the lowest life expectancy at birth.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['about', card({ kicker: 'About', title: 'About the Diplomatica Factbook', sub: 'Who runs it, where the data comes from, and how every figure stays cited.', foot: 'Independent, free, open data for people and AI', side: worldSvg(() => '#9fcfd2') })],
+  ['business-day-api', card({ kicker: 'Business-day API', title: 'Working Days and Holidays API', sub: 'Is it a working day? Add working days, count them, with China’s make-up workdays and official notices.', foot: 'Free JSON API and MCP tools, every date cited', side: worldSvg((id) => (id === 'china' ? '#0e5a63' : '#cfe3e4')) })],
+  ['travel-advisories', card({ kicker: 'Travel advisories', title: 'Travel Advisories Compared', sub: 'What the US, UK, Canada, Japan and the Netherlands advise, on one scale, with history.', foot: 'Official government advice, cited and dated', side: worldSvg(() => '#9fcfd2') })],
   ['holidays', card({ kicker: 'Public holidays', title: 'Public Holidays by Country', sub: 'Every national holiday with its weekday, long weekends and a calendar for each year.', foot: 'Dates from python-holidays, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
 ];

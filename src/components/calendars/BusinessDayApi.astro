@@ -1,0 +1,153 @@
+---
+// Business-day API docs, in any language (lang prop): what /v1/workdays/ answers, worked
+// examples computed from the live China calendar, the day kinds and statuses, the calendars
+// confirmed by an official notice, MCP tools, sources and limits.
+// Rendered by /business-day-api/ and /{lang}/business-day-api/.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { getCalendars, getCalendar } from '../../lib/calendars.js';
+import { makeCalendar, dayInfo, nextWorkingDay } from '../../lib/workdays.js';
+import { holidayImage, drawnImageObject } from '../../lib/page-images.js';
+import { workdayStrings } from '../../i18n/workdays.js';
+import { num, list } from '../../i18n/format.js';
+import { localeOf, langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, getEntity } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const W = workdayStrings(lang);
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const intl = localeOf(lang).intl;
+const fmtDate = (iso) => new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const fmtWeekday = (iso) => new Intl.DateTimeFormat(intl, { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const cals = [...getCalendars().values()];
+const total = cals.length;
+
+// Worked examples from China's 2027 calendar (State Council notice).
+const cn = getCalendar('china');
+const cnCal = makeCalendar(cn);
+const Y = 2027;
+const cnYear = cn.years.find((y) => y.year === Y);
+const firstMakeup = cn.days.find((d) => d.kind === 'makeup_workday' && d.date.startsWith(String(Y)));
+const check = dayInfo(cnCal, firstMakeup.date);
+const sfStart = cn.days.find((d) => d.date.startsWith(String(Y)) && d.holiday_id === 'cn-spring-festival' && d.kind === 'holiday').date;
+const next = nextWorkingDay(cnCal, sfStart);
+const src = `${W.notice}${cnYear.notice?.number ? ` ${cnYear.notice.number}` : ''}`;
+const qa = [
+  { id: 'is-working-day', q: W.qaCheckH(fmtDate(firstMakeup.date)), a: W.qaCheckA(fmtDate(firstMakeup.date), fmtWeekday(firstMakeup.date), W.springFestival, src), call: `/v1/workdays/china/check?date=${firstMakeup.date}` },
+  { id: 'working-days', q: W.qaCountH(Y), a: W.qaCountA(Y, n(cnYear.working_days), n(cnYear.makeup_workdays), src), call: `/v1/workdays/china/between?start=${Y}-01-01&end=${Y}-12-31` },
+  { id: 'next-working-day', q: W.qaNextH(fmtDate(sfStart)), a: W.qaNextA(fmtDate(next.date), fmtWeekday(next.date), n(next.skipped.length)), call: `/v1/workdays/china/next?date=${sfStart}` },
+];
+if (!check.working) throw new Error('China make-up day example is not a working day');
+
+const official = cals.flatMap((c) => c.years.filter((y) => y.status !== 'predicted').map((y) => ({ c, y })));
+const title = W.title;
+const description = fitDescription([W.desc(n(total))]);
+const card = { path: '/media/cards/business-day-api.jpg', width: 1200, height: 630, alt: W.imageAlt };
+const fig = { ...holidayImage('china', Y), alt: W.figAlt, caption: W.figCaption };
+const figLd = drawnImageObject(fig, { lang, about: { '@type': 'Place', name: 'China', url: `${SITE}/country/china/` } });
+const url = `${SITE}${L('/business-day-api/')}`;
+const modified = [...cals.map((c) => c.as_of), ...official.map((o) => o.y.notice?.published ?? '')].sort().at(-1);
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: modified,
+    primaryImageOfPage: { '@id': figLd['@id'] }, image: figLd },
+  dataset({
+    path: L('/business-day-api/'), name: W.datasetName, description: W.datasetDesc(total),
+    keywords: ['business days', 'working days', 'public holidays', 'make-up workdays', '调休', 'holiday API'], sourceIds: ['public-holidays', 'cn-state-council-holidays'],
+    distribution: [['application/json', '/v1/calendars/status.json'], ['application/json', '/v1/calendars/china.json']], spatial: { '@type': 'Place', name: 'World' }, modified,
+    variables: [{ '@type': 'PropertyValue', name: 'Working days in the year', propertyID: 'travel.working_days_count' }, { '@type': 'PropertyValue', name: 'Make-up working days', propertyID: 'travel.makeup_workdays' }],
+  }),
+  breadcrumbs([[W.section, L('/business-day-api/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: modified, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const EP = [
+  ['check', 'GET /v1/workdays/{country}/check?date=2027-01-31'],
+  ['next', 'GET /v1/workdays/{country}/next?date=2027-02-05'],
+  ['previous', 'GET /v1/workdays/{country}/previous?date=2027-02-15'],
+  ['add', 'GET /v1/workdays/{country}/add?date=2027-09-30&days=3'],
+  ['between', 'GET /v1/workdays/{country}/between?start=2027-01-01&end=2027-12-31'],
+  ['batch', 'POST /v1/workdays/batch'],
+];
+const noticeUrl = (y) => y.notice?.url;
+---
+<Base title={title} description={description} jsonld={jsonld} image={card} markdown={lang === 'en' ? '/business-day-api.md' : undefined}>
+  <nav class="breadcrumb">{W.section}</nav>
+  <h1>{lang === 'en' ? titleCase(W.h1) : W.h1}</h1>
+  <p class="lede">{W.lede(n(total))}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p><p class="small"><code>{x.call}</code></p></div>)}
+    </div>
+  </section>
+
+  <PageFigure img={fig} caption={W.figCaption}>
+    {W.figCredit} <a href={`/holidays/china/${Y}/`}>{W.calendarLink(placeName(getEntity('china'), lang), Y)}</a>
+  </PageFigure>
+
+  <section class="section" aria-labelledby="h-endpoints">
+    <h2 id="h-endpoints">{W.endpointsH}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{W.thEndpoint}</th><th>{W.thReturns}</th></tr></thead>
+        <tbody>
+          {EP.map(([k, path]) => <tr><td><code>{path}</code></td><td>{W.ep[k]}</td></tr>)}
+          <tr><td><a href="/v1/calendars/china.json"><code>/v1/calendars/&#123;country&#125;.json</code></a></td><td>{W.ep.calendar}</td></tr>
+          <tr><td><a href="/v1/calendars/status.json"><code>/v1/calendars/status.json</code></a></td><td>{W.ep.status}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>{W.paramsH}</h3>
+    <ul>
+      {Object.entries(W.params).map(([k, v]) => <li><code>{k}</code>: {v}</li>)}
+    </ul>
+    <pre><code>curl "{SITE}/v1/workdays/china/add?date=2027-09-30&amp;days=3"
+curl -X POST {SITE}/v1/workdays/batch -H "content-type: application/json" \
+  -d '&#123;"requests":[&#123;"country":"CN","op":"check","date":"2027-01-31"&#125;,&#123;"country":"JP","op":"next","date":"2027-05-03"&#125;]&#125;'</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="h-kinds">
+    <h2 id="h-kinds">{W.kindsH}</h2>
+    <p>{W.kindsIntro}</p>
+    <ul>{Object.entries(W.kinds).map(([k, v]) => <li><code>{k}</code>: {v}</li>)}</ul>
+  </section>
+
+  <section class="section" aria-labelledby="h-status">
+    <h2 id="h-status">{W.statusH}</h2>
+    <p>{W.statusIntro(n(total))}</p>
+    <ul>{Object.entries(W.statuses).map(([k, v]) => <li><code>{k}</code>: {v}</li>)}</ul>
+    <h3>{W.officialH}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{W.thPlace}</th><th class="num">{W.thYear}</th><th>{W.thStatus}</th><th class="num">{W.thWorking}</th><th>{W.thNotice}</th></tr></thead>
+        <tbody>
+          {official.map(({ c, y }) => (
+            <tr>
+              <td><a href={L(`/country/${c.entity.id}/`)}>{placeName(getEntity(c.entity.id), lang)}</a></td>
+              <td class="num"><a href={`/holidays/${c.entity.id}/${y.year}/`}>{y.year}</a></td>
+              <td><code>{y.status}</code></td>
+              <td class="num">{n(y.working_days)}</td>
+              <td>{noticeUrl(y) ? <a href={noticeUrl(y)} rel="external">{y.notice.number ?? y.notice.title}</a> : y.notice?.title}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">{W.nextNotice}</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-mcp">
+    <h2 id="h-mcp">{W.mcpH}</h2>
+    <p>{W.mcpText} <a href="/mcp-server/">MCP</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-sources">
+    <h2 id="h-sources">{W.sourcesH}</h2>
+    <p>{W.sourcesText} <a href="https://github.com/vacanza/holidays" rel="external">python-holidays</a> · <a href={cnYear.notice?.url} rel="external">{cnYear.notice?.title}</a></p>
+    <h2>{W.limitsH}</h2>
+    <p>{W.limitsText}</p>
+  </section>
+</Base>

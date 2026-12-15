@@ -1,0 +1,6 @@
+{
+ "entity_id": "falkland-islands",
+ "snapshots": [
+  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-08-10","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/falkland-islands","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"}
+ ]
+}
