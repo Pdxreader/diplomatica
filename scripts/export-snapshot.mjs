@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the free open-data snapshot published on Hugging Face, Kaggle and Zenodo:
+// Builds the free open-data snapshot published on Hugging Face, Kaggle, Zenodo and AWS:
 // the current value of every public field for every entity, one row per fact.
 // Only rows whose license allows commercial reuse without conditions go in (the same
 // gate as paid bulk files), so `facts-cited`, third-party and community rows stay out.
@@ -9,6 +9,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { parquetWriteBuffer } from 'hyparquet-writer';
 import { getEntities, currentValues, fact, getField, getLicenses, publicFields, getSources, SITE } from '../src/lib/data.js';
 
 const OUT = path.resolve(process.argv[2] || 'exports/open-snapshot');
@@ -46,6 +47,29 @@ fs.writeFileSync(path.join(OUT, 'fields.csv'), csv(['key', 'label', 'category', 
 const sources = [...getSources().values()].filter((s) => usedSources.has(s.id));
 fs.writeFileSync(path.join(OUT, 'sources.csv'), csv(['id', 'publisher', 'dataset', 'url', 'license_id'], sources));
 
+// Parquet copies of the same tables, for Athena, DuckDB, pandas and Spark. Numbers stay
+// numbers (value_num, rankable); everything else is text, and blanks are nulls.
+const NUM = new Set(['value_num']);
+const BOOL = new Set(['rankable']);
+const parquet = (file, cols, list) => {
+  const columnData = cols.map((c) => {
+    const type = NUM.has(c) ? 'DOUBLE' : BOOL.has(c) ? 'BOOLEAN' : 'STRING';
+    const data = list.map((r) => {
+      const v = r[c];
+      if (v == null || v === '') return null;
+      if (type === 'DOUBLE') return Number.isFinite(Number(v)) ? Number(v) : null;
+      if (type === 'BOOLEAN') return Boolean(v);
+      return String(v);
+    });
+    return { name: c, data, type };
+  });
+  fs.writeFileSync(path.join(OUT, file), Buffer.from(parquetWriteBuffer({ columnData })));
+};
+parquet('facts.parquet', factCols, rows);
+parquet('entities.parquet', ['id', 'name', 'name_official', 'kind', 'region', 'iso2', 'iso3', 'm49', 'gec', 'capital', 'parent_id'], getEntities());
+parquet('fields.parquet', ['key', 'label', 'category', 'unit', 'value_type', 'rankable'], publicFields());
+parquet('sources.parquet', ['id', 'publisher', 'dataset', 'url', 'license_id'], sources);
+
 const title = 'Diplomatica Factbook: open country facts (successor to the CIA World Factbook)';
 const summary = `Current facts about ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, one row per fact, each with its period, source, license and citation. Starts from the final CIA World Factbook (public domain, discontinued February 2026) with newer figures from U.S. government and other open sources.`;
 const licenseList = [...new Set(rows.map((r) => r.license_id))].map((id) => `- ${licenses.get(id).name}: ${rows.filter((r) => r.license_id === id).length} rows`).join('\n');
@@ -80,10 +104,12 @@ Website: ${SITE} · API: ${SITE}/data/ · MCP server: ${SITE}/mcp-server/ · Sna
 
 | File | Rows | What it is |
 | --- | --- | --- |
-| facts.csv / facts.jsonl | ${rows.length} | One current fact per entity and field |
-| entities.csv | ${getEntities().length} | Countries, territories and oceans with ISO, M49 and CIA codes |
-| fields.csv | ${publicFields().length} | Field keys (\`category.field_name\`, never renamed), labels and units |
-| sources.csv | ${sources.length} | Publisher, dataset and license of each source |
+| facts.csv / facts.jsonl / facts.parquet | ${rows.length} | One current fact per entity and field |
+| entities.csv / .parquet | ${getEntities().length} | Countries, territories and oceans with ISO, M49 and CIA codes |
+| fields.csv / .parquet | ${publicFields().length} | Field keys (\`category.field_name\`, never renamed), labels and units |
+| sources.csv / .parquet | ${sources.length} | Publisher, dataset and license of each source |
+
+The Parquet files hold the same rows as the CSV files, with \`value_num\` stored as a number, for Amazon Athena, DuckDB, pandas and Spark.
 
 Each fact row has \`period\` (the year the figure describes; most values are estimates), \`source\`, \`license_id\`, a ready-made \`cite\` string and the fact's permanent \`url\`. \`value_text\` is the value as published; \`value_num\` is its number where there is one.
 
