@@ -1,5 +1,6 @@
 // OpenAPI 3.1 description of the static JSON API, for Custom GPT actions, API directories and code generators.
 import { SITE, getEntities, publicFields, CATEGORIES } from '../../lib/data.js';
+import { CONTACT_EMAIL } from '../../lib/seo.js';
 
 const fact = {
   type: 'object',
@@ -19,6 +20,23 @@ const ok = (description, schema) => ({ 200: { description, content: { 'applicati
 const idParam = { name: 'id', in: 'path', required: true, description: 'Entity id from /v1/entities.json, e.g. "france" or "united-states".', schema: { type: 'string' } };
 const keyParam = { name: 'key', in: 'path', required: true, description: 'Field key from /v1/fields.json, e.g. "people.population".', schema: { type: 'string' } };
 
+const TAGS = [
+  ['Countries', 'Countries, territories and oceans, with all their current facts'],
+  ['Fields', 'The field catalog, one field for every country, and rankings'],
+  ['Comparisons', 'Curated country vs country comparisons'],
+  ['Changes', 'Freshness, changed values and the World Monitor event feed'],
+  ['Security', 'Risk snapshot and sanctions programs by country'],
+  ['Finance', 'Currencies, central bank reference rates and crypto guides'],
+  ['Travel', 'Airports by country'],
+  ['Reference', 'Sources and licenses'],
+];
+const TAG_OF = {
+  listEntities: 'Countries', getEntity: 'Countries', listFields: 'Fields', getField: 'Fields', rankCountries: 'Fields',
+  getFreshness: 'Changes', listChanges: 'Changes', worldMonitor: 'Changes', listSources: 'Reference', listLicenses: 'Reference',
+  riskSnapshot: 'Security', sanctionsByCountry: 'Security', listCurrencies: 'Finance', getCurrency: 'Finance', currencyHistory: 'Finance',
+  listCryptoGuides: 'Finance', airportsByCountry: 'Travel', getAirports: 'Travel', listComparisons: 'Comparisons', getComparison: 'Comparisons',
+};
+
 export function GET() {
   const spec = {
     openapi: '3.1.0',
@@ -26,11 +44,13 @@ export function GET() {
       title: 'Diplomatica Factbook API',
       version: '1.0.0',
       description: `Free, read-only JSON about ${getEntities().length} countries, territories and oceans across ${publicFields().length} fields, the open successor to the CIA World Factbook. No key. Every fact carries source, license, period and a citation. Files are static and cached for an hour.`,
-      contact: { url: `${SITE}/contact/` },
+      contact: { name: 'Diplomatica', url: `${SITE}/contact/`, email: CONTACT_EMAIL },
+      'x-logo': { url: `${SITE}/icon-512.png`, altText: 'Diplomatica Factbook' },
       termsOfService: `${SITE}/terms/`,
     },
     servers: [{ url: SITE }],
-    externalDocs: { url: `${SITE}/data/` },
+    externalDocs: { description: 'API guide and bulk downloads', url: `${SITE}/data/` },
+    tags: TAGS.map(([name, description]) => ({ name, description })),
     paths: {
       '/v1/entities.json': { get: { operationId: 'listEntities', summary: 'List all countries, territories and oceans with ids, ISO codes, capital and population', responses: ok('Entity list', { type: 'object', properties: { count: { type: 'integer' }, data: { type: 'array', items: { type: 'object' } } } }) } },
       '/v1/entities/{id}.json': { get: { operationId: 'getEntity', summary: 'All current facts about one country, grouped by category', parameters: [idParam], responses: ok('Entity with facts', { type: 'object', properties: { entity: { type: 'object' }, url: { type: 'string' }, facts: { type: 'object', description: `Keys are categories: ${CATEGORIES.map((c) => c.id).join(', ')}.`, additionalProperties: { type: 'array', items: { $ref: '#/components/schemas/Fact' } } }, sources: { type: 'array', items: { type: 'object' } } } }) } },
@@ -55,5 +75,6 @@ export function GET() {
     },
     components: { schemas: { Fact: fact } },
   };
+  for (const item of Object.values(spec.paths)) item.get.tags = [TAG_OF[item.get.operationId]];
   return new Response(JSON.stringify(spec, null, 2));
 }
