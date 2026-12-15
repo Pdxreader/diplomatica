@@ -26,6 +26,15 @@ export const ES = {
     'Copia el código. Es un iframe más una línea de crédito con un enlace.',
     'Pégalo en tu página como HTML. En WordPress, usa un bloque HTML personalizado; en Squarespace, un bloque de código; en Wix, Insertar código; en Google Sites, Insertar.',
   ],
+  newsH: 'Substack, Medium y otros boletines',
+  newsP: 'Algunas plataformas de boletines, como Substack y Medium, no aceptan código para insertar. Hay dos maneras de mostrar los mismos datos allí:',
+  news: [
+    'Pega el enlace a una página de país, ranking o comparación en una línea aparte. Substack y la mayoría de las herramientas de boletines lo convierten en una tarjeta de vista previa con el mapa o el gráfico y el título de la página.',
+    'O descarga la versión en imagen de tu widget (el enlace bajo el código), añádela como imagen y usa la línea de crédito, con su enlace, como pie de foto.',
+    'Ghost, WordPress y la mayoría de los creadores de sitios aceptan el código tal cual. En Ghost, usa una tarjeta HTML.',
+  ],
+  imgLink: 'Versión en imagen para boletines (JPEG)',
+  imgNote: 'La imagen muestra texto en inglés y no se actualiza. El widget en vivo sí.',
   termsH: 'Condiciones de uso',
   terms: 'Los widgets son gratuitos para cualquier sitio, también los comerciales. Mantén la línea de crédito bajo el widget: nombra la fuente y enlaza la página de donde salen las cifras. La mayoría de las cifras son de dominio público o CC BY 4.0; cada una muestra su licencia, y nuestra <a href="/sources/" hreflang="en">página de fuentes</a> las enumera todas.',
   quickH: 'Respuestas rápidas',
@@ -35,6 +44,7 @@ export const ES = {
     ['¿Los widgets rastrean a mis lectores?', 'No. Los widgets no usan cookies ni ejecutan código de analítica o publicidad. Cargan una página y un pequeño archivo de datos de diplomatica.io, y nada más.'],
     ['¿Puedo cambiar el tamaño o los colores?', 'Cambia el ancho y el alto en el código para adaptarlo a tu diseño. Elige claro, oscuro o según el ajuste del sistema del lector. La ficha funciona desde unos 300 píxeles de ancho.'],
     ['¿En qué idiomas están disponibles?', 'Inglés, español, chino, japonés, coreano, árabe, francés, portugués y alemán. Los nombres de países, los números y las fechas siguen el idioma que elijas.'],
+    ['¿Puedo usar un widget en un boletín de Substack?', 'Substack no acepta código iframe. Pega el enlace de la página en una línea aparte para obtener una tarjeta de vista previa, o sube la versión en imagen y deja la línea de crédito con su enlace como pie de foto.'],
   ],
   card: {
     more: (n) => `Más sobre ${n} en diplomatica.io`,

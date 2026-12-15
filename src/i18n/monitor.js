@@ -28,6 +28,14 @@ const EN = {
   followH: 'Follow the World Monitor',
   follow: { rss: 'RSS feed', json: 'JSON Feed', api: 'JSON API' },
   followNote: 'Add the RSS feed to any feed reader to see new entries as they are published.',
+  chatH: 'Get updates in Slack, Discord or your own tools',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> in the channel, send <code>/feed subscribe {rss}</code>. If Slack does not know the command, add Slack\'s <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">RSS app</a> first.',
+    '<b>Discord:</b> Discord has no built-in feed support. Add a feed bot such as <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (free and open source) to your server and give it the RSS address.',
+    '<b>Automations:</b> in n8n, Zapier, Make or IFTTT, start with an RSS trigger on the same address to post new entries to a channel, a spreadsheet or an email.',
+    '<b>Feed readers:</b> in Feedly, Inoreader, NetNewsWire or any other reader, add the RSS address as a new feed.',
+  ],
   quickH: 'Quick answers',
   qa: [
     ['What changed most recently?', (x) => `The latest entry is from ${x.latestDate}: ${x.latestTitle}.`],
@@ -83,6 +91,14 @@ const ES = {
   followH: 'Seguir el Monitor mundial',
   follow: { rss: 'Feed RSS', json: 'JSON Feed', api: 'API JSON' },
   followNote: 'Añade el feed RSS a cualquier lector de feeds para ver las nuevas entradas en cuanto se publican.',
+  chatH: 'Recibir novedades en Slack, Discord o tus herramientas',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> en el canal, envía <code>/feed subscribe {rss}</code>. Si Slack no reconoce el comando, añade antes la <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">app RSS de Slack</a> (en inglés).',
+    '<b>Discord:</b> Discord no lee feeds por sí solo. Añade a tu servidor un bot de feeds como <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (gratuito y de código abierto) y dale la dirección RSS.',
+    '<b>Automatizaciones:</b> en n8n, Zapier, Make o IFTTT, empieza con un disparador RSS con la misma dirección para publicar las nuevas entradas en un canal, una hoja de cálculo o un correo.',
+    '<b>Lectores de feeds:</b> en Feedly, Inoreader, NetNewsWire o cualquier otro lector, añade la dirección RSS como un feed nuevo.',
+  ],
   quickH: 'Respuestas rápidas',
   qa: [
     ['¿Qué cambió más recientemente?', (x) => `La última entrada es del ${x.latestDate}: ${x.latestTitle}.`],
@@ -138,6 +154,14 @@ const ZH = {
   followH: '订阅世界动态监测',
   follow: { rss: 'RSS 订阅源', json: 'JSON Feed', api: 'JSON API' },
   followNote: '将 RSS 订阅源添加到任意阅读器，即可在新记录发布时看到它们。',
+  chatH: '在 Slack、Discord 或你自己的工具中接收更新',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack：</b>在频道中发送 <code>/feed subscribe {rss}</code>。如果 Slack 无法识别该命令，请先添加 Slack 的 <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">RSS 应用</a>（英文）。',
+    '<b>Discord：</b>Discord 本身不支持订阅源。请在服务器中添加 <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a>（免费开源）等订阅源机器人，并提供 RSS 地址。',
+    '<b>自动化：</b>在 n8n、Zapier、Make 或 IFTTT 中，以同一地址的 RSS 触发器开始，把新记录发送到频道、电子表格或电子邮件。',
+    '<b>阅读器：</b>在 Feedly、Inoreader、NetNewsWire 或其他阅读器中，把 RSS 地址添加为新的订阅源。',
+  ],
   quickH: '快速解答',
   qa: [
     ['最近有什么变化？', (x) => `最新一条记录来自${x.latestDate}：${x.latestTitle}。`],
@@ -193,6 +217,14 @@ const JA = {
   followH: 'ワールドモニターをフォローする',
   follow: { rss: 'RSS フィード', json: 'JSON Feed', api: 'JSON API' },
   followNote: 'RSS フィードをフィードリーダーに追加すると、新しいエントリーが公開され次第表示されます。',
+  chatH: 'Slack、Discord、各種ツールで更新を受け取る',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack：</b>チャンネルで <code>/feed subscribe {rss}</code> を送信します。コマンドが認識されない場合は、先に Slack の<a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">RSS アプリ</a>（英語）を追加してください。',
+    '<b>Discord：</b>Discord には標準のフィード機能がありません。<a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a>（無料・オープンソース）などのフィードボットをサーバーに追加し、RSS のアドレスを設定します。',
+    '<b>自動化：</b>n8n、Zapier、Make、IFTTT で同じアドレスの RSS トリガーを使うと、新しいエントリーをチャンネル、スプレッドシート、メールに送れます。',
+    '<b>フィードリーダー：</b>Feedly、Inoreader、NetNewsWire などのリーダーで、RSS のアドレスを新しいフィードとして追加します。',
+  ],
   quickH: 'よくある質問',
   qa: [
     ['最近何が変わりましたか？', (x) => `最新のエントリーは${x.latestDate}のものです：${x.latestTitle}。`],
@@ -248,6 +280,14 @@ const KO = {
   followH: '세계 모니터 구독하기',
   follow: { rss: 'RSS 피드', json: 'JSON Feed', api: 'JSON API' },
   followNote: 'RSS 피드를 피드 리더에 추가하면 새 항목이 게시되는 대로 볼 수 있습니다.',
+  chatH: 'Slack, Discord 또는 사용하는 도구에서 업데이트 받기',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> 채널에서 <code>/feed subscribe {rss}</code> 을(를) 보내세요. Slack이 명령을 인식하지 못하면 먼저 Slack의 <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">RSS 앱</a>(영어)을 추가하세요.',
+    '<b>Discord:</b> Discord에는 기본 피드 기능이 없습니다. <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a>(무료, 오픈 소스) 같은 피드 봇을 서버에 추가하고 RSS 주소를 입력하세요.',
+    '<b>자동화:</b> n8n, Zapier, Make, IFTTT에서 같은 주소의 RSS 트리거로 시작하면 새 항목을 채널, 스프레드시트, 이메일로 보낼 수 있습니다.',
+    '<b>피드 리더:</b> Feedly, Inoreader, NetNewsWire 등 어떤 리더에서든 RSS 주소를 새 피드로 추가하세요.',
+  ],
   quickH: '빠른 답변',
   qa: [
     ['최근에 무엇이 바뀌었나요?', (x) => `가장 최근 항목은 ${x.latestDate}의 것입니다: ${x.latestTitle}.`],
@@ -303,6 +343,14 @@ const AR = {
   followH: 'تابع المرصد العالمي',
   follow: { rss: 'خلاصة RSS', json: 'JSON Feed', api: 'واجهة JSON' },
   followNote: 'أضف خلاصة RSS إلى أي قارئ خلاصات لترى الإدخالات الجديدة فور نشرها.',
+  chatH: 'تلقَّ التحديثات في Slack أو Discord أو أدواتك',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> في القناة، أرسل <span dir="ltr"><code>/feed subscribe {rss}</code></span>. إذا لم يتعرّف Slack على الأمر، فأضف أولًا <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">تطبيق RSS في Slack</a> (بالإنجليزية).',
+    '<b>Discord:</b> لا يدعم Discord الخلاصات بنفسه. أضف إلى خادمك روبوت خلاصات مثل <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (مجاني ومفتوح المصدر) وأعطه عنوان RSS.',
+    '<b>الأتمتة:</b> في n8n أو Zapier أو Make أو IFTTT، ابدأ بمشغّل RSS على العنوان نفسه لنشر الإدخالات الجديدة في قناة أو جدول بيانات أو بريد إلكتروني.',
+    '<b>قارئات الخلاصات:</b> في Feedly أو Inoreader أو NetNewsWire أو أي قارئ آخر، أضف عنوان RSS كخلاصة جديدة.',
+  ],
   quickH: 'إجابات سريعة',
   qa: [
     ['ما الذي تغيّر مؤخرًا؟', (x) => `أحدث إدخال بتاريخ ${x.latestDate}: ${x.latestTitle}.`],
@@ -358,6 +406,14 @@ const FR = {
   followH: 'Suivre le Moniteur mondial',
   follow: { rss: 'Flux RSS', json: 'JSON Feed', api: 'API JSON' },
   followNote: 'Ajoutez le flux RSS à n\'importe quel lecteur de flux pour voir les nouvelles entrées dès leur publication.',
+  chatH: 'Recevoir les nouveautés dans Slack, Discord ou vos outils',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack :</b> dans le canal, envoyez <code>/feed subscribe {rss}</code>. Si Slack ne reconnaît pas la commande, ajoutez d’abord l’<a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">app RSS de Slack</a> (en anglais).',
+    '<b>Discord :</b> Discord ne lit pas les flux par lui-même. Ajoutez à votre serveur un bot de flux comme <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (gratuit et open source) et donnez-lui l’adresse RSS.',
+    '<b>Automatisations :</b> dans n8n, Zapier, Make ou IFTTT, partez d’un déclencheur RSS sur la même adresse pour publier les nouvelles entrées dans un canal, un tableur ou un e-mail.',
+    '<b>Lecteurs de flux :</b> dans Feedly, Inoreader, NetNewsWire ou tout autre lecteur, ajoutez l’adresse RSS comme nouveau flux.',
+  ],
   quickH: 'Réponses rapides',
   qa: [
     ['Qu\'est-ce qui a changé récemment ?', (x) => `La dernière entrée date du ${x.latestDate} : ${x.latestTitle}.`],
@@ -413,6 +469,14 @@ const PT = {
   followH: 'Acompanhe o Monitor mundial',
   follow: { rss: 'Feed RSS', json: 'JSON Feed', api: 'API JSON' },
   followNote: 'Adicione o feed RSS a qualquer leitor de feeds para ver as novas entradas assim que forem publicadas.',
+  chatH: 'Receber novidades no Slack, no Discord ou nas suas ferramentas',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> no canal, envie <code>/feed subscribe {rss}</code>. Se o Slack não reconhecer o comando, adicione antes o <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">app RSS do Slack</a> (em inglês).',
+    '<b>Discord:</b> o Discord não lê feeds sozinho. Adicione ao seu servidor um bot de feeds como o <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (gratuito e de código aberto) e informe o endereço RSS.',
+    '<b>Automações:</b> no n8n, Zapier, Make ou IFTTT, comece com um gatilho RSS no mesmo endereço para publicar as novas entradas em um canal, uma planilha ou um e-mail.',
+    '<b>Leitores de feeds:</b> no Feedly, Inoreader, NetNewsWire ou qualquer outro leitor, adicione o endereço RSS como um novo feed.',
+  ],
   quickH: 'Respostas rápidas',
   qa: [
     ['O que mudou mais recentemente?', (x) => `A entrada mais recente é de ${x.latestDate}: ${x.latestTitle}.`],
@@ -468,6 +532,14 @@ const DE = {
   followH: 'Den Weltmonitor abonnieren',
   follow: { rss: 'RSS-Feed', json: 'JSON Feed', api: 'JSON-API' },
   followNote: 'Fügen Sie den RSS-Feed einem Feedreader hinzu, um neue Einträge zu sehen, sobald sie erscheinen.',
+  chatH: 'Neuigkeiten in Slack, Discord oder Ihren Tools erhalten',
+  // {rss} is replaced with the feed's full address.
+  chat: [
+    '<b>Slack:</b> Senden Sie im Kanal <code>/feed subscribe {rss}</code>. Kennt Slack den Befehl nicht, fügen Sie zuerst die <a href="https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack" hreflang="en" rel="noopener">RSS-App von Slack</a> (auf Englisch) hinzu.',
+    '<b>Discord:</b> Discord liest von sich aus keine Feeds. Fügen Sie Ihrem Server einen Feed-Bot wie <a href="https://monitorss.xyz/" hreflang="en" rel="noopener">MonitoRSS</a> (kostenlos und quelloffen) hinzu und geben Sie ihm die RSS-Adresse.',
+    '<b>Automatisierungen:</b> Starten Sie in n8n, Zapier, Make oder IFTTT mit einem RSS-Trigger auf dieselbe Adresse, um neue Einträge in einen Kanal, eine Tabelle oder eine E-Mail zu senden.',
+    '<b>Feedreader:</b> Fügen Sie in Feedly, Inoreader, NetNewsWire oder einem anderen Reader die RSS-Adresse als neuen Feed hinzu.',
+  ],
   quickH: 'Kurze Antworten',
   qa: [
     ['Was hat sich zuletzt geändert?', (x) => `Der neueste Eintrag ist vom ${x.latestDate}: ${x.latestTitle}.`],

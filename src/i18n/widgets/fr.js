@@ -26,6 +26,15 @@ export const FR = {
     'Copiez le code. C’est un iframe suivi d’une ligne de crédit avec un lien.',
     'Collez-le dans votre page en HTML. Dans WordPress, utilisez un bloc HTML personnalisé ; dans Squarespace, un bloc Code ; dans Wix, Intégrer du code ; dans Google Sites, Intégrer.',
   ],
+  newsH: 'Substack, Medium et autres lettres d’information',
+  newsP: 'Certaines plateformes de lettres d’information, dont Substack et Medium, n’acceptent pas le code d’intégration. Deux façons d’y montrer les mêmes données :',
+  news: [
+    'Collez le lien d’une page pays, classement ou comparaison seul sur une ligne. Substack et la plupart des outils de lettres d’information le transforment en carte d’aperçu avec la carte ou le graphique et le titre de la page.',
+    'Ou téléchargez la version image de votre widget (le lien sous le code), ajoutez-la comme image et utilisez la ligne de crédit, avec son lien, comme légende.',
+    'Ghost, WordPress et la plupart des créateurs de sites acceptent le code tel quel. Dans Ghost, utilisez une carte HTML.',
+  ],
+  imgLink: 'Version image pour les lettres d’information (JPEG)',
+  imgNote: 'L’image affiche du texte en anglais et ne se met pas à jour. Le widget en direct, si.',
   termsH: 'Conditions d’utilisation',
   terms: 'Les widgets sont gratuits pour tout site, y compris commercial. Merci de garder la ligne de crédit sous le widget : elle nomme la source et renvoie à la page d’où viennent les chiffres. La plupart des chiffres sont dans le domaine public ou sous CC BY 4.0 ; chacun indique sa licence, et notre <a href="/sources/" hreflang="en">page des sources</a> les recense toutes.',
   quickH: 'Réponses rapides',
@@ -35,6 +44,7 @@ export const FR = {
     ['Les widgets pistent-ils mes lecteurs ?', 'Non. Les widgets ne déposent aucun cookie et n’exécutent aucun code d’analyse ou de publicité. Ils chargent une page et un petit fichier de données depuis diplomatica.io, rien d’autre.'],
     ['Puis-je changer la taille ou les couleurs ?', 'Modifiez la largeur et la hauteur dans le code selon votre mise en page. Choisissez clair, sombre ou selon le réglage système du lecteur. La fiche fonctionne à partir d’environ 300 pixels de large.'],
     ['Quelles langues sont disponibles ?', 'Anglais, espagnol, chinois, japonais, coréen, arabe, français, portugais et allemand. Les noms de pays, les nombres et les dates suivent la langue choisie.'],
+    ['Puis-je utiliser un widget dans une lettre Substack ?', 'Substack n’accepte pas le code iframe. Collez le lien de la page seul sur une ligne pour obtenir une carte d’aperçu, ou téléversez la version image et gardez la ligne de crédit avec son lien comme légende.'],
   ],
   card: {
     more: (n) => `En savoir plus : ${n} sur diplomatica.io`,

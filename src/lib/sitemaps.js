@@ -79,7 +79,7 @@ export const SITEMAPS = {
   // Airports by country (OurAirports): the hub and one page per place.
   airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5, airportImage(p.entity.id) ? [airportImage(p.entity.id).path] : []])],
   // Country vs country: the hub and each curated pair.
-  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [...mapOf(p.a.id), ...mapOf(p.b.id)]])],
+  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 
