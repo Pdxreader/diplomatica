@@ -1,0 +1,7 @@
+{
+ "entity_id": "saint-kitts-and-nevis",
+ "snapshots": [
+  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-01-05","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"us","level_native":1,"level_text":"Level 1: Exercise normal precautions","level_norm":1,"regional":false,"issued_at":"2026-07-06","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kna.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+ ]
+}

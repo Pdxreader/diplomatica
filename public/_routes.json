@@ -1,1 +1,1 @@
-{"version":1,"include":["/mcp","/mcp/"],"exclude":[]}
+{"version":1,"include":["/mcp","/mcp/","/v1/workdays","/v1/workdays/*","/v1/advisories/history/*","/v1/advisories/changes"],"exclude":[]}

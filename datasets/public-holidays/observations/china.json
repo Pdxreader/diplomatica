@@ -1,6 +1,32 @@
 [
  {
   "entity_id": "china",
+  "period": "2026",
+  "as_of": "2026-12-15",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-15",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.makeup_workdays",
+  "value": {
+   "list": [
+    "4 January (Sunday)",
+    "14 February (Saturday)",
+    "28 February (Saturday)",
+    "9 May (Saturday)",
+    "20 September (Sunday)",
+    "10 October (Saturday)"
+   ],
+   "ordered": true
+  },
+  "value_num": 6,
+  "unit": "days",
+  "note": "Weekend days that are working days, to make up for a weekday given off next to a holiday."
+ },
+ {
+  "entity_id": "china",
   "period": "2027",
   "as_of": "2026-12-08",
   "source_id": "public-holidays",
@@ -129,5 +155,37 @@
   "value_num": null,
   "unit": null,
   "note": "The usual weekly days off for offices and schools. Some regions or sectors differ."
+ },
+ {
+  "entity_id": "china",
+  "period": "2027",
+  "as_of": "2026-12-15",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-15",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.working_days_count",
+  "value": 248,
+  "value_num": 248,
+  "unit": "days",
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+ },
+ {
+  "entity_id": "china",
+  "period": "2026",
+  "as_of": "2026-12-15",
+  "source_id": "public-holidays",
+  "license_id": "mit",
+  "method": "derived",
+  "retrieved_at": "2026-12-15",
+  "release": "python-holidays 0.110",
+  "url": "https://github.com/vacanza/holidays",
+  "field_key": "travel.working_days_count",
+  "value": 248,
+  "value_num": 248,
+  "unit": "days",
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
  }
 ]

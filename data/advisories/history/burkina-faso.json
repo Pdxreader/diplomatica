@@ -1,0 +1,7 @@
+{
+ "entity_id": "burkina-faso",
+ "snapshots": [
+  {"issuer":"uk","level_native":4,"level_text":"The FCDO advises against all travel to the whole country.","level_norm":4,"regional":false,"issued_at":"2026-10-26","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/burkina-faso","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"us","level_native":4,"level_text":"Level 4: Do not travel (due to crime, kidnapping, terrorism, and health)","level_norm":4,"regional":false,"issued_at":"2026-05-03","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bfa.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"}
+ ]
+}

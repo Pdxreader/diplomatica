@@ -1,0 +1,12 @@
+{
+  "id": "cn-state-council-holidays",
+  "publisher": "General Office of the State Council of the People's Republic of China",
+  "dataset": "Notices on holiday arrangements (国务院办公厅关于部分节假日安排的通知)",
+  "url": "https://www.gov.cn/zhengce/",
+  "license_id": "public-domain-prc-official",
+  "cadence": "yearly; the next year's notice usually comes out in late October or early November",
+  "priority": 70,
+  "last_checked": "2026-12-15",
+  "short_name": "State Council notice",
+  "refresh": "Enter each new notice in notices.json by hand, then npm run build:notices"
+}

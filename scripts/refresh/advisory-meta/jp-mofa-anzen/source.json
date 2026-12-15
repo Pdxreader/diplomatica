@@ -1,0 +1,12 @@
+{
+  "id": "jp-mofa-anzen",
+  "publisher": "Ministry of Foreign Affairs of Japan (外務省)",
+  "dataset": "Overseas Safety Information Open Data (海外安全情報オープンデータ)",
+  "url": "https://www.ezairyu.mofa.go.jp/html/opendata/index.html",
+  "license_id": "mofa-japan-opendata",
+  "cadence": "updated when a danger level changes; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-15",
+  "short_name": "Japan MOFA",
+  "refresh": "npm run refresh:travel"
+}

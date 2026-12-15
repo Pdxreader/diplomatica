@@ -1,0 +1,6 @@
+{
+ "entity_id": "gaza-strip",
+ "snapshots": [
+  {"issuer":"uk","level_native":3,"level_text":"The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts.","level_norm":3,"regional":true,"issued_at":"2026-12-01","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/palestine","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"}
+ ]
+}
