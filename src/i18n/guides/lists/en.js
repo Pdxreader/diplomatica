@@ -1,0 +1,187 @@
+// English text for the list guides: answer pages for common searches (see
+// src/lib/list-guides.js). x is built from live, cited data: names already in the
+// language, numbers already formatted. Other languages have the same keys.
+export const EN = {
+  lists: {
+    common: {
+      th: {
+        rank: 'Rank', country: 'Country', gdp: 'GDP (nominal)', ppp: 'GDP (PPP)', pcNominal: 'GDP per person', pcPpp: 'GDP per person (PPP)',
+        population: 'Population', density: 'People per sq km', source: 'Source', area: 'Area (sq km)', areaMi: 'Area (sq mi)',
+        continent: 'Continent', zones: 'Time zones', offsets: 'Standard offsets', years: 'Life expectancy (years)',
+      },
+      fullH: 'Full rankings',
+      full: (label, n) => `${label}: all ${n} countries`,
+      aboutH: 'About these figures',
+      sources: (list) => `Sources: ${list}. The year of each figure is shown next to it; each country links to its page, where every figure has its source and license.`,
+      doubly: 'doubly landlocked',
+      to: (a, b) => `${a} to ${b}`,
+    },
+    economies: {
+      link: 'Largest economies in the world',
+      hubDesc: 'The 20 largest economies by GDP, with PPP and per person figures.',
+      title: (x) => `Largest economies in the world by GDP (${x.y1})`,
+      h1: 'Largest economies in the world',
+      desc: (x) => `The 20 largest economies by nominal GDP, led by ${x.n1} at ${x.v1} (${x.y1}), with GDP at PPP and GDP per person, each with its source and year.`,
+      imageAlt: 'Largest economies in the world',
+      lede: (x) => `${cap(x.n1)} has the largest economy in the world, with a nominal GDP of ${x.v1} in ${x.y1}, followed by ${x.n2} (${x.v2}) and ${x.n3} (${x.v3}). Here are the 20 largest, with GDP at purchasing power parity and GDP per person.`,
+      qa: [
+        ['What is the largest economy in the world?', (x) => `${cap(x.n1)}, with a nominal GDP of ${x.v1} in ${x.y1}. ${cap(x.n2)} is second (${x.v2}) and ${x.n3} third (${x.v3}).`],
+        ['Which country has the largest economy at purchasing power parity?', (x) => `${cap(x.pppTop)}, with a GDP of ${x.pppV} at PPP in ${x.pppY}. PPP adjusts for prices, which are lower in many large developing economies, so the order differs from the nominal ranking.`],
+        ['How many countries have a GDP of more than $1 trillion?', (x) => `${x.trillion}: ${x.trillionList}.`],
+        ['How big is the world economy?', (x) => `About ${x.worldV} in ${x.worldY} at market exchange rates, according to the final edition of the CIA World Factbook.`],
+      ],
+      tables: { top: { h: 'The 20 largest economies by nominal GDP', intro: 'Nominal GDP is in current US dollars at market exchange rates. GDP at PPP and GDP per person are shown for the same countries, with their rank in brackets where there is one.' } },
+      about: [
+        'Most figures are from the World Bank’s World Development Indicators; a few come from national statistics offices or the CIA World Factbook’s final edition where they are newer or the World Bank has none. Exchange rate swings can move a country up or down the nominal ranking even when its economy has not changed much.',
+        'For what nominal GDP, PPP and per person figures each measure, and which one to cite, see GDP explained.',
+      ],
+    },
+    richest: {
+      link: 'Richest countries in the world',
+      hubDesc: 'The 20 richest countries by GDP per person, at PPP and at market rates.',
+      title: (x) => `Richest countries in the world by GDP per person (${x.usY})`,
+      h1: 'Richest countries in the world',
+      desc: (x) => `The 20 richest countries by GDP per person at purchasing power parity, led by ${x.n1}, with GDP per person at market rates and population.`,
+      imageAlt: 'Richest countries in the world',
+      lede: (x) => `Measured by GDP per person at purchasing power parity (PPP), the richest countries are ${x.n1}, ${x.n2} and ${x.n3}. Small, wealthy states dominate the top of the list; ${x.big} is the richest country with more than a million people.`,
+      qa: [
+        ['What is the richest country in the world?', (x) => `By GDP per person at purchasing power parity, ${x.n1} (${x.v1} in ${x.y1}), followed by ${x.n2} and ${x.n3}. Among countries with more than a million people, ${x.big} ranks highest (${x.bigV}).`],
+        ['Is the order the same with GDP per person at market exchange rates?', (x) => `Not quite. At market exchange rates, ${x.nn1} leads with ${x.nv1} per person in ${x.ny1}. Countries with high prices, such as Switzerland and Iceland, rank higher at market rates than at PPP.`],
+        ['Where does the United States rank?', (x) => `${cap(x.us)} ranks ${x.usRank} by GDP per person at PPP, with ${x.usV} in ${x.usY}. It is the richest country with more than 100 million people.`],
+        ['Which country is the poorest?', (x) => `By the same measure, ${x.poorest}, with ${x.poorestV} per person at PPP in ${x.poorestY}.`],
+        ['Does GDP per person show how rich people are?', () => 'Only roughly. It is an average: it says nothing about how income is shared, and in small financial centres it is raised by profits that leave the country and by workers who live across the border.'],
+      ],
+      tables: { top: { h: 'The 20 richest countries by GDP per person (PPP)', intro: 'GDP per person at PPP is in international dollars, which buy the same amount in every country. GDP per person at market exchange rates is shown for comparison, with its rank in brackets.' } },
+      about: [
+        'Most figures are from the World Bank; Monaco and Liechtenstein, which the World Bank does not cover at PPP, are from the CIA World Factbook’s final edition and describe an earlier year. Compare figures of the same year where you can.',
+        'Rich in GDP per person is not the same as high income for most households. For income distribution, see each country’s Gini index and poverty rate on its page.',
+      ],
+    },
+    populous: {
+      link: 'Most populous countries',
+      hubDesc: 'The 20 countries with the most people, with density and sources.',
+      title: (x) => `Most populous countries in the world (${x.y1})`,
+      h1: 'Most populous countries in the world',
+      desc: (x) => `The 20 countries with the most people, led by ${x.n1} (${x.v1}) and ${x.n2}, with population density and the source and year of each figure.`,
+      imageAlt: 'Most populous countries in the world',
+      lede: (x) => `${cap(x.n1)} is the most populous country in the world, with ${x.v1} people in ${x.y1}, ahead of ${x.n2} (${x.v2}) and ${x.n3} (${x.v3}). ${x.over100m} countries have more than 100 million people.`,
+      qa: [
+        ['Which country has the largest population?', (x) => `${cap(x.n1)}, with ${x.v1} people in ${x.y1} (${x.s1}). It passed ${x.n2} in 2023, according to UN estimates.`],
+        ['How many countries have more than 100 million people?', (x) => `${x.over100m}: ${x.over100mList}.`],
+        ['What is the population of the world?', (x) => `About ${x.worldV} in ${x.worldY}, according to the final edition of the CIA World Factbook. UN and World Bank estimates for later years are higher.`],
+        ['Which country has the smallest population?', (x) => `${cap(x.least)}, with about ${x.leastV} people in ${x.leastY}.`],
+      ],
+      tables: { top: { h: 'The 20 most populous countries', intro: 'The latest population estimate for each country, with its year and source, and the number of people per square kilometre.' } },
+      about: [
+        'Population figures are estimates carried forward from each country’s last census, and sources differ. For the largest countries the gap between the World Bank, the UN and national offices can be millions of people.',
+        'Why population figures differ between sources compares them for the ten most populous countries.',
+      ],
+    },
+    largest: {
+      link: 'Largest countries by area',
+      hubDesc: 'The 20 largest countries by area, in square kilometres and miles.',
+      title: 'Largest countries in the world by area',
+      h1: 'Largest countries by area',
+      desc: (x) => `The 20 largest countries by total area, from ${x.n1} (${x.v1}) to the smallest of them, in square kilometres and square miles, with population.`,
+      imageAlt: 'Largest countries in the world by area',
+      lede: (x) => `${cap(x.n1)} is the largest country in the world, with ${x.v1} (${x.v1mi}), ${x.ratio} times the size of ${x.n2}. ${x.over1m} countries cover more than a million square kilometres.`,
+      qa: [
+        ['What is the largest country in the world?', (x) => `${cap(x.n1)}, with a total area of ${x.v1} (${x.v1mi}), about ${x.share} of the world’s land. ${cap(x.n2)} is second (${x.v2}) and ${x.n3} third (${x.v3}).`],
+        ['Is the United States bigger than China?', (x) => `By total area, as the CIA World Factbook measures it, ${x.us} (${x.usV}) is slightly larger than ${x.cn} (${x.cnV}). By land area alone, ${x.cn} is larger: ${x.cnLand} against ${x.usLand}. Other sources that leave out coastal and territorial waters put ${x.cn} ahead.`],
+        ['How many countries are larger than one million square kilometres?', (x) => `${x.over1m}.`],
+      ],
+      tables: { top: { h: 'The 20 largest countries', intro: 'Total area includes land and inland water, as given in the final edition of the CIA World Factbook.' } },
+      about: [
+        'Areas are from the final edition of the CIA World Factbook (public domain). Total area counts land and water such as lakes and reservoirs; sources that measure differently can change the order of close pairs.',
+        'Territories that belong to a country but are listed separately, such as Greenland (Denmark), are not counted in that country’s area here.',
+      ],
+    },
+    smallest: {
+      link: 'Smallest countries in the world',
+      hubDesc: 'The 20 smallest countries, and the smallest on each continent.',
+      title: 'Smallest countries in the world by area',
+      h1: 'Smallest countries in the world',
+      desc: (x) => `The 20 smallest countries by area, from ${x.n1} (${x.v1}) up, with population, and the smallest country on each continent.`,
+      imageAlt: 'Smallest countries in the world',
+      lede: (x) => `${cap(x.n1)} is the smallest country in the world, at ${x.v1}. The five smallest are ${x.top5}.`,
+      qa: [
+        ['What is the smallest country in the world?', (x) => `${cap(x.n1)} (Vatican City), at ${x.v1}, with about ${x.p1} people in ${x.p1y}. It is an enclave inside Rome.`],
+        ['What are the five smallest countries?', (x) => `${cap(x.top5)}.`],
+        ['What is the smallest country on each continent?', (x) => `${cap(x.byContinent)}.`],
+        ['Which countries have the fewest people?', (x) => `${cap(x.least)}, in ${x.leastY}.`],
+      ],
+      tables: { top: { h: 'The 20 smallest countries', intro: 'Total area, smallest first, with each country’s latest population.' } },
+      about: [
+        'Areas are from the final edition of the CIA World Factbook (public domain). The Factbook rounds the Holy See’s total area to 0 sq km, so its land area, 0.44 sq km, is shown.',
+        'Territories such as Gibraltar and Macau would rank among the smallest, but they are not sovereign countries and are not listed here.',
+      ],
+    },
+    landlocked: {
+      link: 'Landlocked countries',
+      hubDesc: 'Every country with no coastline, by continent, and the two doubly landlocked.',
+      title: 'Landlocked countries: the full list by continent',
+      h1: 'Landlocked countries',
+      desc: (x) => `All ${x.count} landlocked countries with no coastline, by continent: the largest, the most populous, and the two that are doubly landlocked.`,
+      imageAlt: 'Landlocked countries of the world',
+      lede: (x) => `${x.count} of the ${x.sov} countries listed here have no coastline. ${cap(x.largest)} is the largest, ${x.mostPop} has the most people, and ${x.doubly} are doubly landlocked.`,
+      qa: [
+        ['How many countries are landlocked?', (x) => `${x.count} of ${x.sov}, by continent: ${x.counts}. North America and Oceania have none.`],
+        ['What is the largest landlocked country?', (x) => `${cap(x.largest)}, with ${x.largestV}. The most populous is ${x.mostPop}, with ${x.mostPopV} people in ${x.mostPopY}.`],
+        ['What does doubly landlocked mean?', (x) => `A doubly landlocked country is surrounded only by other landlocked countries, so reaching the sea means crossing at least two borders. ${cap(x.doubly)} are the only two.`],
+        ['Which countries in South America are landlocked?', (x) => `${cap(x.sa)}. They are the only landlocked countries in the Americas.`],
+        ['Is a country on the Caspian Sea landlocked?', (x) => `Yes. The Caspian Sea has no outlet to the ocean, so ${x.caspian} count as landlocked, as the CIA World Factbook lists them.`],
+      ],
+      tables: { all: { h: 'Every landlocked country', intro: 'Largest first, with its continent, total area and latest population.' } },
+      about: [
+        'A country is counted as landlocked here when the final edition of the CIA World Factbook gives it a coastline of 0 km. Coastlines on lakes and on the Caspian Sea do not count.',
+        'Continents follow the regions of the CIA World Factbook, as on Countries by continent.',
+      ],
+    },
+    timezones: {
+      link: 'Countries with the most time zones',
+      hubDesc: 'Which countries span the most time zones, with their UTC offsets.',
+      title: 'Countries with the most time zones',
+      h1: 'Countries with the most time zones',
+      desc: (x) => `Which countries span the most time zones: ${x.n1} has ${x.c1}. Every country with more than one, with its range of UTC offsets, from the IANA database.`,
+      imageAlt: 'Countries with the most time zones',
+      lede: (x) => `${cap(x.n1)} spans ${x.c1} time zones, more than any other country. ${x.multi} countries use more than one, and ${x.one} use a single time zone.`,
+      qa: [
+        ['Which country has the most time zones?', (x) => `${cap(x.n1)}, with ${x.c1}. Counting every overseas territory, France is often said to have the most, 12; this page counts each country’s own territory, and territories with their own country code are counted separately.`],
+        ['How many time zones does the United States have?', (x) => `${x.usC} across the 50 states and Washington, D.C.: Eastern, Central, Mountain, Pacific, Alaska and Hawaii–Aleutian time. Its territories, such as Puerto Rico and Guam, add more.`],
+        ['Does China have one time zone?', (x) => `Officially, yes: all of ${x.cn} uses Beijing Time, UTC+8. The IANA database also lists Xinjiang time, UTC+6, which is widely used locally, so ${x.cn} shows ${x.cnC} here.`],
+        ['How many countries use only one time zone?', (x) => `${x.one}, including large countries such as ${x.in}.`],
+      ],
+      tables: { top: { h: 'Every country with more than one time zone', intro: 'Distinct standard-time UTC offsets in use in each country, and the range from west to east. Summer time is not counted as an extra zone.' } },
+      about: [
+        'From the IANA tz database, the time zone data that computers and phones use. A time zone here is a distinct standard offset from UTC in use within the country’s own ISO country code.',
+        'Overseas territories with their own country code, such as French Polynesia or Puerto Rico, are counted on their own pages, not with the country they belong to.',
+      ],
+    },
+    lifeexp: {
+      link: 'Life expectancy by country',
+      hubDesc: 'The 20 countries with the highest and the lowest life expectancy.',
+      title: (x) => `Life expectancy by country: highest and lowest (${x.y1})`,
+      h1: 'Life expectancy by country',
+      desc: (x) => `Life expectancy at birth in ${x.count} countries: the 20 highest, led by ${x.n1} (${x.v1}), and the 20 lowest, with the source and year of each figure.`,
+      imageAlt: 'Life expectancy by country',
+      lede: (x) => `A baby born in ${x.n1} can expect to live ${x.v1}, the highest of any country. In ${x.low}, the lowest, it is ${x.lowV}: a gap of about ${x.gap} years.`,
+      qa: [
+        ['Which country has the highest life expectancy?', (x) => `${cap(x.n1)}, at ${x.v1} in ${x.y1} (${x.s1}). Among countries of more than 50 million people, the highest is ${x.bigV}, in ${x.big}.`],
+        ['Which country has the lowest life expectancy?', (x) => `${cap(x.low)}, at ${x.lowV} in ${x.lowY}.`],
+        ['What is the life expectancy in the United States?', (x) => `${x.usV} in ${x.usY}, which ranks ${x.usRank} of ${x.count} countries.`],
+        ['What is the average life expectancy in the world?', (x) => `${cap(x.worldV)} in ${x.worldY}, according to the final edition of the CIA World Factbook.`],
+      ],
+      tables: {
+        highest: { h: 'The 20 highest', intro: 'Life expectancy at birth, in years, for both sexes.' },
+        lowest: { h: 'The 20 lowest', intro: 'Ranked out of every country with a figure.' },
+      },
+      about: [
+        'Life expectancy at birth is how long a newborn would live if death rates at each age stayed as they are in that year. Most figures are from the World Bank; a few are from the UN or the CIA World Factbook.',
+        'It is an average over a whole population, pulled down by deaths in childhood. In countries with low figures, adults who survive childhood often live well past the average.',
+      ],
+    },
+  },
+};
+
+// Capitalise a sentence that starts with a name such as "the United States".
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }

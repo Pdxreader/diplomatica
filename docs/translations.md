@@ -54,6 +54,13 @@ merged into `guideStrings()`), live tables from `src/lib/guides-data.js`. Place 
 CLDR/Wikidata, so sentences put them after a colon or in parentheses where grammar would need an article
 or particle (fr, pt, de, ko).
 
+Eight list guides answer common searches the same way: `/largest-economies-in-the-world/`,
+`/richest-countries-in-the-world/`, `/most-populous-countries/`, `/largest-countries-by-area/`,
+`/smallest-countries-in-the-world/`, `/landlocked-countries/`, `/countries-with-the-most-time-zones/` and
+`/life-expectancy-by-country/`. One template (`src/components/guides/ListGuide.astro`), data and prose
+numbers from `src/lib/list-guides.js`, text under the `lists` key in `src/i18n/guides/lists/{lang}.js`.
+`tests/list-guides.test.mjs` checks the text in every language and the facts the prose states in words.
+
 Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
 
 Long Factbook prose (background, government text and so on) and the full field list stay
@@ -110,3 +117,13 @@ card is one page, `/embed/country/?c={id}&lang={lang}&theme=dark|auto`, filled f
 `/embed/data/cards-{lang}.json` (built from `src/lib/widgets.js`), so it adds one file per
 language rather than one per country. Translated ranking charts are at `/embed/{lang}/rank/{key}/`
 for each translated ranking. Embed pages are noindex and stay out of the sitemaps.
+
+## World Monitor
+
+`/world-monitor/` and its feeds (`feed.xml` RSS, `feed.json` JSON Feed) are in all nine
+languages (`/{lang}/world-monitor/feed.xml` ...). Text is in `src/i18n/monitor.js` (same keys
+in every language; `tests/monitor.test.mjs` checks). Event titles, roles, place names and
+numbers are translated; source names and text values (a travel advisory's wording, a
+Factbook text) stay in English and carry `lang="en"` on the page. The Security Monitor
+(`/security/monitor/`: sanctions, military and conflict data) is English only, like the rest
+of the security section.

@@ -6,6 +6,7 @@ import CardFigure from '../CardFigure.astro';
 // counted from the data at build time.
 import Base from '../../layouts/Base.astro';
 import { freshnessStrings, FRESHNESS_PATH } from '../../i18n/freshness.js';
+import { monitorStrings } from '../../i18n/monitor.js';
 import { strings } from '../../i18n/strings/index.js';
 import { langPath } from '../../i18n/locales.js';
 import { placeName } from '../../i18n/names.js';
@@ -177,7 +178,10 @@ const jsonld = [
 
     <section class="prose" aria-labelledby="h-get">
       <h2 id="h-get">{F.getH}</h2>
-      <ul>{F.get.map((g) => <li set:html={g} />)}</ul>
+      <ul>
+        {F.get.map((g) => <li set:html={g} />)}
+        <li><a href={L('/world-monitor/')}>{monitorStrings(lang).linkText}</a>: {monitorStrings(lang).feedDesc}</li>
+      </ul>
     </section>
   </div>
 </Base>

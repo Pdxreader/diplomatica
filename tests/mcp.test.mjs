@@ -43,6 +43,10 @@ test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () 
   assert.equal(r.structuredContent.results[0].rank, 1);
   const lf = await tool('list_fields', { query: 'gdp', rankable_only: true });
   assert.ok(lf.structuredContent.count > 0);
+  const rc = await tool('recent_changes', { limit: 3 });
+  assert.ok(rc.structuredContent.results.length > 0 && rc.structuredContent.results.every((e) => e.date && e.title && e.cite));
+  const il = await tool('recent_changes', { country: 'Israel', type: 'leader' });
+  assert.ok(il.structuredContent.results.every((e) => e.type === 'leader' && e.changes.every((c) => c.current.source && c.current.license)));
   const bad = await tool('get_country', { country: 'Atlantis' });
   assert.equal(bad.isError, true);
 });
