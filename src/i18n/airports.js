@@ -52,6 +52,11 @@ const en = {
   hubDatasetName: 'Airports by country',
   hubDatasetDesc: (places) => `Counts of open airports by type and of airports with scheduled passenger flights for ${places} countries and territories, from OurAirports (public domain).`,
   imageAlt: 'Airports by country: a world map of airports with scheduled passenger flights',
+  mapH: 'Map of airports',
+  mapAlt: (place, n, scope) => `Map of ${place} showing ${n} airports${{ all: '', scheduled: ' with scheduled flights', main: ' (large and medium airports with scheduled flights)' }[scope]}, labelled with IATA codes. Large airports have bigger red dots.`,
+  mapCaption: (place) => `Airports in ${place}`,
+  mapCredit: 'Large airports are red, others orange; codes are IATA codes. Map: Diplomatica, CC BY 4.0, from OurAirports (public domain) and Natural Earth (public domain).',
+  mapOpen: 'Open the full-size map',
   more: (n) => `${n} more`,
 };
 
@@ -99,6 +104,11 @@ const es = {
   hubDatasetName: 'Aeropuertos por país',
   hubDatasetDesc: (places) => `Número de aeropuertos abiertos por tipo y de aeropuertos con vuelos regulares de pasajeros en ${places} países y territorios, de OurAirports (dominio público).`,
   imageAlt: 'Aeropuertos por país: mapa del mundo de los aeropuertos con vuelos regulares de pasajeros',
+  mapH: 'Mapa de aeropuertos',
+  mapAlt: (place, n, scope) => `Mapa de ${place} con ${n} aeropuertos${{ all: '', scheduled: ' con vuelos regulares', main: ' (aeropuertos grandes y medianos con vuelos regulares)' }[scope]}, marcados con su código IATA. Los aeropuertos grandes tienen puntos rojos más grandes.`,
+  mapCaption: (place) => `Aeropuertos de ${place}`,
+  mapCredit: 'Los aeropuertos grandes en rojo, los demás en naranja; los códigos son códigos IATA. Mapa: Diplomatica, CC BY 4.0, a partir de OurAirports (dominio público) y Natural Earth (dominio público).',
+  mapOpen: 'Abrir el mapa a tamaño completo',
   more: (n) => `${n} más`,
 };
 
@@ -146,6 +156,11 @@ const zh = {
   hubDatasetName: '各国机场',
   hubDatasetDesc: (places) => `${places} 个国家和地区按类型统计的在用机场数量及有定期客运航班的机场数量，来自 OurAirports（公有领域）。`,
   imageAlt: '各国机场：有定期客运航班的机场世界地图',
+  mapH: '机场地图',
+  mapAlt: (place, n, scope) => `${place}地图，标出${n}个机场${{ all: '', scheduled: '（有定期航班）', main: '（有定期航班的大型和中型机场）' }[scope]}及其IATA代码。大型机场用较大的红点表示。`,
+  mapCaption: (place) => `${place}的机场`,
+  mapCredit: '大型机场为红色，其他为橙色；代码为IATA代码。地图：Diplomatica，CC BY 4.0，数据来自OurAirports（公有领域）和Natural Earth（公有领域）。',
+  mapOpen: '查看大图',
   more: (n) => `另外 ${n} 个`,
 };
 
@@ -193,6 +208,11 @@ const ja = {
   hubDatasetName: '国別の空港',
   hubDatasetDesc: (places) => `${places} の国と地域の種類別の運用中空港数と定期旅客便のある空港数。OurAirports（パブリックドメイン）より。`,
   imageAlt: '国別の空港：定期旅客便のある空港の世界地図',
+  mapH: '空港の地図',
+  mapAlt: (place, n, scope) => `${place}の地図。${n}か所の空港${{ all: '', scheduled: '（定期便あり）', main: '（定期便のある大規模・中規模空港）' }[scope]}をIATAコード付きで示しています。大規模空港は大きな赤い点です。`,
+  mapCaption: (place) => `${place}の空港`,
+  mapCredit: '大規模空港は赤、その他はオレンジ。コードはIATAコードです。地図：Diplomatica、CC BY 4.0、OurAirports（パブリックドメイン）とNatural Earth（パブリックドメイン）から作成。',
+  mapOpen: '地図を拡大して開く',
   more: (n) => `ほか ${n} か所`,
 };
 
@@ -240,6 +260,11 @@ const ko = {
   hubDatasetName: '국가별 공항',
   hubDatasetDesc: (places) => `${places}개 국가·지역의 유형별 운영 중 공항 수와 정기 여객편 공항 수. 출처 OurAirports(퍼블릭 도메인).`,
   imageAlt: '국가별 공항: 정기 여객편이 있는 공항의 세계 지도',
+  mapH: '공항 지도',
+  mapAlt: (place, n, scope) => `${place} 지도. 공항 ${n}곳${{ all: '', scheduled: '(정기편 운항)', main: '(정기편이 있는 대형·중형 공항)' }[scope]}을 IATA 코드와 함께 표시합니다. 대형 공항은 큰 빨간 점입니다.`,
+  mapCaption: (place) => `${place}의 공항`,
+  mapCredit: '대형 공항은 빨간색, 그 밖의 공항은 주황색이며 코드는 IATA 코드입니다. 지도: Diplomatica, CC BY 4.0, OurAirports(퍼블릭 도메인)와 Natural Earth(퍼블릭 도메인) 자료로 작성.',
+  mapOpen: '지도 크게 보기',
   more: (n) => `그 밖의 ${n}곳`,
 };
 
@@ -287,6 +312,11 @@ const ar = {
   hubDatasetName: 'المطارات حسب البلد',
   hubDatasetDesc: (places) => `أعداد المطارات العاملة حسب النوع والمطارات ذات رحلات الركاب المنتظمة في ${places} بلدًا وإقليمًا، من OurAirports (ملك عام).`,
   imageAlt: 'المطارات حسب البلد: خريطة العالم للمطارات ذات رحلات الركاب المنتظمة',
+  mapH: 'خريطة المطارات',
+  mapAlt: (place, n, scope) => `خريطة ${place} تُظهر ${n} مطارًا${{ all: '', scheduled: ' ذات رحلات منتظمة', main: ' (المطارات الكبيرة والمتوسطة ذات الرحلات المنتظمة)' }[scope]} مع رموز IATA. المطارات الكبيرة بنقاط حمراء أكبر.`,
+  mapCaption: (place) => `المطارات في ${place}`,
+  mapCredit: 'المطارات الكبيرة بالأحمر والبقية بالبرتقالي، والرموز هي رموز IATA. الخريطة: Diplomatica، بترخيص CC BY 4.0، من بيانات OurAirports (ملكية عامة) وNatural Earth (ملكية عامة).',
+  mapOpen: 'فتح الخريطة بالحجم الكامل',
   more: (n) => `${n} مطارات أخرى`,
 };
 
@@ -334,6 +364,11 @@ const fr = {
   hubDatasetName: 'Aéroports par pays',
   hubDatasetDesc: (places) => `Nombre d’aéroports ouverts par type et d’aéroports avec vols réguliers de passagers dans ${places} pays et territoires, d’après OurAirports (domaine public).`,
   imageAlt: 'Aéroports par pays : carte du monde des aéroports avec vols réguliers de passagers',
+  mapH: 'Carte des aéroports',
+  mapAlt: (place, n, scope) => `Carte de ${place} montrant ${n} aéroports${{ all: '', scheduled: ' avec vols réguliers', main: ' (grands et moyens aéroports avec vols réguliers)' }[scope]}, avec leur code IATA. Les grands aéroports ont des points rouges plus gros.`,
+  mapCaption: (place) => `Aéroports de ${place}`,
+  mapCredit: 'Grands aéroports en rouge, les autres en orange ; les codes sont des codes IATA. Carte : Diplomatica, CC BY 4.0, d’après OurAirports (domaine public) et Natural Earth (domaine public).',
+  mapOpen: 'Ouvrir la carte en grand',
   more: (n) => `${n} autres`,
 };
 
@@ -381,6 +416,11 @@ const pt = {
   hubDatasetName: 'Aeroportos por país',
   hubDatasetDesc: (places) => `Número de aeroportos abertos por tipo e de aeroportos com voos regulares de passageiros em ${places} países e territórios, do OurAirports (domínio público).`,
   imageAlt: 'Aeroportos por país: mapa-múndi dos aeroportos com voos regulares de passageiros',
+  mapH: 'Mapa dos aeroportos',
+  mapAlt: (place, n, scope) => `Mapa de ${place} com ${n} aeroportos${{ all: '', scheduled: ' com voos regulares', main: ' (aeroportos grandes e médios com voos regulares)' }[scope]}, identificados pelo código IATA. Os aeroportos grandes têm pontos vermelhos maiores.`,
+  mapCaption: (place) => `Aeroportos de ${place}`,
+  mapCredit: 'Aeroportos grandes em vermelho, os outros em laranja; os códigos são códigos IATA. Mapa: Diplomatica, CC BY 4.0, a partir de OurAirports (domínio público) e Natural Earth (domínio público).',
+  mapOpen: 'Abrir o mapa em tamanho real',
   more: (n) => `mais ${n}`,
 };
 
@@ -428,6 +468,11 @@ const de = {
   hubDatasetName: 'Flughäfen nach Land',
   hubDatasetDesc: (places) => `Zahl der geöffneten Flughäfen nach Art und der Flughäfen mit Linienflügen für Passagiere in ${places} Ländern und Gebieten, von OurAirports (gemeinfrei).`,
   imageAlt: 'Flughäfen nach Land: Weltkarte der Flughäfen mit Linienflügen für Passagiere',
+  mapH: 'Karte der Flughäfen',
+  mapAlt: (place, n, scope) => `Karte von ${place} mit ${n} Flughäfen${{ all: '', scheduled: ' mit Linienflügen', main: ' (große und mittlere Flughäfen mit Linienflügen)' }[scope]}, beschriftet mit IATA-Codes. Große Flughäfen haben größere rote Punkte.`,
+  mapCaption: (place) => `Flughäfen in ${place}`,
+  mapCredit: 'Große Flughäfen rot, andere orange; die Codes sind IATA-Codes. Karte: Diplomatica, CC BY 4.0, nach OurAirports (gemeinfrei) und Natural Earth (gemeinfrei).',
+  mapOpen: 'Karte in voller Größe öffnen',
   more: (n) => `${n} weitere`,
 };
 

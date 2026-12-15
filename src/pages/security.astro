@@ -1,4 +1,6 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { ownImageObject as pageOwnImage } from '../lib/seo.js';
 // The Security and conflict section: a hub for military, armed conflict, terrorism and risk
 // data. These topics are kept off the main country pages, the header and the footer so that
 // younger students using the site for school don't run into them by accident, but every page
@@ -19,7 +21,9 @@ const seenLabel = new Set();
 for (const g of rankGroups) g.fields = g.fields.filter((f) => !seenLabel.has(f.label) && seenLabel.add(f.label));
 const title = 'Military, armed conflict and security data by country';
 const description = `Armed conflicts and deaths, military spending, conscription, sanctions and a risk snapshot for ${sovereign.length} countries, every figure cited with its source and year.`;
+const pageImg = { path: '/media/charts/travel.us_advisory_level.jpg', width: 1200, height: 630, alt: 'World map of US State Department travel advisory levels by country' };
 const jsonld = [
+  { ...pageOwnImage(pageImg), representativeOfPage: true },
   {
     '@type': 'CollectionPage',
     '@id': `${SITE}/security/`,
@@ -43,6 +47,7 @@ const jsonld = [
   <h1>Military, Conflict and Security Data</h1>
   <SecurityNotice />
   <p class="lede">Armed conflict, military and security figures for {sovereign.length} countries, from the Uppsala Conflict Data Program, the World Bank, the final CIA World Factbook and government travel advisories. Every figure shows its source, license and the year it describes.</p>
+  <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Chart: Diplomatica, CC BY 4.0, from the cited figures on the ranking page.</PageFigure>
 
   <div class="pillars">
     <a class="card" href="/conflicts/"><h2 style="font-size:1.1rem;margin-top:0">Armed conflicts in the world</h2><p>Every active state-based conflict, deaths by country and the world trend since 1989.</p></a>

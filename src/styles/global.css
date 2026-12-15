@@ -514,3 +514,6 @@ html:has(.page-bar) { scroll-padding-top: 124px; }
   section.is-collapsed > .section-head .src { display: none; }
 }
 .sr-fact .m, .sr-leaders .m, .sr-fact .v { unicode-bidi: plaintext; }
+/* Drawn images on holiday, airport and guide pages (src/components/PageFigure.astro). */
+.page-fig { margin: 22px 0 12px; }
+.page-fig figcaption strong { color: var(--ink-2); font-weight: 600; }

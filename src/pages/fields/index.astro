@@ -1,13 +1,18 @@
 ---
+import PageFigure from '../../components/PageFigure.astro';
+import { regionsImage, capitalsImage, drawnImageObject } from '../../lib/page-images.js';
+import { imageStrings } from '../../i18n/images.js';
 import Base from '../../layouts/Base.astro';
 import { publicFields, CATEGORIES, SECURITY_CATEGORIES } from '../../lib/data.js';
 const all = CATEGORIES.map((c) => ({ ...c, fields: publicFields().filter((f) => f.category === c.id) })).filter((g) => g.fields.length);
 const groups = all.filter((g) => !SECURITY_CATEGORIES.has(g.id));
 const security = all.filter((g) => SECURITY_CATEGORIES.has(g.id));
+const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 ---
 <Base title="Country data by topic: every field" description="Every field in the Diplomatica Factbook, from area to youth unemployment, with each country's value side by side, its source and year.">
   <h1 style="margin-top:40px">All Fields</h1>
   <p class="lede">{publicFields().length} fields. Open one to see every country's value on one page. Each field key (like <code>economy.gdp_ppp</code>) is permanent and works in the API.</p>
+  <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
   {groups.map((g) => (
     <section id={g.id}>
       <h2 style="font-size:1.3rem">{g.title}</h2>

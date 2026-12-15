@@ -1,4 +1,6 @@
 ---
+import PageFigure from '../components/PageFigure.astro';
+import { ownImageObject as pageOwnImage } from '../lib/seo.js';
 import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { SITE, getEntities } from '../lib/data.js';
@@ -7,7 +9,9 @@ import { TOOLS } from '../mcp/server.js';
 const title = 'Diplomatica MCP server for AI assistants';
 const description = 'Connect Claude, ChatGPT, Cursor or any MCP client to the Diplomatica Factbook: free, no key, read-only, with a source and citation on every fact.';
 const URL_MCP = `${SITE}/mcp`;
+const pageImg = { path: '/media/cards/ai-api.jpg', width: 1200, height: 630, alt: 'Country facts API for AI assistants: MCP server, JSON API and Markdown' };
 const jsonld = [
+  { ...pageOwnImage(pageImg), representativeOfPage: true },
   { ...webPage('WebPage', '/mcp-server/', title, description, '2026-12-06') },
   { '@type': 'SoftwareApplication', '@id': `${SITE}/mcp-server/#app`, name: 'Diplomatica Factbook MCP server', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', url: `${SITE}/mcp-server/`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` }, description },
   breadcrumbs([['Home', '/'], ['API', '/data/'], ['MCP server', '/mcp-server/']]),
@@ -23,6 +27,7 @@ const jsonConfig = `{
   <div class="prose">
     <h1 style="margin-top:40px">{titleCase(title)}</h1>
     <p class="lede">Give your AI assistant the Diplomatica Factbook. The MCP server answers questions about {getEntities().length} countries, territories and oceans from cited data, and every fact it returns carries its source, license, year and a link back here.</p>
+    <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Image: Diplomatica, CC BY 4.0, drawn from Natural Earth (public domain).</PageFigure>
 
     <h2 id="connect">Connect</h2>
     <p>Server URL (Streamable HTTP, no key, no sign-up):</p>

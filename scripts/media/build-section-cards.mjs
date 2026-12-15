@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, Holidays, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -48,6 +48,7 @@ const jobs = [
   ['widgets', card({ kicker: 'Free widgets', title: 'Country Data Widgets for Your Site', sub: 'Country fact cards and ranking charts to paste into any page, in nine languages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['about', card({ kicker: 'About', title: 'About the Diplomatica Factbook', sub: 'Who runs it, where the data comes from, and how every figure stays cited.', foot: 'Independent, free, open data for people and AI', side: worldSvg(() => '#9fcfd2') })],
+  ['holidays', card({ kicker: 'Public holidays', title: 'Public Holidays by Country', sub: 'Every national holiday with its weekday, long weekends and a calendar for each year.', foot: 'Dates from python-holidays, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
 ];
 const only = new Set(process.argv.slice(2));
