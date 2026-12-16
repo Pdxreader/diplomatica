@@ -35,6 +35,11 @@ Airports (`/airports/`, `/airports/{id}/`) are translated too (`/{lang}/airports
 `src/components/airports/`, all text in `src/i18n/airports.js` (one block per language with the same keys;
 `tests/airports.test.mjs` checks). Airport and city names stay as OurAirports writes them.
 
+Crops and food trade (`/food/`, `/food/{crop}/` and the section on country pages) are translated too
+(`/{lang}/food/` ...): templates in `src/components/food/`, all text in `src/i18n/food.js` (one block per
+language with the same keys; `tests/food.test.mjs` checks). The drawn maps' own legends are in English; their
+alt text and captions are translated.
+
 Country vs country pages (`/compare/`, `/compare/{a}-vs-{b}/`) are translated for the curated pairs in
 `src/lib/versus.js` (`/{lang}/compare/...`): templates in `src/components/versus/`, text in
 `src/i18n/versus.js` (`tests/versus.test.mjs` checks the keys). The interactive tool for any other pair

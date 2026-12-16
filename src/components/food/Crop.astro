@@ -1,0 +1,122 @@
+---
+// One crop or meat by country, in any language (lang + cid props): quick answers, a world
+// map of production, and rankings of the biggest producers, users, exporters and importers
+// with each one's share of the world total. Rendered by /food/{crop}/ and /{lang}/food/{crop}/.
+// Data: USDA Foreign Agricultural Service PSD database (CC BY 4.0), via src/lib/food.js.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { crop, crops, foodYear, foodAsOf, foodPath, FOOD_SOURCE, fieldKey } from '../../lib/food.js';
+import { cropImage } from '../../lib/food-images.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { foodStrings, amount, share } from '../../i18n/food.js';
+import { period, list, num } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, nameIn, flagEmoji } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+
+const { lang = 'en', cid } = Astro.props;
+const F = foodStrings(lang);
+const L = (p) => langPath(lang, p);
+const c = crop(cid);
+const C = F.crop[cid], cl = F.cropLower[cid];
+const nm = (e) => (e.id === 'european-union' ? F.euLabel : lang === 'en' ? nameIn(e) : placeName(e, lang));
+const nmShort = (e) => (e.id === 'european-union' ? F.euLabel : lang === 'en' ? e.name : placeName(e, lang));
+const year = foodYear();
+const asOf = foodAsOf();
+const MEAS = ['production', 'exports', 'imports', 'consumption'];
+const SHOWN = 20;
+const T = c.tables;
+const others = (rows) => list(lang, rows.slice(1, 4).map((r) => `${nm(r.entity)} (${amount(lang, r.value)})`));
+const qa = [
+  ...MEAS.filter((m) => T[m].rows.length >= 2).map((m) => {
+    const r = T[m].rows;
+    return { id: `most-${m}`, q: F.qaH[m](cl), a: F.qaA[m](nm(r[0].entity), cl, year, amount(lang, r[0].value), share(lang, r[0].share), others(r)) };
+  }),
+  ...(T.production.world ? [{ id: 'world', q: F.qaWorldH(cl), a: F.qaWorldA(cl, year, amount(lang, T.production.world), share(lang, T.production.rows.slice(0, 5).reduce((s, r) => s + (r.share ?? 0), 0))) }] : []),
+];
+const hasEu = MEAS.some((m) => T[m].rows.some((r) => r.entity.id === 'european-union'));
+const topName = T.production.rows[0] ? nmShort(T.production.rows[0].entity) : null;
+const path = L(foodPath(cid));
+const title = F.cropTitle(C, year);
+const description = fitDescription([F.cropDesc(cl, year, topName)]);
+const card = { path: '/media/cards/food.jpg', width: 1200, height: 630, alt: F.imageAlt };
+const map = cropImage(cid);
+const mapAlt = F.mapAlt(cl, year, list(lang, T.production.rows.slice(0, 3).map((r) => nmShort(r.entity))));
+const mapLd = drawnImageObject({ ...map, alt: mapAlt, name: F.mapCaption(C, year), caption: F.mapCaption(C, year) }, { lang });
+const url = `${SITE}${path}`;
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    primaryImageOfPage: mapLd, image: [mapLd, ownImageObject(card)] },
+  dataset({
+    path, name: F.datasetName(C, year), description: F.datasetDesc(C, c.places),
+    keywords: [`${cl} production by country`, `${cl} exports`, `${cl} imports`, 'USDA PSD'], sourceIds: [FOOD_SOURCE],
+    distribution: [['application/json', `/v1/food/${c.slug}.json`], ['text/markdown', `/food/${c.slug}.md`]], spatial: { '@type': 'Place', name: 'World' }, temporal: year?.slice(0, 4), modified: asOf,
+    variables: MEAS.map((m) => ({ '@type': 'PropertyValue', name: `${C}: ${F.measure[m]}`, propertyID: fieldKey(cid, m), unitText: 'tonnes' })),
+  }),
+  breadcrumbs([[F.section, L('/food/')], [C, path]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const otherCrops = crops().filter((x) => x.id !== cid);
+---
+<Base title={title} description={description} jsonld={jsonld} image={card} markdown={`/food/${c.slug}.md`}>
+  <link slot="head" rel="alternate" type="application/json" href={`/v1/food/${c.slug}.json`} />
+  <nav class="breadcrumb"><a href={L('/food/')}>{F.section}</a> / {C}</nav>
+  <h1>{lang === 'en' ? titleCase(F.cropH1(C)) : F.cropH1(C)}</h1>
+  {T.production.world && <p class="lede">{F.cropLede(cl, year, amount(lang, T.production.world), c.places)}</p>}
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  {T.production.rows.length > 0 && (
+    <section class="section" aria-labelledby="h-map">
+      <h2 id="h-map">{F.mapH(cl)}</h2>
+      <PageFigure img={map} alt={mapAlt} caption={F.mapCaption(C, year)}>{F.mapCredit}</PageFigure>
+    </section>
+  )}
+
+  {MEAS.filter((m) => T[m].rows.length).map((m) => (
+    <section class="section" id={m} aria-labelledby={`h-${m}`} data-collapsible>
+      <h2 id={`h-${m}`}>{F.tableH[m](cl)} ({year})</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" class="num">{F.thRank}</th><th scope="col">{F.thPlace}</th><th scope="col" class="num">{F.thAmount}</th><th scope="col" class="num">{F.thShare}</th></tr></thead>
+          <tbody>
+            {T[m].rows.map((r, i) => (
+              <tr class={i >= SHOWN ? 'more-row' : undefined} hidden={i >= SHOWN ? true : undefined}>
+                <td class="num">{r.rank}</td>
+                <td>{r.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span>} <a href={L(`/country/${r.entity.id}/#food`)}>{nmShort(r.entity)}</a></td>
+                <td class="num">{num(lang, r.value, 0)}</td>
+                <td class="num">{r.share == null ? '–' : share(lang, r.share)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {T[m].rows.length > SHOWN && <p><button type="button" class="btn btn-sm show-all">{F.more(T[m].rows.length)}</button></p>}
+    </section>
+  ))}
+
+  {hasEu && <p class="small">{F.euNote}</p>}
+  <p class="small">{F.yearNote(year)}</p>
+  <p class="row"><a class="btn btn-sm" href={`/v1/food/${c.slug}.json`}>JSON</a> <a class="btn btn-sm" href={`/food/${c.slug}.md`}>Markdown</a> <a class="btn btn-sm" href={L('/food/')}>{F.hubLink}</a></p>
+  <p class="muted small">{F.source(period(lang, asOf), year)} <a href="https://apps.fas.usda.gov/psdonline/" rel="external">apps.fas.usda.gov/psdonline</a></p>
+
+  <section class="section" aria-labelledby="h-other">
+    <h2 id="h-other">{F.otherCrops}</h2>
+    <ul class="chips">{otherCrops.map((x) => <li><a class="btn btn-sm" href={L(foodPath(x.id))}>{F.crop[x.id]}</a></li>)}</ul>
+  </section>
+</Base>
+
+<script>
+  for (const b of document.querySelectorAll('.show-all')) {
+    b.addEventListener('click', () => {
+      for (const tr of b.closest('section').querySelectorAll('tr.more-row')) tr.hidden = false;
+      b.remove();
+    });
+  }
+</script>

@@ -12,6 +12,8 @@ import { currencyOfPlace } from '../../lib/finance.js';
 // and every value carries its period and a numbered link to its source.
 import Base from '../../layouts/Base.astro';
 import FieldSections from '../../components/FieldSections.astro';
+import FoodSection from '../../components/food/CountrySection.astro';
+import { placeFood, inEu } from '../../lib/food.js';
 import References from '../../components/References.astro';
 import { qualityStrings, hasNameNote } from '../../i18n/quality.js';
 import { FACTBOOK, showPeriod, METHOD_NOTE, shortSource, fieldGroups } from '../../lib/country-page.js';
@@ -67,7 +69,9 @@ const primaryImage = media.photo ?? media.locator_map ?? media.card;
 
 // Fields grouped by category in catalog order. Military, conflict and other security
 // categories go on the country's Security and conflict page instead (see SECURITY_CATEGORIES).
-const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
+// Crops and food trade (USDA) get their own table (FoodSection), not one row per field.
+const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c) && c !== 'agriculture');
+const hasFood = Boolean(placeFood(e.id)) || (inEu(e.id) && e.id !== 'european-union');
 const hasSecurity = [...values.keys()].some(isSecurityKey);
 const shown = groups.flatMap((g) => g.rows.map((r) => r.obs));
 const Q = qualityStrings('en');
@@ -313,6 +317,7 @@ const PB = searchStrings('en').page;
       answerGroups.length > 0 && { href: '#questions', label: PB.questions },
       freshTable.length > 0 && { href: '#latest', label: PB.latest },
       rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
+      hasFood && { href: '#food', label: PB.food },
       groups.length > 0 && { href: `#${groups[0].id}`, label: PB.facts },
       { href: '#related', label: PB.related },
       { href: '#references', label: PB.sources },
@@ -482,6 +487,7 @@ const PB = searchStrings('en').page;
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
         {recentChanges.length > 0 && <li><a href="#changes">Recent changes</a></li>}
         {rankRows.length > 0 && <li><a href="#rankings">Rankings</a></li>}
+        {hasFood && <li><a href="#food">Crops and food trade</a></li>}
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
         <li><a href="#related">Related</a></li>
         <li><a href="#references">Sources</a></li>
@@ -490,6 +496,7 @@ const PB = searchStrings('en').page;
     </nav>
 
     <article>
+      <FoodSection e={e} />
       <FieldSections e={e} groups={groups} refOf={refOf} />
 
       <section class="section related" id="related" aria-labelledby="h-related" data-collapsible>

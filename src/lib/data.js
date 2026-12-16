@@ -216,7 +216,9 @@ export function rankOf(entityId, key) {
 export const SECURITY_CATEGORIES = new Set(['military', 'conflict', 'sanctions', 'terrorism', 'transnational', 'risk']);
 export const isSecurityKey = (key) => SECURITY_CATEGORIES.has(getField(key)?.category);
 export const securityPath = (e) => `/country/${e.id}/security/`;
-export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key && isSecurityKey(key) ? 'security/' : ''}${key ? `#${key}` : ''}`;
+// Crop and food trade values sit in one table with the anchor #food.
+export const factAnchor = (key) => (getField(key)?.category === 'agriculture' ? 'food' : key);
+export const pageUrl = (e, key) => `${SITE}/country/${e.id}/${key && isSecurityKey(key) ? 'security/' : ''}${key ? `#${factAnchor(key)}` : ''}`;
 
 export function plainValue(v) {
   if (v == null) return null;

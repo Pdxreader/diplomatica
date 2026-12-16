@@ -65,7 +65,7 @@ All guides are also published in every translated language, e.g. ${SITE}/es/how-
 - Not financial advice. Rates are central bank reference (mid-market) rates.
 
 ## Other languages
-Country pages, rankings, World Finance (currencies and crypto guides), Airports and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/ and ${SITE}/ja/currencies/jpy/). Each has its own guide:
+Country pages, rankings, World Finance (currencies and crypto guides), Airports, Crops and food trade and the home page are also published in ${LOCALES.map((l) => l.english).join(', ')}, each in its own folder (for example ${SITE}/ja/country/japan/ and ${SITE}/ja/currencies/jpy/). Each has its own guide:
 ${LOCALES.map((l) => `- ${l.english} (${l.name}): ${SITE}/${l.code}/ and ${SITE}/${l.code}/llms.txt`).join('\n')}
 Country names in every language are in ${SITE}/v1/entities.json ("names"), and the MCP server's search_countries accepts them.
 
@@ -79,6 +79,7 @@ ${rankable}
 - World Finance hub (currencies, exchange rates, crypto guides): ${SITE}/finance/
 - Alliances and international groups (EU, NATO, G20 and more, with member countries): ${SITE}/groups/ and ${SITE}/groups/{slug}/
 - Airports by country (OurAirports, public domain): ${SITE}/airports/ and one page per country with IATA and ICAO codes, ${SITE}/airports/{id}/ (e.g. ${SITE}/airports/japan/; Markdown: ${SITE}/airports/japan.md; JSON: ${SITE}/v1/airports.json and ${SITE}/v1/airports/{id}.json)
+- Crops and food trade by country (USDA Foreign Agricultural Service PSD database, CC BY 4.0): production, domestic use, imports and exports of wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm oil, sugar, coffee, cotton, beef, pork and chicken, in tonnes with world shares: ${SITE}/food/ and one ranking page per crop, ${SITE}/food/{crop}/ (e.g. ${SITE}/food/wheat/; Markdown: ${SITE}/food/wheat.md; JSON: ${SITE}/v1/food.json, ${SITE}/v1/food/{crop}.json, ${SITE}/v1/food/countries.json). Each country page has a "Crops and food trade" section (#food). The European Union is reported as one place for most crops.
 - Public holidays by country and year (with .ics calendars, including make-up working days): ${SITE}/holidays/ and ${SITE}/holidays/{id}/{year}/
 - Business-day API (is a date a working day, next working day, add or count working days; national calendars with observed and swapped days off and China's make-up workdays (调休); each year predicted or confirmed by an official notice; free, no key): ${SITE}/business-day-api/ (Markdown: ${SITE}/business-day-api.md; calendars: ${SITE}/v1/calendars/{id}.json and ${SITE}/v1/calendars/status.json; date math: ${SITE}/v1/workdays/{id}/check?date=2027-01-31, /next, /previous, /add?date=&days=, /between?start=&end=, POST ${SITE}/v1/workdays/batch)
 - Travel advisories compared (US, UK, Canada, Japan and the Netherlands on one 1-4 scale, with the median level, links to the full advice and history since 8 December 2026): ${SITE}/travel-advisories/ (Markdown: ${SITE}/travel-advisories.md; JSON: ${SITE}/v1/advisories.json, ${SITE}/v1/advisories/{id}.json, ${SITE}/v1/advisories/changes.json; history API: ${SITE}/v1/advisories/history/{id}?issuer=us&since=2026-12-08)

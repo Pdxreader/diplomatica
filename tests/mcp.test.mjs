@@ -47,6 +47,13 @@ test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () 
   assert.ok(rc.structuredContent.results.length > 0 && rc.structuredContent.results.every((e) => e.date && e.title && e.cite));
   const il = await tool('recent_changes', { country: 'Israel', type: 'leader' });
   assert.ok(il.structuredContent.results.every((e) => e.type === 'leader' && e.changes.every((c) => c.current.source && c.current.license)));
+  const ft = await tool('get_food_trade', { crop: 'wheat', measure: 'exports', limit: 5 });
+  assert.equal(ft.structuredContent.results.length, 5);
+  assert.ok(ft.structuredContent.results[0].tonnes > 1e6 && ft.structuredContent.cite && ft.structuredContent.license);
+  const fc = await tool('get_food_trade', { country: 'Brazil', crop: 'soybeans' });
+  assert.equal(fc.structuredContent.crops[0].production.world_rank, 1);
+  const fe = await tool('get_food_trade', { country: 'France', crop: 'wheat' });
+  assert.ok(fe.isError || fe.structuredContent.eu_note);
   const bad = await tool('get_country', { country: 'Atlantis' });
   assert.equal(bad.isError, true);
 });

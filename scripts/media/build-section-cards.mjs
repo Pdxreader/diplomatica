@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, Business-day API, Compare, Holidays, Travel advisories, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, Crops and food trade, Business-day API, Compare, Holidays, Travel advisories, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -34,6 +34,7 @@ ${signature('diplomatica.io')}`, `.wrap{position:absolute;left:64px;top:92px;wid
 const jobs = [
   ['world-monitor', card({ kicker: 'Open data', title: 'World Monitor', sub: 'What changed in the world’s country data: new leaders, travel advisories and new official figures.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['security-monitor', card({ kicker: 'Security and conflict', title: 'Security Monitor', sub: 'What changed in sanctions, military and conflict data, newest first.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#9fcfd2') })],
+  ['food', card({ kicker: 'Crops and food trade', title: 'Crops and Food Trade by Country', sub: 'Who grows, uses, imports and exports wheat, rice, corn, soybeans, coffee, sugar and meat.', foot: 'USDA open data, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['airports', card({ kicker: 'Airports', title: 'Airports by Country', sub: 'Every country’s airports with IATA and ICAO codes, and which have scheduled flights.', foot: 'Open data from OurAirports, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['sanctions', card({ kicker: 'Security and conflict', title: 'Sanctions by Country', sub: 'Which countries face US, UK and UN sanctions programs, with links to the official lists.', foot: 'From official government and UN sources', side: worldSvg(() => '#9fcfd2') })],
   ['how-to-cite', card({ kicker: 'Guide', title: 'How to Cite Country Data', sub: 'What to include, which year to give, and examples in APA, MLA, Chicago and AP style.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#9fcfd2') })],

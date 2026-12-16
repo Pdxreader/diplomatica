@@ -1,6 +1,6 @@
 {
   "about": "License of each WDI series as read from the World Bank metadata API on the last refresh. Rows from series not marked CC BY 4.0 carry wdi-third-party.",
-  "checked": "2026-12-11",
+  "checked": "2026-12-16",
   "series": {
     "SP.POP.TOTL": {
       "license_type": "CC BY-4.0",

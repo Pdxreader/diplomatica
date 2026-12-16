@@ -3,7 +3,7 @@ import { titleCase } from '../../lib/title-case.js';
 import Base from '../../layouts/Base.astro';
 import SecurityNotice from '../../components/SecurityNotice.astro';
 import FieldValue from '../../components/FieldValue.astro';
-import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES, isSecurityKey } from '../../lib/data.js';
+import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES, isSecurityKey, factAnchor } from '../../lib/data.js';
 import { fieldSummary, relatedFields, FIELD_GUIDES } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 import { fieldPage } from '../../lib/index-policy.js';
@@ -65,12 +65,13 @@ const jsonld = [
     {' '}<a href={`/v1/fields/${f.key}.json`}>JSON</a>
   </p>
   {guide && <p><strong>See also: <a href={guide[0]}>{guide[1]}</a></strong></p>}
+  {f.category === 'agriculture' && f.key !== 'agriculture.food_trade_year' && <p><strong>Ranking with world shares: <a href={`/food/${f.key.split('.')[1].replace(/_(production|consumption|imports|exports)$/, '').replace(/_/g, '-')}/`}>{f.label.replace(/ (production|domestic use|imports|exports)$/, '')} by country</a></strong></p>}
   {fuller && <p class="small">The same Factbook field is also kept under <a href={`/field/${fuller.key}/`}><code>{fuller.key}</code></a>, which has more entries.</p>}
   <section class="field-overview" aria-label="Overview">
     {sum.top.length > 0 && (
       <p>
-        Highest: {sum.top.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
-        Lowest: {sum.bottom.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${f.key}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        Highest: {sum.top.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${factAnchor(f.key)}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
+        Lowest: {sum.bottom.map((r, i) => <>{i > 0 && ', '}<a href={`/country/${r.entity.id}/${sec}#${factAnchor(f.key)}`}>{r.entity.name}</a> ({formatNum(r.obs, f)})</>)}.
         {sum.lines.map((l) => <> {l}</>)}
       </p>
     )}
@@ -92,7 +93,7 @@ const jsonld = [
   <dl class="fields">
     {rows.map(({ e, obs }) => (
       <div class="field" id={e.id}>
-        <dt><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> <a href={`/country/${e.id}/${sec}#${f.key}`}>{e.name}</a></dt>
+        <dt><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> <a href={`/country/${e.id}/${sec}#${factAnchor(f.key)}`}>{e.name}</a></dt>
         <dd>{typeof obs.value === 'object' && obs.value ? <FieldValue field={obs.value} /> : formatNum(obs, f)}</dd>
       </div>
     ))}
