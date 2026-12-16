@@ -1,0 +1,18 @@
+---
+// Social icons for the footer. Live profiles are links (rel="me"); profiles that are not
+// live yet (url: null in src/lib/social.js) show dimmed, are not links, and say
+// "coming soon" to screen readers and on hover.
+import { SOCIAL, SOCIAL_ICONS } from '../lib/social.js';
+import { socialStrings } from '../i18n/social.js';
+const { lang = 'en' } = Astro.props;
+const S = socialStrings(lang);
+---
+<ul class="social-links" aria-label={S.label}>
+  {SOCIAL.map((s) => (
+    <li>
+      {s.url
+        ? <a href={s.url} rel="me noopener" aria-label={S.on(s.name)} title={S.on(s.name)}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={SOCIAL_ICONS[s.key]} /></a>
+        : <span class="soon" role="img" aria-label={S.soon(s.name)} title={S.soon(s.name)}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={SOCIAL_ICONS[s.key]} /></span>}
+    </li>
+  ))}
+</ul>

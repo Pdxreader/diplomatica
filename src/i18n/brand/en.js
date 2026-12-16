@@ -140,6 +140,7 @@ export const EN = {
     ['Languages', 'English, Spanish, Chinese, Japanese, Korean, Arabic, French, Portuguese, German'],
     ['License', 'CC BY 4.0 for our text, data and graphics'],
     ['Website', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: 'Press and partnership questions: <a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>.',
 

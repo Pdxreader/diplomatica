@@ -27,7 +27,7 @@ test('every logo, color and size has a label and alt text in every language', ()
     for (const f of LOGO_FILES) assert.ok(B.logos[f.id] && B.logoAlt[f.id]?.length > 20, `${l}: ${f.id}`);
     for (const c of COLORS) assert.ok(B.colors[c.key]?.[0] && B.colors[c.key]?.[1], `${l}: color ${c.key}`);
     for (const s of SOCIAL_SIZES) assert.ok(B.sizes[s.key]?.[0], `${l}: size ${s.key}`);
-    assert.equal(B.facts(261).length, 6);
+    assert.equal(B.facts(261).length, 7);
     assert.match(B.download(480), /480/);
   }
 });
@@ -49,4 +49,18 @@ test('text colors on brand backgrounds pass WCAG AA', () => {
   for (const [fg, bg] of [['cream', 'deepTeal'], ['cream', 'night'], ['gold', 'night'], ['signalTeal', 'night'], ['ink', 'cream'], ['siteTeal', 'cream']]) {
     assert.ok(contrast(COLOR[fg], COLOR[bg]) >= 4.5, `${fg} on ${bg}: ${contrast(COLOR[fg], COLOR[bg]).toFixed(2)}`);
   }
+});
+
+test('social links: text in every language, live profiles in Organization sameAs', async () => {
+  const { SOCIAL, SOCIAL_ICONS, SOCIAL_URLS } = await import('../src/lib/social.js');
+  const { socialStrings, SOCIAL_LANGS } = await import('../src/i18n/social.js');
+  const { ORG } = await import('../src/lib/seo.js');
+  assert.deepEqual([...SOCIAL_LANGS].sort(), ['en', ...translatedLangs()].sort());
+  for (const s of SOCIAL) {
+    assert.ok(SOCIAL_ICONS[s.key], `icon for ${s.key}`);
+    if (s.url) assert.match(s.url, /^https:\/\//);
+  }
+  assert.ok(SOCIAL_URLS.includes('https://x.com/DiplomaticaIO'));
+  assert.deepEqual(ORG.sameAs, SOCIAL_URLS);
+  for (const l of SOCIAL_LANGS) assert.ok(socialStrings(l).label && socialStrings(l).soon('X').includes('X'));
 });
