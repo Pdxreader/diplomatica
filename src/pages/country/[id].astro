@@ -1,5 +1,6 @@
 ---
 import { placeAirports } from '../../lib/airports.js';
+import { capitalCity } from '../../lib/place-notes.js';
 import { currencyOfPlace } from '../../lib/finance.js';
 // Country page template. Every country uses it; the United States page is the
 // reference example (it has the most fresh, non-Factbook sources).
@@ -137,13 +138,13 @@ const govType = firstText(values.get('government.government_type')?.value);
 // One-paragraph summary that reads well and quotes well.
 const summary = [
   govType && e.region ? `${The} is ${/^[aeiou]/i.test(govType) ? 'an' : 'a'} ${govType} in ${e.region}.` : `${The} is in ${e.region}.`,
-  num('people.population') && `It has a population of ${num('people.population')}${per('people.population')}${e.capital ? ` and its capital is ${e.capital.replace(/\.$/, '')}` : ''}.`,
+  num('people.population') && `It has a population of ${num('people.population')}${per('people.population')}${capitalCity(e) ? ` and its capital is ${capitalCity(e).replace(/\.$/, '')}` : ''}.`,
   num(gdpKey) && `Its GDP${gdpKey.endsWith('ppp') ? ' at purchasing power parity' : ''} is ${num(gdpKey)}${per(gdpKey)}${num('economy.gdp_growth_real') ? `, with real growth of ${num('economy.gdp_growth_real')}${per('economy.gdp_growth_real')}` : ''}.`,
 ].filter(Boolean).join(' ');
 
 const lead = [
   num('people.population') && `population ${num('people.population')}${per('people.population')}`,
-  e.capital && `capital ${e.capital.replace(/\s*\(.*\)/, '').replace(/\.$/, '')}`,
+  capitalCity(e) && `capital ${e.capital.replace(/\s*\(.*\)/, '').replace(/\.$/, '')}`,
   num(gdpKey) && `GDP ${num(gdpKey)}${per(gdpKey)}`,
 ].filter(Boolean).join(', ');
 // Meta description: the lead facts, then as much of a closing line as fits in ~160 characters.
@@ -216,7 +217,7 @@ const jsonld = {
       identifier: [e.iso2, e.iso3].filter(Boolean),
       url,
       description: summary || firstSentence,
-      ...(e.capital && sovereign ? { containsPlace: { '@type': 'City', name: e.capital } } : {}),
+      ...(capitalCity(e) && sovereign ? { containsPlace: { '@type': 'City', name: e.capital } } : {}),
       ...(e.centroid ? { geo: { '@type': 'GeoCoordinates', latitude: e.centroid[0], longitude: e.centroid[1] } } : {}),
       ...(Object.keys(media).length ? { image: Object.values(media).map(imageObject) } : {}),
     },

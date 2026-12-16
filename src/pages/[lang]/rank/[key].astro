@@ -2,7 +2,7 @@
 // Translated ranking page (/es/rank/people.population/ ...). Mirrors src/pages/rank/[key].astro.
 import Base from '../../../layouts/Base.astro';
 import RankChart from '../../../components/RankChart.astro';
-import { getField, ranking, flagEmoji, getSources, SITE } from '../../../lib/data.js';
+import { getField, ranking, rankingForYear, flagEmoji, getSources, SITE } from '../../../lib/data.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE } from '../../../lib/seo.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { translatedRankKeys, stamp } from '../../../i18n/country.js';
@@ -35,8 +35,12 @@ if (description.length > 160) description = T.rankDesc(rows.length, label, yr, r
 if (description.length > 160) description = `${description.slice(0, 158).replace(/\s\S*$/, '')}…`;
 const lastUpdated = rows.map((r) => r.obs.retrieved_at).filter(Boolean).sort().at(-1) ?? BUILD_DATE;
 const url = `${SITE}/${lang}/rank/${key}/`;
+// The year before the main year, as on the English page.
+const prevYear = yr && !levels ? String(Number(yr) - 1) : null;
+const prev = prevYear ? rankingForYear(key, prevYear) : null;
 const qa = !levels && rows.length >= 3 ? [
   { id: 'highest', q: T.highestQ(label), a: T.highestA({ a: nm(rows[0].entity), v: v(rows[0]), s: stamp(lang, rows[0].obs), b: nm(rows[1].entity), c: nm(rows[2].entity) }) },
+  ...(prev ? [{ id: `highest-${prevYear}`, q: T.highestInQ(label, prevYear), a: T.highestInA({ a: nm(prev[0].entity), v: v(prev[0]), s: stamp(lang, prev[0].obs), b: nm(prev[1].entity), c: nm(prev[2].entity), y: prevYear }) }] : []),
   { id: 'lowest', q: T.lowestQ(label), a: T.lowestA({ a: nm(rows.at(-1).entity), v: v(rows.at(-1)), s: stamp(lang, rows.at(-1).obs), b: nm(rows.at(-2).entity), c: nm(rows.at(-3).entity) }) },
 ] : [];
 const cardPath = `/media/charts/${key}.jpg`;

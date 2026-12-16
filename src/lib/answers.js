@@ -3,6 +3,7 @@
 // so search snippets and AI assistants can quote one sentence with its year and source.
 
 import { nameCase } from './display.js';
+import { noPopulation, noCapital } from './place-notes.js';
 import { currentValues, getField, getSources, formatNum, rankOf, nameIn, NameIn, possessive } from './data.js';
 
 const strip = (s) => (s ?? '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -74,6 +75,14 @@ const topOf = (text, n, bySize = false) => {
   return parts.slice(0, n);
 };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// ", about 83.5 million (8.3 crore)": the rounded figure people search for, in millions
+// and in crore (Indian English), for populations of a million or more.
+const roughPopulation = (n) => {
+  if (!(n >= 1e6)) return '';
+  const big = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 }).format(n);
+  const crore = n >= 1e7 ? ` (${new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 }).format(n / 1e7)} crore)` : '';
+  return `, about ${big}${crore}`;
+};
 const fmtMillions = (m) => (m >= 1 ? `${(+m).toFixed(1).replace(/\.0$/, '')} million` : `${Math.round(m * 1000).toLocaleString('en-US')} thousand`);
 
 // Questions people ask about a country, each answered in one or two sentences
@@ -95,8 +104,18 @@ export function quickAnswers(e, entities = []) {
 
   // Basics
   const pop = num('people.population');
-  if (pop) add('basics', 'people.population', `What is the population of ${the}?`, `The population of ${the} is ${pop.t}${stamp(pop.o)}.${rankNote('people.population', 'population')}`);
-  if (e.capital) add('basics', 'government.capital', `What is the capital of ${the}?`, `The capital of ${the} is ${e.capital.replace(/\.$/, '')}.`, v.get('government.capital'));
+  if (pop) add('basics', 'people.population', `What is the population of ${the}?`, `The population of ${the} is ${pop.t}${stamp(pop.o)}${roughPopulation(pop.o.value_num)}.${rankNote('people.population', 'population')}`);
+  const nobody = !pop && noPopulation(e);
+  if (nobody) add('basics', 'people.population', `What is the population of ${the}?`, [
+    nobody.uninhabited ? `${The} is uninhabited.` : `${The} has no permanent inhabitants.`,
+    nobody.summer ? `Staff at research stations number about ${nobody.summer.toLocaleString('en-US')} in summer and ${nobody.winter.toLocaleString('en-US')} in winter.` : '',
+    nobody.note ? `Note: ${nobody.note.replace(/\.$/, '')}.` : '',
+  ].filter(Boolean).join(' '), nobody.obs);
+  const noCap = noCapital(e);
+  if (e.capital && !noCap) add('basics', 'government.capital', `What is the capital of ${the}?`, `The capital of ${the} is ${e.capital.replace(/\.$/, '')}.`, v.get('government.capital'));
+  if (noCap) add('basics', 'government.capital', `What is the capital of ${the}?`, noCap.from
+    ? `${The} has no capital of its own. It is administered from ${noCap.from}.`
+    : `${The} has no official capital.${noCap.rotating ? ' The seat of government rotates among its atolls, moving with the head of government.' : ''}${noCap.offices ? ` Its government offices are in ${noCap.offices}.` : ''}`, noCap.obs);
 
   const leaders = v.get('government.leaders')?.value?.items;
   const exec = v.get('government.executive_branch')?.value?.items;

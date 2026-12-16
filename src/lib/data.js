@@ -190,6 +190,18 @@ export function ranking(key) {
   rankCache.set(key, rows);
   return rows;
 }
+// The ranking for one earlier year, from each country's history (same source as its
+// current value), so a ranking page can answer "highest in 2024" questions. Returns
+// null unless the year covers at least 60% of the countries in the current ranking.
+export function rankingForYear(key, year) {
+  const current = ranking(key);
+  const rows = current
+    .map(({ entity }) => ({ entity, obs: history(entity.id, key).find((o) => String(o.period) === String(year)) }))
+    .filter((r) => r.obs?.value_num != null)
+    .sort((a, b) => b.obs.value_num - a.obs.value_num)
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+  return rows.length >= 3 && rows.length >= current.length * 0.6 ? rows : null;
+}
 export function rankOf(entityId, key) {
   const rows = ranking(key);
   const hit = rows.find((r) => r.entity.id === entityId);
