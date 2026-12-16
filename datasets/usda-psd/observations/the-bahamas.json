@@ -110,53 +110,5 @@
   "retrieved_at": "2026-12-16",
   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Meat, Swine",
   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
- },
- {
-  "entity_id": "the-bahamas",
-  "field_key": "agriculture.pork_production",
-  "value": 0,
-  "value_num": 0,
-  "unit": "tonnes",
-  "period": "2025/26",
-  "as_of": "2026-12-16",
-  "source_id": "usda-psd",
-  "license_id": "cc-by-4.0",
-  "method": "estimate",
-  "note": "Pork, production in marketing year 2025/26 (USDA estimate, revised monthly until final). Carcass weight equivalent. USDA reports 1000 MT CWE (attribute \"Production\"); converted to metric tonnes.",
-  "retrieved_at": "2026-12-16",
-  "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Meat, Swine",
-  "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
- },
- {
-  "entity_id": "the-bahamas",
-  "field_key": "agriculture.pork_production",
-  "value": 0,
-  "value_num": 0,
-  "unit": "tonnes",
-  "period": "2024/25",
-  "as_of": "2026-12-16",
-  "source_id": "usda-psd",
-  "license_id": "cc-by-4.0",
-  "method": "reported",
-  "note": "Pork, production in marketing year 2024/25. Carcass weight equivalent. USDA reports 1000 MT CWE (attribute \"Production\"); converted to metric tonnes.",
-  "retrieved_at": "2026-12-16",
-  "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Meat, Swine",
-  "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
- },
- {
-  "entity_id": "the-bahamas",
-  "field_key": "agriculture.pork_production",
-  "value": 0,
-  "value_num": 0,
-  "unit": "tonnes",
-  "period": "2023/24",
-  "as_of": "2026-12-16",
-  "source_id": "usda-psd",
-  "license_id": "cc-by-4.0",
-  "method": "reported",
-  "note": "Pork, production in marketing year 2023/24. Carcass weight equivalent. USDA reports 1000 MT CWE (attribute \"Production\"); converted to metric tonnes.",
-  "retrieved_at": "2026-12-16",
-  "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Meat, Swine",
-  "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
  }
 ]
