@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEntities, getEntity, getField, getSources, getLicenses, currentValues, isSecurityKey, SITE } from './data.js';
 import { allChanges, changeForApi } from './changes.js';
+import { sanctionsPages } from './sanctions.js';
 
 export const MONITOR_PATH = '/world-monitor/';
 export const SECURITY_MONITOR_PATH = '/security/monitor/';
@@ -138,13 +139,17 @@ export function monitorTotals(section, today = new Date().toISOString().slice(0,
   };
 }
 
+let sanctionIds;
+const sanctionsPageIds = () => (sanctionIds ??= new Set(sanctionsPages().map((p) => p.entity.id)));
+
 // The page an event points to: the fact on the country page, the sanctions page, or the
 // source's row on the freshness page for a data update.
 export function eventPath(ev, lang = 'en') {
   const L = (p) => (lang === 'en' ? p : `/${lang}${p}`);
   if (ev.type === 'source') return ev.section === 'security' ? `/sources/#${ev.source_id}` : L(`/freshness/#src-${ev.source_id}`);
   if (ev.type === 'update') return ev.section === 'security' ? '/sources/#' + ev.source_id : L(`/freshness/#src-${ev.source_id}`);
-  if (ev.type === 'sanctions') return `/sanctions/${ev.entity_id}/`;
+  // A place that is no longer on any list has no sanctions page: link the hub instead.
+  if (ev.type === 'sanctions') return sanctionsPageIds().has(ev.entity_id) ? `/sanctions/${ev.entity_id}/` : '/sanctions/';
   return L(`/country/${ev.entity_id}/`) + (lang === 'en' ? `#${ev.changes[0].field_key}` : '');
 }
 
