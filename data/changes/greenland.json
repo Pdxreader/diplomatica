@@ -50,7 +50,7 @@
    "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -119,7 +119,7 @@
    "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -181,7 +181,7 @@
    "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -250,7 +250,7 @@
    "release": "Ember, Yearly Electricity Data (2026-12 download)",
    "url": "https://ember-energy.org/data/yearly-electricity-data/"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -296,7 +296,7 @@
    "value_num": 527000,
    "unit": "metric tonnes"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -349,7 +349,7 @@
    "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-03",
@@ -387,7 +387,7 @@
    "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -421,7 +421,7 @@
    "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -455,7 +455,7 @@
    "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -489,7 +489,7 @@
    "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -523,7 +523,7 @@
    "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -557,7 +557,7 @@
    "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -603,7 +603,7 @@
    "release": "World Development Indicators: Carbon dioxide (CO2) emissions excluding LULUCF (Mt CO2e) (EN.GHG.CO2.MT.CE.AR5), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -649,7 +649,7 @@
    "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -695,7 +695,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -741,7 +741,7 @@
    "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -774,6 +774,6 @@
    "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  }
 ]
