@@ -39,7 +39,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -85,7 +85,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -118,6 +118,6 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  }
 ]
