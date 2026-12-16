@@ -6,6 +6,7 @@
   {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-11-30","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/new-zealand","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-15","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-09-09","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/nieuw-zeeland","source_id":"nl-reisadvies","license_id":"cc0-1.0"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-16","retrieved_at":"2026-12-16","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-16","retrieved_at":"2026-12-16","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-17","retrieved_at":"2026-12-16","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }

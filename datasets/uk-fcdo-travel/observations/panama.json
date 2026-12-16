@@ -2,8 +2,8 @@
  {
   "entity_id": "panama",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-10-09",
-  "as_of": "2026-10-09",
+  "period": "2026-12-16",
+  "as_of": "2026-12-16",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (9 October 2026): Information about a 7.6 earthquake in Panama (Warnings and insurance)",
-  "release": "FCDO travel advice: Panama travel advice, updated 9 October 2026",
+  "note": "Latest FCDO update (16 December 2026): Removal of information about an earthquake in Panama ('Warnings and insurance' page).",
+  "release": "FCDO travel advice: Panama travel advice, updated 16 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/panama"
  }
 ]
