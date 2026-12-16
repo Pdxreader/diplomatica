@@ -2,6 +2,7 @@
 // building blocks, and the most common period among a set of observations.
 
 import { SITE, getSources, getLicenses, currentValues } from './data.js';
+import { SOCIAL_URLS } from './social.js';
 
 // Google Analytics 4 measurement ID. Empty disables the tag.
 export const GA_ID = 'G-56CD4602SP';
@@ -60,6 +61,7 @@ export const ORG = {
   founder: FOUNDER_PERSON,
   ...(COMPANY ? { legalName: COMPANY } : {}),
   publishingPrinciples: `${SITE}/methodology/`,
+  ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}),
   ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, url: `${SITE}/contact/`, availableLanguage: 'en' } } : {}),
 };
 

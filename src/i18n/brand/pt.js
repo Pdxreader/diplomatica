@@ -139,6 +139,7 @@ export const PT = {
     ['Idiomas', 'Inglês, espanhol, chinês, japonês, coreano, árabe, francês, português e alemão'],
     ['Licença', 'CC BY 4.0 para nossos textos, dados e peças gráficas'],
     ['Site', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: 'Imprensa e parcerias: <a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>.',
 

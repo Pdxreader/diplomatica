@@ -119,6 +119,12 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin: 0 0 6px; }
 .site-footer .footer-legal { margin: 28px 0 0; font-size: .85rem; }
+.social-links { display: flex; gap: 10px; margin: 14px 0 0 !important; }
+.social-links li { margin: 0 !important; }
+.social-links a, .social-links .soon { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); }
+.social-links a:hover { color: var(--accent); border-color: var(--accent); }
+.social-links .soon { opacity: .4; cursor: default; }
+.social-links svg { width: 17px; height: 17px; }
 @media (max-width: 760px) { .site-footer .footer-grid { grid-template-columns: 1fr 1fr; } .site-footer .footer-brand { grid-column: 1 / -1; } }
 .skip-link { position: absolute; left: 8px; top: -48px; z-index: 10; padding: 8px 14px; background: var(--ink); color: var(--bg, #fff); border-radius: 4px; text-decoration: none; }
 .skip-link:focus { top: 8px; }

@@ -139,6 +139,7 @@ export const KO = {
     ['언어', '영어, 스페인어, 중국어, 일본어, 한국어, 아랍어, 프랑스어, 포르투갈어, 독일어'],
     ['라이선스', '저희 글, 데이터, 그래픽은 CC BY 4.0'],
     ['웹사이트', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: '언론 및 제휴 문의: <a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>',
 

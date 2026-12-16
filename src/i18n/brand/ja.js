@@ -139,6 +139,7 @@ export const JA = {
     ['言語', '英語、スペイン語、中国語、日本語、韓国語、アラビア語、フランス語、ポルトガル語、ドイツ語'],
     ['ライセンス', '文章・データ・グラフィックは CC BY 4.0'],
     ['ウェブサイト', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: '取材・提携のお問い合わせ：<a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>',
 
