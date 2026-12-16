@@ -1,0 +1,50 @@
+{
+  "about": "PSD country names not mapped to a Diplomatica place (and so not shown). Aggregates such as \"Others\" and former states are skipped on purpose. Rewritten on every refresh.",
+  "generated": "2026-12-16",
+  "names": [
+    {
+      "name": "YE Yemen (Sanaa)",
+      "rows": 3310
+    },
+    {
+      "name": "GE Germany, Federal Republic of",
+      "rows": 2385
+    },
+    {
+      "name": "YS Yemen (Aden)",
+      "rows": 2005
+    },
+    {
+      "name": "RE Reunion",
+      "rows": 977
+    },
+    {
+      "name": "NA Netherlands Antilles",
+      "rows": 960
+    },
+    {
+      "name": "Y2 French West Indies",
+      "rows": 848
+    },
+    {
+      "name": "GN Gilbert and Ellice Islands",
+      "rows": 240
+    },
+    {
+      "name": "GP Guadeloupe",
+      "rows": 224
+    },
+    {
+      "name": "MB Martinique",
+      "rows": 208
+    },
+    {
+      "name": "VO Virgin Islands of the U.S.",
+      "rows": 80
+    },
+    {
+      "name": "FT Fr.Ter.Africa-Issas",
+      "rows": 16
+    }
+  ]
+}
