@@ -1,9 +1,14 @@
 name: IndexNow
-# After Cloudflare Pages deploys main, tell Bing and other IndexNow engines what changed.
+# After Cloudflare Pages deploys main, tell Bing and other IndexNow engines what is new or
+# changed. The last run's url -> lastmod map lives in the Actions cache, so only new pages and
+# pages whose data date changed are sent (see scripts/indexnow.mjs).
 on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -12,6 +17,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore last submitted URL list
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
       - name: Wait for the Cloudflare Pages deploy
         run: sleep 300
-      - run: node scripts/indexnow.mjs
+      - run: node scripts/indexnow.mjs .indexnow-state.json
+      - name: Save submitted URL list
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
