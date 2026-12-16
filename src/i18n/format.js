@@ -57,3 +57,7 @@ export function value(lang, obs, f) {
 
 // "a, b and c" in the language's own list style.
 export const list = (lang, xs) => new Intl.ListFormat(localeOf(lang).intl, { style: 'long', type: 'conjunction' }).format(xs);
+
+// A population rounded to the unit people say and search for: "83,5 millones",
+// "8350万", "8350만". Empty below a million, where the exact figure reads fine.
+export const roughCount = (lang, n) => (n >= 1e6 ? nf(lang, { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 }).format(n) : '');
