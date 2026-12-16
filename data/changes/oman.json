@@ -1,5 +1,78 @@
 [
  {
+  "date": "2026-12-16",
+  "entity_id": "oman",
+  "field_key": "transportation.airports_large",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 4,
+   "value_num": 4,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 3,
+   "value_num": 3,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
+  "date": "2026-12-16",
+  "entity_id": "oman",
+  "field_key": "transportation.major_airports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": {
+    "list": [
+     "Muscat International Airport (MCT, Muscat/Seeb)",
+     "Suhar International Airport (OHS, Suhar)",
+     "Duqm International Airport (DQM, Duqm)",
+     "Salalah International Airport (SLL, Salalah)"
+    ]
+   },
+   "unit": null,
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": {
+    "list": [
+     "Muscat International Airport (MCT, Muscat/Seeb)",
+     "Duqm International Airport (DQM, Duqm)",
+     "Salalah International Airport (SLL, Salalah)"
+    ]
+   },
+   "unit": null,
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
   "date": "2026-12-15",
   "entity_id": "oman",
   "field_key": "travel.advisory_consensus",

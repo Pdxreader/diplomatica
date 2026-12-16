@@ -1,5 +1,36 @@
 [
  {
+  "date": "2026-12-16",
+  "entity_id": "laos",
+  "field_key": "sanctions.us_sdn_entries",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-12",
+   "as_of": "2026-12-12",
+   "retrieved_at": "2026-12-12",
+   "source_id": "ofac-sdn",
+   "license_id": "public-domain-us-gov",
+   "method": "computed",
+   "value": 9,
+   "value_num": 9,
+   "unit": "entries",
+   "url": "https://sanctionslist.ofac.treas.gov/Home/static/sdn.html"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ofac-sdn",
+   "license_id": "public-domain-us-gov",
+   "method": "computed",
+   "value": 10,
+   "value_num": 10,
+   "unit": "entries",
+   "url": "https://sanctionslist.ofac.treas.gov/Home/static/sdn.html"
+  },
+  "commit": "fcab899"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "laos",
   "field_key": "communications.mobile_phones",

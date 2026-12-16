@@ -1,5 +1,148 @@
 [
  {
+  "date": "2026-12-16",
+  "entity_id": "united-states",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10",
+   "as_of": "2026-11-06",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "170.683 million (October 2026, ages 16 and over)"
+   },
+   "value_num": 170683000,
+   "unit": "people",
+   "release": "The Employment Situation, October 2026, released 6 November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  "next": {
+   "period": "2026-11",
+   "as_of": "2026-12-04",
+   "retrieved_at": "2026-12-16",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "170.505 million (November 2026, ages 16 and over)"
+   },
+   "value_num": 170505000,
+   "unit": "people",
+   "release": "The Employment Situation, November 2026, released 4 December 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  "commit": "1d472e9"
+ },
+ {
+  "date": "2026-12-16",
+  "entity_id": "united-states",
+  "field_key": "economy.labor_force_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10",
+   "as_of": "2026-11-06",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "61.9% (October 2026)",
+    "items": [
+     {
+      "label": "employment-population ratio",
+      "text": "59.3%"
+     }
+    ]
+   },
+   "value_num": 61.9,
+   "unit": "percent",
+   "release": "The Employment Situation, October 2026, released 6 November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  "next": {
+   "period": "2026-11",
+   "as_of": "2026-12-04",
+   "retrieved_at": "2026-12-16",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "61.8% (November 2026)",
+    "items": [
+     {
+      "label": "employment-population ratio",
+      "text": "59.3%"
+     }
+    ]
+   },
+   "value_num": 61.8,
+   "unit": "percent",
+   "release": "The Employment Situation, November 2026, released 4 December 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  "commit": "1d472e9"
+ },
+ {
+  "date": "2026-12-16",
+  "entity_id": "united-states",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10",
+   "as_of": "2026-11-06",
+   "retrieved_at": "2026-12-03",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "4.1% (October 2026, seasonally adjusted)",
+    "items": [
+     {
+      "label": "unemployed people",
+      "text": "7.1 million"
+     },
+     {
+      "label": "nonfarm payroll jobs added in October",
+      "text": "+165,000 (preliminary)"
+     }
+    ]
+   },
+   "value_num": 4.1,
+   "unit": "percent",
+   "release": "The Employment Situation, October 2026, released 6 November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  "next": {
+   "period": "2026-11",
+   "as_of": "2026-12-04",
+   "retrieved_at": "2026-12-16",
+   "source_id": "us-bls-cps",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "4.0% (November 2026, seasonally adjusted)",
+    "items": [
+     {
+      "label": "unemployed people",
+      "text": "6.9 million"
+     },
+     {
+      "label": "nonfarm payroll jobs in November",
+      "text": "-6,000 (preliminary, essentially unchanged)"
+     }
+    ]
+   },
+   "value_num": 4,
+   "unit": "percent",
+   "release": "The Employment Situation, November 2026, released 4 December 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  "commit": "1d472e9"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "united-states",
   "field_key": "communications.mobile_phones",

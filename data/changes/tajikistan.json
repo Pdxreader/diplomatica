@@ -1,5 +1,36 @@
 [
  {
+  "date": "2026-12-16",
+  "entity_id": "tajikistan",
+  "field_key": "transportation.airports_scheduled",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 4,
+   "value_num": 4,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 5,
+   "value_num": 5,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "tajikistan",
   "field_key": "communications.mobile_phones",

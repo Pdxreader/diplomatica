@@ -1,5 +1,113 @@
 [
  {
+  "date": "2026-12-16",
+  "entity_id": "uzbekistan",
+  "field_key": "transportation.airports_large",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 6,
+   "value_num": 6,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 5,
+   "value_num": 5,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
+  "date": "2026-12-16",
+  "entity_id": "uzbekistan",
+  "field_key": "transportation.airports_scheduled",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 13,
+   "value_num": 13,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 15,
+   "value_num": 15,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
+  "date": "2026-12-16",
+  "entity_id": "uzbekistan",
+  "field_key": "transportation.major_airports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": {
+    "list": [
+     "Tashkent International Airport (TAS, Tashkent)",
+     "Urgench International Airport (UGC, Urgench)",
+     "Namangan International Airport (NMA, Namangan)",
+     "Samarkand International Airport (SKD, Samarkand)",
+     "Nukus International Airport (NCU, Nukus)",
+     "Bukhara International Airport (BHK, Bukhara)"
+    ]
+   },
+   "unit": null,
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-16",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": {
+    "list": [
+     "Tashkent International Airport (TAS, Tashkent)",
+     "Samarkand International Airport (SKD, Samarkand)",
+     "Nukus International Airport (NCU, Nukus)",
+     "Bukhara International Airport (BHK, Bukhara)",
+     "Urgench International Airport (UGC, Urgench)"
+    ]
+   },
+   "unit": null,
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "fcab899"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "uzbekistan",
   "field_key": "communications.mobile_phones",
