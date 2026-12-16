@@ -6,7 +6,7 @@
   "license_id": "cc0-community",
   "cadence": "checked monthly by the Refresh data workflow",
   "priority": 40,
-  "last_checked": "2026-12-12",
+  "last_checked": "2026-12-16",
   "short_name": "Wikidata",
   "refresh": "npm run refresh:groups (a group goes live only when its member count matches data/groups.json; see review.json)"
 }

@@ -1,0 +1,105 @@
+---
+// Crops and food trade by country, in any language (lang prop): a world map of each
+// country's largest crop, quick answers, and for each crop the world total and its biggest
+// producer, exporter and importer. Rendered by /food/ and /{lang}/food/.
+// Data: USDA Foreign Agricultural Service PSD database (CC BY 4.0), via src/lib/food.js.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { crops, foodYear, foodAsOf, foodPath, FOOD_SOURCE, COMMODITIES, foodPlaces } from '../../lib/food.js';
+import { hubImage } from '../../lib/food-images.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { foodStrings, amount, share } from '../../i18n/food.js';
+import { period, list } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, nameIn, flagEmoji } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const F = foodStrings(lang);
+const L = (p) => langPath(lang, p);
+const nm = (e) => (e.id === 'european-union' ? F.euLabel : lang === 'en' ? nameIn(e) : placeName(e, lang));
+const nmShort = (e) => (lang === 'en' ? e.name : placeName(e, lang));
+const year = foodYear();
+const asOf = foodAsOf();
+const all = crops();
+const places = foodPlaces().length;
+const others = (rows) => list(lang, rows.slice(1, 4).map((r) => `${nm(r.entity)} (${amount(lang, r.value)})`));
+// Quick answers for the most-searched pairs.
+const ask = (cid, m) => {
+  const c = all.find((x) => x.id === cid), rows = c.tables[m].rows;
+  if (!rows.length) return null;
+  const sh = share(lang, rows[0].share);
+  return { id: `${c.slug}-${m}`, q: F.qaH[m](F.cropLower[cid]), a: F.qaA[m](nm(rows[0].entity), F.cropLower[cid], year, amount(lang, rows[0].value), sh, others(rows)) };
+};
+const qa = [ask('wheat', 'exports'), ask('rice', 'production'), ask('soybeans', 'exports'), ask('coffee', 'production'), ask('wheat', 'imports'), ask('corn', 'production')].filter(Boolean);
+const title = F.hubTitle;
+const description = fitDescription([F.hubDesc(year)]);
+const card = { path: '/media/cards/food.jpg', width: 1200, height: 630, alt: F.imageAlt };
+const map = hubImage();
+const mapAlt = F.hubMapAlt(year);
+const mapLd = drawnImageObject({ ...map, alt: mapAlt, name: F.hubMapCaption(year), caption: F.hubMapCaption(year) }, { lang });
+const url = `${SITE}${L('/food/')}`;
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    primaryImageOfPage: mapLd, image: [mapLd, ownImageObject(card)] },
+  dataset({
+    path: L('/food/'), name: F.hubDatasetName, description: F.hubDatasetDesc(COMMODITIES.length, places),
+    keywords: ['crop production by country', 'food trade', 'wheat exports', 'rice production', 'soybean exports', 'USDA PSD'], sourceIds: [FOOD_SOURCE],
+    distribution: [['application/json', '/v1/food.json']], spatial: { '@type': 'Place', name: 'World' }, temporal: year?.slice(0, 4), modified: asOf,
+    variables: ['production', 'consumption', 'imports', 'exports'].map((m) => ({ '@type': 'PropertyValue', name: F.measure[m], unitText: 'tonnes' })),
+  }),
+  breadcrumbs([[F.section, L('/food/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const groups = [...new Set(COMMODITIES.map((c) => c.group))];
+const top = (t) => t.rows[0];
+---
+<Base title={title} description={description} jsonld={jsonld} image={card}>
+  <nav class="breadcrumb">{F.section}</nav>
+  <h1>{lang === 'en' ? titleCase(F.hubH1) : F.hubH1}</h1>
+  <p class="lede">{F.hubLede(year, COMMODITIES.length, places)}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-crops">
+    <h2 id="h-crops">{F.hubTableH}</h2>
+    {groups.map((g) => (
+      <>
+        <h3>{F.group[g]}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">{F.thCrop}</th><th scope="col" class="num">{F.thWorld}</th><th scope="col">{F.thTopProducer}</th><th scope="col">{F.thTopExporter}</th><th scope="col">{F.thTopImporter}</th></tr></thead>
+            <tbody>
+              {all.filter((c) => c.group === g).map((c) => (
+                <tr>
+                  <th scope="row"><a href={L(foodPath(c.id))}>{F.crop[c.id]}</a></th>
+                  <td class="num">{c.tables.production.world ? amount(lang, c.tables.production.world) : '–'}</td>
+                  {['production', 'exports', 'imports'].map((m) => {
+                    const r = top(c.tables[m]);
+                    return <td>{r ? <>{r.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.entity.iso2)}</span>} <a href={L(`/country/${r.entity.id}/#food`)}>{nmShort(r.entity)}</a> <span class="muted small">{share(lang, r.share)}</span></> : '–'}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+  </section>
+
+  <section class="section" aria-labelledby="h-map">
+    <h2 id="h-map">{F.hubMapH}</h2>
+    <PageFigure img={map} alt={mapAlt} caption={F.hubMapCaption(year)}>{F.mapCredit}</PageFigure>
+  </section>
+
+  <p class="small" id="eu">{F.euNote}</p>
+  <p class="small">{F.yearNote(year)}</p>
+  <p class="row"><a class="btn btn-sm" href="/v1/food.json">JSON</a> <a class="btn btn-sm" href="/food.md">Markdown</a></p>
+  <p class="muted small">{F.source(period(lang, asOf), year)} <a href="https://apps.fas.usda.gov/psdonline/" rel="external">apps.fas.usda.gov/psdonline</a></p>
+</Base>

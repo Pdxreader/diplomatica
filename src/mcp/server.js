@@ -7,13 +7,13 @@
 
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.2.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.3.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels.
+For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -102,6 +102,13 @@ export const TOOLS = [
     description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government.',
     inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
     annotations: { title: 'Get travel advisory history', ...READ_ONLY },
+  },
+  {
+    name: 'get_food_trade',
+    title: 'Get crops and food trade',
+    description: 'How much of major crops and meats (wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm oil, sugar, coffee, cotton, beef, pork, chicken) countries produce, use at home, import and export, in tonnes, with world rank and share of the world total, from the USDA Foreign Agricultural Service PSD database (CC BY 4.0). Give a crop for its ranking, a country for its crops, or both. The European Union is reported as one place for most crops.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "egypt", "BRA".' }, crop: { type: 'string', enum: ['wheat', 'corn', 'rice', 'barley', 'sorghum', 'soybeans', 'rapeseed', 'palm_oil', 'sugar', 'coffee', 'cotton', 'beef', 'pork', 'chicken'], description: 'Crop or meat.' }, measure: { type: 'string', enum: ['production', 'consumption', 'imports', 'exports'], default: 'production', description: 'For a crop ranking: which measure to rank by (default production).' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10, description: 'For a crop ranking: how many places (1-200, default 10).' } } },
+    annotations: { title: 'Get crops and food trade', ...READ_ONLY },
   },
 ];
 
@@ -271,6 +278,26 @@ export function createServer(loadJson) {
       try { p = await get(`/v1/advisories/${e.id}.json`); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
       const keep = (x, d) => (!issuer || x.issuer === issuer) && (!since || d >= since);
       return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
+    },
+    async get_food_trade({ country, crop, measure = 'production', limit = 10 }) {
+      const slug = crop ? String(crop).replace(/_/g, '-') : null;
+      let c = null;
+      if (slug) { try { c = await get(`/v1/food/${slug}.json`); } catch { throw new ToolError(`No crop "${crop}". Use one of: wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm_oil, sugar, coffee, cotton, beef, pork, chicken.`); } }
+      if (country) {
+        const e = await findEntity(country);
+        const all = await get('/v1/food/countries.json');
+        const p = all.data.find((x) => x.entity_id === e.id);
+        const base = { country: e.name, id: e.id, marketing_year: all.marketing_year, source: all.source.publisher + ', ' + all.source.dataset, license: all.source.license, retrieved_at: all.retrieved_at, notes: all.notes };
+        if (!p) throw new ToolError(`No USDA crop figures for ${e.name}. For a European Union member, ask for country "european-union": USDA reports most EU crops as one total.`);
+        const crops = c ? p.crops.filter((x) => x.crop === c.crop) : p.crops;
+        return { ...base, ...(p.eu_note ? { eu_note: p.eu_note } : {}), crops, url: p.url, cite: p.cite };
+      }
+      if (c) {
+        const m = ['production', 'consumption', 'imports', 'exports'].includes(measure) ? measure : 'production';
+        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, Math.min(200, Math.max(1, limit))), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
+      }
+      const hub = await get('/v1/food.json');
+      return { marketing_year: hub.marketing_year, crops: hub.crops, source: hub.source.publisher + ', ' + hub.source.dataset, license: hub.source.license, retrieved_at: hub.retrieved_at, notes: hub.notes, url: `${SITE}/food/`, cite: hub.cite };
     },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);

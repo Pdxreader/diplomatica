@@ -15,6 +15,7 @@ import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
 import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
+import { foodStrings } from '../../i18n/food.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
 import { workdayStrings } from '../../i18n/workdays.js';
 import { versusStrings } from '../../i18n/versus.js';
@@ -64,6 +65,10 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 ## ${A.section}
 - ${A.hubH1}: ${SITE}/${lang}/airports/ (API: ${SITE}/v1/airports.json)
 - ${A.countryH1(placeName(getEntities().find((e) => e.id === 'japan'), lang))}: ${SITE}/${lang}/airports/japan/
+
+## ${foodStrings(lang).section}
+- ${foodStrings(lang).hubH1}: ${SITE}/${lang}/food/ (API: ${SITE}/v1/food.json)
+- ${foodStrings(lang).cropH1(foodStrings(lang).crop.wheat)}: ${SITE}/${lang}/food/wheat/ (API: ${SITE}/v1/food/wheat.json)
 
 ## ${advisoryStrings(lang).section}
 - ${advisoryStrings(lang).h1}: ${SITE}/${lang}/travel-advisories/ (API: ${SITE}/v1/advisories.json)

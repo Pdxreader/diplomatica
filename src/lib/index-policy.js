@@ -33,7 +33,8 @@ function fields() {
   fieldPolicy = new Map(list.map((x) => {
     const primary = byLabel.get(x.f.label.toLowerCase());
     const duplicateOf = primary.f.key !== x.f.key ? primary.f.key : null;
-    return [x.f.key, { entries: x.n, duplicateOf, index: x.n >= MIN_FIELD_ENTRIES && !duplicateOf }];
+    // Crop and food trade fields (agriculture.*) are ranked on /food/{crop}/, which is the indexed page.
+    return [x.f.key, { entries: x.n, duplicateOf, index: x.n >= MIN_FIELD_ENTRIES && !duplicateOf && x.f.category !== 'agriculture' }];
   }));
   return fieldPolicy;
 }

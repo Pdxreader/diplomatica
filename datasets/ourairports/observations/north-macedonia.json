@@ -1,16 +1,16 @@
 [
  {
-  "period": "2026-12-11",
-  "as_of": "2026-12-11",
+  "period": "2026-12-16",
+  "as_of": "2026-12-16",
   "source_id": "ourairports",
   "license_id": "public-domain-dedication",
   "method": "reported",
-  "retrieved_at": "2026-12-11",
+  "retrieved_at": "2026-12-16",
   "url": "https://ourairports.com/data/",
   "entity_id": "north-macedonia",
   "field_key": "transportation.airports_large",
-  "value": 2,
-  "value_num": 2,
+  "value": 1,
+  "value_num": 1,
   "unit": "airports",
   "note": "Airports that OurAirports classes as \"large\" (major airports with heavy traffic, usually international). The class is assigned by OurAirports editors, not by an aviation authority."
  },
@@ -30,19 +30,18 @@
   "note": "Airports, heliports and seaplane bases that OurAirports lists with scheduled passenger service. Community-maintained; counts change as volunteers add and correct entries."
  },
  {
-  "period": "2026-12-11",
-  "as_of": "2026-12-11",
+  "period": "2026-12-16",
+  "as_of": "2026-12-16",
   "source_id": "ourairports",
   "license_id": "public-domain-dedication",
   "method": "reported",
-  "retrieved_at": "2026-12-11",
+  "retrieved_at": "2026-12-16",
   "url": "https://ourairports.com/data/",
   "entity_id": "north-macedonia",
   "field_key": "transportation.major_airports",
   "value": {
    "list": [
-    "Skopje International Airport (SKP, Ilinden)",
-    "Ohrid St. Paul the Apostle Airport (OHD, Ohrid)"
+    "Skopje International Airport (SKP, Ilinden)"
    ]
   },
   "unit": null,
