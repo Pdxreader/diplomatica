@@ -53,7 +53,9 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // World Monitor (what changed in the data; the Security Monitor stays English).
   /^\/world-monitor\/$/,
   // Embeddable widgets (country card, ranking chart).
-  /^\/widgets\/$/];
+  /^\/widgets\/$/,
+  // Brand guide and press kit.
+  /^\/brand\/$/];
 export const isTranslatable = (path, rankKeys) => {
   if (!TRANSLATED.some((r) => r.test(path))) return false;
   const k = path.match(/^\/rank\/([^/]+)\/$/)?.[1];

@@ -15,39 +15,37 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { getPairs } from '../../src/lib/versus.js';
 import { getMedia } from '../../src/lib/data.js';
+import { esc, page as themePage, signature, source, inlineMap, DARK_MAP_CSS } from './card-theme.mjs';
+import { COLOR } from '../../src/lib/brand.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const only = process.argv.slice(2);
 const pairs = getPairs().filter((p) => !only.length || only.includes(p.slug));
 const OUT = path.join(ROOT, 'public/media/cards/compare');
 fs.mkdirSync(OUT, { recursive: true });
 const file = (p) => (p ? `file://${path.join(ROOT, 'public', p)}` : '');
 
+// Dark brand style (scripts/media/card-theme.mjs): both locator maps side by side with
+// each country in gold, flags and names underneath, a "vs" disc between them.
 const side = (e) => {
   const m = getMedia(e.id);
-  return `<div class="half"><div class="mapbox">${m.locator_map ? `<img class="map" src="${file(m.locator_map.path)}">` : ''}</div>
-<div class="who">${m.flag ? `<img class="flag" src="${file(m.flag.path)}">` : ''}<span class="name" style="font-size:${e.name.length > 22 ? 28 : e.name.length > 14 ? 34 : 40}px">${esc(e.name)}</span></div></div>`;
+  return `<div class="half"><div class="mapbox">${m.locator_map ? inlineMap(m.locator_map.path) : ''}</div>
+<div class="who">${m.flag ? `<img class="flag flagimg" src="${file(m.flag.path)}">` : ''}<span class="name" style="font-size:${e.name.length > 22 ? 30 : e.name.length > 14 ? 36 : 44}px">${esc(e.name)}</span></div></div>`;
 };
-const page = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#f8f6f1;font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1d21;display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;background:#0e5a63}
-.half{background:#f8f6f1;display:flex;flex-direction:column}
-.mapbox{height:470px;background:#dfe9ea;overflow:hidden}
-.map{width:100%;height:100%;object-fit:cover;display:block}
-.who{display:flex;align-items:center;gap:16px;padding:18px 28px}
-.flag{height:44px;width:auto;border-radius:4px;box-shadow:0 0 0 1px #e3ded2}
-.name{font-family:"DejaVu Serif",Georgia,serif;font-weight:700;line-height:1.1}
-.vs{position:absolute;left:600px;top:220px;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#0e5a63;color:#fff;font:700 26px "DejaVu Sans",Arial,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #f8f6f1}
-.foot{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-top:1px solid #e3ded2;font-size:19px}
-.foot span{color:#6f747c}.foot .brand{color:#0e5a63;font-weight:700}
-</style></head><body>
-<div class="row">${side(p.a)}${side(p.b)}</div><div class="vs">VS</div>
-<div class="foot"><span class="brand">Diplomatica Factbook</span><span>Cited figures compared side by side</span></div>
-</body></html>`;
+const page = (p) => themePage(`<p class="kicker top">Compare · country vs country</p>${source('Maps: Natural Earth (public domain) · CC BY 4.0')}
+<div class="row">${side(p.a)}${side(p.b)}</div><div class="vs">vs</div>
+${signature(p.slug.length > 34 ? "diplomatica.io/compare" : `diplomatica.io/compare/${p.slug}`)}`, `${DARK_MAP_CSS}
+.top{position:absolute;left:64px;top:40px}
+.row{position:absolute;left:64px;right:64px;top:84px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mapbox{height:330px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(248,246,241,.10)}
+.mapbox svg{width:100%;height:100%;display:block}
+.who{display:flex;align-items:center;gap:16px;padding:20px 4px 0}
+.flag{height:46px;width:auto}
+.name{font-family:"Inter Display","Inter",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.vs{position:absolute;left:600px;top:249px;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:${COLOR.night};color:${COLOR.gold};font:600 28px "Inter Display","Inter",sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px ${COLOR.gold}}
+.sig .url{font-size:15px;letter-spacing:.06em}`);
 
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -55,7 +53,8 @@ const html = path.join(OUT, '.card.html');
 for (const p of pairs) {
   fs.writeFileSync(html, page(p));
   await tab.goto('file://' + html);
-  await tab.waitForTimeout(120);
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.waitForTimeout(60);
   await tab.screenshot({ path: path.join(OUT, `${p.slug}.jpg`), type: 'jpeg', quality: 80 });
 }
 fs.rmSync(html, { force: true });

@@ -22,7 +22,7 @@ it on every pull request and on main, so a page that misses one fails the build.
   the same words, such as a flag beside a country name).
 - **(checked)** A share image (`og:image`) that exists in the build. Section pages get their
   own 1200x630 card rather than the generic `/og.png` (the check counts pages that still
-  use it). Cards are drawn by scripts in `scripts/media/`, from our own work, Natural
+  use it). Cards are drawn by scripts in `scripts/media/` in the dark brand style (`scripts/media/card-theme.mjs`, see `/brand/`), from our own work, Natural
   Earth and MIT flags only, so they stay CC BY 4.0. Static cards carry no figures that go stale.
 - JSON-LD in the page's `@graph`: a `WebPage`/`CollectionPage` node with `inLanguage`,
   `isPartOf` the website and `dateModified`; `BreadcrumbList`; `FAQPage` when the page has

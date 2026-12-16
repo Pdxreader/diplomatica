@@ -9,6 +9,7 @@ import { guideStrings } from '../i18n/guides.js';
 import { freshnessStrings } from '../i18n/freshness.js';
 import { monitorStrings } from '../i18n/monitor.js';
 import { widgetStrings } from '../i18n/widgets.js';
+import { brandStrings } from '../i18n/brand.js';
 import { searchStrings } from '../i18n/search.js';
 import Search from '../components/Search.astro';
 
@@ -65,6 +66,8 @@ const ogImage = new URL(image.path, Astro.site).href;
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/inter-display-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="text/plain" href={lang === 'en' ? '/llms.txt' : `/${lang}/llms.txt`} title="Guide for AI agents (llms.txt)" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
     {feeds.map((f) => <link rel="alternate" type={f.type} href={f.href} title={f.title} />)}
@@ -243,6 +246,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <ul>
                 <li><a href="/about/" hreflang="en">{T.nav.about}</a></li>
                 <li><a href="/contact/" hreflang="en">{T.contact}</a></li>
+                <li><a href={L('/brand/')}>{brandStrings(lang).link}</a></li>
                 <li><a href="/privacy/" hreflang="en">{T.privacy}</a></li>
                 <li><a href="/terms/" hreflang="en">{T.terms}</a></li>
               </ul>
@@ -296,6 +300,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/about/">About us</a></li>
               <li><a href="/cia-world-factbook/">What happened to the CIA Factbook</a></li>
               <li><a href="/contact/">Contact</a></li>
+              <li><a href="/brand/">Brand guide and press kit</a></li>
               <li><a href="/corrections/">Corrections</a></li>
               <li><a href="/accessibility/">Accessibility</a></li>
             </ul>

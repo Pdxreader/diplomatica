@@ -34,7 +34,7 @@ const jsonld = [
     {COMPANY
       ? <p>Diplomatica is run by {COMPANY}. It was founded by {FOUNDER.name}, who started the Diplomatica Factbook.</p>
       : <p>Diplomatica is run by its founder, {FOUNDER.name}. {FOUNDER.name.split(' ')[0]} started the Diplomatica Factbook and is {FOUNDER.bio}.</p>}
-    <p>Questions, corrections and press requests go to {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="/contact/">the contact page</a>}.</p>
+    <p>Questions, corrections and press requests go to {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="/contact/">the contact page</a>}. Logos, colors and ready-made descriptions are in our <a href="/brand/">brand guide and press kit</a>.</p>
 
   </div>
   <div class="about-wide about-photos">

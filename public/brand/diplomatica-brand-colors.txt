@@ -1,0 +1,14 @@
+Diplomatica brand colors (https://diplomatica.io/brand/)
+
+deepTeal    #0b4a52  rgb(11, 74, 82)
+night       #0e1518  rgb(14, 21, 24)
+gold        #f3d9a4  rgb(243, 217, 164)
+cream       #f8f6f1  rgb(248, 246, 241)
+signalTeal  #6cc3c9  rgb(108, 195, 201)
+mapTeal     #4fb0b7  rgb(79, 176, 183)
+depth       #0c3136  rgb(12, 49, 54)
+charcoal    #121417  rgb(18, 20, 23)
+siteTeal    #0e5a63  rgb(14, 90, 99)
+ink         #1a1d21  rgb(26, 29, 33)
+
+Fonts: Inter Display SemiBold (headlines, wordmark), Inter (text), JetBrains Mono (labels, sources). SIL Open Font License 1.1.
