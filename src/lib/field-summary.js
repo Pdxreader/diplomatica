@@ -51,3 +51,22 @@ export function relatedFields(f, max = 12) {
   const byDistance = same.sort((a, b) => Math.abs((a.order ?? 0) - (f.order ?? 0)) - Math.abs((b.order ?? 0) - (f.order ?? 0)));
   return byDistance.slice(0, max).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
+
+// Answer pages written for the search behind a field ("which countries have mandatory
+// military service", "public holidays by country"). The field page links to them at the
+// top, so readers and search engines find the purpose-built page instead of the raw
+// Factbook text (Search Console showed the field page ranking for those searches).
+export const FIELD_GUIDES = {
+  'military.service_age_and_obligation': ['/military-service/', 'Which countries have mandatory military service? Map and list'],
+  'travel.public_holidays': ['/holidays/', 'Public holidays by country, with dates for every year'],
+  'travel.public_holiday_count': ['/holidays/', 'Public holidays by country, with dates for every year'],
+  'government.capital': ['/capital-cities/', 'Capital cities of the world'],
+  'geography.coastline': ['/landlocked-countries/', 'Landlocked countries: which countries have no coastline'],
+  'geography.land_boundaries': ['/landlocked-countries/', 'Landlocked countries: which countries have no coastline'],
+  'economy.gdp_nominal': ['/largest-economies-in-the-world/', 'The largest economies in the world'],
+  'economy.gdp_ppp': ['/largest-economies-in-the-world/', 'The largest economies in the world'],
+  'people.population': ['/most-populous-countries/', 'The most populous countries'],
+  'geography.area': ['/largest-countries-by-area/', 'The largest countries by area'],
+  'people.life_expectancy': ['/life-expectancy-by-country/', 'Life expectancy by country'],
+  'travel.time_zone_count': ['/countries-with-the-most-time-zones/', 'Countries with the most time zones'],
+};

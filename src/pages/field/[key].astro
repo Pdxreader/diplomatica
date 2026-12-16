@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import SecurityNotice from '../../components/SecurityNotice.astro';
 import FieldValue from '../../components/FieldValue.astro';
 import { publicFields, getField, getEntities, getSources, currentValue, flagEmoji, formatNum, CATEGORIES, isSecurityKey } from '../../lib/data.js';
-import { fieldSummary, relatedFields } from '../../lib/field-summary.js';
+import { fieldSummary, relatedFields, FIELD_GUIDES } from '../../lib/field-summary.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, fitDescription } from '../../lib/seo.js';
 import { fieldPage } from '../../lib/index-policy.js';
 import { fieldImage, drawnImageObject } from '../../lib/page-images.js';
@@ -21,6 +21,7 @@ const rows = getEntities().map((e) => ({ e, obs: currentValue(e.id, f.key) })).f
 const yr = commonYear(rows.map((r) => r.obs));
 const sum = fieldSummary(f, rows);
 const related = relatedFields(f);
+const guide = FIELD_GUIDES[f.key];
 const policy = fieldPage(f.key);
 const fuller = policy.duplicateOf ? getField(policy.duplicateOf) : null;
 const allSources = getSources();
@@ -63,6 +64,7 @@ const jsonld = [
     {f.rankable && <> <a href={`/rank/${f.key}/`}>See the ranking</a>.</>}
     {' '}<a href={`/v1/fields/${f.key}.json`}>JSON</a>
   </p>
+  {guide && <p><strong>See also: <a href={guide[0]}>{guide[1]}</a></strong></p>}
   {fuller && <p class="small">The same Factbook field is also kept under <a href={`/field/${fuller.key}/`}><code>{fuller.key}</code></a>, which has more entries.</p>}
   <section class="field-overview" aria-label="Overview">
     {sum.top.length > 0 && (

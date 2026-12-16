@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { localeOf } from './locales.js';
+import { capitalCity } from '../lib/place-notes.js';
 
 // CLDR's long form of a few names reads like a legal title; these use its short form.
 const SHORT = new Set(['HK', 'MO']);
@@ -69,7 +70,7 @@ export function placeName(e, lang) {
 
 // The capital in this language when Wikidata's capital matches ours, else our English text.
 export function capitalName(e, lang) {
-  if (!e?.capital) return null;
+  if (!e || !capitalCity(e)) return null;
   const clean = e.capital.replace(/\s*\(.*\)/, '').replace(/\.$/, '');
   if (lang === 'en') return clean;
   return wikidata().capitals[e.id]?.[lang] ?? clean;

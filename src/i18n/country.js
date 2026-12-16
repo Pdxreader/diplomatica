@@ -14,7 +14,8 @@ import { firstText, borderCountries } from '../lib/answers.js';
 import { FACTBOOK } from '../lib/country-page.js';
 import { strings } from './strings/index.js';
 import { placeName, capitalName, personName, EXTRA_PEOPLE } from './names.js';
-import { value as fmtValue, period as fmtPeriod, pct, list as fmtList } from './format.js';
+import { value as fmtValue, period as fmtPeriod, pct, list as fmtList, num as fmtNum, roughCount } from './format.js';
+import { noPopulation, noCapital, placeIn } from '../lib/place-notes.js';
 
 const candidates = (() => {
   const p = path.join(process.cwd(), 'datasets/wikidata-leaders/candidates.json');
@@ -121,9 +122,13 @@ export function answers(lang, e) {
   const add = (topic, key, fn, ctx, obs = v.get(key)) => { const [q, a] = fn({ n, ...ctx }); if (q && a) out.push({ topic, key, q, a, obs: obs ?? null }); };
   const place = !['world', 'ocean'].includes(e.kind);
 
-  if (val('people.population')) add('basics', 'people.population', Q.population, { v: val('people.population'), s: st('people.population'), r: rk('people.population') });
+  if (val('people.population')) add('basics', 'people.population', Q.population, { v: val('people.population'), s: st('people.population'), r: rk('people.population'), x: roughCount(lang, v.get('people.population').value_num) });
+  const nobody = !val('people.population') && noPopulation(e);
+  if (nobody) add('basics', 'people.population', Q.noPopulation, { uninhabited: nobody.uninhabited, summer: nobody.summer && fmtNum(lang, nobody.summer, 0), winter: nobody.winter && fmtNum(lang, nobody.winter, 0) }, nobody.obs);
   const cap = capitalName(e, lang);
   if (cap) add('basics', 'government.capital', Q.capital, { c: cap }, v.get('government.capital'));
+  const noCap = noCapital(e);
+  if (noCap) add('basics', 'government.capital', Q.noCapital, { rotating: noCap.rotating, offices: noCap.offices && placeIn(noCap.offices, lang), from: noCap.from && placeIn(noCap.from, lang) }, noCap.obs);
   const L = leaders(lang, e);
   if (L.lines.length) add('basics', 'government.leaders', Q.leaders, { asOf: fmtPeriod(lang, L.obs.period), lines: L.lines.map((l) => ({ role: l.roleText, name: l.name, since: l.since })) }, L.obs);
   if (val('geography.area')) add('basics', 'geography.area', Q.area, { v: val('geography.area'), r: rk('geography.area') });
