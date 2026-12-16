@@ -71,5 +71,78 @@
     "retrieved_at": "2026-12-03",
     "release": "The Employment Situation, October 2026, released 6 November 2026",
     "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.unemployment_rate",
+    "value": {
+      "text": "4.0% (November 2026, seasonally adjusted)",
+      "items": [
+        {
+          "label": "unemployed people",
+          "text": "6.9 million"
+        },
+        {
+          "label": "nonfarm payroll jobs in November",
+          "text": "-6,000 (preliminary, essentially unchanged)"
+        }
+      ]
+    },
+    "value_num": 4,
+    "value_text": "4.0% (November 2026, seasonally adjusted)",
+    "unit": "percent",
+    "period": "2026-11",
+    "as_of": "2026-12-04",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Monthly rate. A year earlier (November 2025) it was 4.5%. December 2026 data are due in early January 2027.",
+    "retrieved_at": "2026-12-16",
+    "release": "The Employment Situation, November 2026, released 4 December 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.labor_force",
+    "value": {
+      "text": "170.505 million (November 2026, ages 16 and over)"
+    },
+    "value_num": 170505000,
+    "value_text": "170.505 million (November 2026, ages 16 and over)",
+    "unit": "people",
+    "period": "2026-11",
+    "as_of": "2026-12-04",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "Civilian labor force, seasonally adjusted. BLS counts people 16 and over, so this is not directly comparable with the Factbook figure for ages 15 and over.",
+    "retrieved_at": "2026-12-16",
+    "release": "The Employment Situation, November 2026, released 4 December 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.labor_force_participation",
+    "value": {
+      "text": "61.8% (November 2026)",
+      "items": [
+        {
+          "label": "employment-population ratio",
+          "text": "59.3%"
+        }
+      ]
+    },
+    "value_num": 61.8,
+    "value_text": "61.8% (November 2026)",
+    "unit": "percent",
+    "period": "2026-11",
+    "as_of": "2026-12-04",
+    "source_id": "us-bls-cps",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": null,
+    "retrieved_at": "2026-12-16",
+    "release": "The Employment Situation, November 2026, released 4 December 2026",
+    "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
   }
 ]
