@@ -722,6 +722,31 @@
     ],
     "retrieved_at": "2026-12-12"
   },
+  "lido-dao": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://stake.lido.fi/",
+    "whitepaper": "https://lido.fi/static/Lido:Ethereum-Liquid-Staking.pdf",
+    "github": "https://github.com/lidofinance/lido-dao",
+    "explorer": "https://etherscan.io/token/0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+    "categories": [
+      "Infrastructure",
+      "Decentralized Finance (DeFi)",
+      "Polygon Ecosystem",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Optimism Ecosystem",
+      "Liquid Staking Governance Tokens",
+      "eGirl Capital Portfolio"
+    ],
+    "platforms": [
+      "ethereum",
+      "polygon-pos",
+      "arbitrum-one",
+      "optimistic-ethereum"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
   "litecoin": {
     "genesis_date": "2011-10-08",
     "hashing_algorithm": "Scrypt",
@@ -892,6 +917,35 @@
       "ethereum",
       "base",
       "solana"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
+  "paypal-usd": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.paypal.com/us/digital-wallet/manage-money/crypto/pyusd",
+    "whitepaper": "https://developer.paypal.com/dev-center/pyusd/",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "Solana Ecosystem",
+      "Polygon Ecosystem",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Starknet Ecosystem",
+      "Stellar Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "polygon-pos",
+      "ink",
+      "x-layer",
+      "stable",
+      "solana",
+      "arbitrum-one",
+      "stellar"
     ],
     "retrieved_at": "2026-12-16"
   },
@@ -1299,6 +1353,30 @@
       "vechain"
     ],
     "retrieved_at": "2026-12-15"
+  },
+  "worldcoin-wld": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://worldcoin.org/",
+    "whitepaper": "https://whitepaper.world.org/",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x163f8c2467924be0ae7b5347228cabf260318753",
+    "categories": [
+      "Smart Contract Platform",
+      "Ethereum Ecosystem",
+      "Decentralized Identifier (DID)",
+      "Optimism Ecosystem",
+      "Coinbase Ventures Portfolio",
+      "Multicoin Capital Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio",
+      "Blockchain Capital Portfolio"
+    ],
+    "platforms": [
+      "ethereum",
+      "world-chain",
+      "optimistic-ethereum"
+    ],
+    "retrieved_at": "2026-12-16"
   },
   "zcash": {
     "genesis_date": "2016-10-28",
