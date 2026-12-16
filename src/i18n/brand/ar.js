@@ -139,6 +139,7 @@ export const AR = {
     ['اللغات', 'الإنجليزية والإسبانية والصينية واليابانية والكورية والعربية والفرنسية والبرتغالية والألمانية'],
     ['الترخيص', 'CC BY 4.0 لنصوصنا وبياناتنا وتصاميمنا'],
     ['الموقع', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: 'استفسارات الصحافة والشراكات: <a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>.',
 

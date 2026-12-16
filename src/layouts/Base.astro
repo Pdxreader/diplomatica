@@ -10,6 +10,7 @@ import { freshnessStrings } from '../i18n/freshness.js';
 import { monitorStrings } from '../i18n/monitor.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { brandStrings } from '../i18n/brand.js';
+import SocialLinks from '../components/SocialLinks.astro';
 import { searchStrings } from '../i18n/search.js';
 import Search from '../components/Search.astro';
 
@@ -216,6 +217,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               {T.tagline}<br />
               <span class="muted" set:html={T.baseData} />
               <p class="small muted">{T.translated} {alternates[0] && <a href={alternates[0].path} hreflang="en" lang="en">{T.englishVersion}</a>}</p>
+              <SocialLinks lang={lang} />
             </div>
             <nav aria-label={T.footerExplore}>
               <h2>{T.footerExplore}</h2>
@@ -264,6 +266,7 @@ const ogImage = new URL(image.path, Astro.site).href;
             <strong style="color:var(--ink)">Diplomatica Factbook</strong><br />
             Country facts you can trust and cite.<br />
             <span class="muted">Base data: CIA <em>World Factbook</em>, final edition (public domain). Independent; not affiliated with any government.</span>
+            <SocialLinks />
           </div>
           <nav aria-label="Explore">
             <h2>Explore</h2>

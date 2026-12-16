@@ -139,6 +139,7 @@ export const ZH = {
     ['语言', '英语、西班牙语、中文、日语、韩语、阿拉伯语、法语、葡萄牙语、德语'],
     ['许可', '我们的文字、数据和图片采用 CC BY 4.0'],
     ['网站', 'diplomatica.io'],
+    ['X', '@DiplomaticaIO (x.com/DiplomaticaIO)'],
   ],
   contact: '媒体和合作咨询：<a href="mailto:hello@diplomatica.io">hello@diplomatica.io</a>。',
 
