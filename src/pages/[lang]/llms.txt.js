@@ -4,6 +4,7 @@
 import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { widgetStrings } from '../../i18n/widgets.js';
+import { brandStrings } from '../../i18n/brand.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 import { LIST_ORDER } from '../../lib/list-guide-paths.js';
 import { freshnessStrings } from '../../i18n/freshness.js';
@@ -52,6 +53,7 @@ ${G.cite(SITE, lang)}
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
+- ${brandStrings(lang).llms}: ${SITE}/${lang}/brand/
 
 ## ${F.h}
 - ${F.hub}: ${SITE}/${lang}/finance/

@@ -127,3 +127,10 @@ numbers are translated; source names and text values (a travel advisory's wordin
 Factbook text) stay in English and carry `lang="en"` on the page. The Security Monitor
 (`/security/monitor/`: sanctions, military and conflict data) is English only, like the rest
 of the security section.
+
+## Brand guide
+
+`/brand/` (brand guide and press kit) is in all nine languages. Text is in
+`src/i18n/brand/{lang}.js` (same keys as `en.js`; `tests/brand.test.mjs` checks). The logo
+files, X header and share card are shared by every language; their alt text is translated.
+The wordmark, font names, hex codes and the X header's English tagline stay as they are.

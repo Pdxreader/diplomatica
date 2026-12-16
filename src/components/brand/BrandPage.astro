@@ -1,0 +1,269 @@
+---
+// The brand guide and press kit (/brand/ and /{lang}/brand/): name, logo files, colors,
+// type, graphic style, social sizes, voice and press text. Tokens and file names come
+// from src/lib/brand.js; the files are drawn by scripts/media/build-brand-kit.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { SITE, getEntities } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { brandStrings } from '../../i18n/brand.js';
+import { BRAND_MODIFIED, COLORS, COLOR, LOGO_FILES, BRAND_DIR, KIT_ZIP, X_HEADER, BRAND_CARD, SOCIAL_SIZES, MARK_PATHS, hexToRgb, contrast } from '../../lib/brand.js';
+
+const { lang = 'en' } = Astro.props;
+const B = brandStrings(lang);
+const L = (p) => langPath(lang, p);
+const url = `${SITE}${L('/brand/')}`;
+const description = fitDescription([B.desc]);
+const card = { ...BRAND_CARD, alt: B.imageAlt };
+const header = { ...X_HEADER, alt: B.headerAlt };
+const logoImage = (f) => ({ path: `${BRAND_DIR}/${f.file}.png`, width: f.w, height: f.h, alt: B.logoAlt[f.id] });
+let zipKb = 0;
+try { zipKb = Math.round(fs.statSync(path.join(process.cwd(), 'public', KIT_ZIP)).size / 1024); } catch {}
+const places = getEntities().length;
+const groups = ['core', 'accent', 'web'];
+const name = (k) => B.colors[k][0];
+const PAIRS = [['cream', 'deepTeal'], ['cream', 'night'], ['gold', 'night'], ['signalTeal', 'night'], ['mapTeal', 'night'], ['ink', 'cream'], ['siteTeal', 'cream']];
+const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA Large' : '–');
+const sections = [['name', B.nameH], ['logo', B.logoH], ['colors', B.colorsH], ['type', B.typeH], ['style', B.elementsH], ['social', B.socialH], ['voice', B.voiceH], ['press', B.pressH], ['quick', B.quickH], ['terms', B.termsH]];
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BRAND_MODIFIED,
+    primaryImageOfPage: ownImageObject(card), image: [ownImageObject(card), ownImageObject(header), ...LOGO_FILES.slice(0, 2).map((f) => ownImageObject(logoImage(f)))] },
+  breadcrumbs([['Diplomatica', L('/')], [B.crumb, L('/brand/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: BRAND_MODIFIED, mainEntity: B.qa.map(([q, a], i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a, url: `${url}#q${i + 1}` } })) },
+];
+---
+<Base title={B.title} description={description} jsonld={jsonld} image={card}>
+  <div class="brandpage">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {B.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(B.h1) : B.h1}</h1>
+    <p class="lede">{B.lede}</p>
+    <p class="bp-download"><a class="bp-btn" href={KIT_ZIP} download>{B.download(zipKb)}</a> <span class="muted small">{B.downloadNote}</span></p>
+    <PageFigure img={card} eager max={760}>{B.credit}</PageFigure>
+
+    <nav class="bp-toc" aria-labelledby="bp-toc-h">
+      <h2 id="bp-toc-h">{B.onPage}</h2>
+      <ol>{sections.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+    </nav>
+
+    <section id="name" aria-labelledby="h-name" class="prose">
+      <h2 id="h-name">{B.nameH}</h2>
+      <p>{B.nameP}</p>
+      <ul>{B.nameRules.map((r) => <li>{r}</li>)}</ul>
+      <dl class="bp-lines">
+        <div><dt>{B.taglineLabel}</dt><dd>{B.tagline}</dd></div>
+        <div><dt>{B.promiseLabel}</dt><dd>{B.promise}</dd></div>
+      </dl>
+    </section>
+
+    <section id="logo" aria-labelledby="h-logo">
+      <h2 id="h-logo">{B.logoH}</h2>
+      <p class="prose">{B.logoP}</p>
+      <ul class="bp-logos">
+        {LOGO_FILES.map((f) => (
+          <li class={`bp-logo bg-${f.bg}`}>
+            <div class="bp-logo-img"><img src={`${BRAND_DIR}/${f.file}.svg`} width={f.w} height={f.h} alt={B.logoAlt[f.id]} loading="lazy" decoding="async" /></div>
+            <p><strong>{B.logos[f.id]}</strong><br /><a href={`${BRAND_DIR}/${f.file}.svg`} download>SVG</a> · <a href={`${BRAND_DIR}/${f.file}.png`} download>PNG</a></p>
+          </li>
+        ))}
+      </ul>
+      <div class="bp-two">
+        <div class="prose">
+          <h3>{B.clearH}</h3>
+          <ul>{B.clear.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="prose">
+          <h3>{B.dontH}</h3>
+          <ul>{B.dont.map((r) => <li>{r}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="colors" aria-labelledby="h-colors">
+      <h2 id="h-colors">{B.colorsH}</h2>
+      <p class="prose">{B.colorsP}</p>
+      {groups.map((g) => (
+        <>
+          <h3>{B.groups[g]}</h3>
+          <ul class="bp-swatches">
+            {COLORS.filter((c) => c.group === g).map((c) => (
+              <li>
+                <span class="bp-chip" style={`background:${c.hex}`}></span>
+                <strong>{name(c.key)}</strong>
+                <span class="bp-hex"><code>{c.hex}</code> <button type="button" data-copy={c.hex} aria-label={`${B.copyHex} ${c.hex}`}>{B.copyHex}</button></span>
+                <code class="bp-rgb">rgb({hexToRgb(c.hex).join(', ')})</code>
+                <span class="small muted">{B.colors[c.key][1]}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <h3>{B.pairsH}</h3>
+      <p class="prose small">{B.pairsP}</p>
+      <ul class="bp-pairs">
+        {PAIRS.map(([fg, bg]) => { const r = contrast(COLOR[fg], COLOR[bg]); return (
+          <li style={`background:${COLOR[bg]};color:${COLOR[fg]}`}><span>{B.pairOn(name(fg), name(bg))}</span><code>{r.toFixed(1)}:1 · {grade(r)}</code></li>
+        ); })}
+      </ul>
+    </section>
+
+    <section id="type" aria-labelledby="h-type">
+      <h2 id="h-type">{B.typeH}</h2>
+      <p class="prose">{B.typeP}</p>
+      <div class="bp-type">
+        <div class="bp-specimen" lang={lang}>
+          <p class="bp-kicker">{B.sampleLabel}</p>
+          <p class="bp-display">{B.sampleHead}</p>
+          <p class="bp-text">{B.sampleBody}</p>
+          <p class="bp-mono">Aa Bb Cc 0123456789 · diplomatica.io</p>
+        </div>
+        <dl class="bp-fonts">
+          {B.fonts.map(([f, r], i) => <div><dt class={`f${i}`}>{f}</dt><dd>{r}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section id="style" aria-labelledby="h-style">
+      <h2 id="h-style">{B.elementsH}</h2>
+      <p class="prose">{B.elementsP}</p>
+      <div class="bp-demo" role="img" aria-label={B.demoCaption}>
+        <span class="bp-demo-dots" aria-hidden="true"></span>
+        <p class="bp-demo-src">{B.demoSource}</p>
+        <p class="bp-kicker">{B.demoKicker}</p>
+        <p class="bp-demo-head">{B.demoHeadA} <em>{B.demoHeadB}</em></p>
+        <p class="bp-demo-sig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" set:html={MARK_PATHS} />Diplomatica<span>diplomatica.io</span></p>
+      </div>
+      <dl class="bp-elements prose">
+        {B.elements.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </section>
+
+    <section id="social" aria-labelledby="h-social">
+      <h2 id="h-social">{B.socialH}</h2>
+      <p class="prose">{B.socialP} <a href="https://x.com/DiplomaticaIO" rel="me noopener">x.com/DiplomaticaIO</a></p>
+      <PageFigure img={header} caption={B.headerCaption} max={900}>{B.credit}</PageFigure>
+      <h3>{B.sizesH}</h3>
+      <div class="table-wrap">
+        <table class="bp-sizes">
+          <thead><tr>{B.sizeCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{SOCIAL_SIZES.map((s) => <tr><th scope="row">{B.sizes[s.key][0]}</th><td><code>{s.size}</code></td><td>{B.sizes[s.key][1]}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="voice" aria-labelledby="h-voice" class="prose">
+      <h2 id="h-voice">{B.voiceH}</h2>
+      <ul>{B.voice.map((v) => <li>{v}</li>)}</ul>
+    </section>
+
+    <section id="press" aria-labelledby="h-press" class="prose">
+      <h2 id="h-press">{B.pressH}</h2>
+      <h3>{B.shortH}</h3>
+      <blockquote class="bp-quote"><p>{B.short}</p><button type="button" data-copy={B.short}>{B.copyHex}</button></blockquote>
+      <h3>{B.longH}</h3>
+      <blockquote class="bp-quote"><p>{B.long}</p><button type="button" data-copy={B.long}>{B.copyHex}</button></blockquote>
+      <h3>{B.factsH}</h3>
+      <dl class="bp-facts">{B.facts(places).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p set:html={B.contact} />
+    </section>
+
+    <section id="quick" class="answers prose" aria-labelledby="h-quick">
+      <h2 id="h-quick">{B.quickH}</h2>
+      {B.qa.map(([q, a], i) => <div class="qa" id={`q${i + 1}`}><h3>{q}</h3><p>{a}</p></div>)}
+    </section>
+
+    <section id="terms" class="prose" aria-labelledby="h-terms">
+      <h2 id="h-terms">{B.termsH}</h2>
+      <p set:html={B.terms} />
+    </section>
+  </div>
+  <script is:inline define:vars={{ copied: B.copied }}>
+    for (const b of document.querySelectorAll('.brandpage [data-copy]')) {
+      const label = b.textContent;
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = copied; setTimeout(() => { b.textContent = label; }, 1500); } catch {}
+      });
+    }
+  </script>
+</Base>
+<style is:global>
+  @font-face { font-family: "Inter Display"; src: url("/fonts/inter-display-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("/fonts/inter-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  .brandpage { --b-teal: #0b4a52; --b-night: #0e1518; --b-gold: #f3d9a4; --b-cream: #f8f6f1; --b-signal: #6cc3c9; --b-map: #4fb0b7; --b-depth: #0c3136; }
+  .brandpage .prose { max-width: 46em; }
+  .brandpage section { margin: 44px 0 0; scroll-margin-top: 80px; }
+  .brandpage .bp-download { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 22px; }
+  .brandpage .bp-btn { display: inline-block; font-weight: 600; padding: 9px 18px; border-radius: 8px; background: var(--accent); color: var(--surface); text-decoration: none; }
+  .brandpage .bp-btn:hover { background: var(--accent-ink); color: var(--surface); }
+  .brandpage .bp-toc { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .brandpage .bp-toc h2 { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+  .brandpage .bp-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .brandpage .bp-lines { display: grid; gap: 10px; margin: 18px 0 0; }
+  .brandpage .bp-lines dt, .brandpage .bp-facts dt, .brandpage .bp-elements dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+  .brandpage .bp-lines dd { margin: 2px 0 0; font-family: "Inter Display", var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -.02em; }
+  .brandpage .bp-logos { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .brandpage .bp-logo { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .brandpage .bp-logo-img { aspect-ratio: 5 / 3; display: grid; place-items: center; padding: 18px; }
+  .brandpage .bg-light .bp-logo-img { background: var(--b-cream); }
+  .brandpage .bg-dark .bp-logo-img { background: radial-gradient(ellipse at 65% 45%, var(--b-depth), var(--b-night)); }
+  .brandpage .bg-none .bp-logo-img { background: var(--surface-2); }
+  .brandpage .bp-logo-img img { max-width: 100%; max-height: 130px; width: auto; height: auto; }
+  .brandpage .bg-none .bp-logo-img img { border-radius: 50%; max-height: 120px; }
+  .brandpage .bp-logo p { margin: 0; padding: 10px 14px; font-size: .9rem; }
+  .brandpage .bp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .brandpage .bp-swatches { list-style: none; padding: 0; margin: 10px 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .brandpage .bp-swatches li { display: grid; align-content: start; gap: 3px; padding: 0 0 10px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .brandpage .bp-swatches li > :not(.bp-chip) { padding: 0 12px; }
+  .brandpage .bp-chip { height: 84px; display: block; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .brandpage .bp-hex { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .brandpage .bp-rgb { font-size: .78rem; color: var(--ink-3); }
+  .brandpage button[data-copy] { font: inherit; font-size: .75rem; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); cursor: pointer; }
+  .brandpage button[data-copy]:hover { border-color: var(--accent); color: var(--ink); }
+  .brandpage .bp-pairs { list-style: none; padding: 0; margin: 10px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .brandpage .bp-pairs li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 8px; font-weight: 600; border: 1px solid var(--line); }
+  .brandpage .bp-pairs code { font-weight: 400; font-size: .8rem; white-space: nowrap; }
+  .brandpage .bp-type { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
+  .brandpage .bp-specimen, .brandpage .bp-demo { position: relative; overflow: hidden; border-radius: 14px; padding: 30px 32px; color: var(--b-cream); background: radial-gradient(ellipse 80% 90% at 65% 45%, var(--b-depth) 0%, #0b2b30 35%, var(--b-night) 100%); }
+  .brandpage .bp-kicker { display: flex; align-items: center; gap: .9em; margin: 0; font-family: "JetBrains Mono", var(--mono); font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--b-signal); }
+  .brandpage .bp-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; flex: none; }
+  .brandpage .bp-display { margin: 14px 0 10px; font-family: "Inter Display", "Inter", var(--sans); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.05; letter-spacing: -.025em; }
+  .brandpage .bp-text { margin: 0 0 16px; font-family: "Inter", var(--sans); font-size: 1.05rem; line-height: 1.45; color: #c9cdcf; max-width: 32em; }
+  .brandpage .bp-mono { margin: 0; font-family: "JetBrains Mono", var(--mono); font-size: .85rem; letter-spacing: .08em; color: #8e9399; }
+  .brandpage .bp-fonts { margin: 0; display: grid; gap: 14px; }
+  .brandpage .bp-fonts dt { font-size: 1.25rem; }
+  .brandpage .bp-fonts dt.f0 { font-family: "Inter Display", var(--sans); font-weight: 600; letter-spacing: -.02em; }
+  .brandpage .bp-fonts dt.f1 { font-family: "Inter", var(--sans); }
+  .brandpage .bp-fonts dt.f2 { font-family: "JetBrains Mono", var(--mono); font-size: 1.05rem; }
+  .brandpage .bp-fonts dd { margin: 2px 0 0; color: var(--ink-2); }
+  .brandpage .bp-demo { aspect-ratio: 16 / 9; max-width: 820px; display: flex; flex-direction: column; justify-content: center; padding: 6% 6.5%; margin: 14px 0 20px; }
+  .brandpage .bp-demo-dots { position: absolute; inset-inline-end: 4%; top: 18%; width: 44%; height: 58%; background-image: radial-gradient(circle, rgba(79,176,183,.55) 1.4px, transparent 1.8px); background-size: 9px 9px; -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%); }
+  .brandpage .bp-demo-dots::after { content: ""; position: absolute; left: 38%; top: 42%; width: 9px; height: 9px; border-radius: 50%; background: var(--b-gold); box-shadow: 0 0 0 6px rgba(243,217,164,.18); }
+  .brandpage .bp-demo-src { position: absolute; top: 6%; inset-inline-end: 6.5%; margin: 0; font-family: "JetBrains Mono", var(--mono); font-size: .72rem; color: #5f6b70; }
+  .brandpage .bp-demo-head { position: relative; margin: 14px 0 0; max-width: 60%; font-family: "Inter Display", "Inter", var(--sans); font-weight: 600; font-size: clamp(1.5rem, 4.2vw, 2.6rem); line-height: 1.05; letter-spacing: -.025em; }
+  .brandpage .bp-demo-head em { font-style: normal; color: var(--b-gold); }
+  .brandpage .bp-demo-sig { position: absolute; left: 6.5%; right: 6.5%; bottom: 7%; margin: 0; display: flex; align-items: center; gap: 10px; font-family: "Inter Display", var(--sans); font-weight: 600; font-size: 1.15rem; letter-spacing: -.02em; }
+  .brandpage .bp-demo-sig svg { width: 26px; height: 26px; }
+  .brandpage .bp-demo-sig span { margin-inline-start: auto; font-family: "JetBrains Mono", var(--mono); font-weight: 400; font-size: .8rem; letter-spacing: .15em; color: #8e9399; }
+  .brandpage .bp-elements, .brandpage .bp-facts { display: grid; gap: 12px; margin: 0; }
+  .brandpage .bp-facts { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 24px; margin-bottom: 14px; }
+  .brandpage .bp-elements dd, .brandpage .bp-facts dd { margin: 2px 0 0; }
+  .brandpage .bp-sizes { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .brandpage .bp-sizes th, .brandpage .bp-sizes td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .brandpage .bp-sizes td code { white-space: nowrap; }
+  .brandpage .bp-quote { margin: 8px 0 18px; padding: 14px 18px; border-inline-start: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; }
+  .brandpage .bp-quote p { margin: 0 0 8px; }
+  .brandpage .answers h3 { font-size: 1rem; }
+  /* Spaced capitals only suit Latin script; Arabic letters must stay joined. */
+  :lang(ar) .brandpage .bp-kicker, :lang(zh) .brandpage .bp-kicker, :lang(ja) .brandpage .bp-kicker, :lang(ko) .brandpage .bp-kicker, :lang(ar) .brandpage .bp-demo-src { letter-spacing: .04em; font-family: var(--sans); }
+  @media (max-width: 760px) {
+    .brandpage .bp-logo-img { aspect-ratio: 2 / 1; }
+    .brandpage .bp-two, .brandpage .bp-type { grid-template-columns: 1fr; }
+    .brandpage .bp-demo { aspect-ratio: auto; min-height: 300px; padding: 54px 22px 70px; }
+    .brandpage .bp-demo-head { max-width: 100%; }
+    .brandpage .bp-demo-dots { width: 70%; opacity: .5; }
+  }
+</style>
