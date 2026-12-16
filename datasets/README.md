@@ -168,6 +168,12 @@ shown free on the site but never ends up in files we sell.
 - `ilo-ilostat/`: average monthly earnings (US$ and PPP), the monthly minimum wage and average weekly hours
   worked, from the ILO's ILOSTAT API (CC BY 4.0), built by `npm run refresh:ilo`. Keeps each country's latest
   three years from 2015 on. The ILO API is not reachable from every network; the Refresh data workflow runs it.
+- `usda-psd/`: crops and food trade from the USDA Foreign Agricultural Service Production, Supply and Distribution
+  (PSD) database (CC BY 4.0 as listed on data.gov), built by `npm run refresh:usda` from the bulk CSV (no API key).
+  Production, domestic use, imports and exports of 14 crops and meats (`agriculture.*`, in metric tonnes) for the last
+  three marketing years USDA has estimated; the projection for the year just starting is left out. World totals are
+  the sum of every country row. USDA reports the European Union as one place for most commodities. Check
+  `unmatched.json` and `catalog.json` after a refresh. Pages: `/food/`, `/food/{crop}/` and the country page section.
 
 ## Finance datasets (currencies and crypto)
 

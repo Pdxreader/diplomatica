@@ -106,7 +106,8 @@ clearly on the legitimate side:
   the sitemaps: add the rule to `src/lib/index-policy.js` and use it in both the page
   and `src/lib/sitemaps.js`. Current rules: field pages need 10 entries (and the fuller
   of two same-label fields wins), security pages need 3 facts, airport pages need one
-  listed airport.
+  listed airport, and crop fields (`agriculture.*`) are never indexed as field pages because
+  `/food/{crop}/` ranks them.
 - Titles name the page once, in plain words. No keyword lists.
 
 ## After it goes live

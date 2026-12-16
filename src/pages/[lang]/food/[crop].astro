@@ -1,0 +1,9 @@
+---
+import Crop from '../../../components/food/Crop.astro';
+import { COMMODITIES, cropSlug } from '../../../lib/food.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => COMMODITIES.map((c) => ({ params: { lang, crop: cropSlug(c.id) }, props: { cid: c.id } })));
+}
+---
+<Crop lang={Astro.params.lang} cid={Astro.props.cid} />

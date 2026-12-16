@@ -24,6 +24,8 @@ import { localeOf } from '../../../i18n/locales.js';
 import { placeName, capitalName } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
 import PageBar from '../../../components/PageBar.astro';
+import FoodSection from '../../../components/food/CountrySection.astro';
+import { placeFood, inEu } from '../../../lib/food.js';
 import { searchStrings } from '../../../i18n/search.js';
 import { value as fmtValue, period as fmtPeriod, list as fmtList } from '../../../i18n/format.js';
 import { guideStrings } from '../../../i18n/guides.js';
@@ -62,7 +64,8 @@ const topics = ['basics', 'travel', 'people', 'economy', 'government', 'geograph
 const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 
 // Latest official figures with a translated label (security fields stay on the English security page).
-const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c));
+const groups = fieldGroups(values, (c) => !SECURITY_CATEGORIES.has(c) && c !== 'agriculture');
+const hasFood = Boolean(placeFood(e.id)) || (inEu(e.id) && e.id !== 'european-union');
 const shownAll = groups.flatMap((g) => g.rows.map((r) => r.obs));
 const fresh = shownAll.filter((o) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null && S.fields[o.field_key]);
 // What changed recently: figures with a translated label that a newer or revised figure replaced.
@@ -222,6 +225,7 @@ const jsonld = {
       topics.length > 0 && { href: '#questions', label: PB.questions },
       fresh.length > 0 && { href: '#latest', label: PB.latest },
       rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
+      hasFood && { href: '#food', label: PB.food },
       { href: '#h-english', label: PB.english },
       (borders.length > 0 || near.length > 0 || regionList.length > 0) && { href: '#related', label: PB.related },
       { href: '#references', label: PB.sources },
@@ -366,6 +370,8 @@ const jsonld = {
       </div>
     </section>
   )}
+
+  <FoodSection e={e} lang={lang} />
 
   <section class="card english-more" aria-labelledby="h-english">
     <h2 id="h-english">{T.englishH}</h2>

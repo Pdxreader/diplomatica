@@ -5,7 +5,7 @@
 // a country's leaders or one of its key figures; they are matched, never shown.
 const EN = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'Sections of this page', map: 'Map', leaders: 'Leaders', questions: 'Questions', latest: 'Latest figures', rankings: 'Rankings', facts: 'All facts', related: 'Nearby', sources: 'Sources', cite: 'Cite', english: 'Full details', expand: 'Open all sections', collapse: 'Close all sections', top: 'Back to top' },
+  page: { nav: 'Sections of this page', map: 'Map', leaders: 'Leaders', questions: 'Questions', latest: 'Latest figures', rankings: 'Rankings', food: 'Food', facts: 'All facts', related: 'Nearby', sources: 'Sources', cite: 'Cite', english: 'Full details', expand: 'Open all sections', collapse: 'Close all sections', top: 'Back to top' },
   button: 'Search',
   label: 'Search the site',
   placeholder: 'Search countries, facts, rankings, currencies…',
@@ -49,7 +49,7 @@ const EN = {
 
 const ES = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'Secciones de esta página', map: 'Mapa', leaders: 'Líderes', questions: 'Preguntas', latest: 'Últimas cifras', rankings: 'Rankings', facts: 'Todos los datos', related: 'Cercanos', sources: 'Fuentes', cite: 'Citar', english: 'Todos los detalles', expand: 'Abrir todas las secciones', collapse: 'Cerrar todas las secciones', top: 'Volver arriba' },
+  page: { nav: 'Secciones de esta página', map: 'Mapa', leaders: 'Líderes', questions: 'Preguntas', latest: 'Últimas cifras', rankings: 'Rankings', food: 'Alimentos', facts: 'Todos los datos', related: 'Cercanos', sources: 'Fuentes', cite: 'Citar', english: 'Todos los detalles', expand: 'Abrir todas las secciones', collapse: 'Cerrar todas las secciones', top: 'Volver arriba' },
   button: 'Buscar',
   label: 'Buscar en el sitio',
   placeholder: 'Busca países, datos, rankings, monedas…',
@@ -93,7 +93,7 @@ const ES = {
 
 const ZH = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: '本页章节', map: '地图', leaders: '领导人', questions: '问答', latest: '最新数据', rankings: '排名', facts: '全部数据', related: '邻近', sources: '来源', cite: '引用', english: '完整信息', expand: '展开所有章节', collapse: '收起所有章节', top: '回到顶部' },
+  page: { nav: '本页章节', map: '地图', leaders: '领导人', questions: '问答', latest: '最新数据', rankings: '排名', food: '粮食', facts: '全部数据', related: '邻近', sources: '来源', cite: '引用', english: '完整信息', expand: '展开所有章节', collapse: '收起所有章节', top: '回到顶部' },
   button: '搜索',
   label: '搜索本站',
   placeholder: '搜索国家、数据、排名、货币…',
@@ -137,7 +137,7 @@ const ZH = {
 
 const JA = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'このページの項目', map: '地図', leaders: '首脳', questions: 'Q&A', latest: '最新の数値', rankings: 'ランキング', facts: 'すべてのデータ', related: '近隣', sources: '出典', cite: '引用', english: '詳しい情報', expand: 'すべての項目を開く', collapse: 'すべての項目を閉じる', top: 'ページの先頭へ' },
+  page: { nav: 'このページの項目', map: '地図', leaders: '首脳', questions: 'Q&A', latest: '最新の数値', rankings: 'ランキング', food: '食料', facts: 'すべてのデータ', related: '近隣', sources: '出典', cite: '引用', english: '詳しい情報', expand: 'すべての項目を開く', collapse: 'すべての項目を閉じる', top: 'ページの先頭へ' },
   button: '検索',
   label: 'サイト内検索',
   placeholder: '国、データ、ランキング、通貨を検索…',
@@ -181,7 +181,7 @@ const JA = {
 
 const KO = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: '이 페이지의 섹션', map: '지도', leaders: '지도자', questions: '질문과 답', latest: '최신 수치', rankings: '순위', facts: '모든 데이터', related: '인근', sources: '출처', cite: '인용', english: '전체 정보', expand: '모든 섹션 열기', collapse: '모든 섹션 닫기', top: '맨 위로' },
+  page: { nav: '이 페이지의 섹션', map: '지도', leaders: '지도자', questions: '질문과 답', latest: '최신 수치', rankings: '순위', food: '식량', facts: '모든 데이터', related: '인근', sources: '출처', cite: '인용', english: '전체 정보', expand: '모든 섹션 열기', collapse: '모든 섹션 닫기', top: '맨 위로' },
   button: '검색',
   label: '사이트 검색',
   placeholder: '국가, 데이터, 순위, 통화 검색…',
@@ -225,7 +225,7 @@ const KO = {
 
 const AR = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'أقسام هذه الصفحة', map: 'الخريطة', leaders: 'القادة', questions: 'أسئلة', latest: 'أحدث الأرقام', rankings: 'التصنيفات', facts: 'كل البيانات', related: 'دول قريبة', sources: 'المصادر', cite: 'الاستشهاد', english: 'التفاصيل الكاملة', expand: 'فتح كل الأقسام', collapse: 'إغلاق كل الأقسام', top: 'العودة إلى الأعلى' },
+  page: { nav: 'أقسام هذه الصفحة', map: 'الخريطة', leaders: 'القادة', questions: 'أسئلة', latest: 'أحدث الأرقام', rankings: 'التصنيفات', food: 'الغذاء', facts: 'كل البيانات', related: 'دول قريبة', sources: 'المصادر', cite: 'الاستشهاد', english: 'التفاصيل الكاملة', expand: 'فتح كل الأقسام', collapse: 'إغلاق كل الأقسام', top: 'العودة إلى الأعلى' },
   button: 'بحث',
   label: 'البحث في الموقع',
   placeholder: 'ابحث عن الدول والبيانات والتصنيفات والعملات…',
@@ -269,7 +269,7 @@ const AR = {
 
 const FR = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'Sections de cette page', map: 'Carte', leaders: 'Dirigeants', questions: 'Questions', latest: 'Derniers chiffres', rankings: 'Classements', facts: 'Toutes les données', related: 'À proximité', sources: 'Sources', cite: 'Citer', english: 'Tous les détails', expand: 'Ouvrir toutes les sections', collapse: 'Fermer toutes les sections', top: 'Haut de page' },
+  page: { nav: 'Sections de cette page', map: 'Carte', leaders: 'Dirigeants', questions: 'Questions', latest: 'Derniers chiffres', rankings: 'Classements', food: 'Alimentation', facts: 'Toutes les données', related: 'À proximité', sources: 'Sources', cite: 'Citer', english: 'Tous les détails', expand: 'Ouvrir toutes les sections', collapse: 'Fermer toutes les sections', top: 'Haut de page' },
   button: 'Rechercher',
   label: 'Rechercher sur le site',
   placeholder: 'Pays, données, classements, devises…',
@@ -313,7 +313,7 @@ const FR = {
 
 const PT = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'Seções desta página', map: 'Mapa', leaders: 'Líderes', questions: 'Perguntas', latest: 'Últimos números', rankings: 'Rankings', facts: 'Todos os dados', related: 'Próximos', sources: 'Fontes', cite: 'Citar', english: 'Todos os detalhes', expand: 'Abrir todas as seções', collapse: 'Fechar todas as seções', top: 'Voltar ao topo' },
+  page: { nav: 'Seções desta página', map: 'Mapa', leaders: 'Líderes', questions: 'Perguntas', latest: 'Últimos números', rankings: 'Rankings', food: 'Alimentos', facts: 'Todos os dados', related: 'Próximos', sources: 'Fontes', cite: 'Citar', english: 'Todos os detalhes', expand: 'Abrir todas as seções', collapse: 'Fechar todas as seções', top: 'Voltar ao topo' },
   button: 'Buscar',
   label: 'Buscar no site',
   placeholder: 'Busque países, dados, rankings, moedas…',
@@ -357,7 +357,7 @@ const PT = {
 
 const DE = {
   // Section bar and collapsible sections on country pages.
-  page: { nav: 'Abschnitte dieser Seite', map: 'Karte', leaders: 'Führung', questions: 'Fragen', latest: 'Neueste Zahlen', rankings: 'Rankings', facts: 'Alle Daten', related: 'In der Nähe', sources: 'Quellen', cite: 'Zitieren', english: 'Alle Details', expand: 'Alle Abschnitte öffnen', collapse: 'Alle Abschnitte schließen', top: 'Nach oben' },
+  page: { nav: 'Abschnitte dieser Seite', map: 'Karte', leaders: 'Führung', questions: 'Fragen', latest: 'Neueste Zahlen', rankings: 'Rankings', food: 'Lebensmittel', facts: 'Alle Daten', related: 'In der Nähe', sources: 'Quellen', cite: 'Zitieren', english: 'Alle Details', expand: 'Alle Abschnitte öffnen', collapse: 'Alle Abschnitte schließen', top: 'Nach oben' },
   button: 'Suche',
   label: 'Website durchsuchen',
   placeholder: 'Länder, Daten, Rankings, Währungen suchen…',
