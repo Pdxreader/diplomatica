@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { nameIn } from '../../src/lib/data.js';
+import { esc as escape, page as themePage, signature, source, inlineMap, DARK_MAP_CSS } from './card-theme.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -26,21 +27,25 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2) : entities.map(
 const OUT = path.join(ROOT, 'public/media/cards');
 fs.mkdirSync(OUT, { recursive: true });
 
-const page = (e, map, flag) => `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;display:grid;grid-template-columns:800px 400px;background:#f8f6f1;font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1d21}
-.map{width:800px;height:630px;object-fit:contain;display:block;background:#dfe9ea}
-.side{padding:48px 36px;display:flex;flex-direction:column;justify-content:space-between;border-left:6px solid #0e5a63}
-.flag{width:120px;height:auto;border-radius:6px;box-shadow:0 0 0 1px #e3ded2}
-h1{font-family:"DejaVu Serif",Georgia,serif;font-size:${e.name.length > 24 ? 34 : e.name.length > 16 ? 40 : e.name.length > 10 ? 46 : 56}px;line-height:1.08;margin:28px 0 14px}
-.sub{font-size:21px;color:#4a4f57;line-height:1.35}
-.brand{font-size:20px;color:#0e5a63;font-weight:700}.brand span{color:#6f747c;font-weight:400}
-</style></head><body>
-<img class="map" src="file://${map}">
-<div class="side"><div>${flag ? `<img class="flag" src="file://${flag}">` : ''}
-<h1>${esc(e.name)}</h1><p class="sub">${esc([e.region, e.capital && e.kind === 'sovereign' ? `Capital: ${e.capital}` : null].filter(Boolean).join(' · '))}</p></div>
-<p class="brand">Diplomatica Factbook<br><span>Cited facts on ${esc(nameIn(e))}</span></p></div>
-</body></html>`;
+// Dark brand style (scripts/media/card-theme.mjs): the locator map on the left with the
+// country in gold, kicker, flag, name and region on the right.
+const page = (e, mapPath, flag) => {
+  const fs0 = e.name.length > 24 ? 40 : e.name.length > 16 ? 48 : e.name.length > 10 ? 58 : 70;
+  return themePage(`<div class="mapwrap">${inlineMap(mapPath, 'locmap', 'xMidYMid meet')}</div>
+${source('Map: Natural Earth (public domain) · CC BY 4.0')}
+<div class="side"><p class="kicker">Country facts</p>
+${flag ? `<img class="flag flagimg" src="file://${flag}">` : ''}
+<h1 style="font-size:${fs0}px">${esc(e.name)}</h1>
+<p class="sub">${esc([e.region, e.capital && e.kind === 'sovereign' ? `Capital: ${e.capital}` : null].filter(Boolean).join(' · '))}</p></div>
+${signature('diplomatica.io')}`, `${DARK_MAP_CSS}
+.mapwrap{position:absolute;left:0;top:0;width:690px;height:630px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.mapwrap svg{width:100%;height:100%;display:block}
+.side{position:absolute;left:700px;right:64px;top:96px}
+.flag{display:block;height:72px;width:auto;margin:30px 0 26px}
+h1{margin:0 0 14px}
+.sub{font-size:22px}
+.sig{left:700px}`);
+};
 
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -51,9 +56,10 @@ for (const id of ids) {
   if (!e || !map) continue;
   const flag = manifest.find((m) => m.entity_id === id && m.kind === 'flag');
   const html = path.join(OUT, '.card.html');
-  fs.writeFileSync(html, page(e, path.join(ROOT, 'public', map.path), flag && path.join(ROOT, 'public', flag.path)));
+  fs.writeFileSync(html, page(e, map.path, flag && path.join(ROOT, 'public', flag.path)));
   await tab.goto('file://' + html);
-  await tab.waitForTimeout(150);
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.waitForTimeout(80);
   const name = `${id}-country-facts.jpg`;
   await tab.screenshot({ path: path.join(OUT, name), type: 'jpeg', quality: 82 });
   for (let i = manifest.length - 1; i >= 0; i--) if (manifest[i].entity_id === id && manifest[i].kind === 'card') manifest.splice(i, 1);

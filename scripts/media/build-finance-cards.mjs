@@ -16,45 +16,36 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { getCurrencies, getCurrency, getCoins, pairPaths, currencyFlag } from '../../src/lib/finance.js';
 import { getMedia } from '../../src/lib/data.js';
+import { esc, page as themePage, signature, source, dots, fit } from './card-theme.mjs';
+import { COLOR } from '../../src/lib/brand.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'public/media/cards/finance');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pub = (p) => `file://${path.join(ROOT, 'public', p)}`;
 fs.mkdirSync(OUT, { recursive: true });
 
-const CSS = `*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#f8f6f1;font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1d21;position:relative;overflow:hidden}
-.top{position:absolute;left:0;top:0;right:0;height:10px;background:#0e5a63}
-.wrap{position:absolute;inset:10px 0 0 0;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
-.kicker{font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#0e5a63;font-weight:700}
-h1{font-family:"DejaVu Serif",Georgia,serif;line-height:1.08;margin:18px 0 14px}
-.sub{font-size:25px;color:#4a4f57;line-height:1.35;max-width:720px}
-.brand{font-size:21px;color:#0e5a63;font-weight:700}.brand span{color:#6f747c;font-weight:400}
+// Dark brand style (scripts/media/card-theme.mjs) with the finance pieces (flags,
+// currency codes, coin symbols) on the right.
+const CSS = `.wrap{position:absolute;left:64px;top:92px}h1{margin:22px 0 20px}.sub{font-size:23px}
 .flags{display:flex;flex-wrap:wrap;gap:14px}
-.flags img{height:66px;width:88px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px #e3ded2}
+.flags img{height:66px;width:88px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(248,246,241,.22)}
 .big img{height:150px;width:200px;border-radius:10px}
-.code{font-family:"DejaVu Sans Mono",monospace;font-weight:700;color:#0e5a63}
-.mono{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;background:#e2efef;color:#0b4a52;font:700 56px "DejaVu Sans Mono",monospace;box-shadow:inset 0 0 0 6px #0e5a63}
-.right{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
-.map{position:absolute;right:10px;bottom:24px;width:660px}
-.map path{stroke:#f8f6f1;stroke-width:.6}`;
-const page = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="top"></div>${body}</body></html>`;
-const size = (t, big = 72) => (t.length > 34 ? big * 0.6 : t.length > 24 ? big * 0.72 : t.length > 16 ? big * 0.86 : big);
-const card = ({ kicker, title, sub, side = '', foot = 'Cited and dated, from central banks' }) => page(`${side}<div class="wrap"><div><p class="kicker">${esc(kicker)}</p>
-<h1 style="font-size:${size(title)}px;max-width:${side ? 640 : 1000}px">${esc(title)}</h1>${sub ? `<p class="sub" style="max-width:${side ? 540 : 720}px">${esc(sub)}</p>` : ''}</div>
-<p class="brand">Diplomatica Factbook<br><span>${esc(foot)}</span></p></div>`);
+.code{font-family:"JetBrains Mono",monospace;font-weight:400;color:${COLOR.gold}}
+.mono{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;background:rgba(12,49,54,.6);color:${COLOR.gold};font:500 56px "JetBrains Mono",monospace;box-shadow:inset 0 0 0 3px ${COLOR.gold}}
+.right{position:absolute;right:64px;top:50%;transform:translateY(-50%)}`;
+const card = ({ kicker, title, sub, side = '', foot = 'Cited and dated, from central banks' }) => themePage(`${side}${source(foot)}<div class="wrap"><p class="kicker">${esc(kicker)}</p>
+<h1 style="font-size:${fit(title, 72)}px;max-width:${side ? 620 : 1000}px">${esc(title)}</h1>${sub ? `<p class="sub" style="max-width:${side ? 540 : 720}px">${esc(sub)}</p>` : ''}</div>
+${signature('diplomatica.io/finance')}`, CSS);
 const flagImg = (p, alt = '') => `<img src="${pub(p)}" alt="${esc(alt)}">`;
 
-// World map of currency areas: euro and US dollar users picked out, everyone else in teal.
+// World map of currency areas as dots: euro users in gold, US dollar users in cream.
 function currencyAreaMap() {
-  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world-map.json'), 'utf8'));
-  const eur = new Set(getCurrency('EUR').places.map((p) => p.id));
-  const usd = new Set(getCurrency('USD').places.map((p) => p.id));
-  const fill = (id) => (eur.has(id) ? '#2b858c' : usd.has(id) ? '#0c535b' : '#9fcfd2');
-  return `<svg class="map" viewBox="0 0 ${m.width} ${m.height}">${Object.entries(m.paths).map(([id, d]) => `<path d="${d}" fill="${fill(id)}"/>`).join('')}</svg>`;
+  const eur = getCurrency('EUR').places.map((p) => p.id);
+  const usd = getCurrency('USD').places.map((p) => p.id);
+  const hi = Object.fromEntries([...eur.map((id) => [id, COLOR.gold]), ...usd.map((id) => [id, COLOR.cream])]);
+  return dots({ left: 560, top: 130, width: 620, height: 330, hi });
 }
 
 const majors = ['USD', 'EUR', 'JPY', 'GBP', 'CNY', 'CHF', 'CAD', 'AUD', 'INR', 'MXN', 'KRW', 'BRL'].map(getCurrency).filter(Boolean);
@@ -64,7 +55,7 @@ jobs.push(['currencies', card({ kicker: 'World Finance', title: 'World Currencie
   side: `<div class="right flags" style="width:420px">${majors.map((c) => currencyFlag(c)).filter(Boolean).slice(0, 12).map((f) => flagImg(f.path)).join('')}</div>` })]);
 jobs.push(['compare', card({ kicker: 'World Finance', title: 'Compare Two Currencies', sub: 'Chart any pair of currencies over up to five years.', side: `<div class="right"><p class="code" style="font-size:88px;text-align:center;line-height:1.1">USD<br>⇄<br>EUR</p></div>` })]);
 jobs.push(['crypto', card({ kicker: 'World Finance', title: 'Cryptocurrencies Explained', sub: `What ${getCoins().length} major coins and tokens are, who made them and how they work.`,
-  side: `<div class="right" style="display:grid;grid-template-columns:repeat(3,120px);gap:16px">${getCoins().slice(0, 9).map((c) => `<div class="mono" style="width:120px;height:120px;font-size:${c.symbol.length > 4 ? 20 : 28}px;box-shadow:inset 0 0 0 4px #0e5a63">${esc(c.symbol)}</div>`).join('')}</div>`, foot: 'Plain-language guides, cited and dated' })]);
+  side: `<div class="right" style="display:grid;grid-template-columns:repeat(3,120px);gap:16px">${getCoins().slice(0, 9).map((c) => `<div class="mono" style="width:120px;height:120px;font-size:${c.symbol.length > 4 ? 20 : 28}px;box-shadow:inset 0 0 0 2px ${COLOR.gold}">${esc(c.symbol)}</div>`).join('')}</div>`, foot: 'Plain-language guides, cited and dated' })]);
 for (const c of getCurrencies()) {
   const f = currencyFlag(c);
   const flags = f ? [f.path] : c.places.map((p) => getMedia(p.id).flag?.path).filter(Boolean).slice(0, 6);
@@ -92,7 +83,8 @@ for (const [name, html] of jobs) {
   if (only.size && !only.has(name)) continue;
   fs.writeFileSync(tmp, html);
   await tab.goto('file://' + tmp);
-  await tab.waitForTimeout(60);
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.waitForTimeout(30);
   await tab.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 80 });
   n++;
 }

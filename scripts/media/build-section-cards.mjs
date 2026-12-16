@@ -10,27 +10,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { esc, page as themePage, signature, source, dots, fit } from './card-theme.mjs';
+import { COLOR } from '../../src/lib/brand.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'public/media/cards');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world-map.json'), 'utf8'));
 
-const CSS = `*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#f8f6f1;font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1d21;position:relative;overflow:hidden}
-.top{position:absolute;left:0;top:0;right:0;height:10px;background:#0e5a63}
-.wrap{position:absolute;inset:10px 0 0 0;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
-.kicker{font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#0e5a63;font-weight:700}
-h1{font-family:"DejaVu Serif",Georgia,serif;line-height:1.08;margin:18px 0 14px;font-size:64px;max-width:640px}
-.sub{font-size:25px;color:#4a4f57;line-height:1.35;max-width:560px}
-.brand{font-size:21px;color:#0e5a63;font-weight:700}.brand span{color:#6f747c;font-weight:400}
-.map{position:absolute;right:10px;bottom:24px;width:660px}
-.map path{stroke:#f8f6f1;stroke-width:.6}`;
-const worldSvg = (fill) => `<svg class="map" viewBox="0 0 ${map.width} ${map.height}">${Object.entries(map.paths).map(([id, d]) => `<path d="${d}" fill="${fill(id)}"/>`).join('')}</svg>`;
-const card = ({ kicker, title, sub, foot, side }) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="top"></div>${side}
-<div class="wrap"><div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div><p class="brand">Diplomatica Factbook<br><span>${esc(foot)}</span></p></div></body></html>`;
+// Dark brand style (scripts/media/card-theme.mjs). `side` is the dot-matrix world map;
+// worldSvg(fill) keeps the old call shape: places the fill picks out in dark teal or gold
+// become the gold highlight, everything else is a teal dot.
+const worldSvg = (fill) => {
+  const hi = {};
+  for (const id of Object.keys(map.paths)) if (['#0e5a63', '#c9a227'].includes(fill(id))) hi[id] = COLOR.gold;
+  return dots({ left: 560, top: 120, width: 620, height: 330, hi });
+};
+const card = ({ kicker, title, sub, foot, side }) => themePage(`${side}${source(foot)}
+<div class="wrap"><p class="kicker">${esc(kicker)}</p><h1 style="font-size:${fit(title, 70)}px">${esc(title)}</h1><p class="sub">${esc(sub)}</p></div>
+${signature('diplomatica.io')}`, `.wrap{position:absolute;left:64px;top:92px;width:560px}h1{margin:22px 0 20px}.sub{font-size:23px;max-width:520px}`);
 
 const jobs = [
   ['world-monitor', card({ kicker: 'Open data', title: 'World Monitor', sub: 'What changed in the world’s country data: new leaders, travel advisories and new official figures.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
@@ -61,6 +60,7 @@ const jobs = [
   ['travel-advisories', card({ kicker: 'Travel advisories', title: 'Travel Advisories Compared', sub: 'What the US, UK, Canada, Japan and the Netherlands advise, on one scale, with history.', foot: 'Official government advice, cited and dated', side: worldSvg(() => '#9fcfd2') })],
   ['holidays', card({ kicker: 'Public holidays', title: 'Public Holidays by Country', sub: 'Every national holiday with its weekday, long weekends and a calendar for each year.', foot: 'Dates from python-holidays, cited and dated', side: worldSvg(() => '#5aa9ae') })],
   ['freshness', card({ kicker: 'Open data', title: 'Data Freshness and Coverage', sub: 'When each source was last checked, what it covers, and what changed on country pages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
+  ['og', card({ kicker: 'The open world factbook', title: 'Every Country, in Plain Facts You Can Cite', sub: 'Cited facts on every country. Open data for people and AI.', foot: 'Natural Earth (public domain) · CC BY 4.0', side: dots({ left: 560, top: 120, width: 620, height: 330, pins: ['united-states', 'brazil', 'nigeria', 'egypt', 'india', 'japan', 'australia', 'germany'] }) })],
 ];
 const only = new Set(process.argv.slice(2));
 const browser = await chromium.launch();
@@ -70,8 +70,9 @@ for (const [name, html] of jobs) {
   if (only.size && !only.has(name)) continue;
   fs.writeFileSync(tmp, html);
   await tab.goto('file://' + tmp);
-  await tab.waitForTimeout(60);
-  await tab.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 80 });
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.waitForTimeout(40);
+  await tab.screenshot(name === 'og' ? { path: path.join(ROOT, 'public/og.png'), type: 'png' } : { path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 82 });
 }
 fs.rmSync(tmp, { force: true });
 await browser.close();

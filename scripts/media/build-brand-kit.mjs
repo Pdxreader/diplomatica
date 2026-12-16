@@ -53,6 +53,12 @@ const svgs = {
 };
 for (const f of LOGO_FILES) fs.writeFileSync(path.join(OUT, `${f.file}.svg`), svgs[f.id]);
 
+// Site icons: cream globe on a deep teal rounded square, like the X profile picture.
+// favicon.svg (browsers), icon-512.png (feeds, MCP, OpenAPI, Organization logo) and
+// apple-touch-icon.png (180 px, iOS home screen, which adds its own rounded corners).
+const iconSvg = (radius) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${COLOR.deepTeal}"/><g transform="translate(32 32) scale(2.05) translate(-12 -12)" fill="none" stroke="${COLOR.cream}" stroke-width="1.9" stroke-linecap="round">${MARK_PATHS}</g></svg>\n`;
+fs.writeFileSync(path.join(PUB, 'favicon.svg'), iconSvg(14));
+
 // ---- Dot-matrix world map (drawn in the page with canvas) -------------------------
 const PINS = ['united-states', 'brazil', 'morocco', 'nigeria', 'egypt', 'democratic-republic-of-the-congo', 'india', 'japan', 'australia', 'germany'];
 const dotMapScript = `
@@ -123,6 +129,12 @@ try {
     await p2.setContent(`<!doctype html><html><head><style>html,body{margin:0;background:transparent}svg{display:block;width:${f.w}px;height:${f.h}px}</style></head><body>${svgs[f.id]}</body></html>`);
     await p2.screenshot({ path: path.join(OUT, `${f.file}.png`), omitBackground: true });
     await p2.close();
+  }
+  for (const [file, size, radius] of [['icon-512.png', 512, 14], ['apple-touch-icon.png', 180, 0]]) {
+    const p3 = await browser.newPage({ viewport: { width: size, height: size } });
+    await p3.setContent(`<!doctype html><html><head><style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style></head><body>${iconSvg(radius)}</body></html>`);
+    await p3.screenshot({ path: path.join(PUB, file), omitBackground: true });
+    await p3.close();
   }
   // Share card for /brand/.
   await page.setViewportSize({ width: 1200, height: 630 });
