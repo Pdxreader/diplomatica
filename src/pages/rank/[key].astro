@@ -2,7 +2,7 @@
 import { titleCase } from '../../lib/title-case.js';
 import Base from '../../layouts/Base.astro';
 import SecurityNotice from '../../components/SecurityNotice.astro';
-import { getFields, getField, ranking, flagEmoji, formatNum, getSources, nameIn } from '../../lib/data.js';
+import { getFields, getField, ranking, rankingForYear, flagEmoji, formatNum, getSources, nameIn } from '../../lib/data.js';
 import { breadcrumbs, dataset, commonYear, yearSpan, BUILD_DATE, fitDescription } from '../../lib/seo.js';
 import { SITE, pageUrl, isSecurityKey } from '../../lib/data.js';
 import RankChart from '../../components/RankChart.astro';
@@ -38,6 +38,10 @@ const lastUpdated = rows.map((r) => r.obs.retrieved_at).filter(Boolean).sort().a
 const levels = f.unit === 'level (1-4)';
 const atLevel = (n) => rows.filter((r) => r.obs.value_num === n).map((r) => r.entity);
 const listOf = (es, max = 12) => es.length <= max ? es.map((e) => e.name).join(', ') : `${es.slice(0, max).map((e) => e.name).join(', ')} and ${es.length - max} more`;
+// The year before the ranking's main year, when most countries have a figure for it
+// (people search for "highest GDP growth 2024" after the 2025 figures are out).
+const prevYear = yr && !levels ? String(Number(yr) - 1) : null;
+const prev = prevYear ? rankingForYear(f.key, prevYear) : null;
 const qa = levels ? [
   { id: 'highest', q: `Which countries does the US say not to travel to?`, a: `${atLevel(4).length} countries carry a Level 4 "do not travel" advisory from the US State Department: ${listOf(atLevel(4))}.` },
   { id: 'lowest', q: `How many countries are at Level 1?`, a: `${atLevel(1).length} countries are at Level 1 (exercise normal precautions), ${atLevel(2).length} at Level 2 and ${atLevel(3).length} at Level 3 (reconsider travel).` },
@@ -45,6 +49,7 @@ const qa = levels ? [
   ...(f.key === 'military.expenditure_pct_gdp' ? [{ id: 'two-percent', q: 'How many countries spend at least 2% of GDP on their military?',
     a: `${rows.filter((r) => r.obs.value_num >= 2).length} of ${rows.length} countries spend 2% of GDP or more, the long-standing NATO guideline (NATO members agreed in 2025 to raise it to 5% by 2035, including 1.5% for wider security). ${rows.filter((r) => r.obs.value_num >= 5).length} spend 5% or more.` }] : []),
   { id: 'highest', q: `Which country has the ${what}?`, a: `${cap(nameIn(rows[0].entity))} has the ${what}: ${formatNum(rows[0].obs, f)}${stampOf(rows[0].obs)}. ${cap(nameIn(rows[1].entity))} is second and ${nameIn(rows[2].entity)} third.` },
+  ...(prev ? [{ id: `highest-${prevYear}`, q: `Which country had the ${what} in ${prevYear}?`, a: `${cap(nameIn(prev[0].entity))} had the ${what} in ${prevYear}: ${formatNum(prev[0].obs, f)}${stampOf(prev[0].obs)}. ${cap(nameIn(prev[1].entity))} was second and ${nameIn(prev[2].entity)} third.` }] : []),
   { id: 'lowest', q: `Which country has the ${lowWhat}?`, a: `${cap(nameIn(rows.at(-1).entity))} has the ${lowWhat}: ${formatNum(rows.at(-1).obs, f)}${stampOf(rows.at(-1).obs)}. Next lowest are ${nameIn(rows.at(-2).entity)} and ${nameIn(rows.at(-3).entity)}.` },
 ] : [];
 const jsonld = [
