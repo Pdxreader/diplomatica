@@ -18,6 +18,9 @@ const STATIC = `# Let the API also answer without ".json", matching the spec's G
 /v1/entities/:id/         /v1/entities/:id.json            200
 /v1/fields/:key/          /v1/fields/:key.json             200
 /rankings/*               /rank/                           301
+# Crawlers request the API root with a slash; point it at the index (found in Search Console crawl stats).
+/v1/                      /v1/index.json                   301
+/v1                       /v1/index.json                   301
 `;
 
 function build() {
