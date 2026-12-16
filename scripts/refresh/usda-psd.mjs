@@ -36,6 +36,7 @@ const ZIPS = [
 ];
 const PAGE = 'https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery';
 const YEARS_KEPT = 3;
+const UA = 'Mozilla/5.0 (compatible; DiplomaticaFactbook-refresh/1.0; +https://diplomatica.io/sources/)';
 
 // ---- Download ----
 async function download() {
@@ -43,19 +44,25 @@ async function download() {
   if (fileArg > 0) return process.argv[fileArg + 1];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'usda-psd-'));
   for (const url of ZIPS) {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       try {
-        const res = await fetch(url, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' } });
-        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const zip = path.join(dir, 'psd.zip');
-        fs.writeFileSync(zip, Buffer.from(await res.arrayBuffer()));
+        // curl first: Node's fetch rejects some US government certificate chains.
+        try {
+          execFileSync('curl', ['-sS', '-L', '--fail', '--retry', '2', '--max-time', '600', '-A', UA, '-o', zip, url], { stdio: ['ignore', 'inherit', 'inherit'] });
+        } catch (curlErr) {
+          console.warn(`curl: ${curlErr.message.split('\n')[0]}; trying fetch`);
+          const res = await fetch(url, { headers: { 'user-agent': UA } });
+          if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+          fs.writeFileSync(zip, Buffer.from(await res.arrayBuffer()));
+        }
         execFileSync('unzip', ['-o', '-q', zip, '-d', dir]);
         const csv = fs.readdirSync(dir).find((f) => f.toLowerCase().endsWith('.csv'));
         if (!csv) throw new Error('no CSV in the zip');
         console.log(`Downloaded ${url} -> ${csv} (${Math.round(fs.statSync(path.join(dir, csv)).size / 1e6)} MB)`);
         return path.join(dir, csv);
       } catch (err) {
-        console.warn(`${url}: ${err.message}`);
+        console.warn(`${url}: ${err.message}${err.cause ? ` (${err.cause.code ?? ''} ${err.cause.message ?? err.cause})` : ''}`);
         if (/404/.test(err.message)) break;
         await new Promise((r) => setTimeout(r, 3000 * 2 ** i));
       }
