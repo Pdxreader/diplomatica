@@ -50,7 +50,7 @@
    "release": "Ember, Yearly Electricity Data (2026-12 download)",
    "url": "https://ember-energy.org/data/yearly-electricity-data/"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-03",
@@ -79,7 +79,7 @@
    "value_num": 56.2,
    "unit": "people per sq km"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -112,7 +112,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -145,7 +145,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -178,7 +178,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -224,7 +224,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -270,7 +270,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -316,7 +316,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -362,7 +362,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -395,6 +395,6 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  }
 ]

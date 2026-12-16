@@ -66,7 +66,7 @@
    "release": "World Development Indicators: Official exchange rate (LCU per US$, period average) (PA.NUS.FCRF), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-03",
@@ -112,7 +112,7 @@
    "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -158,7 +158,7 @@
    "release": "World Population Prospects 2024, released 11 July 2024",
    "url": "https://population.un.org/wpp/downloads"
   },
-  "commit": "7624d2f"
+  "commit": "543a865"
  },
  {
   "date": "2026-12-03",
@@ -204,7 +204,7 @@
    "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -237,6 +237,6 @@
    "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  }
 ]
