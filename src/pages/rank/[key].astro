@@ -8,6 +8,8 @@ import { SITE, pageUrl, isSecurityKey } from '../../lib/data.js';
 import RankChart from '../../components/RankChart.astro';
 import fs from 'node:fs';
 import RankYears from '../../components/RankYears.astro';
+import { RANK_GUIDES, LIST_PATHS } from '../../lib/list-guide-paths.js';
+import { guideStrings } from '../../i18n/guides.js';
 import { yearOf } from '../../i18n/quality.js';
 // Share image drawn from the embed chart (scripts/media/build-chart-cards.mjs), when one exists.
 const cardPath = `/media/charts/${Astro.params.key}.jpg`;
@@ -87,6 +89,7 @@ const jsonld = [
   {isSecurityKey(f.key) && <SecurityNotice />}
   <h1>{titleCase(`Countries ranked by ${f.label}`)}</h1>
   <p class="lede">{levels ? `${rows.length} sovereign countries, from Level 1 (exercise normal precautions) to Level 4 (do not travel). Each advisory shows the date it was last updated.` : `${rows.length} sovereign countries${f.unit ? `, in ${f.unit}` : ''}. ${dir}`} <a href={`/field/${f.key}/`}>Full text for every country</a> · <a href={`/v1/fields/${f.key}/ranking.json`}>JSON</a></p>
+  {RANK_GUIDES[f.key] && <p class="small rank-guide">→ <a href={LIST_PATHS[RANK_GUIDES[f.key]]}>{guideStrings('en').lists[RANK_GUIDES[f.key]].link}</a></p>}
   {f.key.startsWith('military.conscription') && <p class="small">Only countries with compulsory or selective service that set a standard term are listed. <a href="/military-service/">See which countries have mandatory military service</a>.</p>}
   <p class="muted small">Last updated <time datetime={lastUpdated}>{new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>. Figures come from each country's page, with the same sources.</p>
   {qa.length > 0 && (

@@ -14,6 +14,8 @@ import RankYears from '../../../components/RankYears.astro';
 import { yearOf } from '../../../i18n/quality.js';
 import { widgetStrings } from '../../../i18n/widgets.js';
 import { rankSnippet } from '../../../lib/widgets.js';
+import { RANK_GUIDES, LIST_PATHS } from '../../../lib/list-guide-paths.js';
+import { guideStrings } from '../../../i18n/guides.js';
 
 export function getStaticPaths() {
   return translatedLangs().flatMap((lang) => [...translatedRankKeys(lang)].map((key) => ({ params: { lang, key } })));
@@ -70,6 +72,7 @@ const jsonld = [
   <nav class="breadcrumb"><a href={`/${lang}/rank/`}>{T.rankIndexH1}</a> / {label}</nav>
   <h1>{T.rankH1(label)}</h1>
   <p class="lede">{levels ? T.rankLedeLevels(rows.length) : T.rankLede(rows.length)} <a href={`/field/${key}/`} hreflang="en">{T.rankFull}</a> · <a href={`/v1/fields/${key}/ranking.json`}>JSON</a></p>
+  {RANK_GUIDES[key] && <p class="small rank-guide">→ <a href={`/${lang}${LIST_PATHS[RANK_GUIDES[key]]}`}>{guideStrings(lang).lists[RANK_GUIDES[key]].link}</a></p>}
   <p class="muted small">{T.rankUpdated}: <time datetime={lastUpdated}>{fmtPeriod(lang, lastUpdated)}</time></p>
   {qa.length > 0 && (
     <section class="answers" aria-label={T.qaH(label)}>

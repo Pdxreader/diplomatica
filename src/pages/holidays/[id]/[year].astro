@@ -1,4 +1,6 @@
 ---
+import { easterYear, isEasterName } from '../../../lib/list-guides.js';
+import { LIST_PATHS } from '../../../lib/list-guide-paths.js';
 import { titleCase } from '../../../lib/title-case.js';
 // One country's public holidays for one year: dates, weekdays, long weekends,
 // one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
@@ -127,6 +129,8 @@ const jsonld = [
       {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
     </div>
   </section>
+
+  <p class="small">Compare countries: {Number(year) === easterYear().year && rows.some((r) => r.names.some(isEasterName)) && <><a href={LIST_PATHS.easter}>Easter holidays by country</a> · </>}<a href={LIST_PATHS.mostholidays}>Countries with the most public holidays</a></p>
 
   <h2>Source</h2>
   {official

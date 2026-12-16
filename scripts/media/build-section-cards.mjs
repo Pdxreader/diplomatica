@@ -12,6 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { esc, page as themePage, signature, source, dots, fit } from './card-theme.mjs';
 import { COLOR } from '../../src/lib/brand.js';
+import { LIST_DATA } from '../../src/lib/list-guides.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -30,6 +31,10 @@ const worldSvg = (fill) => {
 const card = ({ kicker, title, sub, foot, side }) => themePage(`${side}${source(foot)}
 <div class="wrap"><p class="kicker">${esc(kicker)}</p><h1 style="font-size:${fit(title, 70)}px">${esc(title)}</h1><p class="sub">${esc(sub)}</p></div>
 ${signature('diplomatica.io')}`, `.wrap{position:absolute;left:64px;top:92px;width:560px}h1{margin:22px 0 20px}.sub{font-size:23px;max-width:520px}`);
+
+// Data maps for list guides: the gold dots are the countries in the guide's first table.
+const listIds = (k, n = Infinity) => new Set(LIST_DATA[k]().tables.flatMap((t) => t.rows).slice(0, n).map((r) => r.e.id));
+const dataMap = (k, n) => { const ids = listIds(k, n); return worldSvg((id) => (ids.has(id) ? '#c9a227' : '#cfe3e4')); };
 
 const jobs = [
   ['world-monitor', card({ kicker: 'Open data', title: 'World Monitor', sub: 'What changed in the world’s country data: new leaders, travel advisories and new official figures.', foot: 'Every change with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
@@ -56,6 +61,10 @@ const jobs = [
   ['landlocked-countries', card({ kicker: 'Reference', title: 'Landlocked Countries', sub: 'Every country with no coastline, by continent, and the two doubly landlocked.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#9fcfd2') })],
   ['countries-with-the-most-time-zones', card({ kicker: 'Reference', title: 'Countries with the Most Time Zones', sub: 'Every country that spans more than one time zone, with its UTC offsets.', foot: 'From the IANA tz database', side: worldSvg(() => '#5aa9ae') })],
   ['life-expectancy-by-country', card({ kicker: 'Ranking guide', title: 'Life Expectancy by Country', sub: 'The countries with the highest and the lowest life expectancy at birth.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
+  ['easter-holidays-by-country', card({ kicker: 'Public holidays', title: 'Easter Holidays by Country', sub: 'Good Friday, Easter Monday and Holy Thursday days off, Western and Orthodox. Gold: countries with an Easter holiday.', foot: 'Dates from python-holidays, cited and dated', side: dataMap('easter') })],
+  ['countries-with-the-most-public-holidays', card({ kicker: 'Ranking guide', title: 'Countries with the Most Public Holidays', sub: 'National public holidays in the year. Gold: the 20 countries with the most.', foot: 'Dates from python-holidays, cited and dated', side: dataMap('mostholidays', 20) })],
+  ['countries-with-the-longest-coastline', card({ kicker: 'Ranking guide', title: 'Countries with the Longest Coastline', sub: 'Coastline in kilometres and miles. Gold: the 20 longest coastlines.', foot: 'From the CIA World Factbook final edition', side: dataMap('coastline', 20) })],
+  ['extreme-poverty-by-country', card({ kicker: 'Ranking guide', title: 'Extreme Poverty by Country', sub: 'Share of people living on less than $3.00 a day. Gold: the 20 highest rates.', foot: 'World Bank (CC BY 4.0), with survey years', side: dataMap('poverty', 20) })],
   ['about', card({ kicker: 'About', title: 'About the Diplomatica Factbook', sub: 'Who runs it, where the data comes from, and how every figure stays cited.', foot: 'Independent, free, open data for people and AI', side: worldSvg(() => '#9fcfd2') })],
   ['business-day-api', card({ kicker: 'Business-day API', title: 'Working Days and Holidays API', sub: 'Is it a working day? Add working days, count them, with China’s make-up workdays and official notices.', foot: 'Free JSON API and MCP tools, every date cited', side: worldSvg((id) => (id === 'china' ? '#0e5a63' : '#cfe3e4')) })],
   ['travel-advisories', card({ kicker: 'Travel advisories', title: 'Travel Advisories Compared', sub: 'What the US, UK, Canada, Japan and the Netherlands advise, on one scale, with history.', foot: 'Official government advice, cited and dated', side: worldSvg(() => '#9fcfd2') })],

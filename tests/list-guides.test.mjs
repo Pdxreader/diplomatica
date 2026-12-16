@@ -29,7 +29,7 @@ test('list guide text is translated and builds without gaps in every language', 
       const { x, data } = listContext(k, l);
       for (const [name, v] of Object.entries(x)) assert.doesNotMatch(String(v), bad, `${l} ${k} x.${name}`);
       const K = G[k];
-      const texts = [K.title, K.desc, K.lede].map((t) => (typeof t === 'function' ? t(x) : t)).concat(K.qa.flatMap(([q, a]) => [q, a(x)]));
+      const texts = [K.title, K.desc, K.lede].map((t) => (typeof t === 'function' ? t(x) : t)).concat(K.qa.flatMap(([q, a]) => [typeof q === 'function' ? q(x) : q, a(x)]));
       for (const t of texts) assert.doesNotMatch(t, bad, `${l} ${k}: ${t}`);
       for (const t of data.tables) assert.ok(K.tables[t.id]?.h, `${l} ${k}: no heading for table ${t.id}`);
     }
@@ -79,4 +79,42 @@ test('list guides: the prose still matches the data', () => {
   assert.equal(T.us.obs.value_num, 6);
   assert.equal(T.cn.obs.value_num, 2);
   assert.equal(currentValue('india', 'travel.time_zone_count').value_num, 1);
+});
+
+// Guides added 2026-12-16 (Easter holidays, most public holidays, coastline, extreme poverty).
+test('Easter dates and the Easter holiday claims still hold', async () => {
+  const { westernEaster, orthodoxEaster } = await import('../src/lib/list-guides.js');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  for (const [y, w, o] of [[2025, '2025-04-20', '2025-04-20'], [2026, '2026-04-05', '2026-04-12'], [2027, '2027-03-28', '2027-05-02'], [2028, '2028-04-16', '2028-04-16']]) {
+    assert.equal(iso(westernEaster(y)), w, `western ${y}`);
+    assert.equal(iso(orthodoxEaster(y)), o, `orthodox ${y}`);
+  }
+  const E = LIST_DATA.easter();
+  const west = E.tables[0].rows, ids = new Set(west.map((r) => r.e.id));
+  // "The United States has no federal holiday at Easter"; China, Switzerland (de text) have none.
+  for (const id of ['united-states', 'china', 'switzerland']) assert.ok(!ids.has(id), id);
+  // UK, Germany: Good Friday and Easter Monday; Brazil: Good Friday; Austria: no Good Friday.
+  for (const id of ['united-kingdom', 'germany']) { const r = west.find((x) => x.e.id === id); assert.ok(r.cells.fri && r.cells.mon, id); }
+  assert.ok(west.find((x) => x.e.id === 'brazil').cells.fri);
+  assert.ok(!west.find((x) => x.e.id === 'austria')?.cells.fri);
+  // Holy Thursday "mostly in Latin America".
+  const latin = E.facts.thu.filter((r) => ['South America', 'Central America and the Caribbean'].includes(r.e.region) || r.e.id === 'mexico');
+  assert.ok(latin.length * 2 > E.facts.thu.length, 'Holy Thursday mostly Latin America');
+  // Arabic page: Lebanon is among the Arab countries with an Easter holiday.
+  assert.ok(E.facts.arab.some((r) => r.e.id === 'lebanon'));
+});
+
+test('public holidays, coastline and poverty guides: the prose still matches the data', () => {
+  const H = LIST_DATA.mostholidays().facts;
+  assert.equal(H.bottom.entity.id, 'switzerland');
+  assert.ok(H.ca.obs.value_num < H.median, 'Canada below the median');
+  assert.ok(H.jp.rank <= 50, 'Japan has "many" holidays (ja text)');
+  const C = LIST_DATA.coastline().facts;
+  assert.deepEqual(C.top.slice(0, 2).map((x) => x.entity.id), ['canada', 'indonesia']);
+  assert.equal(C.shortest.entity.id, 'monaco');
+  assert.match(currentValue('france', 'geography.coastline').value.note, /3,427 km/, 'fr text: metropolitan France 3,427 km');
+  assert.ok(C.top[0].obs.value_num * 2 > C.world.value_num, 'Canada has more than half (stated as a share)');
+  const P = LIST_DATA.poverty().facts;
+  assert.ok(P.top.every((x) => x.obs.unit === 'percent' && x.obs.source_id === 'wb-wdi'));
+  assert.match(P.top[0].obs.release, /2021 PPP/, '$3.00 a day line at 2021 PPP');
 });
