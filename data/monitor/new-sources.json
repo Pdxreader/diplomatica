@@ -4,217 +4,217 @@
   {
    "source_id": "advisory-consensus",
    "date": "2026-12-15",
-   "commit": "9e5061a"
+   "commit": "3b66193"
   },
   {
    "source_id": "ca-travel-advice",
    "date": "2026-12-15",
-   "commit": "9e5061a"
+   "commit": "3b66193"
   },
   {
    "source_id": "cn-state-council-holidays",
    "date": "2026-12-15",
-   "commit": "9e5061a"
+   "commit": "3b66193"
   },
   {
    "source_id": "jp-mofa-anzen",
    "date": "2026-12-15",
-   "commit": "9e5061a"
+   "commit": "3b66193"
   },
   {
    "source_id": "nl-reisadvies",
    "date": "2026-12-15",
-   "commit": "9e5061a"
+   "commit": "3b66193"
   },
   {
    "source_id": "ofac-sdn",
    "date": "2026-12-12",
-   "commit": "5ceeab5"
+   "commit": "49bc924"
   },
   {
    "source_id": "ourairports",
    "date": "2026-12-12",
-   "commit": "5ceeab5"
+   "commit": "49bc924"
   },
   {
    "source_id": "sanctions-regimes",
    "date": "2026-12-12",
-   "commit": "5ceeab5"
+   "commit": "49bc924"
   },
   {
    "source_id": "uk-sanctions-list",
    "date": "2026-12-12",
-   "commit": "5ceeab5"
+   "commit": "49bc924"
   },
   {
    "source_id": "coingecko",
    "date": "2026-12-11",
-   "commit": "608ce43"
+   "commit": "ad4b236"
   },
   {
    "source_id": "ecb-eurofxref",
    "date": "2026-12-11",
-   "commit": "608ce43"
+   "commit": "ad4b236"
   },
   {
    "source_id": "nbp-rates",
    "date": "2026-12-11",
-   "commit": "608ce43"
+   "commit": "ad4b236"
   },
   {
    "source_id": "ucdp-orgvio-cy",
    "date": "2026-12-09",
-   "commit": "b1bf416"
+   "commit": "ed03464"
   },
   {
    "source_id": "ucdp-prio-acd",
    "date": "2026-12-09",
-   "commit": "b1bf416"
+   "commit": "ed03464"
   },
   {
    "source_id": "war-casualty-estimates",
    "date": "2026-12-09",
-   "commit": "de4eea3"
+   "commit": "27aa874"
   },
   {
    "source_id": "wb-wgi",
    "date": "2026-12-09",
-   "commit": "b1bf416"
+   "commit": "ed03464"
   },
   {
    "source_id": "wikidata-groups",
    "date": "2026-12-09",
-   "commit": "0d1aa66"
+   "commit": "0c932f2"
   },
   {
    "source_id": "ember",
    "date": "2026-12-08",
-   "commit": "6b3132e"
+   "commit": "323c0b6"
   },
   {
    "source_id": "iana-tz",
    "date": "2026-12-08",
-   "commit": "8d4a22c"
+   "commit": "8db5831"
   },
   {
    "source_id": "ilo-ilostat",
    "date": "2026-12-08",
-   "commit": "8d4a22c"
+   "commit": "8db5831"
   },
   {
    "source_id": "public-holidays",
    "date": "2026-12-08",
-   "commit": "8d4a22c"
+   "commit": "8db5831"
   },
   {
    "source_id": "uk-fcdo-travel",
    "date": "2026-12-08",
-   "commit": "8d4a22c"
+   "commit": "8db5831"
   },
   {
    "source_id": "unhcr",
    "date": "2026-12-08",
-   "commit": "6b3132e"
+   "commit": "323c0b6"
   },
   {
    "source_id": "us-state-travel",
    "date": "2026-12-08",
-   "commit": "8d4a22c"
+   "commit": "8db5831"
   },
   {
    "source_id": "ap-election-calls",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "ps-pcbs",
    "date": "2026-12-03",
-   "commit": "7624d2f"
+   "commit": "543a865"
   },
   {
    "source_id": "tw-dgbas",
    "date": "2026-12-03",
-   "commit": "7624d2f"
+   "commit": "543a865"
   },
   {
    "source_id": "un-wpp",
    "date": "2026-12-03",
-   "commit": "7624d2f"
+   "commit": "543a865"
   },
   {
    "source_id": "us-bea-ita",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-bea-nipa",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-bls-cpi",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-bls-cps",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-cbo",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-cdc-nchs",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-census-cps-asec",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-census-pep",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-dod-manpower",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-eia",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-gov-officials",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-jec",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "us-treasury",
    "date": "2026-12-03",
-   "commit": "3676b24"
+   "commit": "3aefcf6"
   },
   {
    "source_id": "wb-wdi",
    "date": "2026-12-03",
-   "commit": "c077908"
+   "commit": "8184c35"
   },
   {
    "source_id": "wikidata-leaders",
    "date": "2026-12-03",
-   "commit": "c077908"
+   "commit": "8184c35"
   }
  ]
 }

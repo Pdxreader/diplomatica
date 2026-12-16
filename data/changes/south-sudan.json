@@ -50,7 +50,7 @@
    "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -112,7 +112,7 @@
    "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -165,7 +165,7 @@
    "release": "Ember, Yearly Electricity Data (2026-12 download)",
    "url": "https://ember-energy.org/data/yearly-electricity-data/"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -214,7 +214,7 @@
    "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -263,7 +263,7 @@
    "release": "World Development Indicators (SH.XPD.CHEX.GD.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -316,7 +316,7 @@
    "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-08",
@@ -385,7 +385,7 @@
    "release": "UNHCR Refugee Data Finder, 2025 end-year population statistics",
    "url": "https://www.unhcr.org/refugee-statistics/download/"
   },
-  "commit": "6b3132e"
+  "commit": "323c0b6"
  },
  {
   "date": "2026-12-03",
@@ -419,7 +419,7 @@
    "release": "World Development Indicators: Total reserves (includes gold, current US$) (FI.RES.TOTL.CD), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -453,7 +453,7 @@
    "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -487,7 +487,7 @@
    "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -533,7 +533,7 @@
    "release": "World Development Indicators: Access to electricity (% of population) (EG.ELC.ACCS.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -566,7 +566,7 @@
    "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -612,7 +612,7 @@
    "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -658,7 +658,7 @@
    "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  },
  {
   "date": "2026-12-03",
@@ -691,6 +691,6 @@
    "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
    "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
   },
-  "commit": "c077908"
+  "commit": "8184c35"
  }
 ]
