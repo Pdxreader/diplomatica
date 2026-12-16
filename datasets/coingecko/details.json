@@ -260,6 +260,29 @@
     "platforms": [],
     "retrieved_at": "2026-12-11"
   },
+  "celestia": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://celestia.org/",
+    "whitepaper": "https://docs.celestia.org/learn/TIA/overview/",
+    "github": "https://github.com/celestiaorg/celestia-node",
+    "explorer": "https://celenium.io/",
+    "categories": [
+      "Smart Contract Platform",
+      "Cosmos Ecosystem",
+      "Layer 1 (L1)",
+      "Data Availability",
+      "Modular Blockchain",
+      "Osmosis Ecosystem",
+      "eGirl Capital Portfolio",
+      "Coinbase Ventures Portfolio"
+    ],
+    "platforms": [
+      "cosmos",
+      "osmosis"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
   "chainlink": {
     "genesis_date": "2017-09-16",
     "hashing_algorithm": null,
@@ -684,6 +707,29 @@
     ],
     "retrieved_at": "2026-12-14"
   },
+  "jupiter-exchange-solana": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": null,
+    "whitepaper": null,
+    "github": "https://github.com/jup-ag",
+    "explorer": "https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Perpetuals",
+      "Solana Ecosystem",
+      "Launchpad",
+      "GMCI DeFi Index",
+      "Dex Aggregator"
+    ],
+    "platforms": [
+      "solana",
+      "unichain"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
   "kaspa": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -989,6 +1035,26 @@
     ],
     "retrieved_at": "2026-12-14"
   },
+  "quant-network": {
+    "genesis_date": "2018-06-25",
+    "hashing_algorithm": "Ethash",
+    "homepage": "https://www.quant.network",
+    "whitepaper": null,
+    "github": "https://github.com/quantnetwork/Overledger-Interfaces",
+    "explorer": "https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+    "categories": [
+      "Infrastructure",
+      "Ethereum Ecosystem",
+      "Real World Assets (RWA)",
+      "Energi Ecosystem",
+      "Coinbase 50 Index"
+    ],
+    "platforms": [
+      "ethereum",
+      "energi"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
   "render-token": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -1031,6 +1097,26 @@
     ],
     "platforms": [],
     "retrieved_at": "2026-12-10"
+  },
+  "sei-network": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.sei.io",
+    "whitepaper": "https://github.com/sei-protocol/sei-chain/blob/main/whitepaper/Sei_Whitepaper.pdf",
+    "github": "https://github.com/sei-protocol",
+    "explorer": "https://seitrace.com",
+    "categories": [
+      "Smart Contract Platform",
+      "Decentralized Finance (DeFi)",
+      "Layer 1 (L1)",
+      "Parallelized EVM",
+      "Coinbase Ventures Portfolio",
+      "Multicoin Capital Portfolio",
+      "GMCI Layer 1 Index",
+      "Delphi Ventures Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-16"
   },
   "solana": {
     "genesis_date": null,
