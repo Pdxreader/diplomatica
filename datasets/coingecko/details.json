@@ -871,6 +871,30 @@
     ],
     "retrieved_at": "2026-12-15"
   },
+  "pax-gold": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://www.paxg.com/",
+    "whitepaper": "https://www.paxos.com/pax-gold",
+    "github": "https://github.com/paxosglobal/paxos-gold-contract",
+    "explorer": "https://etherscan.io/token/0x45804880de22913dafe09f4980848ece6ecbaf78",
+    "categories": [
+      "Tokenized Assets",
+      "Tokenized Gold",
+      "Solana Ecosystem",
+      "Ethereum Ecosystem",
+      "Real World Assets (RWA)",
+      "Base Ecosystem",
+      "Tokenized Commodities",
+      "Paxos Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "base",
+      "solana"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
   "polkadot": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -1049,6 +1073,75 @@
       "avalanche"
     ],
     "retrieved_at": "2026-12-10"
+  },
+  "tether-gold": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://gold.tether.to/",
+    "whitepaper": "https://gold.tether.to/Relevant%20Information%20Document%20-%20TG%20Commodities,%20S.A.%20de%20C.V.%20(ENG).pdf",
+    "github": null,
+    "explorer": "https://etherscan.io/token/0x68749665ff8d2d112fa859aa293f07a622782f38",
+    "categories": [
+      "Tokenized Assets",
+      "Tokenized Gold",
+      "Ethereum Ecosystem",
+      "Real World Assets (RWA)",
+      "Tokenized Commodities",
+      "Tether Ecosystem"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-16"
+  },
+  "tezos": {
+    "genesis_date": null,
+    "hashing_algorithm": "Proof of Stake",
+    "homepage": "https://www.tezos.com/",
+    "whitepaper": "https://tezos.com/whitepaper.pdf",
+    "github": "https://github.com/tezos/tezos-mirror",
+    "explorer": "https://tzstats.com/",
+    "categories": [
+      "Smart Contract Platform",
+      "Layer 1 (L1)",
+      "Tezos Ecosystem",
+      "Proof of Stake (PoS)",
+      "GMCI Layer 1 Index",
+      "GMCI Index",
+      "Privacy Blockchain",
+      "Polychain Capital Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-16"
+  },
+  "the-graph": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://thegraph.com/",
+    "whitepaper": "https://thegraph.com/docs/en/",
+    "github": "https://github.com/graphprotocol/graph-node",
+    "explorer": "https://etherscan.io/token/0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "Infrastructure",
+      "Smart Contract Platform",
+      "Analytics",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem",
+      "Near Protocol Ecosystem",
+      "Harmony Ecosystem"
+    ],
+    "platforms": [
+      "ethereum",
+      "harmony-shard-0",
+      "near-protocol",
+      "energi",
+      "sora",
+      "polygon-pos",
+      "arbitrum-one",
+      "avalanche"
+    ],
+    "retrieved_at": "2026-12-16"
   },
   "the-open-network": {
     "genesis_date": null,
