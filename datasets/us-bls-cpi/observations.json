@@ -28,5 +28,34 @@
     "retrieved_at": "2026-12-03",
     "release": "Consumer Price Index, September 2026, released 14 October 2026",
     "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "economy.inflation_cpi",
+    "value": {
+      "text": "3.7% (12 months to November 2026)",
+      "items": [
+        {
+          "label": "core (less food and energy)",
+          "text": "2.9%"
+        },
+        {
+          "label": "November 2026, month on month",
+          "text": "-0.1% (seasonally adjusted)"
+        }
+      ]
+    },
+    "value_num": 3.7,
+    "value_text": "3.7% (12 months to November 2026)",
+    "unit": "percent",
+    "period": "2026-11",
+    "as_of": "2026-12-10",
+    "source_id": "us-bls-cpi",
+    "license_id": "public-domain-us-gov",
+    "method": "reported",
+    "note": "12-month change in CPI-U, not seasonally adjusted. Gasoline fell 8.6% in November.",
+    "retrieved_at": "2026-12-16",
+    "release": "Consumer Price Index, November 2026, released 10 December 2026",
+    "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
   }
 ]
