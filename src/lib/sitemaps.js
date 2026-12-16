@@ -5,6 +5,8 @@ import { LESSONS } from './lessons.js';
 import { QUIZ_LEVELS, practiceTests, decks } from './quiz.js';
 import { getCurrencies, getCoins, pairPaths } from './finance.js';
 import { airportPlaces } from './airports.js';
+import { COMMODITIES, cropSlug } from './food.js';
+import { cropImagePath, HUB_IMAGE_PATH as FOOD_HUB_IMAGE } from './food-images.js';
 import { ADVISORY_MAP_PATH } from './advisories.js';
 import { getPairs } from './versus.js';
 import { sanctionsPages } from './sanctions.js';
@@ -40,6 +42,8 @@ const translated = (lang) => () => [
   ...SITEMAPS.compare().map(([p, pr, im]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), im ?? []]),
   // Airports in the language.
   ...SITEMAPS.airports().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
+  // Crops and food trade in the language (same drawn maps as English).
+  ...SITEMAPS.food().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
 ];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
@@ -84,6 +88,8 @@ export const SITEMAPS = {
   ],
   // Airports by country (OurAirports): the hub and one page per place.
   airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5, airportImage(p.entity.id) ? [airportImage(p.entity.id).path] : []])],
+  // Crops and food trade (USDA PSD): the hub and one page per crop or meat.
+  food: () => [['/food/', 0.8, [FOOD_HUB_IMAGE, '/media/cards/food.jpg']], ...COMMODITIES.map((c) => [`/food/${cropSlug(c.id)}/`, 0.7, [cropImagePath(c.id)]])],
   // Country vs country: the hub and each curated pair.
   compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),

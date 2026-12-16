@@ -28,6 +28,7 @@ const TAGS = [
   ['Security', 'Risk snapshot and sanctions programs by country'],
   ['Finance', 'Currencies, central bank reference rates and crypto guides'],
   ['Travel', 'Airports by country and travel advisories from five governments'],
+  ['Food and agriculture', 'Crop and meat production, use, imports and exports by country (USDA FAS PSD)'],
   ['Business days', 'Business-day calendars and working-day math, with make-up workdays and official notices'],
   ['Reference', 'Sources and licenses'],
 ];
@@ -35,7 +36,7 @@ const TAG_OF = {
   listEntities: 'Countries', getEntity: 'Countries', listFields: 'Fields', getField: 'Fields', rankCountries: 'Fields',
   getFreshness: 'Changes', listChanges: 'Changes', worldMonitor: 'Changes', listSources: 'Reference', listLicenses: 'Reference',
   riskSnapshot: 'Security', sanctionsByCountry: 'Security', listCurrencies: 'Finance', getCurrency: 'Finance', currencyHistory: 'Finance',
-  listCryptoGuides: 'Finance', airportsByCountry: 'Travel', getAirports: 'Travel', calendarStatus: 'Business days', getCalendar: 'Business days', workdays: 'Business days', workdaysBatch: 'Business days', travelAdvisories: 'Travel', getAdvisories: 'Travel', advisoryChanges: 'Travel', advisoryHistory: 'Travel', listComparisons: 'Comparisons', getComparison: 'Comparisons',
+  listCryptoGuides: 'Finance', airportsByCountry: 'Travel', getAirports: 'Travel', foodByCrop: 'Food and agriculture', getFoodCrop: 'Food and agriculture', foodByCountry: 'Food and agriculture', calendarStatus: 'Business days', getCalendar: 'Business days', workdays: 'Business days', workdaysBatch: 'Business days', travelAdvisories: 'Travel', getAdvisories: 'Travel', advisoryChanges: 'Travel', advisoryHistory: 'Travel', listComparisons: 'Comparisons', getComparison: 'Comparisons',
 };
 
 export function GET() {
@@ -69,6 +70,9 @@ export function GET() {
       '/v1/crypto.json': { get: { operationId: 'listCryptoGuides', summary: 'Plain-language guides to major cryptocurrencies (CC BY 4.0). No prices: market data is shown on web pages only', responses: ok('Crypto guides', { type: 'object' }) } },
       '/v1/sanctions.json': { get: { operationId: 'sanctionsByCountry', summary: 'US (OFAC), UK and UN Security Council sanctions programs named for each country, with official links, and counts of SDN and UK Sanctions List entries with an address there (no names)', responses: ok('Sanctions by country', { type: 'object' }) } },
       '/v1/airports.json': { get: { operationId: 'airportsByCountry', summary: 'Open airports by type and airports with scheduled passenger flights for every country and territory, with each place\'s main airports (OurAirports, public domain)', responses: ok('Airports by country', { type: 'object' }) } },
+      '/v1/food.json': { get: { operationId: 'foodByCrop', summary: 'World production and the biggest producer, user, importer and exporter of 14 major crops and meats (USDA FAS PSD, CC BY 4.0)', responses: ok('Crops and food trade', { type: 'object' }) } },
+      '/v1/food/{crop}.json': { get: { operationId: 'getFoodCrop', summary: 'One crop or meat: every place\'s production, domestic use, imports and exports in tonnes, ranked, with shares of the world total', parameters: [{ name: 'crop', in: 'path', required: true, schema: { type: 'string', enum: ['wheat', 'corn', 'rice', 'barley', 'sorghum', 'soybeans', 'rapeseed', 'palm-oil', 'sugar', 'coffee', 'cotton', 'beef', 'pork', 'chicken'] } }], responses: ok('One crop by country', { type: 'object' }) } },
+      '/v1/food/countries.json': { get: { operationId: 'foodByCountry', summary: 'For every place USDA reports: each crop and meat it produces, uses, imports and exports, with world rank', responses: ok('Crops and food trade for every place', { type: 'object' }) } },
       '/v1/airports/{id}.json': { get: { operationId: 'getAirports', summary: 'One country\'s large and medium airports and any airport with scheduled passenger flights: name, type, IATA and ICAO codes, city, coordinates, elevation', parameters: [idParam], responses: ok('Airports in a place', { type: 'object' }) } },
       '/v1/compare.json': { get: { operationId: 'listComparisons', summary: 'Curated country vs country comparisons (e.g. japan-vs-south-korea) with links to each page, its Markdown and its JSON', responses: ok('Comparisons', { type: 'object' }) } },
       '/v1/compare/{pair}.json': { get: { operationId: 'getComparison', summary: 'Two places\'s latest figure for every compared field, each with source, license, period and cite string, flagged where the two describe different years or sources. Only curated pairs listed in /v1/compare.json', parameters: [{ name: 'pair', in: 'path', required: true, schema: { type: 'string', example: 'japan-vs-south-korea' } }], responses: ok('Comparison', { type: 'object' }) } },

@@ -1,0 +1,66 @@
+---
+// "Crops and food trade" on a country page, in any language: each crop or meat the place
+// produces, uses, imports or exports in USDA's latest marketing year, with its world rank,
+// a one-line summary of where it is in the world's top ten, and the source line.
+// European Union members get a pointer to the EU, which USDA reports as one place.
+import { placeFood, inEu, foodPath, foodYear } from '../../lib/food.js';
+import { foodStrings, amount } from '../../i18n/food.js';
+import { list as fmtList } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { nameIn, getEntity } from '../../lib/data.js';
+
+interface Props { e: any; lang?: string }
+const { e, lang = 'en' } = Astro.props;
+const F = foodStrings(lang);
+const L = (p) => langPath(lang, p);
+const p = placeFood(e.id);
+const eu = inEu(e.id) && e.id !== 'european-union';
+const nm = lang === 'en' ? nameIn(e) : placeName(e, lang);
+const year = p?.year ?? foodYear();
+const MEAS = ['production', 'consumption', 'imports', 'exports'];
+const items = p ? p.topRanks.slice(0, 6).map((t) => F.rankItem(t.measure, F.cropLower[t.crop.id], t.rank)) : [];
+const crops = (xs) => fmtList(lang, xs.slice(0, 4).map((c) => F.cropLower[c.id]));
+const show = Boolean(p) || eu;
+const euEntity = getEntity('european-union');
+---
+{show && (
+  <section class="section food" id="food" aria-labelledby="h-food" data-collapsible>
+    <h2 id="h-food">{F.countryH}</h2>
+    {p && (
+      <p class="direct">
+        {items.length ? F.countryTop(nm, year, fmtList(lang, items)) : !eu && F.countryNoTop(nm, year)}
+        {' '}{p.netExporter.length > 0 && F.netExp(nm, crops(p.netExporter))}
+        {' '}{p.netImporter.length > 0 && (p.netExporter.length > 0 ? F.netImp(nm, crops(p.netImporter)) : F.netImpOnly(nm, crops(p.netImporter)))}
+      </p>
+    )}
+    {eu && <p class="small">{F.euMember(nm)} <a href={L(foodPath()) + '#eu'}>{F.euLink}</a> · <a href={L(`/country/${euEntity.id}/#food`)}>{lang === 'en' ? euEntity.name : placeName(euEntity, lang)}</a></p>}
+    {p && (
+      <div class="table-wrap">
+        <table class="food-table">
+          <thead>
+            <tr><th scope="col">{F.thCrop}</th>{MEAS.map((m) => <th scope="col" class="num">{F.measure[m]}</th>)}</tr>
+          </thead>
+          <tbody>
+            {p.rows.map((r) => (
+              <tr>
+                <th scope="row"><a href={L(foodPath(r.crop.id))}>{F.crop[r.crop.id]}</a></th>
+                {MEAS.map((m) => (
+                  <td class="num">
+                    {r[m] ? <>{amount(lang, r[m].value)}{r[m].rank && <span class="rk">{F.rankShort(r[m].rank)}</span>}</> : <span class="muted">–</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    {p && <p class="muted small">{F.sourceShort(year)} <a href="https://apps.fas.usda.gov/psdonline/" rel="external">USDA PSD</a> · <a href={L(foodPath())}>{F.hubLink}</a></p>}
+  </section>
+)}
+
+<style>
+  .food-table td { white-space: nowrap; }
+  .food-table .rk { display: block; font-size: .75rem; color: var(--ink-2); }
+</style>
