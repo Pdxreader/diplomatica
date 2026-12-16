@@ -7,7 +7,7 @@ import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { placeName } from '../../../i18n/names.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { breadcrumbs } from '../../../lib/seo.js';
-import PageFigure from '../../../components/PageFigure.astro';
+import RegionsMap from '../../../components/RegionsMap.astro';
 import { regionsImage, drawnImageObject } from '../../../lib/page-images.js';
 import { imageStrings } from '../../../i18n/images.js';
 
@@ -31,7 +31,7 @@ const jsonld = [{
   <h1 style="margin-top:40px">{T.countriesH1}</h1>
   <p class="lede" set:html={T.countriesLede(all.length)} />
   <Search lang={lang} filter />
-  <PageFigure img={rmap} caption={rmap.caption} max={760}>{I.regionsCredit}</PageFigure>
+  <RegionsMap lang={lang} />
   {regions.map(([rid, rname]) => {
     const list = all.filter((e) => e.region_id === rid).map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
     return (
