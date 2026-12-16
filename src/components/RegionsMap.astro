@@ -1,0 +1,70 @@
+---
+// Countries list map: every place coloured by its region (the same drawing as
+// /media/maps/world-countries-by-region.svg, which stays the page's ImageObject and
+// image sitemap entry), but inline so each country is a link to its page. Each link is
+// named by the country; a tooltip shows the country and its region on hover or focus.
+// The legend links to the region sections further down the page.
+import { worldMap } from '../lib/charts.js';
+import { getEntities, getEntity } from '../lib/data.js';
+import { REGION_COLORS } from '../lib/page-images.js';
+import { placeName } from '../i18n/names.js';
+import { langPath } from '../i18n/locales.js';
+import { imageStrings } from '../i18n/images.js';
+import { strings } from '../i18n/strings/index.js';
+
+const { lang = 'en', fullSize = false } = Astro.props;
+const I = imageStrings(lang);
+const regionName = (e) => (lang === 'en' ? e.region : strings(lang).regions?.[e.region_id] ?? e.region);
+const m = worldMap();
+const legend = [...new Map(getEntities().filter((e) => REGION_COLORS[e.region] && e.region !== 'Antarctica').map((e) => [e.region, e])).values()]
+  .sort((a, b) => Object.keys(REGION_COLORS).indexOf(a.region) - Object.keys(REGION_COLORS).indexOf(b.region));
+---
+<figure class="locator page-fig regions-map" style="max-width:760px">
+  <svg viewBox={`0 0 ${m.width} ${m.height}`} width={m.width} height={m.height} role="img" aria-label={`${I.regionsAlt} ${I.regionsChoose}`}>
+    {Object.entries(m.paths).map(([id, d]) => {
+      const e = id.startsWith('_') ? null : getEntity(id);
+      const path = <path d={d} fill={(e && REGION_COLORS[e.region]) ?? '#e3ded1'} />;
+      if (!e) return path;
+      const name = placeName(e, lang) ?? e.name;
+      return <a href={langPath(lang, `/country/${id}/`)} aria-label={name} data-tip={`${name} · ${regionName(e)}`} tabindex="-1">{path}</a>;
+    })}
+  </svg>
+  <div class="rm-tip" role="tooltip" hidden></div>
+  <ul class="rm-legend">
+    {legend.map((e) => <li><a href={`#${e.region_id}`}><span class="sw" style={`background:${REGION_COLORS[e.region]}`} aria-hidden="true"></span>{regionName(e)}</a></li>)}
+  </ul>
+  <figcaption><strong>{I.regionsCaption}. </strong>{I.regionsChoose} {I.regionsCredit}{fullSize && <> <a href="/media/maps/world-countries-by-region.svg">Open the full-size map</a>.</>}</figcaption>
+</figure>
+<style>
+  .regions-map { position: relative; }
+  .regions-map svg { width: 100%; height: auto; display: block; }
+  .regions-map path { stroke: var(--bg); stroke-width: .5; transition: filter .15s; }
+  .regions-map a:hover path, .regions-map a:focus-visible path { filter: brightness(.72) saturate(1.2); }
+  .regions-map a:focus-visible { outline: none; }
+  .rm-tip { position: absolute; pointer-events: none; background: var(--ink, #111); color: var(--bg, #fff); font-size: .8rem; padding: 3px 8px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -130%); z-index: 2; }
+  .rm-legend { list-style: none; padding: 0; margin: 8px 0 4px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; }
+  .rm-legend a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .rm-legend a:hover { text-decoration: underline; }
+  .rm-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.regions-map').forEach((fig) => {
+    const tip = fig.querySelector<HTMLElement>('.rm-tip');
+    const svg = fig.querySelector('svg');
+    if (!tip || !svg) return;
+    const show = (ev: MouseEvent | FocusEvent) => {
+      const a = (ev.target as Element).closest<SVGAElement>('a[data-tip]');
+      if (!a || !svg.contains(a)) { tip.hidden = true; return; }
+      const box = fig.getBoundingClientRect();
+      const at = ev instanceof MouseEvent ? { x: ev.clientX, y: ev.clientY } : (() => { const r = a.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top }; })();
+      tip.textContent = a.dataset.tip || '';
+      tip.style.left = `${at.x - box.left}px`;
+      tip.style.top = `${at.y - box.top}px`;
+      tip.hidden = false;
+    };
+    svg.addEventListener('mousemove', show);
+    svg.addEventListener('focusin', show);
+    svg.addEventListener('mouseleave', () => (tip.hidden = true));
+    svg.addEventListener('focusout', () => (tip.hidden = true));
+  });
+</script>

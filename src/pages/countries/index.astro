@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
 import { getEntities, flagEmoji, KIND_LABEL, SITE } from '../../lib/data.js';
-import PageFigure from '../../components/PageFigure.astro';
+import RegionsMap from '../../components/RegionsMap.astro';
 import { regionsImage, drawnImageObject } from '../../lib/page-images.js';
 import { imageStrings } from '../../i18n/images.js';
 const I = imageStrings('en');
@@ -17,7 +17,7 @@ const regions = [...new Map(all.map((e) => [e.region_id, e.region])).entries()]
   <h1 style="margin-top:40px">Countries and Territories</h1>
   <p class="lede">{all.length} entries, grouped by region the way the CIA <em>World Factbook</em> grouped them.</p>
   <Search filter />
-  <PageFigure img={rmap} caption={rmap.caption} max={760}>{I.regionsCredit} <a href={rmap.path}>Open the full-size map</a>.</PageFigure>
+  <RegionsMap fullSize />
   {regions.map(([rid, rname]) => {
     const list = all.filter((e) => e.region_id === rid);
     return (
