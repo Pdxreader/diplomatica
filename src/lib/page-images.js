@@ -407,7 +407,7 @@ export function lessonMapSvg(ids, title, credit) {
 // ---- World maps for hubs: regions, ISO codes -------------------------------------------
 export const REGIONS_IMAGE_PATH = '/media/maps/world-countries-by-region.svg';
 export const CODES_IMAGE_PATH = '/media/maps/world-map-iso-country-codes.svg';
-const REGION_COLORS = { Africa: '#e0a030', Europe: '#5aa9ae', 'Middle East': '#c97b5a', 'Central Asia': '#a58bc9', 'South Asia': '#d0607a', 'East and Southeast Asia': '#c0392b', 'North America': '#0e5a63', 'Central America and the Caribbean': '#3f9a6b', 'South America': '#7fb04a', 'Australia and Oceania': '#3b7fc4', Antarctica: '#b9c2c9' };
+export const REGION_COLORS = { Africa: '#e0a030', Europe: '#5aa9ae', 'Middle East': '#c97b5a', 'Central Asia': '#a58bc9', 'South Asia': '#d0607a', 'East and Southeast Asia': '#c0392b', 'North America': '#0e5a63', 'Central America and the Caribbean': '#3f9a6b', 'South America': '#7fb04a', 'Australia and Oceania': '#3b7fc4', Antarctica: '#b9c2c9' };
 export const regionsImage = () => ({ path: REGIONS_IMAGE_PATH, width: 1000, height: worldMap().height + 24 + 60, alt: 'World map of the countries of the world, coloured by region.', name: 'Countries of the world by region' });
 export function regionsMapSvg() {
   const m = worldMap(), H = m.height + 24 + 60;
