@@ -10,14 +10,14 @@ import { langPath } from '../../i18n/locales.js';
 import { num, usd, list } from '../../i18n/format.js';
 import { SITE, getField, flagEmoji, ranking } from '../../lib/data.js';
 import { GUIDE_PATHS, sourceOf } from '../../lib/guides-data.js';
-import { LIST_CARDS, listContext, rowName, continentName, fmtOffset } from '../../lib/list-guides.js';
+import { LIST_CARDS, listContext, rowName, continentName, fmtOffset, dayMonth, pctText } from '../../lib/list-guides.js';
 
 const { lang = 'en', k } = Astro.props;
 const G = guideStrings(lang), K = G.lists[k], M = G.lists.common;
 const L = (p) => langPath(lang, p);
 const { data, x } = listContext(k, lang);
 const v = (s) => (typeof s === 'function' ? s(x) : s);
-const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q: v(q), a: a(x) }));
 const n0 = (n) => num(lang, n, 0);
 const yr = (obs) => obs?.period ?? (obs?.as_of ? obs.as_of.slice(0, 4) : '');
 const fieldName = (key) => (lang === 'en' ? getField(key).label : strings(lang).fields[key] ?? getField(key).label);
@@ -37,10 +37,16 @@ const fmt = (col, c) => {
     case 'offsets': return c.mins.length ? { t: c.mins.length > 1 ? M.to(fmtOffset(c.mins[0]), fmtOffset(c.mins[c.mins.length - 1])) : fmtOffset(c.mins[0]) } : null;
     case 'source': return { t: sourceOf(c.obs).short };
     case 'continent': return { t: continentName(lang, c.id) };
+    case 'holidays': return { t: n0(c.n) };
+    case 'coast': case 'coastMi': return { t: n0(c.n) };
+    case 'poverty': return { t: pctText(lang, c.n), y: yr(c.obs) };
+    case 'thu': case 'fri': case 'mon': return { t: dayMonth(lang, c.d) };
+    // Holiday calendars are English pages.
+    case 'calendar': return { t: M.calendar(c.year), href: `/holidays/${c.id}/${c.year}/` };
     default: return null;
   }
 };
-const numeric = new Set(['rank', 'gdp', 'ppp', 'pcNominal', 'pcPpp', 'population', 'density', 'area', 'areaMi', 'zones', 'years']);
+const numeric = new Set(['rank', 'gdp', 'ppp', 'pcNominal', 'pcPpp', 'population', 'density', 'area', 'areaMi', 'zones', 'years', 'holidays', 'coast', 'coastMi', 'poverty']);
 const sources = [...new Set(data.tables.flatMap((t) => t.rows.flatMap((r) => Object.values(r.cells).filter((c) => c?.obs).map((c) => sourceOf(c.obs).short))))];
 const pageUrl = `${SITE}${L(GUIDE_PATHS[k])}`;
 // The first table as an ItemList, so agents can read the order without parsing HTML.
@@ -63,7 +69,7 @@ const rankLinks = data.rankKeys.filter((key) => getField(key)?.rankable).map((ke
                   if (c === 'rank') return <td class="num">{n0(r.rank)}</td>;
                   if (c === 'country') return <th scope="row">{r.e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(r.e.iso2)} </span>}<a href={L(`/country/${r.e.id}/`)}>{rowName(r.e, lang)}</a>{r.doubly && <span class="muted small"> ({M.doubly})</span>}</th>;
                   const f = fmt(c, r.cells[c]);
-                  return <td class={numeric.has(c) ? 'num' : undefined}>{f ? <>{f.t}{f.y && <span class="muted small"> {f.y}</span>}{f.r && <span class="muted small"> ({n0(f.r)})</span>}</> : '–'}</td>;
+                  return <td class={numeric.has(c) ? 'num' : undefined}>{f ? <>{f.href ? <a href={f.href} hreflang={lang === 'en' ? undefined : 'en'}>{f.t}</a> : f.t}{f.y && <span class="muted small"> {f.y}</span>}{f.r && <span class="muted small"> ({n0(f.r)})</span>}</> : '–'}</td>;
                 })}
               </tr>
             ))}

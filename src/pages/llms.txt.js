@@ -32,6 +32,10 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - Landlocked countries (every country with no coastline, by continent; doubly landlocked countries): ${SITE}/landlocked-countries/
 - Countries with the most time zones (every country with more than one, UTC offset ranges, IANA tz database): ${SITE}/countries-with-the-most-time-zones/
 - Life expectancy by country (20 highest and 20 lowest, with source and year): ${SITE}/life-expectancy-by-country/
+- Easter holidays by country (next Easter's dates, Western and Orthodox; every country with Holy Thursday, Good Friday or Easter Monday off): ${SITE}/easter-holidays-by-country/
+- Countries with the most public holidays (20 most and 20 fewest national public holidays in the year, python-holidays): ${SITE}/countries-with-the-most-public-holidays/
+- Countries with the longest coastline (top 20 in km and miles, CIA World Factbook; the coastline paradox): ${SITE}/countries-with-the-longest-coastline/
+- Extreme poverty by country (share living on less than $3.00 a day at 2021 PPP, World Bank, with survey years): ${SITE}/extreme-poverty-by-country/
 - All guides: ${SITE}/guides/
 - Free embeddable widgets for other websites (a country fact card for any country and top-10 ranking charts, as iframe code with a credit link; every figure shows its period, source and license; 9 languages): ${SITE}/widgets/ (card data: ${SITE}/embed/data/cards-en.json)
 - Brand guide and press kit (logo files in SVG and PNG, colors, fonts, social image sizes, short and long descriptions for press; 9 languages): ${SITE}/brand/ (zip: ${SITE}/brand/diplomatica-brand-kit.zip)

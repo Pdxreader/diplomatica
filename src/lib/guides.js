@@ -13,7 +13,7 @@ import { value as fmtValue } from '../i18n/format.js';
 export const CITE_PATH = '/how-to-cite-country-data/';
 export const AI_PATH = '/country-facts-api-for-ai/';
 // Bump when the text of either page changes (dateModified in JSON-LD and the sitemap).
-export const GUIDES_MODIFIED = '2026-12-14';
+export const GUIDES_MODIFIED = '2026-12-16';
 
 // The two worked examples: a World Bank estimate and a figure from the Factbook's final edition.
 export const EXAMPLES = [

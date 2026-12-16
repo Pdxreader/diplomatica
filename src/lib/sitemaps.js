@@ -12,7 +12,7 @@ import { getPairs } from './versus.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
-import { LIST_ORDER } from './list-guide-paths.js';
+import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
 // Brand guide images for the image sitemap (share card, X header, horizontal logo).
 const BRAND_IMAGES = [BRAND_CARD.path, X_HEADER.path, '/brand/diplomatica-logo-horizontal-on-light.png'];
@@ -24,7 +24,9 @@ import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPIT
 const mapOf = (id) => { const m = getMedia(id).locator_map; return m ? [m.path] : []; };
 
 // Drawn maps on guide pages, for the image sitemap (same images in every language).
-const guideImages = (p) => (p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : []);
+// List guides show their share card (a data map) as the page's content image.
+const LIST_CARD_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], `/media/cards/${LIST_CARDS[k]}.jpg`]));
+const guideImages = (p) => (p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p)] : []);
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [

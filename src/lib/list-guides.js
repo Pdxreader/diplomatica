@@ -11,10 +11,13 @@ import { num, usd, list } from '../i18n/format.js';
 import { guideStrings } from '../i18n/guides.js';
 import { CONTINENTS, sourceOf } from './guides-data.js';
 import { LIST_PATHS, LIST_ORDER, LIST_CARDS } from './list-guide-paths.js';
+import { holidayYears, holidaysFor } from './holidays.js';
+import { localeOf } from '../i18n/locales.js';
 
 export { LIST_PATHS, LIST_ORDER, LIST_CARDS };
 
 const KM2_TO_MI2 = 0.386102;
+const KM_TO_MI = 0.621371;
 const TOP = 20;
 
 // Names: row names as in tables; sentence names (English "the United States").
@@ -49,6 +52,7 @@ export function offsetsOf(e) {
 export const isLandlocked = (e) => /landlocked/i.test(JSON.stringify(currentValue(e.id, 'geography.coastline')?.value ?? ''));
 export const isDoublyLandlocked = (e) => /doubly landlocked/i.test(JSON.stringify(currentValue(e.id, 'geography.coastline')?.value ?? ''));
 const world = () => getEntities().find((e) => e.kind === 'world');
+const world_ = world;
 const sovereign = () => getEntities().filter((e) => e.kind === 'sovereign');
 
 // ---- The guides: raw rows and the facts their prose states ----
@@ -148,16 +152,147 @@ export const LIST_DATA = {
       related: ['richest', 'populous', 'population'],
     };
   },
+  easter: () => {
+    const { year, western, orthodox } = easterYear();
+    const rows = (dates) => {
+      const out = [];
+      for (const [id, years] of holidayYears()) {
+        const y = years.get(String(year));
+        const e = getEntity(id);
+        if (!y || !e) continue;
+        const cells = {};
+        for (const [col, d] of Object.entries(dates)) {
+          const hit = y.rows.find((r) => r.date === d && r.names.some(isEasterName));
+          if (hit) cells[col] = { d, obs: y.obs, names: hit.names.filter(isEasterName) };
+        }
+        const days = ['thu', 'fri', 'mon', 'tue'].filter((c) => cells[c]).length;
+        // Easter Sunday alone is left out: it is a day off almost everywhere anyway.
+        if (!days) continue;
+        out.push({ e, days, cells: { ...cells, calendar: { id, year, obs: y.obs } } });
+      }
+      out.sort((a, b) => b.days - a.days || (pop(b.e)?.value_num ?? 0) - (pop(a.e)?.value_num ?? 0));
+      return out.map((r, i) => ({ ...r, rank: i + 1 }));
+    };
+    const w = rows(western), o = rows(orthodox);
+    const has = (rs, col) => rs.filter((r) => r.cells[col]);
+    const sov = (rs) => rs.filter((r) => r.e.kind === 'sovereign');
+    const four = sov(w).filter((r) => r.cells.fri && r.cells.mon);
+    return {
+      tables: [
+        { id: 'western', cols: ['rank', 'country', 'thu', 'fri', 'mon', 'calendar'], rows: w },
+        { id: 'orthodox', cols: ['rank', 'country', 'thu', 'fri', 'mon', 'calendar'], rows: o },
+      ],
+      facts: {
+        year, western, orthodox,
+        fri: sov(has(w, 'fri')), mon: sov(has(w, 'mon')), thu: sov(has(w, 'thu')), four, orth: sov(o).filter((r) => r.cells.fri || r.cells.mon),
+        both: sov(o).filter((r) => w.some((x) => x.e.id === r.e.id)),
+        uk: w.find((r) => r.e.id === 'united-kingdom'), us: getEntity('united-states'), usHas: w.some((r) => r.e.id === 'united-states'),
+        de: w.find((r) => r.e.id === 'germany'), gr: o.find((r) => r.e.id === 'greece'),
+        sovCount: sov(w).length,
+        arab: [...new Map([...w, ...o].filter((r) => ARAB_LEAGUE.includes(r.e.id)).map((r) => [r.e.id, r])).values()],
+      },
+      rankKeys: ['travel.public_holiday_count'],
+      related: ['mostholidays', 'timezones', 'continents'],
+    };
+  },
+  mostholidays: () => {
+    const r = ranking('travel.public_holiday_count');
+    const row = (x) => ({ e: x.entity, rank: x.rank, cells: { holidays: { n: x.obs.value_num, obs: x.obs }, calendar: { id: x.entity.id, year: x.obs.period, obs: x.obs } } });
+    const vals = r.map((x) => x.obs.value_num).sort((a, b) => a - b);
+    const find = (id) => r.find((x) => x.entity.id === id);
+    return {
+      tables: [
+        { id: 'most', cols: ['rank', 'country', 'holidays', 'calendar'], rows: r.slice(0, TOP).map(row) },
+        { id: 'fewest', cols: ['rank', 'country', 'holidays', 'calendar'], rows: r.slice(-TOP).map(row) },
+      ],
+      facts: {
+        top: r.slice(0, 3), bottom: r[r.length - 1], count: r.length, year: r[0].obs.period,
+        median: vals[Math.floor(vals.length / 2)], us: find('united-states'), uk: find('united-kingdom'), in: find('india'), jp: find('japan'), cn: find('china'), ca: find('canada'), fr: find('france'), de: find('germany'), es: find('spain'), br: find('brazil'), kr: find('south-korea'), sa: find('saudi-arabia'), eg: find('egypt'), mx: find('mexico'),
+      },
+      rankKeys: ['travel.public_holiday_count'],
+      related: ['easter', 'timezones', 'continents'],
+    };
+  },
+  coastline: () => {
+    const all = ranking('geography.coastline');
+    const r = all.filter((x) => x.obs.value_num > 0);
+    const world = currentValue(world_().id, 'geography.coastline');
+    const find = (id) => r.find((x) => x.entity.id === id);
+    return {
+      tables: [{ id: 'top', cols: ['rank', 'country', 'coast', 'coastMi', 'area'], rows: r.slice(0, TOP).map((x) => ({ e: x.entity, rank: x.rank, cells: { coast: { n: x.obs.value_num, obs: x.obs }, coastMi: { n: x.obs.value_num * KM_TO_MI, obs: x.obs }, area: { n: areaOf(x.entity)?.n, obs: areaOf(x.entity)?.obs } } })) }],
+      facts: {
+        top: r.slice(0, 3), shortest: r[r.length - 1], world, none: sovereign().filter(isLandlocked).length, sov: all.length,
+        us: find('united-states'), au: find('australia'), uk: find('united-kingdom'), fr: find('france'), jp: find('japan'), cn: find('china'), br: find('brazil'), kr: find('south-korea'), eg: find('egypt'), over10k: r.filter((x) => x.obs.value_num >= 10000),
+      },
+      rankKeys: ['geography.coastline'],
+      related: ['landlocked', 'largest', 'smallest'],
+    };
+  },
+  poverty: () => {
+    const r = ranking('economy.extreme_poverty');
+    const row = (x) => ({ e: x.entity, rank: x.rank, cells: { poverty: { n: x.obs.value_num, obs: x.obs }, population: cell(x.entity, 'people.population') } });
+    const big = ranking('people.population').slice(0, 10).map((p) => r.find((x) => x.entity.id === p.entity.id)).filter(Boolean);
+    const find = (id) => r.find((x) => x.entity.id === id);
+    return {
+      tables: [
+        { id: 'highest', cols: ['rank', 'country', 'poverty', 'population'], rows: r.slice(0, TOP).map(row) },
+        { id: 'big', cols: ['rank', 'country', 'poverty', 'population'], rows: big.map(row) },
+      ],
+      facts: {
+        top: r.slice(0, 3), count: r.length, half: r.filter((x) => x.obs.value_num >= 50), under1: r.filter((x) => x.obs.value_num < 1),
+        top20Africa: r.slice(0, TOP).filter((x) => continentOf(x.entity) === 'africa').length,
+        in: find('india'), ng: find('nigeria'), us: find('united-states'), cn: find('china'),
+        years: [...new Set(r.map((x) => Number(x.obs.period)))].sort((a, b) => a - b),
+      },
+      rankKeys: ['economy.extreme_poverty', 'economy.gini'],
+      related: ['richest', 'lifeexp', 'economies'],
+    };
+  },
 };
+
+// Members of the Arab League, for the Arabic page's Easter question.
+const ARAB_LEAGUE = ['algeria', 'bahrain', 'comoros', 'djibouti', 'egypt', 'iraq', 'jordan', 'kuwait', 'lebanon', 'libya', 'mauritania', 'morocco', 'oman', 'qatar', 'saudi-arabia', 'somalia', 'sudan', 'syria', 'tunisia', 'united-arab-emirates', 'yemen', 'west-bank', 'gaza-strip'];
+
+// ---- Easter: the next Easter (Western and Orthodox) and its holiday dates ----
+// Western Easter Sunday by the anonymous Gregorian algorithm; Orthodox by the Julian
+// (Meeus) algorithm, moved to the Gregorian calendar (+13 days, 1900-2099).
+export function westernEaster(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(y, month - 1, day));
+}
+export function orthodoxEaster(y) {
+  const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+  return new Date(Date.UTC(y, month - 1, day + 13));
+}
+const iso = (d) => d.toISOString().slice(0, 10);
+const plus = (d, n) => iso(new Date(d.getTime() + n * 864e5));
+const weekOf = (sun) => ({ thu: plus(sun, -3), fri: plus(sun, -2), sat: plus(sun, -1), sun: iso(sun), mon: plus(sun, 1), tue: plus(sun, 2) });
+// Holiday names that belong to Easter (not "Holy Father" or "Holy Trinity").
+export const isEasterName = (n) => /easter|good friday|maundy|holy (thursday|saturday)|day after good friday/i.test(n) && !/\(observed\)/i.test(n);
+// The first year with holiday data whose Western Easter Sunday has not passed yet.
+export function easterYear(today = new Date()) {
+  const years = [...new Set([...holidayYears().values()].flatMap((m) => [...m.keys()]))].map(Number).sort((a, b) => a - b);
+  const year = years.find((y) => westernEaster(y) >= new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()))) ?? years.at(-1);
+  const w = weekOf(westernEaster(year)), o = weekOf(orthodoxEaster(year));
+  return { year, western: { thu: w.thu, fri: w.fri, mon: w.mon, tue: w.tue, sun: w.sun }, orthodox: { thu: o.thu, fri: o.fri, mon: o.mon, tue: o.tue, sun: o.sun } };
+}
+// "26 March" in the page's language.
+export const dayMonth = (lang, isoDate) => new Intl.DateTimeFormat(localeOf(lang).intl, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
+export const weekdayDate = (lang, isoDate) => new Intl.DateTimeFormat(localeOf(lang).intl, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
 
 // ---- The context object for a guide's prose (x), in a language ----
 // Names are already in the language, numbers already formatted.
 const unitText = (lang, unit, n, digits) => {
   const t = num(lang, n, digits);
-  if (lang === 'en') return { 'sq km': `${t} sq km`, years: `${t} years`, 'sq mi': `${t} sq mi` }[unit] ?? `${t} ${unit}`;
+  if (lang === 'en') return { 'sq km': `${t} sq km`, years: `${t} years`, 'sq mi': `${t} sq mi`, mi: `${t} miles` }[unit] ?? `${t} ${unit}`;
   if (unit === 'sq mi') return `${t} mi²`;
+  if (unit === 'mi') return `${t} mi`;
   return strings(lang).units[unit]?.(t, n) ?? `${t} ${unit}`;
 };
+export const pctText = (lang, v, digits = 1) => `${num(lang, v, digits)}${lang === 'fr' || lang === 'de' ? '\u00a0%' : '%'}`;
 export const fmtArea = (lang, n) => unitText(lang, 'sq km', n, n < 10 ? 2 : 0);
 export const fmtAreaMi = (lang, n) => unitText(lang, 'sq mi', n, n < 10 ? 2 : 0);
 export const fmtYears = (lang, n) => unitText(lang, 'years', n, 1);
@@ -231,6 +366,45 @@ export function listContext(key, lang) {
       us: nm(F.us.entity), usRank: n0(F.us.rank), usV: fmtYears(lang, F.us.obs.value_num), usY: F.us.obs.period,
       worldV: fmtYears(lang, F.world.value_num), worldY: F.world.period,
     }),
+    easter: () => {
+      const wd = (d) => weekdayDate(lang, d), dm = (d) => dayMonth(lang, d);
+      const top = (rows, n = 6) => list(lang, [...rows].sort((a, b) => (pop(b.e)?.value_num ?? 0) - (pop(a.e)?.value_num ?? 0)).slice(0, n).map((r) => nm(r.e)));
+      return {
+        year: String(F.year), sun: wd(F.western.sun), thu: dm(F.western.thu), fri: dm(F.western.fri), mon: dm(F.western.mon),
+        oSun: wd(F.orthodox.sun), oFri: dm(F.orthodox.fri), oMon: dm(F.orthodox.mon),
+        friN: n0(F.fri.length), monN: n0(F.mon.length), thuN: n0(F.thu.length), fourN: n0(F.four.length), sovCount: n0(F.sovCount),
+        fourEx: top(F.four), thuEx: top(F.thu), arab: names(F.arab, (r) => r.e), orth: names(F.orth, (r) => r.e), both: names(F.both, (r) => r.e),
+        uk: nm(F.uk.e), us: nm(F.us), de: nm(F.de.e), gr: nm(F.gr.e),
+      };
+    },
+    mostholidays: () => ({
+      n1: nm(F.top[0].entity), c1: n0(F.top[0].obs.value_num), n2: nm(F.top[1].entity), c2: n0(F.top[1].obs.value_num), n3: nm(F.top[2].entity), c3: n0(F.top[2].obs.value_num),
+      year: F.year, low: nm(F.bottom.entity), lowC: n0(F.bottom.obs.value_num), median: n0(F.median), count: n0(F.count),
+      us: nm(F.us.entity), usC: n0(F.us.obs.value_num), usRank: n0(F.us.rank), uk: nm(F.uk.entity), ukC: n0(F.uk.obs.value_num),
+      in: nm(F.in.entity), inC: n0(F.in.obs.value_num), jp: nm(F.jp.entity), jpC: n0(F.jp.obs.value_num), cn: nm(F.cn.entity), cnC: n0(F.cn.obs.value_num),
+      ca: nm(F.ca.entity), caC: n0(F.ca.obs.value_num),
+      frC: n0(F.fr.obs.value_num), deC: n0(F.de.obs.value_num), esC: n0(F.es.obs.value_num), brC: n0(F.br.obs.value_num), krC: n0(F.kr.obs.value_num), saC: n0(F.sa.obs.value_num), egC: n0(F.eg.obs.value_num), mxC: n0(F.mx.obs.value_num),
+    }),
+    coastline: () => ({
+      n1: nm(F.top[0].entity), v1: unitText(lang, 'km', F.top[0].obs.value_num, 0), v1mi: unitText(lang, 'mi', F.top[0].obs.value_num * KM_TO_MI, 0),
+      n2: nm(F.top[1].entity), v2: unitText(lang, 'km', F.top[1].obs.value_num, 0), n3: nm(F.top[2].entity), v3: unitText(lang, 'km', F.top[2].obs.value_num, 0),
+      share: pctOf(lang, F.top[0].obs.value_num, F.world.value_num), worldV: unitText(lang, 'km', F.world.value_num, 0),
+      none: n0(F.none), sov: n0(F.sov), shortest: nm(F.shortest.entity), shortestV: unitText(lang, 'km', F.shortest.obs.value_num, 1),
+      us: nm(F.us.entity), usV: unitText(lang, 'km', F.us.obs.value_num, 0), usMi: unitText(lang, 'mi', F.us.obs.value_num * KM_TO_MI, 0), usRank: n0(F.us.rank),
+      au: nm(F.au.entity), auV: unitText(lang, 'km', F.au.obs.value_num, 0), uk: nm(F.uk.entity), ukV: unitText(lang, 'km', F.uk.obs.value_num, 0),
+      over10k: n0(F.over10k.length),
+      jp: nm(F.jp.entity), cn: nm(F.cn.entity), frV: unitText(lang, 'km', F.fr.obs.value_num, 0), jpV: unitText(lang, 'km', F.jp.obs.value_num, 0), jpRank: n0(F.jp.rank), cnV: unitText(lang, 'km', F.cn.obs.value_num, 0), cnRank: n0(F.cn.rank), brV: unitText(lang, 'km', F.br.obs.value_num, 0), krV: unitText(lang, 'km', F.kr.obs.value_num, 0), egV: unitText(lang, 'km', F.eg.obs.value_num, 0),
+    }),
+    poverty: () => {
+      const pv = (x) => pctText(lang, x.obs.value_num);
+      return {
+        n1: nm(F.top[0].entity), v1: pv(F.top[0]), y1: F.top[0].obs.period, n2: nm(F.top[1].entity), v2: pv(F.top[1]), n3: nm(F.top[2].entity), v3: pv(F.top[2]),
+        count: n0(F.count), half: n0(F.half.length), halfList: names(F.half), under1: n0(F.under1.length), africa: n0(F.top20Africa),
+        in: nm(F.in.entity), inV: pv(F.in), inY: F.in.obs.period, ng: nm(F.ng.entity), ngV: pv(F.ng), ngY: F.ng.obs.period,
+        us: nm(F.us.entity), usV: pv(F.us), usY: F.us.obs.period, cn: nm(F.cn.entity), cnV: pv(F.cn), cnY: F.cn.obs.period,
+        yMin: String(F.years[0]), yMax: String(F.years.at(-1)),
+      };
+    },
   }[key]();
   return { data: d, x };
 }
