@@ -40,6 +40,7 @@ export const CATEGORIES = [
   { id: 'risk', title: 'Risk' },
   { id: 'climate', title: 'Climate' },
   { id: 'sanctions', title: 'Sanctions' },
+  { id: 'agriculture', title: 'Crops and food trade' },
   { id: 'travel', title: 'Travel' },
   { id: 'codes', title: 'Codes and identifiers' },
   { id: 'derived', title: 'Rankings and indicators' },
