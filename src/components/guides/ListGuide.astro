@@ -10,7 +10,7 @@ import { langPath } from '../../i18n/locales.js';
 import { num, usd, list } from '../../i18n/format.js';
 import { SITE, getField, flagEmoji, ranking } from '../../lib/data.js';
 import { GUIDE_PATHS, sourceOf } from '../../lib/guides-data.js';
-import { LIST_CARDS, listContext, rowName, continentName, fmtOffset, dayMonth, pctText } from '../../lib/list-guides.js';
+import { LIST_CARDS, listContext, rowName, continentName, fmtOffset, dayMonth, pctText, fullDate } from '../../lib/list-guides.js';
 
 const { lang = 'en', k } = Astro.props;
 const G = guideStrings(lang), K = G.lists[k], M = G.lists.common;
@@ -41,6 +41,8 @@ const fmt = (col, c) => {
     case 'coast': case 'coastMi': return { t: n0(c.n) };
     case 'poverty': return { t: pctText(lang, c.n), y: yr(c.obs) };
     case 'thu': case 'fri': case 'mon': return { t: dayMonth(lang, c.d) };
+    case 'fwd': case 'back': return { t: fullDate(lang, c.d) };
+    case 'where': return { t: c.part ? K.part : K.whole };
     // Holiday calendars are English pages.
     case 'calendar': return { t: M.calendar(c.year), href: `/holidays/${c.id}/${c.year}/` };
     default: return null;
@@ -81,7 +83,7 @@ const rankLinks = data.rankKeys.filter((key) => getField(key)?.rankable).map((ke
   <div class="prose">
     <p class="muted small">{M.sources(list(lang, sources))}</p>
     <h2 id="about">{M.aboutH}</h2>
-    {K.about.map((p) => <p>{p}</p>)}
+    {K.about.map((p) => <p>{v(p)}</p>)}
     {rankLinks.length > 0 && <>
       <h2 id="rankings">{M.fullH}</h2>
       <ul>{rankLinks.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>

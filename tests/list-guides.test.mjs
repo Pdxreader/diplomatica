@@ -118,3 +118,43 @@ test('public holidays, coastline and poverty guides: the prose still matches the
   assert.ok(P.top.every((x) => x.obs.unit === 'percent' && x.obs.source_id === 'wb-wdi'));
   assert.match(P.top[0].obs.release, /2021 PPP/, '$3.00 a day line at 2021 PPP');
 });
+
+// Daylight saving time guide (added 2026-12-17): claims the text makes in words.
+test('daylight saving time guide: the prose still matches the data', async () => {
+  const { dstOf } = await import('../src/lib/list-guides.js');
+  const D = LIST_DATA.dst().facts;
+  const st = (id) => dstOf(getEntity(id))?.status;
+  // Dates the text names: US/Canada, Europe (EU, UK, Ukraine ... same day), southern hemisphere.
+  for (const k of ['eu', 'us', 'au', 'nz', 'cl', 'eg', 'lb']) assert.ok(D[k].fwd && D[k].back, k);
+  assert.ok(D.us.fwd < D.eu.fwd, 'US goes forward before Europe');
+  for (const id of ['united-kingdom', 'germany', 'spain', 'portugal']) assert.equal(dstOf(getEntity(id)).fwd, D.eu.fwd, id);
+  assert.equal(dstOf(getEntity('canada')).fwd, D.us.fwd);
+  for (const k of ['au', 'nz', 'cl']) assert.ok(D[k].back < D[k].fwd, `${k} southern hemisphere`);
+  assert.ok(D.south.every((r) => /^(09|10)$/.test(r.d.fwd.slice(5, 7))), 'south moves forward in September or October');
+  // "Most are in Europe and North America"; big countries with no DST.
+  const by = Object.fromEntries(D.counts.map((c) => [c.id, c.rows.length]));
+  assert.ok(by.europe + by['north-america'] > (D.yes.length + D.part.length) / 2);
+  assert.deepEqual(D.bigNone.slice(0, 2).map((r) => r.e.id).sort(), ['china', 'india']);
+  assert.ok(D.noShare > 0.5, 'most people live without clock changes');
+  // en: Hawaii and most of Arizona, US territories; EU question: Turkey, Russia, Belarus, Iceland.
+  const us = currentValue('united-states', 'travel.time_zones').value.list;
+  for (const z of ['America/Phoenix', 'Pacific/Honolulu']) assert.ok(us.some((s) => s.startsWith(z) && !/summer/.test(s)), z);
+  for (const id of ['puerto-rico', 'guam', 'virgin-islands', 'american-samoa', 'northern-mariana-islands', 'turkey', 'russia', 'belarus', 'iceland']) assert.equal(st(id), 'no', id);
+  // Recent changes named in the about text; es: Mexico only on the northern border.
+  for (const id of ['brazil', 'iran', 'jordan', 'syria']) assert.equal(st(id), 'no', id);
+  assert.equal(st('egypt'), 'yes');
+  assert.equal(st('mexico'), 'part');
+  assert.ok(currentValue('mexico', 'travel.time_zones').value.list.find((s) => s.startsWith('America/Mexico City')).match(/:\s*UTC[^,]*$/), 'Mexico City has no summer time');
+  // fr: Saskatchewan and Yukon; zh: China, Hong Kong, Macau, Taiwan; ja/ko: Japan, both Koreas.
+  const ca = currentValue('canada', 'travel.time_zones').value.list;
+  for (const z of ['America/Regina', 'America/Whitehorse']) assert.ok(ca.some((s) => s.startsWith(z) && !/summer/.test(s)), z);
+  for (const id of ['china', 'hong-kong', 'macau', 'taiwan', 'japan', 'south-korea', 'north-korea']) assert.equal(st(id), 'no', id);
+  // pt: Brazil UTC−3 at Brasília (America/Sao_Paulo zone); de: all of Germany's neighbours on the EU dates.
+  assert.match(currentValue('brazil', 'travel.time_zones').value.list[0], /UTC−03:00$/);
+  for (const id of ['denmark', 'poland', 'czechia', 'austria', 'switzerland', 'france', 'luxembourg', 'belgium', 'netherlands']) assert.equal(dstOf(getEntity(id)).fwd, D.eu.fwd, id);
+  // ar: Egypt, Lebanon and the Palestinian territories change; the Gulf, Iraq, Jordan, Syria do not.
+  for (const id of ['lebanon', 'west-bank', 'gaza-strip']) assert.equal(st(id), 'yes', id);
+  for (const id of ['saudi-arabia', 'united-arab-emirates', 'iraq']) assert.equal(st(id), 'no', id);
+  // About text: the dash rows are only places with one change in the window.
+  assert.ok(D.oneWay.every((r) => Boolean(r.d.fwd) !== Boolean(r.d.back)));
+});
