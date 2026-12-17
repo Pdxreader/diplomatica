@@ -18,13 +18,13 @@
       "id": "whitebit",
       "symbol": "WBT",
       "name": "WhiteBIT Coin",
-      "market_cap_rank": 16
+      "market_cap_rank": 17
     },
     {
       "id": "canton-network",
       "symbol": "CC",
       "name": "Canton",
-      "market_cap_rank": 26
+      "market_cap_rank": 25
     },
     {
       "id": "ripple-usd",
@@ -36,7 +36,7 @@
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 28
+      "market_cap_rank": 29
     },
     {
       "id": "global-dollar",
@@ -54,7 +54,7 @@
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 33
+      "market_cap_rank": 34
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
@@ -72,7 +72,7 @@
       "id": "usd1-wlfi",
       "symbol": "USD1",
       "name": "USD1",
-      "market_cap_rank": 39
+      "market_cap_rank": 40
     },
     {
       "id": "united-stables",
@@ -96,7 +96,7 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 51
+      "market_cap_rank": 52
     },
     {
       "id": "bfusd",
@@ -105,9 +105,9 @@
       "market_cap_rank": 54
     },
     {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
       "market_cap_rank": 55
     },
     {
@@ -117,27 +117,27 @@
       "market_cap_rank": 56
     },
     {
-      "id": "venice-token",
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "market_cap_rank": 57
-    },
-    {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
-      "market_cap_rank": 58
-    },
-    {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 59
+      "market_cap_rank": 57
     },
     {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
+      "market_cap_rank": 58
+    },
+    {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
       "market_cap_rank": 60
     },
     {
@@ -147,16 +147,16 @@
       "market_cap_rank": 61
     },
     {
-      "id": "aster-2",
-      "symbol": "ASTER",
-      "name": "Aster",
-      "market_cap_rank": 62
-    },
-    {
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
       "market_cap_rank": 63
+    },
+    {
+      "id": "aster-2",
+      "symbol": "ASTER",
+      "name": "Aster",
+      "market_cap_rank": 64
     },
     {
       "id": "morpho",
@@ -168,37 +168,43 @@
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 68
+      "market_cap_rank": 67
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 71
+      "market_cap_rank": 72
     },
     {
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 74
+      "market_cap_rank": 75
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 75
+      "market_cap_rank": 76
     },
     {
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 76
+      "market_cap_rank": 77
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 78
+      "market_cap_rank": 79
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "market_cap_rank": 82
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
@@ -210,19 +216,13 @@
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 84
-    },
-    {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
       "market_cap_rank": 85
     },
     {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
-      "market_cap_rank": 86
+      "market_cap_rank": 87
     },
     {
       "id": "beldex",
@@ -249,33 +249,33 @@
       "market_cap_rank": 91
     },
     {
+      "id": "xdce-crowd-sale",
+      "symbol": "XDC",
+      "name": "XDC Network",
+      "market_cap_rank": 93
+    },
+    {
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 93
+      "market_cap_rank": 95
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 94
-    },
-    {
-      "id": "xdce-crowd-sale",
-      "symbol": "XDC",
-      "name": "XDC Network",
       "market_cap_rank": 96
-    },
-    {
-      "id": "eutbl",
-      "symbol": "EUTBL",
-      "name": "Spiko EU T-Bills Money Market Fund",
-      "market_cap_rank": 97
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
+      "market_cap_rank": 97
+    },
+    {
+      "id": "eutbl",
+      "symbol": "EUTBL",
+      "name": "Spiko EU T-Bills Money Market Fund",
       "market_cap_rank": 98
     },
     {
