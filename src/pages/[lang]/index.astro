@@ -1,5 +1,6 @@
 ---
 import { airportStrings } from '../../i18n/airports.js';
+import { timeStrings } from '../../i18n/time.js';
 import { foodStrings } from '../../i18n/food.js';
 // Translated home page (/es/, /ja/ ...). Mirrors src/pages/index.astro.
 import Base from '../../layouts/Base.astro';
@@ -70,6 +71,8 @@ const jsonld = [{
     {ranks.map((f) => <a class="chip" href={`/${lang}/rank/${f.key}/`}>{S.fields[f.key]}</a>)}
     <a class="chip" href={`/${lang}/rank/`}>{T.allRankings}</a>
     <a class="chip" href={`/${lang}/airports/`}>{airportStrings(lang).hubH1}</a>
+    <a class="chip" href={`/${lang}/time/`}>{timeStrings(lang).hubLink}</a>
+    <a class="chip" href={`/${lang}/time/meeting-planner/`}>{timeStrings(lang).plannerLink}</a>
     <a class="chip" href={`/${lang}/food/`}>{foodStrings(lang).hubH1}</a>
   </div>
 </Base>

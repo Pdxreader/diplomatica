@@ -6,7 +6,9 @@
 // Translated pages: home, countries list, every country page, the rankings index,
 // each public (non-security) ranking, the World Finance section, Airports and the two guides
 // (how to cite country data, country facts API for AI assistants) and the curated
-// country vs country pages. Everything else links to the English page.
+// country vs country pages, and the world clock (most of it). Everything else links to the English page.
+
+import { TIME_TRANSLATED_RE } from '../lib/time-paths.js';
 
 export const DEFAULT_LANG = 'en';
 
@@ -55,7 +57,9 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Embeddable widgets (country card, ranking chart).
   /^\/widgets\/$/,
   // Brand guide and press kit.
-  /^\/brand\/$/];
+  /^\/brand\/$/,
+  // World clock: hub, UTC, meeting planner, and the time pages in src/lib/time-paths.js.
+  TIME_TRANSLATED_RE];
 export const isTranslatable = (path, rankKeys) => {
   if (!TRANSLATED.some((r) => r.test(path))) return false;
   const k = path.match(/^\/rank\/([^/]+)\/$/)?.[1];

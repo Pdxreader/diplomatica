@@ -283,6 +283,7 @@ const PB = searchStrings('en').page;
         <a class="btn btn-sm" href="#cite">Cite</a>
         {holidayYear && <a class="btn btn-sm" href={`/holidays/${e.id}/${holidayYear}/`}>Holidays {holidayYear}</a>}
         {hasAirports && <a class="btn btn-sm" href={`/airports/${e.id}/`}>Airports</a>}
+        {capZone && <a class="btn btn-sm" href={`/time/${e.id}/`}>Local time</a>}
       </div>
     </div>
   </div>

@@ -26,6 +26,7 @@ export function GET() {
       currency: `${SITE}/v1/currencies/{code}.json`,
       currency_history: `${SITE}/v1/currencies/history.json`,
       crypto_guides: `${SITE}/v1/crypto.json`,
+      time_zones: `${SITE}/v1/time.json`,
       airports: `${SITE}/v1/airports.json`,
       airports_in_place: `${SITE}/v1/airports/{id}.json`,
       food: `${SITE}/v1/food.json`,

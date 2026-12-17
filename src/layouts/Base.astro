@@ -12,6 +12,7 @@ import { widgetStrings } from '../i18n/widgets.js';
 import { brandStrings } from '../i18n/brand.js';
 import SocialLinks from '../components/SocialLinks.astro';
 import { searchStrings } from '../i18n/search.js';
+import { timeStrings } from '../i18n/time.js';
 import Search from '../components/Search.astro';
 
 const {
@@ -228,6 +229,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href={L('/country-facts-api-for-ai/')}>{GS.linkAi}</a></li>
                 <li><a href={L('/guides/')}>{guideStrings(lang).links.hub}</a></li>
                 <li><a href={L('/widgets/')}>{widgetStrings(lang).link}</a></li>
+                <li><a href={L('/time/')}>{timeStrings(lang).hubLink}</a></li>
                 <li><a href={`/${lang}/llms.txt`}>llms.txt</a></li>
               </ul>
             </nav>
@@ -276,6 +278,8 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/compare/">Compare</a></li>
               <li><a href="/groups/">Alliances and groups</a></li>
               <li><a href="/finance/">Currencies and crypto</a></li>
+              <li><a href="/time/">World clock</a></li>
+              <li><a href="/time/meeting-planner/">Meeting planner</a></li>
               <li><a href="/fields/">All fields</a></li>
               <li><a href="/teach/">Free lessons for teachers</a></li>
               <li><a href="/teach/quiz/">Geography quiz prep</a></li>

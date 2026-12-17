@@ -1,0 +1,157 @@
+---
+// World clock hub, in any language: UTC and the visitor's own time, live clocks for major
+// cities, quick answers, the world time zone map and every country's current time.
+// Rendered by /time/ and /{lang}/time/.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { timePlaces, worldFacts, zoneName, timeHref, MAJOR_CLOCKS, fmtOffset, timeMapImage, timeSources } from '../../lib/world-time.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { TIME_HUB, UTC_PATH, PLANNER_PATH, TIME_CITIES } from '../../lib/time-paths.js';
+import { timeStrings } from '../../i18n/time.js';
+import { placeName, capitalName } from '../../i18n/names.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { list, num, period } from '../../i18n/format.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, nameIn, flagEmoji, getEntity } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription, BUILD_DATE } from '../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const S = timeStrings(lang);
+const intl = localeOf(lang).intl;
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const nm = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+const F = worldFacts();
+const places = [...F.places].sort((a, b) => (lang === 'en' ? a.e.name.localeCompare(b.e.name) : placeName(a.e, lang).localeCompare(placeName(b.e, lang), lang)));
+const asOf = F.places[0].capObs.retrieved_at;
+const cityName = (s) => TIME_CITIES.find((x) => x.slug === s).names[lang];
+const clockName = (m) => (m[0] === 'utc' ? 'UTC' : m[3] ? cityName(m[3]) : capitalName(getEntity(m[2]), lang) ?? placeName(getEntity(m[2]), lang));
+const clockHref = (m) => (m[0] === 'utc' ? L(UTC_PATH) : timeHref(lang, m[3] ?? m[2]));
+const clockPlace = (m) => (m[2] ? placeName(getEntity(m[2]), lang) : S.utcFull);
+const most = F.most.slice(0, 3);
+const qa = [
+  { id: 'how-many', q: S.qaZonesH, a: S.qaZonesA(n(F.zones), n(F.places.length), n(F.stds.length), fmtOffset(F.stds[0]), fmtOffset(F.stds.at(-1))) },
+  { id: 'most', q: S.qaMostH, a: S.qaMostA(most.map((p) => [nm(p.e), n(p.stds.length)])) },
+  { id: 'half-hour', q: S.qaOddH, a: S.qaOddA(list(lang, F.odd.map((p) => nm(p.e)))) },
+];
+const title = S.hubTitle;
+const description = fitDescription([S.hubDesc(n(F.places.length))]);
+const url = `${SITE}${L(TIME_HUB)}`;
+const img = timeMapImage();
+const imgLd = drawnImageObject({ ...img, alt: S.mapAltWorld, name: S.mapCaptionWorld, caption: S.mapCaptionWorld }, { lang });
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: BUILD_DATE,
+    primaryImageOfPage: { '@id': imgLd['@id'] }, image: imgLd },
+  dataset({
+    path: L(TIME_HUB), name: S.hubDatasetName, description: S.hubDatasetDesc(F.places.length),
+    keywords: ['world clock', 'time zones', 'UTC offset', 'daylight saving time', 'IANA time zone database'], sourceIds: ['iana-tz', 'public-holidays'],
+    distribution: [['application/json', '/v1/time.json']], spatial: { '@type': 'Place', name: 'World' }, modified: asOf,
+  }),
+  breadcrumbs([[S.section, L(TIME_HUB)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const { tz } = timeSources();
+const dstWord = (p) => (!p.dst || p.dst.status === 'no' ? S.no : p.dst.status === 'part' ? S.partly : S.yes);
+---
+<Base title={title} description={description} jsonld={jsonld} image={{ path: '/media/cards/world-clock.jpg', width: 1200, height: 630, alt: S.hubImageAlt }}>
+  <nav class="breadcrumb">{S.section}</nav>
+  <h1>{lang === 'en' ? titleCase(S.hubH1) : S.hubH1}</h1>
+  <p class="lede">{S.hubLede(n(F.places.length))}</p>
+
+  <div class="clock-pair">
+    <a class="clock-card main" href={L(UTC_PATH)}>
+      <span class="cc-label">{S.utcNow}</span>
+      <time class="cc-big" data-clock data-zone="UTC" data-show="hms"></time>
+      <span class="cc-sub" data-clock data-zone="UTC" data-show="date"></span>
+    </a>
+    <div class="clock-card">
+      <span class="cc-label">{S.yourTime} (<span data-clock data-show="local"></span>)</span>
+      <time class="cc-big" data-clock data-show="hms"></time>
+      <span class="cc-sub"><span data-clock data-show="date"></span> · <span data-clock data-show="offset" data-zone=""></span></span>
+    </div>
+  </div>
+  <noscript><p class="small muted">{S.noJsHub}</p></noscript>
+
+  <section class="section" aria-labelledby="h-major">
+    <h2 id="h-major">{S.majorH}</h2>
+    <ul class="clock-grid">
+      {MAJOR_CLOCKS.filter((m) => m[0] !== 'utc').map((m) => (
+        <li data-clock-card>
+          <a href={clockHref(m)}>
+            <span class="cg-name">{clockName(m)}</span>
+            <span class="cg-place">{clockPlace(m)}</span>
+            <span class="cg-time" data-clock data-zone={m[1]} data-show="hm" data-daynight></span>
+            <span class="cg-off"><span data-clock data-zone={m[1]} data-show="wd" class="cg-day"></span> · <span data-clock data-zone={m[1]} data-show="offset"></span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="row"><a class="btn btn-sm" href={L(PLANNER_PATH)}>{S.plannerLink}</a> <a class="btn btn-sm" href={L(UTC_PATH)}>{S.utcLink}</a></p>
+  </section>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-map">
+    <h2 id="h-map">{S.mapHWorld}</h2>
+    <PageFigure img={img} alt={S.mapAltWorld} caption={S.mapCaptionWorld}>{S.mapCreditWorld} <a href={img.path}>{S.mapOpen}</a>.</PageFigure>
+  </section>
+
+  <section class="section" aria-labelledby="h-all">
+    <h2 id="h-all">{S.allH}</h2>
+    <p class="muted small">{S.allNote}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{S.thPlace}</th><th>{S.thCapZone}</th><th class="num">{S.thLocal}</th><th class="num">{S.thStd}</th><th>{S.thDst}</th></tr></thead>
+        <tbody>
+          {places.map((p) => (
+            <tr>
+              <td>{p.e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(p.e.iso2)}</span>} <a href={timeHref(lang, p.id)}>{placeName(p.e, lang)}</a></td>
+              <td><span title={p.capZone}>{zoneName(p.capZone, lang, intl) ?? p.capZone.replace(/_/g, ' ')}</span>{p.stds.length > 1 && <span class="muted small"> {S.plusZones(n(p.stds.length - 1))}</span>}</td>
+              <td class="num"><span data-clock data-zone={p.capZone} data-show="wdhm"></span></td>
+              <td class="num">{fmtOffset(p.cap.std)}</td>
+              <td>{dstWord(p)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-more">
+    <h2 id="h-more">{S.moreH}</h2>
+    <p class="row">
+      <a class="btn btn-sm" href={L('/daylight-saving-time-by-country/')}>{S.dstGuide}</a>
+      <a class="btn btn-sm" href={L('/countries-with-the-most-time-zones/')}>{S.mostGuide}</a>
+      <a class="btn btn-sm" href="/holidays/">{S.holidaysHub}</a>
+      <a class="btn btn-sm" href={L('/business-day-api/')}>{S.bizApi}</a>
+      <a class="btn btn-sm" href="/v1/time.json">JSON</a>
+    </p>
+  </section>
+  <p class="muted small">{S.source(F.places[0].zonesObs?.release ?? tz?.short_name, period(lang, asOf), 'MIT')}</p>
+</Base>
+
+<script>
+  import { startClocks } from './clock.js';
+  startClocks();
+</script>
+
+<style>
+  .clock-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+  .clock-card { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: inherit; text-decoration: none; }
+  .clock-card.main { border-color: var(--accent, #0e5a63); }
+  .cc-label { font-weight: 600; color: var(--ink-2); }
+  .cc-big { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+  .cc-sub { color: var(--ink-2); font-size: .92rem; min-height: 1.2em; }
+  .clock-grid { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+  .clock-grid li a { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; text-decoration: none; height: 100%; }
+  .clock-grid li a:hover { border-color: var(--ink-2); }
+  .clock-grid li[data-night='true'] a { background: color-mix(in srgb, var(--surface) 80%, #0b2a40); }
+  .cg-name { font-weight: 700; }
+  .cg-place { font-size: .82rem; color: var(--ink-2); }
+  .cg-time { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; min-height: 1.2em; }
+  .cg-off { font-size: .8rem; color: var(--ink-2); min-height: 1.1em; }
+</style>

@@ -1,0 +1,8 @@
+---
+import Utc from '../../../components/time/Utc.astro';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<Utc lang={Astro.params.lang} />

@@ -14,6 +14,8 @@ import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
 import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
+import { timePlaces, TIME_MAP_PATH, PLANNER_IMAGE_PATH } from './world-time.js';
+import { TIME_CITIES, TIME_TRANSLATED_RE } from './time-paths.js';
 // Brand guide images for the image sitemap (share card, X header, horizontal logo).
 const BRAND_IMAGES = [BRAND_CARD.path, X_HEADER.path, '/brand/diplomatica-logo-horizontal-on-light.png'];
 // Guides beyond the first two (how to cite, API for AI), and the guides hub.
@@ -46,6 +48,8 @@ const translated = (lang) => () => [
   ...SITEMAPS.airports().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
   // Crops and food trade in the language (same drawn maps as English).
   ...SITEMAPS.food().map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
+  // World clock in the language: hub, UTC, planner and the translated time pages.
+  ...SITEMAPS.time().filter(([p]) => TIME_TRANSLATED_RE.test(p)).map(([p, pr, img]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1), img]),
 ];
 
 // Images listed for each country page in the image sitemap: photo, map, flag.
@@ -92,6 +96,12 @@ export const SITEMAPS = {
   airports: () => [['/airports/', 0.8], ...airportPlaces().filter((p) => airportsIndexable(p.entity.id)).map((p) => [`/airports/${p.entity.id}/`, p.entity.kind === 'sovereign' ? 0.7 : 0.5, airportImage(p.entity.id) ? [airportImage(p.entity.id).path] : []])],
   // Crops and food trade (USDA PSD): the hub and one page per crop or meat.
   food: () => [['/food/', 0.8, [FOOD_HUB_IMAGE, '/media/cards/food.jpg']], ...COMMODITIES.map((c) => [`/food/${cropSlug(c.id)}/`, 0.7, [cropImagePath(c.id)]])],
+  // World clock: hub, UTC, meeting planner, one page per country or territory and per city.
+  time: () => [
+    ['/time/', 0.8, [TIME_MAP_PATH, '/media/cards/world-clock.jpg']], ['/time/utc/', 0.8, [TIME_MAP_PATH, '/media/cards/utc-time.jpg']], ['/time/meeting-planner/', 0.8, [PLANNER_IMAGE_PATH, '/media/cards/meeting-planner.jpg']],
+    ...timePlaces().map((p) => [`/time/${p.id}/`, p.e.kind === 'sovereign' ? 0.7 : 0.5, mapOf(p.id)]),
+    ...TIME_CITIES.map((c) => [`/time/${c.slug}/`, 0.7, mapOf(c.country)]),
+  ],
   // Country vs country: the hub and each curated pair.
   compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
