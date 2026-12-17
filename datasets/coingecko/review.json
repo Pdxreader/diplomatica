@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -33,40 +33,40 @@
       "market_cap_rank": 27
     },
     {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
+      "market_cap_rank": 28
+    },
+    {
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
-      "market_cap_rank": 28
+      "market_cap_rank": 30
     },
     {
       "id": "hashnote-usyc",
       "symbol": "USYC",
       "name": "Circle USYC",
-      "market_cap_rank": 31
+      "market_cap_rank": 32
     },
     {
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 32
-    },
-    {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
       "market_cap_rank": 33
-    },
-    {
-      "id": "blackrock-usd-institutional-digital-liquidity-fund",
-      "symbol": "BUIDL",
-      "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 34
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
       "symbol": "EURSAFO",
       "name": "Spiko Amundi Overnight Swap Fund (EUR)",
       "market_cap_rank": 35
+    },
+    {
+      "id": "blackrock-usd-institutional-digital-liquidity-fund",
+      "symbol": "BUIDL",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "market_cap_rank": 36
     },
     {
       "id": "usd1-wlfi",
@@ -102,7 +102,7 @@
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
-      "market_cap_rank": 53
+      "market_cap_rank": 54
     },
     {
       "id": "pieverse",
@@ -129,15 +129,15 @@
       "market_cap_rank": 58
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 59
-    },
-    {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 60
     },
     {
@@ -156,7 +156,7 @@
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
-      "market_cap_rank": 64
+      "market_cap_rank": 63
     },
     {
       "id": "morpho",
@@ -168,25 +168,25 @@
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 69
+      "market_cap_rank": 68
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 70
+      "market_cap_rank": 71
     },
     {
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 73
+      "market_cap_rank": 74
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 74
+      "market_cap_rank": 75
     },
     {
       "id": "sofiusd",
@@ -198,13 +198,13 @@
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 79
+      "market_cap_rank": 78
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 80
+      "market_cap_rank": 83
     },
     {
       "id": "pi-network",
@@ -219,15 +219,15 @@
       "market_cap_rank": 85
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 86
-    },
-    {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
+      "market_cap_rank": 86
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
       "market_cap_rank": 88
     },
     {
@@ -237,15 +237,15 @@
       "market_cap_rank": 89
     },
     {
-      "id": "euro-coin",
-      "symbol": "EURC",
-      "name": "EURC",
-      "market_cap_rank": 90
-    },
-    {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
+      "market_cap_rank": 90
+    },
+    {
+      "id": "euro-coin",
+      "symbol": "EURC",
+      "name": "EURC",
       "market_cap_rank": 91
     },
     {
@@ -285,10 +285,10 @@
       "market_cap_rank": 99
     },
     {
-      "id": "hash-2",
-      "symbol": "HASH",
-      "name": "Provenance Blockchain",
-      "market_cap_rank": 101
+      "id": "kucoin-shares",
+      "symbol": "KCS",
+      "name": "KuCoin",
+      "market_cap_rank": 100
     }
   ]
 }

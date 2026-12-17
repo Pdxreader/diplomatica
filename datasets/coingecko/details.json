@@ -101,6 +101,26 @@
     ],
     "retrieved_at": "2026-12-14"
   },
+  "arweave": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://arweave.org/",
+    "whitepaper": null,
+    "github": "https://github.com/ArweaveTeam/arweave",
+    "explorer": "https://viewblock.io/arweave",
+    "categories": [
+      "Artificial Intelligence (AI)",
+      "Smart Contract Platform",
+      "Storage",
+      "Layer 1 (L1)",
+      "DePIN",
+      "Coinbase Ventures Portfolio",
+      "Multicoin Capital Portfolio",
+      "Andreessen Horowitz (a16z) Portfolio"
+    ],
+    "platforms": [],
+    "retrieved_at": "2026-12-17"
+  },
   "avalanche-2": {
     "genesis_date": null,
     "hashing_algorithm": null,
@@ -654,6 +674,28 @@
       "hyperliquid"
     ],
     "retrieved_at": "2026-12-11"
+  },
+  "immutable-x": {
+    "genesis_date": null,
+    "hashing_algorithm": null,
+    "homepage": "https://imx.community/",
+    "whitepaper": null,
+    "github": "https://github.com/immutable",
+    "explorer": "https://etherscan.io/token/0xf57e7e7c23978c3caec3c3548e3d615c346e79ff",
+    "categories": [
+      "Smart Contract Platform",
+      "Gaming (GameFi)",
+      "NFT",
+      "Play To Earn",
+      "Ethereum Ecosystem",
+      "Layer 2 (L2)",
+      "Zero Knowledge (ZK)",
+      "Animoca Brands Portfolio"
+    ],
+    "platforms": [
+      "ethereum"
+    ],
+    "retrieved_at": "2026-12-17"
   },
   "injective-protocol": {
     "genesis_date": null,
