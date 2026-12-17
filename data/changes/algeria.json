@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-17",
+  "entity_id": "algeria",
+  "field_key": "travel.jp_danger_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025-03-28",
+   "as_of": "2025-03-28",
+   "retrieved_at": "2026-12-15",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 4: evacuate and do not travel (highest level; other areas lower)"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (アルジェリア): アルジェリアの危険情報【一部地域の危険レベル引き下げ】, 28 March 2025",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2025T032.html"
+  },
+  "next": {
+   "period": "2026-12-17",
+   "as_of": "2026-12-17",
+   "retrieved_at": "2026-12-17",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: do not travel (highest level; other areas lower)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (アルジェリア): アルジェリアの危険情報【一部地域の危険レベル引き下げ】, 17 December 2026",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T102.html"
+  }
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "algeria",
   "field_key": "communications.mobile_phones",
