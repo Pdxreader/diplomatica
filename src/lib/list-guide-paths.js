@@ -15,6 +15,8 @@ export const LIST_PATHS = {
   mostholidays: '/countries-with-the-most-public-holidays/',
   coastline: '/countries-with-the-longest-coastline/',
   poverty: '/extreme-poverty-by-country/',
+  // Added 2026-12-17: next idea in the guides list (IANA tz data, all 9 languages).
+  dst: '/daylight-saving-time-by-country/',
 };
 export const LIST_ORDER = Object.keys(LIST_PATHS);
 // Share card file name (public/media/cards/<card>.jpg) for each list guide.

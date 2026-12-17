@@ -136,7 +136,7 @@ export const LIST_DATA = {
       tables: [{ id: 'top', cols: ['rank', 'country', 'zones', 'offsets'], rows: multi.map((x) => ({ e: x.entity, rank: x.rank, cells: { zones: { n: x.obs.value_num, obs: x.obs }, offsets: { mins: offsetsOf(x.entity).mins, obs: offsetsOf(x.entity).obs } } })) }],
       facts: { top: r[0], multi, one: r.filter((x) => x.obs.value_num === 1), us: r.find((x) => x.entity.id === 'united-states'), cn: r.find((x) => x.entity.id === 'china'), in: getEntity('india') },
       rankKeys: ['travel.time_zone_count'],
-      related: ['capitals', 'largest', 'continents'],
+      related: ['dst', 'capitals', 'largest', 'continents'],
     };
   },
   lifeexp: () => {
@@ -248,6 +248,34 @@ export const LIST_DATA = {
       related: ['richest', 'lifeexp', 'economies'],
     };
   },
+  dst: () => {
+    const all = getEntities().map((e) => ({ e, d: dstOf(e) })).filter((x) => x.d);
+    const byPop = (a, b) => (pop(b.e)?.value_num ?? 0) - (pop(a.e)?.value_num ?? 0);
+    const change = all.filter((x) => x.d.status !== 'no').sort(byPop);
+    const none = all.filter((x) => x.d.status === 'no' && x.e.kind === 'sovereign').sort(byPop);
+    const sov = (rs) => rs.filter((x) => x.e.kind === 'sovereign');
+    const find = (id) => all.find((x) => x.e.id === id);
+    const worldPop = currentValue(world().id, 'people.population');
+    const changePop = change.reduce((s, x) => s + (pop(x.e)?.value_num ?? 0), 0);
+    const counts = CONTINENTS.map((c) => ({ id: c.id, rows: sov(change).filter((x) => continentOf(x.e) === c.id) })).filter((c) => c.rows.length);
+    const eu = find('france').d, us = find('united-states').d;
+    return {
+      tables: [
+        { id: 'change', cols: ['rank', 'country', 'fwd', 'back', 'where'], rows: change.map((x, i) => ({ e: x.e, rank: i + 1, cells: { fwd: x.d.fwd && { d: x.d.fwd, obs: x.d.obs }, back: x.d.back && { d: x.d.back, obs: x.d.obs }, where: { part: x.d.status === 'part', obs: x.d.obs } } })) },
+        { id: 'none', cols: ['rank', 'country', 'offsets', 'population'], rows: none.slice(0, TOP).map((x, i) => ({ e: x.e, rank: i + 1, cells: { offsets: { mins: offsetsOf(x.e).mins, obs: offsetsOf(x.e).obs }, population: cell(x.e, 'people.population') } })) },
+      ],
+      facts: {
+        year: Number(eu.fwd.slice(0, 4)), asOf: eu.obs.as_of, release: eu.obs.release, eu, us,
+        au: find('australia').d, nz: find('new-zealand').d, cl: find('chile').d, eg: find('egypt').d, il: find('israel').d, lb: find('lebanon').d, mx: find('mexico').d,
+        yes: sov(change).filter((x) => x.d.status === 'yes'), part: sov(change).filter((x) => x.d.status === 'part'), sovNo: none, sovCount: sov(all).length,
+        south: sov(change).filter((x) => x.d.back && x.d.fwd && x.d.back < x.d.fwd), oneWay: change.filter((x) => !x.d.fwd || !x.d.back),
+        counts, noShare: 1 - changePop / worldPop.value_num, worldPop,
+        bigNone: none.slice(0, 6), status: (id) => find(id)?.d.status,
+      },
+      rankKeys: ['travel.time_zone_count'],
+      related: ['timezones', 'mostholidays', 'continents'],
+    };
+  },
 };
 
 // Members of the Arab League, for the Arabic page's Easter question.
@@ -282,6 +310,27 @@ export function easterYear(today = new Date()) {
 // "26 March" in the page's language.
 export const dayMonth = (lang, isoDate) => new Intl.DateTimeFormat(localeOf(lang).intl, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
 export const weekdayDate = (lang, isoDate) => new Intl.DateTimeFormat(localeOf(lang).intl, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
+
+// ---- Daylight saving time: read from the IANA tz rows (travel.daylight_saving) ----
+// The text is written by scripts/refresh/time_holidays.py in a fixed form: "No. ...", or
+// "Yes[ in parts of the country (...)]. Clocks next go forward 1 hour on 28 March 2027
+// and go back 1 hour on 31 October 2027." Dates are local, for the 12 months after as_of.
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export function dstOf(e) {
+  const obs = currentValue(e.id, 'travel.daylight_saving');
+  const t = obs?.value?.text;
+  if (!t) return null;
+  if (/^No\b/.test(t)) return { status: 'no', obs };
+  const at = (dir) => {
+    const m = t.match(new RegExp(`go ${dir} (\\d+ hours?|30 minutes) on (\\d{1,2}) ([A-Z][a-z]+) (\\d{4})`));
+    if (!m) return null;
+    const mo = EN_MONTHS.indexOf(m[3]) + 1;
+    return mo ? `${m[4]}-${String(mo).padStart(2, '0')}-${m[2].padStart(2, '0')}` : null;
+  };
+  return { status: /^Yes in parts/.test(t) ? 'part' : 'yes', fwd: at('forward'), back: at('back'), obs };
+}
+// "28 March 2027" in the page's language.
+export const fullDate = (lang, isoDate) => new Intl.DateTimeFormat(localeOf(lang).intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
 
 // ---- The context object for a guide's prose (x), in a language ----
 // Names are already in the language, numbers already formatted.
@@ -403,6 +452,20 @@ export function listContext(key, lang) {
         in: nm(F.in.entity), inV: pv(F.in), inY: F.in.obs.period, ng: nm(F.ng.entity), ngV: pv(F.ng), ngY: F.ng.obs.period,
         us: nm(F.us.entity), usV: pv(F.us), usY: F.us.obs.period, cn: nm(F.cn.entity), cnV: pv(F.cn), cnY: F.cn.obs.period,
         yMin: String(F.years[0]), yMax: String(F.years.at(-1)),
+      };
+    },
+    dst: () => {
+      const fd = (d) => fullDate(lang, d), dm = (d) => dayMonth(lang, d);
+      return {
+        year: String(F.year), asOf: fd(F.asOf), release: F.release ?? 'IANA tz database',
+        euFwd: dm(F.eu.fwd), euBack: dm(F.eu.back), usFwd: dm(F.us.fwd), usBack: dm(F.us.back),
+        auBack: dm(F.au.back), auFwd: dm(F.au.fwd), nzBack: dm(F.nz.back), nzFwd: dm(F.nz.fwd), clBack: dm(F.cl.back), clFwd: dm(F.cl.fwd),
+        eg: nm(getEntity('egypt')), lb: nm(getEntity('lebanon')), egFwd: dm(F.eg.fwd), egBack: dm(F.eg.back), ilFwd: dm(F.il.fwd), lbFwd: dm(F.lb.fwd), lbBack: dm(F.lb.back),
+        yesN: n0(F.yes.length), partN: n0(F.part.length), changeN: n0(F.yes.length + F.part.length), noN: n0(F.sovNo.length), sovCount: n0(F.sovCount),
+        part: names(F.part, (r) => r.e), south: names(F.south, (r) => r.e), bigNone: names(F.bigNone, (r) => r.e),
+        counts: list(lang, F.counts.map((c) => `${C(c.id)} ${n0(c.rows.length)}`)),
+        noShare: pctText(lang, F.noShare * 100, 0), worldY: F.worldPop.period,
+        oneWay: list(lang, F.oneWay.map((r) => `${nm(r.e)} (${fd(r.d.back ?? r.d.fwd)})`)),
       };
     },
   }[key]();

@@ -70,4 +70,5 @@ export const FIELD_GUIDES = {
   'people.life_expectancy': ['/life-expectancy-by-country/', 'Life expectancy by country'],
   'economy.extreme_poverty': ['/extreme-poverty-by-country/', 'Extreme poverty by country: what it means and where it is highest'],
   'travel.time_zone_count': ['/countries-with-the-most-time-zones/', 'Countries with the most time zones'],
+  'travel.daylight_saving': ['/daylight-saving-time-by-country/', 'Daylight saving time by country: which countries change their clocks, and when'],
 };
