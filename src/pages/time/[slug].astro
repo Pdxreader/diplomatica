@@ -1,0 +1,14 @@
+---
+// Current time in every country and territory (/time/{id}/) and in the city pages (/time/{city}/).
+import Place from '../../components/time/Place.astro';
+import { timePlaces } from '../../lib/world-time.js';
+import { TIME_CITIES } from '../../lib/time-paths.js';
+export function getStaticPaths() {
+  return [
+    ...timePlaces().map((p) => ({ params: { slug: p.id }, props: { id: p.id } })),
+    ...TIME_CITIES.map((c) => ({ params: { slug: c.slug }, props: { city: c.slug } })),
+  ];
+}
+const { id, city } = Astro.props;
+---
+<Place lang="en" id={id} city={city} />

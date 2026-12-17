@@ -1,0 +1,14 @@
+---
+// Translated time pages: the places in TIME_TRANSLATED and every city page (src/lib/time-paths.js).
+import Place from '../../../components/time/Place.astro';
+import { TIME_TRANSLATED, TIME_CITIES } from '../../../lib/time-paths.js';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().flatMap((lang) => [
+    ...TIME_TRANSLATED.map((id) => ({ params: { lang, slug: id }, props: { id } })),
+    ...TIME_CITIES.map((c) => ({ params: { lang, slug: c.slug }, props: { city: c.slug } })),
+  ]);
+}
+const { id, city } = Astro.props;
+---
+<Place lang={Astro.params.lang} id={id} city={city} />

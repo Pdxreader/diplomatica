@@ -66,6 +66,14 @@ Eight list guides answer common searches the same way: `/largest-economies-in-th
 numbers from `src/lib/list-guides.js`, text under the `lists` key in `src/i18n/guides/lists/{lang}.js`.
 `tests/list-guides.test.mjs` checks the text in every language and the facts the prose states in words.
 
+The world clock (`/time/`, `/time/utc/`, `/time/meeting-planner/`, `/time/{place}/`) is translated at `/{lang}/time/...`
+for the hub, UTC page and meeting planner, every city page, and the places listed in `TIME_TRANSLATED` in
+`src/lib/time-paths.js` (population of 10 million or more plus a few smaller places people look up; the other
+places have English pages only, to stay inside Cloudflare's 20,000-file limit). Templates in `src/components/time/`,
+text in `src/i18n/time.js` (`tests/time.test.mjs` checks the keys). Zone names ("Japan Standard Time", "日本標準時")
+come from CLDR via `Intl`; city names are in `TIME_CITIES`; holiday names stay in English, as python-holidays
+writes them. The drawn world time zone map and planner example keep English legends; their alt text and captions are translated.
+
 Sanctions (`/sanctions/`) belongs to the security section and stays English, like the rest of it.
 
 Long Factbook prose (background, government text and so on) and the full field list stay

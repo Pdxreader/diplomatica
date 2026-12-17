@@ -15,6 +15,7 @@ import { translatedRankKeys } from '../../i18n/country.js';
 import { localeOf } from '../../i18n/locales.js';
 import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
+import { timeStrings } from '../../i18n/time.js';
 import { foodStrings } from '../../i18n/food.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
 import { workdayStrings } from '../../i18n/workdays.js';
@@ -65,6 +66,12 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 ## ${A.section}
 - ${A.hubH1}: ${SITE}/${lang}/airports/ (API: ${SITE}/v1/airports.json)
 - ${A.countryH1(placeName(getEntities().find((e) => e.id === 'japan'), lang))}: ${SITE}/${lang}/airports/japan/
+
+## ${timeStrings(lang).section}
+- ${timeStrings(lang).hubH1}: ${SITE}/${lang}/time/ (API: ${SITE}/v1/time.json)
+- ${timeStrings(lang).utcH1}: ${SITE}/${lang}/time/utc/
+- ${timeStrings(lang).plH1}: ${SITE}/${lang}/time/meeting-planner/
+- ${timeStrings(lang).placeH1(placeName(getEntities().find((e) => e.id === 'japan'), lang))}: ${SITE}/${lang}/time/japan/
 
 ## ${foodStrings(lang).section}
 - ${foodStrings(lang).hubH1}: ${SITE}/${lang}/food/ (API: ${SITE}/v1/food.json)

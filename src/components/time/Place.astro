@@ -1,0 +1,227 @@
+---
+// Current time in one country or territory (id) or one city (city), in any language:
+// a live clock for the capital's (or city's) zone, quick answers on the time zone,
+// daylight saving, the difference with UTC and the next holiday, every zone the place
+// uses, the time difference with major cities, the weekend and the next public holidays.
+// Rendered by /time/{slug}/ and /{lang}/time/{slug}/.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { placeTime, cityTime, transitions, zoneName, timeHref, holidaysFrom, MAJOR_CLOCKS, DIFF_CLOCKS, offsetAt, fmtOffset, timeSources, alsoCity } from '../../lib/world-time.js';
+import { TIME_HUB, UTC_PATH, PLANNER_PATH, timePath, TIME_CITIES } from '../../lib/time-paths.js';
+import { timeStrings, dur, weekdayNames } from '../../i18n/time.js';
+import { placeName, capitalName } from '../../i18n/names.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { list, period } from '../../i18n/format.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, nameIn, flagEmoji, getMedia, getEntity } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription, BUILD_DATE } from '../../lib/seo.js';
+import { holidayYears } from '../../lib/holidays.js';
+
+const { lang = 'en', id, city: citySlug } = Astro.props;
+const S = timeStrings(lang);
+const intl = localeOf(lang).intl;
+const L = (p) => langPath(lang, p);
+const c = citySlug ? cityTime(citySlug) : null;
+const p = c ? c.place : placeTime(id);
+const e = p.e;
+const slug = c ? c.slug : e.id;
+const place = lang === 'en' ? nameIn(e) : placeName(e, lang);
+const placeShort = placeName(e, lang) ?? e.name;
+const capital = capitalName(e, lang);
+// The zone the page leads with, and the name it goes by.
+const zone = c ? c.z : p.cap;
+const here = c ? c.names[lang] : capital ?? placeShort;
+const also = c ? null : alsoCity(e.id, lang);
+const zName = zoneName(zone.zone, lang, intl) ?? zone.zone.replace(/_/g, ' ');
+const off = fmtOffset(zone.std), offSummer = zone.summer != null ? fmtOffset(zone.summer) : null;
+const now = new Date(`${BUILD_DATE}T12:00:00Z`);
+const asOf = p.zonesObs?.retrieved_at ?? p.capObs.retrieved_at;
+const fullDate = (d) => new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+const wdDate = (d) => new Intl.DateTimeFormat(intl, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+
+// Daylight saving: the country row for country pages; the city's own zone for city pages.
+let dstA;
+if (c) {
+  const tr = transitions(zone.zone, now);
+  const fwd = tr.find((t) => t.to > t.from)?.date, back = tr.find((t) => t.to < t.from)?.date;
+  dstA = zone.summer == null || (!fwd && !back) ? S.dstNoCity(here) : S.dstYes(here, fwd && fullDate(fwd), back && fullDate(back), Boolean(back && (!fwd || back < fwd)));
+} else {
+  const d = p.dst;
+  const backFirst = Boolean(d?.back && (!d.fwd || d.back < d.fwd));
+  dstA = !d || d.status === 'no' ? S.dstNo(place) : d.status === 'part' ? (p.cap.summer == null ? S.dstPartNoCap(place) : S.dstPart(place, d.fwd && fullDate(d.fwd), d.back && fullDate(d.back), here, backFirst)) : S.dstYes(place, d.fwd && fullDate(d.fwd), d.back && fullDate(d.back), backFirst);
+}
+const multi = !c && p.stds.length > 1;
+const rel = (mins) => (mins === 0 ? S.sameAsUtc : mins > 0 ? S.ahead(dur(lang, mins)) : S.behind(dur(lang, -mins)));
+const holFrom = holidaysFrom(e.id, BUILD_DATE, 60).filter((h) => !h.extra);
+const nextHol = holFrom[0];
+const holYear = nextHol?.date.slice(0, 4);
+const hasHolPage = Boolean(holYear && holidayYears().get(e.id)?.get(holYear)?.rows.length);
+const wk = weekdayNames(lang, p.weekend.days);
+const qa = [
+  { id: 'time-zone', q: S.qaZoneH(c ? here : place), a: c ? S.qaZoneCityA(here, place, zName, zone.zone, off, offSummer) : multi ? S.qaZoneManyA(place, p.stds.length, fmtOffset(p.stds[0]), fmtOffset(p.stds.at(-1)), here, zName, off, offSummer) : S.qaZoneOneA(place, zName, zone.zone, off, offSummer) },
+  { id: 'daylight-saving', q: S.qaDstH(c ? here : place), a: dstA },
+  { id: 'utc-difference', q: S.qaDiffH(c ? here : place), a: S.diffA(here, rel(zone.std), offSummer ? rel(zone.summer) : null) },
+  ...(also ? [{ id: 'also', q: S.qaZoneH(also), a: S.alsoA(also, here, zName, off) }] : []),
+  ...(nextHol ? [{ id: 'next-holiday', q: S.qaHolH(place), a: S.holA(place, wdDate(nextHol.date), nextHol.names.join(' / ')) }] : []),
+];
+
+const h1 = c ? S.cityH1(here) : S.placeH1(place);
+// Long names get a shorter title, so the tab title (with " | Diplomatica") stays under 80 characters.
+const paren = ['zh', 'ja'].includes(lang) ? (x) => `（${x}）` : (x) => ` (${x})`;
+const inParen = c ? placeShort : also ? `${here}, ${also}` : here !== placeShort ? here : null;
+const title = [c ? S.cityTitle(here, place) : S.placeTitle(place, here, also), inParen && `${h1}${paren(inParen)}`, h1].filter(Boolean).find((t) => t.length <= 66) ?? h1;
+const description = fitDescription([c ? S.cityDesc(here, place, zName, off) : S.placeDesc(place, here, zName, off, multi ? p.stds.length : 1), dstA]);
+const url = `${SITE}${L(timePath(slug))}`;
+const map = getMedia(e.id).locator_map;
+const mapAlt = map && S.mapAlt(placeShort, p.stds.length, list(lang, p.stds.map(fmtOffset)));
+const card = getMedia(e.id).card;
+const share = card && !c ? { path: card.path, width: card.width, height: card.height, alt: S.shareAlt(place) } : { path: '/media/cards/world-clock.jpg', width: 1200, height: 630, alt: S.hubImageAlt };
+const { tz, holLicense } = timeSources();
+const mapLd = map && {
+  '@type': 'ImageObject', '@id': `${SITE}${map.path}`, contentUrl: `${SITE}${map.path}`, url: `${SITE}${map.path}`, encodingFormat: 'image/svg+xml',
+  width: map.width, height: map.height, name: S.mapCaption(placeShort), caption: S.mapCaption(placeShort), description: mapAlt, inLanguage: lang,
+  contentLocation: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` }, isBasedOn: 'https://www.naturalearthdata.com/',
+  creator: { '@type': 'Organization', name: 'Diplomatica', url: `${SITE}/` }, creditText: 'Diplomatica, from Natural Earth', copyrightNotice: 'Diplomatica',
+  license: 'https://creativecommons.org/licenses/by/4.0/', acquireLicensePage: `${SITE}/sources/#images`,
+};
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: BUILD_DATE,
+    about: c ? { '@type': 'City', name: c.names.en, containedInPlace: { '@type': 'Country', name: e.name, url: `${SITE}/country/${e.id}/` } } : { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` },
+    ...(mapLd ? { primaryImageOfPage: { '@id': mapLd['@id'] }, image: mapLd } : {}) },
+  dataset({
+    path: L(timePath(slug)), name: S.datasetName(c ? here : place), description: S.datasetDesc(c ? here : place),
+    keywords: [`time in ${c ? c.names.en : e.name}`, `${c ? c.names.en : e.name} time zone`, 'UTC offset', 'daylight saving time', 'IANA time zone'], sourceIds: ['iana-tz', 'public-holidays'],
+    distribution: [['application/json', '/v1/time.json']], spatial: { '@type': 'Place', name: c ? c.names.en : e.name }, modified: asOf,
+  }),
+  breadcrumbs([[S.section, L(TIME_HUB)], ...(c ? [[placeShort, timeHref(lang, e.id)]] : []), [c ? here : placeShort, L(timePath(slug))]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+// Zones table: the country's zones (city pages list the country's zones too, theirs first).
+const zones = c ? [c.z, ...p.zones.filter((z) => z.zone !== c.zone)] : p.zones;
+const diffRows = DIFF_CLOCKS.map((k) => MAJOR_CLOCKS.find((m) => m[0] === k)).filter((m) => m[1] !== zone.zone);
+const clockName = (m) => (m[0] === 'utc' ? 'UTC' : m[3] ? timeCityName(m[3]) : capitalName(getEntity(m[2]), lang) ?? placeName(getEntity(m[2]), lang));
+function timeCityName(s) { return TIME_CITIES.find((x) => x.slug === s).names[lang]; }
+const clockHref = (m) => (m[0] === 'utc' ? L(UTC_PATH) : timeHref(lang, m[3] ?? m[2]));
+const diffNow = (z) => { const d = offsetAt(z, new Date()) - offsetAt(zone.zone, new Date()); const a = Math.abs(d); return `${d === 0 ? '±' : d < 0 ? '−' : '+'}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; };
+const plannerHref = `${L(PLANNER_PATH)}?p=${encodeURIComponent([slug, ...(slug === 'united-kingdom' ? ['new-york'] : ['united-kingdom']), 'utc'].join(','))}`;
+const cities = c ? [] : TIME_CITIES.filter((x) => x.country === e.id);
+---
+<Base title={title} description={description} jsonld={jsonld} image={share}>
+  <nav class="breadcrumb"><a href={L(TIME_HUB)}>{S.section}</a>{c && <> / <a href={timeHref(lang, e.id)}>{placeShort}</a></>} / {c ? here : placeShort}</nav>
+  <h1>{e.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(e.iso2)} </span>}{lang === 'en' ? titleCase(h1) : h1}</h1>
+
+  <section class="clock-hero" aria-label={S.clockAria(here)}>
+    <p class="clock-where">{here}{c || here === placeShort ? '' : `, ${placeShort}`} · {zName}</p>
+    <p class="clock-big"><time data-clock data-zone={zone.zone} data-show="hms" aria-live="off"></time></p>
+    <p class="clock-date"><span data-clock data-zone={zone.zone} data-show="date"></span> · <strong data-clock data-zone={zone.zone} data-show="offset">{off}</strong></p>
+    <p class="clock-you small muted"><span>{S.yourTime}:</span> <span data-clock data-show="hm"></span> (<span data-clock data-show="local"></span>, <span data-clock data-show="offset"></span>)</p>
+    <noscript><p class="small muted">{S.noJs(off)}</p></noscript>
+  </section>
+
+  <p class="lede">{c ? S.cityLede(here, place, zName, off, offSummer) : multi ? S.ledeMany(place, p.stds.length, fmtOffset(p.stds[0]), fmtOffset(p.stds.at(-1)), here, zName, off) : S.ledeOne(place, here, zName, off)} {dstA.replace(/^[^.。\s]{1,5}[.。]\s*/, '')}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <p class="row">
+    <a class="btn btn-sm" href={plannerHref}>{S.plannerWith(c ? here : placeShort)}</a>
+    {hasHolPage && <a class="btn btn-sm" href={`/holidays/${e.id}/${holYear}/`}>{S.holLink(holYear)}</a>}
+    <a class="btn btn-sm" href={L(`/country/${e.id}/`)}>{S.countryLink(placeShort)}</a>
+    <a class="btn btn-sm" href={L(UTC_PATH)}>{S.utcLink}</a>
+  </p>
+
+  <section class="section" aria-labelledby="h-zones">
+    <h2 id="h-zones">{S.zonesH(place)}</h2>
+    {zones.length > 1 && <p class="muted small">{S.zonesNote(zones.length)}</p>}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{S.thZoneId}</th><th>{S.thZoneName}</th><th class="num">{S.thStd}</th><th class="num">{S.thSummer}</th><th class="num">{S.thLocal}</th></tr></thead>
+        <tbody>
+          {zones.map((z) => (
+            <tr>
+              <td><code>{z.zone}</code>{z.comment && lang === 'en' && <span class="muted small"> ({z.comment})</span>}</td>
+              <td>{zoneName(z.zone, lang, intl) ?? ''}</td>
+              <td class="num">{fmtOffset(z.std)}</td>
+              <td class="num">{z.summer != null ? fmtOffset(z.summer) : S.none}</td>
+              <td class="num"><span data-clock data-zone={z.zone} data-show="wdhm"></span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {cities.length > 0 && <p class="row">{cities.map((x) => <a class="btn btn-sm" href={timeHref(lang, x.slug)}>{S.timeIn(x.names[lang])}</a>)}</p>}
+  </section>
+
+  <section class="section" aria-labelledby="h-diff">
+    <h2 id="h-diff">{S.diffH(here)}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{S.thCity}</th><th class="num">{S.thLocal}</th><th class="num">{S.thDiff(here)}</th></tr></thead>
+        <tbody>
+          {diffRows.map((m) => (
+            <tr>
+              <td><a href={clockHref(m)}>{clockName(m)}</a></td>
+              <td class="num"><span data-clock data-zone={m[1]} data-show="wdhm"></span></td>
+              <td class="num"><span data-clock data-zone={m[1]} data-ref={zone.zone} data-show="diff">{diffNow(m[1])}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">{S.diffNote}</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-week">
+    <h2 id="h-week">{S.weekH}</h2>
+    <p>{S.weekendA(place, list(lang, wk))}</p>
+    {holFrom.length > 0 && (
+      <>
+        <h3>{S.nextHolH}</h3>
+        <ul class="hol-list">
+          {holFrom.slice(0, 6).map((h) => <li data-hol={h.date}><strong>{wdDate(h.date)}</strong>: {h.names.join(' / ')}</li>)}
+        </ul>
+        <p class="muted small">{S.holNote}{c ? ` ${S.holNoteCity(place)}` : ''}</p>
+      </>
+    )}
+  </section>
+
+  {map && (
+    <section class="section" aria-labelledby="h-map">
+      <h2 id="h-map">{S.mapH(placeShort)}</h2>
+      <PageFigure img={map} alt={mapAlt} caption={S.mapCaption(placeShort)} max={640}>{S.mapCredit}</PageFigure>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="h-more">
+    <h2 id="h-more">{S.moreH}</h2>
+    <p class="row">
+      <a class="btn btn-sm" href={L(TIME_HUB)}>{S.hubLink}</a>
+      <a class="btn btn-sm" href={L(PLANNER_PATH)}>{S.plannerLink}</a>
+      <a class="btn btn-sm" href={L('/daylight-saving-time-by-country/')}>{S.dstGuide}</a>
+      <a class="btn btn-sm" href={L('/countries-with-the-most-time-zones/')}>{S.mostGuide}</a>
+      <a class="btn btn-sm" href="/v1/time.json">JSON</a>
+    </p>
+  </section>
+
+  <p class="muted small">{S.source(p.zonesObs?.release ?? tz?.short_name, period(lang, asOf), holLicense?.name ?? 'MIT')}</p>
+</Base>
+
+<script>
+  import { startClocks } from './clock.js';
+  // Holidays that have passed since the page was built drop off the list.
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-hol]').forEach((li) => { if (li.dataset.hol! < today) li.remove(); });
+  startClocks();
+</script>
+
+<style>
+  .clock-hero { margin: 8px 0 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .clock-where { margin: 0; font-weight: 600; color: var(--ink-2); }
+  .clock-big { margin: 4px 0; font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; min-height: 1.05em; }
+  .clock-date { margin: 0 0 6px; }
+  .clock-you { margin: 0; }
+  .hol-list { padding-inline-start: 1.2em; }
+</style>

@@ -1,0 +1,117 @@
+---
+// UTC time now, in any language: a live UTC clock with ISO 8601, Unix time, day of the
+// year and ISO week, quick answers (UTC vs GMT, Zulu time, daylight saving, countries on
+// UTC+0) and every country grouped by standard UTC offset. Rendered by /time/utc/ and /{lang}/time/utc/.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { worldFacts, timeHref, fmtOffset, timeMapImage, timeSources } from '../../lib/world-time.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { TIME_HUB, UTC_PATH, PLANNER_PATH } from '../../lib/time-paths.js';
+import { timeStrings } from '../../i18n/time.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { list, num, period } from '../../i18n/format.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, nameIn } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, BUILD_DATE } from '../../lib/seo.js';
+
+const { lang = 'en' } = Astro.props;
+const S = timeStrings(lang);
+const L = (p) => langPath(lang, p);
+const nm = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
+const F = worldFacts();
+const sov0 = F.utc0.filter((p) => p.e.kind === 'sovereign');
+const summer0 = sov0.filter((p) => p.cap.summer != null);
+const qa = [
+  { id: 'what-is-utc', q: S.qaUtcWhatH, a: S.qaUtcWhatA },
+  { id: 'utc-gmt', q: S.qaGmtH, a: S.qaGmtA },
+  { id: 'zulu', q: S.qaZuluH, a: S.qaZuluA },
+  { id: 'dst', q: S.qaUtcDstH, a: S.qaUtcDstA },
+  { id: 'utc-0', q: S.qaUtc0H, a: S.qaUtc0A(list(lang, sov0.map((p) => nm(p.e))), list(lang, summer0.map((p) => nm(p.e)))) },
+];
+// Places grouped by the standard offset of their capital, west to east.
+const groups = [...new Set(F.places.map((p) => p.cap.std))].sort((a, b) => a - b)
+  .map((o) => ({ o, places: F.places.filter((p) => p.cap.std === o).sort((a, b) => placeName(a.e, lang).localeCompare(placeName(b.e, lang), lang)) }));
+const title = S.utcTitle;
+const description = fitDescription([S.utcDesc]);
+const url = `${SITE}${L(UTC_PATH)}`;
+const img = timeMapImage();
+const imgLd = drawnImageObject({ ...img, alt: S.mapAltWorld, name: S.mapCaptionWorld, caption: S.mapCaptionWorld }, { lang });
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: BUILD_DATE,
+    primaryImageOfPage: { '@id': imgLd['@id'] }, image: imgLd },
+  breadcrumbs([[S.section, L(TIME_HUB)], ['UTC', L(UTC_PATH)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: BUILD_DATE, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const { tz } = timeSources();
+const asOf = F.places[0].capObs.retrieved_at;
+---
+<Base title={title} description={description} jsonld={jsonld} image={{ path: '/media/cards/utc-time.jpg', width: 1200, height: 630, alt: S.utcImageAlt }}>
+  <nav class="breadcrumb"><a href={L(TIME_HUB)}>{S.section}</a> / UTC</nav>
+  <h1>{lang === 'en' ? titleCase(S.utcH1) : S.utcH1}</h1>
+
+  <section class="clock-hero" aria-label={S.clockAria('UTC')}>
+    <p class="clock-where">{S.utcFull} (UTC)</p>
+    <p class="clock-big"><time data-clock data-zone="UTC" data-show="hms"></time></p>
+    <p class="clock-date" data-clock data-zone="UTC" data-show="date"></p>
+    <dl class="utc-facts">
+      <div><dt>ISO 8601</dt><dd><code data-clock data-show="iso"></code></dd></div>
+      <div><dt>{S.unix}</dt><dd><code data-clock data-show="unix"></code></dd></div>
+      <div><dt>{S.dayOfYear}</dt><dd data-clock data-show="doy"></dd></div>
+      <div><dt>{S.isoWeek}</dt><dd data-clock data-show="week"></dd></div>
+      <div><dt>{S.yourTime}</dt><dd><span data-clock data-show="hm"></span> (<span data-clock data-show="local"></span>, <span data-clock data-show="offset"></span>)</dd></div>
+    </dl>
+    <noscript><p class="small muted">{S.noJsHub}</p></noscript>
+  </section>
+
+  <p class="lede">{S.utcLede}</p>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <p class="row"><a class="btn btn-sm" href={L(TIME_HUB)}>{S.hubLink}</a> <a class="btn btn-sm" href={L(PLANNER_PATH)}>{S.plannerLink}</a> <a class="btn btn-sm" href={L('/daylight-saving-time-by-country/')}>{S.dstGuide}</a></p>
+
+  <section class="section" aria-labelledby="h-map">
+    <h2 id="h-map">{S.mapHWorld}</h2>
+    <PageFigure img={img} alt={S.mapAltWorld} caption={S.mapCaptionWorld}>{S.mapCreditWorld} <a href={img.path}>{S.mapOpen}</a>.</PageFigure>
+  </section>
+
+  <section class="section" aria-labelledby="h-offsets">
+    <h2 id="h-offsets">{S.byOffsetH}</h2>
+    <p class="muted small">{S.byOffsetNote}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">{S.thStd}</th><th class="num">{S.thLocal}</th><th>{S.thPlaces}</th></tr></thead>
+        <tbody>
+          {groups.map((g) => (
+            <tr id={`utc${g.o < 0 ? 'm' : 'p'}${Math.abs(g.o)}`}>
+              <td class="num"><strong>{fmtOffset(g.o)}</strong></td>
+              <td class="num"><span data-clock data-zone={g.places[0].capZone} data-show="wdhm"></span></td>
+              <td>{g.places.map((p, i) => <>{i > 0 && ', '}<a href={timeHref(lang, p.id)}>{placeName(p.e, lang)}</a>{p.cap.summer != null && <sup title={S.summerMark}>*</sup>}</>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">* {S.summerMark}</p>
+  </section>
+  <p class="muted small">{S.source(F.places[0].zonesObs?.release ?? tz?.short_name, period(lang, asOf), 'MIT')}</p>
+</Base>
+
+<script>
+  import { startClocks } from './clock.js';
+  startClocks();
+</script>
+
+<style>
+  .clock-hero { margin: 8px 0 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .clock-where { margin: 0; font-weight: 600; color: var(--ink-2); }
+  .clock-big { margin: 4px 0; font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; min-height: 1.05em; }
+  .clock-date { margin: 0 0 10px; min-height: 1.3em; }
+  .utc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; margin: 0; }
+  .utc-facts dt { font-size: .8rem; color: var(--ink-2); }
+  .utc-facts dd { margin: 0; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+</style>

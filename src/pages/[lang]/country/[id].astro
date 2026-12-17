@@ -160,6 +160,8 @@ const jsonld = {
     },
   ],
 };
+import { placeTime, timeHref } from '../../../lib/world-time.js';
+import { timeStrings } from '../../../i18n/time.js';
 ---
 <Base title={pageTitle} description={description} jsonld={jsonld} nav="countries" markdown={`/country/${e.id}.md`} image={shareImage}>
   <link slot="head" rel="alternate" type="application/json" href={`/v1/entities/${e.id}.json`} />
@@ -191,6 +193,7 @@ const jsonld = {
         <a class="btn btn-sm" href={`/country/${e.id}.md`} hreflang="en">Markdown</a>
         <a class="btn btn-sm" href="#cite">{T.cite}</a>
         {placeAirports(e.id) && <a class="btn btn-sm" href={`/${lang}/airports/${e.id}/`}>{T.airports}</a>}
+        {placeTime(e.id) && <a class="btn btn-sm" href={timeHref(lang, e.id)}>{timeStrings(lang).timeBtn}</a>}
       </div>
     </div>
   </div>

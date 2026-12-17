@@ -7,13 +7,13 @@
 
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.3.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.4.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking.
+For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -109,6 +109,13 @@ export const TOOLS = [
     description: 'How much of major crops and meats (wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm oil, sugar, coffee, cotton, beef, pork, chicken) countries produce, use at home, import and export, in tonnes, with world rank and share of the world total, from the USDA Foreign Agricultural Service PSD database (CC BY 4.0). Give a crop for its ranking, a country for its crops, or both. The European Union is reported as one place for most crops.',
     inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "egypt", "BRA".' }, crop: { type: 'string', enum: ['wheat', 'corn', 'rice', 'barley', 'sorghum', 'soybeans', 'rapeseed', 'palm_oil', 'sugar', 'coffee', 'cotton', 'beef', 'pork', 'chicken'], description: 'Crop or meat.' }, measure: { type: 'string', enum: ['production', 'consumption', 'imports', 'exports'], default: 'production', description: 'For a crop ranking: which measure to rank by (default production).' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10, description: 'For a crop ranking: how many places (1-200, default 10).' } } },
     annotations: { title: 'Get crops and food trade', ...READ_ONLY },
+  },
+  {
+    name: 'get_local_time',
+    title: 'Get local time',
+    description: 'The current local time (or the local time at a given instant) in a country, territory, big city or IANA time zone, with its UTC offset, whether daylight saving time is in effect, the country\'s other time zones, whether that local date is a weekend or public holiday, and the next public holiday. Use it to convert a time between places by passing the same "at" for each.',
+    inputSchema: { type: 'object', required: ['place'], properties: { place: { type: 'string', description: 'Country id, name or ISO code ("japan", "DE"), a city with its own page ("new-york", "Sydney"), an IANA zone ("America/Chicago") or "UTC". Countries use their capital\'s zone.' }, at: { type: 'string', description: 'Instant to convert, ISO 8601 with an offset or Z, e.g. "2027-01-20T15:00:00Z". Defaults to now.' } } },
+    annotations: { title: 'Get local time', ...READ_ONLY },
   },
 ];
 
@@ -298,6 +305,44 @@ export function createServer(loadJson) {
       }
       const hub = await get('/v1/food.json');
       return { marketing_year: hub.marketing_year, crops: hub.crops, source: hub.source.publisher + ', ' + hub.source.dataset, license: hub.source.license, retrieved_at: hub.retrieved_at, notes: hub.notes, url: `${SITE}/food/`, cite: hub.cite };
+    },
+    async get_local_time({ place, at }) {
+      const t = await get('/v1/time.json');
+      const when = at ? new Date(at) : new Date();
+      if (Number.isNaN(when.getTime())) throw new ToolError(`"${at}" is not an ISO 8601 date and time, e.g. 2027-01-20T15:00:00Z.`);
+      const q = String(place ?? '').trim();
+      const n = norm(q);
+      let zone, p = null, city = null;
+      if (/^(utc|gmt|z|zulu)$/i.test(q)) zone = 'UTC';
+      else if ((city = t.cities.find((c) => c.slug === q || norm(c.name) === n))) { zone = city.zone; p = t.places.find((x) => x.id === city.country); }
+      else if (q.includes('/')) {
+        p = t.places.find((x) => x.time_zones.some((z) => z.zone === q)) ?? null;
+        zone = q;
+        try { new Intl.DateTimeFormat('en', { timeZone: zone }); } catch { throw new ToolError(`"${q}" is not an IANA time zone.`); }
+      } else {
+        const e = await findEntity(q);
+        p = t.places.find((x) => x.id === e.id);
+        if (!p) throw new ToolError(`No time zone data for ${e.name}.`);
+        zone = p.capital_time_zone;
+      }
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', weekday: 'long', timeZoneName: 'longOffset' }).formatToParts(when).map((x) => [x.type, x.value]));
+      const off = (parts.timeZoneName || 'GMT').replace('GMT', '') || '+00:00';
+      const offMin = off === '+00:00' ? 0 : (off[0] === '-' ? -1 : 1) * (Number(off.slice(1, 3)) * 60 + Number(off.slice(4, 6)));
+      const date = `${parts.year}-${parts.month}-${parts.day}`;
+      const zinfo = p?.time_zones.find((z) => z.zone === zone);
+      const hol = p?.holidays.find((h) => h.date === date);
+      const next = p?.holidays.find((h) => h.date > date);
+      return {
+        place: city ? city.name : p ? p.name : zone, ...(p ? { country: p.name, id: p.id } : {}), zone,
+        local_time: `${date}T${parts.hour}:${parts.minute}:${parts.second}${off}`, weekday: parts.weekday, utc_offset: `UTC${off}`, utc_offset_minutes: offMin,
+        ...(zinfo ? { standard_offset_minutes: zinfo.utc_offset_minutes, daylight_saving_now: zinfo.summer_offset_minutes != null && offMin === zinfo.summer_offset_minutes } : {}),
+        ...(p ? { weekend_day: p.weekend.includes(parts.weekday), public_holiday: hol?.name ?? null, next_public_holiday: next ?? null, daylight_saving: p.daylight_saving, other_time_zones: p.time_zones.filter((z) => z.zone !== zone).map((z) => ({ zone: z.zone, utc_offset: z.utc_offset })) } : {}),
+        instant_utc: when.toISOString(),
+        page: city ? city.page : p ? p.page : t.pages.utc,
+        sources: t.sources.map((s) => ({ name: s.name, license: s.license, url: s.url })), retrieved_at: t.retrieved_at,
+        note: 'Local time is computed with the server\'s copy of the IANA tz rules; offsets, daylight saving dates and holidays are from the cited sources.',
+        cite: t.cite,
+      };
     },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);

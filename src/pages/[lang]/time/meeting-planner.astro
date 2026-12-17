@@ -1,0 +1,8 @@
+---
+import Planner from '../../../components/time/Planner.astro';
+import { translatedLangs } from '../../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<Planner lang={Astro.params.lang} />
