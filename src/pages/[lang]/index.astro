@@ -8,6 +8,8 @@ import Search from '../../components/Search.astro';
 import HomeMap from '../../components/home/HomeMap.astro';
 import HomeStats from '../../components/home/HomeStats.astro';
 import HomeTrust from '../../components/home/HomeTrust.astro';
+import HomeFreshness from '../../components/home/HomeFreshness.astro';
+import { siteUpdated } from '../../lib/changes.js';
 import HomeCards from '../../components/home/HomeCards.astro';
 import { homeStrings } from '../../i18n/home.js';
 import { getEntities, getFields, SITE } from '../../lib/data.js';
@@ -34,6 +36,7 @@ const jsonld = [{
   description,
   inLanguage: localeOf(lang).hreflang,
   isPartOf: { '@id': `${SITE}/#website` },
+  dateModified: siteUpdated().date ?? undefined,
   about: { '@id': `${SITE}/data/#catalog` },
 }];
 ---
@@ -49,6 +52,7 @@ const jsonld = [{
   </section>
 
   <HomeStats lang={lang} />
+  <HomeFreshness lang={lang} />
   <HomeTrust lang={lang} />
 
   <h2 style="margin-top:8px;font-size:1.2rem">{homeStrings(lang).popularCountries}</h2>

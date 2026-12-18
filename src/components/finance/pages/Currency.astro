@@ -7,7 +7,7 @@ import '../../../styles/finance.css';
 import LineChart from '../LineChart.astro';
 import Converter from '../Converter.astro';
 import FinanceNotice from '../FinanceNotice.astro';
-import { getCurrency, sourceInfo, MAJORS, pairPaths, currencyFlag, financeCard } from '../../../lib/finance.js';
+import { fxAsOf, getCurrency, sourceInfo, MAJORS, pairPaths, currencyFlag, financeCard } from '../../../lib/finance.js';
 import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName, place, list } from '../../../i18n/finance/index.js';
 import { langPath } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
@@ -55,7 +55,7 @@ const f0 = currencyFlag(c);
 const flag = f0 ? { ...f0, alt: F.flagOf(P(f0.entity)) } : null;
 const image = financeCard(`currency-${c.slug}`, T.imageAlt(Name, c.code, flag ? P(flag.entity) : null));
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${SITE}${L(`/currencies/${c.slug}/`)}#page`, url: `${SITE}${L(`/currencies/${c.slug}/`)}`, name: title, description, dateModified: c.date || undefined,
+  { '@type': 'WebPage', '@id': `${SITE}${L(`/currencies/${c.slug}/`)}#page`, url: `${SITE}${L(`/currencies/${c.slug}/`)}`, name: title, description, dateModified: c.date || fxAsOf().slice(0, 10) || undefined,
     about: { '@type': 'Thing', name: Name, alternateName: c.code }, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` },
     ...(image ? { primaryImageOfPage: ownImageObject({ path: image.path, width: 1200, height: 630, alt: image.alt }) } : {}) },
   ...(c.series ? [dataset({

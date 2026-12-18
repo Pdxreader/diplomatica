@@ -112,7 +112,8 @@ for (const f of html) {
   else if (og.endsWith('/og.png')) defaultImage++;
   for (const m of src.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) if (!resolves(decode(m[1]).replace(SITE, '') || '/')) err(rel, `hreflang alternate ${m[1]} does not exist`);
   for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) err(rel, `<img> without alt text: ${m[0].slice(0, 90)}`);
-  if (!/"dateModified"/.test(src)) noModified++;
+  // Every indexable page says when it last changed (docs/new-page-checklist.md, Freshness).
+  if (!/"dateModified"/.test(src)) { noModified++; err(rel, 'no dateModified in its JSON-LD (set it on the page node, or pass modified= to Base.astro)'); }
   const main = src.split(/<main\b/)[1] ?? '';
   if (!NO_IMAGE_OK.has(p) && !/<img\b[^>]*\salt="[^"]+"/.test(main) && !/<svg\b[^>]*role="img"/.test(main)) {
     const sec = p.split('/').filter((x) => x && !LANGS.has(x))[0] ?? '(home)';
@@ -211,7 +212,6 @@ if (noImage.size) {
   const top = [...noImage].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `/${k}/ ${n}`).join(', ');
   warn.unshift(`${total} indexable pages have no content image with alt text (see docs/new-page-checklist.md, Images). Most: ${top}`);
 }
-if (noModified) warn.push(`${noModified} pages have no dateModified in their JSON-LD`);
 
 const unique = [...new Set(errors)];
 for (const w of [...new Set(warn)].slice(0, 20)) console.warn(`warning: ${w}`);

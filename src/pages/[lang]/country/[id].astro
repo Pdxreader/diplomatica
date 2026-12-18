@@ -188,7 +188,7 @@ import { timeStrings } from '../../../i18n/time.js';
   <div class="summary-row">
     {summary && <p class="lede summary">{summary}</p>}
     <div class="page-meta">
-      <div>{T.lastUpdated} <time datetime={updated}>{fmtPeriod(lang, updated)}</time></div>
+      <div>{T.lastUpdated} <time datetime={updated}>{fmtPeriod(lang, updated)}</time>{recentChanges.length > 0 && <> · <a href="#changes">{FS.stamp.whatChanged}</a></>}</div>
       <div>{T.factsCount(quoted.length)} · <a href="#references">{T.refsCount(refs.length, new Set(quoted.map((o) => o.source_id)).size)}</a></div>
       <div class="row">
         <a class="btn btn-sm" href={`/v1/entities/${e.id}.json`}>JSON</a>

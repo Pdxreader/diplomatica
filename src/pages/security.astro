@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../lib/changes.js';
 import PageFigure from '../components/PageFigure.astro';
 import { ownImageObject as pageOwnImage } from '../lib/seo.js';
 // The Security and conflict section: a hub for military, armed conflict, terrorism and risk
@@ -42,7 +43,7 @@ const jsonld = [
   breadcrumbs([['Security and conflict', '/security/']]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld}>
+<Base title={title} description={description} jsonld={jsonld} modified={siteUpdated().date}>
   <nav class="breadcrumb">Security and conflict</nav>
   <h1>Military, Conflict and Security Data</h1>
   <SecurityNotice />

@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../lib/changes.js';
 import PageFigure from '../../components/PageFigure.astro';
 import { regionsImage, capitalsImage, drawnImageObject } from '../../lib/page-images.js';
 import { imageStrings } from '../../i18n/images.js';
@@ -22,7 +23,7 @@ const jsonld = [
   breadcrumbs([['Alliances and groups', '/groups/']]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="groups">
+<Base title={title} description={description} jsonld={jsonld} nav="groups" modified={siteUpdated().date}>
   <h1 style="margin-top:40px">Alliances and International Groups</h1>
   <p class="lede">Which countries belong to NATO, the EU, BRICS and {groups.length - 3} other alliances and groups, with the date each one joined.</p>
   <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>

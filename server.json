@@ -5,6 +5,10 @@
   "description": "Cited facts on 261 countries and territories, the open successor to the CIA World Factbook.",
   "version": "1.7.0",
   "websiteUrl": "https://diplomatica.io/mcp-server/",
+  "repository": {
+    "url": "https://github.com/Pdxreader/diplomatica",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://diplomatica.io/icon-512.png",

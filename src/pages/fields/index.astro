@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../lib/changes.js';
 import PageFigure from '../../components/PageFigure.astro';
 import { regionsImage, capitalsImage, drawnImageObject } from '../../lib/page-images.js';
 import { imageStrings } from '../../i18n/images.js';
@@ -9,7 +10,7 @@ const groups = all.filter((g) => !SECURITY_CATEGORIES.has(g.id));
 const security = all.filter((g) => SECURITY_CATEGORIES.has(g.id));
 const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 ---
-<Base title="Country data by topic: every field" description="Every field in the Diplomatica Factbook, from area to youth unemployment, with each country's value side by side, its source and year.">
+<Base title="Country data by topic: every field" description="Every field in the Diplomatica Factbook, from area to youth unemployment, with each country's value side by side, its source and year." modified={siteUpdated().date}>
   <h1 style="margin-top:40px">All Fields</h1>
   <p class="lede">{publicFields().length} fields. Open one to see every country's value on one page. Each field key (like <code>economy.gdp_ppp</code>) is permanent and works in the API.</p>
   <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
