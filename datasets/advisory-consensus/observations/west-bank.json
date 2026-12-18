@@ -7,14 +7,14 @@
   "source_id": "advisory-consensus",
   "license_id": "cc-by-4.0",
   "method": "derived",
-  "retrieved_at": "2026-12-15",
+  "retrieved_at": "2026-12-18",
   "value": {
-   "text": "Level 4 (do not travel) across 3 governments; highest level 4 (do not travel) from Japan, Netherlands"
+   "text": "Level 4 (do not travel) across 5 governments; highest level 4 (do not travel) from Japan, Netherlands, France, Taiwan"
   },
   "value_num": 4,
   "unit": "level (1-4)",
-  "note": "Median of 3 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, Japan, Netherlands.",
-  "release": "Diplomatica comparison of United Kingdom, Japan, Netherlands travel advisories",
+  "note": "Median of 5 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: United Kingdom, Japan, Netherlands, France, Taiwan.",
+  "release": "Diplomatica comparison of United Kingdom, Japan, Netherlands, France, Taiwan travel advisories",
   "url": "https://diplomatica.io/travel-advisories/"
  }
 ]

@@ -5,6 +5,9 @@
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-15","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-12-01","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/amerikaanse-maagdeneilanden","source_id":"nl-reisadvies","license_id":"cc0-1.0"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-16","retrieved_at":"2026-12-16","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-17","retrieved_at":"2026-12-17","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-17","retrieved_at":"2026-12-17","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-18","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"nz","level_native":0,"level_text":"No advice level at this time","level_norm":1,"regional":false,"issued_at":"2025-07-24","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/virgin-islands,-u-s","source_id":"nz-safetravel","license_id":"cc-by-4.0"},
+  {"issuer":"tw","level_native":2,"level_text":"Level 2 yellow: caution (黃色注意)","level_norm":2,"regional":false,"issued_at":"2023-01-31","retrieved_at":"2026-12-18","url":"https://www.boca.gov.tw/sp-trwa-content-2043-ecc05-1.html","source_id":"tw-boca-travel","license_id":"tw-ogdl-1.0"}
  ]
 }

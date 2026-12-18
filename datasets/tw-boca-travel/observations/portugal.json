@@ -1,0 +1,21 @@
+[
+ {
+  "entity_id": "portugal",
+  "field_key": "travel.tw_warning_level",
+  "period": "2026-12-10",
+  "as_of": "2026-12-10",
+  "source_id": "tw-boca-travel",
+  "license_id": "tw-ogdl-1.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-18",
+  "value": {
+   "text": "Level 1 grey: reminder (灰色提醒)"
+  },
+  "value_num": 1,
+  "unit": "level (0-4)",
+  "note": "Taiwan Ministry of Foreign Affairs Bureau of Consular Affairs travel warning level, the highest for the country or any listed area: 1 grey reminder, 2 yellow caution, 3 orange avoid travel, 4 red leave as soon as possible; 0 means no level is issued. Processed by Diplomatica from the 國外旅遊警示分級表 feed.",
+  "release": "外交部領事事務局 國外旅遊警示分級表: 第一級：灰色提醒 - 葡萄牙 - Portugal",
+  "url": "https://www.boca.gov.tw/sp-trwa-content-3170-47f7f-1.html",
+  "regional": false
+ }
+]
