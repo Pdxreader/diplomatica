@@ -1,19 +1,8 @@
 {
   "about": "Fresh values that differ from the CIA World Factbook value for the same field and period: by more than 2 percentage points for percentages and rates, by more than 25% for levels. External debt is not compared (different measure). The fresh value is shown on the site; check the definition and either add a field note or report the source. Rewritten on every refresh.",
-  "generated": "2026-12-16",
-  "count": 243,
+  "generated": "2026-12-18",
+  "count": 266,
   "pairs": [
-    {
-      "entity_id": "zambia",
-      "field_key": "communications.internet_users",
-      "period": "2023",
-      "fresh": 16.5,
-      "factbook": 33,
-      "diff_pct": 50,
-      "diff_points": 16.5,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
     {
       "entity_id": "burkina-faso",
       "field_key": "communications.internet_users",
@@ -132,17 +121,6 @@
       "factbook": 56,
       "diff_pct": 18.2,
       "diff_points": 10.2,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "china",
-      "field_key": "communications.internet_users",
-      "period": "2023",
-      "fresh": 90.6,
-      "factbook": 78,
-      "diff_pct": 16.2,
-      "diff_points": 12.6,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -598,17 +576,6 @@
       "definition_note": null
     },
     {
-      "entity_id": "liberia",
-      "field_key": "economy.current_account_balance",
-      "period": "2022",
-      "fresh": -348528995,
-      "factbook": 64806000,
-      "diff_pct": 637.8,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
       "entity_id": "nepal",
       "field_key": "economy.current_account_balance",
       "period": "2023",
@@ -634,9 +601,9 @@
       "entity_id": "finland",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": -1887672300,
+      "fresh": -1628609773,
       "factbook": 930393000,
-      "diff_pct": 302.9,
+      "diff_pct": 275,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -656,7 +623,7 @@
       "entity_id": "bangladesh",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": -3013399294,
+      "fresh": -3013224673,
       "factbook": 1870000000,
       "diff_pct": 261.1,
       "diff_points": null,
@@ -686,12 +653,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "malta",
+      "entity_id": "croatia",
       "field_key": "economy.current_account_balance",
-      "period": "2022",
-      "fresh": -535604204,
-      "factbook": -167611000,
-      "diff_pct": 219.6,
+      "period": "2023",
+      "fresh": -700555893,
+      "factbook": 635970000,
+      "diff_pct": 210.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -752,12 +719,34 @@
       "definition_note": null
     },
     {
+      "entity_id": "lithuania",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -633079210,
+      "factbook": 878388000,
+      "diff_pct": 172.1,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "paraguay",
       "field_key": "economy.current_account_balance",
       "period": "2023",
       "fresh": 122829690,
       "factbook": -176597000,
       "diff_pct": 169.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "italy",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -1712341079,
+      "factbook": 3261000000,
+      "diff_pct": 152.5,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -785,23 +774,89 @@
       "definition_note": null
     },
     {
+      "entity_id": "hungary",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -317128750,
+      "factbook": 751071000,
+      "diff_pct": 142.2,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "croatia",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -2515869591,
+      "factbook": -1048999999.9999999,
+      "diff_pct": 139.8,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "north-macedonia",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -17677775,
+      "factbook": 56573000,
+      "diff_pct": 131.2,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "panama",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 590625903,
+      "factbook": -2581000000,
+      "diff_pct": 122.9,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "malta",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -244265251,
+      "factbook": 1383000000,
+      "diff_pct": 117.7,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 15606355382,
+      "factbook": 7412000000,
+      "diff_pct": 110.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "thailand",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 22813903527,
+      "factbook": 11089000000,
+      "diff_pct": 105.7,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "tuvalu",
       "field_key": "economy.current_account_balance",
       "period": "2022",
       "fresh": -146891,
       "factbook": 2713000,
       "diff_pct": 105.4,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "hungary",
-      "field_key": "economy.current_account_balance",
-      "period": "2023",
-      "fresh": -16999798,
-      "factbook": 751071000,
-      "diff_pct": 102.3,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -829,23 +884,23 @@
       "definition_note": null
     },
     {
-      "entity_id": "croatia",
+      "entity_id": "switzerland",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": -1930717314,
-      "factbook": -1048999999.9999999,
-      "diff_pct": 84.1,
+      "fresh": 90308192825,
+      "factbook": 47162000000,
+      "diff_pct": 91.5,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
     },
     {
-      "entity_id": "switzerland",
+      "entity_id": "finland",
       "field_key": "economy.current_account_balance",
-      "period": "2024",
-      "fresh": 86202865399,
-      "factbook": 47162000000,
-      "diff_pct": 82.8,
+      "period": "2023",
+      "fresh": -3021121619,
+      "factbook": -1580000000,
+      "diff_pct": 91.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -854,9 +909,9 @@
       "entity_id": "kazakhstan",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": -6763937402,
+      "fresh": -6819377944,
       "factbook": -3702000000,
-      "diff_pct": 82.7,
+      "diff_pct": 84.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -873,23 +928,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "italy",
+      "entity_id": "panama",
       "field_key": "economy.current_account_balance",
-      "period": "2023",
-      "fresh": 5836240095,
-      "factbook": 3261000000,
-      "diff_pct": 79,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "finland",
-      "field_key": "economy.current_account_balance",
-      "period": "2023",
-      "fresh": -2733700906,
-      "factbook": -1580000000,
-      "diff_pct": 73,
+      "period": "2024",
+      "fresh": 368005436,
+      "factbook": 1672000000,
+      "diff_pct": 78,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -906,12 +950,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "bulgaria",
+      "entity_id": "poland",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": -585330000,
-      "factbook": -2013999999.9999998,
-      "diff_pct": 70.9,
+      "fresh": 3020000000,
+      "factbook": 1789000000,
+      "diff_pct": 68.8,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -939,12 +983,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "panama",
+      "entity_id": "bulgaria",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": 568132122,
-      "factbook": 1672000000,
-      "diff_pct": 66,
+      "fresh": -751850000,
+      "factbook": -2013999999.9999998,
+      "diff_pct": 62.7,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -994,17 +1038,6 @@
       "definition_note": null
     },
     {
-      "entity_id": "poland",
-      "field_key": "economy.current_account_balance",
-      "period": "2024",
-      "fresh": 2795000000,
-      "factbook": 1789000000,
-      "diff_pct": 56.2,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
       "entity_id": "armenia",
       "field_key": "economy.current_account_balance",
       "period": "2023",
@@ -1027,6 +1060,17 @@
       "definition_note": null
     },
     {
+      "entity_id": "malta",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": 739820582,
+      "factbook": 1425000000,
+      "diff_pct": 48.1,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "estonia",
       "field_key": "economy.current_account_balance",
       "period": "2024",
@@ -1041,20 +1085,9 @@
       "entity_id": "peru",
       "field_key": "economy.current_account_balance",
       "period": "2023",
-      "fresh": 1289099575,
+      "fresh": 1289145691,
       "factbook": 881934000,
       "diff_pct": 46.2,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "australia",
-      "field_key": "economy.current_account_balance",
-      "period": "2023",
-      "fresh": -7511409934,
-      "factbook": -5186000000,
-      "diff_pct": 44.8,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1137,17 +1170,6 @@
       "definition_note": null
     },
     {
-      "entity_id": "austria",
-      "field_key": "economy.current_account_balance",
-      "period": "2024",
-      "fresh": 8187033601,
-      "factbook": 12642000000,
-      "diff_pct": 35.2,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
       "entity_id": "costa-rica",
       "field_key": "economy.current_account_balance",
       "period": "2024",
@@ -1214,34 +1236,45 @@
       "definition_note": null
     },
     {
+      "entity_id": "lithuania",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 1417987018,
+      "factbook": 2101000000,
+      "diff_pct": 32.5,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cyprus",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": -2064117934,
+      "factbook": -3050000000,
+      "diff_pct": 32.3,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "italy",
+      "field_key": "economy.current_account_balance",
+      "period": "2024",
+      "fresh": 18119611935,
+      "factbook": 26760000000,
+      "diff_pct": 32.3,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "belarus",
       "field_key": "economy.current_account_balance",
       "period": "2023",
       "fresh": -751312001,
       "factbook": -1104000000,
       "diff_pct": 31.9,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "lithuania",
-      "field_key": "economy.current_account_balance",
-      "period": "2024",
-      "fresh": 2771559348,
-      "factbook": 2101000000,
-      "diff_pct": 31.9,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "bulgaria",
-      "field_key": "economy.current_account_balance",
-      "period": "2023",
-      "fresh": -1179380000,
-      "factbook": -894860000,
-      "diff_pct": 31.8,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1291,12 +1324,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "malta",
+      "entity_id": "uruguay",
       "field_key": "economy.current_account_balance",
       "period": "2024",
-      "fresh": 1777923394,
-      "factbook": 1383000000,
-      "diff_pct": 28.6,
+      "fresh": -581568363,
+      "factbook": -821380000,
+      "diff_pct": 29.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1319,6 +1352,17 @@
       "fresh": 25948146193,
       "factbook": 35133000000,
       "diff_pct": 26.1,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "united-kingdom",
+      "field_key": "economy.current_account_balance",
+      "period": "2023",
+      "fresh": -87603486263,
+      "factbook": -118354000000,
+      "diff_pct": 26,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1566,6 +1610,28 @@
       "definition_note": null
     },
     {
+      "entity_id": "lithuania",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 2.9,
+      "factbook": 0.3,
+      "diff_pct": 866.7,
+      "diff_points": 2.6,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "libya",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 4.2,
+      "factbook": -0.6,
+      "diff_pct": 800,
+      "diff_points": 4.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "vanuatu",
       "field_key": "economy.gdp_growth_real",
       "period": "2023",
@@ -1577,13 +1643,13 @@
       "definition_note": null
     },
     {
-      "entity_id": "libya",
+      "entity_id": "micronesia",
       "field_key": "economy.gdp_growth_real",
       "period": "2024",
-      "fresh": 1.9,
-      "factbook": -0.6,
-      "diff_pct": 416.7,
-      "diff_points": 2.5,
+      "fresh": 3,
+      "factbook": 0.7,
+      "diff_pct": 328.6,
+      "diff_points": 2.3,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1591,10 +1657,21 @@
       "entity_id": "timor-leste",
       "field_key": "economy.gdp_growth_real",
       "period": "2024",
-      "fresh": -9.1,
+      "fresh": -7.4,
       "factbook": -2.2,
-      "diff_pct": 313.6,
-      "diff_points": 6.9,
+      "diff_pct": 236.4,
+      "diff_points": 5.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "ireland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 3.6,
+      "factbook": 1.2,
+      "diff_pct": 200,
+      "diff_points": 2.4,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1624,10 +1701,10 @@
       "entity_id": "latvia",
       "field_key": "economy.gdp_growth_real",
       "period": "2023",
-      "fresh": -0.9,
+      "fresh": -1,
       "factbook": 2.9,
-      "diff_pct": 131,
-      "diff_points": 3.8,
+      "diff_pct": 134.5,
+      "diff_points": 3.9,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1654,6 +1731,39 @@
       "definition_note": null
     },
     {
+      "entity_id": "cyprus",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 6,
+      "factbook": 2.8,
+      "diff_pct": 114.3,
+      "diff_points": 3.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "tuvalu",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 0,
+      "factbook": 3.9,
+      "diff_pct": 100,
+      "diff_points": 3.9,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "cyprus",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 6.6,
+      "factbook": 3.4,
+      "diff_pct": 94.1,
+      "diff_points": 3.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "lesotho",
       "field_key": "economy.gdp_growth_real",
       "period": "2024",
@@ -1661,6 +1771,28 @@
       "factbook": 2.8,
       "diff_pct": 85.7,
       "diff_points": 2.4,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "united-arab-emirates",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2024",
+      "fresh": 6.6,
+      "factbook": 3.8,
+      "diff_pct": 73.7,
+      "diff_points": 2.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "the-bahamas",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 5.1,
+      "factbook": 3,
+      "diff_pct": 70,
+      "diff_points": 2.1,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1679,10 +1811,10 @@
       "entity_id": "belize",
       "field_key": "economy.gdp_growth_real",
       "period": "2024",
-      "fresh": 3.5,
+      "fresh": 2.9,
       "factbook": 8.2,
-      "diff_pct": 57.3,
-      "diff_points": 4.7,
+      "diff_pct": 64.6,
+      "diff_points": 5.3,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1694,28 +1826,6 @@
       "factbook": 4.1,
       "diff_pct": 56.1,
       "diff_points": 2.3,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "malta",
-      "field_key": "economy.gdp_growth_real",
-      "period": "2023",
-      "fresh": 10.6,
-      "factbook": 6.8,
-      "diff_pct": 55.9,
-      "diff_points": 3.8,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "ireland",
-      "field_key": "economy.gdp_growth_real",
-      "period": "2023",
-      "fresh": -2.5,
-      "factbook": -5.5,
-      "diff_pct": 54.5,
-      "diff_points": 3,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1742,6 +1852,28 @@
       "definition_note": null
     },
     {
+      "entity_id": "ireland",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": -3.3,
+      "factbook": -5.5,
+      "diff_pct": 40,
+      "diff_points": 2.2,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "fiji",
+      "field_key": "economy.gdp_growth_real",
+      "period": "2023",
+      "fresh": 9.8,
+      "factbook": 7.5,
+      "diff_pct": 30.7,
+      "diff_points": 2.3,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "kyrgyzstan",
       "field_key": "economy.gdp_growth_real",
       "period": "2024",
@@ -1753,13 +1885,24 @@
       "definition_note": null
     },
     {
-      "entity_id": "aruba",
-      "field_key": "economy.gdp_growth_real",
-      "period": "2022",
-      "fresh": 10.6,
-      "factbook": 8.5,
-      "diff_pct": 24.7,
-      "diff_points": 2.1,
+      "entity_id": "central-african-republic",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 4290398571,
+      "factbook": 2752000000,
+      "diff_pct": 55.9,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "guinea",
+      "field_key": "economy.gdp_nominal",
+      "period": "2024",
+      "fresh": 38517218039,
+      "factbook": 25334000000,
+      "diff_pct": 52,
+      "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -1767,9 +1910,9 @@
       "entity_id": "burundi",
       "field_key": "economy.gdp_nominal",
       "period": "2024",
-      "fresh": 3037579858,
+      "fresh": 3044885483,
       "factbook": 2162000000,
-      "diff_pct": 40.5,
+      "diff_pct": 40.8,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1797,6 +1940,17 @@
       "definition_note": null
     },
     {
+      "entity_id": "lebanon",
+      "field_key": "economy.gdp_nominal",
+      "period": "2023",
+      "fresh": 25938894935,
+      "factbook": 20079000000,
+      "diff_pct": 29.2,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "angola",
       "field_key": "economy.gdp_nominal",
       "period": "2024",
@@ -1819,6 +1973,50 @@
       "definition_note": null
     },
     {
+      "entity_id": "guinea",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2024",
+      "fresh": 6348,
+      "factbook": 4000,
+      "diff_pct": 58.7,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2023",
+      "fresh": 1745,
+      "factbook": 1100,
+      "diff_pct": 58.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "guinea",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2023",
+      "fresh": 6107,
+      "factbook": 3900,
+      "diff_pct": 56.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "economy.gdp_per_capita_ppp",
+      "period": "2024",
+      "fresh": 1712,
+      "factbook": 1100,
+      "diff_pct": 55.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
       "entity_id": "zimbabwe",
       "field_key": "economy.gdp_per_capita_ppp",
       "period": "2023",
@@ -1833,9 +2031,9 @@
       "entity_id": "zimbabwe",
       "field_key": "economy.gdp_per_capita_ppp",
       "period": "2024",
-      "fresh": 5212,
+      "fresh": 5215,
       "factbook": 3500,
-      "diff_pct": 48.9,
+      "diff_pct": 49,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
@@ -1885,6 +2083,50 @@
       "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
     },
     {
+      "entity_id": "guinea",
+      "field_key": "economy.gdp_ppp",
+      "period": "2024",
+      "fresh": 93662932007,
+      "factbook": 59439000000,
+      "diff_pct": 57.6,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "guinea",
+      "field_key": "economy.gdp_ppp",
+      "period": "2023",
+      "fresh": 87972364017,
+      "factbook": 56251000000,
+      "diff_pct": 56.4,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "economy.gdp_ppp",
+      "period": "2024",
+      "fresh": 9128360474,
+      "factbook": 5926000000,
+      "diff_pct": 54,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
+      "entity_id": "central-african-republic",
+      "field_key": "economy.gdp_ppp",
+      "period": "2023",
+      "fresh": 8989948851,
+      "factbook": 5836000000,
+      "diff_pct": 54,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
+    },
+    {
       "entity_id": "zimbabwe",
       "field_key": "economy.gdp_ppp",
       "period": "2023",
@@ -1899,9 +2141,9 @@
       "entity_id": "zimbabwe",
       "field_key": "economy.gdp_ppp",
       "period": "2024",
-      "fresh": 86696647982,
+      "fresh": 86752557887,
       "factbook": 57391000000,
-      "diff_pct": 51.1,
+      "diff_pct": 51.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": "The CIA World Factbook and the World Bank price GDP at purchasing power parity against different benchmark years and revisions, so their figures for the same year can differ."
@@ -1921,7 +2163,7 @@
       "entity_id": "nigeria",
       "field_key": "economy.gdp_ppp",
       "period": "2023",
-      "fresh": 1787286846905,
+      "fresh": 1787286846906,
       "factbook": 1275000000000,
       "diff_pct": 40.2,
       "diff_points": null,
@@ -1954,9 +2196,9 @@
       "entity_id": "the-gambia",
       "field_key": "economy.imports",
       "period": "2024",
-      "fresh": 803756501,
+      "fresh": 802282931,
       "factbook": 1549000000,
-      "diff_pct": 48.1,
+      "diff_pct": 48.2,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -1973,34 +2215,12 @@
       "definition_note": null
     },
     {
-      "entity_id": "guinea",
-      "field_key": "economy.imports",
-      "period": "2023",
-      "fresh": 11584168920,
-      "factbook": 8365000000,
-      "diff_pct": 38.5,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
       "entity_id": "mauritius",
       "field_key": "economy.imports",
       "period": "2023",
-      "fresh": 11015762508,
+      "fresh": 11182947486,
       "factbook": 8026999999.999999,
-      "diff_pct": 37.2,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "lebanon",
-      "field_key": "economy.imports",
-      "period": "2023",
-      "fresh": 14788907443,
-      "factbook": 23313000000,
-      "diff_pct": 36.6,
+      "diff_pct": 39.3,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -2017,34 +2237,23 @@
       "definition_note": null
     },
     {
+      "entity_id": "guinea",
+      "field_key": "economy.imports",
+      "period": "2023",
+      "fresh": 5615070145,
+      "factbook": 8365000000,
+      "diff_pct": 32.9,
+      "diff_points": null,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "timor-leste",
       "field_key": "economy.imports",
       "period": "2024",
-      "fresh": 1583732800,
+      "fresh": 1586968300,
       "factbook": 1197000000,
-      "diff_pct": 32.3,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "somalia",
-      "field_key": "economy.imports",
-      "period": "2024",
-      "fresh": 11861000000,
-      "factbook": 9002000000,
-      "diff_pct": 31.8,
-      "diff_points": null,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "lebanon",
-      "field_key": "economy.imports",
-      "period": "2022",
-      "fresh": 16806427844,
-      "factbook": 24536000000,
-      "diff_pct": 31.5,
+      "diff_pct": 32.6,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -2171,6 +2380,28 @@
       "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
     },
     {
+      "entity_id": "mauritius",
+      "field_key": "economy.public_debt",
+      "period": "2019",
+      "fresh": 53,
+      "factbook": 58,
+      "diff_pct": 8.6,
+      "diff_points": 5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
+    },
+    {
+      "entity_id": "iraq",
+      "field_key": "economy.public_debt",
+      "period": "2018",
+      "fresh": 29.6,
+      "factbook": 27.4,
+      "diff_pct": 8,
+      "diff_points": 2.2,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
+    },
+    {
       "entity_id": "jamaica",
       "field_key": "economy.public_debt",
       "period": "2020",
@@ -2215,6 +2446,17 @@
       "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
     },
     {
+      "entity_id": "south-africa",
+      "field_key": "economy.public_debt",
+      "period": "2022",
+      "fresh": 72.7,
+      "factbook": 76.2,
+      "diff_pct": 4.6,
+      "diff_points": 3.5,
+      "source_id": "wb-wdi",
+      "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
+    },
+    {
       "entity_id": "hungary",
       "field_key": "economy.public_debt",
       "period": "2022",
@@ -2229,32 +2471,43 @@
       "entity_id": "united-kingdom",
       "field_key": "economy.public_debt",
       "period": "2023",
-      "fresh": 136.1,
+      "fresh": 135.3,
       "factbook": 138.6,
-      "diff_pct": 1.8,
-      "diff_points": 2.5,
+      "diff_pct": 2.4,
+      "diff_points": 3.3,
       "source_id": "wb-wdi",
       "definition_note": "The World Bank series counts central government debt only; the CIA World Factbook figure often covered general government debt, which is larger."
     },
     {
-      "entity_id": "marshall-islands",
+      "entity_id": "north-macedonia",
       "field_key": "economy.remittances",
       "period": "2023",
-      "fresh": 22.3,
-      "factbook": 13.3,
-      "diff_pct": 67.7,
-      "diff_points": 9,
+      "fresh": 11.7,
+      "factbook": 2.9,
+      "diff_pct": 303.4,
+      "diff_points": 8.8,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
+      "entity_id": "north-macedonia",
+      "field_key": "economy.remittances",
+      "period": "2024",
+      "fresh": 10.6,
+      "factbook": 2.7,
+      "diff_pct": 292.6,
+      "diff_points": 7.9,
       "source_id": "wb-wdi",
       "definition_note": null
     },
     {
       "entity_id": "marshall-islands",
       "field_key": "economy.remittances",
-      "period": "2022",
-      "fresh": 19.9,
-      "factbook": 13.6,
-      "diff_pct": 46.3,
-      "diff_points": 6.3,
+      "period": "2023",
+      "fresh": 22.2,
+      "factbook": 13.3,
+      "diff_pct": 66.9,
+      "diff_points": 8.9,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -2270,13 +2523,13 @@
       "definition_note": null
     },
     {
-      "entity_id": "liberia",
+      "entity_id": "lebanon",
       "field_key": "economy.remittances",
-      "period": "2022",
-      "fresh": 21.9,
-      "factbook": 17.2,
-      "diff_pct": 27.3,
-      "diff_points": 4.7,
+      "period": "2023",
+      "fresh": 25.1,
+      "factbook": 33.3,
+      "diff_pct": 24.6,
+      "diff_points": 8.2,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -2317,10 +2570,10 @@
       "entity_id": "tonga",
       "field_key": "economy.remittances",
       "period": "2023",
-      "fresh": 43,
+      "fresh": 42.8,
       "factbook": 50,
-      "diff_pct": 14,
-      "diff_points": 7,
+      "diff_pct": 14.4,
+      "diff_points": 7.2,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -2446,13 +2699,24 @@
       "definition_note": null
     },
     {
+      "entity_id": "tanzania",
+      "field_key": "people.literacy",
+      "period": "2022",
+      "fresh": 83,
+      "factbook": 78.2,
+      "diff_pct": 6.1,
+      "diff_points": 4.8,
+      "source_id": "wb-wdi",
+      "definition_note": "Literacy figures come from censuses and surveys with different years and definitions of literacy."
+    },
+    {
       "entity_id": "timor-leste",
       "field_key": "people.literacy",
       "period": "2022",
-      "fresh": 69.4,
+      "fresh": 70.2,
       "factbook": 72.5,
-      "diff_pct": 4.3,
-      "diff_points": 3.1,
+      "diff_pct": 3.2,
+      "diff_points": 2.3,
       "source_id": "wb-wdi",
       "definition_note": "Literacy figures come from censuses and surveys with different years and definitions of literacy."
     },
@@ -2537,9 +2801,9 @@
       "entity_id": "moldova",
       "field_key": "people.population",
       "period": "2025",
-      "fresh": 2360527,
+      "fresh": 2377108,
       "factbook": 3578930,
-      "diff_pct": 34,
+      "diff_pct": 33.6,
       "diff_points": null,
       "source_id": "wb-wdi",
       "definition_note": null
@@ -2567,13 +2831,13 @@
       "definition_note": null
     },
     {
-      "entity_id": "georgia",
+      "entity_id": "qatar",
       "field_key": "people.population_growth",
       "period": "2025",
-      "fresh": 3.18,
-      "factbook": -0.45,
-      "diff_pct": 806.7,
-      "diff_points": 3.63,
+      "fresh": -8.98,
+      "factbook": 0.57,
+      "diff_pct": 1675.4,
+      "diff_points": 9.55,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -2589,24 +2853,13 @@
       "definition_note": null
     },
     {
-      "entity_id": "qatar",
-      "field_key": "people.population_growth",
-      "period": "2025",
-      "fresh": 3.92,
-      "factbook": 0.57,
-      "diff_pct": 587.7,
-      "diff_points": 3.35,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
       "entity_id": "armenia",
       "field_key": "people.population_growth",
       "period": "2025",
-      "fresh": 1.74,
+      "fresh": 1.73,
       "factbook": -0.45,
-      "diff_pct": 486.7,
-      "diff_points": 2.19,
+      "diff_pct": 484.4,
+      "diff_points": 2.18,
       "source_id": "wb-wdi",
       "definition_note": null
     },
@@ -2644,6 +2897,17 @@
       "definition_note": null
     },
     {
+      "entity_id": "syria",
+      "field_key": "people.population_growth",
+      "period": "2025",
+      "fresh": 4.35,
+      "factbook": 1.63,
+      "diff_pct": 166.9,
+      "diff_points": 2.72,
+      "source_id": "wb-wdi",
+      "definition_note": null
+    },
+    {
       "entity_id": "oman",
       "field_key": "people.population_growth",
       "period": "2025",
@@ -2651,17 +2915,6 @@
       "factbook": 1.7,
       "diff_pct": 132.9,
       "diff_points": 2.26,
-      "source_id": "wb-wdi",
-      "definition_note": null
-    },
-    {
-      "entity_id": "syria",
-      "field_key": "people.population_growth",
-      "period": "2025",
-      "fresh": 3.77,
-      "factbook": 1.63,
-      "diff_pct": 131.3,
-      "diff_points": 2.14,
       "source_id": "wb-wdi",
       "definition_note": null
     },

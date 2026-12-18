@@ -1,0 +1,49 @@
+{
+ "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
+ "iso2": "SH",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"AC","name":"Ascension","iso_3166_2":"SH-AC",
+   "add": [
+    {"date":"2025-05-29","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2026-05-14","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2027-05-06","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2028-05-25","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"}
+   ],
+   "remove": []},
+  {"code":"HL","name":"Saint Helena","iso_3166_2":"SH-HL",
+   "add": [
+    {"date":"2025-05-21","kind":"holiday","name":"Saint Helena Day","holiday_id":"sh-saint-helena-day"},
+    {"date":"2026-05-21","kind":"holiday","name":"Saint Helena Day","holiday_id":"sh-saint-helena-day"},
+    {"date":"2027-05-21","kind":"holiday","name":"Saint Helena Day","holiday_id":"sh-saint-helena-day"},
+    {"date":"2028-05-21","kind":"holiday","name":"Saint Helena Day","holiday_id":"sh-saint-helena-day"},
+    {"date":"2028-05-22","kind":"observed","name":"Saint Helena Day (observed)","holiday_id":"sh-saint-helena-day"}
+   ],
+   "remove": []},
+  {"code":"TA","name":"Tristan da Cunha","iso_3166_2":"SH-TA",
+   "add": [
+    {"date":"2025-05-29","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2025-05-30","kind":"holiday","name":"Ratting Day","holiday_id":"sh-ratting-day"},
+    {"date":"2025-08-14","kind":"holiday","name":"Anniversary Day","holiday_id":"sh-anniversary-day"},
+    {"date":"2026-05-14","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2026-08-14","kind":"holiday","name":"Anniversary Day","holiday_id":"sh-anniversary-day"},
+    {"date":"2027-05-06","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2027-08-14","kind":"holiday","name":"Anniversary Day","holiday_id":"sh-anniversary-day"},
+    {"date":"2028-05-25","kind":"holiday","name":"Ascension Day","holiday_id":"sh-ascension-day"},
+    {"date":"2028-08-14","kind":"holiday","name":"Anniversary Day","holiday_id":"sh-anniversary-day"}
+   ],
+   "remove": []}
+ ]
+}

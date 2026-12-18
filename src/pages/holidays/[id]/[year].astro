@@ -6,7 +6,7 @@ import { titleCase } from '../../../lib/title-case.js';
 // one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
 import Base from '../../../layouts/Base.astro';
 import { getEntity, currentValues, flagEmoji, nameIn, NameIn, possessive, SITE } from '../../../lib/data.js';
-import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate, isExtraDayOff, makeupDays, calendarYear } from '../../../lib/holidays.js';
+import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate, isExtraDayOff, makeupDays, calendarYear, regionalHolidays } from '../../../lib/holidays.js';
 import { getLicenses } from '../../../lib/data.js';
 import { breadcrumbs, fitDescription } from '../../../lib/seo.js';
 import { holidayImage, drawnImageObject } from '../../../lib/page-images.js';
@@ -33,18 +33,21 @@ const years = [...holidayYears().get(id).keys()].sort();
 const onWeekend = rows.filter((r) => weekend.includes(r.day) && !r.names.every(isExtraDayOff));
 const first = rows[0], last = rows.at(-1);
 const title = `${The} public holidays ${year}: all ${n} dates`;
+const reg = regionalHolidays(id, year);
 const description = fitDescription([
   `${The} has ${n} public holidays in ${year}.`,
   `First: ${first.names[0]} on ${first.day} ${first.label}.`,
   breaks.length ? `${breaks.length} long weekend${breaks.length === 1 ? '' : 's'} of 3 days or more.` : '',
-  'Dates, weekdays and a calendar file.',
+  reg ? `Dates, a calendar file, and holidays in all ${reg.count} ${reg.word[1]}.` : 'Dates, weekdays and a calendar file.',
 ]);
+const regList = (xs, max = 8) => (xs.length > max + 2 ? `${xs.slice(0, max).join(', ')} and ${xs.length - max} more` : listText(xs));
 const listText = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const qa = [
   { id: 'how-many', q: `How many public holidays does ${the} have in ${year}?`, a: `${The} has ${n} public holidays in ${year}, from ${first.names[0]} on ${first.day} ${first.label} to ${last.names[0]} on ${last.day} ${last.label} (${src.short_name}).` },
   breaks.length ? { id: 'long-weekends', q: `What are the long weekends in ${the} in ${year}?`, a: `${breaks.length === 1 ? 'There is one break' : `There are ${breaks.length} breaks`} of three days or more: ${listText(breaks.slice(0, 6).map((b) => `${shortDate(b.from)} to ${shortDate(b.to)} (${b.days} days, ${b.names[0]})`))}${breaks.length > 6 ? ', and more below' : ''}.` } : null,
   { id: 'weekend', q: `Which ${year} holidays in ${the} fall on a weekend?`, a: onWeekend.length ? `${listText(onWeekend.map((r) => `${r.names[0]} (${r.day} ${r.label})`))}. Some countries give a substitute day off; where they do, it is listed as "observed".` : `None of ${possessive(the)} ${year} public holidays fall on a weekend (${weekend}).` },
   makeup.length ? { id: 'makeup-workdays', q: `Which weekend days are working days in ${the} in ${year}?`, a: `${makeup.length === 1 ? 'One weekend day is a working day' : `${makeup.length} weekend days are working days`} in ${year}, to make up for weekdays given off next to holidays: ${listText(makeup.map((m) => `${dayOfWeek(m.date)} ${shortDate(m.date)}`))}${official ? ` (${src.short_name})` : ''}.` } : null,
+  reg && reg.only.length ? { id: 'regional', q: `Which ${year} holidays in ${the} apply only in some ${reg.word[1]}?`, a: `${reg.only.length} holiday${reg.only.length === 1 ? ' is' : 's are'} kept in some ${reg.word[1]} but not nationwide in ${year}, for example ${listText(reg.only.slice(0, 4).map((h) => `${h.name} on ${shortDate(h.date)} (${regList(h.regions, 3)})`))}. ${reg.skipped.length ? `Some ${reg.word[1]} also do not keep ${listText(reg.skipped.slice(0, 3).map((h) => h.name))}. ` : ''}Working days range from ${Math.min(...reg.working.map((w) => w.working_days))} to ${Math.max(...reg.working.map((w) => w.working_days))} across the ${reg.count} ${reg.word[1]} (${src.short_name}).` } : null,
   cy ? { id: 'working-days', q: `How many working days does ${the} have in ${year}?`, a: `${cy.working_days} working days, counting weekdays outside the ${weekend} weekend, minus public holidays and days off${makeup.length ? ', plus make-up working days' : ''}. ${cy.status === 'predicted' ? 'This is predicted from holiday rules; an official announcement can change it.' : `Confirmed by ${src.short_name}${cy.notice?.number ? ` ${cy.notice.number}` : ''}.`}` } : null,
 ].filter(Boolean);
 const path = `/holidays/${id}/${year}/`;
@@ -55,6 +58,8 @@ const jsonld = [
     dateModified: obs.retrieved_at, primaryImageOfPage: { '@id': calLd['@id'] }, image: calLd },
   { '@type': 'ItemList', '@id': `${SITE}${path}#list`, name: `Public holidays in ${e.name}, ${year}`, numberOfItems: rows.length,
     itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.names.join(' / ')}: ${r.day} ${r.label} ${year}` })) },
+  ...(reg && reg.only.length ? [{ '@type': 'ItemList', '@id': `${SITE}${path}#regional`, name: `Holidays kept only in some ${reg.word[1]} of ${e.name}, ${year}`, numberOfItems: reg.only.length,
+    itemListElement: reg.only.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: `${h.name}: ${shortDate(h.date)} ${year} (${h.regions.join(', ')})` })) }] : []),
   breadcrumbs([['Public holidays', '/holidays/'], [e.name, `/country/${id}/`], [year, path]]),
   { '@type': 'FAQPage', '@id': `${SITE}${path}#faq`, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${SITE}${path}#${x.id}` } })) },
 ];
@@ -121,6 +126,44 @@ const jsonld = [
         {bridges.map((b) => <li>Take <strong>{b.weekday} {shortDate(b.day)}</strong> off for {b.days} days in a row ({shortDate(b.from)} to {shortDate(b.to)}), around {b.holiday}.</li>)}
       </ul>
       <p class="muted small">Assumes a {weekend} weekend and that only public holidays are days off.</p>
+    </section>
+  )}
+
+  {reg && (
+    <section>
+      <h2 id="regional-holidays">Holidays by {reg.word[0]} in {year}</h2>
+      <p>The list above is national. {The} has {reg.count} {reg.word[1]} with their own holiday rules: some add days off, and some do not keep a national holiday. Each one also has a full business-day calendar in the <a href={reg.api}>regional calendars JSON</a> and the <a href="/business-day-api/">business-day API</a> (for example <code>/v1/workdays/{reg.example}/check?date={year}-07-01</code>).</p>
+      {reg.only.length > 0 && (
+        <div class="table-wrap">
+          <table>
+            <caption>Holidays kept only in some {reg.word[1]}, {year}</caption>
+            <thead><tr><th>Date</th><th>Holiday</th><th>Where</th></tr></thead>
+            <tbody>
+              {reg.only.map((h) => <tr><td><time datetime={h.date}>{shortDate(h.date)}</time></td><td>{h.name}{h.local_name ? <span class="muted"> ({h.local_name})</span> : ''}</td><td>{regList(h.regions, 12)}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {reg.skipped.length > 0 && (
+        <>
+          <h3 id="not-kept-everywhere">National holidays not kept everywhere</h3>
+          <ul>
+            {reg.skipped.map((h) => <li><strong>{h.name}</strong> ({shortDate(h.date)}) is a normal working day in {regList(h.regions, 12)}.</li>)}
+          </ul>
+        </>
+      )}
+      <details>
+        <summary>Working days in {year} by {reg.word[0]}</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>{titleCase(reg.word[0])}</th><th>Code</th><th>Working days</th></tr></thead>
+            <tbody>
+              {reg.working.map((w) => <tr><td>{w.name}</td><td><code>{w.place}</code></td><td>{w.working_days}{w.weekend ? <span class="muted"> ({w.weekend.join(' and ')} weekend)</span> : ''}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="muted small">Regional dates are predicted from holiday rules ({src.short_name}). Local governments can add one-off days. Observed substitute days are in the regional calendars JSON.</p>
     </section>
   )}
 

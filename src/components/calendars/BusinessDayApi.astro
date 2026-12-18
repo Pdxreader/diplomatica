@@ -5,7 +5,7 @@
 // Rendered by /business-day-api/ and /{lang}/business-day-api/.
 import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
-import { getCalendars, getCalendar } from '../../lib/calendars.js';
+import { getCalendars, getCalendar, getSubdivisionFiles } from '../../lib/calendars.js';
 import { makeCalendar, dayInfo, nextWorkingDay } from '../../lib/workdays.js';
 import { holidayImage, drawnImageObject } from '../../lib/page-images.js';
 import { workdayStrings } from '../../i18n/workdays.js';
@@ -25,6 +25,8 @@ const fmtDate = (iso) => new Intl.DateTimeFormat(intl, { day: 'numeric', month: 
 const fmtWeekday = (iso) => new Intl.DateTimeFormat(intl, { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const cals = [...getCalendars().values()];
 const total = cals.length;
+const subFiles = [...getSubdivisionFiles().values()];
+const regionTotal = subFiles.reduce((a, f) => a + f.subdivisions.length, 0);
 
 // Worked examples from China's 2027 calendar (State Council notice).
 const cn = getCalendar('china');
@@ -97,6 +99,7 @@ const noticeUrl = (y) => y.notice?.url;
           {EP.map(([k, path]) => <tr><td><code>{path}</code></td><td>{W.ep[k]}</td></tr>)}
           <tr><td><a href="/v1/calendars/china.json"><code>/v1/calendars/&#123;country&#125;.json</code></a></td><td>{W.ep.calendar}</td></tr>
           <tr><td><a href="/v1/calendars/status.json"><code>/v1/calendars/status.json</code></a></td><td>{W.ep.status}</td></tr>
+          <tr><td><a href="/v1/calendars/united-states/subdivisions.json"><code>/v1/calendars/&#123;country&#125;/subdivisions.json</code></a></td><td>{W.ep.regions}</td></tr>
         </tbody>
       </table>
     </div>
@@ -107,6 +110,14 @@ const noticeUrl = (y) => y.notice?.url;
     <pre><code>curl "{SITE}/v1/workdays/china/add?date=2027-09-30&amp;days=3"
 curl -X POST {SITE}/v1/workdays/batch -H "content-type: application/json" \
   -d '&#123;"requests":[&#123;"country":"CN","op":"check","date":"2027-01-31"&#125;,&#123;"country":"JP","op":"next","date":"2027-05-03"&#125;]&#125;'</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="h-regional">
+    <h2 id="h-regional">{W.regionalH}</h2>
+    <p>{W.regionalText(n(regionTotal), n(subFiles.length))}</p>
+    <pre><code>curl "{SITE}/v1/workdays/US-CA/check?date=2027-03-31"
+curl "{SITE}/v1/workdays/canada/between?start=2027-01-01&amp;end=2027-12-31&amp;region=QC"</code></pre>
+    <p class="small">{list(lang, subFiles.map((f) => placeName(getEntity(f.entity_id), lang)).sort((a, b) => a.localeCompare(b, intl)))}</p>
   </section>
 
   <section class="section" aria-labelledby="h-kinds">

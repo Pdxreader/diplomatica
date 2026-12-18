@@ -1,11 +1,13 @@
-// Business-day math API: /v1/workdays/{country}/{check|next|add|between} and POST /v1/workdays/batch.
+// Business-day math API: /v1/workdays/{country}/{check|next|previous|add|between|calendar} and POST /v1/workdays/batch.
+// {country} can be a state or province as an ISO 3166-2 code (US-CA), or pass ?region=.
 // Runs as a Cloudflare Pages Function (functions/v1/workdays/[[path]].js) and as a Netlify
 // Function on the standby copy. It reads the static calendars from the same deployment
 // (/v1/calendars/{id}.json), so it needs no database or keys. Free, no key, for now.
+import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion } from '../lib/subdivisions.js';
 import { makeCalendar, dayInfo, nextWorkingDay, addWorkingDays, countWorkingDays, checkRequire, statusesBetween, parseWeekend, parseDate, CalendarError } from '../lib/workdays.js';
 
 const SITE = 'https://diplomatica.io';
-const OPS = ['check', 'next', 'previous', 'add', 'between'];
+const OPS = ['check', 'next', 'previous', 'add', 'between', 'calendar'];
 const MAX_BATCH = 1000;
 const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'x-content-type-options': 'nosniff' };
 
@@ -26,10 +28,14 @@ export const HELP = {
     previous: `${SITE}/v1/workdays/{country}/previous?date=2027-02-15`,
     add: `${SITE}/v1/workdays/{country}/add?date=2027-09-30&days=3`,
     between: `${SITE}/v1/workdays/{country}/between?start=2027-01-01&end=2027-12-31`,
+    calendar: `${SITE}/v1/workdays/US-CA/calendar?year=2027`,
+    regional: `${SITE}/v1/workdays/DE-BY/check?date=2027-08-15`,
     batch: `POST ${SITE}/v1/workdays/batch {"requests":[{"country":"china","op":"check","date":"2027-01-31"}]}`,
   },
   parameters: {
-    country: 'Diplomatica id (china), ISO 3166 alpha-2 (CN) or alpha-3 (CHN)',
+    country: 'Diplomatica id (china), ISO 3166 alpha-2 (CN) or alpha-3 (CHN), or a state/province as an ISO 3166-2 code (US-CA, DE-BY, CA-QC)',
+    region: 'Optional state, province or region: code (CA), ISO 3166-2 code (US-CA) or name (California). Lists: /v1/calendars/{country}/subdivisions.json',
+    year: 'calendar only: the year to list (defaults to every year covered)',
     weekend: 'Optional weekend override: day names such as "fri,sat", ISO numbers 1-7, or "none"',
     require: 'Optional: "confirmed" or "gazetted". Fails with 422 calendar_not_confirmed if a year in the range is still predicted.',
     inclusive: 'next/previous only: "true" returns the date itself when it is a working day',
@@ -40,21 +46,38 @@ export function createWorkdays(loadJson) {
   const cache = new Map();
   const get = (p) => { if (!cache.has(p)) cache.set(p, loadJson(p)); return cache.get(p); };
 
-  async function findCalendar(q) {
+  // A country (or "US-CA" style place) and an optional region -> the calendar to use.
+  async function findCalendar(q, region) {
     const status = await get('/v1/calendars/status.json');
-    const n = String(q ?? '').trim().toLowerCase();
-    const hit = status.data.find((c) => c.id === n || c.iso2?.toLowerCase() === n || c.iso3?.toLowerCase() === n);
+    const find = (x) => { const n = String(x ?? '').trim().toLowerCase(); return status.data.find((c) => c.id === n || c.iso2?.toLowerCase() === n || c.iso3?.toLowerCase() === n); };
+    let hit = find(q);
+    const place = !hit && splitPlace(q);
+    if (place) { hit = find(place.country); region = region || place.region; }
     if (!hit) throw new CalendarError('unknown_country', `No calendar for "${q}". See ${SITE}/v1/calendars/status.json for the places covered.`, 404);
-    return get(`/v1/calendars/${hit.id}.json`);
+    const national = await get(`/v1/calendars/${hit.id}.json`);
+    if (region == null || region === '') return national;
+    if (!hit.subdivisions) throw new CalendarError('unknown_region', `No regional calendars for ${hit.name}; only the national calendar (${SITE}/v1/calendars/${hit.id}.json).`, 404);
+    const file = await get(`/v1/calendars/${hit.id}/subdivisions.json`);
+    if (isNationalRegion(file, region)) return national;
+    const r = findSubdivision(file, region);
+    if (!r) throw new CalendarError('unknown_region', `No region "${region}" in ${hit.name}. Known: ${regionList(file).map((x) => `${x.place} (${x.name})`).join(', ')}.`, 404);
+    return mergeSubdivision(national, file, r);
   }
 
   // One operation. `p` holds the query parameters as strings (or numbers in a batch).
   async function run(country, op, p) {
     if (!OPS.includes(op)) throw new CalendarError('unknown_op', `Unknown operation "${op}". Use one of: ${OPS.join(', ')}.`, 404);
-    const raw = await findCalendar(country);
+    const raw = await findCalendar(country, p.region);
     const cal = makeCalendar(raw, { weekend: parseWeekend(p.weekend) });
-    const out = { country: raw.entity.id, name: raw.entity.name, op };
+    const out = { country: raw.entity.id, name: raw.entity.name, ...(raw.subdivision?.place ? { region: raw.subdivision } : {}), op };
     let a, b;
+    if (op === 'calendar') {
+      const y = p.year == null || p.year === '' ? null : Number(p.year);
+      if (y != null && !raw.years.some((x) => x.year === y)) throw new CalendarError('out_of_range', `This calendar covers ${raw.years.map((x) => x.year).join(', ')}.`);
+      const keep = (d) => y == null || d.date.startsWith(String(y));
+      return { ...out, year: y ?? undefined, weekend: raw.weekend_names, years: raw.years.filter((x) => y == null || x.year === y),
+        days: raw.days.filter(keep), sources: raw.sources, notes: raw.notes, url: raw.url, ...(raw.national_calendar ? { national_calendar: raw.national_calendar } : {}), cite: raw.cite };
+    }
     if (op === 'between') {
       a = parseDate(p.start, 'start'); b = parseDate(p.end, 'end');
       checkRequire(cal, a, b, p.require);
@@ -84,7 +107,7 @@ export function createWorkdays(loadJson) {
       }),
       as_of: raw.as_of,
     };
-    out.cite = `${raw.entity.name} business-day calendar, Diplomatica Factbook (${SITE}/v1/calendars/${raw.entity.id}.json).`;
+    out.cite = raw.subdivision ? raw.cite : `${raw.entity.name} business-day calendar, Diplomatica Factbook (${SITE}/v1/calendars/${raw.entity.id}.json).`;
     return out;
   }
 
@@ -110,7 +133,7 @@ export function createWorkdays(loadJson) {
         return json({ count: results.length, results });
       }
       if (request.method !== 'GET') return json({ error: { code: 'method_not_allowed', message: 'Use GET' } }, 405);
-      if (parts.length !== 2) return json({ error: { code: 'not_found', message: 'Use /v1/workdays/{country}/{check|next|previous|add|between}' }, help: HELP }, 404);
+      if (parts.length !== 2) return json({ error: { code: 'not_found', message: 'Use /v1/workdays/{country}/{check|next|previous|add|between|calendar}' }, help: HELP }, 404);
       const p = Object.fromEntries(url.searchParams);
       return json(await run(decodeURIComponent(parts[0]), parts[1], p), 200, { 'cache-control': 'public, max-age=3600' });
     } catch (e) {

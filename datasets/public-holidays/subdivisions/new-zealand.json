@@ -1,0 +1,138 @@
+{
+ "entity_id": "new-zealand",
+ "iso2": "NZ",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"AUK","name":"Auckland","other_names":["Tāmaki-Makaurau","AU"],"iso_3166_2":"NZ-AUK",
+   "add": [
+    {"date":"2025-01-27","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2026-01-26","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2027-02-01","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2028-01-31","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"BOP","name":"Bay of Plenty","other_names":["Toi Moana","BP"],"iso_3166_2":"NZ-BOP",
+   "add": [],
+   "remove": []},
+  {"code":"CAN","name":"Canterbury","other_names":["Waitaha","CA"],"iso_3166_2":"NZ-CAN",
+   "add": [
+    {"date":"2025-11-14","kind":"holiday","name":"Canterbury Anniversary Day","holiday_id":"nz-canterbury-anniversary-day"},
+    {"date":"2026-11-13","kind":"holiday","name":"Canterbury Anniversary Day","holiday_id":"nz-canterbury-anniversary-day"},
+    {"date":"2027-11-12","kind":"holiday","name":"Canterbury Anniversary Day","holiday_id":"nz-canterbury-anniversary-day"},
+    {"date":"2028-11-17","kind":"holiday","name":"Canterbury Anniversary Day","holiday_id":"nz-canterbury-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"CIT","name":"Chatham Islands Territory","other_names":["Chatham Islands","Wharekauri","CI"],"iso_3166_2":"NZ-CIT",
+   "add": [
+    {"date":"2025-12-01","kind":"holiday","name":"Chatham Islands Anniversary Day","holiday_id":"nz-chatham-islands-anniversary-day"},
+    {"date":"2026-11-30","kind":"holiday","name":"Chatham Islands Anniversary Day","holiday_id":"nz-chatham-islands-anniversary-day"},
+    {"date":"2027-11-29","kind":"holiday","name":"Chatham Islands Anniversary Day","holiday_id":"nz-chatham-islands-anniversary-day"},
+    {"date":"2028-11-27","kind":"holiday","name":"Chatham Islands Anniversary Day","holiday_id":"nz-chatham-islands-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"GIS","name":"Gisborne","other_names":["Te Tairāwhiti","GI"],"iso_3166_2":"NZ-GIS",
+   "add": [],
+   "remove": []},
+  {"code":"HKB","name":"Hawke's Bay","other_names":["Te Matau-a-Māui","HB"],"iso_3166_2":"NZ-HKB",
+   "add": [
+    {"date":"2025-10-24","kind":"holiday","name":"Hawke's Bay Anniversary Day","holiday_id":"nz-hawke-s-bay-anniversary-day"},
+    {"date":"2026-10-23","kind":"holiday","name":"Hawke's Bay Anniversary Day","holiday_id":"nz-hawke-s-bay-anniversary-day"},
+    {"date":"2027-10-22","kind":"holiday","name":"Hawke's Bay Anniversary Day","holiday_id":"nz-hawke-s-bay-anniversary-day"},
+    {"date":"2028-10-20","kind":"holiday","name":"Hawke's Bay Anniversary Day","holiday_id":"nz-hawke-s-bay-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"MBH","name":"Marlborough","other_names":["MA"],"iso_3166_2":"NZ-MBH",
+   "add": [
+    {"date":"2025-11-03","kind":"holiday","name":"Marlborough Anniversary Day","holiday_id":"nz-marlborough-anniversary-day"},
+    {"date":"2026-11-02","kind":"holiday","name":"Marlborough Anniversary Day","holiday_id":"nz-marlborough-anniversary-day"},
+    {"date":"2027-11-01","kind":"holiday","name":"Marlborough Anniversary Day","holiday_id":"nz-marlborough-anniversary-day"},
+    {"date":"2028-10-30","kind":"holiday","name":"Marlborough Anniversary Day","holiday_id":"nz-marlborough-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"MWT","name":"Manawatū Whanganui","other_names":["Manawatū-Whanganui","MW"],"iso_3166_2":"NZ-MWT",
+   "add": [],
+   "remove": []},
+  {"code":"NSN","name":"Nelson","other_names":["Whakatū","NE"],"iso_3166_2":"NZ-NSN",
+   "add": [
+    {"date":"2025-02-03","kind":"holiday","name":"Nelson Anniversary Day","holiday_id":"nz-nelson-anniversary-day"},
+    {"date":"2026-02-02","kind":"holiday","name":"Nelson Anniversary Day","holiday_id":"nz-nelson-anniversary-day"},
+    {"date":"2027-02-01","kind":"holiday","name":"Nelson Anniversary Day","holiday_id":"nz-nelson-anniversary-day"},
+    {"date":"2028-01-31","kind":"holiday","name":"Nelson Anniversary Day","holiday_id":"nz-nelson-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"NTL","name":"Northland","other_names":["Te Taitokerau","NO"],"iso_3166_2":"NZ-NTL",
+   "add": [
+    {"date":"2025-01-27","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2026-01-26","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2027-02-01","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"},
+    {"date":"2028-01-31","kind":"holiday","name":"Auckland Anniversary Day","holiday_id":"nz-auckland-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"OTA","name":"Otago","other_names":["Ō Tākou","OT"],"iso_3166_2":"NZ-OTA",
+   "add": [
+    {"date":"2025-03-24","kind":"holiday","name":"Otago Anniversary Day","holiday_id":"nz-otago-anniversary-day"},
+    {"date":"2026-03-23","kind":"holiday","name":"Otago Anniversary Day","holiday_id":"nz-otago-anniversary-day"},
+    {"date":"2027-03-22","kind":"holiday","name":"Otago Anniversary Day","holiday_id":"nz-otago-anniversary-day"},
+    {"date":"2028-03-20","kind":"holiday","name":"Otago Anniversary Day","holiday_id":"nz-otago-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"STL","name":"Southland","other_names":["Te Taiao Tonga","SO"],"iso_3166_2":"NZ-STL",
+   "add": [
+    {"date":"2025-04-22","kind":"holiday","name":"Southland Anniversary Day","holiday_id":"nz-southland-anniversary-day"},
+    {"date":"2026-04-07","kind":"holiday","name":"Southland Anniversary Day","holiday_id":"nz-southland-anniversary-day"},
+    {"date":"2027-03-30","kind":"holiday","name":"Southland Anniversary Day","holiday_id":"nz-southland-anniversary-day"},
+    {"date":"2028-04-18","kind":"holiday","name":"Southland Anniversary Day","holiday_id":"nz-southland-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"TAS","name":"Tasman","other_names":["Te tai o Aorere","TS"],"iso_3166_2":"NZ-TAS",
+   "add": [],
+   "remove": []},
+  {"code":"TKI","name":"Taranaki","other_names":["TK"],"iso_3166_2":"NZ-TKI",
+   "add": [
+    {"date":"2025-03-10","kind":"holiday","name":"Taranaki Anniversary Day","holiday_id":"nz-taranaki-anniversary-day"},
+    {"date":"2026-03-09","kind":"holiday","name":"Taranaki Anniversary Day","holiday_id":"nz-taranaki-anniversary-day"},
+    {"date":"2027-03-08","kind":"holiday","name":"Taranaki Anniversary Day","holiday_id":"nz-taranaki-anniversary-day"},
+    {"date":"2028-03-13","kind":"holiday","name":"Taranaki Anniversary Day","holiday_id":"nz-taranaki-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"WGN","name":"Greater Wellington","other_names":["Te Pane Matua Taiao","Wellington","Te Whanganui-a-Tara","WG"],"iso_3166_2":"NZ-WGN",
+   "add": [
+    {"date":"2025-01-20","kind":"holiday","name":"Wellington Anniversary Day","holiday_id":"nz-wellington-anniversary-day"},
+    {"date":"2026-01-19","kind":"holiday","name":"Wellington Anniversary Day","holiday_id":"nz-wellington-anniversary-day"},
+    {"date":"2027-01-25","kind":"holiday","name":"Wellington Anniversary Day","holiday_id":"nz-wellington-anniversary-day"},
+    {"date":"2028-01-24","kind":"holiday","name":"Wellington Anniversary Day","holiday_id":"nz-wellington-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"WKO","name":"Waikato","other_names":["WK"],"iso_3166_2":"NZ-WKO",
+   "add": [],
+   "remove": []},
+  {"code":"WTC","name":"West Coast","other_names":["Te Tai o Poutini","WC"],"iso_3166_2":"NZ-WTC",
+   "add": [
+    {"date":"2025-12-01","kind":"holiday","name":"West Coast Anniversary Day","holiday_id":"nz-west-coast-anniversary-day"},
+    {"date":"2026-11-30","kind":"holiday","name":"West Coast Anniversary Day","holiday_id":"nz-west-coast-anniversary-day"},
+    {"date":"2027-11-29","kind":"holiday","name":"West Coast Anniversary Day","holiday_id":"nz-west-coast-anniversary-day"},
+    {"date":"2028-12-04","kind":"holiday","name":"West Coast Anniversary Day","holiday_id":"nz-west-coast-anniversary-day"}
+   ],
+   "remove": []},
+  {"code":"South Canterbury","name":"South Canterbury",
+   "add": [
+    {"date":"2025-09-22","kind":"holiday","name":"South Canterbury Anniversary Day","holiday_id":"nz-south-canterbury-anniversary-day"},
+    {"date":"2026-09-28","kind":"holiday","name":"South Canterbury Anniversary Day","holiday_id":"nz-south-canterbury-anniversary-day"},
+    {"date":"2027-09-27","kind":"holiday","name":"South Canterbury Anniversary Day","holiday_id":"nz-south-canterbury-anniversary-day"},
+    {"date":"2028-09-25","kind":"holiday","name":"South Canterbury Anniversary Day","holiday_id":"nz-south-canterbury-anniversary-day"}
+   ],
+   "remove": []}
+ ]
+}

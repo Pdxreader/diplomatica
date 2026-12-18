@@ -56,7 +56,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included."
+  "note": "National public holidays only. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
@@ -82,7 +82,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included."
+  "note": "National public holidays only. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "saint-helena-ascension-and-tristan-da-cunha",
