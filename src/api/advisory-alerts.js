@@ -8,7 +8,7 @@
 import { renderAlertFeed } from '../lib/alert-feed.js';
 import { alertLangs } from '../i18n/advisory-alerts.js';
 
-const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl'];
+const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl', 'nz', 'fr', 'tw'];
 const BASE = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'cache-control': 'public, max-age=1800', 'x-content-type-options': 'nosniff' };
 const bad = (code, message, status = 400) => new Response(JSON.stringify({ error: { code, message } }, null, 1), { status, headers: { ...BASE, 'content-type': 'application/json; charset=utf-8' } });
 

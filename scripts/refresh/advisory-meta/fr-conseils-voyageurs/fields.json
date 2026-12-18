@@ -1,0 +1,3 @@
+[
+ {"key": "travel.fr_vigilance_colour", "aliases": [], "category": "travel", "label": "France travel advice vigilance colour", "description": "The colour of the French government's travel advice, the highest for any zone of the country: green (1, normal vigilance), yellow (2, increased vigilance), orange (3, advised against except for compelling reasons) or red (4, formally advised against).", "unit": "colour (1-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]

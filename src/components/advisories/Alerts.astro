@@ -1,6 +1,6 @@
 ---
 // Travel advisory alerts, in any language (lang prop): every change to the travel advice of
-// the US, UK, Canadian, Japanese and Dutch governments, newest first, with free feeds for the
+// the US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese governments, newest first, with free feeds for the
 // whole world (static, beside this page) and for each country (the alert feed function,
 // /v1/advisories/alerts/{id}.xml|json, which costs no extra files). Rendered by
 // /travel-advisories/alerts/ and /{lang}/travel-advisories/alerts/. Data: src/lib/advisories.js.
@@ -32,8 +32,9 @@ const placeById = new Map(places.map((p) => [p.entity.id, p]));
 const alerts = advisoryAlerts();
 const asOf = advisoriesAsOf();
 const since = historySince();
-// Canada, Japan and the Netherlands joined on their first snapshot.
+// Canada, Japan and the Netherlands joined on their first snapshot; New Zealand, France and Taiwan later.
 const added = places.flatMap((p) => p.snapshots.filter((s) => s.issuer === 'ca').map((s) => s.retrieved_at)).sort()[0] ?? since;
+const added2 = places.flatMap((p) => p.snapshots.filter((s) => s.issuer === 'nz').map((s) => s.retrieved_at)).sort()[0] ?? added;
 const SHOWN = 60;
 const shown = alerts.slice(0, SHOWN).map((a) => ({ a, d: describeAlert(lang, a, pn(placeById.get(a.entity_id).entity)) }));
 const days = [...new Set(shown.map((x) => x.a.date))].map((date) => ({ date, items: shown.filter((x) => x.a.date === date) }));
@@ -111,7 +112,7 @@ const rssIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="tr
 
   <section class="section" aria-labelledby="h-latest">
     <h2 id="h-latest">{S.latestH}</h2>
-    <p class="muted small">{S.latestNote(period(lang, since), period(lang, added))}</p>
+    <p class="muted small">{S.latestNote(period(lang, since), period(lang, added), period(lang, added2))}</p>
     {days.length === 0 && <p>{S.none}</p>}
     {days.map((day) => (
       <div class="alert-day">

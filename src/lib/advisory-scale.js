@@ -3,7 +3,7 @@
 //
 //   1 normal precautions · 2 increased caution · 3 avoid non-essential travel · 4 do not travel
 // Each issuer's own levels map onto it as below. Where a feed says only that some part of
-// the country has a level (UK, Japan, Netherlands), the level is the highest for any part,
+// the country has a level (UK, Japan, Netherlands, France, Taiwan), the level is the highest for any part,
 // and `regional` is true when other parts are lower.
 
 export const LEVEL_TEXT = { 1: 'Normal precautions', 2: 'Increased caution', 3: 'Avoid non-essential travel', 4: 'Do not travel' };
@@ -19,6 +19,12 @@ export const ISSUERS = [
     norm: (n) => Math.min(4, n + 1), regional: (row) => !!row.regional },
   { id: 'nl', source: 'nl-reisadvies', field: 'travel.nl_travel_colour', country: 'Netherlands', name: 'Netherlands MFA', scale: 'Colour codes green, yellow, orange, red',
     norm: (n) => n, regional: (row) => !!row.regional },
+  { id: 'nz', source: 'nz-safetravel', field: 'travel.nz_advice_level', country: 'New Zealand', name: 'New Zealand MFAT (SafeTravel)', scale: 'Advice levels 1-4 (0 no advice level)',
+    norm: (n) => Math.max(1, n), regional: () => false },
+  { id: 'fr', source: 'fr-conseils-voyageurs', field: 'travel.fr_vigilance_colour', country: 'France', name: 'France MEAE (Conseils aux voyageurs)', scale: 'Vigilance colours green, yellow, orange, red',
+    norm: (n) => n, regional: (row) => !!row.regional },
+  { id: 'tw', source: 'tw-boca-travel', field: 'travel.tw_warning_level', country: 'Taiwan', name: 'Taiwan BOCA', scale: 'Warning levels 1-4: grey, yellow, orange, red (0 none)',
+    norm: (n) => Math.max(1, n), regional: (row) => !!row.regional },
 ];
 export const ISSUER = Object.fromEntries(ISSUERS.map((i) => [i.id, i]));
 
@@ -33,16 +39,20 @@ export function snapshotOf(iss, row, retrievedAt) {
 }
 
 // Median (halves rounded up, the cautious side), highest, and who said what. Needs two issuers.
+// A level that covers only part of a country (regional) counts one step lower in the median,
+// so border-zone warnings from several governments do not make the whole country "do not
+// travel"; the highest level still shows the strictest advice for any part.
+export const medianLevel = (x) => (x.regional ? Math.max(1, x.level_norm - 1) : x.level_norm);
 export function consensusOf(snaps) {
   const s = snaps.filter((x) => x.level_norm >= 1 && x.level_norm <= 4);
   if (s.length < 2) return null;
-  const lv = s.map((x) => x.level_norm).sort((a, b) => a - b);
+  const lv = s.map(medianLevel).sort((a, b) => a - b);
   const mid = lv.length / 2;
   const median = lv.length % 2 ? lv[Math.floor(mid)] : Math.ceil((lv[mid - 1] + lv[mid]) / 2);
-  const highest = lv.at(-1);
+  const highest = Math.max(...s.map((x) => x.level_norm));
   const top = s.filter((x) => x.level_norm === highest).map((x) => ISSUER[x.issuer].country);
   const issuers = s.map((x) => ISSUER[x.issuer].country);
-  const agree = new Set(lv).size === 1;
+  const agree = new Set(s.map((x) => x.level_norm)).size === 1 && !s.some((x) => x.regional);
   const text = agree
     ? `Level ${median} (${LEVEL_TEXT[median].toLowerCase()}): all ${s.length} governments agree`
     : `Level ${median} (${LEVEL_TEXT[median].toLowerCase()}) across ${s.length} governments; highest level ${highest} (${LEVEL_TEXT[highest].toLowerCase()}) from ${top.join(', ')}`;

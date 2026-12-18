@@ -1,0 +1,3 @@
+[
+ {"key": "travel.tw_warning_level", "aliases": [], "category": "travel", "label": "Taiwan travel warning level", "description": "The Taiwan government's travel warning level, the highest for the country or any listed area: grey reminder (1), yellow caution (2), orange avoid travel (3) or red leave as soon as possible (4); 0 means no level is issued.", "unit": "level (0-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]

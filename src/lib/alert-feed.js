@@ -16,7 +16,7 @@ const at = (d) => new Date(`${d}T12:00:00Z`);
 const L = (lang, p) => (lang === 'en' ? p : `/${lang}${p}`);
 export const nameOf = (names, id, lang) => names?.[id]?.[lang] ?? names?.[id]?.en ?? id;
 
-export function renderAlertFeed({ format = 'rss', lang = 'en', alerts, names, place = null, issuers = ['us', 'uk', 'ca', 'jp', 'nl'], self, limit = ALERT_FEED_LIMIT }) {
+export function renderAlertFeed({ format = 'rss', lang = 'en', alerts, names, place = null, issuers = ['us', 'uk', 'ca', 'jp', 'nl', 'nz', 'fr', 'tw'], self, limit = ALERT_FEED_LIMIT }) {
   const S = alertStrings(lang), A = advisoryStrings(lang);
   const govs = new Intl.ListFormat(intlOf(lang), { type: 'conjunction' }).format(issuers.map((i) => A.govs[i] ?? i));
   const placeName = place ? nameOf(names, place, lang) : null;

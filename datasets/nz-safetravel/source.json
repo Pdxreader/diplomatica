@@ -1,0 +1,13 @@
+{
+  "id": "nz-safetravel",
+  "publisher": "New Zealand Ministry of Foreign Affairs and Trade (SafeTravel)",
+  "dataset": "SafeTravel destinations and travel advisories",
+  "url": "https://www.safetravel.govt.nz/destinations",
+  "license_id": "cc-by-4.0",
+  "license_note": "SafeTravel content is licensed under CC BY 4.0, attributed to the Ministry of Foreign Affairs and Trade (https://www.safetravel.govt.nz/copyright). Logos, photos and site design are excluded and not used.",
+  "cadence": "updated as advice changes; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-18",
+  "short_name": "New Zealand MFAT",
+  "refresh": "npm run refresh:travel"
+}

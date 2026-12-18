@@ -4,7 +4,7 @@
 // Runs as a Cloudflare Pages Function (functions/v1/advisories/) and on the Netlify standby.
 const SITE = 'https://diplomatica.io';
 const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'cache-control': 'public, max-age=900', 'x-content-type-options': 'nosniff' };
-const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl'];
+const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl', 'nz', 'fr', 'tw'];
 const json = (body, status = 200) => new Response(JSON.stringify(body, null, 1), { status, headers: HEADERS });
 const bad = (code, message, status = 400) => json({ error: { code, message } }, status);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

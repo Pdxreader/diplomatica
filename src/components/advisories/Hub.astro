@@ -1,6 +1,6 @@
 ---
 // Travel advisories compared, in any language (lang prop): what the US, UK, Canadian,
-// Japanese and Dutch governments advise for every country, on one 1-4 scale, with a map
+// Japanese, Dutch, New Zealand, French and Taiwanese governments advise for every country, on one 1-4 scale, with a map
 // of the median level, the latest changes and links to each government's full advice.
 // Rendered by /travel-advisories/ and /{lang}/travel-advisories/. Data: src/lib/advisories.js.
 import Base from '../../layouts/Base.astro';
@@ -139,6 +139,8 @@ GET {SITE}/v1/advisories/changes?since={since}&amp;min_level=3</code></pre>
 
 <style>
   .adv td.num, .adv th.num { text-align: center; }
+  /* Eight government columns: keep place names readable, let the table scroll sideways. */
+  .adv th:first-child, .adv td:first-child { min-width: 10em; }
   .lv { display: inline-block; min-width: 1.8em; padding: 1px 6px; border-radius: 4px; background: var(--c); color: #fff; font-weight: 700; }
   .lvl { display: inline-flex; align-items: center; margin-right: 12px; white-space: nowrap; }
   .lvl i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; }
