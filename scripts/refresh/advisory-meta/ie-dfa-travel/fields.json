@@ -1,0 +1,3 @@
+[
+ {"key": "travel.ie_security_status", "aliases": [], "category": "travel", "label": "Ireland travel advice security status", "description": "The Irish government's security status for travel to the country: normal precautions (1), high degree of caution (2), avoid non-essential travel (3) or do not travel (4).", "unit": "level (1-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
+]

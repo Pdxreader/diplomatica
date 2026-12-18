@@ -1,7 +1,8 @@
 name: Travel advisories
 # Daily refresh of government travel advisories into datasets/: US State Department
 # (public domain), UK FCDO (OGL v3.0), Global Affairs Canada (OGL-Canada), Japan MOFA
-# (MOFA open data terms) and the Netherlands (CC0). Then build:advisories appends changes
+# (MOFA open data terms), the Netherlands (CC0), New Zealand (CC BY 4.0), Ireland (DFA re-use
+# terms), France (Licence Ouverte 2.0) and Taiwan (OGDL 1.0). Then build:advisories appends changes
 # to data/advisories/history/ and rebuilds the consensus level (datasets/advisory-consensus).
 # Advisories change several times a week, so on main this commits straight to main
 # (only datasets/us-state-travel and datasets/uk-fcdo-travel, and only after the
@@ -22,7 +23,7 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,7 +43,7 @@ jobs:
           git config user.name "diplomatica-refresh[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datasets/us-state-travel datasets/uk-fcdo-travel
-          for d in ca-travel-advice jp-mofa-anzen nl-reisadvies advisory-consensus; do [ -d "datasets/$d" ] && git add "datasets/$d"; done
+          for d in ca-travel-advice jp-mofa-anzen nl-reisadvies nz-safetravel ie-dfa-travel fr-conseils-voyageurs tw-boca-travel advisory-consensus; do [ -d "datasets/$d" ] && git add "datasets/$d"; done
           git add data/advisories
           if git diff --cached --quiet; then echo "No advisory changes."; exit 0; fi
           git add data/changes

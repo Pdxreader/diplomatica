@@ -1,0 +1,13 @@
+{
+  "id": "fr-conseils-voyageurs",
+  "publisher": "Ministère de l'Europe et des Affaires étrangères (France)",
+  "dataset": "Conseils aux voyageurs: zones de vigilance",
+  "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs",
+  "license_id": "etalab-2.0",
+  "license_note": "Site content is offered under Licence Ouverte 2.0 unless a third party's rights are stated (https://www.diplomatie.gouv.fr/fr/mentions-legales). Photos are excluded and not used.",
+  "cadence": "updated as advice changes; checked daily by the Travel advisories workflow",
+  "priority": 50,
+  "last_checked": "2026-12-18",
+  "short_name": "France MEAE",
+  "refresh": "npm run refresh:travel"
+}

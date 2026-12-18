@@ -3,7 +3,7 @@
 //
 //   1 normal precautions · 2 increased caution · 3 avoid non-essential travel · 4 do not travel
 // Each issuer's own levels map onto it as below. Where a feed says only that some part of
-// the country has a level (UK, Japan, Netherlands), the level is the highest for any part,
+// the country has a level (UK, Japan, Netherlands, France, Taiwan), the level is the highest for any part,
 // and `regional` is true when other parts are lower.
 
 export const LEVEL_TEXT = { 1: 'Normal precautions', 2: 'Increased caution', 3: 'Avoid non-essential travel', 4: 'Do not travel' };
@@ -19,6 +19,14 @@ export const ISSUERS = [
     norm: (n) => Math.min(4, n + 1), regional: (row) => !!row.regional },
   { id: 'nl', source: 'nl-reisadvies', field: 'travel.nl_travel_colour', country: 'Netherlands', name: 'Netherlands MFA', scale: 'Colour codes green, yellow, orange, red',
     norm: (n) => n, regional: (row) => !!row.regional },
+  { id: 'nz', source: 'nz-safetravel', field: 'travel.nz_advice_level', country: 'New Zealand', name: 'New Zealand MFAT (SafeTravel)', scale: 'Advice levels 1-4 (0 no advice level)',
+    norm: (n) => Math.max(1, n), regional: () => false },
+  { id: 'ie', source: 'ie-dfa-travel', field: 'travel.ie_security_status', country: 'Ireland', name: 'Ireland DFA', scale: 'Security status: normal precautions to do not travel',
+    norm: (n) => n, regional: () => false },
+  { id: 'fr', source: 'fr-conseils-voyageurs', field: 'travel.fr_vigilance_colour', country: 'France', name: 'France MEAE (Conseils aux voyageurs)', scale: 'Vigilance colours green, yellow, orange, red',
+    norm: (n) => n, regional: (row) => !!row.regional },
+  { id: 'tw', source: 'tw-boca-travel', field: 'travel.tw_warning_level', country: 'Taiwan', name: 'Taiwan BOCA', scale: 'Warning levels 1-4: grey, yellow, orange, red (0 none)',
+    norm: (n) => Math.max(1, n), regional: (row) => !!row.regional },
 ];
 export const ISSUER = Object.fromEntries(ISSUERS.map((i) => [i.id, i]));
 
