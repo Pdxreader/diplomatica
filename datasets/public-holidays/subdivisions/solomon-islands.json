@@ -1,0 +1,103 @@
+{
+ "entity_id": "solomon-islands",
+ "iso2": "SB",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"CE","name":"Central","iso_3166_2":"SB-CE",
+   "add": [
+    {"date":"2025-06-29","kind":"holiday","name":"Central Province Day","holiday_id":"sb-central-province-day"},
+    {"date":"2025-06-30","kind":"observed","name":"Central Province Day (observed)","holiday_id":"sb-central-province-day"},
+    {"date":"2026-06-29","kind":"holiday","name":"Central Province Day","holiday_id":"sb-central-province-day"},
+    {"date":"2027-06-29","kind":"holiday","name":"Central Province Day","holiday_id":"sb-central-province-day"},
+    {"date":"2028-06-29","kind":"holiday","name":"Central Province Day","holiday_id":"sb-central-province-day"}
+   ],
+   "remove": []},
+  {"code":"CH","name":"Choiseul","iso_3166_2":"SB-CH",
+   "add": [
+    {"date":"2025-02-25","kind":"holiday","name":"Choiseul Province Day","holiday_id":"sb-choiseul-province-day"},
+    {"date":"2026-02-25","kind":"holiday","name":"Choiseul Province Day","holiday_id":"sb-choiseul-province-day"},
+    {"date":"2027-02-25","kind":"holiday","name":"Choiseul Province Day","holiday_id":"sb-choiseul-province-day"},
+    {"date":"2028-02-25","kind":"holiday","name":"Choiseul Province Day","holiday_id":"sb-choiseul-province-day"}
+   ],
+   "remove": []},
+  {"code":"CT","name":"Capital Territory","other_names":["Honiara"],"iso_3166_2":"SB-CT",
+   "add": [],
+   "remove": []},
+  {"code":"GU","name":"Guadalcanal","iso_3166_2":"SB-GU",
+   "add": [
+    {"date":"2025-08-01","kind":"holiday","name":"Guadalcanal Province Day","holiday_id":"sb-guadalcanal-province-day"},
+    {"date":"2026-07-31","kind":"observed","name":"Guadalcanal Province Day (observed)","holiday_id":"sb-guadalcanal-province-day"},
+    {"date":"2026-08-01","kind":"holiday","name":"Guadalcanal Province Day","holiday_id":"sb-guadalcanal-province-day"},
+    {"date":"2027-08-01","kind":"holiday","name":"Guadalcanal Province Day","holiday_id":"sb-guadalcanal-province-day"},
+    {"date":"2027-08-02","kind":"observed","name":"Guadalcanal Province Day (observed)","holiday_id":"sb-guadalcanal-province-day"},
+    {"date":"2028-08-01","kind":"holiday","name":"Guadalcanal Province Day","holiday_id":"sb-guadalcanal-province-day"}
+   ],
+   "remove": []},
+  {"code":"IS","name":"Isabel","iso_3166_2":"SB-IS",
+   "add": [
+    {"date":"2025-06-02","kind":"holiday","name":"Isabel Province Day","holiday_id":"sb-isabel-province-day"},
+    {"date":"2026-06-02","kind":"holiday","name":"Isabel Province Day","holiday_id":"sb-isabel-province-day"},
+    {"date":"2027-06-02","kind":"holiday","name":"Isabel Province Day","holiday_id":"sb-isabel-province-day"},
+    {"date":"2028-06-02","kind":"holiday","name":"Isabel Province Day","holiday_id":"sb-isabel-province-day"}
+   ],
+   "remove": []},
+  {"code":"MK","name":"Makira-Ulawa","iso_3166_2":"SB-MK",
+   "add": [
+    {"date":"2025-08-03","kind":"holiday","name":"Makira-Ulawa Province Day","holiday_id":"sb-makira-ulawa-province-day"},
+    {"date":"2025-08-04","kind":"observed","name":"Makira-Ulawa Province Day (observed)","holiday_id":"sb-makira-ulawa-province-day"},
+    {"date":"2026-08-03","kind":"holiday","name":"Makira-Ulawa Province Day","holiday_id":"sb-makira-ulawa-province-day"},
+    {"date":"2027-08-03","kind":"holiday","name":"Makira-Ulawa Province Day","holiday_id":"sb-makira-ulawa-province-day"},
+    {"date":"2028-08-03","kind":"holiday","name":"Makira-Ulawa Province Day","holiday_id":"sb-makira-ulawa-province-day"}
+   ],
+   "remove": []},
+  {"code":"ML","name":"Malaita","iso_3166_2":"SB-ML",
+   "add": [
+    {"date":"2025-08-15","kind":"holiday","name":"Malaita Province Day","holiday_id":"sb-malaita-province-day"},
+    {"date":"2026-08-14","kind":"observed","name":"Malaita Province Day (observed)","holiday_id":"sb-malaita-province-day"},
+    {"date":"2026-08-15","kind":"holiday","name":"Malaita Province Day","holiday_id":"sb-malaita-province-day"},
+    {"date":"2027-08-15","kind":"holiday","name":"Malaita Province Day","holiday_id":"sb-malaita-province-day"},
+    {"date":"2027-08-16","kind":"observed","name":"Malaita Province Day (observed)","holiday_id":"sb-malaita-province-day"},
+    {"date":"2028-08-15","kind":"holiday","name":"Malaita Province Day","holiday_id":"sb-malaita-province-day"}
+   ],
+   "remove": []},
+  {"code":"RB","name":"Rennell and Bellona","iso_3166_2":"SB-RB",
+   "add": [
+    {"date":"2025-07-20","kind":"holiday","name":"Rennell and Bellona Province Day","holiday_id":"sb-rennell-and-bellona-province-day"},
+    {"date":"2025-07-21","kind":"observed","name":"Rennell and Bellona Province Day (observed)","holiday_id":"sb-rennell-and-bellona-province-day"},
+    {"date":"2026-07-20","kind":"holiday","name":"Rennell and Bellona Province Day","holiday_id":"sb-rennell-and-bellona-province-day"},
+    {"date":"2027-07-20","kind":"holiday","name":"Rennell and Bellona Province Day","holiday_id":"sb-rennell-and-bellona-province-day"},
+    {"date":"2028-07-20","kind":"holiday","name":"Rennell and Bellona Province Day","holiday_id":"sb-rennell-and-bellona-province-day"}
+   ],
+   "remove": []},
+  {"code":"TE","name":"Temotu","iso_3166_2":"SB-TE",
+   "add": [
+    {"date":"2025-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
+    {"date":"2025-06-09","kind":"observed","name":"Temotu Province Day (observed)","holiday_id":"sb-temotu-province-day"},
+    {"date":"2026-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
+    {"date":"2027-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
+    {"date":"2028-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"}
+   ],
+   "remove": []},
+  {"code":"WE","name":"Western","iso_3166_2":"SB-WE",
+   "add": [
+    {"date":"2025-12-07","kind":"holiday","name":"Western Province Day","holiday_id":"sb-western-province-day"},
+    {"date":"2025-12-08","kind":"observed","name":"Western Province Day (observed)","holiday_id":"sb-western-province-day"},
+    {"date":"2026-12-07","kind":"holiday","name":"Western Province Day","holiday_id":"sb-western-province-day"},
+    {"date":"2027-12-07","kind":"holiday","name":"Western Province Day","holiday_id":"sb-western-province-day"},
+    {"date":"2028-12-07","kind":"holiday","name":"Western Province Day","holiday_id":"sb-western-province-day"}
+   ],
+   "remove": []}
+ ]
+}

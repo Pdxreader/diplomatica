@@ -1,0 +1,48 @@
+{
+ "entity_id": "equatorial-guinea",
+ "iso2": "GQ",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"AN","name":"Annobón","other_names":["Annobon"],"iso_3166_2":"GQ-AN",
+   "add": [
+    {"date":"2025-06-13","kind":"holiday","name":"Patron Saint Festival of Annobón","holiday_id":"gq-patron-saint-festival-of-annob-n","local_name":"Fiesta Patronal de Annobón"},
+    {"date":"2026-06-13","kind":"holiday","name":"Patron Saint Festival of Annobón","holiday_id":"gq-patron-saint-festival-of-annob-n","local_name":"Fiesta Patronal de Annobón"},
+    {"date":"2027-06-13","kind":"holiday","name":"Patron Saint Festival of Annobón","holiday_id":"gq-patron-saint-festival-of-annob-n","local_name":"Fiesta Patronal de Annobón"},
+    {"date":"2028-06-13","kind":"holiday","name":"Patron Saint Festival of Annobón","holiday_id":"gq-patron-saint-festival-of-annob-n","local_name":"Fiesta Patronal de Annobón"}
+   ],
+   "remove": []},
+  {"code":"BN","name":"Bioko Norte","other_names":["North Bioko"],"iso_3166_2":"GQ-BN",
+   "add": [],
+   "remove": []},
+  {"code":"BS","name":"Bioko Sur","other_names":["South Bioko"],"iso_3166_2":"GQ-BS",
+   "add": [],
+   "remove": []},
+  {"code":"CS","name":"Centro Sur","other_names":["South Center"],"iso_3166_2":"GQ-CS",
+   "add": [],
+   "remove": []},
+  {"code":"DJ","name":"Djibloho","iso_3166_2":"GQ-DJ",
+   "add": [],
+   "remove": []},
+  {"code":"KN","name":"Kié-Ntem","other_names":["Kie-Ntem"],"iso_3166_2":"GQ-KN",
+   "add": [],
+   "remove": []},
+  {"code":"LI","name":"Litoral","other_names":["Coast"],"iso_3166_2":"GQ-LI",
+   "add": [],
+   "remove": []},
+  {"code":"WN","name":"Wele-Nzas","iso_3166_2":"GQ-WN",
+   "add": [],
+   "remove": []}
+ ]
+}

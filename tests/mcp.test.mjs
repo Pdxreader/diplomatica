@@ -88,3 +88,17 @@ test('every OpenAPI operation has a tag and the spec names a contact', { skip: !
   for (const [p, item] of Object.entries(spec.paths)) for (const [m, op] of Object.entries(item)) assert.ok(op.tags?.length && names.has(op.tags[0]), `${m} ${p}`);
   assert.equal(spec.info.contact.email, 'hello@diplomatica.io');
 });
+
+test('business-day tools take a state or province', { skip: !built && 'no dist/ build' }, async () => {
+  const parse = (r) => JSON.parse(r.content[0].text);
+  let r = parse(await tool('is_working_day', { country: 'US-CA', date: '2027-03-31' }));
+  assert.equal(r.working, false);
+  assert.equal(r.place, 'US-CA');
+  r = parse(await tool('is_working_day', { country: 'germany', region: 'Bayern', date: '2027-05-27' }));
+  assert.equal(r.working, false);
+  r = parse(await tool('get_holiday_calendar', { country: 'united-states', year: 2027 }));
+  assert.ok(r.regions.length >= 50);
+  assert.ok(r.regional_holidays.some((h) => h.name === 'Cesar Chavez Day' && h.places.includes('US-CA')));
+  r = await tool('is_working_day', { country: 'US', region: 'Atlantis', date: '2027-03-31' });
+  assert.equal(r.isError, true);
+});

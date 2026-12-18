@@ -100,3 +100,47 @@ export function longBreaks(rows, weekendText = 'Saturday and Sunday') {
   bridges.sort((x, y) => x.day.localeCompare(y.day));
   return { breaks, bridges };
 }
+
+// Regional holidays for one country and year, for the holiday page: holidays that only some
+// states or provinces keep, national holidays some of them skip, and working days per region.
+import { getSubdivisionFile, regionCalendars } from './calendars.js';
+import { placeCode } from './subdivisions.js';
+const REGION_WORD = {
+  'united-states': ['state', 'states and territories'], australia: ['state or territory', 'states and territories'], canada: ['province or territory', 'provinces and territories'],
+  germany: ['state', 'states and areas'], austria: ['state', 'states'], india: ['state or union territory', 'states and union territories'], brazil: ['state', 'states'],
+  malaysia: ['state', 'states'], micronesia: ['state', 'states'], switzerland: ['canton', 'cantons'], spain: ['autonomous community', 'autonomous communities'],
+  argentina: ['province', 'provinces'], italy: ['province', 'provinces'], 'united-kingdom': ['nation', 'nations'], 'new-zealand': ['region', 'regions'],
+  'bosnia-and-herzegovina': ['entity', 'entities'], 'el-salvador': ['department', 'departments'], nicaragua: ['department', 'departments'], bolivia: ['department', 'departments'],
+  'solomon-islands': ['province', 'provinces'], 'cabo-verde': ['municipality', 'municipalities'], andorra: ['parish', 'parishes'], portugal: ['district', 'districts'],
+  poland: ['voivodeship', 'voivodeships'], slovakia: ['region', 'regions'], finland: ['region', 'regions'], norway: ['county', 'counties'],
+};
+export const regionWord = (id) => REGION_WORD[id] ?? ['region', 'regions'];
+
+export function regionalHolidays(id, year) {
+  const file = getSubdivisionFile(id);
+  if (!file) return null;
+  const y = String(year);
+  const name = (r) => r.name;
+  const only = new Map(), skipped = new Map();
+  for (const r of file.subdivisions) {
+    const addDates = new Set(r.add.filter((d) => d.date.startsWith(y)).map((d) => d.date));
+    // A national holiday kept under a local name (Presidents' Day for Washington's Birthday) is
+    // a rename, not an extra day: it shows in neither list.
+    const renamed = new Set(r.remove.filter((d) => d.date.startsWith(y) && d.kind === 'holiday').map((d) => d.date));
+    for (const d of r.add) {
+      if (!d.date.startsWith(y) || d.kind !== 'holiday' || renamed.has(d.date)) continue;
+      const k = `${d.date}|${d.name}`;
+      if (!only.has(k)) only.set(k, { date: d.date, name: d.name, local_name: d.local_name, regions: [] });
+      only.get(k).regions.push(r);
+    }
+    for (const d of r.remove) {
+      if (!d.date.startsWith(y) || d.kind !== 'holiday' || addDates.has(d.date)) continue;
+      const k = `${d.date}|${d.name}`;
+      if (!skipped.has(k)) skipped.set(k, { date: d.date, name: d.name, regions: [] });
+      skipped.get(k).regions.push(r);
+    }
+  }
+  const sort = (m) => [...m.values()].map((x) => ({ ...x, regions: x.regions.map(name).sort((a, b) => a.localeCompare(b)) })).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const working = regionCalendars(id).map(({ region, place, calendar }) => ({ code: region.code, place, name: region.name, weekend: region.weekend ? calendar.weekend_names : null, working_days: calendar.years.find((x) => x.year === +year)?.working_days })).sort((a, b) => a.name.localeCompare(b.name));
+  return { count: file.subdivisions.length, iso2: file.iso2, word: regionWord(id), only: sort(only), skipped: sort(skipped), working, api: `/v1/calendars/${id}/subdivisions.json`, example: placeCode(file.iso2, file.subdivisions[0]) };
+}
