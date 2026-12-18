@@ -32,6 +32,11 @@ it on every pull request and on main, so a page that misses one fails the build.
   (an `ImageObject`; use `ownImageObject()` from `src/lib/seo.js` for images we made) when the page
   has its own image **(checked: creator, creditText, copyrightNotice, license, acquireLicensePage)**.
 - Every figure shows its source, license and "as of" date on the page (CLAUDE.md rule).
+- **(checked)** The JSON-LD says when the page last changed (`dateModified`). Set it on the
+  page node from the data's own date; otherwise pass `modified=` to `Base.astro`, which also
+  copies the newest date of the page's Dataset or FAQ node onto a page node that lacks one.
+  The footer of every page shows the site-wide "Data last updated" line and links to the
+  update log at `/freshness/#log` (`src/components/freshness/FreshnessStamp.astro`).
 
 ## Images
 

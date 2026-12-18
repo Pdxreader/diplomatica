@@ -201,3 +201,88 @@ export function licenseShort(id) {
   if (id === 'facts-cited') return 'Facts, cited';
   return l?.name ?? id;
 }
+
+// ---- Site-wide "last updated" stamp and update log ----
+// The date the site's data last changed or was last checked (whichever is later), with
+// the 30-day counts. Shown in every page footer, on the home page and in /llms.txt, so a
+// reader can see at a glance that the data is maintained.
+export const siteUpdated = once(() => {
+  const t = freshnessTotals();
+  const date = [t.latestChange, t.lastChecked].filter(Boolean).sort().pop() ?? null;
+  return { date, latestChange: t.latestChange, lastChecked: t.lastChecked, changes30: t.changes30, places30: t.changedPlaces30, changes: t.changes, since: t.since };
+});
+
+// One row per day with logged changes, newest first, over the last `days` days before the
+// latest change: how many values changed, in how many places and fields, and from which sources.
+export function updateLog(days = 30) {
+  const end = allChanges()[0]?.date;
+  if (!end) return [];
+  const from = new Date(Date.parse(end) - days * 864e5).toISOString().slice(0, 10);
+  const m = new Map();
+  for (const c of allChanges()) {
+    if (c.date <= from) break;
+    let d = m.get(c.date);
+    if (!d) m.set(c.date, (d = { date: c.date, n: 0, places: new Set(), fields: new Set(), sources: new Map(), first: c }));
+    d.n += 1; d.places.add(c.entity_id); d.fields.add(c.field_key);
+    d.sources.set(c.next.source_id, (d.sources.get(c.next.source_id) ?? 0) + 1);
+  }
+  const sources = getSources();
+  return [...m.values()].map((d) => ({
+    date: d.date, changes: d.n, places: d.places.size, fields: d.fields.size,
+    // Sources by how many of the day's changes they brought, most first.
+    sources: [...d.sources].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, n, name: sources.get(id)?.short_name ?? sources.get(id)?.publisher ?? id })),
+  }));
+}
+
+// Places with at least one logged change in the last `days` days before the latest change,
+// with their number of changes (for the freshness map).
+export function recentlyChangedPlaces(days = 30) {
+  const end = allChanges()[0]?.date;
+  const m = new Map();
+  if (!end) return m;
+  const from = new Date(Date.parse(end) - days * 864e5).toISOString().slice(0, 10);
+  for (const c of allChanges()) {
+    if (c.date <= from) break;
+    m.set(c.entity_id, (m.get(c.entity_id) ?? 0) + 1);
+  }
+  return m;
+}
+
+// ---- Map of recent changes (/media/maps/country-data-changes-last-30-days.svg) ----
+// Each place shaded by how many of its values changed in the 30 days before the latest
+// change. Diplomatica's own work (CC BY 4.0) on Natural Earth boundaries (public domain).
+export const CHANGES_MAP_PATH = '/media/maps/country-data-changes-last-30-days.svg';
+const CHANGE_BINS = [[1, 4, '#bfe0cf'], [5, 19, '#7cc0a0'], [20, 34, '#3f9a6b'], [35, Infinity, '#1f5f41']];
+const NO_CHANGE = '#e3ded1';
+const escXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let worldMapCache;
+const worldMapData = () => (worldMapCache ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world-map.json'), 'utf8')));
+export const changesMapImage = () => ({
+  path: CHANGES_MAP_PATH, width: 1000, height: worldMapData().height + 60,
+  name: 'Where country data changed on Diplomatica in the last 30 days', basedOn: `${SITE}/v1/changes.json`,
+});
+export function changesMapSvg() {
+  const m = worldMapData(), H = m.height + 60;
+  const counts = recentlyChangedPlaces(30);
+  const end = allChanges()[0]?.date ?? '';
+  const groups = new Map();
+  for (const [id, d] of Object.entries(m.paths)) {
+    const n = counts.get(id) ?? 0;
+    const c = n ? CHANGE_BINS.find(([a, b]) => n >= a && n <= b)[2] : NO_CHANGE;
+    groups.set(c, (groups.get(c) ?? '') + d);
+  }
+  const labels = [['No change', NO_CHANGE], ...CHANGE_BINS.map(([a, b, c]) => [b === Infinity ? `${a} or more changes` : a === b ? `${a} change` : `${a} to ${b} changes`, c])];
+  const legend = labels.map(([t, c], i) => `<rect x="${12 + i * 190}" y="${m.height + 6}" width="14" height="14" rx="3" fill="${c}"/><text class="lg" x="${32 + i * 190}" y="${m.height + 18}">${escXml(t)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 ${H}" width="1000" height="${H}" role="img" aria-labelledby="t d">
+<title id="t">Where country data changed on Diplomatica in the last 30 days</title>
+<desc id="d">${escXml(`Places whose figures on Diplomatica country pages changed in the 30 days to ${end}, shaded by the number of values that changed: ${counts.size} places.`)}</desc>
+<style>.bg{fill:#f8f6f1}.c path{stroke:#f8f6f1;stroke-width:.5}.lg{font:400 13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#33373d}.cr{font:400 11px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#6f747c}
+@media (prefers-color-scheme:dark){.bg{fill:#121417}.c path{stroke:#121417}.lg{fill:#ecebe6}.cr{fill:#8e9399}}</style>
+<rect class="bg" width="1000" height="${H}"/>
+<g class="c">${[...groups].map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('')}</g>
+${legend}
+<text class="cr" x="12" y="${H - 8}">${escXml(`Values changed on country pages, 30 days to ${end}. Source: Diplomatica change log (/freshness/).`)}</text>
+<text class="cr" x="992" y="${H - 8}" text-anchor="end">Map: Diplomatica, Natural Earth. CC BY 4.0</text>
+</svg>
+`;
+}

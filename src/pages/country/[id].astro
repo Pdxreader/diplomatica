@@ -277,7 +277,7 @@ const PB = searchStrings('en').page;
   <div class="summary-row">
     {summary && <p class="lede summary">{summary}</p>}
     <div class="page-meta">
-      {updated && <div>Last updated <time datetime={updated}>{showDate(updated)}</time></div>}
+      {updated && <div>Last updated <time datetime={updated}>{showDate(updated)}</time>{recentChanges.length > 0 && <> · <a href="#changes">See what changed</a></>}</div>}
       {capZone && <div data-localtime={capZone} hidden></div>}
       <div>{shown.length} facts · <a href="#references">{refs.length} references from {usedSources.length} {usedSources.length === 1 ? 'dataset' : 'datasets'}</a>{fresh.length > 0 && <> · {fresh.length} from 2026 releases</>}</div>
       <div class="row">

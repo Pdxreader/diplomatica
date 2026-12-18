@@ -1,6 +1,7 @@
 import { SITE, getEntities, publicFields, getFields } from '../lib/data.js';
 import { LOCALES } from '../i18n/locales.js';
 import { FOUNDER, COMPANY } from '../lib/seo.js';
+import { siteUpdated } from '../lib/changes.js';
 
 const kinds = { sovereign: 'Countries', dependency: 'Dependencies and territories', disputed: 'Disputed territories', other: 'Other', world: 'World', ocean: 'Oceans' };
 
@@ -11,6 +12,8 @@ export function GET() {
 > The successor to the CIA World Factbook. Clear, cited facts about ${getEntities().length} countries, territories and oceans. The base layer is the final edition of the CIA World Factbook (public domain; the CIA discontinued it in February 2026). Every fact carries its source, license, period and a citation string.
 
 Diplomatica is independent and not affiliated with the CIA. ${COMPANY ? `It is run by ${COMPANY}, founded by ${FOUNDER.name}` : `It is run by its founder, ${FOUNDER.name}`} (${SITE}/about/#who-runs-diplomatica); contact: ${SITE}/contact/.
+
+Data last updated: ${siteUpdated().date} (${siteUpdated().changes30} values changed in the last 30 days). Update log: ${SITE}/freshness/#log; change feed: ${SITE}/world-monitor/feed.xml.
 
 ## How to cite
 Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for example ${SITE}/country/france/#people.population. Military, armed conflict, sanctions, terrorism, risk and transnational-issue facts are on a separate page per country, ${SITE}/country/{id}/security/#{field_key} (for example ${SITE}/country/ukraine/security/#conflict.deaths_total), with an overview at ${SITE}/security/. The JSON for each fact includes a "cite" string. Please quote the period (the year a figure describes), since most values are estimates.
