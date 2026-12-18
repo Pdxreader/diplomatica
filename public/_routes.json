@@ -1,1 +1,1 @@
-{"version":1,"include":["/mcp","/mcp/","/v1/workdays","/v1/workdays/*","/v1/advisories/history/*","/v1/advisories/changes","/v1/advisories/alerts/*"],"exclude":[]}
+{"version":1,"include":["/mcp","/mcp/","/v1/workdays","/v1/workdays/*","/v1/advisories/history/*","/v1/advisories/changes","/v1/advisories/alerts/*","/v1/cia-link","/the-world-factbook","/the-world-factbook/*","/library/publications/*","/cia/publications/*"],"exclude":[]}

@@ -45,6 +45,8 @@ export function GET() {
       advisory_history: `${SITE}/v1/advisories/history/{id}?issuer=&since=`,
       advisory_alerts: `${SITE}/v1/advisories/alerts.json`,
       advisory_alert_feed: `${SITE}/v1/advisories/alerts/{id}.xml?levels=1&lang=`,
+      cia_link: `${SITE}/v1/cia-link?url={old cia.gov World Factbook link}&lang=`,
+      cia_link_tables: `${SITE}/v1/cia-factbook-links.json`,
     },
   }));
 }

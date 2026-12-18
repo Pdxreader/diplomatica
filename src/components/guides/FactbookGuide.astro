@@ -40,6 +40,7 @@ const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a() }));
       <li><span set:html={F.linkMirror} /> <a href={FACTBOOK_MIRROR} rel="external">github.com/factbook/factbook.json</a></li>
       <li><span set:html={F.linkArchive} /> <a href={FACTBOOK_ARCHIVE} rel="external nofollow">web.archive.org</a></li>
     </ul>
+    <p class="callout"><a href={L(GUIDE_PATHS.fixlinks)}><strong>{G.fixlinks.link}</strong></a>. {G.fixlinks.pitch}</p>
 
     <h2 id="kept">{F.keptH}</h2>
     <p set:html={link(F.kept)} />

@@ -55,6 +55,7 @@ ${G.cite(SITE, lang)}
 ## ${GS.llmsH}
 - ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
 - ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
+- ${guideStrings(lang).fixlinks.link}: ${SITE}/${lang}${GUIDE_PATHS.fixlinks}
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/

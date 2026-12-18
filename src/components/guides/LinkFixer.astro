@@ -1,0 +1,240 @@
+---
+// The dead-link fixer (/fix-cia-world-factbook-links/), in any language. Links are
+// matched in the browser by src/lib/cia-links.js with the tables at
+// /v1/cia-factbook-links.json; the same code runs in /v1/cia-link, the cia.gov path
+// redirects and the MCP tool, so all four give the same answer.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { getEntities, getFields, SITE } from '../../lib/data.js';
+import { citeTemplate } from '../../lib/guides.js';
+import { GUIDE_PATHS } from '../../lib/guides-data.js';
+import { ciaLinkStats } from '../../lib/cia-link-map.js';
+import { ciaLinksImage, CIA_LINK_EXAMPLES } from '../../lib/cia-links-image.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { resolveCiaLink } from '../../lib/cia-links.js';
+import { ciaLinkMap } from '../../lib/cia-link-map.js';
+import { jsonForScript } from '../../lib/safe-html.js';
+import { num } from '../../i18n/format.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), F = G.fixlinks, C = G.cite;
+const S = lang === 'en' ? null : strings(lang);
+const L = (p) => langPath(lang, p);
+const link = (html) => html.replace(/href="@\//g, `href="${lang === 'en' ? '/' : `/${lang}/`}`);
+const st = ciaLinkStats();
+const x = { places: num(lang, st.places, 0), numbers: num(lang, st.fieldNumbers, 0), numbersAll: num(lang, st.fieldNumbersAll, 0) };
+const img = ciaLinksImage();
+const ld = drawnImageObject({ ...img, alt: F.imageAlt, caption: F.imageCaption, name: F.imageCaption }, { lang });
+const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a() }));
+const M = ciaLinkMap();
+const swapOld = 'https://www.cia.gov/the-world-factbook/countries/korea-south/';
+const swapNew = `${SITE}/the-world-factbook/countries/korea-south/`;
+const swapTo = resolveCiaLink(swapOld, M, { lang }).path;
+
+// What the browser needs: names and labels in this language, text, and citation templates.
+const fieldKeys = Object.keys(M.fields);
+const fieldLabel = new Map(getFields().map((f) => [f.key, f.label]));
+const data = {
+  lang,
+  names: Object.fromEntries(getEntities().map((e) => [e.id, lang === 'en' ? e.name : placeName(e, lang) ?? e.name])),
+  labels: Object.fromEntries(fieldKeys.map((k) => [k, (S?.fields?.[k]) ?? fieldLabel.get(k) ?? k])),
+  t: {
+    loading: F.loading, failed: F.failed, empty: F.empty, summary: F.summary({ total: '{total}', exact: '{exact}', close: '{close}', none: '{none}' }),
+    match: F.match, notCia: F.notCia, notUrl: F.notUrl, noMatch: F.noMatch, oldField: F.oldField('{name}'), archive: F.archive, citeLabel: F.citeLabel,
+    editionEarlier: F.editionEarlier, editionYear: F.editionYear('{year}'), copied: F.copied,
+    thOld: F.thOld, thNew: F.thNew, thArchive: F.thArchive, styleNames: C.styleNames,
+    copy: lang === 'en' ? 'Copy' : S.ui.copy,
+  },
+  cite: citeTemplate(lang),
+  examples: CIA_LINK_EXAMPLES,
+};
+---
+<GuideShell lang={lang} path={GUIDE_PATHS.fixlinks} title={F.title} desc={F.desc} h1={F.h1} lede={F.lede} card="fix-cia-links" imageAlt={F.h1} figure={{ img, alt: F.imageAlt, caption: F.imageCaption, credit: F.imageCredit, ld }}>
+  <section class="fixer card" aria-labelledby="h-tool" id="tool">
+    <h2 id="h-tool">{F.toolH}</h2>
+    <form id="fixer-form">
+      <label for="fixer-input">{F.formLabel}</label>
+      <textarea id="fixer-input" name="urls" rows="5" dir="ltr" spellcheck="false" autocomplete="off" placeholder={CIA_LINK_EXAMPLES[0]}></textarea>
+      <div class="fixer-actions">
+        <button class="btn btn-primary" type="submit">{F.button}</button>
+        <button class="btn" type="button" id="fixer-examples">{F.examples}</button>
+        <button class="btn" type="button" id="fixer-clear">{F.clear}</button>
+      </div>
+      <p class="muted small">{F.privacy}</p>
+    </form>
+    <noscript><p>{F.noscript}</p></noscript>
+    <div id="fixer-out" aria-live="polite"></div>
+    <div class="fixer-actions" id="fixer-bulk" hidden>
+      <button class="btn btn-sm" type="button" id="fixer-copy">{F.copyLinks}</button>
+      <button class="btn btn-sm" type="button" id="fixer-csv">{F.csv}</button>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="swap">{F.swapH}</h2>
+    <p set:html={F.swap} />
+    <p class="swap-pair" dir="ltr"><code>{swapOld}</code><br />→ <a href={swapTo}><code>{swapNew}</code></a></p>
+    <p set:html={F.swapAfter} />
+
+    <h2 id="links">{F.knowsH}</h2>
+    <ul>{F.knows.map((k) => <li set:html={k} />)}</ul>
+    <p>{F.stats(x)}</p>
+
+    <h2 id="tips">{F.tipsH}</h2>
+    <ul>{F.tips.map((k) => <li set:html={link(k)} />)}</ul>
+
+    <h2 id="api">{F.apiH}</h2>
+    <p set:html={F.api} />
+    <pre dir="ltr"><code>{`curl "${SITE}/v1/cia-link?url=https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html"`}</code></pre>
+
+    <h2 id="related">{C.relatedH}</h2>
+    <ul>
+      <li><a href={L(GUIDE_PATHS.factbook)}>{F.citeGuide}</a></li>
+      <li><a href={L(GUIDE_PATHS.cite)}>{G.common.linkCite}</a></li>
+      <li><a href="/cia-world-factbook/">{lang === 'en' ? 'What happened to the CIA World Factbook' : 'CIA World Factbook (English)'}</a></li>
+      <li><a href={L(GUIDE_PATHS.hub)}>{G.links.hub}</a></li>
+    </ul>
+  </div>
+</GuideShell>
+<script type="application/json" id="fixer-data" set:html={jsonForScript(data)}></script>
+<script>
+  import { resolveCiaLink, titleOf } from '../../lib/cia-links.js';
+
+  const D = JSON.parse(document.getElementById('fixer-data')!.textContent || '{}');
+  const T = D.t;
+  const form = document.getElementById('fixer-form') as HTMLFormElement;
+  const input = document.getElementById('fixer-input') as HTMLTextAreaElement;
+  const out = document.getElementById('fixer-out')!;
+  const bulk = document.getElementById('fixer-bulk')!;
+  let M: any = null;
+  let last: any[] = [];
+
+  const el = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const fill = (s: string, o: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
+
+  // Today's date in the formats the citation templates used for the build date.
+  const today = new Date().toISOString().slice(0, 10);
+  const [y, m, d] = today.split('-').map(Number);
+  const dates: [string, string][] = [
+    [D.cite.accessed.long, new Intl.DateTimeFormat(D.cite.intl, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${today}T00:00:00Z`))],
+    [D.cite.accessed.mla, `${d} ${D.cite.mlaMonths[m - 1]} ${y}`],
+    [D.cite.accessed.abnt, `${d} ${D.cite.abntMonths[m - 1]} ${y}`],
+    [D.cite.accessed.iso, today],
+  ];
+  const cite = (html: string, title: string, url: string) => {
+    let s = html.split('\u2060TITLE\u2060').join(esc(title)).split('https://\u2060URL\u2060').join(esc(url)).split('\u2060URL\u2060').join(esc(url.replace(/^https:\/\//, '')));
+    for (const [a, b] of dates) s = s.split(a).join(b);
+    return s;
+  };
+
+  async function load() {
+    if (M) return M;
+    const res = await fetch('/v1/cia-factbook-links.json');
+    if (!res.ok) throw new Error(String(res.status));
+    M = await res.json();
+    return M;
+  }
+
+  function render(results: any[]) {
+    out.replaceChildren();
+    const count = { total: results.length, exact: 0, close: 0, none: 0 } as Record<string, number>;
+    const list = el('ol', 'fix-results');
+    for (const r of results) {
+      const match = r.ok ? r.match : 'none';
+      count[match]++;
+      const li = el('li', `fix-item card m-${match}`);
+      const head = el('p', 'fix-head');
+      head.append(el('span', `badge b-${match}`, T.match[match]), ' ', el('code', 'fix-old', r.original ?? r.input));
+      head.querySelector('code')!.setAttribute('dir', 'ltr');
+      li.append(head);
+      if (!r.ok) { li.append(el('p', 'muted', r.reason === 'not-cia' ? T.notCia : T.notUrl)); list.append(li); continue; }
+      const url = `https://diplomatica.io${r.path}`;
+      const title = titleOf(r, D.names, D.labels, M);
+      if (r.match !== 'none') {
+        const p = el('p', 'fix-new');
+        const a = el('a', '', title ?? url) as HTMLAnchorElement;
+        a.href = r.path;
+        p.append(el('strong', '', `${T.thNew}: `), a, ' ', el('code', 'muted small', url.replace(/^https:\/\//, '')));
+        p.querySelector('code')!.setAttribute('dir', 'ltr');
+        li.append(p);
+      } else li.append(el('p', '', T.noMatch));
+      const arch = el('p', 'fix-archive');
+      const aa = el('a', '', T.archive) as HTMLAnchorElement;
+      aa.href = r.archive; aa.rel = 'external nofollow noopener'; aa.target = '_blank';
+      arch.append(el('strong', '', `${T.thArchive}: `), aa);
+      li.append(arch);
+      if (r.old_field) li.append(el('p', 'muted small', fill(T.oldField, { name: r.old_field })));
+      if (r.edition !== 'final') li.append(el('p', 'muted small', r.edition === 'earlier' ? T.editionEarlier : fill(T.editionYear, { year: r.edition })));
+      if (r.match !== 'none') {
+        const det = el('details', 'fix-cite');
+        det.append(el('summary', '', T.citeLabel));
+        for (const s of D.cite.styles) {
+          const box = el('div', 'cite');
+          box.append(el('div', 'eyebrow', T.styleNames[s.id] ?? s.id));
+          const p = el('p'); p.setAttribute('data-cite', ''); p.innerHTML = cite(s.html, title ?? '', url);
+          const b = el('button', 'btn btn-sm', T.copy) as HTMLButtonElement; b.type = 'button';
+          b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(p.textContent!.trim()); b.textContent = T.copied; setTimeout(() => (b.textContent = T.copy), 2000); } catch { /* text stays selectable */ } });
+          box.append(p, b);
+          det.append(box);
+        }
+        li.append(det);
+      }
+      list.append(li);
+    }
+    out.append(el('p', 'fix-summary', fill(T.summary, count)), list);
+    bulk.hidden = !results.some((r) => r.ok && r.match !== 'none');
+  }
+
+  async function run() {
+    const lines = input.value.split(/[\s]+/).map((s) => s.trim()).filter(Boolean).slice(0, 500);
+    if (!lines.length) { out.replaceChildren(el('p', 'muted', T.empty)); bulk.hidden = true; return; }
+    out.replaceChildren(el('p', 'muted', T.loading));
+    try { await load(); } catch { out.replaceChildren(el('p', '', T.failed)); return; }
+    last = lines.map((s) => resolveCiaLink(s, M, { lang: D.lang }));
+    render(last);
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  document.getElementById('fixer-examples')!.addEventListener('click', () => { input.value = D.examples.join('\n'); run(); });
+  document.getElementById('fixer-clear')!.addEventListener('click', () => { input.value = ''; out.replaceChildren(); bulk.hidden = true; input.focus(); });
+  document.getElementById('fixer-copy')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement, label = b.textContent;
+    const text = last.map((r) => (r.ok && r.match !== 'none' ? `https://diplomatica.io${r.path}` : '')).join('\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = T.copied; setTimeout(() => (b.textContent = label), 2000); } catch { /* ignore */ }
+  });
+  document.getElementById('fixer-csv')!.addEventListener('click', () => {
+    const q = (s: string) => `"${String(s ?? '').replace(/"/g, '""')}"`;
+    const rows = [['old_link', 'match', 'working_page', 'archived_copy', 'edition'], ...last.map((r) => [r.original ?? r.input, r.ok ? r.match : 'none', r.ok && r.match !== 'none' ? `https://diplomatica.io${r.path}` : '', r.archive ?? '', r.edition ?? ''])];
+    const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'fixed-cia-world-factbook-links.csv';
+    document.body.append(a); a.click(); a.remove();
+  });
+  // Links sent here by the cia.gov path redirects, or shared as ?url=...
+  const pre = new URLSearchParams(location.search).getAll('url');
+  if (pre.length) { input.value = pre.join('\n'); run(); }
+</script>
+<style>
+  .fixer { padding: 18px 20px; margin: 22px 0; max-width: 46em; }
+  .fixer h2 { margin-top: 0; }
+  .fixer label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .fixer textarea { width: 100%; font: .85rem var(--mono, monospace); padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+  .fixer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .fixer :global(.btn-primary) { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .fixer :global(.fix-results) { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+  .fixer :global(.fix-item) { padding: 12px 14px; margin: 0; }
+  .fixer :global(.fix-item p) { margin: 4px 0; overflow-wrap: anywhere; }
+  .fixer :global(.fix-old) { font-size: .82rem; }
+  .fixer :global(.badge) { display: inline-block; font: 600 .75rem var(--sans); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+  .fixer :global(.b-exact) { background: color-mix(in srgb, var(--accent) 15%, transparent); border-color: var(--accent); }
+  .fixer :global(.b-close) { background: color-mix(in srgb, #c9a227 18%, transparent); border-color: #c9a227; }
+  .fixer :global(.b-none) { background: color-mix(in srgb, #c97b5a 15%, transparent); border-color: #c97b5a; }
+  .fixer :global(.fix-cite summary) { cursor: pointer; font-weight: 600; margin-top: 6px; }
+  .fixer :global(.fix-cite .cite) { border-top: 1px solid var(--line); padding: 8px 0; }
+  .fixer :global(.fix-summary) { font-weight: 600; margin-top: 14px; }
+  .swap-pair code { overflow-wrap: anywhere; }
+</style>
