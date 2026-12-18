@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../lib/changes.js';
 import Base from '../../layouts/Base.astro';
 import { getFields, CATEGORIES, ranking, SECURITY_CATEGORIES, isSecurityKey } from '../../lib/data.js';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const FEATURED = [
 const groups = CATEGORIES.filter((c) => !SECURITY_CATEGORIES.has(c.id)).map((c) => ({ ...c, fields: getFields().filter((f) => f.rankable && f.tier !== 'premium' && f.category === c.id) })).filter((g) => g.fields.length);
 // Military and conflict rankings are listed on /security/, not here.
 ---
-<Base title="Country rankings: population, GDP, life expectancy and more" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank">
+<Base title="Country rankings: population, GDP, life expectancy and more" description="Countries ranked by population, area, GDP, life expectancy, debt, emissions and more, with the year of every figure." nav="rank" modified={siteUpdated().date}>
   <h1 style="margin-top:40px">Rankings</h1>
   <p class="lede">Sovereign countries ranked on headline figures. Dependencies, territories and oceans are left out so comparisons are like for like.</p>
   <p class="chips"><a class="chip" href="/groups/">Alliances and groups</a></p>

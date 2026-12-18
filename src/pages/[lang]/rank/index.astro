@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../../lib/changes.js';
 // Translated rankings index. Mirrors src/pages/rank/index.astro (no security rankings).
 import Base from '../../../layouts/Base.astro';
 import { getFields, CATEGORIES, ranking, SITE } from '../../../lib/data.js';
@@ -20,7 +21,7 @@ const I = imageStrings(lang);
 const chart = { path: '/media/charts/people.population.jpg', width: 1200, height: 630, alt: I.popAlt };
 const jsonld = [{ '@type': 'CollectionPage', primaryImageOfPage: ownImageObject(chart), '@id': `${SITE}/${lang}/rank/`, url: `${SITE}/${lang}/rank/`, name: T.rankIndexTitle, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` } }];
 ---
-<Base title={T.rankIndexTitle} description={T.rankIndexDesc} nav="rank" jsonld={jsonld}>
+<Base title={T.rankIndexTitle} description={T.rankIndexDesc} nav="rank" jsonld={jsonld} modified={siteUpdated().date}>
   <h1 style="margin-top:40px">{T.rankIndexH1}</h1>
   <p class="lede">{T.rankIndexLede}</p>
   <PageFigure img={chart} max={560}>{I.chartCredit}</PageFigure>

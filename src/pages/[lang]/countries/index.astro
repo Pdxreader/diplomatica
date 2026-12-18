@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../../lib/changes.js';
 // Translated countries list. Mirrors src/pages/countries/index.astro.
 import Base from '../../../layouts/Base.astro';
 import Search from '../../../components/Search.astro';
@@ -27,7 +28,7 @@ const jsonld = [{
   inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: drawnImageObject(rmap, { lang }),
 }, breadcrumbs([[T.breadcrumb, `/${lang}/countries/`]])];
 ---
-<Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld}>
+<Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld} modified={siteUpdated().date}>
   <h1 style="margin-top:40px">{T.countriesH1}</h1>
   <p class="lede" set:html={T.countriesLede(all.length)} />
   <Search lang={lang} filter />

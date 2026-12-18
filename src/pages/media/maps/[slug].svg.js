@@ -1,11 +1,12 @@
 // World maps drawn from data/world-map.json: one per continent (/media/maps/countries-in-{continent}.svg)
-// the capital cities, regions, ISO code, travel advisory and world time zone maps, and the meeting planner example. Locator maps in the same
+// the capital cities, regions, ISO code, travel advisory, recent data changes and world time zone maps, and the meeting planner example. Locator maps in the same
 // folder are static files in public/media/maps/.
 import { continentIds, continentMapSvg, capitalsMapSvg, regionsMapSvg, codesMapSvg } from '../../../lib/page-images.js';
 import { advisoryMapSvg, alertMapSvg } from '../../../lib/advisories.js';
 import { timeMapSvg, plannerSvg } from '../../../lib/world-time.js';
+import { changesMapSvg } from '../../../lib/changes.js';
 
-const OTHER = { 'world-capital-cities': capitalsMapSvg, 'world-countries-by-region': regionsMapSvg, 'world-map-iso-country-codes': codesMapSvg, 'world-travel-advisory-levels': advisoryMapSvg, 'travel-advice-changes-last-30-days': alertMapSvg, 'world-time-zones-map': timeMapSvg, 'meeting-planner-new-york-london-tokyo': plannerSvg };
+const OTHER = { 'world-capital-cities': capitalsMapSvg, 'world-countries-by-region': regionsMapSvg, 'world-map-iso-country-codes': codesMapSvg, 'world-travel-advisory-levels': advisoryMapSvg, 'travel-advice-changes-last-30-days': alertMapSvg, 'world-time-zones-map': timeMapSvg, 'meeting-planner-new-york-london-tokyo': plannerSvg, 'country-data-changes-last-30-days': changesMapSvg };
 
 export function getStaticPaths() {
   return [

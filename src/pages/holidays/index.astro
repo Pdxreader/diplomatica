@@ -1,4 +1,5 @@
 ---
+import { siteUpdated } from '../../lib/changes.js';
 import PageFigure from '../../components/PageFigure.astro';
 import { ownImageObject as pageOwnImage } from '../../lib/seo.js';
 // Hub: every country's public holidays, by year, with the number of days and a link to each year's page.
@@ -21,7 +22,7 @@ const jsonld = [
   breadcrumbs([['Public holidays', '/holidays/']]),
 ];
 ---
-<Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
+<Base title={title} description={description} jsonld={jsonld} nav="holidays" modified={siteUpdated().date} image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <h1 style="margin-top:40px">Public Holidays by Country</h1>
   <p class="lede">Every national public holiday in {years.join(' and ')} for {rows.length} countries and territories, with the weekday, long weekends, one-day bridges and a calendar file you can import.</p>
   <p class="small">For working days, make-up workdays (China's 调休) and date math such as "add 10 working days", see the <a href="/business-day-api/">business-day API</a>.</p>

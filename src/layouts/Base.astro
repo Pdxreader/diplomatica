@@ -15,12 +15,16 @@ import SocialLinks from '../components/SocialLinks.astro';
 import { searchStrings } from '../i18n/search.js';
 import { timeStrings } from '../i18n/time.js';
 import Search from '../components/Search.astro';
+import FreshnessStamp from '../components/freshness/FreshnessStamp.astro';
 
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
   jsonld, nav = '', noindex = false, ogType = 'website', markdown,
   // Feeds for this page (RSS, JSON Feed), as autodiscovery links: [{ type, href, title }].
   feeds = [],
+  // When this page's content or data last changed (YYYY-MM-DD). Added as dateModified to
+  // the page's WebPage node when the page did not set one.
+  modified,
   // Share image: a path under public/, with its size and alt text.
   image = { path: '/og.png', width: 1200, height: 630, alt: 'Diplomatica Factbook: every country, in plain facts you can cite' },
 } = Astro.props;
@@ -45,7 +49,17 @@ const navHref = (p) => (lang !== 'en' && isTranslatable(p, rankKeys) ? L(p) : p)
 const bannerText = Object.fromEntries(active.map((l) => [l.code, strings(l.code).ui.banner]));
 
 // Every page carries the site and publisher; page-specific nodes join the same @graph.
-const pageNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
+const rawNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
+// Every WebPage-type node carries dateModified: the page's own date, else the `modified`
+// prop, else the latest dateModified of another node on the page (its Dataset or FAQ).
+const isPageNode = (n) => [].concat(n['@type'] ?? []).some((t) => /Page$/.test(t));
+const nodeDates = rawNodes.map((n) => n.dateModified).filter((d) => typeof d === 'string' && d).sort();
+const fallbackModified = modified ?? nodeDates.at(-1);
+const pageNodes = rawNodes.map((n) => (isPageNode(n) && !n.dateModified && fallbackModified ? { ...n, dateModified: fallbackModified } : n));
+// A page with a `modified` date but no WebPage node of its own gets a plain one.
+if (modified && !noindex && !rawNodes.some(isPageNode)) {
+  pageNodes.unshift({ '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: fullTitle.replace(/ \| Diplomatica$/, ''), description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${new URL('/', Astro.site).href}#website` }, dateModified: modified });
+}
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [ORG, WEBSITE, ...pageNodes.map(({ '@context': _, ...n }) => n)],
@@ -258,6 +272,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               </ul>
             </nav>
           </div>
+          <FreshnessStamp lang={lang} />
           <p class="footer-legal">{T.rights(new Date().getFullYear())}</p>
         </div>
       </footer>
@@ -322,6 +337,7 @@ const ogImage = new URL(image.path, Astro.site).href;
             </ul>
           </nav>
         </div>
+        <FreshnessStamp />
         <p class="footer-legal">© {new Date().getFullYear()} Diplomatica. Facts carry their own source licenses; see <a href="/terms/#reuse">reusing our data</a>.</p>
       </div>
     </footer>
