@@ -19,6 +19,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - How to cite a country figure (the five parts of a citation, which year to give, APA, MLA, Chicago and AP-style examples built from live facts): ${SITE}/how-to-cite-country-data/
 - Country facts API for AI assistants (choosing between the MCP server, JSON API, Markdown pages and llms.txt; a function-calling tool definition; instructions that make an assistant cite): ${SITE}/country-facts-api-for-ai/
 - How to cite the CIA World Factbook after it ended (final edition, which year and link to use, APA, MLA and Chicago examples): ${SITE}/how-to-cite-cia-world-factbook/
+- Fix dead CIA World Factbook links (paste any old cia.gov or odci.gov Factbook URL, 1990s to 2026, to get the matching page for the same country, field or ranking, an Internet Archive copy and a citation; or replace www.cia.gov with diplomatica.io in the link): ${SITE}/fix-cia-world-factbook-links/ (API: ${SITE}/v1/cia-link?url=...; MCP tool resolve_cia_factbook_link)
 - Country codes list (ISO 3166-1 alpha-2, alpha-3, numeric, UN M49 and CIA GEC codes): ${SITE}/country-codes/ (CSV: ${SITE}/country-codes.csv; JSON: ${SITE}/v1/country-codes.json)
 - Capital cities of the world (every capital with coordinates and time zone; countries with more than one capital): ${SITE}/capital-cities/
 - Countries by continent (how many countries on each continent, with capitals and populations): ${SITE}/countries-by-continent/

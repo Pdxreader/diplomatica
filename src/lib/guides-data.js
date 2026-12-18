@@ -10,6 +10,7 @@ export const GUIDE_PATHS = {
   cite: '/how-to-cite-country-data/',
   ai: '/country-facts-api-for-ai/',
   factbook: '/how-to-cite-cia-world-factbook/',
+  fixlinks: '/fix-cia-world-factbook-links/',
   codes: '/country-codes/',
   capitals: '/capital-cities/',
   continents: '/countries-by-continent/',
@@ -20,7 +21,7 @@ export const GUIDE_PATHS = {
   ...LIST_PATHS,
 };
 // Order on the hub page.
-export const GUIDE_ORDER = ['cite', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
+export const GUIDE_ORDER = ['cite', 'factbook', 'fixlinks', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
 
 const nm = (e, lang) => (lang === 'en' ? e.name : placeName(e, lang));
 const collate = (lang) => new Intl.Collator(lang === 'zh' ? 'zh-CN' : lang).compare;

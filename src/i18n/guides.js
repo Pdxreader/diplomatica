@@ -40,7 +40,18 @@ import { FR as FR3 } from './guides/lists/fr.js';
 import { PT as PT3 } from './guides/lists/pt.js';
 import { DE as DE3 } from './guides/lists/de.js';
 
+// The dead-link fixer (/fix-cia-world-factbook-links/), under the key `fixlinks`.
+import { EN as EN4 } from './guides/fixlinks/en.js';
+import { ES as ES4 } from './guides/fixlinks/es.js';
+import { ZH as ZH4 } from './guides/fixlinks/zh.js';
+import { JA as JA4 } from './guides/fixlinks/ja.js';
+import { KO as KO4 } from './guides/fixlinks/ko.js';
+import { AR as AR4 } from './guides/fixlinks/ar.js';
+import { FR as FR4 } from './guides/fixlinks/fr.js';
+import { PT as PT4 } from './guides/fixlinks/pt.js';
+import { DE as DE4 } from './guides/fixlinks/de.js';
+
 // The first two guides (cite, ai) and the later reference guides, merged per language.
-const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2, EN3], es: [ES, ES2, ES3], zh: [ZH, ZH2, ZH3], ja: [JA, JA2, JA3], ko: [KO, KO2, KO3], ar: [AR, AR2, AR3], fr: [FR, FR2, FR3], pt: [PT, PT2, PT3], de: [DE, DE2, DE3] }).map(([l, [a, b, c]]) => [l, { ...a, ...b, ...c }]));
+const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2, EN3, EN4], es: [ES, ES2, ES3, ES4], zh: [ZH, ZH2, ZH3, ZH4], ja: [JA, JA2, JA3, JA4], ko: [KO, KO2, KO3, KO4], ar: [AR, AR2, AR3, AR4], fr: [FR, FR2, FR3, FR4], pt: [PT, PT2, PT3, PT4], de: [DE, DE2, DE3, DE4] }).map(([l, [a, b, c, d]]) => [l, { ...a, ...b, ...c, ...d }]));
 export const guideStrings = (lang) => ALL[lang] ?? ALL.en;
 export const GUIDE_LANGS = Object.keys(ALL);

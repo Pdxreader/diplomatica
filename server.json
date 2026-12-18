@@ -3,7 +3,7 @@
   "name": "io.diplomatica/factbook",
   "title": "Diplomatica Factbook",
   "description": "Cited facts on 261 countries and territories, the open successor to the CIA World Factbook.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "websiteUrl": "https://diplomatica.io/mcp-server/",
   "icons": [
     {

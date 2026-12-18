@@ -13,7 +13,7 @@ import { value as fmtValue } from '../i18n/format.js';
 export const CITE_PATH = '/how-to-cite-country-data/';
 export const AI_PATH = '/country-facts-api-for-ai/';
 // Bump when the text of either page changes (dateModified in JSON-LD and the sitemap).
-export const GUIDES_MODIFIED = '2026-12-17';
+export const GUIDES_MODIFIED = '2026-12-18';
 
 // The two worked examples: a World Bank estimate and a figure from the Factbook's final edition.
 export const EXAMPLES = [
@@ -106,3 +106,18 @@ export const MCP_URL = `${SITE}/mcp`;
 
 // Every citation style for a language, for any set of parts (see example() for the shape).
 export const citeStyles = (lang, parts) => STYLE_ORDER[lang].map((s) => ({ id: s, html: STYLES[s](lang, parts) }));
+
+// Citation styles with placeholders, for pages that fill them in the browser (the dead-link
+// fixer): the title and URL go where the markers are, and the build-date strings are swapped
+// for today's date in the same formats (accessed.long, .mla, .abnt, .iso).
+export const CITE_TITLE = '\u2060TITLE\u2060';
+export const CITE_URL = 'https://\u2060URL\u2060';
+export function citeTemplate(lang) {
+  const src = getSources().get('cia-factbook-final');
+  const parts = { publisher: src.publisher, dataset: src.dataset, title: CITE_TITLE, year: '2026', released: '2026-02-04', url: CITE_URL, accessed: BUILD_DATE };
+  return {
+    styles: citeStyles(lang, parts),
+    accessed: { long: longDate(lang, BUILD_DATE), mla: dmy(BUILD_DATE, MLA_MONTHS), abnt: dmy(BUILD_DATE, ABNT_MONTHS), iso: BUILD_DATE },
+    intl: localeOf(lang).intl, mlaMonths: MLA_MONTHS, abntMonths: ABNT_MONTHS,
+  };
+}

@@ -6,15 +6,17 @@
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
 import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion, placeCode } from '../lib/subdivisions.js';
+import { resolveCiaLink } from '../lib/cia-links.js';
+import { linkResult } from '../api/cia-link.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.6.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
+For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -124,6 +126,13 @@ export const TOOLS = [
     description: 'The current local time (or the local time at a given instant) in a country, territory, big city or IANA time zone, with its UTC offset, whether daylight saving time is in effect, the country\'s other time zones, whether that local date is a weekend or public holiday, and the next public holiday. Use it to convert a time between places by passing the same "at" for each.',
     inputSchema: { type: 'object', required: ['place'], properties: { place: { type: 'string', description: 'Country id, name or ISO code ("japan", "DE"), a city with its own page ("new-york", "Sydney"), an IANA zone ("America/Chicago") or "UTC". Countries use their capital\'s zone.' }, at: { type: 'string', description: 'Instant to convert, ISO 8601 with an offset or Z, e.g. "2027-01-20T15:00:00Z". Defaults to now.' } } },
     annotations: { title: 'Get local time', ...READ_ONLY },
+  },
+  {
+    name: 'resolve_cia_factbook_link',
+    title: 'Fix a dead CIA World Factbook link',
+    description: 'Turn an old CIA World Factbook link (any cia.gov or odci.gov Factbook URL from the 1990s to 2026, or an Internet Archive copy of one) into the matching Diplomatica page for the same country, field or ranking, with an Internet Archive link to the old page, the edition it pointed to and a citation.',
+    inputSchema: { type: 'object', required: ['url'], properties: { url: { type: 'string', description: 'The old link, e.g. "https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html" or "https://www.cia.gov/the-world-factbook/field/population/".' } } },
+    annotations: { title: 'Fix a dead CIA World Factbook link', ...READ_ONLY },
   },
 ];
 
@@ -394,6 +403,13 @@ export function createServer(loadJson) {
         note: 'Local time is computed with the server\'s copy of the IANA tz rules; offsets, daylight saving dates and holidays are from the cited sources.',
         cite: t.cite,
       };
+    },
+    async resolve_cia_factbook_link({ url }) {
+      if (!url || String(url).length > 2000) throw new ToolError('Pass one old CIA World Factbook link (under 2000 characters).');
+      const M = await get('/v1/cia-factbook-links.json');
+      const r = linkResult(resolveCiaLink(String(url), M), M);
+      if (r.error) throw new ToolError(`${r.error} Pass a link that starts with https://www.cia.gov/ (or an Internet Archive copy of one).`);
+      return r;
     },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);
