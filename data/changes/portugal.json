@@ -1,5 +1,437 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 88.5,
+   "value_num": 88.5,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 89.5,
+   "value_num": 89.5,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "derived.population_density",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 117.3,
+   "value_num": 117.3,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 123.9,
+   "value_num": 123.9,
+   "unit": "people per sq km"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "2% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "18.3% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "66.6% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "1.9% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "18.1% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "66.2% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.gdp_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 346639825142,
+   "value_num": 346639825142,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 348643001618,
+   "value_num": 348643001618,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.gdp_per_capita_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 32082,
+   "value_num": 32082,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 30568,
+   "value_num": 30568,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 42577,
+   "value_num": 42577,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 40532,
+   "value_num": 40532,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.gdp_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 460036982508,
+   "value_num": 460036982508,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 462298511002,
+   "value_num": 462298511002,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "economy.imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 148156593238,
+   "value_num": 148156593238,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 148724695650,
+   "value_num": 148724695650,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "military.active_personnel_per_1000",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 2.3,
+   "value_num": 2.3,
+   "unit": "per 1,000 people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 2.2,
+   "value_num": 2.2,
+   "unit": "per 1,000 people"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "people.education_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "4.6% of GDP (2022)"
+     }
+    ]
+   },
+   "value_num": 4.6,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "4.5% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 4.5,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "people.population",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 10804871,
+   "value_num": 10804871,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 11405627,
+   "value_num": 11405627,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "portugal",
+  "field_key": "people.population_growth",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1.03,
+   "value_num": 1.03,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.97,
+   "value_num": 0.97,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "portugal",
   "field_key": "communications.mobile_phones",

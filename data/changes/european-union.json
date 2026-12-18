@@ -1,0 +1,101 @@
+[
+ {
+  "date": "2026-12-18",
+  "entity_id": "european-union",
+  "field_key": "agriculture.coffee_consumption",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2494200,
+   "value_num": 2494200,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2485260,
+   "value_num": 2485260,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "european-union",
+  "field_key": "agriculture.coffee_exports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 336000,
+   "value_num": 336000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 339300,
+   "value_num": 339300,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "european-union",
+  "field_key": "agriculture.coffee_imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2790000,
+   "value_num": 2790000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2784600,
+   "value_num": 2784600,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ }
+]

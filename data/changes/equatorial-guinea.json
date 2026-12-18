@@ -1,5 +1,38 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "equatorial-guinea",
+  "field_key": "economy.inflation_cpi",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 2.9,
+   "value_num": 2.9,
+   "unit": "percent",
+   "release": "World Development Indicators: Inflation, consumer prices (annual %) (FP.CPI.TOTL.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 2.4,
+   "value_num": 2.4,
+   "unit": "percent",
+   "release": "World Development Indicators: Inflation, consumer prices (annual %) (FP.CPI.TOTL.ZG), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "equatorial-guinea",
   "field_key": "communications.mobile_phones",

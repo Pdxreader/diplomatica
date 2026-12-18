@@ -1,5 +1,313 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "20% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "29.7% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "42.4% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "20.4% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "31.6% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "39.8% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 4,
+   "value_num": 4,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 3.6,
+   "value_num": 3.6,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 11679910946,
+   "value_num": 11679910946,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 12358009683,
+   "value_num": 12358009683,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_per_capita_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 2198,
+   "value_num": 2198,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 2325,
+   "value_num": 2325,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 6559,
+   "value_num": 6559,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 6506,
+   "value_num": 6506,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.gdp_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 34861741050,
+   "value_num": 34861741050,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 34580944884,
+   "value_num": 34580944884,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "economy.imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 6327162514,
+   "value_num": 6327162514,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 7274222906,
+   "value_num": 7274222906,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "mauritania",
+  "field_key": "people.education_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "7.6% of GDP (2024)"
+     }
+    ]
+   },
+   "value_num": 7.6,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "7.7% of GDP (2025)"
+     }
+    ]
+   },
+   "value_num": 7.7,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "mauritania",
   "field_key": "communications.mobile_phones",

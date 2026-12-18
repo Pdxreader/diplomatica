@@ -34,11 +34,15 @@ const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
 const text = (s) => decode(s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
+// Paths served by Pages Functions (public/_routes.json), such as the per-country alert feeds.
+const FUNCTION_ROUTES = JSON.parse(fs.readFileSync(path.join(DIST, '_routes.json'), 'utf8')).include.map((r) => new RegExp(`^${r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`));
+
 // Does a link target exist in the build? Mirrors the rewrites in scripts/write-redirects.mjs.
 function resolves(href) {
   const p = decodeURI(href.split('#')[0].split('?')[0]);
   if (!p || p === '/') return true;
   if (/^\/(v1|rankings)\//.test(p) && !p.endsWith('.json')) return true;
+  if (FUNCTION_ROUTES.some((r) => r.test(p))) return true;
   return exists.has(p) || exists.has(p.replace(/\/?$/, '/index.html')) || exists.has(`${p}.html`);
 }
 

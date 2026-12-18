@@ -72,3 +72,33 @@ export function changesOf(entityId, snapshots) {
   }
   return out;
 }
+
+// Alerts: every time a government changed its advice for a place, for the alert feeds
+// (/travel-advisories/alerts/). Broader than changesOf: a change of the government's own
+// level counts even when the shared level stays the same (Japan Level 4 to Level 3 is
+// "do not travel" either way), and so does a reissue with a new date ("updated"), except
+// Japan's places with no danger level, whose feed date moves every day.
+//   kind: raised | lowered | regional (parts of the country now differ, or no longer) | updated
+// Several snapshots of one government on the same day become one alert (first before, last after).
+const levelOf = (s) => ({ level_norm: s.level_norm, level_native: s.level_native, level_text: s.level_text, regional: s.regional });
+export const ALERT_KINDS = ['raised', 'lowered', 'regional', 'updated'];
+export const isLevelAlert = (a) => a.kind !== 'updated';
+export function alertsOf(entityId, snapshots) {
+  const last = new Map(), out = [];
+  for (const s of snapshots) {
+    const prev = last.get(s.issuer);
+    last.set(s.issuer, s);
+    if (!prev) continue;
+    const merged = out.length && out.at(-1).issuer === s.issuer && out.at(-1).date === s.retrieved_at ? out.pop() : null;
+    const before = merged ? merged.before : levelOf(prev);
+    const dir = Math.sign(s.level_norm - before.level_norm) || Math.sign(s.level_native - before.level_native);
+    const kind = dir > 0 ? 'raised' : dir < 0 ? 'lowered' : s.regional !== before.regional ? 'regional'
+      : (merged || s.issued_at !== prev.issued_at) && !(s.issuer === 'jp' && s.level_native === 0) ? 'updated' : null;
+    if (!kind) continue;
+    out.push({
+      id: `${s.retrieved_at}-${s.issuer}-${entityId}`, date: s.retrieved_at, issued_at: s.issued_at, entity_id: entityId, issuer: s.issuer, kind,
+      before, after: levelOf(s), url: s.url, source_id: s.source_id, license_id: s.license_id,
+    });
+  }
+  return out;
+}

@@ -8,13 +8,13 @@
 import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion, placeCode } from '../lib/subdivisions.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.5.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.6.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
+For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -103,6 +103,13 @@ export const TOOLS = [
     description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government.',
     inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
     annotations: { title: 'Get travel advisory history', ...READ_ONLY },
+  },
+  {
+    name: 'get_advisory_alerts',
+    title: 'Get travel advisory alerts',
+    description: 'Recent changes to government travel advice (US, UK, Canada, Japan, Netherlands, New Zealand, France, Taiwan), newest first: a level raised or lowered, parts of a country given a different level, or advice reissued with a new date. Each alert has both levels, the government\'s own wording, dates and a link to the full advice, plus the address of a free RSS feed for the country.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty for every country.' }, since: { type: 'string', description: 'Only alerts found on or after this date, YYYY-MM-DD.' }, levels_only: { type: 'boolean', default: false, description: 'Only level changes (raised, lowered, regional), not reissued advice.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: 'How many alerts (1-100, default 20).' } } },
+    annotations: { title: 'Get travel advisory alerts', ...READ_ONLY },
   },
   {
     name: 'get_food_trade',
@@ -313,6 +320,21 @@ export function createServer(loadJson) {
       try { p = await get(`/v1/advisories/${e.id}.json`); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
       const keep = (x, d) => (!issuer || x.issuer === issuer) && (!since || d >= since);
       return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
+    },
+    async get_advisory_alerts({ country, since, levels_only = false, issuer, limit = 20 }) {
+      if (since && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new ToolError('since must be YYYY-MM-DD.');
+      const all = await get('/v1/advisories/alerts.json');
+      const e = country ? await findEntity(country) : null;
+      if (e && !all.names[e.id]) throw new ToolError(`No travel advisories for ${e.name}.`);
+      const list = all.data.filter((a) => (!e || a.entity_id === e.id) && (!since || a.date >= since) && (!issuer || a.issuer === issuer) && (!levels_only || a.kind !== 'updated'));
+      const gov = Object.fromEntries(all.issuers.map((i) => [i.id, i.government]));
+      const n = Math.min(100, Math.max(1, limit));
+      return {
+        ...(e ? { country: e.name, id: e.id } : {}), count: list.length, history_since: all.history_since, retrieved_at: all.retrieved_at, kinds: all.kinds, scale: all.scale,
+        results: list.slice(0, n).map((a) => ({ ...a, country: all.names[a.entity_id]?.en ?? a.entity_id, government: gov[a.issuer] ?? a.issuer })),
+        feed: e ? `${SITE}/v1/advisories/alerts/${e.id}.xml` : all.feeds.rss, page: e ? `${SITE}/travel-advisories/alerts/#${e.id}` : all.page,
+        sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite,
+      };
     },
     async get_food_trade({ country, crop, measure = 'production', limit = 10 }) {
       const slug = crop ? String(crop).toLowerCase().replace(/_/g, '-') : null;

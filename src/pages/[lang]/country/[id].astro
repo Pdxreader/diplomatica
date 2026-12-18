@@ -1,5 +1,7 @@
 ---
 import { placeAirports } from '../../../lib/airports.js';
+import { advisoryPlace } from '../../../lib/advisories.js';
+import { alertStrings } from '../../../i18n/advisory-alerts.js';
 import { currencyOfPlace } from '../../../lib/finance.js';
 // Translated country page (/es/country/japan/ ...). The parts built from numbers, names
 // and dates are translated: summary, key figures, leaders, questions and answers, the
@@ -194,6 +196,7 @@ import { timeStrings } from '../../../i18n/time.js';
         <a class="btn btn-sm" href="#cite">{T.cite}</a>
         {placeAirports(e.id) && <a class="btn btn-sm" href={`/${lang}/airports/${e.id}/`}>{T.airports}</a>}
         {placeTime(e.id) && <a class="btn btn-sm" href={timeHref(lang, e.id)}>{timeStrings(lang).timeBtn}</a>}
+        {advisoryPlace(e.id) && <a class="btn btn-sm" href={`/${lang}/travel-advisories/alerts/#${e.id}`}>{alertStrings(lang).countryBtn}</a>}
       </div>
     </div>
   </div>

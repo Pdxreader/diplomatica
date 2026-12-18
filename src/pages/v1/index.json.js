@@ -43,6 +43,8 @@ export function GET() {
       advisories_in_place: `${SITE}/v1/advisories/{id}.json`,
       advisory_changes: `${SITE}/v1/advisories/changes.json`,
       advisory_history: `${SITE}/v1/advisories/history/{id}?issuer=&since=`,
+      advisory_alerts: `${SITE}/v1/advisories/alerts.json`,
+      advisory_alert_feed: `${SITE}/v1/advisories/alerts/{id}.xml?levels=1&lang=`,
     },
   }));
 }
