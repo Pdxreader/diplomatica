@@ -1,5 +1,478 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "agriculture.coffee_consumption",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 18000,
+   "value_num": 18000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 17700,
+   "value_num": 17700,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "agriculture.coffee_imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 18000,
+   "value_num": 18000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 17700,
+   "value_num": 17700,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 86.1,
+   "value_num": 86.1,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 90.1,
+   "value_num": 90.1,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.current_account_balance",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -1318798607,
+   "value_num": -1318798607,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -1324535042,
+   "value_num": -1324535042,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "4.4% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "21.5% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "57.7% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "4.3% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "22.6% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "57% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 2.1,
+   "value_num": 2.1,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 2.4,
+   "value_num": 2.4,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 32599982936,
+   "value_num": 32599982936,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 33509972470,
+   "value_num": 33509972470,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_per_capita_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 10382,
+   "value_num": 10382,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 10672,
+   "value_num": 10672,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 21178,
+   "value_num": 21178,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 21241,
+   "value_num": 21241,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.gdp_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 66501641590,
+   "value_num": 66501641590,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 66697317122,
+   "value_num": 66697317122,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 17643126768,
+   "value_num": 17643126768,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 17606652691,
+   "value_num": 17606652691,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "economy.remittances",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 10.7,
+   "value_num": 10.7,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 10.4,
+   "value_num": 10.4,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "people.education_expenditure",
+  "kind": "revised",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "3.2% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 3.2,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "4.2% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 4.2,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "bosnia-and-herzegovina",
   "field_key": "communications.mobile_phones",

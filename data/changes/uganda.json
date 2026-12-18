@@ -1,5 +1,123 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "uganda",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "41.6 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "83 (2024)"
+     }
+    ]
+   },
+   "value_num": 83,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "47.1 million (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "92 (2025)"
+     }
+    ]
+   },
+   "value_num": 92,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "uganda",
+  "field_key": "people.literacy",
+  "kind": "revised",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "77% (2024)"
+     },
+     {
+      "label": "male",
+      "text": "81.3% (2024)"
+     },
+     {
+      "label": "female",
+      "text": "73.5% (2024)"
+     }
+    ]
+   },
+   "value_num": 77,
+   "unit": "percent",
+   "release": "World Development Indicators (SE.ADT.LITR.ZS, SE.ADT.LITR.MA.ZS, SE.ADT.LITR.FE.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "74.3% (2024)"
+     },
+     {
+      "label": "male",
+      "text": "78.7% (2024)"
+     },
+     {
+      "label": "female",
+      "text": "70.8% (2024)"
+     }
+    ]
+   },
+   "value_num": 74.3,
+   "unit": "percent",
+   "release": "World Development Indicators (SE.ADT.LITR.ZS, SE.ADT.LITR.MA.ZS, SE.ADT.LITR.FE.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "uganda",
   "field_key": "communications.mobile_phones",
