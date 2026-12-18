@@ -2,8 +2,8 @@
  {
   "entity_id": "italy",
   "field_key": "travel.tw_warning_level",
-  "period": "2026-01-16",
-  "as_of": "2026-01-16",
+  "period": "2026-10-20",
+  "as_of": "2026-10-20",
   "source_id": "tw-boca-travel",
   "license_id": "tw-ogdl-1.0",
   "method": "reported",

@@ -36,6 +36,78 @@
   }
  },
  {
+  "date": "2026-12-18",
+  "entity_id": "india",
+  "field_key": "travel.advisory_consensus",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-11-23",
+   "as_of": "2026-11-23",
+   "retrieved_at": "2026-12-18",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 8 governments; highest level 4 (do not travel) from Japan, Netherlands"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-11-23",
+   "as_of": "2026-11-23",
+   "retrieved_at": "2026-12-18",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 3 (avoid non-essential travel) across 8 governments; highest level 4 (do not travel) from Japan, Netherlands"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "india",
+  "field_key": "travel.tw_warning_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025-08-19",
+   "as_of": "2025-08-19",
+   "retrieved_at": "2026-12-18",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 2 yellow: caution (黃色注意)"
+   },
+   "value_num": 2,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第二級：黃色注意 - 印度 - India",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2803-9a1eb-1.html"
+  },
+  "next": {
+   "period": "2025-08-21",
+   "as_of": "2025-08-21",
+   "retrieved_at": "2026-12-18",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 3 orange: avoid travel (橙色避免前往) (highest level; other areas lower)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第二級：黃色注意 - 印度 - India",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2803-9a1eb-1.html"
+  }
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "india",
   "field_key": "communications.mobile_phones",
