@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -12,7 +12,7 @@
       "id": "usds",
       "symbol": "USDS",
       "name": "USDS",
-      "market_cap_rank": 14
+      "market_cap_rank": 13
     },
     {
       "id": "whitebit",
@@ -54,18 +54,18 @@
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 35
-    },
-    {
-      "id": "spiko-amundi-overnight-swap-fund-eur",
-      "symbol": "EURSAFO",
-      "name": "Spiko Amundi Overnight Swap Fund (EUR)",
-      "market_cap_rank": 36
+      "market_cap_rank": 34
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "market_cap_rank": 36
+    },
+    {
+      "id": "spiko-amundi-overnight-swap-fund-eur",
+      "symbol": "EURSAFO",
+      "name": "Spiko Amundi Overnight Swap Fund (EUR)",
       "market_cap_rank": 37
     },
     {
@@ -105,27 +105,27 @@
       "market_cap_rank": 54
     },
     {
-      "id": "just",
-      "symbol": "JST",
-      "name": "JUST",
-      "market_cap_rank": 55
-    },
-    {
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
-      "market_cap_rank": 56
-    },
-    {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 57
+      "market_cap_rank": 55
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
+      "market_cap_rank": 56
+    },
+    {
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
+      "market_cap_rank": 57
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 58
     },
     {
@@ -141,22 +141,22 @@
       "market_cap_rank": 60
     },
     {
+      "id": "sky",
+      "symbol": "SKY",
+      "name": "Sky",
+      "market_cap_rank": 61
+    },
+    {
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "market_cap_rank": 61
+      "market_cap_rank": 62
     },
     {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
-      "market_cap_rank": 62
-    },
-    {
-      "id": "sky",
-      "symbol": "SKY",
-      "name": "Sky",
-      "market_cap_rank": 64
+      "market_cap_rank": 63
     },
     {
       "id": "aster-2",
@@ -198,18 +198,18 @@
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 79
-    },
-    {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 83
+      "market_cap_rank": 78
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 84
     },
     {
@@ -222,7 +222,7 @@
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
       "id": "beldex",
@@ -258,7 +258,7 @@
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 95
+      "market_cap_rank": 94
     },
     {
       "id": "bianrensheng",
@@ -267,15 +267,15 @@
       "market_cap_rank": 96
     },
     {
-      "id": "pancakeswap-token",
-      "symbol": "CAKE",
-      "name": "PancakeSwap",
-      "market_cap_rank": 97
-    },
-    {
       "id": "eutbl",
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
+      "market_cap_rank": 97
+    },
+    {
+      "id": "pancakeswap-token",
+      "symbol": "CAKE",
+      "name": "PancakeSwap",
       "market_cap_rank": 98
     },
     {
@@ -285,9 +285,9 @@
       "market_cap_rank": 99
     },
     {
-      "id": "kucoin-shares",
-      "symbol": "KCS",
-      "name": "KuCoin",
+      "id": "hash-2",
+      "symbol": "HASH",
+      "name": "Provenance Blockchain",
       "market_cap_rank": 100
     }
   ]
