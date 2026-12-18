@@ -54,7 +54,7 @@ export function advisoryApiPlace(p, { history = true } = {}) {
   };
 }
 
-export const SCALE_NOTE = 'level is one 1-4 scale across governments: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel (or reconsider travel), 4 do not travel. native_level and native_text are the government\'s own. Where a government gives levels to parts of a country, level is the highest for any part and regional is true.';
+export const SCALE_NOTE = 'level is one 1-4 scale across governments: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel (or reconsider travel), 4 do not travel. native_level and native_text are the government\'s own. Where a government gives levels to parts of a country, level is the highest for any part and regional is true. In the consensus median a regional level counts one step lower; consensus.highest is the strictest level for any part.';
 
 // ---- World map of the median level (a drawn page image, /media/maps/world-travel-advisory-levels.svg) ----
 import { worldMap } from './charts.js';
@@ -77,7 +77,7 @@ export function advisoryMapSvg() {
 <rect class="bg" width="1000" height="${H}"/>
 <g class="c">${[...groups].map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('')}</g>
 ${legend}
-<text class="cr" x="12" y="${H - 8}">${escXml(`Advice: ${govs} governments, checked ${advisoriesAsOf()}. Grey: fewer than two governments.`)}</text>
+<text class="cr" x="12" y="${H - 8}">${escXml(`Median of ${activeIssuers().length} governments' advice, checked ${advisoriesAsOf()}. Grey: fewer than two governments.`)}</text>
 <text class="cr" x="992" y="${H - 8}" text-anchor="end">Map: Diplomatica, Natural Earth. CC BY 4.0</text>
 </svg>
 `;

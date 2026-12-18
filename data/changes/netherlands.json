@@ -1,41 +1,5 @@
 [
  {
-  "date": "2026-12-18",
-  "entity_id": "netherlands",
-  "field_key": "travel.advisory_consensus",
-  "kind": "new_period",
-  "prev": {
-   "period": "2026-12-15",
-   "as_of": "2026-12-15",
-   "retrieved_at": "2026-12-15",
-   "source_id": "advisory-consensus",
-   "license_id": "cc-by-4.0",
-   "method": "derived",
-   "value": {
-    "text": "Level 2 (increased caution) across 4 governments; highest level 2 (increased caution) from United States, Canada"
-   },
-   "value_num": 2,
-   "unit": "level (1-4)",
-   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan travel advisories",
-   "url": "https://diplomatica.io/travel-advisories/"
-  },
-  "next": {
-   "period": "2026-12-18",
-   "as_of": "2026-12-18",
-   "retrieved_at": "2026-12-18",
-   "source_id": "advisory-consensus",
-   "license_id": "cc-by-4.0",
-   "method": "derived",
-   "value": {
-    "text": "Level 1 (normal precautions) across 7 governments; highest level 2 (increased caution) from United States, Canada, New Zealand"
-   },
-   "value_num": 1,
-   "unit": "level (1-4)",
-   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, France, New Zealand, Taiwan travel advisories",
-   "url": "https://diplomatica.io/travel-advisories/"
-  }
- },
- {
   "date": "2026-12-08",
   "entity_id": "netherlands",
   "field_key": "communications.mobile_phones",

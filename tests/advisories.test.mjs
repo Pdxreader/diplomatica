@@ -32,6 +32,9 @@ test('consensus is the median, halves rounded up, and needs two governments', ()
   assert.equal(c.median, 2); assert.equal(c.highest, 4); assert.equal(c.agree, false);
   assert.match(c.text, /highest level 4 .* from Canada/);
   assert.equal(consensusOf([snap('us', 4), snap('nl', 4)]).agree, true);
+  // A level for only part of a country counts one step lower in the median, not in the highest.
+  const r = consensusOf([snap('us', 2), snap('ca', 3), snap('fr', 4, { regional: true }), snap('tw', 4, { regional: true })]);
+  assert.equal(r.median, 3); assert.equal(r.highest, 4); assert.equal(r.agree, false);
 });
 
 test('changes are found between consecutive snapshots of one issuer', () => {
@@ -71,7 +74,7 @@ test('advisory history API filters the built files', { skip: !built && 'no dist/
   const ch = await get('/v1/advisories/changes?since=2026-01-01');
   assert.equal(ch.status, 200);
   assert.ok(Array.isArray(ch.body.data));
-  assert.equal((await get('/v1/advisories/changes?issuer=fr')).status, 400);
+  assert.equal((await get('/v1/advisories/changes?issuer=de')).status, 400);
   assert.equal((await get('/v1/advisories/history/atlantis')).status, 404);
   assert.equal((await get('/v1/advisories/changes?since=yesterday')).status, 400);
 });

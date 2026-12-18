@@ -39,16 +39,20 @@ export function snapshotOf(iss, row, retrievedAt) {
 }
 
 // Median (halves rounded up, the cautious side), highest, and who said what. Needs two issuers.
+// A level that covers only part of a country (regional) counts one step lower in the median,
+// so border-zone warnings from several governments do not make the whole country "do not
+// travel"; the highest level still shows the strictest advice for any part.
+export const medianLevel = (x) => (x.regional ? Math.max(1, x.level_norm - 1) : x.level_norm);
 export function consensusOf(snaps) {
   const s = snaps.filter((x) => x.level_norm >= 1 && x.level_norm <= 4);
   if (s.length < 2) return null;
-  const lv = s.map((x) => x.level_norm).sort((a, b) => a - b);
+  const lv = s.map(medianLevel).sort((a, b) => a - b);
   const mid = lv.length / 2;
   const median = lv.length % 2 ? lv[Math.floor(mid)] : Math.ceil((lv[mid - 1] + lv[mid]) / 2);
-  const highest = lv.at(-1);
+  const highest = Math.max(...s.map((x) => x.level_norm));
   const top = s.filter((x) => x.level_norm === highest).map((x) => ISSUER[x.issuer].country);
   const issuers = s.map((x) => ISSUER[x.issuer].country);
-  const agree = new Set(lv).size === 1;
+  const agree = new Set(s.map((x) => x.level_norm)).size === 1 && !s.some((x) => x.regional);
   const text = agree
     ? `Level ${median} (${LEVEL_TEXT[median].toLowerCase()}): all ${s.length} governments agree`
     : `Level ${median} (${LEVEL_TEXT[median].toLowerCase()}) across ${s.length} governments; highest level ${highest} (${LEVEL_TEXT[highest].toLowerCase()}) from ${top.join(', ')}`;
