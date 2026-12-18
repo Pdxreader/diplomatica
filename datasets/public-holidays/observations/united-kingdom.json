@@ -59,7 +59,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays."
+  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "united-kingdom",
@@ -88,7 +88,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays."
+  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "united-kingdom",

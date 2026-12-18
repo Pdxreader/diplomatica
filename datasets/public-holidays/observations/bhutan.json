@@ -67,7 +67,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+  "note": "National public holidays only. Regional holidays for 20 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
  },
  {
   "entity_id": "bhutan",
@@ -104,7 +104,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+  "note": "National public holidays only. Regional holidays for 20 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
  },
  {
   "entity_id": "bhutan",
