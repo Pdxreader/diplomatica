@@ -1,4 +1,5 @@
 ---
+import { jsonForScript } from '../lib/safe-html.js';
 // Site search box: countries, key facts, leaders, rankings, fields, currencies, crypto,
 // airports, holidays, guides and lessons, in the page's language. It loads the prebuilt
 // index (dist/search/{lang}.json, written by scripts/build-search-index.mjs) the first
@@ -29,7 +30,7 @@ const ui = {
     autofocus={autofocus} role="combobox" aria-expanded="false" aria-controls={`${id}-results`} aria-autocomplete="list" data-total={total} />
   <div class="search-results" id={`${id}-results`} aria-label={SS.label}></div>
   <p class="visually-hidden" aria-live="polite" data-search-status></p>
-  <script type="application/json" data-search-ui set:html={JSON.stringify(ui)}></script>
+  <script type="application/json" data-search-ui set:html={jsonForScript(ui)}></script>
 </form>
 
 <script>

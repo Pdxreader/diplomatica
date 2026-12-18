@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { jsonForScript } from '../lib/safe-html.js';
 import { ORG, WEBSITE, GA_ID } from '../lib/seo.js';
 import { titleCase } from '../lib/title-case.js';
 import { LOCALES, ENGLISH, localeOf, dirOf, splitLang, isTranslatable, langPath } from '../i18n/locales.js';
@@ -94,7 +95,7 @@ const ogImage = new URL(image.path, Astro.site).href;
     <meta name="twitter:image:alt" content={image.alt} />
     <meta name="theme-color" content="#0e5a63" />
     <slot name="head" />
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script type="application/ld+json" set:html={jsonForScript(graph)} />
     {GA_ID && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
@@ -176,7 +177,7 @@ const ogImage = new URL(image.path, Astro.site).href;
     {alternates.length > 0 && (
       <>
         <div class="lang-banner" id="lang-banner" hidden><div class="wrap"><span></span> <a href="#"></a><button type="button" aria-label="Close">×</button></div></div>
-        <script is:inline type="application/json" id="lang-alternates" set:html={JSON.stringify({ current: lang, alts: Object.fromEntries(alternates.map((a) => [a.code, a.path])), text: bannerText })}></script>
+        <script is:inline type="application/json" id="lang-alternates" set:html={jsonForScript({ current: lang, alts: Object.fromEntries(alternates.map((a) => [a.code, a.path])), text: bannerText })}></script>
         <script is:inline>
           // Offers this page in the browser's language, once, without redirecting.
           // A choice made in the language menu or a dismissal is remembered.

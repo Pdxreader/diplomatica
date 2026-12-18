@@ -1,4 +1,5 @@
 ---
+import { jsonForScript } from '../../lib/safe-html.js';
 import Base from '../../layouts/Base.astro';
 import PopularPairs from '../../components/versus/PopularPairs.astro';
 import { getEntities, SITE } from '../../lib/data.js';
@@ -28,8 +29,8 @@ const jsonld = [
   <p class="small muted" data-mix hidden>Each country's figure is its latest, so the two can describe different years or come from different publishers. Rows marked <span class="mix-flag">different years</span> or <span class="mix-flag">different sources</span> need care: a small gap may come from timing or method rather than a real difference. See <a href="/methodology/#current">which value a page shows</a>.</p>
   <p data-full hidden><a class="btn btn-sm" href="/compare/"></a></p>
   <div class="table-wrap"><table data-out><tbody><tr><td class="muted">Loading…</td></tr></tbody></table></div>
-  <script type="application/json" id="compare-keys" set:html={JSON.stringify(keys)}></script>
-  <script type="application/json" id="compare-pairs" set:html={JSON.stringify(pairs)}></script>
+  <script type="application/json" id="compare-keys" set:html={jsonForScript(keys)}></script>
+  <script type="application/json" id="compare-pairs" set:html={jsonForScript(pairs)}></script>
   <PopularPairs lang="en" />
 <style is:global>
   .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }

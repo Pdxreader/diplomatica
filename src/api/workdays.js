@@ -7,7 +7,7 @@ import { makeCalendar, dayInfo, nextWorkingDay, addWorkingDays, countWorkingDays
 const SITE = 'https://diplomatica.io';
 const OPS = ['check', 'next', 'previous', 'add', 'between'];
 const MAX_BATCH = 1000;
-const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
+const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'x-content-type-options': 'nosniff' };
 
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 1), { status, headers: { ...HEADERS, ...extra } });
 const err = (e) => {
@@ -97,6 +97,7 @@ export function createWorkdays(loadJson) {
       if (parts[0] === 'batch') {
         if (request.method !== 'POST') return json({ error: { code: 'method_not_allowed', message: 'POST a JSON body {"requests": [...]}' } }, 405);
         let body;
+        if (Number(request.headers.get('content-length') ?? 0) > 512 * 1024) return json({ error: { code: 'body_too_large', message: 'Request body over 512 KB' } }, 413);
         try { body = await request.json(); } catch { return json({ error: { code: 'bad_json', message: 'Body must be JSON' } }, 400); }
         const reqs = Array.isArray(body) ? body : body?.requests;
         if (!Array.isArray(reqs)) return json({ error: { code: 'bad_batch', message: 'Body must be {"requests": [...]}' } }, 400);

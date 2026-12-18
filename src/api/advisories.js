@@ -3,7 +3,7 @@
 // /v1/advisories/{id}.json and /v1/advisories/changes.json from the same deployment.
 // Runs as a Cloudflare Pages Function (functions/v1/advisories/) and on the Netlify standby.
 const SITE = 'https://diplomatica.io';
-const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'cache-control': 'public, max-age=900' };
+const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'cache-control': 'public, max-age=900', 'x-content-type-options': 'nosniff' };
 const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl'];
 const json = (body, status = 200) => new Response(JSON.stringify(body, null, 1), { status, headers: HEADERS });
 const bad = (code, message, status = 400) => json({ error: { code, message } }, status);

@@ -59,6 +59,8 @@ jobs:
           node scripts/backup/check-site.mjs dist
           printf '{"commit":"%s","built_at":"%s","mode":"%s"}\n' \
             "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$MODE" > dist/build-info.json
+          # "! Header" (remove a header) is Cloudflare-only syntax; Netlify does not know it.
+          sed -i '/^  ! /d' dist/_headers
           if [ "$MODE" = "standby" ]; then
             printf '\n# Standby copy: keep it out of search engines.\n/*\n  X-Robots-Tag: noindex\n' >> dist/_headers
           fi

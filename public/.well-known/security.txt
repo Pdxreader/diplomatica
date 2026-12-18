@@ -1,0 +1,7 @@
+# Security contact for diplomatica.io (RFC 9116).
+# Please report security problems privately by email; do not open a public issue.
+Contact: mailto:hello@diplomatica.io
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://diplomatica.io/.well-known/security.txt
+Policy: https://github.com/Pdxreader/diplomatica/blob/main/SECURITY.md

@@ -1,4 +1,5 @@
 ---
+import { jsonForScript } from '../../../lib/safe-html.js';
 // A country's Security and conflict page: risk snapshot, military, armed conflict,
 // terrorism and transnational issues. These topics live here rather than on the main
 // country page so younger students using the site for school don't run into them by
@@ -152,7 +153,7 @@ const jsonld = {
     </article>
   </div>
 </Base>
-<script type="application/json" id="field-aliases" set:html={JSON.stringify(Object.fromEntries(getAliasMap()))}></script>
+<script type="application/json" id="field-aliases" set:html={jsonForScript(Object.fromEntries(getAliasMap()))}></script>
 <script>
   const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');
   const h = decodeURIComponent(location.hash.slice(1));
