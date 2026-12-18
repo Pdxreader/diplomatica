@@ -1,16 +1,13 @@
 // Netlify Function: the same Diplomatica MCP server as functions/mcp.js, for the
 // standby copy of the site on Netlify (see docs/disaster-recovery.md). Cloudflare
 // Pages ignores this folder. Like the Cloudflare version, it reads the static JSON
-// API from the same deployment, so it needs no database or keys.
+// API from the same deployment, so it needs no database.
 import { handleRequest } from '../../src/mcp/server.js';
+import { assetLoader } from '../../src/api/assets-netlify.js';
 
 export default async (request) => {
-  const loadJson = async (path) => {
-    const res = await fetch(new URL(path, request.url));
-    if (!res.ok) throw new Error(`${path}: ${res.status}`);
-    return res.json();
-  };
-  return handleRequest(request, loadJson);
+  const loadJson = assetLoader(request);
+  return handleRequest(request, loadJson, process.env);
 };
 
 export const config = { path: ['/mcp', '/mcp/'] };

@@ -9,6 +9,7 @@ import { buildNotices, calendarJson } from '../scripts/build-calendar-notices.mj
 import { getCalendar, calendarApi } from '../src/lib/calendars.js';
 import { makeCalendar, dayInfo, nextWorkingDay, addWorkingDays, countWorkingDays, checkRequire, parseWeekend, parseDate, CalendarError } from '../src/lib/workdays.js';
 import { createWorkdays } from '../src/api/workdays.js';
+import { TEST_ENV, KEY_BUILDER, withKey } from './lib/test-keys.mjs';
 import { workdayStrings, workdayLangs } from '../src/i18n/workdays.js';
 
 const DIR = 'datasets/cn-state-council-holidays';
@@ -76,17 +77,24 @@ test('date errors and the require option', () => {
 });
 
 test('workday API handler answers from the built calendars', { skip: !built && 'no dist/ build' }, async () => {
-  const handle = createWorkdays(async (p) => readJson(path.join(DIST, p)));
-  const get = async (u) => { const r = await handle(new Request(`https://diplomatica.io${u}`)); return { status: r.status, body: await r.json() }; };
+  const handle = createWorkdays(async (p) => readJson(path.join(DIST, p)), TEST_ENV, () => Date.parse('2026-12-18T00:00:00Z'));
+  const get = async (u, key = KEY_BUILDER) => { const r = await handle(new Request(`https://diplomatica.io${u}`, key ? withKey(key) : {})); return { status: r.status, body: await r.json(), plan: r.headers.get('x-diplomatica-plan') }; };
+  // Business-day math is a paid feature: no key gets 401 with the pricing link; the help stays open.
+  const anon = await get('/v1/workdays/CN/check?date=2027-01-31', null);
+  assert.equal(anon.status, 401);
+  assert.equal(anon.body.error.code, 'api_key_required');
+  assert.match(anon.body.error.message, /pricing/);
+  assert.equal((await get('/v1/workdays', null)).status, 200);
   const chk = await get('/v1/workdays/CN/check?date=2027-01-31');
   assert.equal(chk.status, 200);
+  assert.equal(chk.plan, 'builder');
   assert.equal(chk.body.working, true);
   assert.equal(chk.body.calendar.status['2027'], 'gazetted');
   assert.equal((await get('/v1/workdays/chn/add?date=2027-09-30&days=3')).body.result, '2027-10-11');
   assert.equal((await get('/v1/workdays/china/between?start=2027-01-01&end=2027-12-31')).body.working_days, 248);
   assert.equal((await get('/v1/workdays/atlantis/check?date=2027-01-01')).status, 404);
   assert.equal((await get('/v1/workdays/china/check?date=2028-05-01&require=confirmed')).status, 422);
-  const batch = await handle(new Request('https://diplomatica.io/v1/workdays/batch', { method: 'POST', body: JSON.stringify({ requests: [{ country: 'china', op: 'check', date: '2027-01-31' }, { country: 'xx', op: 'check', date: '2027-01-31' }] }) }));
+  const batch = await handle(new Request('https://diplomatica.io/v1/workdays/batch', { method: 'POST', headers: { authorization: `Bearer ${KEY_BUILDER}` }, body: JSON.stringify({ requests: [{ country: 'china', op: 'check', date: '2027-01-31' }, { country: 'xx', op: 'check', date: '2027-01-31' }] }) }));
   const b = await batch.json();
   assert.equal(b.count, 2);
   assert.deepEqual(b.results.map((r) => r.ok), [true, false]);

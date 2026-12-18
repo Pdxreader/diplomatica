@@ -43,5 +43,10 @@ export function GET() {
       advisory_changes: `${SITE}/v1/advisories/changes.json`,
       advisory_history: `${SITE}/v1/advisories/history/{id}?issuer=&since=`,
     },
+    plans: {
+      pricing: `${SITE}/pricing/`,
+      auth: 'Authorization: Bearer <key> (or X-API-Key). The core API needs no key.',
+      paid: ['workdays', 'workdays_batch', 'advisory_changes', 'advisory_history', 'calendar (years other than the current one)', 'advisories and advisories_in_place (Canada, Japan, Netherlands, consensus, history)'],
+    },
   }));
 }

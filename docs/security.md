@@ -1,8 +1,10 @@
 # Website security
 
-diplomatica.io is a static Astro site on Cloudflare Pages, plus three small Pages
-Functions (`/mcp`, `/v1/workdays/`, `/v1/advisories/history|changes`). There is no
-database, no login and no user data, so the main risks are (1) someone getting
+diplomatica.io is a static Astro site on Cloudflare Pages, plus a few small Pages
+Functions (`/mcp`, `/v1/workdays/`, `/v1/advisories/history|changes`, and the paid-plan
+gate on `/v1/calendars/*` and `/v1/advisories*`). There is no database, no login and no
+user data (API keys are checked against SHA-256 hashes in `src/api/key-registry.js`;
+see `docs/paid-api.md`), so the main risks are (1) someone getting
 script to run in our pages, (2) the site being framed or spoofed, (3) a function being
 abused for load, and (4) the accounts and pipeline that publish the site.
 

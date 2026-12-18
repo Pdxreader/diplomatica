@@ -3,6 +3,7 @@
 // Japanese and Dutch governments advise for every country, on one 1-4 scale, with a map
 // of the median level, the latest changes and links to each government's full advice.
 // Rendered by /travel-advisories/ and /{lang}/travel-advisories/. Data: src/lib/advisories.js.
+import { pricingStrings } from '../../i18n/pricing.js';
 import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
 import { advisoryPlaces, advisoryChanges, activeIssuers, issuerSource, advisoriesAsOf, historySince, advisoryMapImage, LEVEL_COLORS } from '../../lib/advisories.js';
@@ -118,7 +119,7 @@ const cell = (s) => (s ? `${n(s.level_norm)}${s.regional ? '*' : ''}` : A.noData
 
   <section class="section" aria-labelledby="h-api">
     <h2 id="h-api">{A.apiH}</h2>
-    <p>{A.apiText}</p>
+    <p>{A.apiText} <a href={langPath(lang, '/pricing/')}>{pricingStrings(lang).h1}</a></p>
     <p class="row"><a class="btn btn-sm" href="/v1/advisories.json">/v1/advisories.json</a> <a class="btn btn-sm" href="/v1/advisories/japan.json">/v1/advisories/&#123;id&#125;.json</a> <a class="btn btn-sm" href="/v1/advisories/changes.json">/v1/advisories/changes.json</a> <a class="btn btn-sm" href={L('/rank/travel.advisory_consensus/')}>{A.mapCaption}</a></p>
     <pre><code>GET {SITE}/v1/advisories/history/japan?issuer=us&amp;since={since}
 GET {SITE}/v1/advisories/changes?since={since}&amp;min_level=3</code></pre>

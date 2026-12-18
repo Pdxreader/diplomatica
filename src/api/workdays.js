@@ -1,13 +1,16 @@
 // Business-day math API: /v1/workdays/{country}/{check|next|add|between} and POST /v1/workdays/batch.
 // Runs as a Cloudflare Pages Function (functions/v1/workdays/[[path]].js) and as a Netlify
 // Function on the standby copy. It reads the static calendars from the same deployment
-// (/v1/calendars/{id}.json), so it needs no database or keys. Free, no key, for now.
+// (/v1/calendars/{id}.json), so it needs no database. Paid plans only (src/lib/plans.js):
+// Builder or Business API key; the help document at /v1/workdays stays open.
+import { authenticate, planHeaders, upgradeError, AUTH_HEADERS } from './keys.js';
+import { trimCalendar, PRICING_URL } from '../lib/plans.js';
 import { makeCalendar, dayInfo, nextWorkingDay, addWorkingDays, countWorkingDays, checkRequire, statusesBetween, parseWeekend, parseDate, CalendarError } from '../lib/workdays.js';
 
 const SITE = 'https://diplomatica.io';
 const OPS = ['check', 'next', 'previous', 'add', 'between'];
 const MAX_BATCH = 1000;
-const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'x-content-type-options': 'nosniff' };
+const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': AUTH_HEADERS, 'access-control-expose-headers': 'x-diplomatica-plan', 'x-content-type-options': 'nosniff' };
 
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 1), { status, headers: { ...HEADERS, ...extra } });
 const err = (e) => {
@@ -18,6 +21,7 @@ const err = (e) => {
 export const HELP = {
   name: 'Diplomatica business-day API',
   docs: `${SITE}/business-day-api/`,
+  access: `Builder or Business API key, sent as "Authorization: Bearer dpk_..." (or X-API-Key). Plans: ${PRICING_URL}. The free public holiday pages (${SITE}/holidays/) and the current year of each calendar stay open.`,
   calendars: `${SITE}/v1/calendars/{country}.json`,
   status: `${SITE}/v1/calendars/status.json`,
   endpoints: {
@@ -36,7 +40,7 @@ export const HELP = {
   },
 };
 
-export function createWorkdays(loadJson) {
+export function createWorkdays(loadJson, env, now = () => Date.now()) {
   const cache = new Map();
   const get = (p) => { if (!cache.has(p)) cache.set(p, loadJson(p)); return cache.get(p); };
 
@@ -49,9 +53,9 @@ export function createWorkdays(loadJson) {
   }
 
   // One operation. `p` holds the query parameters as strings (or numbers in a batch).
-  async function run(country, op, p) {
+  async function run(country, op, p, planId) {
     if (!OPS.includes(op)) throw new CalendarError('unknown_op', `Unknown operation "${op}". Use one of: ${OPS.join(', ')}.`, 404);
-    const raw = await findCalendar(country);
+    const raw = trimCalendar(await findCalendar(country), planId, now());
     const cal = makeCalendar(raw, { weekend: parseWeekend(p.weekend) });
     const out = { country: raw.entity.id, name: raw.entity.name, op };
     let a, b;
@@ -94,6 +98,11 @@ export function createWorkdays(loadJson) {
     const parts = url.pathname.replace(/^\/v1\/workdays\/?/, '').split('/').filter(Boolean);
     try {
       if (!parts.length) return json(HELP, 200, { 'cache-control': 'public, max-age=3600' });
+      const auth = await authenticate(request, env, now());
+      if (auth.error) return json({ error: auth.error }, auth.error.status, { 'cache-control': 'no-store' });
+      if (!auth.plan.workdays) { const e = upgradeError(auth, 'Business-day math'); return json({ ...e.body, help: HELP.docs }, e.status, { ...planHeaders(auth), 'cache-control': 'no-store' }); }
+      const H = planHeaders(auth);
+      const planId = auth.plan.id;
       if (parts[0] === 'batch') {
         if (request.method !== 'POST') return json({ error: { code: 'method_not_allowed', message: 'POST a JSON body {"requests": [...]}' } }, 405);
         let body;
@@ -104,15 +113,15 @@ export function createWorkdays(loadJson) {
         if (reqs.length > MAX_BATCH) return json({ error: { code: 'batch_too_large', message: `At most ${MAX_BATCH} requests per batch` } }, 400);
         const results = [];
         for (const r of reqs) {
-          try { results.push({ ok: true, ...(await run(r?.country, r?.op, r ?? {})) }); }
+          try { results.push({ ok: true, ...(await run(r?.country, r?.op, r ?? {}, planId)) }); }
           catch (e) { const x = err(e); results.push({ ok: false, request: r, ...x.body }); }
         }
-        return json({ count: results.length, results });
+        return json({ count: results.length, results }, 200, H);
       }
       if (request.method !== 'GET') return json({ error: { code: 'method_not_allowed', message: 'Use GET' } }, 405);
       if (parts.length !== 2) return json({ error: { code: 'not_found', message: 'Use /v1/workdays/{country}/{check|next|previous|add|between}' }, help: HELP }, 404);
       const p = Object.fromEntries(url.searchParams);
-      return json(await run(decodeURIComponent(parts[0]), parts[1], p), 200, { 'cache-control': 'public, max-age=3600' });
+      return json(await run(decodeURIComponent(parts[0]), parts[1], p, planId), 200, H);
     } catch (e) {
       const x = err(e);
       return json(x.body, x.status);

@@ -1,0 +1,86 @@
+---
+// API pricing (/pricing/ and /{lang}/pricing/): the Free, Builder and Business plans from
+// src/lib/plans.js, what stays free, attribution, how to send a key, and quick answers.
+// Checkout is off in V1 (CHECKOUT_ENABLED), so the page offers sandbox keys by email.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { titleCase } from '../../lib/title-case.js';
+import { PLANS, CHECKOUT_ENABLED, CONTACT_EMAIL } from '../../lib/plans.js';
+import { pricingImage } from '../../lib/pricing-image.js';
+import { pricingStrings } from '../../i18n/pricing.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+
+export const PRICING_MODIFIED = '2026-12-18';
+const { lang = 'en' } = Astro.props;
+const P = pricingStrings(lang);
+const L = (p) => langPath(lang, p);
+const url = `${SITE}${L('/pricing/')}`;
+const hreflang = localeOf(lang).hreflang;
+const money = (n) => new Intl.NumberFormat(localeOf(lang).intl, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+const plans = [PLANS.free, PLANS.builder, PLANS.business];
+const description = fitDescription([P.desc]);
+const card = { path: '/media/cards/pricing.jpg', width: 1200, height: 630, alt: P.imageAlt };
+const fig = { ...pricingImage(), alt: P.figAlt, caption: P.figCaption };
+const figLd = drawnImageObject(fig, { lang: hreflang });
+const ROWS = ['access', 'core', 'holidays', 'workdays', 'advisories', 'changes', 'rights'];
+const offer = (p, unit, price) => ({ '@type': 'Offer', name: `${p.name} (${unit === 'MON' ? 'monthly' : 'yearly'})`, price, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: unit === 'MON' ? 'MON' : 'ANN' }, availability: CHECKOUT_ENABLED ? 'https://schema.org/InStock' : 'https://schema.org/LimitedAvailability', url });
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: P.title, description, inLanguage: hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: PRICING_MODIFIED,
+    primaryImageOfPage: { '@id': figLd['@id'] }, image: [figLd, ownImageObject(card)] },
+  { '@type': 'WebAPI', '@id': `${SITE}/pricing/#api`, name: 'Diplomatica Factbook API', url: `${SITE}/data/`, documentation: `${SITE}/v1/openapi.json`, provider: { '@id': `${SITE}/#org` },
+    offers: [{ '@type': 'Offer', name: 'Free', price: 0, priceCurrency: 'USD', url }, offer(PLANS.builder, 'MON', PLANS.builder.price.monthly), offer(PLANS.builder, 'ANN', PLANS.builder.price.yearly), offer(PLANS.business, 'MON', PLANS.business.price.monthly), offer(PLANS.business, 'ANN', PLANS.business.price.yearly)] },
+  breadcrumbs([['Diplomatica', L('/')], [P.section, L('/pricing/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hreflang, dateModified: PRICING_MODIFIED, mainEntity: P.qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+---
+<Base title={P.title} description={description} jsonld={jsonld} image={card}>
+  <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> › {P.section}</nav>
+  <h1>{lang === 'en' ? titleCase(P.h1) : P.h1}</h1>
+  <p class="lede">{P.lede}</p>
+  {!CHECKOUT_ENABLED && <p class="pricing-note">{P.checkout.split(CONTACT_EMAIL)[0]}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{P.checkout.split(CONTACT_EMAIL)[1]}</p>}
+
+  <section class="section" aria-labelledby="h-plans">
+    <h2 id="h-plans">{P.tableH}</h2>
+    <div class="table-wrap">
+      <table class="pricing">
+        <thead>
+          <tr><th>{P.thFeature}</th>{plans.map((p) => <th scope="col">{p.name}<br /><span class="price">{P.perMonth(money(p.price.monthly))}</span>{p.price.yearly ? <><br /><span class="small muted">{P.perYear(money(p.price.yearly))}</span></> : null}</th>)}</tr>
+        </thead>
+        <tbody>
+          {ROWS.map((k) => <tr><th scope="row">{P.rows[k][0]}</th>{P.rows[k].slice(1).map((v) => <td>{v}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <PageFigure img={fig} caption={P.figCaption}>{P.figCredit}</PageFigure>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {P.qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-free">
+    <h2 id="h-free">{P.freeH}</h2>
+    <ul>{P.freeList.map((x) => <li>{x}</li>)}</ul>
+  </section>
+
+  <section class="section" aria-labelledby="h-credit">
+    <h2 id="h-credit">{P.creditH}</h2>
+    <p>{P.creditText} <a href="/sources/#licenses">/sources/</a> · <a href="/terms/">/terms/</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-key">
+    <h2 id="h-key">{P.keyH}</h2>
+    <p>{P.keyText}</p>
+    <pre><code>curl -H "Authorization: Bearer dpk_test_..." \
+  "{SITE}/v1/workdays/china/check?date=2027-01-31"
+
+# MCP: add the same header when you connect to {SITE}/mcp</code></pre>
+    <p class="small">{P.related} <a href={L('/business-day-api/')}>{lang === 'en' ? 'Business-day API' : '/business-day-api/'}</a> · <a href={L('/travel-advisories/')}>{lang === 'en' ? 'Travel advisories' : '/travel-advisories/'}</a> · <a href="/mcp-server/">MCP</a> · <a href="/data/">API</a></p>
+  </section>
+</Base>
