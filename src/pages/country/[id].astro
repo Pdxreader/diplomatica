@@ -1,5 +1,6 @@
 ---
 import { placeAirports } from '../../lib/airports.js';
+import { advisoryPlace } from '../../lib/advisories.js';
 import { capitalCity } from '../../lib/place-notes.js';
 import { currencyOfPlace } from '../../lib/finance.js';
 // Country page template. Every country uses it; the United States page is the
@@ -125,6 +126,7 @@ const answers = quickAnswers(e, getEntities()).filter((a) => !isSecurityKey(a.ke
 // Local time (filled in by the browser from the IANA zone) and the latest holiday year page.
 const capZone = firstText(values.get('travel.capital_time_zone')?.value);
 const hasAirports = Boolean(placeAirports(e.id));
+const hasAdvisories = Boolean(advisoryPlace(e.id));
 const holidayYear = values.get('travel.public_holidays')?.period;
 const qid = (a) => `q-${a.key.replace(/\./g, '-')}`;
 const answerGroups = TOPICS.map((t) => ({ ...t, items: answers.filter((a) => a.topic === t.id) })).filter((t) => t.items.length);
@@ -285,6 +287,7 @@ const PB = searchStrings('en').page;
         {holidayYear && <a class="btn btn-sm" href={`/holidays/${e.id}/${holidayYear}/`}>Holidays {holidayYear}</a>}
         {hasAirports && <a class="btn btn-sm" href={`/airports/${e.id}/`}>Airports</a>}
         {capZone && <a class="btn btn-sm" href={`/time/${e.id}/`}>Local time</a>}
+        {hasAdvisories && <a class="btn btn-sm" href={`/travel-advisories/alerts/#${e.id}`}>Travel alerts</a>}
       </div>
     </div>
   </div>

@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
 import { advisoryPlaces, advisoryChanges, activeIssuers, issuerSource, advisoriesAsOf, historySince, advisoryMapImage, LEVEL_COLORS } from '../../lib/advisories.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
+import { alertStrings } from '../../i18n/advisory-alerts.js';
 import { num, period, list } from '../../i18n/format.js';
 import { placeName } from '../../i18n/names.js';
 import { langPath } from '../../i18n/locales.js';
@@ -17,6 +18,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 
 const { lang = 'en' } = Astro.props;
 const A = advisoryStrings(lang);
+const AL = alertStrings(lang);
 const L = (p) => langPath(lang, p);
 const n = (x) => num(lang, x, 0);
 const nm = (e) => (lang === 'en' ? nameIn(e) : placeName(e, lang));
@@ -65,6 +67,7 @@ const cell = (s) => (s ? `${n(s.level_norm)}${s.regional ? '*' : ''}` : A.noData
   <h1>{lang === 'en' ? titleCase(A.h1) : A.h1}</h1>
   <p class="lede">{A.lede(n(places.length), govList)}</p>
   <p class="small muted">{A.updated(period(lang, asOf))} {A.historyNote(period(lang, since))}</p>
+  <p class="row"><a class="btn btn-sm" href={L('/travel-advisories/alerts/')}>{AL.hubLink}</a></p>
 
   <section class="answers" aria-label="Questions and answers">
     <div class="qa-grid">
@@ -113,6 +116,7 @@ const cell = (s) => (s ? `${n(s.level_norm)}${s.regional ? '*' : ''}` : A.noData
     <section class="section" aria-labelledby="h-changes">
       <h2 id="h-changes">{A.changesH}</h2>
       <ul>{changes.slice(0, 20).map((c) => <li><a href={c.url} rel="external nofollow">{changeLine(c)}</a></li>)}</ul>
+      <p><a href={L('/travel-advisories/alerts/')}>{AL.hubLink}</a></p>
     </section>
   )}
 

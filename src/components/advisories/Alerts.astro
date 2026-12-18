@@ -1,0 +1,183 @@
+---
+// Travel advisory alerts, in any language (lang prop): every change to the travel advice of
+// the US, UK, Canadian, Japanese and Dutch governments, newest first, with free feeds for the
+// whole world (static, beside this page) and for each country (the alert feed function,
+// /v1/advisories/alerts/{id}.xml|json, which costs no extra files). Rendered by
+// /travel-advisories/alerts/ and /{lang}/travel-advisories/alerts/. Data: src/lib/advisories.js.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { advisoryPlaces, advisoryAlerts, activeIssuers, issuerSource, advisoriesAsOf, historySince, alertMapImage, recentAlertKinds, ALERT_COLORS, LEVEL_COLORS } from '../../lib/advisories.js';
+import { advisoryStrings } from '../../i18n/advisories.js';
+import { alertStrings, describeAlert } from '../../i18n/advisory-alerts.js';
+import { monitorStrings } from '../../i18n/monitor.js';
+import { num, period, list } from '../../i18n/format.js';
+import { placeName } from '../../i18n/names.js';
+import { langPath } from '../../i18n/locales.js';
+import { titleCase } from '../../lib/title-case.js';
+import { SITE, flagEmoji } from '../../lib/data.js';
+import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+
+const { lang = 'en' } = Astro.props;
+const S = alertStrings(lang);
+const A = advisoryStrings(lang);
+const M = monitorStrings(lang);
+const L = (p) => langPath(lang, p);
+const n = (x) => num(lang, x, 0);
+const pn = (e) => placeName(e, lang);
+const issuers = activeIssuers();
+const govList = list(lang, issuers.map((i) => A.govs[i.id]));
+const places = advisoryPlaces();
+const placeById = new Map(places.map((p) => [p.entity.id, p]));
+const alerts = advisoryAlerts();
+const asOf = advisoriesAsOf();
+const since = historySince();
+// Canada, Japan and the Netherlands joined on their first snapshot.
+const added = places.flatMap((p) => p.snapshots.filter((s) => s.issuer === 'ca').map((s) => s.retrieved_at)).sort()[0] ?? since;
+const SHOWN = 60;
+const shown = alerts.slice(0, SHOWN).map((a) => ({ a, d: describeAlert(lang, a, pn(placeById.get(a.entity_id).entity)) }));
+const days = [...new Set(shown.map((x) => x.a.date))].map((date) => ({ date, items: shown.filter((x) => x.a.date === date) }));
+const lastAlert = new Map();
+for (const a of alerts) if (!lastAlert.has(a.entity_id)) lastAlert.set(a.entity_id, a);
+const byName = (a, b) => (lang === 'en' ? a.entity.name.localeCompare(b.entity.name) : pn(a.entity).localeCompare(pn(b.entity), lang));
+const rows = [...places].sort(byName);
+const q = lang === 'en' ? '' : `?lang=${lang}`;
+const feed = (id, ext, extra = '') => `/v1/advisories/alerts/${id}.${ext}${q}${extra ? (q ? '&' : '?') + extra : ''}`;
+const page = L('/travel-advisories/alerts/');
+const url = `${SITE}${page}`;
+const rss = `${SITE}${page}feed.xml`;
+const kinds30 = recentAlertKinds();
+
+const qa = [
+  { id: 'how-to-follow', q: S.qaFollowH, a: S.qaFollowA(rss) },
+  { id: 'what-counts', q: S.qaKindsH, a: S.qaKindsA },
+  { id: 'how-fast', q: S.qaSpeedH, a: S.qaSpeedA },
+];
+const title = S.title;
+const description = fitDescription([S.desc(n(places.length), govList)]);
+const card = { path: '/media/cards/travel-advisory-alerts.jpg', width: 1200, height: 630, alt: S.imageAlt };
+const map = { ...alertMapImage(), alt: S.mapAlt(n(kinds30.size)), caption: S.mapCaption };
+const mapLd = drawnImageObject(map, { lang });
+const feeds = [
+  { type: 'application/rss+xml', href: `${page}feed.xml`, title: S.feedTitle },
+  { type: 'application/feed+json', href: `${page}feed.json`, title: S.feedTitle },
+];
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+    primaryImageOfPage: { '@id': mapLd['@id'] }, image: mapLd },
+  dataset({
+    path: page, name: S.datasetName, description: S.datasetDesc(places.length),
+    keywords: ['travel advisory alerts', 'travel advisory changes', 'travel advice updates', 'State Department travel advisory', 'FCDO travel advice', 'RSS'],
+    sourceIds: issuers.map((i) => i.source),
+    distribution: [['application/rss+xml', `${page}feed.xml`], ['application/feed+json', `${page}feed.json`], ['application/json', '/v1/advisories/alerts.json']], spatial: { '@type': 'Place', name: 'World' }, modified: asOf,
+    temporal: since && asOf ? `${since}/${asOf}` : undefined,
+    variables: issuers.map((i) => ({ '@type': 'PropertyValue', name: i.name, propertyID: i.field })),
+  }),
+  breadcrumbs([[A.section, L('/travel-advisories/')], [S.section, page]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: asOf, mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a, url: `${url}#${x.id}` } })) },
+];
+const rssIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="5" cy="19" r="2.2" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+---
+<Base title={title} description={description} jsonld={jsonld} image={card} feeds={feeds}>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={L('/travel-advisories/')}>{A.section}</a> / {S.section}</nav>
+  <h1>{lang === 'en' ? titleCase(S.h1) : S.h1}</h1>
+  <p class="lede">{S.lede(govList)}</p>
+  <p class="small muted">{S.updated(period(lang, asOf))}</p>
+
+  <section class="section" aria-labelledby="h-follow">
+    <h2 id="h-follow">{S.followH}</h2>
+    <p><strong>{S.world}:</strong></p>
+    <p class="row">
+      <a class="btn btn-sm" href={`${page}feed.xml`} type="application/rss+xml"><Fragment set:html={rssIcon} /> {S.rss}</a>
+      <a class="btn btn-sm" href={`${page}feed.json`} type="application/feed+json">{S.json}</a>
+      <a class="btn btn-sm" href={feed('all', 'xml', 'levels=1')} type="application/rss+xml" rel="nofollow">{S.levelsOnly}</a>
+      <a class="btn btn-sm" href="/v1/advisories/alerts.json" type="application/json">{S.api}</a>
+    </p>
+    <p class="muted small">{S.followNote}</p>
+    <h3 id="by-email">{S.emailH}</h3>
+    <p>{S.emailText}</p>
+    <ul class="alert-chat">{M.chat.map((h) => <li set:html={h.replaceAll('{rss}', rss)} />)}</ul>
+  </section>
+
+  <section class="answers" aria-label="Questions and answers">
+    <div class="qa-grid">
+      {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+    </div>
+  </section>
+
+  <PageFigure img={map} caption={S.mapCaption} eager={false} max={1000}>
+    {(['raised', 'lowered', 'other', 'none']).map((k) => <span class="lvl"><i style={`background:${ALERT_COLORS[k]}`}></i>{S.legend[k]}</span>)} {S.mapCredit}
+  </PageFigure>
+
+  <section class="section" aria-labelledby="h-latest">
+    <h2 id="h-latest">{S.latestH}</h2>
+    <p class="muted small">{S.latestNote(period(lang, since), period(lang, added))}</p>
+    {days.length === 0 && <p>{S.none}</p>}
+    {days.map((day) => (
+      <div class="alert-day">
+        <h3><time datetime={day.date}>{period(lang, day.date)}</time></h3>
+        {day.items.map(({ a, d }) => (
+          <article class="alert" id={a.id}>
+            <p class="alert-badge"><span class={`badge alert-${a.kind}`}>{d.kind}</span></p>
+            <h4>{a.url ? <a href={a.url} rel="external nofollow">{d.title}</a> : d.title}</h4>
+            <p class="small">{d.lines.join(' ')} <a href={L(`/country/${a.entity_id}/`)}>{A.countryLink}</a></p>
+          </article>
+        ))}
+      </div>
+    ))}
+    {alerts.length > SHOWN && <p class="small muted">{S.more(n(alerts.length - SHOWN))} <a href="/v1/advisories/alerts.json">/v1/advisories/alerts.json</a></p>}
+  </section>
+
+  <section class="section" aria-labelledby="h-country">
+    <h2 id="h-country">{S.countryH}</h2>
+    <p>{S.countryNote}</p>
+    <div class="table-wrap">
+      <table class="alert-feeds">
+        <thead><tr><th>{S.thPlace}</th><th class="num">{S.thNow}</th><th>{S.thLast}</th><th>{S.thFeeds}</th></tr></thead>
+        <tbody>
+          {rows.map((p) => {
+            const last = lastAlert.get(p.entity.id);
+            return (
+              <tr id={p.entity.id}>
+                <td>{p.entity.iso2 && <span class="flag" aria-hidden="true">{flagEmoji(p.entity.iso2)}</span>} <a href={L(`/country/${p.entity.id}/`)}>{pn(p.entity)}</a></td>
+                <td class="num">{p.consensus ? <span class="lv" style={`--c:${LEVEL_COLORS[p.consensus.median]}`}>{n(p.consensus.median)}</span> : A.noData}</td>
+                <td>{last ? <a href={`#${last.id}`}>{period(lang, last.date)}</a> : A.noData}</td>
+                <td><a href={feed(p.entity.id, 'xml')} type="application/rss+xml" rel="nofollow">RSS</a> · <a href={feed(p.entity.id, 'json')} type="application/feed+json" rel="nofollow">JSON</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-api">
+    <h2 id="h-api">{S.apiH}</h2>
+    <p>{S.apiText}</p>
+    <p class="row"><a class="btn btn-sm" href="/v1/advisories/alerts.json">/v1/advisories/alerts.json</a> <a class="btn btn-sm" href={L('/travel-advisories/')}>{A.h1}</a></p>
+    <pre><code>GET {SITE}/v1/advisories/alerts/japan.xml{q}
+GET {SITE}/v1/advisories/alerts/all.json?levels=1&amp;issuer=us,uk{lang === 'en' ? '' : `&lang=${lang}`}</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="h-sources">
+    <h2 id="h-sources">{A.sourcesH}</h2>
+    <ul class="small">
+      {issuers.map(issuerSource).map((s) => <li>{A.govs[s.id]}: <a href={s.url} rel="external">{s.publisher}, {s.dataset}</a> ({s.license && <a href={s.license.url} rel="external license">{s.license.name}</a>})</li>)}
+    </ul>
+    <p class="small"><strong>{A.disclaimer}</strong></p>
+  </section>
+</Base>
+
+<style>
+  .alert-feeds td.num, .alert-feeds th.num { text-align: center; }
+  .lv { display: inline-block; min-width: 1.8em; padding: 1px 6px; border-radius: 4px; background: var(--c); color: #fff; font-weight: 700; }
+  .lvl { display: inline-flex; align-items: center; margin-right: 12px; white-space: nowrap; }
+  .lvl i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; }
+  .alert { border-left: 3px solid var(--line, #ddd); padding: 2px 0 2px 12px; margin: 10px 0; }
+  .alert h4 { margin: 2px 0 4px; }
+  .alert-badge { margin: 0; }
+  .badge.alert-raised { background: #c0392b; color: #fff; }
+  .badge.alert-lowered { background: #3f9a6b; color: #fff; }
+  .badge.alert-regional, .badge.alert-updated { background: #3b7fc4; color: #fff; }
+  .alert-chat li { margin: 4px 0; }
+</style>

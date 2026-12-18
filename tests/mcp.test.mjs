@@ -47,6 +47,10 @@ test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () 
   assert.ok(rc.structuredContent.results.length > 0 && rc.structuredContent.results.every((e) => e.date && e.title && e.cite));
   const il = await tool('recent_changes', { country: 'Israel', type: 'leader' });
   assert.ok(il.structuredContent.results.every((e) => e.type === 'leader' && e.changes.every((c) => c.current.source && c.current.license)));
+  const aa = await tool('get_advisory_alerts', { limit: 5 });
+  assert.ok(aa.structuredContent.results.length > 0 && aa.structuredContent.results.every((a) => a.kind && a.after && a.government && a.country) && aa.structuredContent.feed);
+  const ab = await tool('get_advisory_alerts', { country: 'Barbados', levels_only: true });
+  assert.ok(ab.structuredContent.feed.endsWith('/v1/advisories/alerts/barbados.xml') && ab.structuredContent.results.every((a) => a.entity_id === 'barbados' && a.kind !== 'updated'));
   const ft = await tool('get_food_trade', { crop: 'wheat', measure: 'exports', limit: 5 });
   assert.equal(ft.structuredContent.results.length, 5);
   assert.ok(ft.structuredContent.results[0].tonnes > 1e6 && ft.structuredContent.cite && ft.structuredContent.license);
