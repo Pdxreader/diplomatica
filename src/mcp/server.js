@@ -287,7 +287,8 @@ export function createServer(loadJson) {
       return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
     },
     async get_food_trade({ country, crop, measure = 'production', limit = 10 }) {
-      const slug = crop ? String(crop).replace(/_/g, '-') : null;
+      const slug = crop ? String(crop).toLowerCase().replace(/_/g, '-') : null;
+      if (slug && !/^[a-z0-9-]{1,40}$/.test(slug)) throw new ToolError(`No crop "${String(crop).slice(0, 40)}".`);
       let c = null;
       if (slug) { try { c = await get(`/v1/food/${slug}.json`); } catch { throw new ToolError(`No crop "${crop}". Use one of: wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm_oil, sugar, coffee, cotton, beef, pork, chicken.`); } }
       if (country) {
@@ -385,6 +386,7 @@ export function createServer(loadJson) {
 }
 
 const CORS = {
+  'X-Content-Type-Options': 'nosniff',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID',
@@ -392,16 +394,27 @@ const CORS = {
 };
 const json = (body, status = 200) => new Response(body == null ? null : JSON.stringify(body), { status, headers: { ...CORS, ...(body == null ? {} : { 'Content-Type': 'application/json' }) } });
 
+const MAX_BODY = 64 * 1024;
+const MAX_BATCH = 20;
+
 // HTTP entry point: POST JSON-RPC in, JSON out. No sessions, no server-sent events.
 export async function handleRequest(request, loadJson) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ name: SERVER_INFO.title, description: 'MCP server (Streamable HTTP). Connect an MCP client to this URL; it accepts JSON-RPC over POST.', docs: `${SITE}/mcp-server/` }), { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Content-Type': 'application/json' } });
   }
+  // Keep requests small: a JSON-RPC call is a few hundred bytes, so 64 KB and 20 calls
+  // per batch are generous while stopping one request from fanning out into thousands.
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `Request body over ${MAX_BODY} bytes` } }, 413);
   let msg;
-  try { msg = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
+  try {
+    const text = await request.text();
+    if (text.length > MAX_BODY) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `Request body over ${MAX_BODY} bytes` } }, 413);
+    msg = JSON.parse(text);
+  } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
   const server = createServer(loadJson);
   if (Array.isArray(msg)) {
+    if (msg.length > MAX_BATCH) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } }, 400);
     const out = (await Promise.all(msg.map(server.handle))).filter(Boolean);
     return out.length ? json(out) : json(null, 202);
   }

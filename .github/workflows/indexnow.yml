@@ -9,6 +9,9 @@ on:
 concurrency:
   group: indexnow
   cancel-in-progress: false
+# Least privilege: this workflow only reads the repository.
+permissions:
+  contents: read
 jobs:
   ping:
     runs-on: ubuntu-latest

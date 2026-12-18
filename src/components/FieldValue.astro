@@ -1,9 +1,11 @@
 ---
 // Renders a Factbook field's value: its own text, nested sub-items, and note.
-// HTML here was reduced at import time to <strong>, <em> and <br> only.
+// HTML here was reduced at import time to <strong>, <em> and <br> only;
+// sanitizeHtml() enforces that again at render time.
+import { sanitizeHtml as h } from '../lib/safe-html.js';
 const { field } = Astro.props;
 ---
-{field.text && <div set:html={field.text} />}
+{field.text && <div set:html={h(field.text)} />}
 {field.items && field.items.length > 0 && (
   <dl class="sub">
     {field.items.map((it) => (
@@ -14,4 +16,4 @@ const { field } = Astro.props;
     ))}
   </dl>
 )}
-{field.note && <div class="note" set:html={`<strong>Note:</strong> ${field.note}`} />}
+{field.note && <div class="note" set:html={`<strong>Note:</strong> ${h(field.note)}`} />}

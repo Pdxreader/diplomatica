@@ -27,6 +27,7 @@ import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
 import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
 import { pairsWith, comparePath } from '../../lib/versus.js';
 import { nameCase } from '../../lib/display.js';
+import { sanitizeHtml, jsonForScript } from '../../lib/safe-html.js';
 import { changesOf, changeValues, changesSince, licenseShort } from '../../lib/changes.js';
 
 export function getStaticPaths() {
@@ -367,7 +368,7 @@ const PB = searchStrings('en').page;
       {leaderAnswer && <p class="direct">{leaderAnswer.a}</p>}
       <ul class="leader-list">
         {leaderItems.map((i) => (
-          <li><span class="role">{i.label.charAt(0).toUpperCase() + i.label.slice(1)}</span><span class="who" set:html={leaderObs.source_id === FACTBOOK ? nameCase(i.text) : i.text} /></li>
+          <li><span class="role">{i.label.charAt(0).toUpperCase() + i.label.slice(1)}</span><span class="who" set:html={sanitizeHtml(leaderObs.source_id === FACTBOOK ? nameCase(i.text) : i.text)} /></li>
         ))}
       </ul>
     </section>
@@ -560,8 +561,8 @@ const PB = searchStrings('en').page;
     </article>
   </div>
 </Base>
-<script type="application/json" id="field-aliases" set:html={JSON.stringify(Object.fromEntries(getAliasMap()))}></script>
-<script type="application/json" id="security-keys" set:html={JSON.stringify([...values.keys()].filter(isSecurityKey))}></script>
+<script type="application/json" id="field-aliases" set:html={jsonForScript(Object.fromEntries(getAliasMap()))}></script>
+<script type="application/json" id="security-keys" set:html={jsonForScript([...values.keys()].filter(isSecurityKey))}></script>
 <script>
   // Old field keys in a link's #anchor jump to the current field.
   const aliases = JSON.parse(document.getElementById('field-aliases')?.textContent || '{}');

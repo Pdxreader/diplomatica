@@ -1,18 +1,20 @@
 ---
 // Renders display blocks from src/lib/display.js: paragraphs, lists, share bars,
 // labelled sub-values and notes. Stored HTML was reduced at import time to
-// <strong>, <em> and <br> only, so set:html is safe here.
+// <strong>, <em> and <br> only; sanitizeHtml() enforces that again at render time
+// (plus source links), so text edited upstream can never inject markup.
+import { sanitizeHtml as h } from '../lib/safe-html.js';
 const { blocks = [] } = Astro.props;
 ---
 {blocks.map((b) => (
-  b.type === 'p' ? <p set:html={b.html} />
-  : b.type === 'ul' ? <ul class:list={['vlist', { cols: b.columns }]}>{b.items.map((i) => <li set:html={i} />)}</ul>
-  : b.type === 'ol' ? <ol class:list={['vlist', 'num', { cols: b.columns }]}>{b.items.map((i) => <li set:html={i} />)}</ol>
+  b.type === 'p' ? <p set:html={h(b.html)} />
+  : b.type === 'ul' ? <ul class:list={['vlist', { cols: b.columns }]}>{b.items.map((i) => <li set:html={h(i)} />)}</ul>
+  : b.type === 'ol' ? <ol class:list={['vlist', 'num', { cols: b.columns }]}>{b.items.map((i) => <li set:html={h(i)} />)}</ol>
   : b.type === 'shares' ? (
     <ul class="shares">
       {b.items.map((i) => (
         <li>
-          <span class="share-label"><span set:html={i.label} />{i.extra && <span class="muted" set:html={` ${i.extra}`} />}</span>
+          <span class="share-label"><span set:html={h(i.label)} />{i.extra && <span class="muted" set:html={h(` ${i.extra}`)} />}</span>
           <span class="share-val">{i.shown}</span>
           <span class="bar" aria-hidden="true"><span style={`width:${Math.max(0.5, Math.min(100, i.pct))}%`}></span></span>
         </li>
@@ -29,6 +31,6 @@ const { blocks = [] } = Astro.props;
       ))}
     </dl>
   )
-  : b.type === 'note' ? <p class="note" set:html={b.html} />
+  : b.type === 'note' ? <p class="note" set:html={h(b.html)} />
   : null
 ))}
