@@ -49,7 +49,7 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Data freshness and coverage.
   /^\/freshness\/$/,
   // Travel advisories compared, and the business-day API docs.
-  /^\/travel-advisories\/$/, /^\/business-day-api\/$/,
+  /^\/travel-advisories\/$/, /^\/travel-advisories\/alerts\/$/, /^\/business-day-api\/$/,
   // Country vs country: hub and the curated pairs (src/lib/versus.js).
   /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // World Monitor (what changed in the data; the Security Monitor stays English).

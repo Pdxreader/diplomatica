@@ -4,7 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ISSUER, ISSUERS, consensusOf, changesOf } from '../src/lib/advisory-scale.js';
+import { ISSUER, ISSUERS, consensusOf, changesOf, alertsOf } from '../src/lib/advisory-scale.js';
+import { createAlertFeeds } from '../src/api/advisory-alerts.js';
+import { alertStrings, alertLangs, describeAlert } from '../src/i18n/advisory-alerts.js';
+import { renderAlertFeed } from '../src/lib/alert-feed.js';
 import { createAdvisories } from '../src/api/advisories.js';
 import { advisoryStrings, advisoryLangs } from '../src/i18n/advisories.js';
 
@@ -77,4 +80,81 @@ test('advisory page strings have the same keys in every language', () => {
   const keys = Object.keys(advisoryStrings('en')).sort();
   assert.equal(advisoryLangs().length, 9);
   for (const l of advisoryLangs()) assert.deepEqual(Object.keys(advisoryStrings(l)).sort(), keys, l);
+});
+
+test('alerts catch level, own-scale, regional and reissue changes, one per government and day', () => {
+  const al = alertsOf('x', [
+    snap('jp', 4, { level_native: 4, retrieved_at: '2026-12-01' }),
+    snap('us', 2, { retrieved_at: '2026-12-01' }),
+    snap('jp', 4, { level_native: 3, retrieved_at: '2026-12-02', issued_at: '2026-12-02' }), // own scale down, shared level same
+    snap('us', 2, { retrieved_at: '2026-12-02', issued_at: '2026-12-02' }), // reissued
+    snap('us', 3, { retrieved_at: '2026-12-03', issued_at: '2026-12-03' }),
+    snap('us', 3, { regional: true, retrieved_at: '2026-12-04' }),
+    snap('jp', 1, { level_native: 0, retrieved_at: '2026-12-05', issued_at: '2026-12-05' }),
+    snap('jp', 1, { level_native: 0, retrieved_at: '2026-12-06', issued_at: '2026-12-06' }), // Japan's daily feed date: not an alert
+    snap('uk', 2, { retrieved_at: '2026-12-06' }),
+    snap('uk', 2, { retrieved_at: '2026-12-07', issued_at: '2026-12-06' }),
+    snap('uk', 2, { retrieved_at: '2026-12-07', issued_at: '2026-12-07' }), // same day: merged into one
+  ]);
+  assert.deepEqual(al.map((a) => [a.date, a.issuer, a.kind]), [
+    ['2026-12-02', 'jp', 'lowered'], ['2026-12-02', 'us', 'updated'], ['2026-12-03', 'us', 'raised'], ['2026-12-04', 'us', 'regional'], ['2026-12-05', 'jp', 'lowered'], ['2026-12-07', 'uk', 'updated'],
+  ]);
+  assert.equal(al.at(-1).issued_at, '2026-12-07');
+  assert.equal(new Set(al.map((a) => a.id)).size, al.length);
+});
+
+test('alert strings have the same keys in every language and describe every kind', () => {
+  const keys = Object.keys(alertStrings('en')).sort();
+  assert.equal(alertLangs().length, 9);
+  const a = { id: 'a', date: '2026-12-03', issued_at: '2026-12-02', entity_id: 'x', issuer: 'us', kind: 'raised', before: { level_norm: 2, level_native: 2, level_text: 'Level 2', regional: false }, after: { level_norm: 3, level_native: 3, level_text: 'Level 3', regional: true }, url: 'https://example.org' };
+  for (const l of alertLangs()) {
+    assert.deepEqual(Object.keys(alertStrings(l)).sort(), keys, l);
+    for (const kind of ['raised', 'lowered', 'regional', 'updated']) {
+      const d = describeAlert(l, { ...a, kind }, 'X');
+      assert.ok(d.title.includes('X') && d.lines.length >= 2 && d.kind, `${l} ${kind}`);
+    }
+  }
+});
+
+test('alert feeds render RSS and JSON Feed, filter by country, level and issuer', async () => {
+  const data = [
+    { id: '2026-12-03-us-x', date: '2026-12-03', issued_at: '2026-12-03', entity_id: 'x', issuer: 'us', kind: 'raised', before: { level_norm: 2, level_native: 2, level_text: 'L2 <b>', regional: false }, after: { level_norm: 3, level_native: 3, level_text: 'L3 & more', regional: false }, url: 'https://travel.state.gov/x', source_id: 'us-state-travel', license_id: 'public-domain-us-gov' },
+    { id: '2026-12-02-uk-y', date: '2026-12-02', issued_at: '2026-12-02', entity_id: 'y', issuer: 'uk', kind: 'updated', before: { level_norm: 1, level_native: 0, level_text: 'None', regional: false }, after: { level_norm: 1, level_native: 0, level_text: 'None', regional: false }, url: 'https://www.gov.uk/y', source_id: 'uk-fcdo-travel', license_id: 'ogl-uk-3.0' },
+  ];
+  const fake = { names: { x: { en: 'Xland', es: 'Xlandia' }, y: { en: 'Yland' } }, issuers: [{ id: 'us', government: 'United States' }, { id: 'uk', government: 'United Kingdom' }], data };
+  const handle = createAlertFeeds(async () => fake);
+  const get = (u) => handle(new Request(`https://diplomatica.io${u}`));
+  const rss = await get('/v1/advisories/alerts/x.xml');
+  assert.equal(rss.status, 200);
+  assert.match(rss.headers.get('content-type'), /rss\+xml/);
+  const xml = await rss.text();
+  assert.match(xml, /United States raised its travel advice for Xland to level 3/);
+  assert.ok(!xml.includes('<b>') && xml.includes('&amp;lt;b&amp;gt;'), 'government text is escaped');
+  assert.equal((xml.match(/<item>/g) ?? []).length, 1);
+  const es = await (await get('/v1/advisories/alerts/x.json?lang=es')).json();
+  assert.equal(es.version, 'https://jsonfeed.org/version/1.1');
+  assert.match(es.items[0].title, /Xlandia/);
+  const all = await (await get('/v1/advisories/alerts/all.json?levels=1')).json();
+  assert.deepEqual(all.items.map((i) => i._diplomatica.kind), ['raised']);
+  const uk = await (await get('/v1/advisories/alerts/all.json?issuer=uk')).json();
+  assert.deepEqual(uk.items.map((i) => i._diplomatica.issuer), ['uk']);
+  assert.equal((await get('/v1/advisories/alerts/atlantis.xml')).status, 404);
+  assert.equal((await get('/v1/advisories/alerts/x.xml?lang=xx')).status, 400);
+  assert.equal((await get('/v1/advisories/alerts/x.xml?issuer=fr')).status, 400);
+  assert.equal((await get('/v1/advisories/alerts/x.csv')).status, 404);
+  const world = renderAlertFeed({ format: 'rss', lang: 'ar', alerts: data, names: fake.names, self: 'https://diplomatica.io/ar/travel-advisories/alerts/feed.xml' });
+  assert.match(world.body, /<language>ar<\/language>/);
+});
+
+test('built alert files: JSON, world feeds in every language, no Japan feed-date noise', { skip: !built && 'no dist/ build' }, () => {
+  const a = readJson(path.join(DIST, 'v1/advisories/alerts.json'));
+  assert.ok(a.data.length > 0 && Object.keys(a.names).length >= 150);
+  assert.ok(a.data.every((x) => x.kind && x.before && x.after && x.source_id && x.license_id && a.names[x.entity_id]));
+  assert.ok(!a.data.some((x) => x.issuer === 'jp' && x.kind === 'updated' && x.after.level_native === 0));
+  for (const l of alertLangs()) {
+    const dir = l === 'en' ? 'travel-advisories/alerts' : `${l}/travel-advisories/alerts`;
+    assert.ok(fs.existsSync(path.join(DIST, dir, 'index.html')), dir);
+    assert.match(fs.readFileSync(path.join(DIST, dir, 'feed.xml'), 'utf8'), /<rss version="2.0"/);
+    assert.equal(readJson(path.join(DIST, dir, 'feed.json')).version, 'https://jsonfeed.org/version/1.1');
+  }
 });
