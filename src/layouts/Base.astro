@@ -9,6 +9,7 @@ import { translatedRankKeys } from '../i18n/country.js';
 import { guideStrings } from '../i18n/guides.js';
 import { freshnessStrings } from '../i18n/freshness.js';
 import { monitorStrings } from '../i18n/monitor.js';
+import { pricingStrings } from '../i18n/pricing.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { brandStrings } from '../i18n/brand.js';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -231,6 +232,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href={L('/guides/')}>{guideStrings(lang).links.hub}</a></li>
                 <li><a href={L('/widgets/')}>{widgetStrings(lang).link}</a></li>
                 <li><a href={L('/time/')}>{timeStrings(lang).hubLink}</a></li>
+                <li><a href={L('/pricing/')}>{pricingStrings(lang).h1}</a></li>
                 <li><a href={`/${lang}/llms.txt`}>llms.txt</a></li>
               </ul>
             </nav>
@@ -296,6 +298,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/world-monitor/">World Monitor</a></li>
               <li><a href="/image-credits/">Image credits</a></li>
               <li><a href="/mcp-server/">MCP server</a></li>
+              <li><a href="/pricing/">API pricing</a></li>
               <li><a href="/country-facts-api-for-ai/">API for AI assistants</a></li>
               <li><a href="/how-to-cite-country-data/">How to cite</a></li>
               <li><a href="/guides/">Guides</a></li>

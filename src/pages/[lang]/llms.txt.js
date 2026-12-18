@@ -18,6 +18,7 @@ import { airportStrings } from '../../i18n/airports.js';
 import { timeStrings } from '../../i18n/time.js';
 import { foodStrings } from '../../i18n/food.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
+import { pricingStrings } from '../../i18n/pricing.js';
 import { workdayStrings } from '../../i18n/workdays.js';
 import { versusStrings } from '../../i18n/versus.js';
 import { getPair } from '../../lib/versus.js';
@@ -82,6 +83,7 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 
 ## ${workdayStrings(lang).section}
 - ${workdayStrings(lang).h1}: ${SITE}/${lang}/business-day-api/ (API: ${SITE}/v1/workdays/china/check?date=2027-01-31, ${SITE}/v1/calendars/china.json)
+- ${pricingStrings(lang).h1}: ${SITE}/${lang}/pricing/
 
 ## ${versusStrings(lang).section}
 - ${versusStrings(lang).hubH1}: ${SITE}/${lang}/compare/ (API: ${SITE}/v1/compare.json)

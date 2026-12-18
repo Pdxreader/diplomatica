@@ -8,5 +8,5 @@ export function onRequest({ request, env }) {
     if (!res.ok) throw new Error(`${path}: ${res.status}`);
     return res.json();
   };
-  return createWorkdays(loadJson)(request);
+  return createWorkdays(loadJson, env)(request);
 }

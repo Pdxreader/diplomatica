@@ -3,6 +3,7 @@
 // examples computed from the live China calendar, the day kinds and statuses, the calendars
 // confirmed by an official notice, MCP tools, sources and limits.
 // Rendered by /business-day-api/ and /{lang}/business-day-api/.
+import { pricingStrings } from '../../i18n/pricing.js';
 import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
 import { getCalendars, getCalendar } from '../../lib/calendars.js';
@@ -148,6 +149,6 @@ curl -X POST {SITE}/v1/workdays/batch -H "content-type: application/json" \
     <h2 id="h-sources">{W.sourcesH}</h2>
     <p>{W.sourcesText} <a href="https://github.com/vacanza/holidays" rel="external">python-holidays</a> · <a href={cnYear.notice?.url} rel="external">{cnYear.notice?.title}</a></p>
     <h2>{W.limitsH}</h2>
-    <p>{W.limitsText}</p>
+    <p>{W.limitsText} <a href={langPath(lang, '/pricing/')}>{pricingStrings(lang).h1}</a></p>
   </section>
 </Base>

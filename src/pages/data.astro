@@ -59,8 +59,8 @@ const example = `{
           <tr><td><a href="/v1/airports.json"><code>/v1/airports.json</code></a>, <a href="/v1/airports/japan.json"><code>/v1/airports/&#123;id&#125;.json</code></a>, <a href="/airports/japan.md"><code>/airports/&#123;id&#125;.md</code></a></td><td><a href="/airports/">/airports/</a></td></tr>
           <tr><td><a href="/v1/food.json"><code>/v1/food.json</code></a>, <a href="/v1/food/wheat.json"><code>/v1/food/&#123;crop&#125;.json</code></a>, <a href="/v1/food/countries.json"><code>/v1/food/countries.json</code></a>, <a href="/food/wheat.md"><code>/food/&#123;crop&#125;.md</code></a></td><td><a href="/food/">/food/</a></td></tr>
           <tr><td><a href="/v1/compare.json"><code>/v1/compare.json</code></a>, <a href="/v1/compare/japan-vs-south-korea.json"><code>/v1/compare/&#123;a&#125;-vs-&#123;b&#125;.json</code></a>, <a href="/compare/japan-vs-south-korea.md"><code>/compare/&#123;a&#125;-vs-&#123;b&#125;.md</code></a></td><td><a href="/compare/">/compare/</a></td></tr>
-          <tr><td><a href="/v1/calendars/china.json"><code>/v1/calendars/&#123;id&#125;.json</code></a>, <a href="/v1/calendars/status.json"><code>/v1/calendars/status.json</code></a>, <code>/v1/workdays/&#123;id&#125;/check?date=</code> (and next, previous, add, between, batch)</td><td><a href="/business-day-api/">/business-day-api/</a></td></tr>
-          <tr><td><a href="/v1/advisories.json"><code>/v1/advisories.json</code></a>, <a href="/v1/advisories/japan.json"><code>/v1/advisories/&#123;id&#125;.json</code></a>, <a href="/v1/advisories/changes.json"><code>/v1/advisories/changes.json</code></a>, <code>/v1/advisories/history/&#123;id&#125;</code></td><td><a href="/travel-advisories/">/travel-advisories/</a></td></tr>
+          <tr><td><a href="/v1/calendars/china.json"><code>/v1/calendars/&#123;id&#125;.json</code></a>, <a href="/v1/calendars/status.json"><code>/v1/calendars/status.json</code></a>, <code>/v1/workdays/&#123;id&#125;/check?date=</code> (and next, previous, add, between, batch). Calendars are free for the current year; more years and the date math need a <a href="/pricing/">Builder or Business key</a>.</td><td><a href="/business-day-api/">/business-day-api/</a></td></tr>
+          <tr><td><a href="/v1/advisories.json"><code>/v1/advisories.json</code></a>, <a href="/v1/advisories/japan.json"><code>/v1/advisories/&#123;id&#125;.json</code></a>, <a href="/v1/advisories/changes.json"><code>/v1/advisories/changes.json</code></a>, <code>/v1/advisories/history/&#123;id&#125;</code>. Free: latest US and UK advice. Other governments, consensus, history and the change log need a <a href="/pricing/">Builder or Business key</a>.</td><td><a href="/travel-advisories/">/travel-advisories/</a></td></tr>
           <tr><td><a href="/v1/freshness.json"><code>/v1/freshness.json</code></a>, <a href="/v1/changes.json"><code>/v1/changes.json</code></a></td><td><a href="/freshness/">/freshness/</a></td></tr>
           <tr><td><a href="/v1/monitor.json"><code>/v1/monitor.json</code></a>, <a href="/world-monitor/feed.xml">RSS</a>, <a href="/world-monitor/feed.json">JSON Feed</a></td><td><a href="/world-monitor/">/world-monitor/</a></td></tr>
           <tr><td><a href="/v1/sources.json"><code>/v1/sources.json</code></a>, <a href="/v1/licenses.json"><code>/v1/licenses.json</code></a></td><td><a href="/sources/">/sources/</a></td></tr>
@@ -72,7 +72,7 @@ const example = `{
     <p>An <a href="/v1/openapi.json">OpenAPI description</a> of these endpoints works with Custom GPT actions, Postman and code generators.</p>
 
     <h2>For AI assistants: MCP server</h2>
-    <p>Connect Claude, ChatGPT, Cursor or any MCP client to <code>https://diplomatica.io/mcp</code>. It is free, needs no key and returns cited facts. See the <a href="/mcp-server/">setup guide</a>.</p>
+    <p>Connect Claude, ChatGPT, Cursor or any MCP client to <code>https://diplomatica.io/mcp</code>. Its core tools are free, need no key and return cited facts; the business-day and advisory-history tools need a <a href="/pricing/">paid key</a>. See the <a href="/mcp-server/">setup guide</a>.</p>
 
     <h2>One fact</h2>
     <pre>{example}</pre>
@@ -88,16 +88,16 @@ const example = `{
 
     <h2 id="limits">Limits and uptime</h2>
     <ul>
-      <li>No key and no signup. We don't set a per-user rate limit today.</li>
+      <li>No key and no signup for the core API. We don't set a per-user rate limit today. Business-day math, holiday calendars beyond the current year, travel advice from Canada, Japan and the Netherlands, advisory history and the change log are on the <a href="/pricing/">Builder and Business plans</a>, sent with an <code>Authorization: Bearer</code> key; without a key those URLs answer with the free version or a 401 that links to the plans.</li>
       <li>The JSON API, the Markdown pages and llms.txt are static files served by Cloudflare. Responses under <code>/v1/</code> may be cached for up to an hour, so a new figure can take that long to appear.</li>
-      <li>The <a href="/mcp-server/">MCP server</a> runs as a Cloudflare Pages Function on Cloudflare's free plan. That plan allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the MCP server can return errors until the reset. The JSON API keeps working, because static files don't count toward that quota.</li>
+      <li>The <a href="/mcp-server/">MCP server</a> runs as a Cloudflare Pages Function on Cloudflare's free plan. That plan allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the MCP server can return errors until the reset. The core JSON API keeps working, because static files don't count toward that quota (the calendar and advisory files do, since a function checks the key).</li>
       <li>Figures change only when the site is rebuilt. Exchange rates are checked several times a day, travel advisories daily, and most other sources monthly. <a href="/freshness/">Data freshness</a> shows when each source was last checked.</li>
       <li>There is no uptime guarantee or service-level agreement. Cloudflare may block traffic that looks like an attack.</li>
       <li>Please cache responses and use the bulk downloads rather than requesting every endpoint. For higher volumes or anything else, <a href="/contact/">contact us</a>.</li>
     </ul>
 
     <h2>Reuse</h2>
-    <p>The Factbook-derived data is public domain. Other sources keep their own license, shown with each fact. Please cite the Diplomatica Factbook and link the fact's <code>url</code> when you use it, so readers can check it. Fuller bulk files (every license and history back to 1990) and change alerts are planned as paid plans; the free API stays free.</p>
+    <p>The Factbook-derived data is public domain. Other sources keep their own license, shown with each fact. Please cite the Diplomatica Factbook and link the fact's <code>url</code> when you use it, so readers can check it. Paid plans (<a href="/pricing/">pricing</a>) add business-day math, five-government advisories, archives and commercial use rights for those answers; the core API stays free, and upstream credit stays on every plan.</p>
     <p>For AI assistants and crawlers, <a href="/llms.txt">/llms.txt</a> summarizes how to use the site. New to it? Start with the <a href="/country-facts-api-for-ai/">overview for AI assistants</a>, and see <a href="/how-to-cite-country-data/">how to cite country data</a> for citation examples.</p>
   </div>
 </Base>

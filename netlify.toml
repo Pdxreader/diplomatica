@@ -8,5 +8,10 @@
   publish = "dist"
   functions = "netlify/functions"
 
+# The paid-plan gate (netlify/functions/gate.mjs) sits on the public /v1/calendars and
+# /v1/advisories URLs, so the functions read those files from disk instead.
+[functions]
+  included_files = ["dist/v1/calendars/**", "dist/v1/advisories/**", "dist/v1/advisories.json"]
+
 [build.environment]
   NODE_VERSION = "22"

@@ -23,7 +23,7 @@ Each workflow skips with a note until its secrets are set, so nothing fails befo
 $0 to $0.10 a month. Netlify reads the same `_redirects` and `_headers` files as
 Cloudflare Pages, so the site works there unchanged; `netlify/functions/mcp.mjs`
 is the Netlify twin of `functions/mcp.js`, and `workdays.mjs` and `advisories.mjs`
-are the twins of `functions/v1/workdays/` and `functions/v1/advisories/`. Netlify Free gives 300 credits a month:
+are the twins of `functions/v1/workdays/` and `functions/v1/advisories/`, and `gate.mjs` is the paid-plan gate on `/v1/calendars/*` and `/v1/advisories*` (the functions read `dist/v1` from disk through `included_files`; see `docs/paid-api.md`). The standby gate has not been exercised on a real Netlify deploy yet: check a free and a keyed request after the next standby deploy. Netlify Free gives 300 credits a month:
 a production deploy costs 15, so weekly deploys use about 60, and traffic costs
 20 credits per GB. That is fine for a standby, but during a long failover with real
 traffic, upgrade Netlify (Personal plan) or move to another host. When Free credits

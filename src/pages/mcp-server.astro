@@ -7,7 +7,7 @@ import { SITE, getEntities } from '../lib/data.js';
 import { webPage, breadcrumbs } from '../lib/seo.js';
 import { TOOLS } from '../mcp/server.js';
 const title = 'Diplomatica MCP server for AI assistants';
-const description = 'Connect Claude, ChatGPT, Cursor or any MCP client to the Diplomatica Factbook: free, no key, read-only, with a source and citation on every fact.';
+const description = 'Connect Claude, ChatGPT, Cursor or any MCP client to the Diplomatica Factbook: free core tools with no key, read-only, with a source and citation on every fact.';
 const URL_MCP = `${SITE}/mcp`;
 const pageImg = { path: '/media/cards/ai-api.jpg', width: 1200, height: 630, alt: 'Country facts API for AI assistants: MCP server, JSON API and Markdown' };
 const LISTINGS = [
@@ -36,7 +36,7 @@ const jsonConfig = `{
     <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Image: Diplomatica, CC BY 4.0, drawn from Natural Earth (public domain).</PageFigure>
 
     <h2 id="connect">Connect</h2>
-    <p>Server URL (Streamable HTTP, no key, no sign-up):</p>
+    <p>Server URL (Streamable HTTP, no key or sign-up for the core tools):</p>
     <pre><code>{URL_MCP}</code></pre>
     <ul>
       <li><strong>Claude</strong> (claude.ai or the desktop app): Settings, Connectors, Add custom connector, then paste the URL.</li>
@@ -45,6 +45,7 @@ const jsonConfig = `{
       <li><strong>Cursor, VS Code, Windsurf and other clients</strong> that read an <code>mcpServers</code> file:</li>
     </ul>
     <pre><code>{jsonConfig}</code></pre>
+    <p>The business-day tools (<code>is_working_day</code>, <code>add_working_days</code>, <code>count_working_days</code>), <code>get_advisory_history</code>, holiday calendars beyond the current year and travel advice from Canada, Japan and the Netherlands need a Builder or Business API key. Add it as a header when you connect, for example <code>claude mcp add --transport http diplomatica {URL_MCP} --header "Authorization: Bearer dpk_..."</code>. See <a href="/pricing/">API pricing</a>.</p>
 
     <h2 id="tools">Tools</h2>
     <p>All tools are read-only.</p>
@@ -66,6 +67,6 @@ const jsonConfig = `{
     </ul>
 
     <h2 id="limits">Limits and reuse</h2>
-    <p>The server is free and needs no key, and we set no per-user rate limit. It runs as a Cloudflare Pages Function on Cloudflare's free plan, which allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the server can return errors until the reset. There is no uptime guarantee, so please cache answers where you can. See <a href="/data/#limits">limits and uptime</a>. Prefer bulk access? The same data is in the <a href="/data/">JSON API</a>, and <a href="/llms.txt">llms.txt</a> describes it for agents. The <a href="/country-facts-api-for-ai/">overview for AI assistants</a> compares the MCP server with the API and Markdown pages and gives instructions that make an assistant cite its sources. Reuse follows our <a href="/terms/">terms</a> and each fact's license.</p>
+    <p>The core tools are free and need no key, and we set no per-user rate limit on them. Paid tools need a key (<a href="/pricing/">plans</a>). It runs as a Cloudflare Pages Function on Cloudflare's free plan, which allows 100,000 function requests a day for the whole site, shared by everyone and reset at midnight UTC. If that is used up, the server can return errors until the reset. There is no uptime guarantee, so please cache answers where you can. See <a href="/data/#limits">limits and uptime</a>. Prefer bulk access? The same data is in the <a href="/data/">JSON API</a>, and <a href="/llms.txt">llms.txt</a> describes it for agents. The <a href="/country-facts-api-for-ai/">overview for AI assistants</a> compares the MCP server with the API and Markdown pages and gives instructions that make an assistant cite its sources. Reuse follows our <a href="/terms/">terms</a> and each fact's license.</p>
   </div>
 </Base>

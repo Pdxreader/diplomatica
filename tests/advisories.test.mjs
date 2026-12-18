@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ISSUER, ISSUERS, consensusOf, changesOf } from '../src/lib/advisory-scale.js';
+import { TEST_ENV, KEY_BUSINESS, withKey } from './lib/test-keys.mjs';
 import { createAdvisories } from '../src/api/advisories.js';
 import { advisoryStrings, advisoryLangs } from '../src/i18n/advisories.js';
 
@@ -60,8 +61,11 @@ test('history files are valid and consensus rows match them (run npm run build:a
 });
 
 test('advisory history API filters the built files', { skip: !built && 'no dist/ build' }, async () => {
-  const handle = createAdvisories(async (p) => readJson(path.join(DIST, p)));
-  const get = async (u) => { const r = await handle(new Request(`https://diplomatica.io${u}`)); return { status: r.status, body: await r.json() }; };
+  const handle = createAdvisories(async (p) => readJson(path.join(DIST, p)), TEST_ENV);
+  const get = async (u, key = KEY_BUSINESS) => { const r = await handle(new Request(`https://diplomatica.io${u}`, key ? withKey(key) : {})); return { status: r.status, body: await r.json() }; };
+  // History and the change log are paid: no key gets 401.
+  assert.equal((await get('/v1/advisories/history/afghanistan', null)).status, 401);
+  assert.equal((await get('/v1/advisories/changes', null)).status, 401);
   const h = await get('/v1/advisories/history/afghanistan?issuer=us');
   assert.equal(h.status, 200);
   assert.ok(h.body.count >= 1 && h.body.history.every((s) => s.issuer === 'us'));

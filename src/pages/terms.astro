@@ -4,14 +4,16 @@
 // See docs/legal-pages.md for the open questions.
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
-import { webPage, POLICY_DATE } from '../lib/seo.js';
-const description = 'Terms for using the Diplomatica Factbook website and free API: reusing and citing our data, image licenses, fair use of the API, and disclaimers.';
+import { webPage } from '../lib/seo.js';
+// Updated 2026-12-18: paid plans and API keys section (needs the same legal review).
+const TERMS_DATE = '2026-12-18';
+const description = 'Terms for using the Diplomatica Factbook website and API: reusing and citing our data, image licenses, fair use of the API, paid plans and API keys, and disclaimers.';
 const jsonld = [webPage('WebPage', '/terms/', 'Terms of use', description)];
 ---
 <Base title="Terms of use" description={description} jsonld={jsonld}>
   <div class="prose">
     <h1 style="margin-top:40px">Terms of Use</h1>
-    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="updated">Last updated {TERMS_DATE}</p>
     <p class="lede">These terms cover your use of diplomatica.io, its pages, files and free API (together, "the service"), run by Diplomatica ("we"). By using the service you agree to them. If you don't agree, please don't use it.</p>
 
     <h2 id="reuse">Reusing our data</h2>
@@ -33,11 +35,19 @@ const jsonld = [webPage('WebPage', '/terms/', 'Terms of use', description)];
 
     <h2 id="api">Using the API</h2>
     <ul>
-      <li>The API is free and needs no key. You may use it in apps, websites, research and AI tools, including commercial ones, subject to the data licenses above.</li>
+      <li>The core API (countries, fields, rankings, time, food, the change feeds and the MCP core tools) is free and needs no key. You may use it in apps, websites, research and AI tools, including commercial ones, subject to the data licenses above.</li>
       <li>Please be reasonable: cache responses, and don't send more than a few requests a second or download the whole site repeatedly. For bulk data, ask us.</li>
       <li>We may limit or block traffic that harms the service or other users.</li>
       <li>Field keys and the <code>/v1/</code> paths are meant to stay stable. If we have to change one, we keep the old key working as an alias where we can. Anything else may change without notice.</li>
-      <li>We don't promise any level of uptime for the free API. Paid plans, when they launch, will have their own terms.</li>
+      <li>We don't promise any level of uptime for the free API.</li>
+    </ul>
+
+    <h2 id="paid-plans">Paid plans and API keys</h2>
+    <ul>
+      <li>The Builder and Business plans (<a href="/pricing/">pricing</a>) add business-day math, more years of holiday calendars, travel advice from more governments, advisory history and change logs. They are reached with an API key.</li>
+      <li>Builder lets you use the answers you get with your key commercially. Business also lets you store them for offline use in your own systems. Neither plan removes the credit that a source's license requires (for example CC BY data from the World Bank, Wikidata-based facts, or government travel advice): keep the <code>cite</code> and <code>license</code> information when you show or pass on the data.</li>
+      <li>Keys are for the person or organization they were issued to. Don't publish or share them. We can revoke a key that is shared, leaked or used against these terms.</li>
+      <li>Sandbox keys are free, for testing, and expire on the date we give with them. Online checkout is not open yet; billing, renewal and refund terms will be published here before it opens.</li>
     </ul>
 
     <h2 id="acceptable-use">Acceptable use</h2>

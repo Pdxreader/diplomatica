@@ -527,3 +527,10 @@ html:has(.page-bar) { scroll-padding-top: 124px; }
 /* Drawn images on holiday, airport and guide pages (src/components/PageFigure.astro). */
 .page-fig { margin: 22px 0 12px; }
 .page-fig figcaption strong { color: var(--ink-2); font-weight: 600; }
+
+/* API pricing page (/pricing/). */
+.pricing-note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--q3); border-radius: var(--radius); padding: 12px 16px; max-width: 46em; }
+table.pricing th[scope="col"] { vertical-align: bottom; }
+table.pricing .price { font-weight: 700; font-size: 1.1rem; }
+table.pricing td, table.pricing th[scope="row"] { vertical-align: top; }
+table.pricing { min-width: 680px; }
