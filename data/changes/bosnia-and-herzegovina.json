@@ -473,6 +473,43 @@
   "commit": "9a7c9c2"
  },
  {
+  "date": "2026-12-18",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "travel.advisory_consensus",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-01",
+   "as_of": "2026-12-01",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 5 governments; highest level 2 (increased caution) from United States, Canada, Japan"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-12-01",
+   "as_of": "2026-12-01",
+   "retrieved_at": "2026-12-18",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 1 (normal precautions) across 8 governments; highest level 2 (increased caution) from United States, Canada, Japan, France"
+   },
+   "value_num": 1,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "commit": "4406f86"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "bosnia-and-herzegovina",
   "field_key": "communications.mobile_phones",

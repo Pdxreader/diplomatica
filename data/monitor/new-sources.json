@@ -2,6 +2,21 @@
  "note": "Built by scripts/build-monitor-sources.mjs from git history: when each source dataset was added (the starting set is left out).",
  "data": [
   {
+   "source_id": "fr-conseils-voyageurs",
+   "date": "2026-12-18",
+   "commit": "4406f868"
+  },
+  {
+   "source_id": "nz-safetravel",
+   "date": "2026-12-18",
+   "commit": "4406f868"
+  },
+  {
+   "source_id": "tw-boca-travel",
+   "date": "2026-12-18",
+   "commit": "4406f868"
+  },
+  {
    "source_id": "usda-psd",
    "date": "2026-12-16",
    "commit": "fcab899f"

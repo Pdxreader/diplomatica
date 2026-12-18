@@ -429,6 +429,43 @@
   "commit": "9a7c9c2"
  },
  {
+  "date": "2026-12-18",
+  "entity_id": "mozambique",
+  "field_key": "travel.advisory_consensus",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-01",
+   "as_of": "2026-12-01",
+   "retrieved_at": "2026-12-15",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 3 (avoid non-essential travel) across 5 governments; highest level 4 (do not travel) from Japan, Netherlands"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-12-01",
+   "as_of": "2026-12-01",
+   "retrieved_at": "2026-12-18",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 8 governments; highest level 4 (do not travel) from Japan, Netherlands, France"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "commit": "4406f86"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "mozambique",
   "field_key": "communications.mobile_phones",
