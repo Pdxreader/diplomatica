@@ -332,6 +332,42 @@
   "commit": "9a7c9c2"
  },
  {
+  "date": "2026-12-18",
+  "entity_id": "trinidad-and-tobago",
+  "field_key": "travel.us_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-04-12",
+   "as_of": "2026-04-12",
+   "retrieved_at": "2026-12-08",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: Reconsider travel (due to crime, health, and terrorism)"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Trinidad and Tobago travel advisory, issued or updated 12 April 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html"
+  },
+  "next": {
+   "period": "2026-12-17",
+   "as_of": "2026-12-17",
+   "retrieved_at": "2026-12-18",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 2: Exercise increased caution (due to crime and terrorism)"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Trinidad and Tobago travel advisory, issued or updated 17 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html"
+  }
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "trinidad-and-tobago",
   "field_key": "communications.mobile_phones",

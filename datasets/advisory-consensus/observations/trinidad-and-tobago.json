@@ -2,14 +2,14 @@
  {
   "entity_id": "trinidad-and-tobago",
   "field_key": "travel.advisory_consensus",
-  "period": "2026-12-02",
-  "as_of": "2026-12-02",
+  "period": "2026-12-17",
+  "as_of": "2026-12-17",
   "source_id": "advisory-consensus",
   "license_id": "cc-by-4.0",
   "method": "derived",
   "retrieved_at": "2026-12-18",
   "value": {
-   "text": "Level 2 (increased caution) across 8 governments; highest level 3 (avoid non-essential travel) from United States, France, Taiwan"
+   "text": "Level 2 (increased caution) across 8 governments; highest level 3 (avoid non-essential travel) from France, Taiwan"
   },
   "value_num": 2,
   "unit": "level (1-4)",
