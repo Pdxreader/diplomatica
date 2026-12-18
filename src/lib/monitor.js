@@ -19,7 +19,7 @@ export const SECURITY_MONITOR_PATH = '/security/monitor/';
 export const EVENT_TYPES = ['leader', 'advisory', 'sanctions', 'source', 'update'];
 
 const LEADER_KEY = 'government.leaders';
-const ADVISORY_KEYS = new Set(['travel.us_advisory_level', 'travel.uk_fcdo_advice', 'travel.ca_advisory_level', 'travel.jp_danger_level', 'travel.nl_travel_colour', 'travel.nz_advice_level', 'travel.ie_security_status', 'travel.fr_vigilance_colour', 'travel.tw_warning_level']);
+const ADVISORY_KEYS = new Set(['travel.us_advisory_level', 'travel.uk_fcdo_advice', 'travel.ca_advisory_level', 'travel.jp_danger_level', 'travel.nl_travel_colour', 'travel.nz_advice_level', 'travel.fr_vigilance_colour', 'travel.tw_warning_level']);
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
 
 // Bigger places first when a data update picks examples.

@@ -6,12 +6,12 @@
 //   datasets/jp-mofa-anzen    Japan MOFA danger levels (MOFA open data terms, CC BY 4.0 compatible)
 //   datasets/nl-reisadvies    Netherlands colour codes (CC0)
 //   datasets/nz-safetravel    New Zealand SafeTravel advice levels (CC BY 4.0)
-//   datasets/ie-dfa-travel    Ireland DFA security status (DFA re-use terms: free re-use with acknowledgement)
 //   datasets/fr-conseils-voyageurs  France vigilance colours (Licence Ouverte 2.0)
 //   datasets/tw-boca-travel   Taiwan BOCA travel warning levels (Open Government Data License 1.0)
 // Not added: Australia (Smartraveller needs DFAT consent for commercial reuse; asked
 // 15 Dec 2026), Germany (Auswärtiges Amt terms bar paid products), South Korea (needs a
-// registered data.go.kr key).
+// registered data.go.kr key), Ireland (DFA re-use terms allow it, but ireland.ie answers the
+// GitHub runner with HTTP 403).
 // They change several times a week, so the "Travel advisories" workflow runs this daily,
 // then scripts/build-advisories.mjs adds changes to the history and the consensus level.
 // One failing issuer does not stop the others; an issuer that returns too few places
@@ -350,55 +350,10 @@ async function nz() {
   return rows;
 }
 
-// ---- Ireland: Department of Foreign Affairs travel advice (ireland.ie). ----
-// Free re-use in any format with acknowledgement (DFA re-use terms). Each destination page
-// shows a security status: normal precautions, high degree of caution, avoid non-essential
-// travel or do not travel, as a CSS class on the status box.
-const IE_ALIAS = {
-  'great-britain': ['united-kingdom'], 'china-hong-kong-macao': ['hong-kong', 'macau'], palestine: ['west-bank', 'gaza-strip'], 'myanmar-burma': ['burma'],
-  congo: ['republic-of-the-congo'], 'democratic-republic-of-congo': ['democratic-republic-of-the-congo'], 'democratic-republic-of-korea': ['north-korea'], 'republic-of-korea': ['south-korea'],
-  'republic-of-the-gambia': ['the-gambia'], 'republic-of-north-macedonia': ['north-macedonia'], 'saint-tome-sao-tome-and-principe': ['sao-tome-and-principe'], 'slovak-republic-slovakia': ['slovakia'],
-  'the-netherlands': ['netherlands'], 'united-states-of-america': ['united-states'], 'virgin-islands-uk': ['british-virgin-islands'], 'virgin-islands-us': ['virgin-islands'],
-  'cote-divoire': ['cote-divoire'], 'federated-states-of-micronesia': ['micronesia'], 'russian-federation': ['russia'], 'brunei-darussalam': ['brunei'], 'cape-verde': ['cabo-verde'], 'czech-republic': ['czechia'], turkiye: ['turkey'],
-};
-const IE_LEVEL = [['normal-precautions', 1, 'Normal precautions'], ['high-degree-of-caution', 2, 'High degree of caution'], ['avoid-non-essential', 3, 'Avoid non-essential travel'], ['do-not-travel', 4, 'Do not travel']];
-async function ie() {
-  const BASE = 'https://www.ireland.ie/en/dfa/overseas-travel/advice/';
-  const index = await fetchHtml(BASE);
-  const slugs = [...new Set([...index.matchAll(/\/en\/dfa\/overseas-travel\/advice\/([a-z0-9-]+)\/?["']/g)].map((m) => m[1]))];
-  const byName = nameIndex('en');
-  const rows = new Map(), unmatched = [];
-  for (const slug of slugs) {
-    const targets = (IE_ALIAS[slug] ?? byName(slug.replace(/-/g, ' '))).filter((x) => ids.has(x));
-    if (!targets.length) { unmatched.push(slug); continue; }
-    const page = await fetchHtml(`${BASE}${slug}/`);
-    await new Promise((r) => setTimeout(r, 150)); // be polite to ireland.ie
-    if (!page) continue;
-    const cls = page.match(/class="accordion_travel\s+([a-z-]+)/)?.[1] ?? '';
-    const hit = IE_LEVEL.find(([k]) => cls.startsWith(k));
-    if (!hit) continue;
-    const date = dmyDate(page.match(/Updated on:\s*([^<]+)</)?.[1]) ?? TODAY;
-    const title = strip(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? slug);
-    for (const id of targets) {
-      rows.set(id, [{
-        entity_id: id, field_key: 'travel.ie_security_status', period: date, as_of: date, source_id: 'ie-dfa-travel', license_id: 'ie-dfa-reuse', method: 'reported', retrieved_at: TODAY,
-        value: { text: hit[2] }, value_num: hit[1], unit: 'level (1-4)',
-        note: 'Irish Department of Foreign Affairs security status for Irish citizens: 1 normal precautions, 2 high degree of caution, 3 avoid non-essential travel, 4 do not travel. Some areas may carry a higher status than the country as a whole.',
-        release: `Department of Foreign Affairs travel advice: ${title}, updated ${longDate(date)}`,
-        url: `${BASE}${slug}/`,
-        regional: false,
-      }]);
-    }
-  }
-  if (unmatched.length) console.log(`Ireland DFA: ${unmatched.length} destinations not matched: ${unmatched.join(', ')}`);
-  return rows;
-}
-
 // ---- France: Conseils aux voyageurs (diplomatie.gouv.fr), Licence Ouverte 2.0. ----
-// Each country's security page lists its zones under headings: "Zones formellement
-// déconseillées" (red), "Zones déconseillées sauf raison impérative" (orange) and "Zones à
-// vigilance renforcée" (yellow); with none, the country is in "vigilance normale" (green),
-// unless the text puts the whole country in vigilance renforcée. We keep the highest colour.
+// Each country's security page describes its zones: "formellement déconseillé" (red),
+// "déconseillé sauf raison impérative" (orange), "vigilance renforcée" (yellow) and
+// "vigilance normale" (green). We keep the highest colour named and note when parts differ.
 const FR_ALIAS = {
   'israel-palestine': ['israel', 'west-bank', 'gaza-strip'], birmanie: ['burma'], congo: ['republic-of-the-congo'], 'republique-democratique-du-congo': ['democratic-republic-of-the-congo'],
   'cote-d-ivoire': ['cote-divoire'], 'guinee-bissao': ['guinea-bissau'], 'cap-vert': ['cabo-verde'], 'coree-du-nord': ['north-korea'], 'coree-du-sud': ['south-korea'], macao: ['macau'],
@@ -407,14 +362,21 @@ const FR_ALIAS = {
   'macedoine-du-nord': ['north-macedonia'], bielorussie: ['belarus'], 'emirats-arabes-unis': ['united-arab-emirates'], 'arabie-saoudite': ['saudi-arabia'], 'hong-kong': ['hong-kong'],
 };
 const FR_TEXT = ['', 'Green: normal vigilance (vigilance normale)', 'Yellow: increased vigilance (vigilance renforcée)', 'Orange: advised against except for compelling reasons (déconseillé sauf raison impérative)', 'Red: formally advised against (formellement déconseillé)'];
-const FR_ZONES = [[4, /zones?\s+formellement\s+d[ée]conseill[ée]es?/i], [3, /zones?\s+d[ée]conseill[ée]es?\s+sauf\s+raison\s+imp[ée]rative/i], [2, /zones?\s+(?:[àa]\s+)?vigilance\s+renforc[ée]e/i]];
+// Pages say it in headings ("Zones formellement déconseillées (en rouge sur la carte)") or in
+// prose ("Il est formellement déconseillé de se rendre dans…"), so we read the whole "Zones de
+// vigilance" section for the ministry's fixed phrases.
+const FR_ZONES = [
+  [4, /formellement\s+d[ée]conseill|zones?\s+rouges?|\(\s*(?:en\s+)?rouge\b/i],
+  [3, /sauf\s+(?:pour\s+des\s+)?raisons?\s+imp[ée]ratives?|zones?\s+oranges?|\(\s*(?:en\s+)?orange\b/i],
+  [2, /vigilance\s+renforc[ée]e|\(\s*(?:en\s+)?jaune\b/i],
+  [1, /vigilance\s+normale|\(\s*(?:en\s+)?vert\b/i],
+];
 function frLevels(section) {
-  const heads = [...section.matchAll(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>/gi)].map((m) => strip(m[1]));
-  const found = FR_ZONES.filter(([, re]) => heads.some((h) => re.test(h))).map(([n]) => n);
   const text = strip(section);
-  if (!found.length) found.push(/(?:ensemble|totalit[ée]|l[’']int[ée]gralit[ée])\s+du\s+(?:pays|territoire)[^.]{0,80}vigilance\s+renforc[ée]e|territoire[^.]{0,60}plac[ée]\s+en\s+vigilance\s+renforc[ée]e/i.test(text) ? 2 : 1);
-  const whole = /(?:ensemble|totalit[ée]|l[’']int[ée]gralit[ée])\s+du\s+(?:pays|territoire)|territoire[^.]{0,60}(?:est\s+)?(?:plac[ée]|class[ée])/i.test(text);
+  const found = FR_ZONES.filter(([, re]) => re.test(text)).map(([n]) => n);
+  if (!found.length) found.push(1);
   const level = Math.max(...found);
+  const whole = /(?:ensemble|totalit[ée]|int[ée]gralit[ée])\s+du\s+(?:pays|territoire)/i.test(text);
   return { level, regional: found.length > 1 || (level > 1 && !whole) };
 }
 async function fr() {
@@ -442,7 +404,7 @@ async function fr() {
       rows.set(id, [{
         entity_id: id, field_key: 'travel.fr_vigilance_colour', period: date, as_of: date, source_id: 'fr-conseils-voyageurs', license_id: 'etalab-2.0', method: 'reported', retrieved_at: TODAY,
         value: { text: `${FR_TEXT[level]}${regional ? ' (highest colour; other areas lower)' : ''}` }, value_num: level, unit: 'colour (1-4)',
-        note: 'French Ministry for Europe and Foreign Affairs vigilance colour, the highest for any zone of the country: green (1) normal vigilance, yellow (2) increased vigilance, orange (3) advised against except for compelling reasons, red (4) formally advised against. Read from the zone headings of the Conseils aux voyageurs security page by Diplomatica.',
+        note: 'French Ministry for Europe and Foreign Affairs vigilance colour, the highest for any zone of the country: green (1) normal vigilance, yellow (2) increased vigilance, orange (3) advised against except for compelling reasons, red (4) formally advised against. Read by Diplomatica from the zone wording of the Conseils aux voyageurs security page.',
         release: `Conseils aux voyageurs, ${name}: sécurité, mis à jour le ${longDate(date)}`,
         url,
         regional,
@@ -523,7 +485,7 @@ async function tw() {
 const ISSUERS = [
   ['US State Department', us, 'us-state-travel', 150], ['UK FCDO', uk, 'uk-fcdo-travel', 150],
   ['Canada (Global Affairs)', ca, 'ca-travel-advice', 150], ['Japan MOFA', jp, 'jp-mofa-anzen', 100], ['Netherlands (Nederland Wereldwijd)', nl, 'nl-reisadvies', 150],
-  ['New Zealand (SafeTravel)', nz, 'nz-safetravel', 150], ['Ireland (DFA)', ie, 'ie-dfa-travel', 150], ['France (Conseils aux voyageurs)', fr, 'fr-conseils-voyageurs', 150],
+  ['New Zealand (SafeTravel)', nz, 'nz-safetravel', 150], ['France (Conseils aux voyageurs)', fr, 'fr-conseils-voyageurs', 150],
   ['Taiwan (BOCA)', tw, 'tw-boca-travel', 120],
 ];
 const only = process.argv.slice(2);

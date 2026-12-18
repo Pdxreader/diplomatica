@@ -1,4 +1,4 @@
-// Latest travel advisory per place from nine governments, on one 1-4 scale, with the consensus level.
+// Latest travel advisory per place from eight governments, on one 1-4 scale, with the consensus level.
 import { advisoryPlaces, advisoryApiPlace, activeIssuers, issuerSource, advisoriesAsOf, historySince, SCALE_NOTE } from '../../lib/advisories.js';
 import { SITE } from '../../lib/data.js';
 

@@ -3,7 +3,6 @@
  "snapshots": [
   {"issuer":"us","level_native":2,"level_text":"Level 2: Exercise increased caution (due to environmental hazards posed by extreme weather conditions and limited emergency services)","level_norm":2,"regional":false,"issued_at":"2026-11-22","retrieved_at":"2026-12-09","url":"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grl.html","source_id":"us-state-travel","license_id":"public-domain-us-gov"},
   {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-10-13","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/greenland","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
-  {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-09-18","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/groenland","source_id":"nl-reisadvies","license_id":"cc0-1.0"},
-  {"issuer":"nz","level_native":0,"level_text":"No advice level at this time","level_norm":1,"regional":false,"issued_at":"2025-07-24","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/greenland","source_id":"nz-safetravel","license_id":"cc-by-4.0"}
+  {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-09-18","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/groenland","source_id":"nl-reisadvies","license_id":"cc0-1.0"}
  ]
 }

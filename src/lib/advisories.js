@@ -1,4 +1,4 @@
-// Travel advisories from nine governments (build time): latest level per issuer, the
+// Travel advisories from eight governments (build time): latest level per issuer, the
 // consensus level, the append-only history (data/advisories/history/) and change events.
 // Feeds /travel-advisories/, /v1/advisories*.json and the MCP tools.
 import fs from 'node:fs';

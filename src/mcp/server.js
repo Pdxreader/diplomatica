@@ -13,7 +13,7 @@ const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, Irish, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
+For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -92,7 +92,7 @@ export const TOOLS = [
   {
     name: 'get_travel_advisories',
     title: 'Get travel advisories',
-    description: 'Current travel advice for a country from the US, UK, Canadian, Japanese, Dutch, New Zealand, Irish, French and Taiwanese governments, each on its own scale and on one shared 1-4 scale (1 normal precautions to 4 do not travel), with the median level and links to the full advice. Without a country, lists places at or above min_level.',
+    description: 'Current travel advice for a country from the US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese governments, each on its own scale and on one shared 1-4 scale (1 normal precautions to 4 do not travel), with the median level and links to the full advice. Without a country, lists places at or above min_level.',
     inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty to list places.' }, min_level: { type: 'integer', minimum: 1, maximum: 4, default: 4, description: 'When listing, only places whose median level is at least this (default 4).' } } },
     annotations: { title: 'Get travel advisories', ...READ_ONLY },
   },

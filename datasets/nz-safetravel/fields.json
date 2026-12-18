@@ -1,3 +1,0 @@
-[
- {"key": "travel.nz_advice_level", "aliases": [], "category": "travel", "label": "New Zealand travel advice level", "description": "The New Zealand government's SafeTravel advice level for the country as a whole: exercise normal safety and security precautions (1), exercise increased caution (2), avoid non-essential travel (3) or do not travel (4); 0 means no advice level at this time.", "unit": "level (0-4)", "value_type": "number", "factbook_name": null, "tier": "free", "rankable": false, "higher_is": "worse"}
-]

@@ -21,8 +21,6 @@ export const ISSUERS = [
     norm: (n) => n, regional: (row) => !!row.regional },
   { id: 'nz', source: 'nz-safetravel', field: 'travel.nz_advice_level', country: 'New Zealand', name: 'New Zealand MFAT (SafeTravel)', scale: 'Advice levels 1-4 (0 no advice level)',
     norm: (n) => Math.max(1, n), regional: () => false },
-  { id: 'ie', source: 'ie-dfa-travel', field: 'travel.ie_security_status', country: 'Ireland', name: 'Ireland DFA', scale: 'Security status: normal precautions to do not travel',
-    norm: (n) => n, regional: () => false },
   { id: 'fr', source: 'fr-conseils-voyageurs', field: 'travel.fr_vigilance_colour', country: 'France', name: 'France MEAE (Conseils aux voyageurs)', scale: 'Vigilance colours green, yellow, orange, red',
     norm: (n) => n, regional: (row) => !!row.regional },
   { id: 'tw', source: 'tw-boca-travel', field: 'travel.tw_warning_level', country: 'Taiwan', name: 'Taiwan BOCA', scale: 'Warning levels 1-4: grey, yellow, orange, red (0 none)',

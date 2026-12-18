@@ -213,13 +213,5 @@
     "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Licence Ouverte 2.0."
-  },
-  {
-    "id": "ie-dfa-reuse",
-    "name": "Department of Foreign Affairs (Ireland) website re-use terms",
-    "url": "https://dfa.ie/about-us/compliance/",
-    "commercial": "yes",
-    "attribution_template": "{entity}, {label} ({period}). Source: {publisher}, {dataset}, © Department of Foreign Affairs, via Diplomatica Factbook.",
-    "note": "Free re-use in any format with acknowledgement of source and copyright; must be accurate and not misleading, and not used mainly to advertise a product or service."
   }
 ]

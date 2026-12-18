@@ -20,7 +20,6 @@ test('each issuer maps onto the 1-4 scale', () => {
   assert.deepEqual([0, 1, 2, 3, 4].map(ISSUER.jp.norm), [1, 2, 3, 4, 4]);
   assert.deepEqual([1, 2, 3, 4].map(ISSUER.nl.norm), [1, 2, 3, 4]);
   assert.deepEqual([0, 1, 2, 3, 4].map(ISSUER.nz.norm), [1, 1, 2, 3, 4]);
-  assert.deepEqual([1, 2, 3, 4].map(ISSUER.ie.norm), [1, 2, 3, 4]);
   assert.deepEqual([1, 2, 3, 4].map(ISSUER.fr.norm), [1, 2, 3, 4]);
   assert.deepEqual([0, 1, 2, 3, 4].map(ISSUER.tw.norm), [1, 1, 2, 3, 4]);
   assert.equal(new Set(ISSUERS.map((i) => i.field)).size, ISSUERS.length);

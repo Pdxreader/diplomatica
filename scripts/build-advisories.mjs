@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Travel advisory history and the cross-government consensus level.
 //
-// Reads the latest advisory per place from the nine issuer datasets (US, UK, Canada,
-// Japan, Netherlands, New Zealand, Ireland, France, Taiwan), puts each on one 1-4 scale (src/lib/advisory-scale.js), then:
+// Reads the latest advisory per place from the eight issuer datasets (US, UK, Canada,
+// Japan, Netherlands, New Zealand, France, Taiwan), puts each on one 1-4 scale (src/lib/advisory-scale.js), then:
 //   - appends to data/advisories/history/{id}.json (the advisory_snapshot table): a new
 //     row only when an issuer's level, its regional flag or its issue date changes, so the
 //     file is compact and doubles as the change log. Never rewrites old rows.

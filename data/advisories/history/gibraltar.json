@@ -2,7 +2,6 @@
  "entity_id": "gibraltar",
  "snapshots": [
   {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-07-14","retrieved_at":"2026-12-09","url":"https://www.gov.uk/foreign-travel-advice/gibraltar","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
-  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-10-13","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/gibraltar","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
-  {"issuer":"nz","level_native":0,"level_text":"No advice level at this time","level_norm":1,"regional":false,"issued_at":"2025-07-25","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/gibraltar","source_id":"nz-safetravel","license_id":"cc-by-4.0"}
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-10-13","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/gibraltar","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"}
  ]
 }
