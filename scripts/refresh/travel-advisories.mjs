@@ -190,15 +190,17 @@ function jpTargets(name) {
 }
 const xmlTag = (s, t) => s.match(new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`))?.[1]?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim() ?? '';
 async function fetchText(url) {
+  let why = '';
   for (let i = 0; i < 3; i++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)' } });
+      const res = await fetch(url, { headers: { 'user-agent': 'DiplomaticaFactbook-refresh/1.0 (+https://diplomatica.io/sources/)', accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
       if (res.ok) return await res.text();
       if (res.status === 404) return null;
-    } catch { /* retry */ }
+      why = `HTTP ${res.status}`;
+    } catch (err) { why = err.cause?.code ?? err.message; }
     await new Promise((r) => setTimeout(r, 1500 * 2 ** i));
   }
-  throw new Error(`could not fetch ${url}`);
+  throw new Error(`could not fetch ${url} (${why})`);
 }
 async function jp() {
   const BASE = 'https://www.ezairyu.mofa.go.jp/opendata';
@@ -301,7 +303,11 @@ function nameIndex(lang, aliases = {}) {
     if (!e.iso2 || !/^[A-Z]{2}$/.test(e.iso2) || e.iso2 === 'PS') continue;
     try { const n = dn.of(e.iso2); if (n && n !== e.iso2) put(n, [e.id]); } catch { /* unknown code */ }
   }
-  return (name) => (m.get(plain(name)) ?? []).filter((x) => ids.has(x));
+  const look = (name) => (m.get(plain(name)) ?? []).filter((x) => ids.has(x));
+  // The place whose name starts the text, longest name first ("印度-鄰近巴基斯坦地區" -> India).
+  const keys = [...m.keys()].filter((k) => k.length >= 2).sort((a, b) => b.length - a.length);
+  look.prefix = (text) => { const p = plain(text); const k = keys.find((x) => p.startsWith(x) && p.length > x.length); return k ? m.get(k).filter((x) => ids.has(x)) : []; };
+  return look;
 }
 async function fetchHtml(url) { return fetchText(url); }
 
@@ -461,7 +467,7 @@ const TW_ALIAS = {
   剛果民主共和國: ['democratic-republic-of-the-congo'], 剛果共和國: ['republic-of-the-congo'], 象牙海岸: ['cote-divoire'], 維德角: ['cabo-verde'], 東帝汶: ['timor-leste'], 教廷: ['holy-see'],
   諾埃羅共和國: ['nauru'], 法屬玻里尼西亞大溪地: ['french-polynesia'], 史瓦帝尼王國原史瓦濟蘭王國: ['eswatini'], 多米尼克共和國: ['dominica'], 多米尼克: ['dominica'], 多明尼加: ['dominican-republic'],
   美屬北馬利安納群島邦: ['northern-mariana-islands'], 美屬維京群島: ['virgin-islands'], 維京群島英國海外領地: ['british-virgin-islands'], 土克凱可群島英國海外領地: ['turks-and-caicos-islands'],
-  密克羅尼西亞聯邦: ['micronesia'], 聖馬丁: ['saint-martin'], 法屬聖巴瑟米: ['saint-barthelemy'], 荷屬古拉索: ['curacao'], 荷屬阿魯巴: ['aruba'], 美國關島: ['guam'],
+  密克羅尼西亞聯邦: ['micronesia'], 聖馬丁: ['saint-martin'], 法屬聖巴瑟米: ['saint-barthelemy'], 荷屬古拉索: ['curacao'], 荷屬阿魯巴: ['aruba'], 美國關島: ['guam'], 葛摩聯盟: ['comoros'],
 };
 async function tw() {
   const xml = await fetchText('https://www.boca.gov.tw/sp-trwa-rss-1.xml');
@@ -484,7 +490,12 @@ async function tw() {
     const entry = { level, date, url: xmlTag(item, 'link'), title };
     if (parts.length === 3 || parts.length === 2) {
       const t = find(parts[1], parts[2]);
-      if (t.length) for (const id of t) whole.set(id, entry); else unmatched.push(parts[1]);
+      if (t.length) for (const id of t) whole.set(id, entry);
+      else {
+        // An area named after its country without a separator: "泰國烏汶府…", "美國-夏威夷州".
+        const area = zh.prefix(parts[1]);
+        if (area.length) for (const id of area) areas.set(id, [...(areas.get(id) ?? []), entry]); else unmatched.push(parts[1]);
+      }
     } else {
       for (const id of find(parts[1], parts[Math.ceil(parts.length / 2)])) areas.set(id, [...(areas.get(id) ?? []), entry]);
     }
@@ -494,7 +505,7 @@ async function tw() {
     if (!ids.has(id)) continue;
     const parts = areas.get(id) ?? [];
     const level = Math.max(w.level, ...parts.map((a) => a.level));
-    const regional = parts.some((a) => a.level !== w.level);
+    const regional = parts.some((a) => a.level > w.level);
     const date = [w.date, ...parts.map((a) => a.date)].sort().at(-1);
     rows.set(id, [{
       entity_id: id, field_key: 'travel.tw_warning_level', period: date, as_of: date, source_id: 'tw-boca-travel', license_id: 'tw-ogdl-1.0', method: 'reported', retrieved_at: TODAY,
