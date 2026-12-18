@@ -261,7 +261,7 @@
   "entity_id": "brunei",
   "field_key": "economy.exports",
   "period": "2025",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -270,14 +270,14 @@
   "value_num": 10758583397,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "brunei",
   "field_key": "economy.exports",
   "period": "2024",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -286,14 +286,14 @@
   "value_num": 11393732340,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "brunei",
   "field_key": "economy.exports",
   "period": "2023",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -302,7 +302,7 @@
   "value_num": 11578413348,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
@@ -786,7 +786,7 @@
   "entity_id": "brunei",
   "field_key": "economy.labor_force",
   "period": "2025",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -795,14 +795,14 @@
   "value_num": 237763,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {
   "entity_id": "brunei",
   "field_key": "economy.labor_force",
   "period": "2024",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -811,14 +811,14 @@
   "value_num": 236334,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {
   "entity_id": "brunei",
   "field_key": "economy.labor_force",
   "period": "2023",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -827,7 +827,7 @@
   "value_num": 234630,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {

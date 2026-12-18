@@ -262,7 +262,7 @@
   "entity_id": "san-marino",
   "field_key": "economy.exports",
   "period": "2023",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -271,14 +271,14 @@
   "value_num": 3770526323,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "san-marino",
   "field_key": "economy.exports",
   "period": "2022",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -287,14 +287,14 @@
   "value_num": 3616004116,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "san-marino",
   "field_key": "economy.exports",
   "period": "2021",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -303,7 +303,7 @@
   "value_num": 3419759247,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {

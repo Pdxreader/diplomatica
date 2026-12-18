@@ -245,7 +245,7 @@
   "entity_id": "curacao",
   "field_key": "economy.exports",
   "period": "2018",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -254,14 +254,14 @@
   "value_num": 1926703911,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "curacao",
   "field_key": "economy.exports",
   "period": "2017",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -270,14 +270,14 @@
   "value_num": 1808826816,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {
   "entity_id": "curacao",
   "field_key": "economy.exports",
   "period": "2016",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "wdi-third-party",
   "method": "reported",
@@ -286,7 +286,7 @@
   "value_num": 1905418994,
   "unit": "USD",
   "note": "Exports of goods and services, current US dollars. Compiled by the World Bank from World Bank and OECD national accounts data. Indicator NE.EXP.GNFS.CD.",
-  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 11 November 2026",
+  "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
  },
  {

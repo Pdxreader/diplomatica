@@ -771,7 +771,7 @@
   "entity_id": "grenada",
   "field_key": "economy.poverty_rate",
   "period": "2018",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "reported",
@@ -780,7 +780,7 @@
   "value_num": 25,
   "unit": "percent",
   "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC.",
-  "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 11 November 2026",
+  "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SI.POV.NAHC"
  },
  {

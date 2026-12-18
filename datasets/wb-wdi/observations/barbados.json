@@ -725,7 +725,7 @@
   "entity_id": "barbados",
   "field_key": "economy.labor_force",
   "period": "2025",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -734,14 +734,14 @@
   "value_num": 151620,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {
   "entity_id": "barbados",
   "field_key": "economy.labor_force",
   "period": "2024",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -750,14 +750,14 @@
   "value_num": 151889,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {
   "entity_id": "barbados",
   "field_key": "economy.labor_force",
   "period": "2023",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "estimate",
@@ -766,7 +766,7 @@
   "value_num": 151472,
   "unit": "people",
   "note": "Compiled by the World Bank from International Labour Organization, ILO modelled estimates (ILOSTAT), and UN World Population Prospects. Indicator SL.TLF.TOTL.IN.",
-  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 11 November 2026",
+  "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
  },
  {
@@ -821,7 +821,7 @@
   "entity_id": "barbados",
   "field_key": "economy.poverty_rate",
   "period": "2016",
-  "as_of": "2026-11-11",
+  "as_of": "2026-12-16",
   "source_id": "wb-wdi",
   "license_id": "cc-by-4.0",
   "method": "reported",
@@ -830,7 +830,7 @@
   "value_num": 25.7,
   "unit": "percent",
   "note": "Share of the population below the national poverty line. Compiled by the World Bank from World Bank Poverty and Inequality Platform, from national poverty lines. Indicator SI.POV.NAHC.",
-  "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 11 November 2026",
+  "release": "World Development Indicators: Poverty headcount ratio at national poverty lines (% of population) (SI.POV.NAHC), released 16 December 2026",
   "url": "https://data.worldbank.org/indicator/SI.POV.NAHC"
  },
  {
