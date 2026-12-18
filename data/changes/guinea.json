@@ -1,5 +1,480 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "agriculture.coffee_consumption",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1500,
+   "value_num": 1500,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 3000,
+   "value_num": 3000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "agriculture.coffee_exports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 3000,
+   "value_num": 3000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1200,
+   "value_num": 1200,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "agriculture.coffee_production",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 4500,
+   "value_num": 4500,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 4200,
+   "value_num": 4200,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.current_account_balance",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -391820000,
+   "value_num": -391820000,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -432560374,
+   "value_num": -432560374,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "31.3% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "25.4% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "35.7% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "31.7% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "37.8% (2025)"
+     },
+     {
+      "label": "services",
+      "text": "25% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_growth_real",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 7.4,
+   "value_num": 7.4,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 7.3,
+   "value_num": 7.3,
+   "unit": "percent",
+   "release": "World Development Indicators: GDP growth (annual %) (NY.GDP.MKTP.KD.ZG), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 28346024753,
+   "value_num": 28346024753,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 42451085900,
+   "value_num": 42451085900,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_per_capita_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1877,
+   "value_num": 1877,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 2811,
+   "value_num": 2811,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 4217,
+   "value_num": 4217,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 6654,
+   "value_num": 6654,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.gdp_ppp",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 63673430389,
+   "value_num": 63673430389,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 100472263654,
+   "value_num": 100472263654,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 17649957799,
+   "value_num": 17649957799,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 8603378444,
+   "value_num": 8603378444,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "economy.remittances",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 2.5,
+   "value_num": 2.5,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 1.8,
+   "value_num": 1.8,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "guinea",
+  "field_key": "people.education_expenditure",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "1.7% of GDP (2023 est.)"
+     },
+     {
+      "label": "Education expenditure (% national budget)",
+      "text": "9.2% national budget (2025 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "1.6% of GDP (2025)"
+     }
+    ]
+   },
+   "value_num": 1.6,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "guinea",
   "field_key": "communications.mobile_phones",

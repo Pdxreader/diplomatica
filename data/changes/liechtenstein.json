@@ -1,5 +1,188 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "liechtenstein",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "51,393 (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "129 (2024)"
+     }
+    ]
+   },
+   "value_num": 129,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "52,007 (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "130 (2025)"
+     }
+    ]
+   },
+   "value_num": 130,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "liechtenstein",
+  "field_key": "derived.population_density",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 256.4,
+   "value_num": 256.4,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 256.6,
+   "value_num": 256.6,
+   "unit": "people per sq km"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "liechtenstein",
+  "field_key": "economy.gdp_per_capita_nominal",
+  "kind": "revised",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 220167,
+   "value_num": 220167,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 220162,
+   "value_num": 220162,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita (current US$) (NY.GDP.PCAP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "liechtenstein",
+  "field_key": "people.population",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 41024,
+   "value_num": 41024,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 41057,
+   "value_num": 41057,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "liechtenstein",
+  "field_key": "people.population_growth",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1.41,
+   "value_num": 1.41,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1.49,
+   "value_num": 1.49,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "liechtenstein",
   "field_key": "communications.mobile_phones",

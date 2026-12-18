@@ -1,5 +1,192 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "vietnam",
+  "field_key": "agriculture.coffee_exports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1710000,
+   "value_num": 1710000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 1806000,
+   "value_num": 1806000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "vietnam",
+  "field_key": "agriculture.coffee_imports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 78000,
+   "value_num": 78000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 135000,
+   "value_num": 135000,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "vietnam",
+  "field_key": "communications.internet_users",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 84.2,
+   "value_num": 84.2,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 87.1,
+   "value_num": 87.1,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "vietnam",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "128.9 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "128 (2024)"
+     }
+    ]
+   },
+   "value_num": 128,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "123.3 million (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "121 (2025)"
+     }
+    ]
+   },
+   "value_num": 121,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "vietnam",
+  "field_key": "economy.current_account_balance",
+  "kind": "revised",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 33135000000,
+   "value_num": 33135000000,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 33216000000,
+   "value_num": 33216000000,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "vietnam",
   "field_key": "communications.mobile_phones",

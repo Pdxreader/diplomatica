@@ -5,15 +5,16 @@
 // Runs as a Cloudflare Pages Function (functions/mcp.js). `loadJson(path)` reads a
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
+import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion, placeCode } from '../lib/subdivisions.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.5.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.6.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use national business-day calendars that include observed holidays and make-up working days (China's 调休); each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
+For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese and Dutch advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -64,29 +65,29 @@ export const TOOLS = [
   {
     name: 'is_working_day',
     title: 'Is it a working day?',
-    description: 'Whether a date is a working day in a country, and why (weekend, public holiday, observed substitute day, swapped day off, or make-up working day on a weekend, as with China\'s 调休). Says whether the year is predicted from rules or confirmed by an official notice, with the source.',
-    inputSchema: { type: 'object', required: ['country', 'date'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "china", "CN".' }, date: { type: 'string', description: 'Date as YYYY-MM-DD, e.g. "2027-01-31".' } } },
+    description: 'Whether a date is a working day in a country or one of its states or provinces, and why (weekend, public holiday, observed substitute day, swapped day off, or make-up working day on a weekend, as with China\'s 调休). Says whether the year is predicted from rules or confirmed by an official notice, with the source.',
+    inputSchema: { type: 'object', required: ['country', 'date'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "china", "CN", or a state or province as an ISO 3166-2 code, e.g. "US-CA".' }, date: { type: 'string', description: 'Date as YYYY-MM-DD, e.g. "2027-01-31".' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Is it a working day?', ...READ_ONLY },
   },
   {
     name: 'add_working_days',
     title: 'Add working days',
     description: 'The date that is N working days after (or, with negative N, before) a start date in a country, skipping weekends and public holidays and counting make-up working days. The start date is not counted.',
-    inputSchema: { type: 'object', required: ['country', 'date', 'days'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, date: { type: 'string', description: 'Start date, YYYY-MM-DD.' }, days: { type: 'integer', minimum: -2500, maximum: 2500, description: 'Working days to add (negative to go back).' } } },
+    inputSchema: { type: 'object', required: ['country', 'date', 'days'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, date: { type: 'string', description: 'Start date, YYYY-MM-DD.' }, days: { type: 'integer', minimum: -2500, maximum: 2500, description: 'Working days to add (negative to go back).' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Add working days', ...READ_ONLY },
   },
   {
     name: 'count_working_days',
     title: 'Count working days',
     description: 'How many working days fall between two dates (both included) in a country, with the holidays and make-up working days in the range.',
-    inputSchema: { type: 'object', required: ['country', 'start', 'end'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, start: { type: 'string', description: 'First date, YYYY-MM-DD.' }, end: { type: 'string', description: 'Last date, YYYY-MM-DD.' } } },
+    inputSchema: { type: 'object', required: ['country', 'start', 'end'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, start: { type: 'string', description: 'First date, YYYY-MM-DD.' }, end: { type: 'string', description: 'Last date, YYYY-MM-DD.' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Count working days', ...READ_ONLY },
   },
   {
     name: 'get_holiday_calendar',
     title: 'Get a holiday calendar',
-    description: 'A country\'s business-day calendar for one year: public holidays, observed and swapped days off, make-up working days, the weekend, the working-day count, and whether the year is predicted or confirmed by an official notice.',
-    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, year: { type: 'integer', description: 'Year, e.g. 2027. Defaults to the current year.' } } },
+    description: 'A country\'s (or a state\'s or province\'s) business-day calendar for one year: public holidays, observed and swapped days off, make-up working days, the weekend, the working-day count, and whether the year is predicted or confirmed by an official notice. For a country with regional calendars, also lists its regions and the holidays that only some regions keep.',
+    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, year: { type: 'integer', description: 'Year, e.g. 2027. Defaults to the current year.' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Get a holiday calendar', ...READ_ONLY },
   },
   {
@@ -176,18 +177,43 @@ export function createServer(loadJson) {
     return { body, all: Object.values(body.facts).flat() };
   }
 
-  async function calendarFor(q) {
-    const e = await findEntity(q);
+  async function calendarFor(q, region) {
+    const place = splitPlace(q);
+    let e;
+    try { e = await findEntity(q); } catch (err) { if (!place) throw err; }
+    if (place && (!e || e.iso2?.toLowerCase() !== String(q).toLowerCase())) { e = await findEntity(place.country); region = region || place.region; }
     let raw;
     try { raw = await get(`/v1/calendars/${e.id}.json`); } catch { throw new ToolError(`No business-day calendar for ${e.name}.`); }
-    return { raw, cal: makeCalendar(raw) };
+    let file = null;
+    if (raw.subdivisions) { try { file = await get(`/v1/calendars/${e.id}/subdivisions.json`); } catch { file = null; } }
+    if (region != null && region !== '') {
+      if (!file) throw new ToolError(`No regional calendars for ${e.name}; only the national calendar.`);
+      if (!isNationalRegion(file, region)) {
+        const r = findSubdivision(file, region);
+        if (!r) throw new ToolError(`No region "${region}" in ${e.name}. Known: ${regionList(file).map((x) => `${x.place} (${x.name})`).join(', ')}.`);
+        raw = mergeSubdivision(raw, file, r);
+      }
+    }
+    return { raw, cal: makeCalendar(raw), file };
   }
   // Business-day answers carry the calendar's status and sources for the years they touch.
   function withCalendar(raw, cal, a, b, body) {
     const years = statusesBetween(cal, a, b);
-    return { country: raw.entity.name, id: raw.entity.id, ...body, status: years,
+    return { country: raw.entity.name, id: raw.entity.id, ...(raw.subdivision?.place ? { region: raw.subdivision.name, place: raw.subdivision.place } : {}), ...body, status: years,
       sources: Object.keys(years).map((y) => raw.years.find((x) => x.year === +y)).filter(Boolean).map((y) => ({ year: y.year, status: y.status, source: raw.sources[y.source_id]?.name, license: raw.sources[y.source_id]?.license?.name, url: y.notice?.url ?? raw.sources[y.source_id]?.url })),
       calendar: raw.url, cite: raw.cite };
+  }
+
+  // Holidays that only some regions keep in one year, grouped by holiday: "Cesar Chavez Day: US-CA".
+  function regionalSummary(file, y) {
+    const by = new Map();
+    for (const r of file.subdivisions) for (const d of r.add) {
+      if (!d.date.startsWith(String(y)) || d.kind === 'observed') continue;
+      const k = `${d.date}|${d.name}`;
+      if (!by.has(k)) by.set(k, { date: d.date, name: d.name, kind: d.kind, places: [] });
+      by.get(k).places.push(placeCode(file.iso2, r));
+    }
+    return [...by.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
 
   const tools = {
@@ -252,28 +278,30 @@ export function createServer(loadJson) {
       };
       return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, Math.min(limit, 50)).map(pick) };
     },
-    async is_working_day({ country, date }) {
-      const { raw, cal } = await calendarFor(country);
+    async is_working_day({ country, region, date }) {
+      const { raw, cal } = await calendarFor(country, region);
       return withCalendar(raw, cal, date, date, dayInfo(cal, date));
     },
-    async add_working_days({ country, date, days }) {
-      const { raw, cal } = await calendarFor(country);
+    async add_working_days({ country, region, date, days }) {
+      const { raw, cal } = await calendarFor(country, region);
       const r = addWorkingDays(cal, date, Number(days));
       return withCalendar(raw, cal, date, r.date, { date, days: Number(days), result: r.date, result_day: r.info, holidays_skipped: r.skipped });
     },
-    async count_working_days({ country, start, end }) {
-      const { raw, cal } = await calendarFor(country);
+    async count_working_days({ country, region, start, end }) {
+      const { raw, cal } = await calendarFor(country, region);
       return withCalendar(raw, cal, start, end, countWorkingDays(cal, start, end));
     },
-    async get_holiday_calendar({ country, year }) {
-      const { raw } = await calendarFor(country);
+    async get_holiday_calendar({ country, region, year }) {
+      const { raw, file } = await calendarFor(country, region);
       const y = Number(year ?? new Date().getUTCFullYear());
       const info = raw.years.find((x) => x.year === y);
       if (!info) throw new ToolError(`The ${raw.entity.name} calendar covers ${raw.years.map((x) => x.year).join(', ')}.`);
       const src = raw.sources[info.source_id];
       return { country: raw.entity.name, id: raw.entity.id, year: y, status: info.status, weekend: raw.weekend_names, working_days: info.working_days,
         days: raw.days.filter((d) => d.date.startsWith(String(y))).map(({ source_id, license_id, ...d }) => d),
-        source: src?.name, license: src?.license?.name, url: info.notice?.url ?? src?.url, notice: info.notice, calendar: raw.url, cite: raw.cite };
+        source: src?.name, license: src?.license?.name, url: info.notice?.url ?? src?.url, notice: info.notice, calendar: raw.url, cite: raw.cite,
+        ...(raw.subdivision?.place ? { region: raw.subdivision.name, place: raw.subdivision.place, national_calendar: raw.national_calendar } : {}),
+        ...(file && !raw.subdivision?.place ? { regional_holidays: regionalSummary(file, y), regions: regionList(file), regional_calendars: file.url } : {}) };
     },
     async get_travel_advisories({ country, min_level = 4 }) {
       const all = await get('/v1/advisories.json');

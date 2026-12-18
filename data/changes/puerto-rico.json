@@ -1,5 +1,60 @@
 [
  {
+  "date": "2026-12-18",
+  "entity_id": "puerto-rico",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "4.1 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "126 (2024)"
+     }
+    ]
+   },
+   "value_num": 126,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "4 million (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "123 (2025)"
+     }
+    ]
+   },
+   "value_num": 123,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-15",
   "entity_id": "puerto-rico",
   "field_key": "travel.advisory_consensus",

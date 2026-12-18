@@ -10,10 +10,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEntity, getSources, getLicenses, SITE } from './data.js';
 import { workingDaysOf } from './workdays.js';
+import { mergeSubdivision, placeCode } from './subdivisions.js';
 
 const ROOT = process.cwd();
 const LIB_DIR = 'datasets/public-holidays/calendar';
 const OFFICIAL_DIRS = ['datasets/cn-state-council-holidays/calendar'];
+const SUB_DIR = 'datasets/public-holidays/subdivisions';
 const ISO_DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const listJson = (dir) => (fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.json')).sort() : []);
@@ -75,8 +77,10 @@ export function calendarApi(id) {
     notes: [
       'Only days that differ from the normal week are listed: holiday, observed (a weekday off for a holiday on the weekend), bridge (a weekday off from a weekend swap) and makeup_workday (a weekend day that is worked). Every other day is a working day unless it falls on the weekend.',
       'status per day and per year: predicted (computed from holiday rules), announced (official notice seen) or gazetted (published official act).',
-      c.subdivision ? `National calendar for ${c.subdivision}; other regions can have different holidays.` : 'National public holidays only; regional holidays are not included.',
+      c.subdivision ? `National calendar for ${c.subdivision}; other regions can have different holidays.` : 'National public holidays only; regional holidays are not included in this file.',
+      ...(getSubdivisionFile(id) ? [`Regional calendars for ${getSubdivisionFile(id).subdivisions.length} states, provinces or regions: ${SITE}/v1/calendars/${id}/subdivisions.json. Ask /v1/workdays/{ISO 3166-2 code}/check (for example ${placeCode(c.entity.iso2, getSubdivisionFile(id).subdivisions[0])}) for regional date math.`] : []),
     ],
+    ...(getSubdivisionFile(id) ? { subdivisions: { count: getSubdivisionFile(id).subdivisions.length, url: `${SITE}/v1/calendars/${id}/subdivisions.json` } } : {}),
     cite: `${c.entity.name} business-day calendar ${c.years[0].year}-${c.years.at(-1).year}${confirmed.length ? ` (official notice for ${confirmed.join(', ')})` : ''}. Diplomatica Factbook, ${SITE}/v1/calendars/${id}.json, from ${Object.values(c.sources).map((s) => s.name).join(' and ')}.`,
   };
 }
@@ -88,8 +92,61 @@ export function calendarStatus() {
     years: Object.fromEntries(c.years.map((y) => [y.year, y.status])),
     working_days: Object.fromEntries(c.years.map((y) => [y.year, y.working_days])),
     makeup_workdays: c.years.some((y) => y.makeup_workdays > 0),
+    subdivisions: getSubdivisionFile(c.entity.id)?.subdivisions.length ?? 0,
   }));
 }
 
 // When each place's next official notice is expected (only places with yearly notices).
 export const NEXT_NOTICE = { china: 'The State Council publishes the next year\'s holiday notice in late October or early November.' };
+
+// Regional calendars (datasets/public-holidays/subdivisions/{id}.json), keyed by country id.
+let subCache;
+export function getSubdivisionFiles() {
+  if (subCache) return subCache;
+  subCache = new Map();
+  for (const f of listJson(SUB_DIR)) {
+    const file = readJson(`${SUB_DIR}/${f}`);
+    if (getCalendar(file.entity_id) && file.subdivisions?.length) subCache.set(file.entity_id, file);
+  }
+  return subCache;
+}
+export const getSubdivisionFile = (id) => getSubdivisionFiles().get(id) ?? null;
+
+// Every region of one country merged with the national calendar (pages and tests).
+export function regionCalendars(id) {
+  const file = getSubdivisionFile(id);
+  const nat = file && calendarApiBase(id);
+  if (!nat) return [];
+  const src = { ...file, source: sourceRef(file.source_id) };
+  return file.subdivisions.map((r) => ({ region: r, place: placeCode(file.iso2, r), calendar: mergeSubdivision(nat, src, r) }));
+}
+const calendarApiBase = (id) => { const c = getCalendar(id); return c && { ...c, url: `${SITE}/v1/calendars/${id}.json` }; };
+
+// The JSON served at /v1/calendars/{id}/subdivisions.json: each region as differences from the
+// national calendar, with its working-day counts per year. /v1/workdays/{place}/ merges them.
+export function subdivisionsApi(id) {
+  const file = getSubdivisionFile(id);
+  const c = getCalendar(id);
+  if (!file || !c) return null;
+  const merged = new Map(regionCalendars(id).map((x) => [x.region.code, x.calendar]));
+  const src = sourceRef(file.source_id);
+  return {
+    entity: c.entity, iso2: file.iso2,
+    national: { calendar: `${SITE}/v1/calendars/${id}.json`, subdivision: file.national, weekend: c.weekend, working_days: Object.fromEntries(c.years.map((y) => [y.year, y.working_days])) },
+    years: file.years, status: file.status, as_of: file.as_of, release: file.release,
+    source_id: file.source_id, license_id: file.license_id, source: src,
+    count: file.subdivisions.length,
+    url: `${SITE}/v1/calendars/${id}/subdivisions.json`,
+    notes: [
+      'Each region lists only how it differs from the national calendar: add (days off, or make-up working days, that only apply there) and remove (national days it does not keep, including holidays it keeps under another name, which then appear in add).',
+      'weekend is given only where it differs from the national weekend (ISO day numbers, 1 = Monday).',
+      `For date math in one region, use ${SITE}/v1/workdays/{place}/check?date=YYYY-MM-DD, where place is the ISO 3166-2 code, or ${SITE}/v1/workdays/{place}/calendar?year=YYYY for the full merged list.`,
+      'Regional holidays are predicted from python-holidays rules (status "predicted"). Local authorities can add one-off days.',
+    ],
+    subdivisions: file.subdivisions.map((r) => ({
+      ...r, place: placeCode(file.iso2, r),
+      working_days: Object.fromEntries(merged.get(r.code).years.map((y) => [y.year, y.working_days])),
+    })),
+    cite: `${c.entity.name} regional business-day calendars ${file.years[0]}-${file.years.at(-1)}. Diplomatica Factbook, ${SITE}/v1/calendars/${id}/subdivisions.json, from ${src.name ?? file.source_id}.`,
+  };
+}
