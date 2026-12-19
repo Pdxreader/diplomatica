@@ -39,4 +39,9 @@ jobs:
           if git diff --cached --quiet; then echo "No photo changes."; exit 0; fi
           git commit -q -m "Refresh country photo candidates and approved photos ($(date -u +%Y-%m-%d))"
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # Other data workflows may push at the same time: rebase and retry.
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
