@@ -4,14 +4,15 @@
 // operator's legal name and address, before relying on it.
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
-import { webPage, POLICY_DATE, GA_ID } from '../lib/seo.js';
+import { webPage, GA_ID } from '../lib/seo.js';
+const PRIVACY_DATE = '2026-12-19'; // API and MCP usage counts added
 const description = 'What the Diplomatica Factbook collects when you visit (very little), the cookies it uses, who processes the data, and your choices.';
 const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
 ---
 <Base title="Privacy policy" description={description} jsonld={jsonld}>
   <div class="prose">
     <h1 style="margin-top:40px">Privacy Policy</h1>
-    <p class="updated">Last updated {POLICY_DATE}</p>
+    <p class="updated">Last updated {PRIVACY_DATE}</p>
     <p class="lede">We don't have accounts, sign-ups, comments or ads, so we collect very little. We count visits to learn which pages are useful, and our host processes basic request data to deliver the site and keep it secure. We don't sell personal data or use it for advertising.</p>
 
     <h2 id="summary">The short version</h2>
@@ -38,6 +39,7 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
     <p>Cloudflare also measures page views and page load speed with a small script. It uses no cookies or local storage and does not fingerprint visitors. It records the page, the referring site, the browser and device type, the country, and load times.</p>
     <h3>When you use the API or Markdown files</h3>
     <p>JSON, Markdown and text files contain no analytics code. Cloudflare still receives the request details described above, which it uses to deliver files and to protect the site from abuse. We may use aggregate request counts to plan capacity.</p>
+    <p>When you call the MCP server or one of the live API endpoints (such as business-day math or advisory feeds), we count the call so we know how many different apps and agents use the data. Each count records the endpoint, the name your software sends (its user agent and, for MCP, its client name), the MCP tool used, the country, and whether the call worked. It does not record your IP address, your query, or the values you send, and it sets no cookies. Counts are kept in Cloudflare Workers Analytics Engine, which deletes them after three months.</p>
     <h3>When you email us</h3>
     <p>We receive your email address, name if you include it, and your message. We use them only to reply and act on what you sent, for example to correct a fact. We keep messages as long as needed for that and for our records of corrections.</p>
 

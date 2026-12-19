@@ -464,7 +464,8 @@ const MAX_BODY = 64 * 1024;
 const MAX_BATCH = 20;
 
 // HTTP entry point: POST JSON-RPC in, JSON out. No sessions, no server-sent events.
-export async function handleRequest(request, loadJson) {
+// onMessage (optional) sees the parsed JSON-RPC body, for anonymous usage counts.
+export async function handleRequest(request, loadJson, onMessage) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ name: SERVER_INFO.title, description: 'MCP server (Streamable HTTP). Connect an MCP client to this URL; it accepts JSON-RPC over POST.', docs: `${SITE}/mcp-server/` }), { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Content-Type': 'application/json' } });
@@ -478,6 +479,7 @@ export async function handleRequest(request, loadJson) {
     if (text.length > MAX_BODY) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `Request body over ${MAX_BODY} bytes` } }, 413);
     msg = JSON.parse(text);
   } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
+  if (onMessage) { try { onMessage(msg); } catch { /* never break a call */ } }
   const server = createServer(loadJson);
   if (Array.isArray(msg)) {
     if (msg.length > MAX_BATCH) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } }, 400);
