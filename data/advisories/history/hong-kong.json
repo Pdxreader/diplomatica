@@ -6,6 +6,7 @@
   {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution","level_norm":2,"regional":false,"issued_at":"2026-10-14","retrieved_at":"2026-12-15","url":"https://travel.gc.ca/destinations/hong-kong","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
   {"issuer":"jp","level_native":1,"level_text":"Level 1: exercise caution","level_norm":2,"regional":false,"issued_at":"2021-08-27","retrieved_at":"2026-12-15","url":"https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2021T079.html","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"nl","level_native":2,"level_text":"Yellow: safety risks, pay attention","level_norm":2,"regional":false,"issued_at":"2026-12-11","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/hongkong","source_id":"nl-reisadvies","license_id":"cc0-1.0"},
-  {"issuer":"nz","level_native":2,"level_text":"Exercise increased caution","level_norm":2,"regional":false,"issued_at":"2025-11-12","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/hong-kong","source_id":"nz-safetravel","license_id":"cc-by-4.0"}
+  {"issuer":"nz","level_native":2,"level_text":"Exercise increased caution","level_norm":2,"regional":false,"issued_at":"2025-11-12","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/hong-kong","source_id":"nz-safetravel","license_id":"cc-by-4.0"},
+  {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution","level_norm":2,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://travel.gc.ca/destinations/hong-kong","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"}
  ]
 }

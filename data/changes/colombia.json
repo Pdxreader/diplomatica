@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-19",
+  "entity_id": "colombia",
+  "field_key": "travel.uk_fcdo_advice",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-11-23",
+   "as_of": "2026-11-23",
+   "retrieved_at": "2026-12-08",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "The FCDO advises against all but essential travel to parts of the country."
+   },
+   "value_num": 2,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: Colombia travel advice, updated 23 November 2026",
+   "url": "https://www.gov.uk/foreign-travel-advice/colombia"
+  },
+  "next": {
+   "period": "2026-12-18",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-19",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
+   },
+   "value_num": 3,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: Colombia travel advice, updated 18 December 2026",
+   "url": "https://www.gov.uk/foreign-travel-advice/colombia"
+  }
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "colombia",
   "field_key": "agriculture.coffee_exports",

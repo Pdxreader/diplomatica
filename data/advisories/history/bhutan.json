@@ -8,6 +8,7 @@
   {"issuer":"nl","level_native":1,"level_text":"Green: no special safety risks","level_norm":1,"regional":false,"issued_at":"2026-12-02","retrieved_at":"2026-12-15","url":"https://www.nederlandwereldwijd.nl/reisadvies/bhutan","source_id":"nl-reisadvies","license_id":"cc0-1.0"},
   {"issuer":"fr","level_native":1,"level_text":"Green: normal vigilance (vigilance normale)","level_norm":1,"regional":false,"issued_at":"2026-03-18","retrieved_at":"2026-12-18","url":"https://www.diplomatie.gouv.fr/fr/information-par-pays/bhoutan/conseils-aux-voyageurs-securite","source_id":"fr-conseils-voyageurs","license_id":"etalab-2.0"},
   {"issuer":"nz","level_native":0,"level_text":"No advice level at this time","level_norm":1,"regional":false,"issued_at":"2025-07-28","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/bhutan","source_id":"nz-safetravel","license_id":"cc-by-4.0"},
-  {"issuer":"tw","level_native":2,"level_text":"Level 2 yellow: caution (黃色注意)","level_norm":2,"regional":false,"issued_at":"2026-09-11","retrieved_at":"2026-12-18","url":"https://www.boca.gov.tw/sp-trwa-content-3126-d501e-1.html","source_id":"tw-boca-travel","license_id":"tw-ogdl-1.0"}
+  {"issuer":"tw","level_native":2,"level_text":"Level 2 yellow: caution (黃色注意)","level_norm":2,"regional":false,"issued_at":"2026-09-11","retrieved_at":"2026-12-18","url":"https://www.boca.gov.tw/sp-trwa-content-3126-d501e-1.html","source_id":"tw-boca-travel","license_id":"tw-ogdl-1.0"},
+  {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://travel.gc.ca/destinations/bhutan","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"}
  ]
 }

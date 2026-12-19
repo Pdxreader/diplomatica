@@ -2,8 +2,8 @@
  {
   "entity_id": "japan",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-17",
-  "as_of": "2026-12-17",
+  "period": "2026-12-19",
+  "as_of": "2026-12-19",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (17 December 2026): Updated information about the legal system in Japan, alcohol and smoking in public places ('Safety and security' page).",
-  "release": "FCDO travel advice: Japan travel advice, updated 17 December 2026",
+  "note": "Latest FCDO update (19 December 2026): Earthquake in Hokkaido and northeastern Japan on 18 December; Risk of another major earthquake in 182 municipalities in Hokkaido, Aomori, Iwate, Miyagi, Fukushima, Ibaraki and Chiba prefectures ('Warnings and insurance' page)",
+  "release": "FCDO travel advice: Japan travel advice, updated 19 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/japan"
  }
 ]
