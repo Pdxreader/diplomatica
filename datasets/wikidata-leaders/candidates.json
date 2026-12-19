@@ -1721,6 +1721,16 @@
   },
   {
     "entity_id": "hungary",
+    "role": "hog",
+    "person": "Q124488292",
+    "name": "Péter Magyar",
+    "office": "Prime Minister of Hungary",
+    "start": "2026-05-09",
+    "country": "Q28",
+    "via": "office"
+  },
+  {
+    "entity_id": "hungary",
     "role": "hos",
     "person": "Q788903",
     "name": "András Baka",
@@ -1887,6 +1897,16 @@
     "office": "President of Israel",
     "start": "2021-06-02",
     "country": "Q801",
+    "via": "office"
+  },
+  {
+    "entity_id": "italy",
+    "role": "hog",
+    "person": "Q451791",
+    "name": "Giorgia Meloni",
+    "office": "Prime Minister of Italy",
+    "start": "2022-10-22",
+    "country": "Q38",
     "via": "office"
   },
   {
