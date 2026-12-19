@@ -116,12 +116,17 @@ const ogImage = new URL(image.path, Astro.site).href;
         <script is:inline define:vars={{ GA_ID }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
-          // No cookies for visitors in the EEA, UK and Switzerland unless they consent (no banner yet, so never).
+          // No cookies for visitors in the EEA (with France's overseas regions, which Google geolocates
+          // separately), the UK, Switzerland and Quebec (Law 25: tracking off by default) unless they
+          // consent (no banner yet, so never).
           gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH',
+              'GF','GP','MQ','RE','YT','MF','CA-QC'] });
           // Browsers that send Global Privacy Control get no analytics cookies anywhere.
+          // Classroom pages (/teach/, used by students) never get analytics cookies either (COPPA).
           const gpc = navigator.globalPrivacyControl === true;
-          gtag('consent', 'default', { analytics_storage: gpc ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          const classroom = /^\/(?:[a-z]{2}\/)?teach\//.test(location.pathname);
+          gtag('consent', 'default', { analytics_storage: gpc || classroom ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           gtag('js', new Date());
           // Google signals and ad personalization stay off; see /privacy/.
           gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
