@@ -7,23 +7,19 @@
     {
      "label": "President of Hungary (head of state)",
      "text": "András Baka, since 19 August 2026"
-    },
-    {
-     "label": "Prime Minister of Hungary (head of government)",
-     "text": "Péter Magyar, since 9 May 2026"
     }
    ]
   },
   "value_num": null,
   "unit": null,
   "period": "2026-12",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-19",
   "source_id": "wikidata-leaders",
   "license_id": "cc0-community",
   "method": "reported",
   "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing.",
-  "retrieved_at": "2026-12-03",
-  "release": "Wikidata, heads of state and government, queried 3 December 2026",
+  "retrieved_at": "2026-12-19",
+  "release": "Wikidata, heads of state and government, queried 19 December 2026",
   "url": "https://www.wikidata.org/wiki/Q28"
  }
 ]
