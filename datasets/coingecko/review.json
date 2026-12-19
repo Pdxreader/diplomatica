@@ -24,7 +24,7 @@
       "id": "canton-network",
       "symbol": "CC",
       "name": "Canton",
-      "market_cap_rank": 24
+      "market_cap_rank": 25
     },
     {
       "id": "ripple-usd",
@@ -42,7 +42,7 @@
       "id": "hashnote-usyc",
       "symbol": "USYC",
       "name": "Circle USYC",
-      "market_cap_rank": 31
+      "market_cap_rank": 32
     },
     {
       "id": "bitway",
@@ -78,7 +78,7 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 44
+      "market_cap_rank": 46
     },
     {
       "id": "falcon-finance",
@@ -96,7 +96,7 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 52
+      "market_cap_rank": 53
     },
     {
       "id": "venice-token",
@@ -105,16 +105,16 @@
       "market_cap_rank": 54
     },
     {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 56
-    },
-    {
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
       "market_cap_rank": 55
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
+      "market_cap_rank": 56
     },
     {
       "id": "just",
@@ -129,15 +129,15 @@
       "market_cap_rank": 58
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 59
-    },
-    {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 60
     },
     {
@@ -150,7 +150,7 @@
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
-      "market_cap_rank": 62
+      "market_cap_rank": 63
     },
     {
       "id": "aster-2",
@@ -168,7 +168,7 @@
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "market_cap_rank": 68
+      "market_cap_rank": 67
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -210,19 +210,19 @@
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
-      "market_cap_rank": 83
-    },
-    {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 85
+      "market_cap_rank": 82
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 86
+      "market_cap_rank": 85
+    },
+    {
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "market_cap_rank": 87
     },
     {
       "id": "pi-network",
@@ -246,12 +246,6 @@
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 92
-    },
-    {
-      "id": "euro-coin",
-      "symbol": "EURC",
-      "name": "EURC",
       "market_cap_rank": 93
     },
     {
@@ -259,6 +253,12 @@
       "symbol": "CAKE",
       "name": "PancakeSwap",
       "market_cap_rank": 94
+    },
+    {
+      "id": "euro-coin",
+      "symbol": "EURC",
+      "name": "EURC",
+      "market_cap_rank": 95
     },
     {
       "id": "xdce-crowd-sale",

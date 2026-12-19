@@ -11,5 +11,5 @@
   "refresh": "npm run refresh:crypto",
   "scope": "finance",
   "note": "Prices, market caps, volume and supply for the coins on the /crypto/ pages. Shown on those pages only, with the credit \"Powered by CoinGecko\" its API terms require; not included in our API, MCP server or data files.",
-  "as_of": "2026-12-19T19:21Z"
+  "as_of": "2026-12-19T21:47Z"
 }
