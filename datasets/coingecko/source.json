@@ -6,10 +6,10 @@
   "license_id": "coingecko-api",
   "cadence": "every six hours by the Finance rates workflow",
   "priority": 50,
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-19",
   "short_name": "CoinGecko",
   "refresh": "npm run refresh:crypto",
   "scope": "finance",
   "note": "Prices, market caps, volume and supply for the coins on the /crypto/ pages. Shown on those pages only, with the credit \"Powered by CoinGecko\" its API terms require; not included in our API, MCP server or data files.",
-  "as_of": "2026-12-18T09:40Z"
+  "as_of": "2026-12-19T00:34Z"
 }
