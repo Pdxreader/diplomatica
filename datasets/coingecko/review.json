@@ -33,22 +33,22 @@
       "market_cap_rank": 26
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
-      "market_cap_rank": 30
-    },
-    {
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
       "market_cap_rank": 31
     },
     {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
+      "market_cap_rank": 32
+    },
+    {
       "id": "hashnote-usyc",
       "symbol": "USYC",
       "name": "Circle USYC",
-      "market_cap_rank": 32
+      "market_cap_rank": 33
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
@@ -72,7 +72,7 @@
       "id": "usd1-wlfi",
       "symbol": "USD1",
       "name": "USD1",
-      "market_cap_rank": 40
+      "market_cap_rank": 41
     },
     {
       "id": "united-stables",
@@ -90,7 +90,7 @@
       "id": "falcon-finance",
       "symbol": "USDF",
       "name": "Falcon USD",
-      "market_cap_rank": 52
+      "market_cap_rank": 51
     },
     {
       "id": "usdd",
@@ -105,15 +105,15 @@
       "market_cap_rank": 54
     },
     {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 55
-    },
-    {
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
+      "market_cap_rank": 55
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
       "market_cap_rank": 56
     },
     {
@@ -135,22 +135,16 @@
       "market_cap_rank": 59
     },
     {
-      "id": "htx-dao",
-      "symbol": "HTX",
-      "name": "HTX DAO",
-      "market_cap_rank": 60
-    },
-    {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
-      "market_cap_rank": 61
-    },
-    {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
-      "market_cap_rank": 62
+      "market_cap_rank": 60
+    },
+    {
+      "id": "htx-dao",
+      "symbol": "HTX",
+      "name": "HTX DAO",
+      "market_cap_rank": 61
     },
     {
       "id": "sky",
@@ -162,13 +156,19 @@
       "id": "aster-2",
       "symbol": "ASTER",
       "name": "Aster",
+      "market_cap_rank": 64
+    },
+    {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
       "market_cap_rank": 65
     },
     {
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 67
+      "market_cap_rank": 68
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -201,22 +201,22 @@
       "market_cap_rank": 78
     },
     {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "market_cap_rank": 81
+    },
+    {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 81
+      "market_cap_rank": 83
     },
     {
       "id": "lighter",
       "symbol": "LIT",
       "name": "Lighter",
-      "market_cap_rank": 82
-    },
-    {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 84
+      "market_cap_rank": 85
     },
     {
       "id": "pi-network",
@@ -225,46 +225,40 @@
       "market_cap_rank": 86
     },
     {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
       "market_cap_rank": 87
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 89
+      "market_cap_rank": 90
     },
     {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 90
+      "market_cap_rank": 91
     },
     {
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 91
-    },
-    {
-      "id": "euro-coin",
-      "symbol": "EURC",
-      "name": "EURC",
-      "market_cap_rank": 93
+      "market_cap_rank": 92
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
-      "market_cap_rank": 94
+      "market_cap_rank": 93
     },
     {
-      "id": "true-usd",
-      "symbol": "TUSD",
-      "name": "TrueUSD",
-      "market_cap_rank": 95
+      "id": "euro-coin",
+      "symbol": "EURC",
+      "name": "EURC",
+      "market_cap_rank": 94
     },
     {
       "id": "xdce-crowd-sale",
@@ -273,21 +267,27 @@
       "market_cap_rank": 96
     },
     {
+      "id": "true-usd",
+      "symbol": "TUSD",
+      "name": "TrueUSD",
+      "market_cap_rank": 97
+    },
+    {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 98
     },
     {
-      "id": "eutbl",
-      "symbol": "EUTBL",
-      "name": "Spiko EU T-Bills Money Market Fund",
-      "market_cap_rank": 99
-    },
-    {
       "id": "layerzero",
       "symbol": "ZRO",
       "name": "LayerZero",
+      "market_cap_rank": 99
+    },
+    {
+      "id": "eutbl",
+      "symbol": "EUTBL",
+      "name": "Spiko EU T-Bills Money Market Fund",
       "market_cap_rank": 100
     }
   ]
