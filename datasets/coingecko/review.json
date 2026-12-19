@@ -24,7 +24,7 @@
       "id": "canton-network",
       "symbol": "CC",
       "name": "Canton",
-      "market_cap_rank": 25
+      "market_cap_rank": 24
     },
     {
       "id": "ripple-usd",
@@ -36,13 +36,13 @@
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
-      "market_cap_rank": 31
+      "market_cap_rank": 30
     },
     {
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 32
+      "market_cap_rank": 31
     },
     {
       "id": "hashnote-usyc",
@@ -105,15 +105,15 @@
       "market_cap_rank": 54
     },
     {
-      "id": "bfusd",
-      "symbol": "BFUSD",
-      "name": "BFUSD",
-      "market_cap_rank": 55
-    },
-    {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
+      "market_cap_rank": 55
+    },
+    {
+      "id": "bfusd",
+      "symbol": "BFUSD",
+      "name": "BFUSD",
       "market_cap_rank": 56
     },
     {
@@ -150,7 +150,7 @@
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
-      "market_cap_rank": 63
+      "market_cap_rank": 62
     },
     {
       "id": "aster-2",
@@ -159,16 +159,16 @@
       "market_cap_rank": 64
     },
     {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
-      "market_cap_rank": 65
-    },
-    {
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 68
+      "market_cap_rank": 66
+    },
+    {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 67
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -201,51 +201,51 @@
       "market_cap_rank": 78
     },
     {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 81
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 83
+      "market_cap_rank": 82
     },
     {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 85
-    },
-    {
-      "id": "pi-network",
-      "symbol": "PI",
-      "name": "Pi Network",
-      "market_cap_rank": 86
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "market_cap_rank": 84
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
-      "id": "usual-usd",
-      "symbol": "USD0",
-      "name": "Usual USD",
-      "market_cap_rank": 90
-    },
-    {
-      "id": "nexo",
-      "symbol": "NEXO",
-      "name": "NEXO",
-      "market_cap_rank": 91
+      "id": "pi-network",
+      "symbol": "PI",
+      "name": "Pi Network",
+      "market_cap_rank": 88
     },
     {
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
+      "market_cap_rank": 90
+    },
+    {
+      "id": "usual-usd",
+      "symbol": "USD0",
+      "name": "Usual USD",
+      "market_cap_rank": 91
+    },
+    {
+      "id": "nexo",
+      "symbol": "NEXO",
+      "name": "NEXO",
       "market_cap_rank": 92
     },
     {
