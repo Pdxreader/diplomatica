@@ -4,10 +4,10 @@
 // operator's legal name and address, before relying on it.
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
-import { webPage, GA_ID } from '../lib/seo.js';
-const PRIVACY_DATE = '2026-12-19'; // API and MCP usage counts added
+import { webPage, GA_ID, FOUNDER, COMPANY } from '../lib/seo.js';
+const PRIVACY_DATE = '2026-12-19'; // API/MCP usage counts; operator named; Quebec and classroom pages cookieless; browser storage, email and standby host listed
 const description = 'What the Diplomatica Factbook collects when you visit (very little), the cookies it uses, who processes the data, and your choices.';
-const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
+const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description, PRIVACY_DATE)];
 ---
 <Base title="Privacy policy" description={description} jsonld={jsonld}>
   <div class="prose">
@@ -19,13 +19,13 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
     <ul>
       <li>You can read every page and use the API without telling us who you are.</li>
       <li>We use Google Analytics and Cloudflare Web Analytics to count visits. Neither is used for advertising.</li>
-      <li>Visitors in the European Economic Area, the UK and Switzerland, and anyone whose browser sends Global Privacy Control, get no analytics cookies.</li>
+      <li>Visitors in the European Economic Area, the UK, Switzerland and Quebec, everyone on our classroom pages, and anyone whose browser sends Global Privacy Control, get no analytics cookies.</li>
       <li>The API, Markdown files and llms.txt contain no tracking code.</li>
       <li>If you email us, we use your message only to reply and to fix what you reported.</li>
     </ul>
 
     <h2 id="who">Who we are</h2>
-    <p>This site, diplomatica.io, is run by Diplomatica ("we"). For anything in this policy, email <Email subject="Privacy" />.</p>
+    <p>This site, diplomatica.io, is run by {COMPANY ? `${COMPANY}, founded by ${FOUNDER.name}` : `${FOUNDER.name}, founder of the Diplomatica Factbook`}, in the United States ("Diplomatica", "we"). We are the controller of the personal data described here. For anything in this policy, email <Email subject="Privacy" />.</p>
 
     <h2 id="collect">What we collect and why</h2>
     <h3>When you visit a page</h3>
@@ -33,7 +33,7 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
     {GA_ID && <>
       <h3 id="google-analytics">Google Analytics</h3>
       <p>Our pages load Google Analytics 4 so we can count visits, see which pages and countries people read, and where visitors come from. It records the page, the referring site, your approximate location (country and city, worked out from your IP address), device type, browser, operating system, screen size and language. Google Analytics 4 does not log or store IP addresses. We have turned off Google signals and ad personalization, and no advertising data is collected.</p>
-      <p>Outside the European Economic Area, the UK and Switzerland, Google Analytics sets two first-party cookies (listed below) holding a random ID, so it can tell a returning visitor from a new one. Inside those regions, and anywhere your browser sends <a href="https://globalprivacycontrol.org/">Global Privacy Control</a>, it sets no cookies and sends only a cookieless signal that a page was viewed, which cannot link your visits together.</p>
+      <p>Outside the European Economic Area (including France's overseas regions), the UK, Switzerland and Quebec, Google Analytics sets two first-party cookies (listed below) holding a random ID, so it can tell a returning visitor from a new one. Inside those regions, on our classroom pages under <a href="/teach/">/teach/</a> wherever you are, and anywhere your browser sends <a href="https://globalprivacycontrol.org/">Global Privacy Control</a>, it sets no cookies and sends only a cookieless signal that a page was viewed, which cannot link your visits together.</p>
     </>}
     <h3 id="cloudflare-analytics">Cloudflare Web Analytics</h3>
     <p>Cloudflare also measures page views and page load speed with a small script. It uses no cookies or local storage and does not fingerprint visitors. It records the page, the referring site, the browser and device type, the country, and load times.</p>
@@ -43,8 +43,11 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
     <h3>When you email us</h3>
     <p>We receive your email address, name if you include it, and your message. We use them only to reply and act on what you sent, for example to correct a fact. We keep messages as long as needed for that and for our records of corrections.</p>
 
-    <h2 id="cookies">Cookies</h2>
-    <p>We set no cookies of our own. The only cookies are Google Analytics', and only outside the regions named above.</p>
+    <h3 id="quizzes-tools">Quizzes, search and tools</h3>
+    <p>Practice quizzes, site search, the meeting planner, the link fixer and similar tools run entirely in your browser. What you type or answer is not sent to us or saved.</p>
+    <h2 id="cookies">Cookies and browser storage</h2>
+    <p>We set no cookies of our own. The only cookies are Google Analytics', and only outside the regions and pages named above.</p>
+    <p>If you pick a light or dark theme, or choose a language when the site suggests one, your browser remembers that choice in its local storage (<code>theme</code> and <code>lang-choice</code>). These stay on your device, are never sent to us, and hold no identifier.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Lasts</th></tr></thead>
@@ -59,23 +62,25 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description)];
     <h2 id="processors">Who processes data for us</h2>
     <ul>
       <li><strong>Cloudflare, Inc.</strong> hosts the site and provides Web Analytics. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+      <li><strong>Cloudflare Email Routing</strong> forwards mail sent to our address to <strong>Google (Gmail)</strong>, where we read and answer it. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+      <li><strong>Netlify, Inc.</strong> keeps a standby copy of the site and only serves visitors if Cloudflare is down; it then receives the same request details. <a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>.</li>
       {GA_ID && <li><strong>Google LLC</strong> provides Google Analytics. <a href="https://policies.google.com/privacy">Google privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</li>}
     </ul>
-    <p>Both companies are based in the United States and process data there and elsewhere. Both take part in the EU-U.S. Data Privacy Framework and its UK and Swiss extensions. We don't share personal data with anyone else, except where the law requires it.</p>
+    <p>These companies are based in the United States and process data there and elsewhere. Cloudflare and Google take part in the EU-U.S. Data Privacy Framework and its UK and Swiss extensions; transfers to the others rely on the European Commission's standard contractual clauses in their data processing terms. We don't share personal data with anyone else, except where the law requires it.</p>
     <p>Photos, flags and maps are served from our own site, so viewing them sends nothing to Wikimedia or other image sources. Links to sources take you to other sites with their own privacy policies.</p>
 
     <h2 id="retention">How long we keep it</h2>
     <p>Google Analytics keeps visit-level data for no more than 14 months, then keeps only aggregate reports. Cloudflare keeps request logs for a short period under its own policy. Emails are kept as described above.</p>
 
-    <h2 id="legal-basis">Legal basis (EEA, UK and Switzerland)</h2>
-    <p>We rely on our legitimate interest in running a secure, working website and understanding, in aggregate, how it is used. Because we set no analytics cookies for visitors in these regions, we do not ask for cookie consent.</p>
+    <h2 id="legal-basis">Legal basis (EEA, UK, Switzerland and similar laws)</h2>
+    <p>We rely on our legitimate interest in running a secure, working website and understanding, in aggregate, how it is used, and, for emails, on answering what you asked. Because we set no analytics cookies for visitors in these regions, we do not ask for cookie consent. The same applies under Brazil's LGPD, Canada's privacy laws (including Quebec's Law 25), and similar laws elsewhere.</p>
 
     <h2 id="rights">Your rights</h2>
     <p>Depending on where you live, you may have the right to ask what personal data we hold about you, to have it corrected or deleted, to object to or restrict how we use it, and to receive a copy. Because we don't link analytics data to names or emails, we usually can't find a particular visitor's analytics records, but we will help where we can. Email <Email subject="Privacy" /> and we will answer within the time the law allows. You can also complain to your local data protection authority.</p>
     <p><strong>California and other U.S. states:</strong> we do not sell personal information or share it for cross-context behavioral advertising, and we honor Global Privacy Control signals. In the past 12 months we have collected only online identifiers (a cookie ID, and IP addresses handled by our host) and internet activity (pages viewed), for the purposes above.</p>
 
     <h2 id="children">Children</h2>
-    <p>The site is for a general audience and is safe for students. We don't knowingly collect personal information from children under 13, and nothing on the site asks for it.</p>
+    <p>The site is for a general audience and is safe for students. We don't knowingly collect personal information from children under 13 (or the age set by your country's law), and nothing on the site asks for it: there are no sign-ups, profiles, chat or uploads. Our classroom lessons and quizzes under <a href="/teach/">/teach/</a> set no analytics cookies for anyone, and quiz answers never leave the browser. If you believe a child has sent us personal information, for example by email, write to <Email subject="Privacy" /> and we will delete it.</p>
 
     <h2 id="security">Security</h2>
     <p>The site is served only over HTTPS. It has no logins and stores no personal data in a database of its own.</p>

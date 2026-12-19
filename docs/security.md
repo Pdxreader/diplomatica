@@ -13,7 +13,7 @@ Applied to every static file on Cloudflare (not to Functions, which set their ow
 | Header | Why |
 |---|---|
 | `Strict-Transport-Security: max-age=31536000` | Browsers only use HTTPS for a year after a visit. No `includeSubDomains`/`preload` yet: add them only once every subdomain is HTTPS-only, because preload is hard to undo. |
-| `Content-Security-Policy` | Scripts, frames and data connections only from our own origin and Google Analytics; no plugins (`object-src 'none'`), no `<base>` hijacking, forms only post to us. Inline scripts are still allowed because pages use small inline scripts; moving to hashes would remove `'unsafe-inline'`. |
+| `Content-Security-Policy` | Scripts, frames and data connections only from our own origin, Google Analytics and Cloudflare Web Analytics (`static.cloudflareinsights.com` script, `cloudflareinsights.com` beacon, which Cloudflare injects; without them the beacon is silently blocked, as it was from PR #71 to the privacy review of 2026-12-19); no plugins (`object-src 'none'`), no `<base>` hijacking, forms only post to us. Inline scripts are still allowed because pages use small inline scripts; moving to hashes would remove `'unsafe-inline'`. |
 | `X-Frame-Options: DENY` | Pages cannot be framed (clickjacking). `/embed/*` removes it so widgets work on other sites. CSP `frame-ancestors` is deliberately not used: Cloudflare's `! Header` only removes headers set by earlier rules, so the widget rule can lift X-Frame-Options but could not cleanly swap a CSP. |
 | `Cross-Origin-Opener-Policy: same-origin` | Other sites we open, or that open us, cannot reach this window. Lifted for `/embed/*`. |
 | `Permissions-Policy` | Camera, microphone, location, payment, USB and similar browser features are off. |
