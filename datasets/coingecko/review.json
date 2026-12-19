@@ -51,15 +51,15 @@
       "market_cap_rank": 34
     },
     {
-      "id": "ondo-us-dollar-yield",
-      "symbol": "USDY",
-      "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 35
-    },
-    {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "market_cap_rank": 35
+    },
+    {
+      "id": "ondo-us-dollar-yield",
+      "symbol": "USDY",
+      "name": "Ondo US Dollar Yield",
       "market_cap_rank": 36
     },
     {
@@ -150,7 +150,7 @@
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
-      "market_cap_rank": 63
+      "market_cap_rank": 62
     },
     {
       "id": "aster-2",
@@ -168,7 +168,7 @@
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "market_cap_rank": 67
+      "market_cap_rank": 68
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -231,22 +231,22 @@
       "market_cap_rank": 88
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 90
-    },
-    {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
+      "market_cap_rank": 90
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
       "market_cap_rank": 91
     },
     {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 93
+      "market_cap_rank": 92
     },
     {
       "id": "pancakeswap-token",
