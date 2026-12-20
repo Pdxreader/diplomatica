@@ -137,6 +137,9 @@ for (const f of html) {
   }
 
   const visible = norm(text(src.replace(/<head>[\s\S]*?<\/head>/, ' ')));
+  // The same text with inline tags (links, emphasis, code) removed without a space, so an
+  // answer with a link in the middle of a sentence still matches its JSON-LD text.
+  const visibleInline = norm(text(src.replace(/<head>[\s\S]*?<\/head>/, ' ').replace(/<\/?(?:a|em|strong|code|span)\b[^>]*>/g, '')));
   const headings = [...src.matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/g)].map((m) => norm(text(m[1])));
 
   for (const m of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -168,7 +171,7 @@ for (const f of html) {
         faqCount++;
         for (const q of n.mainEntity ?? []) {
           if (!headings.includes(norm(q.name))) err(rel, `FAQ question is not a visible heading: "${q.name}"`);
-          if (!visible.includes(norm(q.acceptedAnswer?.text ?? ''))) err(rel, `FAQ answer is not visible on the page: "${q.acceptedAnswer?.text?.slice(0, 80)}"`);
+          if (![visible, visibleInline].some((v) => v.includes(norm(q.acceptedAnswer?.text ?? '')))) err(rel, `FAQ answer is not visible on the page: "${q.acceptedAnswer?.text?.slice(0, 80)}"`);
           const anchor = q.acceptedAnswer?.url?.split('#')[1];
           if (anchor && !src.includes(`id="${anchor}"`)) err(rel, `FAQ answer link #${anchor} has no target`);
         }

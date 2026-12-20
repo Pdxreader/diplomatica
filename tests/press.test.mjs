@@ -23,6 +23,10 @@ test('press text exists in English and every translated language, with the same 
   }
 });
 
+test('the logo answer links to the brand guide in every language', () => {
+  for (const l of PRESS_LANGS) assert.match(pressStrings(l).qa.at(-1)[1], /\[\[[^\]]+\]\]/, l);
+});
+
 test('every update has its text, shipped items and figures in every language', () => {
   for (const u of PRESS_UPDATES) {
     for (const l of PRESS_LANGS) {

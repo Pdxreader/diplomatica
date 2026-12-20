@@ -1,6 +1,7 @@
 // English text for Press and Updates (/press/). Every language file has the same keys
 // (tests/press.test.mjs checks). Figures come from src/lib/press.js; functions get them
-// already formatted for the language (n.pages, n.indexed ...).
+// already formatted for the language (n.pages, n.indexed ...). In `qa` answers,
+// [[words]] become a link to the brand guide and press kit (/brand/ in the reader's language).
 export const EN = {
   link: 'Press and updates',
   llms: 'Press and monthly updates (milestones, what shipped, search and AI use, press contact)',
@@ -54,7 +55,7 @@ export const EN = {
     ['How often is this page updated?', 'Once a month, near the end of the month, with a short note on what shipped and how the site is used. Each update keeps its own section, so older figures stay on the page.'],
     ['Can I quote these figures?', 'Yes. The text and figures are shared under CC BY 4.0: credit Diplomatica and link to this page. Each figure shows its period and where it comes from.'],
     ['What is a live AI assistant look-up?', 'A request from an assistant that reads a Diplomatica page while answering a person, such as Claude-User or ChatGPT-User. Crawlers that collect pages for search or training are counted separately. Cloudflare AI Crawl Control counts both by the name each one sends.'],
-    ['Where can I get the Diplomatica logo and a short description?', 'On the brand guide and press kit page, which has logo files in SVG and PNG, the brand colors and fonts, and short and long descriptions ready to paste.'],
+    ['Where can I get the Diplomatica logo and a short description?', 'On the [[brand guide and press kit page]], which has logo files in SVG and PNG, the brand colors and fonts, and short and long descriptions ready to paste.'],
   ],
 
   updates: {

@@ -52,7 +52,7 @@ export const ES = {
     ['¿Cada cuánto se actualiza esta página?', 'Una vez al mes, hacia final de mes, con una breve nota sobre lo publicado y el uso del sitio. Cada novedad conserva su propia sección, así que las cifras anteriores siguen en la página.'],
     ['¿Puedo citar estas cifras?', 'Sí. Los textos y cifras se comparten con licencia CC BY 4.0: menciona a Diplomatica y enlaza a esta página. Cada cifra indica su periodo y de dónde procede.'],
     ['¿Qué es una consulta en directo de un asistente de IA?', 'Una solicitud de un asistente que lee una página de Diplomatica mientras responde a una persona, como Claude-User o ChatGPT-User. Los rastreadores que recopilan páginas para búsqueda o entrenamiento se cuentan aparte. Cloudflare AI Crawl Control cuenta ambos por el nombre que envía cada uno.'],
-    ['¿Dónde consigo el logotipo de Diplomatica y una descripción breve?', 'En la página de la guía de marca y kit de prensa, con los logotipos en SVG y PNG, los colores y tipografías de la marca y descripciones breves y largas listas para pegar.'],
+    ['¿Dónde consigo el logotipo de Diplomatica y una descripción breve?', 'En la página de la [[guía de marca y kit de prensa]], con los logotipos en SVG y PNG, los colores y tipografías de la marca y descripciones breves y largas listas para pegar.'],
   ],
 
   updates: {

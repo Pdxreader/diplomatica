@@ -52,7 +52,7 @@ export const DE = {
     ['Wie oft wird diese Seite aktualisiert?', 'Einmal im Monat, gegen Monatsende, mit einer kurzen Notiz zu den Neuerungen und zur Nutzung der Website. Jede Meldung behält ihren eigenen Abschnitt, ältere Zahlen bleiben also auf der Seite.'],
     ['Darf ich diese Zahlen zitieren?', 'Ja. Texte und Zahlen stehen unter CC BY 4.0: Nennen Sie Diplomatica und verlinken Sie diese Seite. Jede Zahl zeigt ihren Zeitraum und ihre Herkunft.'],
     ['Was ist ein Live-Abruf durch einen KI-Assistenten?', 'Eine Anfrage eines Assistenten, der eine Diplomatica-Seite liest, während er einer Person antwortet, etwa Claude-User oder ChatGPT-User. Crawler, die Seiten für Suche oder Training sammeln, werden getrennt gezählt. Cloudflare AI Crawl Control zählt beide anhand des Namens, den jeder sendet.'],
-    ['Wo bekomme ich das Diplomatica-Logo und eine kurze Beschreibung?', 'Auf der Seite mit Markenleitfaden und Pressepaket: Logos als SVG und PNG, die Markenfarben und Schriften sowie kurze und lange Beschreibungen zum Einfügen.'],
+    ['Wo bekomme ich das Diplomatica-Logo und eine kurze Beschreibung?', 'Auf der Seite mit [[Markenleitfaden und Pressepaket]]: Logos als SVG und PNG, die Markenfarben und Schriften sowie kurze und lange Beschreibungen zum Einfügen.'],
   ],
 
   updates: {
