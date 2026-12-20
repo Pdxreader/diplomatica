@@ -162,12 +162,20 @@ export function gate(rawCandidates, approved, factbookText = factbookLeaders, co
     const hos = cs.find((c) => c.role === 'hos');
     const hog = cs.find((c) => c.role === 'hog');
     const since = (c) => (c.start ? `, since ${longDate(c.start)}` : '');
+    // Wikidata sometimes finds the same person only through the country's direct statement,
+    // which has no office title: keep the title published last time for that person.
+    const label = (c, role) => {
+      const fresh = officeLabel(c, role);
+      if (c.office) return fresh;
+      const old = (prev?.value?.items ?? []).find((i) => i.text.replace(/,\s*since\b.*$/i, '') === c.name && i.label.toLowerCase().endsWith(`(${role})`));
+      return old?.label ?? fresh;
+    };
     const items = [];
     if (hos && hog && (hos.person === hog.person || hos.name === hog.name)) {
-      items.push({ label: officeLabel(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
+      items.push({ label: label(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
     } else {
-      if (hos) items.push({ label: officeLabel(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
-      if (hog) items.push({ label: officeLabel(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
+      if (hos) items.push({ label: label(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
+      if (hog) items.push({ label: label(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
     }
     const checked = cs.some((c) => status(c) === 'approved');
     const fix = cs.find((c) => c.via === 'checked');
