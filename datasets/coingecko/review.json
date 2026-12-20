@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -21,15 +21,15 @@
       "market_cap_rank": 17
     },
     {
-      "id": "canton-network",
-      "symbol": "CC",
-      "name": "Canton",
-      "market_cap_rank": 25
-    },
-    {
       "id": "ripple-usd",
       "symbol": "RLUSD",
       "name": "Ripple USD",
+      "market_cap_rank": 25
+    },
+    {
+      "id": "canton-network",
+      "symbol": "CC",
+      "name": "Canton",
       "market_cap_rank": 26
     },
     {
@@ -42,31 +42,31 @@
       "id": "hashnote-usyc",
       "symbol": "USYC",
       "name": "Circle USYC",
-      "market_cap_rank": 32
-    },
-    {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
-      "market_cap_rank": 34
+      "market_cap_rank": 31
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 35
+      "market_cap_rank": 34
     },
     {
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 36
+      "market_cap_rank": 35
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
       "symbol": "EURSAFO",
       "name": "Spiko Amundi Overnight Swap Fund (EUR)",
-      "market_cap_rank": 37
+      "market_cap_rank": 36
+    },
+    {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
+      "market_cap_rank": 39
     },
     {
       "id": "usd1-wlfi",
@@ -78,7 +78,7 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 46
+      "market_cap_rank": 44
     },
     {
       "id": "falcon-finance",
@@ -96,36 +96,36 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 53
+      "market_cap_rank": 52
     },
     {
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
-      "market_cap_rank": 54
-    },
-    {
-      "id": "bfusd",
-      "symbol": "BFUSD",
-      "name": "BFUSD",
-      "market_cap_rank": 55
+      "market_cap_rank": 53
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 56
+      "market_cap_rank": 55
     },
     {
-      "id": "just",
-      "symbol": "JST",
-      "name": "JUST",
-      "market_cap_rank": 57
+      "id": "bfusd",
+      "symbol": "BFUSD",
+      "name": "BFUSD",
+      "market_cap_rank": 56
     },
     {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
+      "market_cap_rank": 57
+    },
+    {
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
       "market_cap_rank": 58
     },
     {
@@ -153,22 +153,22 @@
       "market_cap_rank": 62
     },
     {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 64
+    },
+    {
       "id": "aster-2",
       "symbol": "ASTER",
       "name": "Aster",
-      "market_cap_rank": 64
+      "market_cap_rank": 66
     },
     {
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 66
-    },
-    {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
-      "market_cap_rank": 68
+      "market_cap_rank": 67
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -201,28 +201,28 @@
       "market_cap_rank": 78
     },
     {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 81
-    },
-    {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
+      "market_cap_rank": 81
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 82
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 85
+      "market_cap_rank": 84
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
       "id": "pi-network",
@@ -234,7 +234,7 @@
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 90
+      "market_cap_rank": 89
     },
     {
       "id": "beldex",
@@ -243,21 +243,21 @@
       "market_cap_rank": 91
     },
     {
+      "id": "euro-coin",
+      "symbol": "EURC",
+      "name": "EURC",
+      "market_cap_rank": 92
+    },
+    {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 92
+      "market_cap_rank": 94
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
-      "market_cap_rank": 94
-    },
-    {
-      "id": "euro-coin",
-      "symbol": "EURC",
-      "name": "EURC",
       "market_cap_rank": 95
     },
     {
