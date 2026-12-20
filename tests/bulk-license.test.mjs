@@ -64,3 +64,11 @@ test('placeholder prices only, no checkout, share card and chart exist', () => {
   assert.match(bulkRowsSvg(), /people\.population/);
   assert.match(bulkSvg(), /^<svg[\s\S]*<\/svg>$/);
 });
+
+test('the committed add-on summary holds counts only, never names', () => {
+  const p = path.join(ROOT, 'data/pack-extras-summary.json');
+  if (!fs.existsSync(p)) return;
+  const text = fs.readFileSync(p, 'utf8');
+  assert.ok(!/"(name|alt_names|addresses|side_a|buyer)"/.test(text), 'no names in the summary');
+  for (const a of Object.values(JSON.parse(text).addons)) assert.equal(typeof a.rows, 'number');
+});

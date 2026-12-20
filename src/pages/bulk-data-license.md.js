@@ -2,7 +2,7 @@
 import { SITE } from '../lib/data.js';
 import { CONTACT_EMAIL } from '../lib/seo.js';
 import { bulkStrings } from '../i18n/bulk-license.js';
-import { bulkPack, bulkFiles, PLANS, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH } from '../lib/bulk-license.js';
+import { bulkPack, bulkFiles, bulkAddons, PLANS, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH } from '../lib/bulk-license.js';
 
 export function GET() {
   const B = bulkStrings('en');
@@ -19,6 +19,7 @@ export function GET() {
     ...bulkFiles().map((f) => `| ${f.file} | ${f.formats.join(', ')} | **${B.files[f.id][0]}**: ${B.files[f.id][1]} | ${f.rows != null ? B.rowsN(n(f.rows)) : B.everyRelease} |`), '',
     `${B.schemaLink}: ${SITE}${BULK_SCHEMA_PATH}. ${B.schemaNote}`, '',
     `## ${B.flagsH}`, '', B.flagsP, '', ...B.flags.map(([t, d]) => `- **${t}**: ${d}`), '',
+    `## ${B.addonsH}`, '', B.addonsP, '', ...bulkAddons().flatMap((g) => [`### ${B.addonGroups[g.group][0]}`, '', B.addonGroups[g.group][1], '', ...g.items.map((it) => `- **${B.addonItems[it.id][0]}** (${it.rows != null ? B.addonCount(n(it.rows)) : B.addonSoon}): ${B.addonItems[it.id][1]}`), '']), B.addonNote, '',
     `## ${B.packH}`, '', B.packP, '', '| Source | Dataset | License | Facts |', '| --- | --- | --- | --- |',
     ...p.sources.map((s) => `| ${s.publisher} | ${s.dataset} | ${s.license} | ${n(s.rows)} |`), '',
     `## ${B.outH}`, '', ...B.out(x).map((t) => `- ${t}`), '',

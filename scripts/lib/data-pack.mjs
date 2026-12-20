@@ -421,7 +421,7 @@ export const toCsv = (cols, rows) => [cols.join(','), ...rows.map((r) => cols.ma
 export const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
 // Frictionless Table Schema type of each column.
-const NUMBER_COLS = new Set(['value_num', 'per_person', 'percentile', 'mean', 'median', 'min', 'max', 'total', 'latitude', 'longitude']);
-const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year']);
+const NUMBER_COLS = new Set(['value_num', 'per_person', 'percentile', 'mean', 'median', 'min', 'max', 'total', 'latitude', 'longitude', 'deaths_best', 'deaths_low', 'deaths_high', 'deaths_civilians', 'value_total_usd', 'value_mde_usd', 'total_usd', 'peace_security_usd', 'military_usd']);
+const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year', 'fiscal_year', 'events', 'entries', 'facts', 'tokens_est', 'location_precision', 'date_precision']);
 const BOOL_COLS = new Set(['is_latest', 'is_stale', 'attribution_required', 'rankable', 'is_weekend', 'is_holiday', 'is_working_day']);
 export const columnType = (c, numericKeys = new Set()) => (BOOL_COLS.has(c) ? 'boolean' : INT_COLS.has(c) ? 'integer' : NUMBER_COLS.has(c) || numericKeys.has(c) ? 'number' : c === 'date' ? 'date' : 'string');

@@ -119,4 +119,22 @@ export const FR = {
   ],
   schemaLink: "Schéma gratuit (datapackage.json)",
   schemaNote: "Toutes les tables, colonnes, types et clés, pour vos ingénieurs. Aucune donnée à l’intérieur.",
+  // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
+  addonsH: "Options : sécurité et IA",
+  addonsP: "Deux options pour toutes les offres, construites à partir de sources officielles dont les conditions autorisent la revente. Même format, mêmes identifiants de lieu : elles se relient aux tables principales.",
+  addonGroups: {
+    security: ["Option sécurité et conformité", "Pour les analystes risque, conformité, sûreté des voyageurs et défense."],
+    ai: ["Option IA", "Pour les entreprises d’IA et d’agents qui ont besoin de faits sourcés que leurs modèles peuvent citer."],
+  },
+  addonItems: {
+    sanctions: ["Entrées de sanctions et de contrôle des exportations", "Entreprises, organisations, navires (avec numéro OMI) et aéronefs des listes de contrôle américaines (OFAC, Entity List du BIS et autres) et de la liste des sanctions du Royaume-Uni, avec programmes, pays et dates d’inscription."],
+    events: ["Événements de conflit", "Chaque événement de violence organisée depuis 1989 selon l’UCDP : date, lieu avec coordonnées, parties et morts, plus les totaux par pays et par mois."],
+    arms: ["Ventes d’armes américaines", "Chaque vente militaire à l’étranger proposée et notifiée au Congrès américain : acheteur, valeur estimée et équipements cités."],
+    aid: ["Aide américaine à la sécurité", "L’aide extérieure américaine par pays et par année, avec l’aide à la paix et à la sécurité et l’aide militaire détaillées."],
+    ports: ["Ports", "Chaque port du World Port Index : taille, profondeurs, plus grand navire accepté, grues, réparations et coordonnées."],
+    grounding: ["Passages d’ancrage pour l’IA", "Un passage par pays et par thème, chaque fait numéroté avec sa source, sa licence et son lien, prêt à vectoriser pour la recherche."],
+  },
+  addonCount: (n) => `${n} lignes`,
+  addonSoon: "en préparation",
+  addonNote: "Les personnes physiques inscrites ne figurent pas dans les tables de sanctions ; vérifiez-les directement dans les listes officielles. Le prix des options sera indiqué avec les offres.",
 };

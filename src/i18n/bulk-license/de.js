@@ -119,4 +119,22 @@ export const DE = {
   ],
   schemaLink: "Kostenloses Schema (datapackage.json)",
   schemaNote: "Alle Tabellen, Spalten, Typen und Schlüssel, für Ihr Technikteam. Ohne Daten.",
+  // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
+  addonsH: "Zusatzpakete: Sicherheit und KI",
+  addonsP: "Zwei optionale Zusatzpakete für jeden Tarif, aus amtlichen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
+  addonGroups: {
+    security: ["Zusatzpaket Sicherheit und Compliance", "Für Analysten in Risiko, Compliance, Reisesicherheit und Verteidigung."],
+    ai: ["Zusatzpaket KI", "Für KI- und Agentenfirmen, die belegte Fakten brauchen, die ihre Modelle zitieren können."],
+  },
+  addonItems: {
+    sanctions: ["Sanktions- und Exportkontrolleinträge", "Unternehmen, Organisationen, Schiffe (mit IMO-Nummer) und Flugzeuge auf den US-Prüflisten (OFAC, BIS Entity List und weitere) und der britischen Sanktionsliste, mit Programmen, Ländern und Listungsdatum."],
+    events: ["Konfliktereignisse", "Jedes Ereignis organisierter Gewalt seit 1989 laut UCDP: Datum, Ort mit Koordinaten, Konfliktparteien und Tote, dazu Summen nach Land und Monat."],
+    arms: ["US-Rüstungsverkäufe", "Jeder dem US-Kongress gemeldete geplante Rüstungsverkauf ins Ausland: Käufer, geschätzter Wert und genannte Ausrüstung."],
+    aid: ["US-Sicherheitshilfe", "US-Auslandshilfe nach Land und Jahr, mit Friedens- und Sicherheitshilfe und Militärhilfe getrennt ausgewiesen."],
+    ports: ["Häfen", "Jeder Hafen im World Port Index: Größe, Tiefen, größtes zulässiges Schiff, Kräne, Reparaturen und Koordinaten."],
+    grounding: ["KI-Grounding-Passagen", "Eine Passage pro Land und Thema, jeder Fakt nummeriert mit Quelle, Lizenz und Link, bereit zum Einbetten für die Suche."],
+  },
+  addonCount: (n) => `${n} Zeilen`,
+  addonSoon: "in Vorbereitung",
+  addonNote: "Gelistete Einzelpersonen sind nicht in den Sanktionstabellen enthalten; prüfen Sie Personen direkt anhand der amtlichen Listen. Preise für die Zusatzpakete folgen mit den Tarifen.",
 };

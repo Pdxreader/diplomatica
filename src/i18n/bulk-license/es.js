@@ -119,4 +119,22 @@ export const ES = {
   ],
   schemaLink: "Esquema gratuito (datapackage.json)",
   schemaNote: "Todas las tablas, columnas, tipos y claves, para su equipo técnico. No contiene datos.",
+  // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
+  addonsH: "Complementos: seguridad e IA",
+  addonsP: "Dos complementos opcionales para cualquier plan, creados a partir de fuentes oficiales cuyas condiciones permiten la reventa. Usan el mismo formato y los mismos identificadores de lugar, así que se unen a las tablas principales.",
+  addonGroups: {
+    security: ["Complemento de seguridad y cumplimiento", "Para analistas de riesgo, cumplimiento normativo, seguridad de viajes y defensa."],
+    ai: ["Complemento de IA", "Para empresas de IA y agentes que necesitan datos citados que sus modelos puedan referenciar."],
+  },
+  addonItems: {
+    sanctions: ["Entradas de sanciones y control de exportaciones", "Empresas, organizaciones, buques (con número IMO) y aeronaves de las listas de control de EE. UU. (OFAC, Entity List de BIS y otras) y de la lista de sanciones del Reino Unido, con programas, países y fechas de inclusión."],
+    events: ["Eventos de conflicto", "Cada evento de violencia organizada desde 1989 según UCDP: fecha, lugar con coordenadas, bandos y muertes, más totales por país y mes."],
+    arms: ["Ventas de armas de EE. UU.", "Cada venta militar al extranjero propuesta y notificada al Congreso de EE. UU.: comprador, valor estimado y equipo mencionado."],
+    aid: ["Ayuda de seguridad de EE. UU.", "Ayuda exterior de EE. UU. por país y año, con la ayuda de paz y seguridad y la militar desglosadas."],
+    ports: ["Puertos", "Cada puerto del World Port Index: tamaño, profundidades, buque máximo admitido, grúas, reparaciones y coordenadas."],
+    grounding: ["Pasajes de anclaje para IA", "Un pasaje por país y tema, con cada dato numerado junto a su fuente, licencia y enlace, listo para incrustar en sistemas de recuperación."],
+  },
+  addonCount: (n) => `${n} filas`,
+  addonSoon: "en preparación",
+  addonNote: "Las personas físicas incluidas en las listas no figuran en las tablas de sanciones; contrástelas directamente con las listas oficiales. Los precios de los complementos se indicarán junto con los planes.",
 };

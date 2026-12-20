@@ -119,4 +119,22 @@ export const PT = {
   ],
   schemaLink: "Esquema gratuito (datapackage.json)",
   schemaNote: "Todas as tabelas, colunas, tipos e chaves, para a sua equipe técnica. Sem dados.",
+  // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
+  addonsH: "Complementos: segurança e IA",
+  addonsP: "Dois complementos opcionais para qualquer plano, feitos a partir de fontes oficiais cujos termos permitem revenda. Mesmo formato e mesmos identificadores de lugar, então se ligam às tabelas principais.",
+  addonGroups: {
+    security: ["Complemento de segurança e conformidade", "Para analistas de risco, conformidade, segurança de viagens e defesa."],
+    ai: ["Complemento de IA", "Para empresas de IA e agentes que precisam de fatos com fonte que seus modelos possam citar."],
+  },
+  addonItems: {
+    sanctions: ["Registros de sanções e controle de exportações", "Empresas, organizações, navios (com número IMO) e aeronaves das listas de triagem dos EUA (OFAC, Entity List do BIS e outras) e da lista de sanções do Reino Unido, com programas, países e datas de inclusão."],
+    events: ["Eventos de conflito", "Cada evento de violência organizada desde 1989 segundo o UCDP: data, local com coordenadas, lados e mortes, além de totais por país e mês."],
+    arms: ["Vendas de armas dos EUA", "Cada venda militar ao exterior proposta e notificada ao Congresso dos EUA: comprador, valor estimado e equipamento citado."],
+    aid: ["Ajuda de segurança dos EUA", "Ajuda externa dos EUA por país e ano, com a ajuda de paz e segurança e a ajuda militar separadas."],
+    ports: ["Portos", "Cada porto do World Port Index: porte, profundidades, maior navio aceito, guindastes, reparos e coordenadas."],
+    grounding: ["Trechos de ancoragem para IA", "Um trecho por país e tema, com cada fato numerado junto da fonte, licença e link, pronto para gerar embeddings para busca."],
+  },
+  addonCount: (n) => `${n} linhas`,
+  addonSoon: "em preparação",
+  addonNote: "Pessoas físicas listadas ficam de fora das tabelas de sanções; confira pessoas diretamente nas listas oficiais. Os preços dos complementos virão junto com os planos.",
 };

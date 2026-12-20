@@ -61,6 +61,27 @@ container can't reach api.worldbank.org). Until that file exists those columns a
 The site publishes the pack's free schema (no data) at
 `/bulk-data-license-datapackage.json` for agents and buyers' engineers.
 
+## Add-ons (first wave, Jed approved 2026-12-20)
+
+`npm run fetch:pack-extras` (scripts/pack-extras/run-all.mjs; `NODE_USE_ENV_PROXY=1` in the
+cloud container) downloads each add-on into `exports/raw/<source>/` (git-ignored) and writes
+`data/pack-extras-summary.json` (counts only, committed for the page). `npm run build:pack`
+then adds the tables (scripts/lib/data-pack-extras.mjs); a missing raw file skips that add-on.
+The site build never includes add-on data (`withExtras: false`).
+
+| Add-on table | Source and licence | Notes |
+| --- | --- | --- |
+| sanctions-entries, sanctions-by-country | US Consolidated Screening List (ITA, public domain) + UK Sanctions List (OGL 3.0) | Organizations, ships, aircraft only. Individuals left out (OGL excludes personal data; US people need a privacy review). Denied Persons and ITAR debarred lists left out whole (mostly people); blank-type rows kept only with an organization word in the name. ITA asks for a non-endorsement notice (in LICENSES.md). |
+| conflict-events, conflict-country-month | UCDP GED 26.1, CC BY 4.0 (ucdp.uu.se/downloads: "All datasets ... licensed under CC BY 4.0") | Cite the two papers in LICENSES.md. |
+| us-security-aid | ForeignAssistance.gov complete CSV on S3 (public domain), streamed and summed | military_usd = FMF, IMET, PKO and DoD-managed; amounts as agencies report (Egypt FMF is missing in recent years). |
+| us-arms-sales | DSCA 36(b)(1) notices via the Federal Register (public domain) | Not fetched yet: federalregister.gov full-text endpoints answered "High endpoint volume; temporarily deactivated" on 2026-12-20. Fetcher caches texts, so rerun later. |
+| ports | NGA World Port Index (public domain) | Not fetched yet: msi.nga.mil returned an outage page on 2026-12-20. |
+| grounding-chunks (+ .jsonl) | Written from `latest` (our work; facts keep their own licences) | One passage per place and topic with numbered citations; no embeddings shipped (buyers embed with their own model). |
+
+Before selling the security add-on: lawyer check of screening-list reuse (ITA API terms are
+silent on redistribution; the underlying lists are US government works) and of whether to
+offer individuals at all.
+
 ## Before anything is sold
 
 1. The company (WA LLC) exists, and the site names it instead of the founder.

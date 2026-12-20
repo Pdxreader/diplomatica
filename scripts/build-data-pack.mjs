@@ -16,6 +16,7 @@ import path from 'node:path';
 import { parquetWriteBuffer } from 'hyparquet-writer';
 import { assemblePack, datapackage, DESCRIBE } from './lib/data-pack-repo.mjs';
 import { toCsv, sha256, diffRows, columnType } from './lib/data-pack.mjs';
+import { EXTRA_NOTICES } from './lib/data-pack-extras.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -76,8 +77,14 @@ const count = (k) => changes.filter((c) => c.change === k).length;
 
 // LICENSES.md: every license in the pack, its rows, sources and credit line.
 const licRows = new Map();
-for (const r of obs) { const l = licRows.get(r.license_id) ?? { rows: 0, sources: new Set() }; l.rows++; l.sources.add(r.source_id); licRows.set(r.license_id, l); }
-const srcName = (id) => { const s = pack.sources.get(id); return s ? `${s.publisher}${s.dataset ? `, ${s.dataset}` : ''}` : id; };
+// Rows of every table that carries its own license (latest repeats observations; grounding
+// passages cite observation rows).
+for (const t of pack.tables) {
+  if (!t.columns.includes('license_id') || t.name === 'latest' || t.name === 'grounding_chunks') continue;
+  for (const r of t.rows) { if (!r.license_id) continue; const l = licRows.get(r.license_id) ?? { rows: 0, sources: new Set() }; l.rows++; l.sources.add(r.source_id); licRows.set(r.license_id, l); }
+}
+const srcRows = new Map(pack.tables.find((t) => t.name === 'sources').rows.map((s) => [s.id, s]));
+const srcName = (id) => { const s = srcRows.get(id) ?? pack.sources.get(id); return s ? `${s.publisher}${s.dataset ? `, ${s.dataset}` : ''}` : id; };
 write('LICENSES.md', `# Licenses in the Diplomatica Country Data Pack ${VERSION}
 
 Every row in this pack comes from a source whose license allows commercial use and resale without conditions beyond credit. Rows under licenses that forbid resale, ask for share-alike, or are still under review are left out before any file is written.
@@ -96,6 +103,10 @@ ${[...licRows].sort((a, b) => b[1].rows - a[1].rows).map(([id, l]) => {
 - Sources: ${[...l.sources].sort().map(srcName).join('; ')}
 `;
 }).join('\n')}
+## Notices for the add-ons
+
+${EXTRA_NOTICES.map((t) => `- ${t}`).join('\n')}
+
 ## Left out on purpose
 
 ${Object.entries(pack.refused).map(([id, n]) => `- \`${id}\`: ${n.toLocaleString('en-US')} rows (${pack.licenses.get(id)?.name ?? id})`).join('\n')}

@@ -89,7 +89,7 @@ export function bulkSampleCsv() {
 // ---- The pack's tables (scripts/lib/data-pack-repo.mjs), built once per site build ----
 export const BULK_SCHEMA_PATH = '/bulk-data-license-datapackage.json';
 let tables;
-export const bulkTables = () => (tables ??= assemblePack({ buildDate: BULK_MODIFIED }));
+export const bulkTables = () => (tables ??= assemblePack({ buildDate: BULK_MODIFIED, withExtras: false }));
 export const bulkTable = (name) => bulkTables().tables.find((t) => t.name === name);
 // File cards on the page, in this order; `id` picks the text in src/i18n/bulk-license/.
 export const BULK_FILES = ['countries', 'fields', 'sources', 'observations', 'latest', 'latest_wide', 'country_year', 'regional_averages', 'business_days', 'changes', 'docs'];
@@ -101,6 +101,18 @@ export function bulkFiles() {
     return { id, file: 'datapackage', rows: null, columns: null, formats: ['JSON', 'MD'] };
   });
 }
+// Add-ons (scripts/lib/data-pack-extras.mjs): the page shows counts from the committed
+// summary only; the add-on data is never part of the site build.
+export const BULK_ADDONS = [
+  ['security', [['sanctions', 'sanctions'], ['events', 'conflict-events'], ['arms', 'arms-sales'], ['aid', 'foreign-aid'], ['ports', 'ports']]],
+  ['ai', [['grounding', null]]],
+];
+export function bulkAddons() {
+  const sum = fs.existsSync(path.join(ROOT, 'data/pack-extras-summary.json')) ? readJson('data/pack-extras-summary.json').addons : {};
+  const chunks = () => { const p = bulkTables(); return new Set(p.tables.find((t) => t.name === 'latest').rows.map((r) => `${r.entity_id}|${r.category}`)).size; };
+  return BULK_ADDONS.map(([group, items]) => ({ group, items: items.map(([id, key]) => ({ id, rows: key ? sum[key]?.rows ?? null : chunks() })) }));
+}
+
 // The free schema: the pack's Frictionless descriptor with row counts, without the data.
 export const bulkDatapackage = () => datapackage(bulkTables(), { version: BULK_MODIFIED.replace(/-/g, '.') });
 

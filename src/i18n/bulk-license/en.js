@@ -122,4 +122,22 @@ export const EN = {
   ],
   schemaLink: "Free schema (datapackage.json)",
   schemaNote: "Every table, column, type and key, for your engineers. No data inside.",
+  // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
+  addonsH: "Add-ons: security and AI",
+  addonsP: "Two optional add-ons for any plan, built from official sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
+  addonGroups: {
+    security: ["Security and compliance add-on", "For risk, compliance, travel security and defence analysts."],
+    ai: ["AI add-on", "For AI and agent companies that need cited facts their models can quote."],
+  },
+  addonItems: {
+    sanctions: ["Sanctions and export-control entries", "Companies, organizations, ships (with IMO numbers) and aircraft on the US screening lists (OFAC, BIS Entity List and others) and the UK Sanctions List, with programs, countries and listing dates."],
+    events: ["Conflict events", "Every event of organized violence since 1989 from UCDP: date, place with coordinates, sides and deaths, plus totals by country and month."],
+    arms: ["US arms sales", "Each proposed US Foreign Military Sale notified to Congress: buyer, estimated value and the equipment named."],
+    aid: ["US security aid", "US foreign aid by country and year, with peace and security and military assistance split out."],
+    ports: ["Ports", "Every port in the World Port Index: harbor size, depths, largest ship it takes, cranes, repairs and coordinates."],
+    grounding: ["AI grounding passages", "One passage per country and topic, each fact numbered with its source, license and link, ready to embed for retrieval."],
+  },
+  addonCount: (n) => `${n} rows`,
+  addonSoon: "in preparation",
+  addonNote: "Listed individuals are left out of the sanctions tables; screen people against the official lists directly. Add-on prices will be quoted with the plans.",
 };

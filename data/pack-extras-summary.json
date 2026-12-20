@@ -1,0 +1,32 @@
+{
+  "note": "Counts only, written by npm run fetch:pack-extras. The add-on data itself is sold in the Country Data Pack and not published.",
+  "built": "2026-12-20",
+  "addons": {
+    "sanctions": {
+      "retrieved_at": "2026-12-20",
+      "rows": 17760,
+      "places": 178,
+      "vessels": 2250,
+      "aircraft": 343,
+      "lists": 10
+    },
+    "conflict-events": {
+      "retrieved_at": "2026-12-20",
+      "rows": 417968,
+      "places": 126,
+      "years": [
+        1989,
+        2025
+      ]
+    },
+    "foreign-aid": {
+      "retrieved_at": "2026-12-20",
+      "rows": 15008,
+      "places": 204,
+      "years": [
+        1946,
+        2026
+      ]
+    }
+  }
+}

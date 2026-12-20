@@ -13,7 +13,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 import { langPath, localeOf } from '../../i18n/locales.js';
 import { num, list } from '../../i18n/format.js';
 import { bulkStrings } from '../../i18n/bulk-license.js';
-import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
+import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkAddons, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
 
 const { lang = 'en' } = Astro.props;
 const B = bulkStrings(lang);
@@ -38,8 +38,9 @@ const rowsLd = drawnImageObject(rowsImg, { lang });
 const diagram = { ...bulkDiagramImage(), alt: B.diagramAlt, caption: B.diagramCaption, name: B.diagramCaption };
 const diagramLd = drawnImageObject(diagram, { lang });
 const files = bulkFiles();
+const addons = bulkAddons();
 const qa = B.qa(x).map(([q, a], i) => ({ id: `q${i + 1}`, q, a }));
-const sections = [['pack', B.statsH], ['why', B.whyH], ['files', B.filesH], ['flags', B.flagsH], ['rows', B.rowsH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
+const sections = [['pack', B.statsH], ['why', B.whyH], ['files', B.filesH], ['flags', B.flagsH], ['addons', B.addonsH], ['rows', B.rowsH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
 const jsonld = [
   { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BULK_MODIFIED,
     primaryImageOfPage: heroLd, image: [heroLd, diagramLd, rowsLd, chartLd, ownImageObject(card)] },
@@ -125,6 +126,25 @@ const ICONS = [
       <dl class="bl-flags">
         {B.flags.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
       </dl>
+    </section>
+
+    <section id="addons" aria-labelledby="h-addons">
+      <h2 id="h-addons">{B.addonsH}</h2>
+      <p class="prose">{B.addonsP}</p>
+      <div class="bl-addons">
+        {addons.map((g) => (
+          <div class={`bl-addon bl-addon-${g.group}`}>
+            <h3>{B.addonGroups[g.group][0]}</h3>
+            <p class="bl-addon-for">{B.addonGroups[g.group][1]}</p>
+            <ul>
+              {g.items.map((it) => (
+                <li><strong>{B.addonItems[it.id][0]}</strong> <span class="bl-addon-n">{it.rows != null ? B.addonCount(n(it.rows)) : B.addonSoon}</span><br /><span>{B.addonItems[it.id][1]}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="muted small">{B.addonNote}</p>
     </section>
 
     <section id="rows" aria-labelledby="h-rows">
@@ -246,6 +266,16 @@ const ICONS = [
   .bl-flags div { padding: 16px 18px; border-inline-start: 3px solid var(--bl-signal); background: var(--surface); border-radius: 8px; }
   .bl-flags dt { font-weight: 700; margin: 0 0 4px; }
   .bl-flags dd { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.45; }
+  .bl-addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 18px 0 10px; }
+  .bl-addon { padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .bl-addon-security { background: var(--bl-night); color: var(--bl-cream); border-color: var(--bl-night); }
+  .bl-addon h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .bl-addon-security h3 { color: var(--bl-gold); }
+  .bl-addon-for { margin: 0 0 14px; color: var(--ink-2); }
+  .bl-addon-security .bl-addon-for, .bl-addon.bl-addon-security li span { color: #cfd8da; }
+  .bl-addon ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .bl-addon li span { font-size: .9rem; line-height: 1.45; color: var(--ink-2); }
+  .bl-addon-n { font: 600 .75rem var(--mono, ui-monospace, monospace); padding: 2px 8px; border-radius: 999px; background: rgba(108,195,201,.15); color: var(--bl-signal) !important; white-space: nowrap; }
   .bl-details { margin: 18px 0 0; }
   .bl-details summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
   .bulkpage td.num, .bulkpage th.num { text-align: end; white-space: nowrap; }

@@ -8,9 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEntities, getFields, getSources, getLicenses, resolveFieldKey, CATEGORIES, SITE } from '../../src/lib/data.js';
 import { exportable } from './export.mjs';
+import { extraTables, EXTRA_SOURCES } from './data-pack-extras.mjs';
 import {
   tagRows, countryTable, tldOf, fieldCatalog, latestTable, wideFields, latestWide, countryYear, regionalTable, businessDays,
-  columnType as columnTypeOf, OBS_COLUMNS, COUNTRY_COLUMNS, FIELD_COLUMNS, LATEST_COLUMNS, REGIONAL_COLUMNS, BUSINESS_DAY_COLUMNS, CHANGE_COLUMNS, SCHEMA_VERSION,
+  columnType as columnTypeOf, NO_ATTRIBUTION, OBS_COLUMNS, COUNTRY_COLUMNS, FIELD_COLUMNS, LATEST_COLUMNS, REGIONAL_COLUMNS, BUSINESS_DAY_COLUMNS, CHANGE_COLUMNS, SCHEMA_VERSION,
 } from './data-pack.mjs';
 
 const ROOT = process.cwd();
@@ -62,6 +63,20 @@ export const DESCRIBE = {
   is_working_day: 'True on ordinary working days, including make-up working days', day_kind: 'workday, weekend, holiday, observed, bridge or makeup_workday',
   holiday_name: 'Holiday name in English', local_name: 'Holiday name in the local language', status: 'predicted (from rules) or confirmed (by an official notice)',
   change: 'added, changed or removed', old_value: 'Value in the previous release', new_value: 'Value in this release',
+  entry_id: 'Stable id of the list entry', list: 'List the entry is on', authority: 'Government that keeps the list', type: 'organization, vessel or aircraft',
+  alt_names: 'Other names and spellings, separated by ;', programs: 'Sanctions programs or regimes', countries: 'Places of the entry\'s addresses (entity ids, separated by ;)',
+  addresses: 'Addresses as listed', imo: 'IMO ship number', vessel_flag: 'Flag of the ship', vessel_type: 'Type of ship', call_sign: 'Radio call sign', gross_tonnage: 'Gross tonnage',
+  listed_on: 'Date listed', license_requirement: 'Export license requirement (BIS lists)', license_policy: 'Export license review policy (BIS lists)', federal_register_notice: 'Federal Register citation',
+  source_url: 'Official list', entries: 'Number of list entries', event_id: 'UCDP event id', date_start: 'First day of the event', date_end: 'Last day of the event',
+  violence_type: 'state-based, non-state or one-sided', conflict_name: 'Conflict', dyad_name: 'The two sides', side_a: 'First side', side_b: 'Second side', adm_1: 'Province or state', adm_2: 'District',
+  place: 'Place name', location_precision: 'UCDP location precision (1 = exact place, 7 = country)', date_precision: 'UCDP date precision (1 = exact day, 5 = within a year)',
+  deaths_best: 'Best estimate of deaths', deaths_low: 'Low estimate of deaths', deaths_high: 'High estimate of deaths', deaths_civilians: 'Civilian deaths (best estimate)',
+  month: 'Calendar month (YYYY-MM)', events: 'Number of events', notice_id: 'Federal Register document id', published: 'Publication date', buyer: 'Buying government as named in the notice',
+  transmittal: 'DSCA transmittal number', value_total_usd: 'Estimated total value, US dollars', value_mde_usd: 'Estimated value of major defense equipment, US dollars', articles: 'Equipment and services named in the notice',
+  fiscal_year: 'US fiscal year', transaction_type: 'obligations or disbursements', total_usd: 'All US foreign assistance, current US dollars', peace_security_usd: 'Peace and security assistance, current US dollars',
+  military_usd: 'Military assistance (FMF, IMET, peacekeeping, Defense-managed), current US dollars', chunk_id: 'Stable id of the passage', title: 'Passage title', text: 'Passage text with numbered citations',
+  facts: 'Facts in the passage', source_ids: 'Sources cited, separated by ;', citations: 'JSON list of citations: n, row_id, field_key, period, source_id, license_id, url', tokens_est: 'Rough token count (characters / 4)',
+  port_id: 'Stable id of the port (World Port Index number)',
   id: 'Source id', publisher: 'Publisher', dataset: 'Dataset name', license_name: 'License name', license_url: 'License text', cadence: 'How often the source publishes',
 };
 
@@ -69,7 +84,7 @@ export const SOURCE_COLUMNS = ['id', 'publisher', 'dataset', 'url', 'license_id'
 
 // Every table of the pack. `previous` (optional) is the observations of the last release,
 // for the change file.
-export function assemblePack({ buildDate = new Date().toISOString().slice(0, 10), withBusinessDays = true } = {}) {
+export function assemblePack({ buildDate = new Date().toISOString().slice(0, 10), withBusinessDays = true, withExtras = true } = {}) {
   const licenses = getLicenses();
   const sources = getSources();
   const entities = getEntities();
@@ -120,6 +135,19 @@ export function assemblePack({ buildDate = new Date().toISOString().slice(0, 10)
     { name: 'regional_averages', file: 'regional-averages', columns: REGIONAL_COLUMNS, rows: regional, primaryKey: ['group_type', 'group', 'field_key'], foreignKeys: ['field_key'], title: 'Regional averages', description: 'Count, mean, median, lowest, highest and (where values add up) total of the latest values of sovereign states, by world, continent, region, World Bank region and income group.' },
     ...(withBusinessDays ? [{ name: 'business_days', file: 'business-days', columns: BUSINESS_DAY_COLUMNS, rows: days, primaryKey: ['entity_id', 'date'], foreignKeys: ['entity_id'], title: 'Business days', description: 'Every day of each national calendar (2025 to 2028): weekend, public holiday, day off or make-up working day.' }] : []),
   ];
+  // Add-ons (scripts/lib/data-pack-extras.mjs): each needs its raw file in exports/raw/, except
+  // the AI grounding passages, which are written from the latest values.
+  if (withExtras) {
+    const extras = extraTables({ latest, sources, categories: CATEGORIES, site: SITE, noAttribution: NO_ATTRIBUTION });
+    tables.push(...extras);
+    const srcTable = tables.find((t) => t.name === 'sources');
+    for (const x of extras) for (const id of new Set(x.rows.map((r) => r.source_id).filter(Boolean))) {
+      if (srcTable.rows.some((r) => r.id === id) || !EXTRA_SOURCES[id]) continue;
+      const s = EXTRA_SOURCES[id];
+      const lic = licenses.get(s.license_id) ?? {};
+      srcTable.rows.push({ id, publisher: s.publisher, dataset: s.dataset, url: s.url, license_id: s.license_id, license_name: lic.name ?? null, license_url: lic.url ?? null, cadence: s.cadence, rows: x.rows.length });
+    }
+  }
   return { buildDate, tables, refused, licenses, sources, schemaVersion: SCHEMA_VERSION, changeColumns: CHANGE_COLUMNS, site: SITE };
 }
 
