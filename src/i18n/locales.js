@@ -58,6 +58,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/widgets\/$/,
   // Brand guide and press kit.
   /^\/brand\/$/,
+  // Planned bulk data license (prices are placeholders; not on sale).
+  /^\/bulk-data-license\/$/,
   // World clock: hub, UTC, meeting planner, and the time pages in src/lib/time-paths.js.
   TIME_TRANSLATED_RE];
 export const isTranslatable = (path, rankKeys) => {

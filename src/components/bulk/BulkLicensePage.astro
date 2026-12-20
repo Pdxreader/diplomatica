@@ -1,0 +1,147 @@
+---
+// The planned bulk data license (/bulk-data-license/ and /{lang}/bulk-data-license/):
+// what is in the resale-safe pack (counted live by src/lib/bulk-license.js with the same
+// gate as scripts/export-bulk.mjs), what is left out, what stays free, placeholder prices
+// and how to ask. Nothing is sold here: no checkout, no Offer markup with prices.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, ownImageObject, CONTACT_EMAIL } from '../../lib/seo.js';
+import { titleCase } from '../../lib/title-case.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { num, list } from '../../i18n/format.js';
+import { bulkStrings } from '../../i18n/bulk-license.js';
+import { bulkPack, bulkImage, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_CARD, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
+
+const { lang = 'en' } = Astro.props;
+const B = bulkStrings(lang);
+const L = (p) => langPath(lang, p);
+const url = `${SITE}${L(BULK_PATH)}`;
+const p = bulkPack();
+const n = (v) => num(lang, v, 0);
+const x = { rows: n(p.rows), places: n(p.places), fields: n(p.fields), sources: n(p.sources.length), thirdParty: n(p.leftOut.thirdParty), wikidata: n(p.leftOut.wikidata), news: n(p.leftOut.news), notCarried: list(lang, NOT_CARRIED) };
+const description = fitDescription([B.desc(x)]);
+const email = (html) => html.replaceAll('{email}', CONTACT_EMAIL);
+const sampleKb = Math.round(Buffer.byteLength(bulkSampleCsv()) / 1024);
+const money = (v) => new Intl.NumberFormat(localeOf(lang).intl ?? 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
+const range = (pl) => (pl.from == null ? B.quote : `${money(pl.from)} – ${money(pl.to)} ${B.perYear}`);
+const card = { path: `/media/cards/${BULK_CARD}.jpg`, width: 1200, height: 630, alt: B.h1 };
+const img = { ...bulkImage(), alt: B.imageAlt, caption: B.imageCaption, name: B.imageCaption };
+const imgLd = drawnImageObject(img, { lang });
+const qa = B.qa(x).map(([q, a], i) => ({ id: `q${i + 1}`, q, a }));
+const sections = [['pack', B.statsH], ['why', B.whyH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
+const jsonld = [
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BULK_MODIFIED,
+    primaryImageOfPage: imgLd, image: [imgLd, ownImageObject(card)] },
+  breadcrumbs([['Diplomatica', L('/')], [B.crumb, L(BULK_PATH)]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: BULK_MODIFIED, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
+];
+const stats = [[n(p.rows), B.stats.rows], [n(p.places), B.stats.places], [n(p.fields), B.stats.fields], [n(p.sources.length), B.stats.sources], [`${p.minYear}–${p.maxYear}`, B.stats.years]];
+---
+<Base title={B.title} description={description} jsonld={jsonld} image={card} markdown={lang === 'en' ? '/bulk-data-license.md' : undefined}>
+  <div class="bulkpage">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {B.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(B.h1) : B.h1}</h1>
+    <p class="lede">{B.lede}</p>
+    <p class="bl-status card" role="note" set:html={email(B.status)} />
+
+    <nav class="bl-toc" aria-labelledby="bl-toc-h">
+      <h2 id="bl-toc-h">{B.onPage}</h2>
+      <ol>{sections.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+    </nav>
+
+    <section id="pack" aria-labelledby="h-pack">
+      <h2 id="h-pack">{B.statsH}</h2>
+      <ul class="bl-stats">{stats.map(([v, l]) => <li class="card"><strong dir="ltr">{v}</strong><span>{l}</span></li>)}</ul>
+      <p class="muted small">{B.statsNote}</p>
+      <PageFigure img={img} alt={B.imageAlt} caption={B.imageCaption} max={820}>{B.imageCredit}</PageFigure>
+    </section>
+
+    <section id="why" aria-labelledby="h-why" class="prose">
+      <h2 id="h-why">{B.whyH}</h2>
+      <p>{B.whyP}</p>
+      <dl class="bl-why">{B.why.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </section>
+
+    <section id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">{B.packH}</h2>
+      <p class="prose">{B.packP}</p>
+      <p><a class="btn" href={BULK_SAMPLE_PATH} download>{B.sample(n(sampleKb))}</a> <span class="muted small">{B.sampleNote}</span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">{B.thSource}</th><th scope="col">{B.thLicense}</th><th scope="col" class="num">{B.thRows}</th></tr></thead>
+          <tbody>
+            {p.sources.map((s) => (
+              <tr>
+                <td>{s.url ? <a href={s.url} rel="external">{s.publisher}</a> : s.publisher}{s.dataset && <span class="muted small"> · {s.dataset}</span>}</td>
+                <td>{s.licenseUrl ? <a href={s.licenseUrl} rel="external">{s.license}</a> : s.license}{s.open && <span class="muted small"> ({B.openLabel})</span>}</td>
+                <td class="num">{n(s.rows)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="left-out" aria-labelledby="h-out" class="prose">
+      <h2 id="h-out">{B.outH}</h2>
+      <ul>{B.out(x).map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section id="free" aria-labelledby="h-free" class="prose">
+      <h2 id="h-free">{B.freeH}</h2>
+      <p>{B.freeP}</p>
+    </section>
+
+    <section id="plans" aria-labelledby="h-plans">
+      <h2 id="h-plans">{B.plansH}</h2>
+      <p class="muted small">{B.plansNote}</p>
+      <ul class="bl-plans">
+        {PLANS.map((pl) => (
+          <li class="card">
+            <h3>{B.plans[pl.id][0]}</h3>
+            <p class="bl-price" dir="auto">{range(pl)}</p>
+            <p>{B.plans[pl.id][1]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="who" aria-labelledby="h-who" class="prose">
+      <h2 id="h-who">{B.whoH}</h2>
+      <ul>{B.who.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact" class="prose">
+      <h2 id="h-contact">{B.contactH}</h2>
+      <p set:html={email(B.contact)} />
+    </section>
+
+    <section class="answers prose" aria-labelledby="h-faq">
+      <h2 id="h-faq">{B.faqH}</h2>
+      {qa.map((q) => <div class="qa" id={q.id}><h3>{q.q}</h3><p>{q.a}</p></div>)}
+    </section>
+  </div>
+</Base>
+<style is:global>
+  .bulkpage .prose { max-width: 46em; }
+  .bulkpage section { margin: 40px 0 0; scroll-margin-top: 80px; }
+  .bulkpage .bl-status { padding: 12px 16px; border-inline-start: 4px solid var(--accent); max-width: 46em; }
+  .bulkpage .bl-toc ol { columns: 2; padding-inline-start: 1.2em; }
+  .bulkpage .bl-toc h2 { font-size: 1rem; }
+  .bulkpage .bl-stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .bulkpage .bl-stats li { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .bulkpage .bl-stats strong { font-size: 1.4rem; }
+  .bulkpage .bl-stats span { color: var(--ink-2); font-size: .9rem; }
+  .bulkpage .bl-why div { margin: 0 0 12px; }
+  .bulkpage .bl-why dt { font-weight: 700; }
+  .bulkpage .bl-why dd { margin: 2px 0 0; }
+  .bulkpage td.num, .bulkpage th.num { text-align: end; white-space: nowrap; }
+  .bulkpage .bl-plans { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .bulkpage .bl-plans li { padding: 16px 18px; }
+  .bulkpage .bl-plans h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .bulkpage .bl-price { font-weight: 700; font-size: 1.1rem; margin: 0 0 8px; }
+  .bulkpage .answers h3 { font-size: 1rem; }
+  @media (max-width: 600px) { .bulkpage .bl-toc ol { columns: 1; } }
+</style>

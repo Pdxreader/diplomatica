@@ -65,6 +65,8 @@ export function pageLastmod(path) {
   if (/^\/travel-advisories\//.test(p)) return sourceDate(...ADVISORY_SOURCES);
   if ((m = p.match(/^\/sanctions\/(?:([^/]+)\/)?$/))) return max([sourceDate(...SANCTIONS_SOURCES), m[1] && getEntity(m[1]) ? countryUpdated(m[1]) : null]);
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
+  // The bulk data license page counts the resale-safe facts, so it follows the data.
+  if (p === '/bulk-data-license/') return dataDate();
   if (DATA_PAGES.test(p)) return dataDate();
   return null;
 }
