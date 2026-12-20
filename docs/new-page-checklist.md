@@ -117,7 +117,12 @@ clearly on the legitimate side:
 
 ## After it goes live
 
-- IndexNow pings Bing and Yandex on every push to main (`indexnow.yml`); the sitemap is
-  resubmitted to Google by `search-console.yml`.
+- IndexNow pings Bing and Yandex on every push to main (`indexnow.yml`) with new URLs and
+  URLs whose lastmod changed; the sitemap is resubmitted to Google by `search-console.yml`.
+- A new section gets a real `<lastmod>`: add its path to `pageLastmod()` in
+  `src/lib/lastmod.js` (the date of the data it shows). Never the build date, except pages
+  whose content truly changes every day; Bing and Google ignore lastmod that moves on its own.
+- For Bing, also inspect the hub page in Bing Webmaster Tools (URL Inspection, "Request
+  indexing"). Bing crawls a young site slowly and follows links from pages it already has.
 - For a new section, ask Google to index its hub page in Search Console (URL Inspection,
   "Request indexing") and check the sitemap report a few days later.

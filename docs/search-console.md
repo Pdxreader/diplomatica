@@ -47,8 +47,9 @@ and free (the Search Console API has no charge).
 ## Notes
 
 - Resubmitting tells Google the sitemap is worth re-reading; it does not force a
-  crawl. What makes Google trust the sitemap is an accurate `<lastmod>` per page,
-  which country pages carry (`countryUpdated()` in `src/lib/seo.js`).
+  crawl. What makes Google (and Bing) trust the sitemap is an accurate `<lastmod>` per
+  page: each URL reports the date of the data it shows (`pageLastmod()` in
+  `src/lib/lastmod.js`), and pages with no data date carry none.
 - To revoke: remove the service account in Search Console (Users and permissions)
   and delete its key in Google Cloud.
 - Bing and other IndexNow engines are pinged separately after each deploy
