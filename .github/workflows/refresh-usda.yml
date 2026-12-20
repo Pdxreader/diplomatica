@@ -3,8 +3,10 @@ name: Refresh USDA crops
 # USDA Foreign Agricultural Service PSD database) without running the whole Refresh data job.
 # The monthly Refresh data workflow also runs this step on main.
 #
-# - On a claude/** or data/** branch that changes the USDA scripts: commits back to that branch.
-# - By hand: Actions > Refresh USDA crops > Run workflow.
+# - On a claude/** or data/** branch that changes the USDA scripts: pushes the result to
+#   data-refresh/usda/<that branch>, never to the branch itself, so a merge cannot carry
+#   unreviewed data. Merge from it on purpose if the PR needs the new data.
+# - By hand: Actions > Refresh USDA crops > Run workflow (on main it opens a pull request).
 on:
   workflow_dispatch:
   push:
@@ -12,6 +14,7 @@ on:
     paths: ['scripts/refresh/usda-psd*.mjs', '.github/workflows/refresh-usda.yml']
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: refresh-usda-${{ github.ref }}
   cancel-in-progress: false
@@ -29,15 +32,20 @@ jobs:
       - run: npm run refresh:usda
       - run: npm test
       - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "diplomatica-refresh[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datasets/usda-psd
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          out="data-refresh/usda/${GITHUB_REF_NAME}"
+          git checkout -b "$out"
           git commit -q -m "Refresh USDA crops and food trade ($(date -u +%Y-%m-%d))"
-          # Other data workflows may push at the same time: rebase and retry.
-          for i in 1 2 3; do
-            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            sleep $((i * 10))
-          done
-          exit 1
+          git push -f origin "HEAD:refs/heads/$out"
+          echo "Refreshed USDA data pushed to $out (not to ${GITHUB_REF_NAME}). Merge it into the PR on purpose if needed." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            gh api repos/${GITHUB_REPOSITORY}/pulls -f title="Refresh USDA crops and food trade ($(date -u +%Y-%m-%d))" -f head="$out" -f base=main \
+              -f body="Automated USDA refresh run by hand. Tests passed in the workflow. Review the changed values, then merge." \
+              || echo "Could not open the pull request. The branch $out is pushed."
+          fi

@@ -4,7 +4,9 @@ name: Translated names
 # can reach Wikidata; the build itself never calls it and falls back to English names.
 #
 # - Monthly on main, after the data refresh: opens a pull request when names changed.
-# - On a claude/** branch that changes the script: commits back to that branch.
+# - On a claude/** branch that changes the script (or by hand on a branch): pushes the
+#   result to i18n-names/<that branch>, never to the branch itself, so a merge cannot
+#   carry unreviewed names. Merge from it on purpose if the PR needs them.
 # - By hand: Actions > Translated names > Run workflow.
 on:
   schedule:
@@ -50,11 +52,10 @@ jobs:
               -f body="Automated monthly update from scripts/i18n/wikidata-names.mjs. Tests passed in the workflow." \
               || echo "Could not open the pull request. The branch $branch is pushed."
           else
+            # Never commit to the branch under review: its merge would ship these names unreviewed.
+            out="i18n-names/${GITHUB_REF_NAME}"
+            git checkout -b "$out"
             git commit -q -m "$msg"
-            # Other data workflows may push at the same time: rebase and retry.
-            for i in 1 2 3; do
-              git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-              sleep $((i * 10))
-            done
-            exit 1
+            git push -f origin "HEAD:refs/heads/$out"
+            echo "Updated names pushed to $out (not to ${GITHUB_REF_NAME}). Merge it into the PR on purpose if needed." | tee -a "$GITHUB_STEP_SUMMARY"
           fi

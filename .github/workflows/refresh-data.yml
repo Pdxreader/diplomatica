@@ -3,9 +3,15 @@ name: Refresh data
 # runs the tests, and commits the result. GitHub's runners can reach the
 # source APIs; the build itself never calls them.
 #
-# - Monthly on main: pushes a data-refresh/<date> branch and opens a pull request.
-# - On a claude/** or data/** branch that changes the refresh scripts: commits back to that branch.
-# - By hand: Actions > Refresh data > Run workflow.
+# Refreshed data never lands on the branch the workflow ran on, so it can't ride
+# along when that branch is merged (that is how an unreviewed refresh reached main
+# in #84 on 19 Dec 2026 and dropped Hungary's prime minister):
+# - Monthly or by hand on main: pushes a data-refresh/<date> branch and opens a pull request.
+# - On a claude/** or data/** branch that changes the refresh scripts: pushes the result
+#   to data-refresh/<that branch> (replaced on each run) and leaves the branch itself alone.
+#   Merge or cherry-pick from it on purpose if the PR needs the new data.
+# - Before committing, scripts/check-leaders.mjs stops the run if any published leader
+#   would be dropped or replaced without an entry in approved.json or corrections.json.
 on:
   schedule:
     - cron: '17 9 6 * *'
@@ -67,6 +73,8 @@ jobs:
         timeout-minutes: 6
         continue-on-error: true
       - run: npm test
+      - name: Check leaders against the last commit
+        run: node scripts/check-leaders.mjs --base HEAD
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,11 +93,10 @@ jobs:
               -f body="Automated monthly refresh from scripts/refresh/. Tests passed in the workflow. Review the changed values, then merge." \
               || echo "Could not open the pull request (Settings > Actions > Allow GitHub Actions to create pull requests). The branch $branch is pushed."
           else
+            # Never commit to the branch under review: its merge would ship this data unreviewed.
+            out="data-refresh/${GITHUB_REF_NAME}"
+            git checkout -b "$out"
             git commit -q -m "$msg"
-            # Other data workflows may push at the same time: rebase and retry.
-            for i in 1 2 3; do
-              git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-              sleep $((i * 10))
-            done
-            exit 1
+            git push -f origin "HEAD:refs/heads/$out"
+            echo "Refreshed data pushed to $out (not to ${GITHUB_REF_NAME}). Merge it into the PR on purpose if needed." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
