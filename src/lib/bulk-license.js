@@ -135,3 +135,53 @@ ${rows}
 <text class="f" x="24" y="${H - 16}">Diplomatica, CC BY 4.0 · Data: each source under its own license, listed at diplomatica.io/bulk-data-license/</text>
 </svg>`;
 }
+
+// ---- The second picture: what rows in the pack look like (real rows for Japan) -------
+export const BULK_ROWS_IMAGE_PATH = '/media/data/country-data-pack-sample-rows-japan.svg';
+export const BULK_HERO = { path: '/media/bulk/diplomatica-country-data-pack-box.webp', small: '/media/bulk/diplomatica-country-data-pack-box-600.webp', width: 1200, height: 800 };
+const ROW_PICKS = [['people.population', 'cia-factbook-final'], ['people.median_age', 'un-wpp'], ['economy.gdp_nominal', 'cia-factbook-final'], ['economy.minimum_wage_monthly_usd', 'ilo-ilostat'], ['agriculture.rice_production', 'usda-psd'], ['agriculture.barley_production', 'usda-psd'], ['conflict.deaths_total', 'ucdp-orgvio-cy'], ['geography.coastline', 'cia-factbook-final']];
+const RW = 1000, RH = 140, RR = 40;
+
+export function bulkRows() {
+  const latest = new Map();
+  for (const r of bulkPack().kept) {
+    if (r.entity_id !== 'japan' || r.value_num == null) continue;
+    const k = `${r.field_key}|${r.source_id}`;
+    if (!latest.has(k) || String(r.period ?? '') > String(latest.get(k).period ?? '')) latest.set(k, r);
+  }
+  return ROW_PICKS.map(([f, s]) => latest.get(`${f}|${s}`)).filter(Boolean).slice(0, 7);
+}
+
+export const bulkRowsImage = () => ({
+  path: BULK_ROWS_IMAGE_PATH, width: RW, height: RH + bulkRows().length * RR + 30,
+  name: 'Sample rows from the Country Data Pack: Japan',
+  alt: 'Table of real rows from the planned Diplomatica Country Data Pack for Japan, one fact per row, each with its field key, value, unit, period, source and license.',
+  caption: 'Sample rows from the Country Data Pack: Japan',
+});
+
+export function bulkRowsSvg() {
+  const rows = bulkRows();
+  const H = RH + rows.length * RR + 30;
+  const cols = [['field_key', 24], ['value', 300], ['unit', 450], ['period', 590], ['source_id', 670], ['license_id', 830]];
+  const val = (r) => Number(r.value_num).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const cell = (r, c) => (c === 'value' ? val(r) : c === 'unit' ? String(r.unit ?? '').slice(0, 20) : String(r[c] ?? ''));
+  const body = rows.map((r, i) => {
+    const y = RH + i * RR;
+    return `<rect class="${i % 2 ? 'z' : 'y'}" x="12" y="${y - 26}" width="${RW - 24}" height="${RR}" rx="4"/>${cols.map(([c, x]) => `<text class="${c === 'license_id' ? 'lic' : c === 'value' ? 'num' : 'td'}" x="${x}" y="${y}">${esc(cell(r, c))}</text>`).join('')}`;
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${RW} ${H}" width="${RW}" height="${H}" role="img" aria-labelledby="t d">
+<title id="t">Sample rows from the Country Data Pack: Japan</title>
+<desc id="d">${esc(rows.map((r) => `${r.field_key} ${val(r)} ${r.unit ?? ''} (${r.period}), ${r.source_id}, ${r.license_id}`).join('; '))}.</desc>
+<style>
+.bg{fill:#0e1518}.h{font:700 22px ${FONT};fill:#f8f6f1}.s{font:14px ${FONT};fill:#9fb3b5}.th{font:600 12px ui-monospace,Menlo,Consolas,monospace;fill:#6cc3c9;letter-spacing:.06em}
+.td{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#dfe7e8}.num{font:600 13px ui-monospace,Menlo,Consolas,monospace;fill:#f3d9a4}.lic{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#9fcfd2}
+.y{fill:#13282c}.z{fill:#0f1f22}.f{font:12px ${FONT};fill:#7d969a}
+</style>
+<rect class="bg" width="${RW}" height="${H}" rx="14"/>
+<text class="h" x="24" y="40">observations.csv · Japan</text>
+<text class="s" x="24" y="64">Real rows from the planned pack: one fact per row, with its period, source and license</text>
+${cols.map(([c, x]) => `<text class="th" x="${x}" y="${RH - 44}">${c}</text>`).join('')}
+${body}
+<text class="f" x="24" y="${H - 18}">Diplomatica, CC BY 4.0 · Data: CIA World Factbook (public domain), UN WPP (CC BY 3.0 IGO), ILO, USDA, UCDP (CC BY 4.0) · diplomatica.io/bulk-data-license/</text>
+</svg>`;
+}

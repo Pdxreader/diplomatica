@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { bulkStrings, BULK_LANGS } from '../src/i18n/bulk-license.js';
 import { translatedLangs } from '../src/i18n/strings/index.js';
-import { bulkPack, bulkSampleCsv, bulkSvg, PLANS, SAMPLE_IDS, BULK_CARD } from '../src/lib/bulk-license.js';
+import { bulkPack, bulkSampleCsv, bulkSvg, PLANS, SAMPLE_IDS, BULK_CARD, BULK_HERO, bulkRowsSvg } from '../src/lib/bulk-license.js';
 import { getLicenses } from '../src/lib/data.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -21,7 +21,7 @@ test('bulk license text exists in English and every translated language, with th
   for (const l of translatedLangs()) {
     const B = bulkStrings(l);
     assert.deepEqual(shape(B), shape(en), `bulk license strings for ${l} differ from English`);
-    for (const k of ['h1', 'title', 'imageAlt', 'lede', 'status']) assert.notEqual(B[k], en[k], `${l}.${k} is not translated`);
+    for (const k of ['h1', 'title', 'imageAlt', 'lede', 'status', 'heroAlt', 'rowsAlt', 'ctaJoin']) assert.notEqual(B[k], en[k], `${l}.${k} is not translated`);
     assert.equal(B.why.length, en.why.length);
     assert.equal(B.out(X).length, en.out(X).length);
     assert.equal(B.qa(X).length, en.qa(X).length);
@@ -60,5 +60,7 @@ test('placeholder prices only, no checkout, share card and chart exist', () => {
   const page = fs.readFileSync(path.join(ROOT, 'src/components/bulk/BulkLicensePage.astro'), 'utf8');
   assert.ok(!/stripe|checkout|"Offer"|'Offer'/i.test(page.replace(/no checkout/gi, '')), 'no checkout or Offer markup on a page that sells nothing yet');
   assert.ok(fs.existsSync(path.join(ROOT, `public/media/cards/${BULK_CARD}.jpg`)));
+  for (const f of [BULK_HERO.path, BULK_HERO.small]) assert.ok(fs.existsSync(path.join(ROOT, 'public', f)), f);
+  assert.match(bulkRowsSvg(), /people\.population/);
   assert.match(bulkSvg(), /^<svg[\s\S]*<\/svg>$/);
 });

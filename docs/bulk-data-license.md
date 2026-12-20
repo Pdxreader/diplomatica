@@ -20,9 +20,13 @@ Sources we never import because their terms forbid resale or need share-alike ar
 in `NOT_CARRIED` (Freedom House, WHO, ITU, IMF, UN Comtrade, V-Dem, UNESCO UIS, FAOSTAT).
 A new source joins the pack only when its license row says `commercial: "yes"`.
 
+Package art (box hero, 1200x800 WebP + 600w, and the share card) is drawn by
+`node scripts/media/build-bulk-package.mjs` into `public/media/bulk/` and
+`public/media/cards/bulk-data-license.jpg`. Real sample rows for Japan are drawn at build
+time as `/media/data/country-data-pack-sample-rows-japan.svg`.
+
 The free sample (`/bulk-data-license-sample.csv`) is every pack row for the countries in
-`SAMPLE_IDS`. The chart is `/media/data/resale-safe-country-data-by-source.svg`; the share
-card is `public/media/cards/bulk-data-license.jpg` (`node scripts/media/build-section-cards.mjs bulk-data-license`).
+`SAMPLE_IDS`. The chart is `/media/data/resale-safe-country-data-by-source.svg`; see above for the share card.
 
 ## Before anything is sold
 
