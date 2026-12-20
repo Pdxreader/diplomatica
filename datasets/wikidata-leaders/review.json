@@ -44,6 +44,22 @@
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
+    "entity_id": "hungary",
+    "role": "hog",
+    "person": null,
+    "name": null,
+    "reason": "Wikidata returned nobody for this role; the last published leaders are kept",
+    "published": "András Baka, since 19 August 2026; Péter Magyar, since 9 May 2026"
+  },
+  {
+    "entity_id": "italy",
+    "role": "hog",
+    "person": null,
+    "name": null,
+    "reason": "Wikidata returned nobody for this role; the last published leaders are kept",
+    "published": "Sergio Mattarella, since 3 February 2015; Giorgia Meloni, since 22 October 2022"
+  },
+  {
     "entity_id": "jersey",
     "role": "hog",
     "person": "Q16196549",
@@ -74,6 +90,17 @@
     "start": "2021-03-15",
     "country": "Q1016",
     "via": "office",
+    "reason": "differs from the Factbook final edition (Feb 2026)"
+  },
+  {
+    "entity_id": "north-korea",
+    "role": "hog",
+    "person": "Q16905281",
+    "name": "Pak Thae-song",
+    "office": null,
+    "start": "2024-12-01",
+    "country": "Q423",
+    "via": "direct",
     "reason": "differs from the Factbook final edition (Feb 2026)"
   },
   {
