@@ -11,6 +11,7 @@ import { freshnessStrings } from '../i18n/freshness.js';
 import { monitorStrings } from '../i18n/monitor.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { brandStrings } from '../i18n/brand.js';
+import { pressStrings } from '../i18n/press.js';
 import SocialLinks from '../components/SocialLinks.astro';
 import { searchStrings } from '../i18n/search.js';
 import { timeStrings } from '../i18n/time.js';
@@ -272,6 +273,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href="/about/" hreflang="en">{T.nav.about}</a></li>
                 <li><a href="/contact/" hreflang="en">{T.contact}</a></li>
                 <li><a href={L('/brand/')}>{brandStrings(lang).link}</a></li>
+                <li><a href={L('/press/')}>{pressStrings(lang).link}</a></li>
                 <li><a href="/privacy/" hreflang="en">{T.privacy}</a></li>
                 <li><a href="/terms/" hreflang="en">{T.terms}</a></li>
               </ul>
@@ -330,6 +332,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/cia-world-factbook/">What happened to the CIA Factbook</a></li>
               <li><a href="/contact/">Contact</a></li>
               <li><a href="/brand/">Brand guide and press kit</a></li>
+              <li><a href="/press/">Press and updates</a></li>
               <li><a href="/corrections/">Corrections</a></li>
               <li><a href="/accessibility/">Accessibility</a></li>
             </ul>
