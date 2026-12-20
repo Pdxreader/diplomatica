@@ -1,6 +1,6 @@
 {
   "about": "PSD attributes seen for each commodity we publish, with their units. Used to check the attribute names in scripts/refresh/usda-psd-commodities.mjs. Rewritten on every refresh.",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "latest_marketing_year": "2025/26",
   "file_latest_marketing_year": "2027/28",
   "commodities": {
