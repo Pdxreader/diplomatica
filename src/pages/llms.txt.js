@@ -44,6 +44,7 @@ Each fact has a permanent URL of the form ${SITE}/country/{id}/#{field_key}, for
 - All guides: ${SITE}/guides/
 - Free embeddable widgets for other websites (a country fact card for any country and top-10 ranking charts, as iframe code with a credit link; every figure shows its period, source and license; 9 languages): ${SITE}/widgets/ (card data: ${SITE}/embed/data/cards-en.json)
 - Brand guide and press kit (logo files in SVG and PNG, colors, fonts, social image sizes, short and long descriptions for press; 9 languages): ${SITE}/brand/ (zip: ${SITE}/brand/diplomatica-brand-kit.zip)
+- Press and monthly updates (what shipped each month, pages and languages, Google indexing, AI crawler and assistant use, each figure with its period and source; press contact; 9 languages): ${SITE}/press/ (Markdown: ${SITE}/press.md)
 All guides are also published in every translated language, e.g. ${SITE}/es/how-to-cite-country-data/.
 - Site search (countries, key figures, rankings, currencies, airports, holidays and guides; built in the browser, so the page itself is not indexed): ${SITE}/search/?q=japan+population. The index it reads is ${SITE}/search/en.json (one file per language: /search/es.json ...).
 
