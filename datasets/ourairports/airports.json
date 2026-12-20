@@ -1,4 +1,4 @@
-{"retrieved_at":"2026-12-18","source":"https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv","license_id":"public-domain-dedication","places":{
+{"retrieved_at":"2026-12-20","source":"https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv","license_id":"public-domain-dedication","places":{
   "afghanistan": {"counts":{"large_airport":4,"medium_airport":5,"small_airport":59,"heliport":8,"seaplane_base":0},"scheduled":8,"airports":[
     {"name":"Kabul International Airport","type":"large","iata":"KBL","icao":"OAKB","ident":"OAKB","city":"Kabul","region":"AF-KAB","lat":34.5659,"lon":69.2123,"elevation_ft":5877,"runway_ft":11483,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Kabul_International_Airport"},
     {"name":"Ahmad Shah Baba International Airport","type":"large","iata":"KDH","icao":"OAKN","ident":"OAKN","city":"Kandahar","region":"AF-KAN","lat":31.5058,"lon":65.848,"elevation_ft":3337,"runway_ft":10532,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Kandahar_International_Airport"},
@@ -850,7 +850,7 @@
     {"name":"Yaoundé Ville Airport","type":"medium","iata":"YAO","icao":"FKKY","ident":"FKKY","city":"Yaoundé","region":"CM-CE","lat":3.836,"lon":11.5235,"elevation_ft":2464,"runway_ft":6519,"scheduled":false,"wikipedia":"https://en.wikipedia.org/wiki/Yaound%C3%A9_Airport"},
     {"name":"Tiko Airport","type":"medium","iata":"TKC","icao":"FKKC","ident":"FKKC","city":"Tiko","region":"CM-SW","lat":4.0892,"lon":9.3605,"elevation_ft":151,"runway_ft":4512,"scheduled":false,"wikipedia":"https://en.wikipedia.org/wiki/Tiko_Airport"}
   ]},
-  "canada": {"counts":{"large_airport":17,"medium_airport":233,"small_airport":1260,"heliport":591,"seaplane_base":457},"scheduled":296,"airports":[
+  "canada": {"counts":{"large_airport":17,"medium_airport":233,"small_airport":1260,"heliport":590,"seaplane_base":457},"scheduled":296,"airports":[
     {"name":"Calgary International Airport","type":"large","iata":"YYC","icao":"CYYC","ident":"CYYC","city":"Calgary","region":"CA-AB","lat":51.1188,"lon":-114.0099,"elevation_ft":3557,"runway_ft":14000,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Calgary_International_Airport"},
     {"name":"Vancouver International Airport","type":"large","iata":"YVR","icao":"CYVR","ident":"CYVR","city":"Vancouver","region":"CA-BC","lat":49.1939,"lon":-123.184,"elevation_ft":14,"runway_ft":11500,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Vancouver_International_Airport"},
     {"name":"Toronto Pearson International Airport","type":"large","iata":"YYZ","icao":"CYYZ","ident":"CYYZ","city":"Toronto","region":"CA-ON","lat":43.6759,"lon":-79.6294,"elevation_ft":569,"runway_ft":11120,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Toronto_Pearson_International_Airport"},
@@ -2944,7 +2944,7 @@
     {"name":"Iwur Airstrip","type":"small","iata":null,"icao":"WAJV","ident":"ID-0070","city":"Iwur","region":"ID-PP","lat":-5.1391,"lon":140.7176,"elevation_ft":820,"runway_ft":1632,"scheduled":true,"wikipedia":null},
     {"name":"Kiwirok Airstrip","type":"small","iata":null,"icao":"WAJK","ident":"WAJK","city":"Kiwirok","region":"ID-PP","lat":-4.7135,"lon":140.7403,"elevation_ft":5470,"runway_ft":1448,"scheduled":true,"wikipedia":null},
     {"name":"Okyap Airstrip","type":"small","iata":null,"icao":"WAJW","ident":"ID-0111","city":"Okyap","region":"ID-PP","lat":-4.7434,"lon":140.8483,"elevation_ft":4370,"runway_ft":1427,"scheduled":true,"wikipedia":null},
-    {"name":"Oklip Airstrip","type":"small","iata":null,"icao":null,"ident":"ID-0100","city":"Oklip","region":"ID-PP","lat":-4.7621,"lon":140.7806,"elevation_ft":6300,"runway_ft":1400,"scheduled":true,"wikipedia":null},
+    {"name":"Oklip Airstrip","type":"small","iata":null,"icao":"WAJP","ident":"ID-0100","city":"Oklip","region":"ID-PP","lat":-4.7621,"lon":140.7806,"elevation_ft":6300,"runway_ft":1400,"scheduled":true,"wikipedia":null},
     {"name":"Kiwi Airstrip","type":"small","iata":null,"icao":null,"ident":"ID-0080","city":"Kiwi","region":"ID-PP","lat":-4.6978,"lon":140.7224,"elevation_ft":5260,"runway_ft":1335,"scheduled":true,"wikipedia":null},
     {"name":"Long Rungan Airport","type":"small","iata":null,"icao":"WAQH","ident":"ID-0094","city":"Long Rungan","region":"ID-KU","lat":3.5989,"lon":115.8408,"elevation_ft":2880,"runway_ft":1312,"scheduled":true,"wikipedia":null},
     {"name":"Alemson Airstrip","type":"small","iata":null,"icao":null,"ident":"ID-0200","city":"Alemson","region":"ID-PP","lat":-4.8166,"lon":140.2228,"elevation_ft":5200,"runway_ft":null,"scheduled":true,"wikipedia":null},
@@ -4339,7 +4339,7 @@
     {"name":"Ngot Nzoungou Airport","type":"medium","iata":"DIS","icao":"FCPD","ident":"FCPL","city":"Dolisie","region":"CG-9","lat":-4.2063,"lon":12.6599,"elevation_ft":1079,"runway_ft":6725,"scheduled":false,"wikipedia":"https://en.wikipedia.org/wiki/Dolisie_Airport"},
     {"name":"Owando Airport","type":"medium","iata":"FTX","icao":"FCOO","ident":"FCOO","city":"Owando","region":"CG-8","lat":-0.5246,"lon":15.9378,"elevation_ft":1214,"runway_ft":5905,"scheduled":false,"wikipedia":"https://en.wikipedia.org/wiki/Owando_Airport"}
   ]},
-  "romania": {"counts":{"large_airport":12,"medium_airport":9,"small_airport":91,"heliport":71,"seaplane_base":0},"scheduled":16,"airports":[
+  "romania": {"counts":{"large_airport":12,"medium_airport":9,"small_airport":92,"heliport":71,"seaplane_base":0},"scheduled":16,"airports":[
     {"name":"Bucharest Henri Coandă International Airport","type":"large","iata":"OTP","icao":"LROP","ident":"LROP","city":"Otopeni","region":"RO-IF","lat":44.5718,"lon":26.1033,"elevation_ft":314,"runway_ft":11484,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Henri_Coand%C4%83_International_Airport"},
     {"name":"Mihail Kogălniceanu International Airport","type":"large","iata":"CND","icao":"LRCK","ident":"LRCK","city":"Constanța","region":"RO-CT","lat":44.3622,"lon":28.4883,"elevation_ft":353,"runway_ft":11483,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Mihail_Kog%C4%83lniceanu_International_Airport"},
     {"name":"Timișoara Traian Vuia International Airport","type":"large","iata":"TSR","icao":"LRTR","ident":"LRTR","city":"Timişoara","region":"RO-TM","lat":45.8099,"lon":21.3379,"elevation_ft":348,"runway_ft":11483,"scheduled":true,"wikipedia":"https://en.wikipedia.org/wiki/Traian_Vuia_International_Airport"},
