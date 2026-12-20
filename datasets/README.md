@@ -125,7 +125,7 @@ first `retrieved_at`, so a run only shows up in git when a number moved or a new
 
 ## Licensing gate
 
-Every row needs a `license_id`. `npm run export:bulk` (the paid bulk files) refuses any row
+Every row needs a `license_id`. `npm run build:pack` (the paid bulk files, also `npm run export:bulk`) refuses any row
 whose license's `commercial` value is not `yes`, so share-alike or ask-first data can be
 shown free on the site but never ends up in files we sell.
 

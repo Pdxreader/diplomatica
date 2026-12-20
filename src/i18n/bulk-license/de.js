@@ -1,7 +1,7 @@
 // German text for the planned bulk data license. Same keys as en.js. AI-assisted translation.
 export const DE = {
   link: 'Massendaten-Lizenz',
-  llms: 'Massendaten-Lizenz (geplanter Bezahltarif: weiterverkaufsfähige Dateien mit kommerziellen Rechten, Historie und festem Aktualisierungsplan; noch nicht erhältlich)',
+  llms: "Massendaten-Lizenz (geplanter Bezahltarif: die weiterverkaufsfähigen Fakten als zehn gebrauchsfertige Tabellen mit Schlagwörtern, Qualitätsmerkmalen, Code-Tabelle, Feldkatalog, nummerierten Versionen und kommerziellen Rechten; noch nicht erhältlich)",
   title: 'Massendaten-Lizenz für Länderdaten',
   h1: 'Massendaten-Lizenz',
   desc: (x) => `Geplante Jahreslizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten: ${x.rows} Fakten zu ${x.places} Orten als Dateien, mit kommerziellen Rechten, Historie und festem Aktualisierungsplan.`,
@@ -31,9 +31,9 @@ export const DE = {
   why: [
     ['Kommerzielle Klarheit', 'Ein Paket nur aus Quellen, deren Lizenz den Weiterverkauf erlaubt, mit Lizenz und Quelle in jeder Zeile und schriftlichen Bedingungen, die Ihre Rechtsabteilung freigeben kann.'],
     ['Historie', 'Alle 36 Ausgaben des CIA World Factbook von 1990 bis 2025 in einem einheitlichen Format (in Vorbereitung), dazu die Historie der Reisewarnstufen, die wir führen.'],
-    ['Planbare Aktualität', 'Monatliche oder wöchentliche Dateien, eine Änderungsdatei mit allem, was sich seit der letzten Lieferung bewegt hat, und ein Aktualisierungsplan im Lizenzvertrag.'],
+    ["Nummerierte Versionen", "Dateien nach festem Plan, jede Version nummeriert, mit einer Änderungsdatei seit Ihrer letzten Lieferung, einem Änderungsprotokoll und Prüfsummen für jede Datei."],
     ['Arbeitstagekalender', 'Arbeitstage für über 650 nationale und regionale Kalender in 38 Ländern, einschließlich der chinesischen Nachholarbeitstage, für Lohnabrechnung, Personalwesen und Logistik.'],
-    ['Dateien, die in Ihr System passen', 'CSV, JSON Lines und Parquet mit stabilen Feldschlüsseln, eine Zeile pro Fakt, geliefert per Download-Link oder in Ihren Cloud-Bucket.'],
+    ["Dateien, die in Ihr System passen", "CSV und Parquet für jede Tabelle, JSON Lines für die vollständige Faktentabelle, eine standardisierte Data-Package-Datei, die jede Spalte beschreibt, sowie stabile Feldschlüssel und Zeilen-IDs."],
   ],
 
   packH: 'Quellen im Paket',
@@ -41,7 +41,7 @@ export const DE = {
   thSource: 'Quelle', thLicense: 'Lizenz', thRows: 'Fakten',
   openLabel: 'ohne Bedingungen',
   sample: (kb) => `Kostenlose Probe herunterladen (CSV, ${kb} KB)`,
-  sampleNote: 'Alle weiterverkaufsfähigen Fakten zu Japan, Deutschland, Brasilien und Kenia, mit Lizenz- und Quellenspalten.',
+  sampleNote: "Alle weiterverkaufsfähigen Fakten zu Japan, Deutschland, Brasilien und Kenia, im selben Format wie die Faktentabelle des Pakets: Schlagwörter, Qualitätsmerkmale, Quelle und Lizenz in jeder Zeile.",
 
   outH: 'Was fehlt, und warum',
   out: (x) => [
@@ -82,6 +82,41 @@ export const DE = {
     ['Was ist die Diplomatica-Massendaten-Lizenz?', `Eine geplante Jahreslizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten als Dateien: ${x.rows} Fakten zu ${x.places} Orten aus ${x.sources} Quellen, mit schriftlichen kommerziellen Rechten, Historie und regelmäßigen Aktualisierungen.`],
     ['Sind diese Daten nicht schon kostenlos?', 'Ja. Alle Fakten bleiben auf der Website, in der API, im MCP-Server und im offenen Snapshot kostenlos. Die Lizenz bietet kommerzielle Klarheit, Historie, einen Aktualisierungsplan und Arbeitstagekalender, geliefert als Dateien.'],
     ['Kann ich sie jetzt kaufen?', 'Noch nicht. Die Preise sind vorläufig, und die Lizenzbedingungen werden ausgearbeitet. Schreiben Sie uns, um auf die Interessentenliste zu kommen.'],
-    ['Welche Formate sind geplant?', 'CSV, JSON Lines und Parquet, eine Zeile pro Fakt mit Zeitraum, Quelle, Lizenz und Link, dazu bei jeder Lieferung eine Änderungsdatei.'],
+    ["Welche Formate sind geplant?", "CSV und Parquet für jede Tabelle, dazu JSON Lines für die vollständige Faktentabelle, mit einer datapackage.json, die jede Spalte beschreibt, einer Lizenzdatei, einer Änderungsdatei und Prüfsummen in jeder Version."],
+    ["Wie sind die Daten organisiert?", "In zehn Tabellen, die über eine Orts-ID und einen Feldschlüssel verknüpft sind: Ländercode-Tabelle, Feldkatalog, alle Fakten mit Schlagwörtern und Qualitätsmerkmalen, neueste Werte mit Rängen, eine Zeile pro Land, Land-Jahr-Panel, regionale Durchschnitte, Arbeitstagskalender, Änderungsdatei und Dokumentation."],
   ],
+  // Contents of the pack (scripts/lib/data-pack.mjs): file cards, diagram, row flags.
+  filesH: "Was im Paket steckt",
+  filesP: "Zehn gebrauchsfertige Tabellen, verknüpft über eine Orts-ID und einen Feldschlüssel. Öffnen Sie sie in einer Tabellenkalkulation, einer Datenbank oder einem Notebook, ohne vorher etwas zu bereinigen.",
+  files: {
+    countries: ["Ländercode-Tabelle", "ISO-Codes mit 2 und 3 Buchstaben und numerisch, UN M49, CIA- und Weltbank-Codes, Kontinent, Region, Einkommensgruppe, Währungen, Internet-Domain und Hauptstadt."],
+    fields: ["Feldkatalog", "Definition, Einheit, Themen-Schlagwörter, Abdeckung, Quellen, Lizenzen und Aktualisierungsplan jedes Felds."],
+    sources: ["Quellen", "Herausgeber, Datensatz, Lizenz, Aktualisierungsplan und Zeilenzahl jeder Quelle."],
+    observations: ["Alle Fakten", "Eine Zeile pro Ort, Feld, Zeitraum und Quelle, mit Schlagwörtern und Qualitätsmerkmalen."],
+    latest: ["Neueste Werte", "Der neueste Wert für jeden Ort und jedes Feld, mit Rang, Perzentil und Pro-Kopf-Werten."],
+    latest_wide: ["Eine Zeile pro Land", "Fertig für die Tabellenkalkulation: eine Spalte für jede Zahl, die für 50 oder mehr Orte vorliegt."],
+    country_year: ["Land nach Jahr", "Ein Panel für Diagramme und Modelle: eine Zeile pro Ort und Jahr, eine Quelle pro Reihe."],
+    regional_averages: ["Regionale Durchschnitte", "Mittelwert, Median, Spanne und Summen nach Kontinent, Region, Weltbank-Region und Einkommensgruppe."],
+    business_days: ["Arbeitstage", "Jeder Tag von 2025 bis 2028 für jeden nationalen Kalender: Wochenenden, Feiertage und Nachholarbeitstage."],
+    changes: ["Änderungsdatei", "Was seit der letzten Version hinzugefügt, geändert oder entfernt wurde, zugeordnet über eine stabile Zeilen-ID."],
+    docs: ["Dokumentation und Prüfung", "Eine standardisierte Data-Package-Datei, die jede Spalte beschreibt, eine Lizenzdatei mit Quellenangaben, ein Änderungsprotokoll und Prüfsummen."],
+  },
+  rowsN: (n) => `${n} Zeilen`,
+  colsN: (n) => `${n} Spalten`,
+  everyRelease: "mit jeder Version",
+  diagramAlt: "Diagramm der zehn Tabellen im geplanten Diplomatica-Länderdatenpaket: Die Faktentabelle in der Mitte ist über die Orts-ID mit der Ländercode-Tabelle und über den Feldschlüssel mit dem Feldkatalog verknüpft, umgeben von neuesten Werten, einer Zeile pro Land, Land nach Jahr, regionalen Durchschnitten und Arbeitstagen, darunter Änderungsdatei und Dokumentation.",
+  diagramCaption: "Wie die Tabellen im Länderdatenpaket zusammenhängen",
+  diagramCredit: "Beim Erstellen der Website aus dem Paket gezeichnet, mit echten Zeilenzahlen. Diagramm: Diplomatica, CC BY 4.0.",
+  flagsH: "Schlagwörter und Qualitätsmerkmale in jeder Zeile",
+  flagsP: "Jeder Fakt ist gekennzeichnet, damit Sie vor dem Laden filtern können:",
+  flags: [
+    ["Themen-Schlagwörter", "Gesundheit, Handel, Energie, Klima, Kalender und viele mehr, aus dem Feldkatalog."],
+    ["Zielgruppe", "„general“, oder „security“ für Militär-, Konflikt-, Sanktions- und Risikofakten, sodass ein Kinderprodukt sie mit einem Filter ausschließen kann."],
+    ["Art der Zahl", "Amtliche Zahl, Schätzung, Prognose oder von uns aus zitierten Quellen berechnet."],
+    ["Neuester und veralteter Wert", "Markiert den neuesten Wert für jeden Ort und jedes Feld und weist darauf hin, wenn er älter als fünf Jahre ist."],
+    ["Abweichende Quellen", "Nennt jede andere Quelle, deren Zahl für denselben Ort und dasselbe Jahr um mehr als 25 % abweicht."],
+    ["Quellenangabe nötig", "Zeigt, ob die Lizenz der Zeile eine Quellenangabe verlangt; die Lizenzdatei enthält den Text dafür."],
+  ],
+  schemaLink: "Kostenloses Schema (datapackage.json)",
+  schemaNote: "Alle Tabellen, Spalten, Typen und Schlüssel, für Ihr Technikteam. Ohne Daten.",
 };

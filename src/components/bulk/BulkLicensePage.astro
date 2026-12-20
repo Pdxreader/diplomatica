@@ -2,7 +2,7 @@
 // The planned bulk data license (/bulk-data-license/ and /{lang}/bulk-data-license/), laid
 // out as a product page: hero with the package art and two calls to action, live counts,
 // what you pay for, real sample rows, sources in the pack (counted by src/lib/bulk-license.js
-// with the same gate as scripts/export-bulk.mjs), what is left out, what stays free,
+// with the same gate as scripts/build-data-pack.mjs), what is left out, what stays free,
 // placeholder prices and how to ask. Nothing is sold here: no checkout, no Offer markup.
 import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
@@ -13,7 +13,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 import { langPath, localeOf } from '../../i18n/locales.js';
 import { num, list } from '../../i18n/format.js';
 import { bulkStrings } from '../../i18n/bulk-license.js';
-import { bulkPack, bulkImage, bulkRowsImage, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
+import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
 
 const { lang = 'en' } = Astro.props;
 const B = bulkStrings(lang);
@@ -35,11 +35,14 @@ const rowsImg = { ...bulkRowsImage(), alt: B.rowsAlt, caption: B.rowsCaption, na
 const heroLd = { ...ownImageObject(hero), '@id': `${SITE}${hero.path}`, encodingFormat: 'image/webp', name: B.h1, description: B.heroAlt, inLanguage: lang, acquireLicensePage: `${SITE}/image-credits/#drawn` };
 const chartLd = drawnImageObject(chart, { lang });
 const rowsLd = drawnImageObject(rowsImg, { lang });
+const diagram = { ...bulkDiagramImage(), alt: B.diagramAlt, caption: B.diagramCaption, name: B.diagramCaption };
+const diagramLd = drawnImageObject(diagram, { lang });
+const files = bulkFiles();
 const qa = B.qa(x).map(([q, a], i) => ({ id: `q${i + 1}`, q, a }));
-const sections = [['pack', B.statsH], ['why', B.whyH], ['rows', B.rowsH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
+const sections = [['pack', B.statsH], ['why', B.whyH], ['files', B.filesH], ['flags', B.flagsH], ['rows', B.rowsH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
 const jsonld = [
   { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BULK_MODIFIED,
-    primaryImageOfPage: heroLd, image: [heroLd, rowsLd, chartLd, ownImageObject(card)] },
+    primaryImageOfPage: heroLd, image: [heroLd, diagramLd, rowsLd, chartLd, ownImageObject(card)] },
   breadcrumbs([['Diplomatica', L('/')], [B.crumb, L(BULK_PATH)]]),
   { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: BULK_MODIFIED, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
 ];
@@ -97,6 +100,31 @@ const ICONS = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section id="files" aria-labelledby="h-files">
+      <h2 id="h-files">{B.filesH}</h2>
+      <p class="prose">{B.filesP}</p>
+      <PageFigure img={diagram} alt={B.diagramAlt} caption={B.diagramCaption} max={1000}>{B.diagramCredit}</PageFigure>
+      <ul class="bl-files">
+        {files.map((f) => (
+          <li>
+            <p class="bl-file-head" dir="ltr"><code>{f.file}</code>{f.formats.map((x) => <span class="bl-chip">{x}</span>)}</p>
+            <h3>{B.files[f.id][0]}</h3>
+            <p>{B.files[f.id][1]}</p>
+            <p class="bl-file-meta">{f.rows != null ? B.rowsN(n(f.rows)) : B.everyRelease}{f.columns != null && <> · {B.colsN(n(f.columns))}</>}</p>
+          </li>
+        ))}
+      </ul>
+      <p><a class="bl-btn" href={BULK_SCHEMA_PATH}>{B.schemaLink}</a> <span class="muted small">{B.schemaNote}</span></p>
+    </section>
+
+    <section id="flags" aria-labelledby="h-flags">
+      <h2 id="h-flags">{B.flagsH}</h2>
+      <p class="prose">{B.flagsP}</p>
+      <dl class="bl-flags">
+        {B.flags.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
     </section>
 
     <section id="rows" aria-labelledby="h-rows">
@@ -206,6 +234,18 @@ const ICONS = [
   .bl-features h3 { font-size: 1.05rem; margin: 12px 0 6px; }
   .bl-features p { margin: 0; color: var(--ink-2); font-size: .94rem; line-height: 1.5; }
   .bl-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; background: var(--bl-night); color: var(--bl-signal); }
+  .bl-files { list-style: none; padding: 0; margin: 22px 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .bl-files li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; }
+  .bl-files h3 { font-size: 1rem; margin: 10px 0 4px; }
+  .bl-files li p { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.45; }
+  .bl-files li p.bl-file-meta { margin-top: auto; padding-top: 10px; font-size: .82rem; color: var(--ink-3); }
+  .bl-file-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .bl-file-head code { font-size: .88rem; font-weight: 600; color: var(--ink); background: none; padding: 0; margin-inline-end: 4px; }
+  .bl-chip { font: 600 .68rem var(--mono, ui-monospace, monospace); letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: var(--bl-night); color: var(--bl-signal); }
+  .bl-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 16px 0 0; }
+  .bl-flags div { padding: 16px 18px; border-inline-start: 3px solid var(--bl-signal); background: var(--surface); border-radius: 8px; }
+  .bl-flags dt { font-weight: 700; margin: 0 0 4px; }
+  .bl-flags dd { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.45; }
   .bl-details { margin: 18px 0 0; }
   .bl-details summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
   .bulkpage td.num, .bulkpage th.num { text-align: end; white-space: nowrap; }

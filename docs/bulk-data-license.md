@@ -8,7 +8,7 @@ hello@diplomatica.io.
 ## What is in the pack
 
 `src/lib/bulk-license.js` counts it at build time with the same gate as
-`scripts/export-bulk.mjs` (`scripts/lib/export.mjs`): only rows whose license has
+`scripts/build-data-pack.mjs` (`scripts/lib/export.mjs`): only rows whose license has
 `commercial: "yes"` in `data/licenses.json`. Left out automatically:
 
 - `wdi-third-party`: World Bank series compiled by IMF, ITU, WHO, SIPRI, UN IGME.
@@ -27,6 +27,39 @@ time as `/media/data/country-data-pack-sample-rows-japan.svg`.
 
 The free sample (`/bulk-data-license-sample.csv`) is every pack row for the countries in
 `SAMPLE_IDS`. The chart is `/media/data/resale-safe-country-data-by-source.svg`; see above for the share card.
+
+## Building the pack files
+
+`npm run build:pack -- [out-dir] [--previous <last-release-dir>] [--version 2026.12.20]`
+writes one release folder (default `exports/bulk/<version>`, git-ignored, about 160 MB).
+Table logic is in `scripts/lib/data-pack.mjs` (pure, tested in
+`tests/data-pack.test.mjs`); `scripts/lib/data-pack-repo.mjs` reads the repo.
+
+| File | What it is |
+| --- | --- |
+| countries | Code lookup: ISO 2/3/numeric, UN M49, CIA GEC, continent, CIA region, World Bank region, income group and lending type, currencies, web domain, capital, centre point |
+| fields | Catalog: definition, unit, topic tags, audience, coverage, sources, licenses, update schedule |
+| sources | Publisher, dataset, license, cadence, rows |
+| observations (+ .jsonl) | Every row with `row_id`, tags, `audience` (general/security), `value_kind` (official/estimate/forecast/derived/compiled), `period_year`/`period_type`, `is_latest`, `is_stale` (newest value over 5 years old), `diverges_from` (another source over 25% apart, same year and unit), `attribution_required` |
+| latest | Newest value per place and field, rank and percentile among sovereign states, per-person figure for money, tonnes, CO2e, deaths, area |
+| latest-wide | One row per place, one column per numeric field with 50+ places |
+| country-year | Place x year panel, one source per series |
+| regional-averages | Count, mean, median, min, max, total (additive units only) by world, continent, CIA region, WB region, WB income group |
+| business-days | Every day 2025-2028 per national calendar (same rules as `src/lib/workdays.js`) |
+| changes-since-last.csv | Added, changed, removed rows by `row_id` vs `--previous` (header only on a first release) |
+| datapackage.json, LICENSES.md, README.md, CHANGELOG.md, RELEASE.json, SHA256SUMS | Frictionless descriptor, licenses and credit lines, quick start, release history, checksums |
+
+Every table is CSV and Parquet. Releases are numbered by date (`YYYY.MM.DD`);
+`schema_version` (`SCHEMA_VERSION` in data-pack.mjs) moves only when a column is added
+(minor) or removed/renamed (major). Field keys never change, so `row_id` stays stable.
+To cut a release: build into a new folder with `--previous` pointing at the last one.
+
+World Bank region, income group and lending type come from `data/codes/wb-countries.json`,
+written by `npm run refresh:wb-countries` (in the "Refresh data" Action, since the
+container can't reach api.worldbank.org). Until that file exists those columns are blank.
+
+The site publishes the pack's free schema (no data) at
+`/bulk-data-license-datapackage.json` for agents and buyers' engineers.
 
 ## Before anything is sold
 

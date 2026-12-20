@@ -16,8 +16,8 @@ import { GUIDE_PATHS } from './guides-data.js';
 import { CIA_LINKS_IMAGE_PATH } from './cia-links-image.js';
 import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
-import { BULK_PATH, BULK_IMAGE_PATH, BULK_ROWS_IMAGE_PATH, BULK_HERO } from './bulk-license.js';
-const BULK_IMAGES = [BULK_HERO.path, BULK_ROWS_IMAGE_PATH, BULK_IMAGE_PATH];
+import { BULK_PATH, BULK_IMAGE_PATH, BULK_ROWS_IMAGE_PATH, BULK_DIAGRAM_PATH, BULK_HERO } from './bulk-license.js';
+const BULK_IMAGES = [BULK_HERO.path, BULK_DIAGRAM_PATH, BULK_ROWS_IMAGE_PATH, BULK_IMAGE_PATH];
 import { timePlaces, TIME_MAP_PATH, PLANNER_IMAGE_PATH } from './world-time.js';
 import { TIME_CITIES, TIME_TRANSLATED_RE } from './time-paths.js';
 // Brand guide images for the image sitemap (share card, X header, horizontal logo).

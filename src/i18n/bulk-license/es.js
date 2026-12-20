@@ -1,7 +1,7 @@
 // Spanish text for the planned bulk data license. Same keys as en.js. AI-assisted translation.
 export const ES = {
   link: 'Licencia de datos masivos',
-  llms: 'Licencia de datos masivos (plan de pago previsto: archivos aptos para reventa con derechos comerciales, historial y calendario de actualizaciones; aún no está a la venta)',
+  llms: "Licencia de datos masivos (plan de pago previsto: los datos aptos para reventa en diez tablas listas para usar, con etiquetas, indicadores de calidad, tabla de códigos, catálogo de campos, versiones numeradas y derechos comerciales; aún no está a la venta)",
   title: 'Licencia de datos masivos de países',
   h1: 'Licencia de datos masivos',
   desc: (x) => `Licencia anual prevista para los datos de Diplomatica aptos para reventa: ${x.rows} datos sobre ${x.places} lugares en archivos, con derechos comerciales, historial y actualizaciones programadas.`,
@@ -31,9 +31,9 @@ export const ES = {
   why: [
     ['Claridad comercial', 'Un paquete formado solo por fuentes cuya licencia permite la reventa, con licencia y fuente en cada fila, y términos por escrito que su equipo legal pueda aprobar.'],
     ['Historial', 'Las 36 ediciones del CIA World Factbook de 1990 a 2025, unificadas en un solo formato (en preparación), más el historial de niveles de alerta de viaje que conservamos.'],
-    ['Actualizaciones con fecha', 'Archivos mensuales o semanales, un archivo de cambios que muestra qué varió desde la última entrega y un calendario de actualizaciones incluido en la licencia.'],
+    ["Versiones numeradas", "Archivos con un calendario fijo, cada versión numerada, con un archivo de cambios que muestra qué se movió desde su última entrega, un registro de cambios y sumas de verificación para cada archivo."],
     ['Calendarios laborables', 'Días hábiles de más de 650 calendarios nacionales y regionales en 38 países, incluidos los días laborables de recuperación de China, para nóminas, RR. HH. y logística.'],
-    ['Archivos listos para su sistema', 'CSV, JSON Lines y Parquet con claves de campo estables, una fila por dato, entregados por enlace de descarga o en su bucket en la nube.'],
+    ["Archivos que encajan en su sistema", "CSV y Parquet para cada tabla, JSON Lines para la tabla completa de datos, un archivo de paquete de datos estándar que describe cada columna, y claves de campo e identificadores de fila estables."],
   ],
 
   packH: 'Fuentes del paquete',
@@ -41,7 +41,7 @@ export const ES = {
   thSource: 'Fuente', thLicense: 'Licencia', thRows: 'Datos',
   openLabel: 'sin condiciones',
   sample: (kb) => `Descargar una muestra gratuita (CSV, ${kb} KB)`,
-  sampleNote: 'Todos los datos aptos para reventa de Japón, Alemania, Brasil y Kenia, con columnas de licencia y fuente.',
+  sampleNote: "Todos los datos aptos para reventa de Japón, Alemania, Brasil y Kenia, en el mismo formato que la tabla de datos del paquete: etiquetas, indicadores de calidad, fuente y licencia en cada fila.",
 
   outH: 'Qué queda fuera y por qué',
   out: (x) => [
@@ -82,6 +82,41 @@ export const ES = {
     ['¿Qué es la licencia de datos masivos de Diplomatica?', `Una licencia anual prevista para los datos de países de Diplomatica aptos para reventa, en archivos: ${x.rows} datos sobre ${x.places} lugares de ${x.sources} fuentes, con derechos comerciales por escrito, historial y actualizaciones periódicas.`],
     ['¿Estos datos no son ya gratuitos?', 'Sí. Todos los datos siguen siendo gratuitos en el sitio web, la API, el servidor MCP y la instantánea abierta. La licencia aporta claridad comercial, historial, un calendario de actualizaciones y calendarios laborables, entregados en archivos.'],
     ['¿Se puede comprar ya?', 'Todavía no. Los precios son provisionales y los términos de la licencia se están redactando. Escríbanos para entrar en la lista de interesados.'],
-    ['¿Qué formatos están previstos?', 'CSV, JSON Lines y Parquet, una fila por dato con su periodo, fuente, licencia y enlace, más un archivo de cambios en cada entrega.'],
+    ["¿Qué formatos están previstos?", "CSV y Parquet para cada tabla, más JSON Lines para la tabla completa de datos, con un datapackage.json que describe cada columna, un archivo de licencias, un archivo de cambios y sumas de verificación en cada versión."],
+    ["¿Cómo están organizados los datos?", "En diez tablas que se unen por un identificador de lugar y una clave de campo: tabla de códigos de países, catálogo de campos, todos los datos con etiquetas e indicadores de calidad, últimos valores con posiciones, una fila por país, panel país por año, promedios regionales, calendarios de días hábiles, archivo de cambios y documentación."],
   ],
+  // Contents of the pack (scripts/lib/data-pack.mjs): file cards, diagram, row flags.
+  filesH: "Qué incluye el paquete",
+  filesP: "Diez tablas listas para usar que se unen por un identificador de lugar y una clave de campo. Ábralas en una hoja de cálculo, una base de datos o un cuaderno sin limpiar nada antes.",
+  files: {
+    countries: ["Tabla de códigos de países", "Códigos ISO de 2 y 3 letras y numéricos, UN M49, CIA y Banco Mundial, continente, región, grupo de ingresos, monedas, dominio web y capital."],
+    fields: ["Catálogo de campos", "Definición, unidad, etiquetas temáticas, cobertura, fuentes, licencias y calendario de actualización de cada campo."],
+    sources: ["Fuentes", "Editor, conjunto de datos, licencia, calendario de actualización y número de filas de cada fuente."],
+    observations: ["Todos los datos", "Una fila por lugar, campo, periodo y fuente, con etiquetas e indicadores de calidad."],
+    latest: ["Últimos valores", "El valor más reciente de cada lugar y campo, con posición, percentil y cifras por persona."],
+    latest_wide: ["Una fila por país", "Lista para hojas de cálculo: una columna por cada cifra disponible para 50 lugares o más."],
+    country_year: ["País por año", "Un panel para gráficos y modelos: una fila por lugar y año, una sola fuente por serie."],
+    regional_averages: ["Promedios regionales", "Media, mediana, rango y totales por continente, región, región del Banco Mundial y grupo de ingresos."],
+    business_days: ["Días hábiles", "Cada día de 2025 a 2028 para cada calendario nacional: fines de semana, feriados y días laborables de recuperación."],
+    changes: ["Archivo de cambios", "Qué se añadió, cambió o eliminó desde la versión anterior, emparejado por un identificador de fila estable."],
+    docs: ["Documentación y verificación", "Un archivo de paquete de datos estándar que describe cada columna, un archivo de licencias con líneas de crédito, un registro de cambios y sumas de verificación."],
+  },
+  rowsN: (n) => `${n} filas`,
+  colsN: (n) => `${n} columnas`,
+  everyRelease: "en cada versión",
+  diagramAlt: "Diagrama de las diez tablas del paquete de datos de países previsto por Diplomatica: la tabla de datos en el centro se une a la tabla de códigos por identificador de lugar y al catálogo de campos por clave de campo, con últimos valores, una fila por país, país por año, promedios regionales y días hábiles alrededor, y el archivo de cambios y la documentación debajo.",
+  diagramCaption: "Cómo encajan las tablas del paquete de datos de países",
+  diagramCredit: "Dibujado a partir del paquete al generar el sitio, con el número real de filas. Diagrama: Diplomatica, CC BY 4.0.",
+  flagsH: "Etiquetas e indicadores de calidad en cada fila",
+  flagsP: "Cada dato viene etiquetado, para que pueda filtrar antes de cargarlo:",
+  flags: [
+    ["Etiquetas temáticas", "Salud, comercio, energía, clima, calendario y muchas más, según el catálogo de campos."],
+    ["Público", "«general», o «security» para datos militares, de conflicto, sanciones y riesgo, de modo que un producto infantil pueda excluirlos con un solo filtro."],
+    ["Tipo de cifra", "Cifra oficial, estimación, previsión, o calculada por nosotros a partir de fuentes citadas."],
+    ["Más reciente y desactualizado", "Marca el valor más reciente de cada lugar y campo, y avisa cuando tiene más de cinco años."],
+    ["Fuentes en desacuerdo", "Indica cualquier otra fuente cuya cifra para el mismo lugar y año difiere en más de un 25 %."],
+    ["Crédito obligatorio", "Indica si la licencia de la fila exige citar la fuente; el archivo de licencias trae la línea de crédito."],
+  ],
+  schemaLink: "Esquema gratuito (datapackage.json)",
+  schemaNote: "Todas las tablas, columnas, tipos y claves, para su equipo técnico. No contiene datos.",
 };

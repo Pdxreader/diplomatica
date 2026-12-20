@@ -44,11 +44,11 @@ test('the pack only holds rows whose license allows commercial use', () => {
 
 test('the free sample holds only pack rows for the sample countries', () => {
   const csv = bulkSampleCsv().trim().split('\n');
-  assert.match(csv[0], /^entity_id,field_key,.*license_id,license_name/);
+  assert.match(csv[0], /^row_id,entity_id,.*field_key,.*tags,audience,.*source_id,license_id,attribution_required/);
   const ok = new Set(SAMPLE_IDS);
   const licenses = getLicenses();
-  // Rows start with "entity_id,category.field"; other lines are continuations of quoted text.
-  const starts = csv.slice(1).map((l) => l.match(/^([a-z0-9-]+),[a-z_]+\.[a-z0-9_]+,/)?.[1]).filter(Boolean);
+  // Rows start with "row_id,entity_id,"; other lines are continuations of quoted text.
+  const starts = csv.slice(1).map((l) => l.match(/^[0-9a-f]{16}(?:-\d+)?,([a-z0-9-]+),/)?.[1]).filter(Boolean);
   assert.ok(starts.length > 100);
   for (const entity of starts) assert.ok(ok.has(entity), `sample row for ${entity}`);
   assert.ok(csv.slice(1).every((l) => !/,(wdi-third-party|cc0-community|facts-cited|coingecko-api),/.test(l)));

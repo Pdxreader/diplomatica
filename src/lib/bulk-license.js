@@ -1,5 +1,5 @@
 // The planned bulk data license (/bulk-data-license/): which facts could be sold as
-// files, worked out from the same license gate as scripts/export-bulk.mjs (only rows whose
+// files, worked out from the same license gate as scripts/build-data-pack.mjs (only rows whose
 // license says commercial "yes" in data/licenses.json), plus the picture on the page.
 // Prices on the page are placeholders: nothing is for sale until the company, written
 // license terms and billing exist (see docs/bulk-data-license.md).
@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getLicenses, getSources, getEntities } from './data.js';
 import { exportable } from '../../scripts/lib/export.mjs';
+import { assemblePack, datapackage } from '../../scripts/lib/data-pack-repo.mjs';
+import { toCsv, OBS_COLUMNS, CHANGE_COLUMNS } from '../../scripts/lib/data-pack.mjs';
 
 export const BULK_PATH = '/bulk-data-license/';
 export const BULK_SAMPLE_PATH = '/bulk-data-license-sample.csv';
@@ -77,17 +79,30 @@ export function bulkPack() {
 }
 
 // The free sample: every resale-safe row for a few countries, CSV with license and citation columns.
+// The free sample: every pack row for a few countries, in exactly the pack's observations
+// format (row_id, tags, audience, quality flags, source and license columns).
 export function bulkSampleCsv() {
   const ids = new Set(SAMPLE_IDS);
-  const licenses = getLicenses();
-  const cols = ['entity_id', 'field_key', 'value_num', 'value_text', 'unit', 'period', 'as_of', 'source_id', 'license_id', 'license_name', 'method', 'url'];
-  const esc = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-  const text = (r) => r.value_num != null ? null : r.value_text ?? (r.value != null && typeof r.value !== 'object' ? r.value : r.value_num == null && r.value != null ? JSON.stringify(r.value) : null);
-  const rows = bulkPack().kept.filter((r) => ids.has(r.entity_id))
-    .sort((a, b) => a.entity_id.localeCompare(b.entity_id) || a.field_key.localeCompare(b.field_key) || String(a.period).localeCompare(String(b.period)));
-  const line = (r) => cols.map((c) => esc(c === 'value_text' ? text(r) : c === 'license_name' ? licenses.get(r.license_id)?.name : r[c])).join(',');
-  return [cols.join(','), ...rows.map(line)].join('\n') + '\n';
+  return toCsv(OBS_COLUMNS, bulkTable('observations').rows.filter((r) => ids.has(r.entity_id)));
 }
+
+// ---- The pack's tables (scripts/lib/data-pack-repo.mjs), built once per site build ----
+export const BULK_SCHEMA_PATH = '/bulk-data-license-datapackage.json';
+let tables;
+export const bulkTables = () => (tables ??= assemblePack({ buildDate: BULK_MODIFIED }));
+export const bulkTable = (name) => bulkTables().tables.find((t) => t.name === name);
+// File cards on the page, in this order; `id` picks the text in src/i18n/bulk-license/.
+export const BULK_FILES = ['countries', 'fields', 'sources', 'observations', 'latest', 'latest_wide', 'country_year', 'regional_averages', 'business_days', 'changes', 'docs'];
+export function bulkFiles() {
+  return BULK_FILES.map((id) => {
+    const t = bulkTable(id);
+    if (t) return { id, file: t.file, rows: t.rows.length, columns: t.columns.length, formats: t.jsonl ? ['CSV', 'Parquet', 'JSONL'] : ['CSV', 'Parquet'] };
+    if (id === 'changes') return { id, file: 'changes-since-last', rows: null, columns: CHANGE_COLUMNS.length, formats: ['CSV'] };
+    return { id, file: 'datapackage', rows: null, columns: null, formats: ['JSON', 'MD'] };
+  });
+}
+// The free schema: the pack's Frictionless descriptor with row counts, without the data.
+export const bulkDatapackage = () => datapackage(bulkTables(), { version: BULK_MODIFIED.replace(/-/g, '.') });
 
 // ---- The picture: rows in the resale-safe pack by source ---------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -183,5 +198,61 @@ export function bulkRowsSvg() {
 ${cols.map(([c, x]) => `<text class="th" x="${x}" y="${RH - 44}">${c}</text>`).join('')}
 ${body}
 <text class="f" x="24" y="${H - 18}">Diplomatica, CC BY 4.0 · Data: CIA World Factbook (public domain), UN WPP (CC BY 3.0 IGO), ILO, USDA, UCDP (CC BY 4.0) · diplomatica.io/bulk-data-license/</text>
+</svg>`;
+}
+
+// ---- The third picture: how the pack's tables join (real row counts) ---------------
+export const BULK_DIAGRAM_PATH = '/media/data/country-data-pack-tables-diagram.svg';
+const DW = 1000, DH = 600;
+export const bulkDiagramImage = () => ({
+  path: BULK_DIAGRAM_PATH, width: DW, height: DH,
+  name: 'How the tables in the Country Data Pack fit together',
+  alt: 'Diagram of the ten tables in the planned Diplomatica Country Data Pack: the fact table in the middle joins the country code lookup by place id and the field catalog by field key, with latest values, one row per country, country by year, regional averages and business days around them, and the change file and docs below.',
+  caption: 'How the tables in the Country Data Pack fit together',
+});
+export function bulkDiagramSvg() {
+  const f = new Map(bulkFiles().map((x) => [x.id, x]));
+  const rows = (id) => (f.get(id)?.rows != null ? `${n(f.get(id).rows)} rows` : 'every release');
+  const BH = 66;
+  // [id, label, x, y, joins on, main, width]
+  const boxes = [
+    ['observations', 'observations', 375, 262, null, true, 250],
+    ['countries', 'countries', 40, 262, 'entity_id', false, 250],
+    ['fields', 'fields', 710, 262, 'field_key', false, 250],
+    ['latest', 'latest', 40, 112, 'row_id', false, 250],
+    ['latest_wide', 'latest-wide', 375, 112, 'entity_id', false, 250],
+    ['country_year', 'country-year', 710, 112, 'entity_id', false, 250],
+    ['regional_averages', 'regional-averages', 40, 412, 'field_key', false, 215],
+    ['sources', 'sources', 271, 412, 'source_id', false, 215],
+    ['changes', 'changes-since-last', 502, 412, 'row_id', false, 215],
+    ['business_days', 'business-days', 733, 412, 'entity_id', false, 227],
+  ];
+  const c = (b) => [b[2] + b[6] / 2, b[3] + BH / 2];
+  const [cx, cy] = c(boxes[0]);
+  const lines = boxes.slice(1).map((b) => {
+    const [x, y] = c(b);
+    const mx = (x + cx) / 2, my = (y + cy) / 2;
+    return `<line class="ln" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/><rect class="kb" x="${mx - 38}" y="${my - 11}" width="76" height="20" rx="10"/><text class="k" x="${mx}" y="${my + 4}" text-anchor="middle">${b[4]}</text>`;
+  }).join('\n');
+  const box = (b) => `<rect class="${b[5] ? 'bx main' : 'bx'}" x="${b[2]}" y="${b[3]}" width="${b[6]}" height="${BH}" rx="12"/><text class="fn" x="${b[2] + 18}" y="${b[3] + 28}">${b[1]}</text><text class="rc" x="${b[2] + 18}" y="${b[3] + 50}">${rows(b[0])}</text>`;
+  const docs = ['datapackage.json', 'LICENSES.md', 'README.md', 'CHANGELOG.md', 'RELEASE.json', 'SHA256SUMS'];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DW} ${DH}" width="${DW}" height="${DH}" role="img" aria-labelledby="t d">
+<title id="t">How the tables in the Country Data Pack fit together</title>
+<desc id="d">${esc(boxes.map((b) => `${b[1]}: ${rows(b[0])}${b[4] ? `, joins observations on ${b[4]}` : ''}`).join('; '))}; docs: ${docs.join(', ')}.</desc>
+<style>
+.bg{fill:#0e1518}.h{font:700 22px ${FONT};fill:#f8f6f1}.s{font:14px ${FONT};fill:#9fb3b5}
+.bx{fill:#13282c;stroke:#2b4a4f;stroke-width:1.5}.main{fill:#163a3f;stroke:#6cc3c9;stroke-width:2.5}
+.fn{font:600 17px ui-monospace,Menlo,Consolas,monospace;fill:#f8f6f1}.rc{font:14px ${FONT};fill:#f3d9a4}
+.ln{stroke:#3d6a70;stroke-width:2;stroke-dasharray:5 5}.kb{fill:#0e1518;stroke:#3d6a70}.k{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#9fcfd2}
+.d{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#dfe7e8}.dl{font:600 12px ${FONT};fill:#6cc3c9;letter-spacing:.08em}.f{font:12px ${FONT};fill:#7d969a}
+</style>
+<rect class="bg" width="${DW}" height="${DH}" rx="14"/>
+<text class="h" x="40" y="46">Country Data Pack · ten tables, one id</text>
+<text class="s" x="40" y="72">Every table is CSV and Parquet. Tables join observations on the key shown on each line.</text>
+${lines}
+${boxes.map(box).join('\n')}
+<text class="dl" x="40" y="528">DOCS AND CHECKS</text>
+${docs.map((d, i) => `<text class="d" x="${40 + i * 155}" y="552">${d}</text>`).join('')}
+<text class="f" x="40" y="${DH - 18}">Diplomatica, CC BY 4.0 · row counts from the pack when the site was built · diplomatica.io/bulk-data-license/</text>
 </svg>`;
 }

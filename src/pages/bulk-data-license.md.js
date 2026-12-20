@@ -2,7 +2,7 @@
 import { SITE } from '../lib/data.js';
 import { CONTACT_EMAIL } from '../lib/seo.js';
 import { bulkStrings } from '../i18n/bulk-license.js';
-import { bulkPack, PLANS, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH } from '../lib/bulk-license.js';
+import { bulkPack, bulkFiles, PLANS, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH } from '../lib/bulk-license.js';
 
 export function GET() {
   const B = bulkStrings('en');
@@ -12,9 +12,13 @@ export function GET() {
   const plain = (html) => html.replaceAll('{email}', CONTACT_EMAIL).replace(/<[^>]+>/g, '');
   const usd = (v) => `$${n(v)}`;
   const lines = [
-    `# ${B.title}`, '', B.lede, '', plain(B.status), '', `Page: ${SITE}${BULK_PATH} · Free sample (CSV): ${SITE}${BULK_SAMPLE_PATH}`, '',
+    `# ${B.title}`, '', B.lede, '', plain(B.status), '', `Page: ${SITE}${BULK_PATH} · Free sample (CSV): ${SITE}${BULK_SAMPLE_PATH} · Free schema: ${SITE}${BULK_SCHEMA_PATH}`, '',
     `## ${B.statsH}`, '', `- ${x.rows} ${B.stats.rows}`, `- ${x.places} ${B.stats.places}`, `- ${x.fields} ${B.stats.fields}`, `- ${x.sources} ${B.stats.sources}`, `- ${p.minYear}–${p.maxYear} ${B.stats.years}`, '', B.statsNote, '',
     `## ${B.whyH}`, '', B.whyP, '', ...B.why.map(([t, d]) => `- **${t}**: ${d}`), '',
+    `## ${B.filesH}`, '', B.filesP, '', '| File | Formats | What it is | Size |', '| --- | --- | --- | --- |',
+    ...bulkFiles().map((f) => `| ${f.file} | ${f.formats.join(', ')} | **${B.files[f.id][0]}**: ${B.files[f.id][1]} | ${f.rows != null ? B.rowsN(n(f.rows)) : B.everyRelease} |`), '',
+    `${B.schemaLink}: ${SITE}${BULK_SCHEMA_PATH}. ${B.schemaNote}`, '',
+    `## ${B.flagsH}`, '', B.flagsP, '', ...B.flags.map(([t, d]) => `- **${t}**: ${d}`), '',
     `## ${B.packH}`, '', B.packP, '', '| Source | Dataset | License | Facts |', '| --- | --- | --- | --- |',
     ...p.sources.map((s) => `| ${s.publisher} | ${s.dataset} | ${s.license} | ${n(s.rows)} |`), '',
     `## ${B.outH}`, '', ...B.out(x).map((t) => `- ${t}`), '',

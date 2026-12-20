@@ -4,7 +4,7 @@
 // written here, never taken from data.
 export const EN = {
   link: 'Bulk data license',
-  llms: 'Bulk data license (planned paid plan: resale-safe files with commercial rights, history and a refresh schedule; not on sale yet)',
+  llms: "Bulk data license (planned paid plan: the resale-safe facts as ten ready-to-use tables with tags, quality flags, a code lookup, field catalog, numbered releases and commercial rights; not on sale yet)",
   title: 'Bulk Data License for Country Facts',
   h1: 'Bulk Data License',
   desc: (x) => `Planned yearly license for the resale-safe Diplomatica country data: ${x.rows} facts on ${x.places} places as files, with commercial rights, history and a set refresh schedule.`,
@@ -34,9 +34,9 @@ export const EN = {
   why: [
     ['Commercial clarity', 'A pack built only from sources whose licenses allow resale, a license and source on every row, and written terms your lawyers can sign off on.'],
     ['History', 'All 36 editions of the CIA World Factbook from 1990 to 2025, cleaned into one format (in preparation), plus the history of travel advisory levels we keep.'],
-    ['Freshness you can plan on', 'Monthly or weekly files, a change file that shows what moved since the last delivery, and a refresh schedule written into the license.'],
+    ["Numbered releases", "Files on a set schedule, each release numbered, with a change file that shows what moved since your last delivery, a changelog and checksums to verify every file."],
     ['Business-day calendars', 'Working days for 650+ national and regional calendars in 38 countries, including China’s make-up workdays, for payroll, HR and logistics.'],
-    ['Files that drop into your stack', 'CSV, JSON Lines and Parquet with stable field keys, one row per fact, delivered by download link or to your cloud bucket.'],
+    ["Files that drop into your stack", "CSV and Parquet for every table, JSON Lines for the full fact table, a standard data package file that describes every column, and stable field keys and row ids."],
   ],
 
   packH: 'Sources in the pack',
@@ -44,7 +44,7 @@ export const EN = {
   thSource: 'Source', thLicense: 'License', thRows: 'Facts',
   openLabel: 'no conditions',
   sample: (kb) => `Download a free sample (CSV, ${kb} KB)`,
-  sampleNote: 'Every resale-safe fact for Japan, Germany, Brazil and Kenya, with license and source columns.',
+  sampleNote: "Every resale-safe fact for Japan, Germany, Brazil and Kenya, in the same format as the pack’s fact table: tags, quality flags, source and license on every row.",
 
   outH: 'What is left out, and why',
   out: (x) => [
@@ -85,6 +85,41 @@ export const EN = {
     ['What is the Diplomatica bulk data license?', `A planned yearly license for the resale-safe Diplomatica country data as files: ${x.rows} facts on ${x.places} places from ${x.sources} sources, with written commercial rights, history and regular updates.`],
     ['Isn’t this data free already?', 'Yes. Every fact stays free on the website, the API, the MCP server and the open snapshot. The license is for commercial clarity, history, a refresh schedule and business-day calendars, delivered as files.'],
     ['Can I buy it now?', 'Not yet. Prices are placeholders and the license terms are being written. Email us to join the early list.'],
-    ['Which formats are planned?', 'CSV, JSON Lines and Parquet, one row per fact with its period, source, license and link, plus a change file with each delivery.'],
+    ["Which formats are planned?", "CSV and Parquet for every table, plus JSON Lines for the full fact table, with a datapackage.json that describes every column, a license file, a change file and checksums in each release."],
+    ["How is the data organized?", "As ten tables that join on one place id and one field key: a country code lookup, a field catalog, every fact with tags and quality flags, latest values with ranks, one row per country, a country-by-year panel, regional averages, business-day calendars, a change file and docs."],
   ],
+  // Contents of the pack (scripts/lib/data-pack.mjs): file cards, diagram, row flags.
+  filesH: "What’s in the box",
+  filesP: "Ten ready-to-use tables that join on one place id and one field key. Open them in a spreadsheet, a database or a notebook with no cleaning first.",
+  files: {
+    countries: ["Country code lookup", "ISO 2, 3 and numeric, UN M49, CIA and World Bank codes, continent, region, income group, currencies, web domain and capital."],
+    fields: ["Field catalog", "Every field’s definition, unit, topic tags, coverage, sources, licenses and update schedule."],
+    sources: ["Sources", "Publisher, dataset, license, update schedule and row count of every source."],
+    observations: ["Every fact", "One row per place, field, period and source, with tags and quality flags."],
+    latest: ["Latest values", "The newest value for each place and field, with rank, percentile and per-person figures."],
+    latest_wide: ["One row per country", "Spreadsheet-ready: a column for each number covered in 50 or more places."],
+    country_year: ["Country by year", "A panel for charts and models: one row per place and year, one source per series."],
+    regional_averages: ["Regional averages", "Mean, median, range and totals by continent, region, World Bank region and income group."],
+    business_days: ["Business days", "Every day from 2025 to 2028 for each national calendar: weekends, holidays and make-up working days."],
+    changes: ["Change file", "What was added, changed or removed since the last release, matched by a stable row id."],
+    docs: ["Docs and checks", "A standard data package file that describes every column, a license file with credit lines, a changelog and checksums."],
+  },
+  rowsN: (n) => `${n} rows`,
+  colsN: (n) => `${n} columns`,
+  everyRelease: "with every release",
+  diagramAlt: "Diagram of the ten tables in the planned Diplomatica Country Data Pack: the fact table in the middle joins the country code lookup by place id and the field catalog by field key, with latest values, one row per country, country by year, regional averages and business days around them, and the change file and docs below.",
+  diagramCaption: "How the tables in the Country Data Pack fit together",
+  diagramCredit: "Drawn from the pack when the site is built, with real row counts. Diagram: Diplomatica, CC BY 4.0.",
+  flagsH: "Tags and quality flags on every row",
+  flagsP: "Each fact comes labeled, so you can filter before you load it:",
+  flags: [
+    ["Topic tags", "Health, trade, energy, climate, calendar and many more, from the field catalog."],
+    ["Audience", "“general”, or “security” for military, conflict, sanctions and risk facts, so a children’s product can leave them out with one filter."],
+    ["Kind of number", "Official figure, estimate, forecast, or derived by us from cited inputs."],
+    ["Latest and out of date", "Marks the newest value for each place and field, and flags it when that value is more than five years old."],
+    ["Sources disagree", "Names any other source whose figure for the same place and year is more than 25% apart."],
+    ["Credit needed", "Shows whether the row’s license asks you to credit the source; the license file has the credit line."],
+  ],
+  schemaLink: "Free schema (datapackage.json)",
+  schemaNote: "Every table, column, type and key, for your engineers. No data inside.",
 };
