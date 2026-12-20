@@ -59,6 +59,15 @@ test('Refresh keeps the last published leaders while a new name waits for review
   assert.equal(ok.rows.get('hungary')[0].value.items[1].text, 'New Premier, since 9 May 2026');
 });
 
+test('Same person found without an office title keeps the published title', () => {
+  const previous = new Map([['hungary', published('András Baka', 'Péter Magyar')]]);
+  const { rows } = gate([c('hos', 'Q1', 'András Baka'), { ...c('hog', 'Q2', 'Péter Magyar'), office: null, via: 'direct' }], approved, noFactbook, [], previous);
+  assert.equal(rows.get('hungary')[0].value.items[1].label, 'Prime Minister of Hungary (head of government)');
+  // A different person gets the plain label.
+  const other = gate([c('hos', 'Q1', 'András Baka'), { ...c('hog', 'Q3', 'New Premier'), office: null }], [...approved, { entity_id: 'hungary', role: 'hog', person: 'Q3' }], noFactbook, [], previous);
+  assert.equal(other.rows.get('hungary')[0].value.items[1].label, 'Head of government');
+});
+
 test('Leader check: unlisted names and dropped roles fail', () => {
   const ok = new Map([['hungary', published('András Baka', 'Péter Magyar')]]);
   assert.deepEqual(checkPublished(ok, { approved, factbookText: noFactbook }), []);
