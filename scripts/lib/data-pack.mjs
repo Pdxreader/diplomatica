@@ -422,6 +422,6 @@ export const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('h
 
 // Frictionless Table Schema type of each column.
 const NUMBER_COLS = new Set(['value_num', 'per_person', 'percentile', 'mean', 'median', 'min', 'max', 'total', 'latitude', 'longitude', 'deaths_best', 'deaths_low', 'deaths_high', 'deaths_civilians', 'value_total_usd', 'value_mde_usd', 'total_usd', 'peace_security_usd', 'military_usd']);
-const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year', 'fiscal_year', 'events', 'entries', 'facts', 'tokens_est', 'location_precision', 'date_precision']);
-const BOOL_COLS = new Set(['is_latest', 'is_stale', 'attribution_required', 'rankable', 'is_weekend', 'is_holiday', 'is_working_day']);
+const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year', 'fiscal_year', 'events', 'entries', 'facts', 'tokens_est', 'location_precision', 'date_precision', 'level_native', 'level_norm', 'elevation_ft', 'runway_ft', 'checked_count', 'edition']);
+const BOOL_COLS = new Set(['is_latest', 'is_stale', 'attribution_required', 'rankable', 'is_weekend', 'is_holiday', 'is_working_day', 'regional', 'scheduled']);
 export const columnType = (c, numericKeys = new Set()) => (BOOL_COLS.has(c) ? 'boolean' : INT_COLS.has(c) ? 'integer' : NUMBER_COLS.has(c) || numericKeys.has(c) ? 'number' : c === 'date' ? 'date' : 'string');

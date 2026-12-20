@@ -30,7 +30,7 @@ export const DE = {
   whyP: 'Die Fakten selbst sind hier und im offenen Snapshot kostenlos. Die Lizenz bezahlt die Arbeit drumherum, die man schwer selbst leisten kann:',
   why: [
     ['Kommerzielle Klarheit', 'Ein Paket nur aus Quellen, deren Lizenz den Weiterverkauf erlaubt, mit Lizenz und Quelle in jeder Zeile und schriftlichen Bedingungen, die Ihre Rechtsabteilung freigeben kann.'],
-    ['Historie', 'Alle 36 Ausgaben des CIA World Factbook von 1990 bis 2025 in einem einheitlichen Format (in Vorbereitung), dazu die Historie der Reisewarnstufen, die wir führen.'],
+    ['Historie', 'Alle 36 Ausgaben des CIA World Factbook von 1990 bis 2025 in einem einheitlichen Format, dazu die Historie der Reisewarnstufen, die wir führen.'],
     ["Nummerierte Versionen", "Dateien nach festem Plan, jede Version nummeriert, mit einer Änderungsdatei seit Ihrer letzten Lieferung, einem Änderungsprotokoll und Prüfsummen für jede Datei."],
     ['Arbeitstagekalender', 'Arbeitstage für über 650 nationale und regionale Kalender in 38 Ländern, einschließlich der chinesischen Nachholarbeitstage, für Lohnabrechnung, Personalwesen und Logistik.'],
     ["Dateien, die in Ihr System passen", "CSV und Parquet für jede Tabelle, JSON Lines für die vollständige Faktentabelle, eine standardisierte Data-Package-Datei, die jede Spalte beschreibt, sowie stabile Feldschlüssel und Zeilen-IDs."],
@@ -120,10 +120,11 @@ export const DE = {
   schemaLink: "Kostenloses Schema (datapackage.json)",
   schemaNote: "Alle Tabellen, Spalten, Typen und Schlüssel, für Ihr Technikteam. Ohne Daten.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Zusatzpakete: Sicherheit und KI",
-  addonsP: "Zwei optionale Zusatzpakete für jeden Tarif, aus amtlichen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
+  addonsH: "Zusatzpakete: Sicherheit, Nachschlagewerk und KI",
+  addonsP: "Drei optionale Zusatzpakete für jeden Tarif, aus amtlichen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
   addonGroups: {
     security: ["Zusatzpaket Sicherheit und Compliance", "Für Analysten in Risiko, Compliance, Reisesicherheit und Verteidigung."],
+    reference: ["Zusatzpaket Nachschlagewerk", "Für Verlage, Reisebranche, Bildung und Forschungsteams, die Historie und Nachschlagetabellen brauchen."],
     ai: ["Zusatzpaket KI", "Für KI- und Agentenfirmen, die belegte Fakten brauchen, die ihre Modelle zitieren können."],
   },
   addonItems: {
@@ -132,6 +133,11 @@ export const DE = {
     arms: ["US-Rüstungsverkäufe", "Jeder dem US-Kongress gemeldete geplante Rüstungsverkauf ins Ausland: Käufer, geschätzter Wert und genannte Ausrüstung."],
     aid: ["US-Sicherheitshilfe", "US-Auslandshilfe nach Land und Jahr, mit Friedens- und Sicherheitshilfe und Militärhilfe getrennt ausgewiesen."],
     ports: ["Häfen", "Jeder Hafen im World Port Index: Größe, Tiefen, größtes zulässiges Schiff, Kräne, Reparaturen und Koordinaten."],
+    advisories: ["Historie der Reisewarnungen", "Jede von uns erfasste Warnstufe von 8 Regierungen (USA, Vereinigtes Königreich, Kanada, Japan, Niederlande, Neuseeland, Frankreich, Taiwan), auf einer gemeinsamen Skala von 1 bis 4, mit Ausgabedatum."],
+    airports: ["Flughäfen", "Große und mittlere Flughäfen sowie kleinere mit Linienflügen: IATA- und ICAO-Codes, Stadt, Koordinaten, Höhe und längste Piste."],
+    memberships: ["Mitgliedschaften in Bündnissen und Gruppen", "Mitglieder von NATO, EU, BRICS, OPEC, ASEAN, Afrikanischer Union und 11 weiteren Gruppen, mit Beitrittsdatum, jeweils mit der offiziellen Mitgliederzahl abgeglichen."],
+    regions: ["Regionale Feiertagskalender", "Wie sich der Kalender jedes Bundesstaats oder jeder Provinz vom nationalen unterscheidet, 2025 bis 2028, in 30 Ländern: zusätzliche und entfallende Feiertage sowie regionale Wochenenden."],
+    history: ["Factbook-Historie, 1990 bis 2025", "Jedes Feld aller 36 Ausgaben des CIA World Factbook, eine Zeile pro Ort, Ausgabe und Feld, mit über die Jahre vereinheitlichten Feldnamen."],
     grounding: ["KI-Grounding-Passagen", "Eine Passage pro Land und Thema, jeder Fakt nummeriert mit Quelle, Lizenz und Link, bereit zum Einbetten für die Suche."],
   },
   addonCount: (n) => `${n} Zeilen`,

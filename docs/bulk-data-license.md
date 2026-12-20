@@ -82,6 +82,19 @@ Before selling the security add-on: lawyer check of screening-list reuse (ITA AP
 silent on redistribution; the underlying lists are US government works) and of whether to
 offer individuals at all.
 
+## Reference add-on (second wave, Jed approved 2026-12-20)
+
+`scripts/lib/data-pack-reference.mjs`. Four tables come from data the site already holds, so
+`npm run build:pack` adds them with no download; the page counts them at build time.
+
+| Table | Built from | Notes |
+| --- | --- | --- |
+| travel-advisory-history | `data/advisories/history/` (8 issuers) | Only issuers whose licence is commercial "yes" (all 8 today; Germany and Australia are not collected). Key: place, issuer, retrieved_at, issued_at. |
+| airports | `datasets/ourairports/airports.json` (public domain) | Large/medium plus smaller ones with scheduled service, as on the site. |
+| alliance-memberships | Wikidata memberships (`datasets/wikidata-groups`) | Wikidata rows are "review" in the licence gate; a group goes in only when its count matches the person-checked official count in `data/groups.json` (all 17 on 2026-12-20). Labelled CC0, source `diplomatica-groups`. |
+| regional-holidays | `datasets/public-holidays/subdivisions/` | Differences from the national calendar (add, remove, weekend). |
+| factbook-history | MilkMp CIA World Factbooks Archive 1990-2025, pinned commit c956276 | `npm run fetch:pack-extras -- factbook-history` (or `FACTBOOK_ARCHIVE_DIR=<clone>`), writes `exports/raw/factbook-history/rows-<year>.jsonl.gz`. Text is US government work; archive says CC0 in the README and MIT in LICENSE, so the MIT notice is in LICENSES.md. Noise fields dropped (field_name_mappings IsNoise); about 20,000 rows for places we don't carry (former states such as Serbia and Montenegro, Netherlands Antilles) are left out. 1,041,068 rows, 261 places, 334 field names. |
+
 ## Before anything is sold
 
 1. The company (WA LLC) exists, and the site names it instead of the founder.
@@ -89,8 +102,7 @@ offer individuals at all.
    for CC BY / OGL rows, warranty and liability caps, term and renewal).
 3. A lawyer reviews `wb-wgi` (World Bank WGI is CC BY 4.0 but aggregates other surveys)
    and `ucdp-*` (CC BY 4.0) for resale, and confirms the `facts-cited` and Wikidata rules.
-4. The 1990-2025 Factbook history (36 editions, CC0 archive) is imported, since the page
-   lists it as "in preparation".
+4. US arms sales and ports are fetched, or their "in preparation" lines are dropped.
 5. Billing (Stripe or invoices) and delivery (signed download links or a bucket).
 6. Then replace the placeholder prices and the "Planned, not on sale yet" note in every
    language file (`src/i18n/bulk-license/{lang}.js`).

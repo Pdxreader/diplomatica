@@ -9,6 +9,7 @@ import path from 'node:path';
 import { getEntities, getFields, getSources, getLicenses, resolveFieldKey, CATEGORIES, SITE } from '../../src/lib/data.js';
 import { exportable } from './export.mjs';
 import { extraTables, EXTRA_SOURCES } from './data-pack-extras.mjs';
+import { referenceTables, referenceSource } from './data-pack-reference.mjs';
 import {
   tagRows, countryTable, tldOf, fieldCatalog, latestTable, wideFields, latestWide, countryYear, regionalTable, businessDays,
   columnType as columnTypeOf, NO_ATTRIBUTION, OBS_COLUMNS, COUNTRY_COLUMNS, FIELD_COLUMNS, LATEST_COLUMNS, REGIONAL_COLUMNS, BUSINESS_DAY_COLUMNS, CHANGE_COLUMNS, SCHEMA_VERSION,
@@ -77,6 +78,14 @@ export const DESCRIBE = {
   military_usd: 'Military assistance (FMF, IMET, peacekeeping, Defense-managed), current US dollars', chunk_id: 'Stable id of the passage', title: 'Passage title', text: 'Passage text with numbered citations',
   facts: 'Facts in the passage', source_ids: 'Sources cited, separated by ;', citations: 'JSON list of citations: n, row_id, field_key, period, source_id, license_id, url', tokens_est: 'Rough token count (characters / 4)',
   port_id: 'Stable id of the port (World Port Index number)',
+  issuer: 'Government that issued the advisory (us, uk, ca, jp, nl, nz, fr, tw)', issued_at: 'Date the issuer last changed or reissued the advice', retrieved_at: 'Date we recorded it',
+  level_native: 'Level on the issuer\'s own scale', level_norm: 'Common level, 1 (normal precautions) to 4 (do not travel)', regional: 'True when the level applies to part of the country only', level_text: 'The issuer\'s wording of the level',
+  ident: 'OurAirports identifier', iata: 'IATA code', icao: 'ICAO code', scheduled: 'Has scheduled passenger flights', city: 'City served', region: 'ISO 3166-2 region',
+  elevation_ft: 'Elevation, feet', runway_ft: 'Longest runway, feet', group_slug: 'Group id', group_name: 'Group short name', group_full_name: 'Group full name', group_kind: 'Kind of group (military, economic, political, regional)',
+  member_since: 'Date the member joined (accession or signature, as recorded)', checked_count: 'Official member count the list was checked against', evidence: 'Official source for a corrected join date',
+  region_code: 'ISO 3166-2 code of the state or province', region_name: 'State or province', change: 'add (regional holiday), remove (national holiday not kept) or weekend', holiday_id: 'Stable holiday id',
+  weekend: 'Regional weekend days where different (ISO weekday numbers, 1 = Monday, separated by ;)', status: 'predicted or confirmed by an official notice', release: 'Calendar library release used',
+  cia_code: 'CIA World Factbook (GEC) code in that edition', edition: 'Factbook edition year', field: 'Field name, made consistent across editions', field_original: 'Field name as printed in that edition', content: 'Field text as published',
   id: 'Source id', publisher: 'Publisher', dataset: 'Dataset name', license_name: 'License name', license_url: 'License text', cadence: 'How often the source publishes',
 };
 
@@ -138,12 +147,13 @@ export function assemblePack({ buildDate = new Date().toISOString().slice(0, 10)
   // Add-ons (scripts/lib/data-pack-extras.mjs): each needs its raw file in exports/raw/, except
   // the AI grounding passages, which are written from the latest values.
   if (withExtras) {
-    const extras = extraTables({ latest, sources, categories: CATEGORIES, site: SITE, noAttribution: NO_ATTRIBUTION });
+    const extras = [...extraTables({ latest, sources, categories: CATEGORIES, site: SITE, noAttribution: NO_ATTRIBUTION }), ...referenceTables({ commercialOk: (id) => licenses.get(id)?.commercial === 'yes' })];
     tables.push(...extras);
     const srcTable = tables.find((t) => t.name === 'sources');
     for (const x of extras) for (const id of new Set(x.rows.map((r) => r.source_id).filter(Boolean))) {
-      if (srcTable.rows.some((r) => r.id === id) || !EXTRA_SOURCES[id]) continue;
-      const s = EXTRA_SOURCES[id];
+      const s = EXTRA_SOURCES[id] ?? referenceSource(id);
+      const have = srcTable.rows.find((r) => r.id === id);
+      if (have || !s) continue;
       const lic = licenses.get(s.license_id) ?? {};
       srcTable.rows.push({ id, publisher: s.publisher, dataset: s.dataset, url: s.url, license_id: s.license_id, license_name: lic.name ?? null, license_url: lic.url ?? null, cadence: s.cadence, rows: x.rows.length });
     }

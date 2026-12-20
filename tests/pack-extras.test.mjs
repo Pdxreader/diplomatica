@@ -106,3 +106,41 @@ test('grounding passages cite every fact', () => {
   assert.equal(c.attribution_required, true);
   assert.equal(c.url, 'https://diplomatica.io/country/japan/');
 });
+
+// ---- Reference add-on (second wave) ------------------------------------------------
+import { sqlTuples, entityByGec } from '../scripts/pack-extras/factbook-history.mjs';
+import { advisoryRows, membershipRows, regionHolidayRows, airportRows } from '../scripts/lib/data-pack-reference.mjs';
+
+test('Factbook archive SQL tuples: quotes, NULLs, numbers and multi-line strings', () => {
+  const sql = "INSERT INTO T (a, b, c)\nVALUES\n  (1, N'It''s here', NULL),\n  (2, N'line one\nline two, with (parens)', 3.5);\nGO\n";
+  assert.deepEqual([...sqlTuples(sql)], [[1, "It's here", null], [2, 'line one\nline two, with (parens)', 3.5]]);
+  assert.equal(entityByGec([{ id: 'germany', gec: 'GM' }]).get('GM'), 'germany');
+});
+
+test('advisory history keeps only resale-safe issuers', () => {
+  const rows = advisoryRows([{ entity_id: 'x', snapshots: [
+    { issuer: 'us', level_native: 2, level_norm: 2, retrieved_at: '2026-12-15', issued_at: '2026-11-01', source_id: 'us-state-travel', license_id: 'public-domain-us-gov' },
+    { issuer: 'de', level_native: 1, level_norm: 1, retrieved_at: '2026-12-15', source_id: 'de-aa', license_id: 'aa-terms' },
+  ] }], (id) => id === 'public-domain-us-gov');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].issuer, 'us');
+  assert.equal(rows[0].regional, false);
+});
+
+test('memberships only for groups whose count matches the official count', () => {
+  const groups = [{ slug: 'a', name: 'A', expected: '2', joined: [{ id: 'p', evidence: 'https://example.org' }] }, { slug: 'b', name: 'B', expected: '3' }];
+  const obs = [{ entity_id: 'p', value: { items: [{ slug: 'a', since: '2000-01-01' }, { slug: 'b' }] } }, { entity_id: 'q', value: { items: [{ slug: 'a', since: '1999-01-01' }] } }];
+  const rows = membershipRows(groups, obs);
+  assert.deepEqual(rows.map((r) => [r.group_slug, r.entity_id]), [['a', 'q'], ['a', 'p']]);
+  assert.equal(rows[1].evidence, 'https://example.org');
+});
+
+test('regional holidays: added, removed and weekend-only regions', () => {
+  const rows = regionHolidayRows([{ entity_id: 'm', iso2: 'MY', source_id: 'public-holidays', license_id: 'mit', subdivisions: [
+    { code: '01', name: 'One', iso_3166_2: 'MY-01', add: [{ date: '2025-03-01', name: 'Day', holiday_id: 'd' }], remove: [{ date: '2025-05-01', name: 'Gone', holiday_id: 'g' }] },
+    { code: '02', name: 'Two', iso_3166_2: 'MY-02', weekend: [5, 6], add: [], remove: [] },
+  ] }]);
+  assert.deepEqual(rows.map((r) => [r.region_code, r.change]), [['MY-01', 'add'], ['MY-01', 'remove'], ['MY-02', 'weekend']]);
+  assert.equal(rows[2].weekend, '5;6');
+  assert.equal(airportRows({ places: { z: { airports: [{ ident: 'ZZZZ', name: 'Z', type: 'large', lat: 1, lon: 2 }] } } })[0].latitude, 1);
+});

@@ -27,6 +27,17 @@
         1946,
         2026
       ]
+    },
+    "factbook-history": {
+      "retrieved_at": "2026-12-20",
+      "rows": 1041068,
+      "places": 261,
+      "editions": 36,
+      "fields": 334,
+      "years": [
+        1990,
+        2025
+      ]
     }
   }
 }

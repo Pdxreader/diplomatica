@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT, readRaw } from './common.mjs';
 
-const FETCHERS = ['sanctions', 'conflict-events', 'arms-sales', 'foreign-aid', 'ports'];
+const FETCHERS = ['sanctions', 'conflict-events', 'arms-sales', 'foreign-aid', 'ports', 'factbook-history'];
 const only = process.argv.slice(2);
 for (const f of FETCHERS) {
   if (only.length && !only.includes(f)) continue;
@@ -27,5 +27,7 @@ add('conflict-events', 'events.json', (rows) => ({ rows: rows.length, places: pl
 add('arms-sales', 'notices.json', (rows) => ({ rows: rows.length, places: places(rows), years: span(rows, 'published') }));
 add('foreign-aid', 'aid-by-country.json', (rows) => ({ rows: rows.length, places: places(rows), years: span(rows, 'fiscal_year') }));
 add('ports', 'ports.json', (rows) => ({ rows: rows.length, places: places(rows) }));
+const fb = readRaw('factbook-history', 'meta.json');
+if (fb) s['factbook-history'] = { retrieved_at: fb.retrieved_at, rows: fb.rows, places: fb.places, editions: fb.editions, fields: fb.fields, years: fb.years };
 fs.writeFileSync(path.join(ROOT, 'data/pack-extras-summary.json'), JSON.stringify({ note: 'Counts only, written by npm run fetch:pack-extras. The add-on data itself is sold in the Country Data Pack and not published.', built: new Date().toISOString().slice(0, 10), addons: s }, null, 2) + '\n');
 console.log('pack extras summary:', JSON.stringify(s));

@@ -33,7 +33,7 @@ export const EN = {
   whyP: 'The facts themselves are free here and in the open snapshot. The license is for the work around them that is hard to build yourself:',
   why: [
     ['Commercial clarity', 'A pack built only from sources whose licenses allow resale, a license and source on every row, and written terms your lawyers can sign off on.'],
-    ['History', 'All 36 editions of the CIA World Factbook from 1990 to 2025, cleaned into one format (in preparation), plus the history of travel advisory levels we keep.'],
+    ['History', 'All 36 editions of the CIA World Factbook from 1990 to 2025, cleaned into one format, plus the history of travel advisory levels we keep.'],
     ["Numbered releases", "Files on a set schedule, each release numbered, with a change file that shows what moved since your last delivery, a changelog and checksums to verify every file."],
     ['Business-day calendars', 'Working days for 650+ national and regional calendars in 38 countries, including China’s make-up workdays, for payroll, HR and logistics.'],
     ["Files that drop into your stack", "CSV and Parquet for every table, JSON Lines for the full fact table, a standard data package file that describes every column, and stable field keys and row ids."],
@@ -123,10 +123,11 @@ export const EN = {
   schemaLink: "Free schema (datapackage.json)",
   schemaNote: "Every table, column, type and key, for your engineers. No data inside.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Add-ons: security and AI",
-  addonsP: "Two optional add-ons for any plan, built from official sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
+  addonsH: "Add-ons: security, reference and AI",
+  addonsP: "Three optional add-ons for any plan, built from official sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
   addonGroups: {
     security: ["Security and compliance add-on", "For risk, compliance, travel security and defence analysts."],
+    reference: ["Reference add-on", "For publishers, travel, education and research teams that need history and lookups."],
     ai: ["AI add-on", "For AI and agent companies that need cited facts their models can quote."],
   },
   addonItems: {
@@ -135,6 +136,11 @@ export const EN = {
     arms: ["US arms sales", "Each proposed US Foreign Military Sale notified to Congress: buyer, estimated value and the equipment named."],
     aid: ["US security aid", "US foreign aid by country and year, with peace and security and military assistance split out."],
     ports: ["Ports", "Every port in the World Port Index: harbor size, depths, largest ship it takes, cranes, repairs and coordinates."],
+    advisories: ["Travel advisory history", "Every advisory level we have recorded from 8 governments (US, UK, Canada, Japan, Netherlands, New Zealand, France, Taiwan), on one 1 to 4 scale, with issue dates."],
+    airports: ["Airports", "Large and medium airports, plus smaller ones with scheduled flights: IATA and ICAO codes, city, coordinates, elevation and longest runway."],
+    memberships: ["Alliance and group memberships", "Members of NATO, the EU, BRICS, OPEC, ASEAN, the African Union and 11 other groups, with join dates, each checked against the official member count."],
+    regions: ["Regional holiday calendars", "How each state or province calendar differs from the national one, 2025 to 2028, in 30 countries: added and dropped holidays and regional weekends."],
+    history: ["Factbook history, 1990 to 2025", "Every field of all 36 CIA World Factbook editions, one row per place, edition and field, with field names made consistent across the years."],
     grounding: ["AI grounding passages", "One passage per country and topic, each fact numbered with its source, license and link, ready to embed for retrieval."],
   },
   addonCount: (n) => `${n} rows`,

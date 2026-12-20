@@ -30,7 +30,7 @@ export const ES = {
   whyP: 'Los datos en sí son gratuitos aquí y en la instantánea abierta. La licencia cubre el trabajo que los rodea y que es difícil hacer por cuenta propia:',
   why: [
     ['Claridad comercial', 'Un paquete formado solo por fuentes cuya licencia permite la reventa, con licencia y fuente en cada fila, y términos por escrito que su equipo legal pueda aprobar.'],
-    ['Historial', 'Las 36 ediciones del CIA World Factbook de 1990 a 2025, unificadas en un solo formato (en preparación), más el historial de niveles de alerta de viaje que conservamos.'],
+    ['Historial', 'Las 36 ediciones del CIA World Factbook de 1990 a 2025, unificadas en un solo formato, más el historial de niveles de alerta de viaje que conservamos.'],
     ["Versiones numeradas", "Archivos con un calendario fijo, cada versión numerada, con un archivo de cambios que muestra qué se movió desde su última entrega, un registro de cambios y sumas de verificación para cada archivo."],
     ['Calendarios laborables', 'Días hábiles de más de 650 calendarios nacionales y regionales en 38 países, incluidos los días laborables de recuperación de China, para nóminas, RR. HH. y logística.'],
     ["Archivos que encajan en su sistema", "CSV y Parquet para cada tabla, JSON Lines para la tabla completa de datos, un archivo de paquete de datos estándar que describe cada columna, y claves de campo e identificadores de fila estables."],
@@ -120,10 +120,11 @@ export const ES = {
   schemaLink: "Esquema gratuito (datapackage.json)",
   schemaNote: "Todas las tablas, columnas, tipos y claves, para su equipo técnico. No contiene datos.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Complementos: seguridad e IA",
-  addonsP: "Dos complementos opcionales para cualquier plan, creados a partir de fuentes oficiales cuyas condiciones permiten la reventa. Usan el mismo formato y los mismos identificadores de lugar, así que se unen a las tablas principales.",
+  addonsH: "Complementos: seguridad, referencia e IA",
+  addonsP: "Tres complementos opcionales para cualquier plan, creados con fuentes oficiales cuyas condiciones permiten la reventa. Llegan en el mismo formato y con los mismos identificadores de lugar, así que se unen a las tablas principales.",
   addonGroups: {
     security: ["Complemento de seguridad y cumplimiento", "Para analistas de riesgo, cumplimiento normativo, seguridad de viajes y defensa."],
+    reference: ["Complemento de referencia", "Para editoriales, viajes, educación y equipos de investigación que necesitan historial y tablas de consulta."],
     ai: ["Complemento de IA", "Para empresas de IA y agentes que necesitan datos citados que sus modelos puedan referenciar."],
   },
   addonItems: {
@@ -132,6 +133,11 @@ export const ES = {
     arms: ["Ventas de armas de EE. UU.", "Cada venta militar al extranjero propuesta y notificada al Congreso de EE. UU.: comprador, valor estimado y equipo mencionado."],
     aid: ["Ayuda de seguridad de EE. UU.", "Ayuda exterior de EE. UU. por país y año, con la ayuda de paz y seguridad y la militar desglosadas."],
     ports: ["Puertos", "Cada puerto del World Port Index: tamaño, profundidades, buque máximo admitido, grúas, reparaciones y coordenadas."],
+    advisories: ["Historial de alertas de viaje", "Cada nivel de alerta que hemos registrado de 8 gobiernos (EE. UU., Reino Unido, Canadá, Japón, Países Bajos, Nueva Zelanda, Francia y Taiwán), en una escala común de 1 a 4, con fechas de emisión."],
+    airports: ["Aeropuertos", "Aeropuertos grandes y medianos, más los pequeños con vuelos regulares: códigos IATA e ICAO, ciudad, coordenadas, altitud y pista más larga."],
+    memberships: ["Membresías en alianzas y grupos", "Miembros de la OTAN, la UE, los BRICS, la OPEP, la ASEAN, la Unión Africana y otros 11 grupos, con fechas de ingreso, cada uno cotejado con el número oficial de miembros."],
+    regions: ["Calendarios de feriados regionales", "En qué se diferencia el calendario de cada estado o provincia del nacional, de 2025 a 2028, en 30 países: feriados añadidos y quitados y fines de semana regionales."],
+    history: ["Historial del Factbook, 1990 a 2025", "Cada campo de las 36 ediciones del CIA World Factbook, una fila por lugar, edición y campo, con nombres de campo unificados a lo largo de los años."],
     grounding: ["Pasajes de anclaje para IA", "Un pasaje por país y tema, con cada dato numerado junto a su fuente, licencia y enlace, listo para incrustar en sistemas de recuperación."],
   },
   addonCount: (n) => `${n} filas`,

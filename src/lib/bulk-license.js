@@ -8,6 +8,7 @@ import path from 'node:path';
 import { getLicenses, getSources, getEntities } from './data.js';
 import { exportable } from '../../scripts/lib/export.mjs';
 import { assemblePack, datapackage } from '../../scripts/lib/data-pack-repo.mjs';
+import { referenceTables } from '../../scripts/lib/data-pack-reference.mjs';
 import { toCsv, OBS_COLUMNS, CHANGE_COLUMNS } from '../../scripts/lib/data-pack.mjs';
 
 export const BULK_PATH = '/bulk-data-license/';
@@ -105,12 +106,18 @@ export function bulkFiles() {
 // summary only; the add-on data is never part of the site build.
 export const BULK_ADDONS = [
   ['security', [['sanctions', 'sanctions'], ['events', 'conflict-events'], ['arms', 'arms-sales'], ['aid', 'foreign-aid'], ['ports', 'ports']]],
+  ['reference', [['advisories', 'ref:travel_advisories'], ['airports', 'ref:airports'], ['memberships', 'ref:memberships'], ['regions', 'ref:regional_holidays'], ['history', 'factbook-history']]],
   ['ai', [['grounding', null]]],
 ];
 export function bulkAddons() {
   const sum = fs.existsSync(path.join(ROOT, 'data/pack-extras-summary.json')) ? readJson('data/pack-extras-summary.json').addons : {};
   const chunks = () => { const p = bulkTables(); return new Set(p.tables.find((t) => t.name === 'latest').rows.map((r) => `${r.entity_id}|${r.category}`)).size; };
-  return BULK_ADDONS.map(([group, items]) => ({ group, items: items.map(([id, key]) => ({ id, rows: key ? sum[key]?.rows ?? null : chunks() })) }));
+  // The reference tables built from site data are counted here; the Factbook history (a
+  // download) is counted in the summary, like the other fetched add-ons.
+  const lic = getLicenses();
+  const ref = new Map(referenceTables({ commercialOk: (id) => lic.get(id)?.commercial === 'yes', withHistory: false }).map((t) => [`ref:${t.name}`, t.rows.length]));
+  const rows = (key) => (key == null ? chunks() : key.startsWith('ref:') ? ref.get(key) ?? null : sum[key]?.rows ?? null);
+  return BULK_ADDONS.map(([group, items]) => ({ group, items: items.map(([id, key]) => ({ id, rows: rows(key) })) }));
 }
 
 // The free schema: the pack's Frictionless descriptor with row counts, without the data.
