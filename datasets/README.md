@@ -152,8 +152,13 @@ shown free on the site but never ends up in files we sell.
   leader is published only when the Factbook's final edition names the same person in the same role,
   or when the change is listed in `approved.json` with the news or official page it was checked
   against. Where Wikidata is wrong, `corrections.json` names the checked officeholder; a correction
-  applies only while Wikidata still shows the person it replaced. Everything else is listed in `review.json` and that page keeps the Factbook text. To
-  approve a change, add it to `approved.json` and run `npm run refresh:leaders -- --offline`.
+  applies only while Wikidata still shows the person it replaced. Everything else is listed in `review.json`; that page keeps its last published leaders (or the
+  Factbook text if it never had any). A role Wikidata stops returning is also listed in `review.json`
+  and the last published leaders stay. To approve a change, add it to `approved.json` and run
+  `npm run refresh:leaders -- --offline`. `npm run check:leaders` (run in CI and before the refresh
+  commits) fails if a published name is not justified or a published role disappears; a role that
+  really ended goes in `allowed-removals.json` with an evidence URL. Refresh workflows never commit to
+  the branch they ran on (see `.github/workflows/refresh-data.yml`).
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.
 - `iana-tz/`, `public-holidays/`: time zones, UTC offset, daylight saving (next clock changes), the capital's
