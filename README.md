@@ -4,6 +4,61 @@ Clear, cited facts about every country, for people and AI agents. The base layer
 final edition of the CIA *World Factbook* (public domain; discontinued February 2026).
 New datasets slot in beside it.
 
+## MCP server
+
+A free, remote MCP server for cited country facts: 261 countries, territories and oceans. No key, no account, read-only.
+
+- **URL:** `https://diplomatica.io/mcp` (Streamable HTTP, no authentication)
+- **Registry:** `io.diplomatica/factbook` in the official MCP Registry
+- **Docs:** <https://diplomatica.io/mcp-server/>
+
+Every value comes back with its period, source, license and a link to the page, so assistants can quote and cite it.
+
+### Configure
+
+VS Code / GitHub Copilot (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "diplomatica": { "type": "http", "url": "https://diplomatica.io/mcp" }
+  }
+}
+```
+
+Claude Code: `claude mcp add --transport http diplomatica https://diplomatica.io/mcp`
+
+Any other client: add `https://diplomatica.io/mcp` as a Streamable HTTP server.
+
+### Tools (all read-only)
+
+| Tool | What it does |
+| --- | --- |
+| `search_countries` | Find countries by name in 9 languages |
+| `get_country` | Full country profile: geography, people, government, economy and more |
+| `get_facts` | Specific fields for one or more countries |
+| `rank_countries` | Rank countries by about 300 numeric fields (population, GDP, life expectancy...) |
+| `list_fields` | List the fields you can ask for |
+| `resolve_cia_factbook_link` | Turn a dead cia.gov World Factbook link into the working page, with an archived copy and a citation |
+| `get_travel_advisories` | Current government travel advice on one 1-4 scale |
+| `get_advisory_alerts` | Recent travel advisory level changes |
+| `get_advisory_history` | Advisory history for a country |
+| `get_holiday_calendar` | Public holidays and make-up working days |
+| `is_working_day` | Is a date a working day in a country |
+| `add_working_days` | Add working days to a date |
+| `count_working_days` | Count working days between two dates |
+| `get_local_time` | Current time and time zones in a country |
+| `get_food_trade` | Crop production and trade by country |
+| `recent_changes` | What changed: new leaders, advisories, sanctions, data refreshes |
+
+### Example prompts
+
+- "Compare Japan and South Korea on GDP per capita and life expectancy, with sources."
+- "Is 26 December a working day in Germany? Add 10 working days to 20 December in China."
+- "This citation links to cia.gov/library/publications/the-world-factbook/geos/fr.html. Where does it point now?"
+
+More client setups and agent templates: <https://github.com/Pdxreader/diplomatica-examples>.
+
 ## What's here
 
 - **Static site** (Astro): home with search, `/countries/`, `/country/{id}/`, `/fields/`,
