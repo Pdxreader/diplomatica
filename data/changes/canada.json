@@ -1,5 +1,67 @@
 [
  {
+  "date": "2026-12-21",
+  "entity_id": "canada",
+  "field_key": "transportation.airports_large",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 17,
+   "value_num": 17,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-21",
+   "as_of": "2026-12-21",
+   "retrieved_at": "2026-12-21",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 15,
+   "value_num": 15,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "54936be"
+ },
+ {
+  "date": "2026-12-21",
+  "entity_id": "canada",
+  "field_key": "transportation.airports_scheduled",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-11",
+   "as_of": "2026-12-11",
+   "retrieved_at": "2026-12-11",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 296,
+   "value_num": 296,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "next": {
+   "period": "2026-12-21",
+   "as_of": "2026-12-21",
+   "retrieved_at": "2026-12-21",
+   "source_id": "ourairports",
+   "license_id": "public-domain-dedication",
+   "method": "reported",
+   "value": 294,
+   "value_num": 294,
+   "unit": "airports",
+   "url": "https://ourairports.com/data/"
+  },
+  "commit": "54936be"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "canada",
   "field_key": "agriculture.coffee_consumption",
