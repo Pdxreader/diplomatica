@@ -2,6 +2,11 @@
  "note": "Built by scripts/build-monitor-sources.mjs from git history: when each source dataset was added (the starting set is left out).",
  "data": [
   {
+   "source_id": "nrcan-rivers",
+   "date": "2026-12-21",
+   "commit": "d183ca01"
+  },
+  {
    "source_id": "fr-conseils-voyageurs",
    "date": "2026-12-18",
    "commit": "4406f868"
