@@ -1,0 +1,12 @@
+{
+  "id": "checked-corrections",
+  "publisher": "Diplomatica",
+  "dataset": "Corrections to Factbook entries, checked by hand against the source named on each fact",
+  "url": "https://diplomatica.io/corrections/",
+  "license_id": "facts-cited",
+  "cadence": "as errors are found",
+  "priority": 60,
+  "last_checked": "2026-12-21",
+  "short_name": "Checked corrections",
+  "note": "Used when a Factbook entry is wrong or out of date. Each row links to the page the corrected detail came from; the original Factbook row stays unchanged in datasets/cia-factbook."
+}
