@@ -48,7 +48,7 @@ Any other client: add `https://diplomatica.io/mcp` as a Streamable HTTP server.
 | `add_working_days` | Add working days to a date |
 | `count_working_days` | Count working days between two dates |
 | `get_local_time` | Current time and time zones in a country |
-| `get_food_trade` | Crop production and trade by country |
+| `get_food_trade` | Production, use and trade of major crops and meats by country |
 | `recent_changes` | What changed: new leaders, advisories, sanctions, data refreshes |
 
 ### Example prompts
