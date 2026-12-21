@@ -1,0 +1,72 @@
+[
+  {
+    "entity_id": "canada",
+    "field_key": "geography.major_watersheds",
+    "value": {
+      "note": "watersheds shared with the US shown with *",
+      "items": [
+        {
+          "label": "Atlantic Ocean drainage",
+          "text": "Saint Lawrence and Great Lakes* (839,200 sq km in Canada, 8.4% of the country; 1,344,200 sq km in total)"
+        },
+        {
+          "label": "Hudson Bay drainage",
+          "text": "Nelson* (892,300 sq km in Canada, 8.9% of the country), Churchill (281,300 sq km in Canada, 2.8% of the country)"
+        },
+        {
+          "label": "Arctic Ocean drainage",
+          "text": "Mackenzie (1,805,200 sq km in Canada, 18.1% of the country)"
+        },
+        {
+          "label": "Pacific Ocean drainage",
+          "text": "Yukon* (323,800 sq km in Canada, 3.2% of the country; 839,200 sq km in total), Fraser* (232,300 sq km in Canada, 2.3% of the country; 233,100 sq km in total), Columbia* (102,800 sq km in Canada, 1.0% of the country; 671,300 sq km in total)"
+        },
+        {
+          "label": "Gulf of Mexico drainage",
+          "text": "Mississippi* (27,800 sq km in Canada, 0.3% of the country; 3,247,800 sq km in total)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": null,
+    "as_of": "2004-04-06",
+    "source_id": "nrcan-rivers",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Canadian areas come first because most of some shared basins lies in the US. Percentages are Diplomatica's, using Canada's total area of 9,984,670 sq km. The Nelson figure is from Statistics Canada (Canada Year Book 2012). This replaces the Factbook entry, which gave Canada's part of the Yukon basin as 823,800 sq km.",
+    "retrieved_at": "2026-12-21",
+    "release": "The Atlas of Canada: Rivers",
+    "url": "https://web.unbc.ca/~sdery/datafiles/rivers.html"
+  },
+  {
+    "entity_id": "united-states",
+    "field_key": "geography.major_watersheds",
+    "value": {
+      "note": "watersheds shared with Canada shown with *",
+      "items": [
+        {
+          "label": "Atlantic Ocean drainage",
+          "text": "<em>(Gulf of America)</em> Mississippi* (3,220,000 sq km in the US; 3,247,800 sq km in total), Rio Grande (607,965 sq km in total, shared with Mexico), <em>(Gulf of Saint Lawrence)</em> Saint Lawrence and Great Lakes* (505,000 sq km in the US; 1,344,200 sq km in total)"
+        },
+        {
+          "label": "Pacific Ocean drainage",
+          "text": "Columbia* (568,500 sq km in the US; 671,300 sq km in total), Yukon* (515,400 sq km in the US; 839,200 sq km in total), Colorado (703,148 sq km in total, shared with Mexico)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": null,
+    "as_of": "2004-04-06",
+    "source_id": "nrcan-rivers",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Basins shared with Canada are from the Atlas of Canada; the Rio Grande and Colorado totals are from the CIA World Factbook, final edition. This replaces the Factbook entry, which gave the US part of the Yukon basin as 23,820 sq km.",
+    "retrieved_at": "2026-12-21",
+    "release": "The Atlas of Canada: Rivers",
+    "url": "https://web.unbc.ca/~sdery/datafiles/rivers.html"
+  }
+]
