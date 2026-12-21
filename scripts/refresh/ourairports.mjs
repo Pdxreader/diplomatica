@@ -68,8 +68,20 @@ export function longestRunways(csv) {
   return m;
 }
 
+// Records that OurAirports volunteers have marked as duplicates but not yet closed
+// ("[Duplicate] ...", "(Duplicate)YEG", "(Misplaced duplicate?) ..."), and stub
+// records named only with another airport's IATA code (CA-1292 "YEG"). Left out of
+// counts, lists and maps; reported upstream instead.
+export function junkRecords(list) {
+  const iata = new Set(list.map((a) => a.iata_code).filter(Boolean));
+  return new Set(list.filter((a) => /duplicate/i.test(a.name)
+    || (iata.has(a.name.trim()) && a.iata_code !== a.name.trim())).map((a) => a.ident));
+}
+
 export function build(csv, runways = new Map()) {
-  const list = parseCsv(csv).filter((a) => TYPES.includes(a.type));
+  const all = parseCsv(csv).filter((a) => TYPES.includes(a.type));
+  const junk = junkRecords(all);
+  const list = all.filter((a) => !junk.has(a.ident));
   const by = new Map();
   for (const a of list) {
     const id = entityOf(a);
