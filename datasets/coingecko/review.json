@@ -12,7 +12,7 @@
       "id": "usds",
       "symbol": "USDS",
       "name": "USDS",
-      "market_cap_rank": 14
+      "market_cap_rank": 13
     },
     {
       "id": "whitebit",
@@ -48,7 +48,7 @@
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 34
+      "market_cap_rank": 33
     },
     {
       "id": "ondo-us-dollar-yield",
@@ -66,13 +66,13 @@
       "id": "usd1-wlfi",
       "symbol": "USD1",
       "name": "USD1",
-      "market_cap_rank": 39
+      "market_cap_rank": 40
     },
     {
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 43
+      "market_cap_rank": 42
     },
     {
       "id": "falcon-finance",
@@ -81,15 +81,15 @@
       "market_cap_rank": 48
     },
     {
-      "id": "venice-token",
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "market_cap_rank": 50
-    },
-    {
       "id": "open-usd",
       "symbol": "OUSD",
       "name": "Open USD",
+      "market_cap_rank": 50
+    },
+    {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
       "market_cap_rank": 51
     },
     {
@@ -117,9 +117,9 @@
       "market_cap_rank": 56
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 57
     },
     {
@@ -129,15 +129,15 @@
       "market_cap_rank": 58
     },
     {
-      "id": "morpho",
-      "symbol": "MORPHO",
-      "name": "Morpho",
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
       "market_cap_rank": 59
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
+      "id": "morpho",
+      "symbol": "MORPHO",
+      "name": "Morpho",
       "market_cap_rank": 60
     },
     {
@@ -162,13 +162,13 @@
       "id": "aster-2",
       "symbol": "ASTER",
       "name": "Aster",
-      "market_cap_rank": 65
+      "market_cap_rank": 64
     },
     {
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 67
+      "market_cap_rank": 66
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -183,15 +183,15 @@
       "market_cap_rank": 75
     },
     {
-      "id": "sofiusd",
-      "symbol": "SOFID",
-      "name": "SoFiUSD",
-      "market_cap_rank": 76
-    },
-    {
       "id": "societe-generale-forge-eurcv",
       "symbol": "EURCV",
       "name": "EUR CoinVertible",
+      "market_cap_rank": 76
+    },
+    {
+      "id": "sofiusd",
+      "symbol": "SOFID",
+      "name": "SoFiUSD",
       "market_cap_rank": 77
     },
     {
@@ -207,33 +207,33 @@
       "market_cap_rank": 79
     },
     {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 81
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "market_cap_rank": 82
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 84
+      "market_cap_rank": 83
     },
     {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
       "market_cap_rank": 85
     },
     {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
+      "id": "pancakeswap-token",
+      "symbol": "CAKE",
+      "name": "PancakeSwap",
       "market_cap_rank": 89
     },
     {
@@ -241,6 +241,12 @@
       "symbol": "USD0",
       "name": "Usual USD",
       "market_cap_rank": 90
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
+      "market_cap_rank": 91
     },
     {
       "id": "euro-coin",
@@ -252,31 +258,25 @@
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 93
-    },
-    {
-      "id": "pancakeswap-token",
-      "symbol": "CAKE",
-      "name": "PancakeSwap",
       "market_cap_rank": 94
-    },
-    {
-      "id": "true-usd",
-      "symbol": "TUSD",
-      "name": "TrueUSD",
-      "market_cap_rank": 95
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 96
+      "market_cap_rank": 95
+    },
+    {
+      "id": "true-usd",
+      "symbol": "TUSD",
+      "name": "TrueUSD",
+      "market_cap_rank": 97
     },
     {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 97
+      "market_cap_rank": 98
     },
     {
       "id": "eutbl",
