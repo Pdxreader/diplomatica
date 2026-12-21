@@ -32,6 +32,9 @@ const value = (s) => {
   return s.extra ? `${v} ${P.fromBots(num(lang, s.extra))}` : v;
 };
 const srcHref = (k) => PRESS_SOURCES[k].url;
+// Quick answers: [[words]] link to the brand guide; the JSON-LD gets the plain text.
+const plain = (a) => a.replace(/\[\[|\]\]/g, '');
+const parts = (a) => a.split(/\[\[|\]\]/);
 
 const updates = PRESS_UPDATES.map((u) => {
   const T = P.updates[u.id];
@@ -61,7 +64,7 @@ const jsonld = [
     temporalCoverage: `${u.period.from}/${u.period.to}`,
   })),
   breadcrumbs([['Diplomatica', L('/')], [P.crumb, L('/press/')]]),
-  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hl, dateModified: PRESS_MODIFIED, mainEntity: P.qa.map(([q, a], i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a, url: `${url}#q${i + 1}` } })) },
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hl, dateModified: PRESS_MODIFIED, mainEntity: P.qa.map(([q, a], i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a), url: `${url}#q${i + 1}` } })) },
 ];
 const markdown = lang === 'en' ? '/press.md' : undefined;
 ---
@@ -149,7 +152,7 @@ const markdown = lang === 'en' ? '/press.md' : undefined;
 
     <section id="quick" class="answers prose" aria-labelledby="h-quick">
       <h2 id="h-quick">{P.quickH}</h2>
-      {P.qa.map(([q, a], i) => <div class="qa" id={`q${i + 1}`}><h3>{q}</h3><p>{a}</p></div>)}
+      {P.qa.map(([q, a], i) => <div class="qa" id={`q${i + 1}`}><h3>{q}</h3><p>{parts(a).map((t, k) => (k % 2 ? <a href={L('/brand/')}>{t}</a> : t))}</p></div>)}
     </section>
   </div>
 </Base>
