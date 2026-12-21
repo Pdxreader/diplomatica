@@ -21,6 +21,7 @@ export const LIST_FIELDS = {
   'geography.natural_hazards': { sep: ';' },
   'geography.major_rivers': { sep: ';' },
   'geography.major_aquifers': { sep: ',' },
+  'geography.major_watersheds': { sep: ',' },
   'geography.major_lakes': { sep: ';' },
   'people.major_urban_areas_population': { sep: ',', merge: /^[^\d]/ },
   'environment.environmental_issues': { sep: ';' },
