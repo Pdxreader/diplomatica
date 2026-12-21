@@ -13,6 +13,7 @@
   {"issuer":"tw","level_native":1,"level_text":"Level 1 grey: reminder (灰色提醒)","level_norm":1,"regional":false,"issued_at":"2024-08-20","retrieved_at":"2026-12-18","url":"https://www.boca.gov.tw/sp-trwa-content-2619-dd33a-1.html","source_id":"tw-boca-travel","license_id":"tw-ogdl-1.0"},
   {"issuer":"ca","level_native":0,"level_text":"Take normal security precautions","level_norm":1,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://travel.gc.ca/destinations/san-marino","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-19","retrieved_at":"2026-12-19","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-20","retrieved_at":"2026-12-20","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-20","retrieved_at":"2026-12-20","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }
