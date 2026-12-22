@@ -133,7 +133,7 @@ export function quickAnswers(e, entities = []) {
   if (leaders?.[0]) {
     const role = leaders[0].label.replace(/\s*\(.*\)$/, '').replace(/^Head of state$/i, 'head of state');
     const asOf = stamp({ ...v.get('government.leaders'), source_id: 'cia-factbook-final' }).replace(/^ \(|\)$/g, '');
-    const line = (it, r) => `${/ of (the )?[A-Z]/.test(r) ? r : `${lc(r)} of ${the}`} is ${strip(it.text).replace(/, since /, ', in office since ')}`;
+    const line = (it, r) => `${/ of (the )?[A-Z]/.test(r) ? r : `${lc(r)} of ${the}`} ${/^(co-|captains )/i.test(r) && / and /.test(it.text) ? 'are' : 'is'} ${strip(it.text).replace(/, since /, ', in office since ')}`;
     // When the head of state and head of government differ, name both (a monarch and a prime minister).
     const gov = !/head of government/i.test(leaders[0].label) && leaders.slice(1).find((i) => /head of government/i.test(i.label));
     add('basics', 'government.leaders', `Who leads ${the}?`, `${asOf ? `As of ${asOf}, the` : 'The'} ${line(leaders[0], role)}.${gov ? ` The ${line(gov, gov.label.replace(/\s*\(.*\)$/, ''))}.` : ''}`);
