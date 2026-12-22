@@ -12,6 +12,7 @@ test('no capital time is given relative to Washington, DC', () => {
   for (const e of others) assert.doesNotMatch(timeOf(e.id) ?? '', /Washington/, e.id);
   assert.equal(timeOf('france'), 'UTC+1 (standard time)');
   assert.equal(timeOf('afghanistan'), 'UTC+4.5');
+  assert.equal(timeOf('morocco'), 'UTC+0'); // a checked correction that keeps Factbook text
   assert.match(timeOf('australia'), /^UTC\+10 \(standard time\)/);
 });
 

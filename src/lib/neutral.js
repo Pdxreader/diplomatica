@@ -3,7 +3,8 @@
 // These rules reword those lines when pages and the API read them. The stored
 // Factbook row in datasets/cia-factbook is never changed. See /methodology/#neutral.
 
-export const FACTBOOK_SOURCE = 'cia-factbook-final';
+// Checked corrections edit a Factbook entry and keep the rest of its text, so they count too.
+const FACTBOOK_TEXT = new Set(['cia-factbook-final', 'checked-corrections']);
 
 // "UTC+1 (6 hours ahead of Washington, DC, during Standard Time)" -> "UTC+1 (standard time)".
 const VS_WASHINGTON = /\s*\((?:[^()]*\b(?:ahead of|behind)|same time as) Washington, D\.?C\.?[^()]*\)/;
@@ -67,7 +68,7 @@ const withNote = (row, value, note) => ({ ...row, value, note: [row.note, note].
 // nameOf(id) gives a country's name as used in a sentence.
 export function neutralize(entityId, best, { areaOf, nameOf }) {
   if (entityId === 'united-states') return;
-  const cia = (key) => { const r = best.get(key); return r?.source_id === FACTBOOK_SOURCE ? r : null; };
+  const cia = (key) => { const r = best.get(key); return FACTBOOK_TEXT.has(r?.source_id) ? r : null; };
 
   const capital = cia('government.capital');
   if (capital?.value?.items) {
@@ -99,7 +100,7 @@ export function neutralize(entityId, best, { areaOf, nameOf }) {
   }
 
   for (const [key, row] of best) {
-    if (row.source_id !== FACTBOOK_SOURCE || !JSON.stringify(row.value ?? '').includes('Gulf of America')) continue;
+    if (!FACTBOOK_TEXT.has(row.source_id) || !JSON.stringify(row.value ?? '').includes('Gulf of America')) continue;
     best.set(key, withNote(row, mapText(row.value, (s) => s.replaceAll('Gulf of America', 'Gulf of Mexico')),
       'The Factbook\'s final edition says "Gulf of America", the US government\'s name for the Gulf of Mexico.'));
   }
