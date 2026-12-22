@@ -7,14 +7,14 @@
     {
      "slug": "sco",
      "label": "SCO",
-     "text": "Member",
-     "since": null
+     "text": "Member since 9 June 2017",
+     "since": "2017-06-09"
     },
     {
      "slug": "commonwealth",
      "label": "Commonwealth of Nations",
-     "text": "Member since 1 January 1989",
-     "since": "1989-01-01"
+     "text": "Member since 1 October 1989",
+     "since": "1989-10-01"
     }
    ]
   },

@@ -1,5 +1,176 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "new-zealand",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of New Zealand"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "3 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of New Zealand"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "New Zealand Government, \"Presence requirements\" for citizenship",
+   "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "new-zealand",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "five-eyes",
+      "label": "Five Eyes",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1931",
+      "since": "1931-01-01"
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "five-eyes",
+      "label": "Five Eyes",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 19 November 1926",
+      "since": "1926-11-19"
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "new-zealand",
+  "field_key": "government.political_parties",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ACT New Zealand <br>Green Party <br>New Zealand First Party or NZ First <br>Labor Party <br>National Party <br>Te Pāti Māori"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ACT New Zealand <br>Green Party <br>New Zealand First Party or NZ First <br>Labour Party <br>National Party <br>Opportunity <br>Te Pāti Māori"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "New Zealand Electoral Commission, \"2026 General Election official results\"",
+   "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "new-zealand",
   "field_key": "communications.mobile_phones",

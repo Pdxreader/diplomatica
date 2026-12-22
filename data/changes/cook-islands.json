@@ -1,5 +1,78 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "cook-islands",
+  "field_key": "government.national_anthem_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;Te Atua Mou E&quot; (God Is Truth)"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "Tepaeru Te RITO/Thomas DAVIS"
+     },
+     {
+      "label": "history",
+      "text": "national anthem, adopted 1982"
+     },
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Te Atua Mou E\"",
+   "url": "https://en.wikipedia.org/wiki/Te_Atua_Mou_E"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "cook-islands",
   "field_key": "energy.electricity_generation_sources",

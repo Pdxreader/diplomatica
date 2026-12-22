@@ -170,8 +170,8 @@ function main() {
 
   const entities = [];
   const catalog = new Map();
-  // Capitals that moved after the final Factbook edition (evidence in datasets/checked-corrections).
-  const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz' };
+  // Capitals the final Factbook edition does not have: a later move, or (Burma) an older one it left out (evidence in datasets/checked-corrections).
+  const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz', burma: 'Nay Pyi Taw' };
   // Countries renamed since the last Factbook edition (null: no long name). The id, and so
   // every URL, stays as it was; names in other languages are in src/i18n/names.js.
   const NAME_NOW = { nauru: { name: 'Naoero', former: 'Nauru', official: 'Republic of Naoero', local: 'Naoero' }, 'new-caledonia': { official: null } };

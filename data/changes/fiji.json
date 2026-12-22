@@ -1,5 +1,83 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "fiji",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 September 2014",
+      "since": "2014-09-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "fiji",
+  "field_key": "government.political_parties",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Fiji First <br>Fiji Labor Party or FLP <br>Freedom Alliance (formerly Fiji United Freedom Party or FUFP)<br>National Federation Party or NFP <br>People's Alliance <br>Peoples Democratic Party or PDP <br>Social Democratic Liberal Party or SODELPA <br>Unity Fiji"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Fiji Labour Party or FLP <br>Freedom Alliance (formerly Fiji United Freedom Party or FUFP)<br>National Federation Party or NFP <br>People's Alliance <br>Peoples Democratic Party or PDP <br>Social Democratic Liberal Party or SODELPA <br>Unity Fiji"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Next Fijian general election\"",
+   "url": "https://en.wikipedia.org/wiki/Next_Fijian_general_election"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "fiji",
   "field_key": "economy.current_account_balance",
