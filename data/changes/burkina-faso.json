@@ -1,5 +1,111 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "burkina-faso",
+  "field_key": "government.administrative_divisions",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "13 regions; Boucle du Mouhoun, Cascades, Centre, Centre-Est, Centre-Nord, Centre-Ouest, Centre-Sud, Est, Hauts-Bassins, Nord, Plateau-Central, Sahel, Sud-Ouest"
+   },
+   "value_num": 13,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "17 regions; Bankui, Djôrô, Goulmou, Guiriko, Kadiogo, Kuilsé, Liptako, Nakambé, Nando, Nazinon, Oubri, Sirba, Soum, Sourou, Tannounyan, Tapoa, Yaadga"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Regions of Burkina Faso\"",
+   "url": "https://en.wikipedia.org/wiki/Regions_of_Burkina_Faso"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "burkina-faso",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction; notified its withdrawal from the ICCt, effective 24 June 2027"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"States parties to the Rome Statute\"",
+   "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "burkina-faso",
+  "field_key": "people.languages",
+  "kind": "new_period",
+  "prev": {
+   "period": "2019",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Mossi 52.9%, Fula 7.8%, Gourmantche 6.8%, Dyula 5.7%, Bissa 3.3%, Gurunsi 3.2%, French (official) 2.2%, Bwamu 2%, Dagara 2%, San 1.7%, Marka 1.6%, Bobo 1.5%, Senufo 1.5%, Lobi 1.2%, other 6.6% (2019 est.)"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Mossi (official) 52.9%, Fula (official) 7.8%, Gourmantche 6.8%, Dyula (official) 5.7%, Bissa (official) 3.3%, Gurunsi 3.2%, French 2.2%, Bwamu 2%, Dagara 2%, San 1.7%, Marka 1.6%, Bobo 1.5%, Senufo 1.5%, Lobi 1.2%, other 6.6% (2019 est.)",
+    "note": "since a constitutional change in December 2023, French and English are working languages and no longer official"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Languages of Burkina Faso\"",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Burkina_Faso"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "burkina-faso",
   "field_key": "communications.mobile_phones",

@@ -1,5 +1,40 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "togo",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ACP, AfDB, AIIB, AU, ECOWAS, EITI (compliant country), Entente, FAO, FZ, G-77, IAEA, IBRD, ICAO, ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, IMO, Interpol, IOC, IOM, IPU, ISO (correspondent), ITSO, ITU, ITUC (NGOs), MIGA, MINURSO, NAM, OIC, OIF, OPCW, PCA, UN, UNAMID, UNCTAD, UNESCO, UNHCR, UNIDO, UNMIL, UNOCI, UNWTO, UPU, WADB (regional), WAEMU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ACP, AfDB, AIIB, AU, C, ECOWAS, EITI (compliant country), Entente, FAO, FZ, G-77, IAEA, IBRD, ICAO, ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, IMO, Interpol, IOC, IOM, IPU, ISO (correspondent), ITSO, ITU, ITUC (NGOs), MIGA, MINURSO, NAM, OIC, OIF, OPCW, PCA, UN, UNCTAD, UNESCO, UNHCR, UNIDO, UNWTO, UPU, WADB (regional), WAEMU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Member states of the Commonwealth of Nations\"",
+   "url": "https://en.wikipedia.org/wiki/Member_states_of_the_Commonwealth_of_Nations"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "togo",
   "field_key": "agriculture.coffee_exports",

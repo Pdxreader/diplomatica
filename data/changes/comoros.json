@@ -1,5 +1,129 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "comoros",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ACP, AfDB, AMF, AOSIS, AU, CAEU (candidates), COMESA, FAO, FZ, G-77, IBRD, ICAO, ICCt, ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, IMO, IMSO, InOC, Interpol, IOC, IOM, ITSO, ITU, ITUC (NGOs), LAS, MIGA, NAM, OIC, OIF, OPCW, UN, UNCTAD, UNESCO, UNIDO, UPU, WCO, WHO, WIPO, WMO, WTO (observer)"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ACP, AfDB, AMF, AOSIS, AU, CAEU (candidates), COMESA, FAO, FZ, G-77, IBRD, ICAO, ICCt, ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, IMO, IMSO, InOC, Interpol, IOC, IOM, ITSO, ITU, ITUC (NGOs), LAS, MIGA, NAM, OIC, OIF, OPCW, UN, UNCTAD, UNESCO, UNIDO, UPU, WCO, WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "World Trade Organization, Comoros accession",
+   "url": "https://www.wto.org/english/news_e/news24_e/acc_21aug24_e.htm"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "comoros",
+  "field_key": "transportation.ports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total ports",
+      "text": "4 (2024)"
+     },
+     {
+      "label": "large",
+      "text": "0"
+     },
+     {
+      "label": "medium",
+      "text": "0"
+     },
+     {
+      "label": "small",
+      "text": "0"
+     },
+     {
+      "label": "very small",
+      "text": "4"
+     },
+     {
+      "label": "ports with oil terminals",
+      "text": "3"
+     },
+     {
+      "label": "key ports",
+      "text": "Dzaoudzi, Fomboni, Moroni, Moutsamoudu"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total ports",
+      "text": "3 (2024)"
+     },
+     {
+      "label": "large",
+      "text": "0"
+     },
+     {
+      "label": "medium",
+      "text": "0"
+     },
+     {
+      "label": "small",
+      "text": "0"
+     },
+     {
+      "label": "very small",
+      "text": "3"
+     },
+     {
+      "label": "key ports",
+      "text": "Fomboni, Moroni, Moutsamoudu"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Dzaoudzi\"",
+   "url": "https://en.wikipedia.org/wiki/Dzaoudzi"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "comoros",
   "field_key": "economy.gdp_by_sector",

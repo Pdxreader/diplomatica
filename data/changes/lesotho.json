@@ -1,5 +1,100 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "lesotho",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 3,
+   "value_num": 3,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2024/25",
+      "text": "56.8% of GDP (fiscal year 2024/25)"
+     }
+    ]
+   },
+   "value_num": 56.8,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund, 2025 Article IV consultation with Lesotho, September 2025",
+   "url": "https://www.imf.org/en/news/articles/2025/09/17/pr-25301-the-kingdom-of-lesotho-imf-executive-board-concludes-2025-article-iv-consultation"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "lesotho",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1966",
+      "since": "1966-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 4 October 1966",
+      "since": "1966-10-04"
+     }
+    ]
+   }
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "lesotho",
   "field_key": "economy.gdp_by_sector",
