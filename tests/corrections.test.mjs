@@ -68,6 +68,11 @@ const AMERICAS = ('anguilla antigua-and-barbuda aruba the-bahamas barbados beliz
   + 'trinidad-and-tobago turks-and-caicos-islands virgin-islands argentina bolivia brazil chile colombia ecuador falkland-islands '
   + 'guyana paraguay peru south-georgia-and-south-sandwich-islands suriname uruguay venezuela bermuda canada clipperton-island '
   + 'greenland mexico saint-pierre-and-miquelon united-states').split(' ');
+const ASIA = ('afghanistan bangladesh bhutan india maldives nepal pakistan sri-lanka armenia azerbaijan georgia kazakhstan '
+  + 'kyrgyzstan tajikistan turkmenistan uzbekistan bahrain gaza-strip iran iraq israel jordan kuwait lebanon oman qatar '
+  + 'saudi-arabia syria united-arab-emirates west-bank yemen brunei burma cambodia china hong-kong indonesia japan laos '
+  + 'macau malaysia mongolia north-korea philippines singapore south-korea taiwan thailand timor-leste vietnam '
+  + 'papua-new-guinea british-indian-ocean-territory paracel-islands spratly-islands').split(' ');
 const OCEANIA = ('australia fiji kiribati marshall-islands micronesia nauru new-zealand palau samoa solomon-islands tonga tuvalu vanuatu american-samoa '
   + 'ashmore-and-cartier-islands christmas-island cocos-keeling-islands cook-islands coral-sea-islands french-polynesia guam new-caledonia niue norfolk-island '
   + 'northern-mariana-islands pitcairn-islands tokelau united-states-pacific-island-wildlife-refuges wake-island wallis-and-futuna antarctica bouvet-island '
@@ -161,15 +166,43 @@ test('Oceania, Antarctica, ocean and world pages show the corrected entries', ()
   for (const id of OCEANIA) assert.doesNotMatch(currentValue(id, 'government.intl_org_participation')?.value?.text ?? '', /UNMIT/, id);
 });
 
+test('Asian and Middle Eastern pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['bangladesh', 'government.legislative_branch', /2026/, null],
+    ['nepal', 'government.legislature_lower', /2026/, null],
+    ['kazakhstan', 'government.legislative_branch', /unicameral/, /bicameral/],
+    ['iran', 'intro.background', /KHAMENEI/, null],
+    ['syria', 'government.executive_branch', /./, /Bashar al-ASAD elected/],
+    ['burma', 'government.capital', /Nay Pyi Taw/, null],
+    ['azerbaijan', 'intro.background', /8 August 2025/, null],
+    ['kuwait', 'economy.exchange_rates', /\(KWD\)/, /\(KD\)/],
+    ['china', 'economy.exchange_rates', /\(CNY\)/, /RMB/],
+    ['afghanistan', 'economy.exchange_rates', /\(AFN\)/, /AFA/],
+    ['turkmenistan', 'economy.exchange_rates', /\(TMT\)/, /TMM/],
+    ['malaysia', 'government.group_memberships', /31 August 1957/, null],
+    ['united-arab-emirates', 'government.intl_org_participation', /./, /OPEC\b/],
+    ['iran', 'government.intl_org_participation', /SCO/, /SCO \(observer\)/],
+    ['taiwan', 'environment.renewable_water', /67 billion/, null],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+  assert.equal(getEntity('burma').capital, 'Nay Pyi Taw');
+  assert.equal(currentCode('Kuwaiti dinars (KD) per US dollar -'), 'Kuwaiti dinars (KWD) per US dollar -');
+  assert.equal(currentCode('baht per US dollar -'), 'baht (THB) per US dollar -');
+  assert.equal(currentValue('taiwan', 'economy.gdp_per_capita_ppp').value_num, 98051);
+});
+
 test('no reviewed page lists a UN mission that has closed', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...OCEANIA]) {
+  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
     const t = currentValue(id, 'government.intl_org_participation')?.value?.text ?? '';
     assert.doesNotMatch(t, /MINUSTAH|UNAMID|UNMIL\b|UNOCI|MINUSMA/, id);
   }
 });
 
 test('reviewed pages: party seats never exceed the size, and dates are real dates', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...OCEANIA]) {
+  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
     for (const key of CHAMBERS) {
       const date = item(id, key, 'most recent election date');
       if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);

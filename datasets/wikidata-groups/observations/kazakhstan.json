@@ -7,20 +7,20 @@
     {
      "slug": "csto",
      "label": "CSTO",
-     "text": "Member since 1 January 1994",
-     "since": "1994-01-01"
+     "text": "Member since 20 April 1994",
+     "since": "1994-04-20"
     },
     {
      "slug": "sco",
      "label": "SCO",
-     "text": "Member since 26 April 1996",
-     "since": "1996-04-26"
+     "text": "Member since 15 June 2001",
+     "since": "2001-06-15"
     },
     {
      "slug": "eaeu",
      "label": "Eurasian Economic Union",
-     "text": "Member since 29 May 2014",
-     "since": "2014-05-29"
+     "text": "Member since 1 January 2015",
+     "since": "2015-01-01"
     }
    ]
   },
