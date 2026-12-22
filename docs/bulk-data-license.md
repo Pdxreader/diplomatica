@@ -31,7 +31,7 @@ The free sample (`/bulk-data-license-sample.csv`) is every pack row for the coun
 ## Building the pack files
 
 `npm run build:pack -- [out-dir] [--previous <last-release-dir>] [--version 2026.12.20]`
-writes one release folder (default `exports/bulk/<version>`, git-ignored, about 160 MB).
+writes one release folder (default `exports/bulk/<version>`, git-ignored, about 1.5 GB with every add-on, 560 MB of it companies.csv).
 Table logic is in `scripts/lib/data-pack.mjs` (pure, tested in
 `tests/data-pack.test.mjs`); `scripts/lib/data-pack-repo.mjs` reads the repo.
 

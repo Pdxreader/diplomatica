@@ -141,7 +141,7 @@ export const DE = {
     history: ["Factbook-Historie, 1990 bis 2025", "Jedes Feld aller 36 Ausgaben des CIA World Factbook, eine Zeile pro Ort, Ausgabe und Feld, mit über die Jahre vereinheitlichten Feldnamen."],
     minerals: ["Mineralien nach Land", "Förderung, Kapazität und Reserven von 90 Mineralien laut US Geological Survey, mit Kennzeichnung kritischer Mineralien, Weltanteil und Rang."],
     companies: ["Unternehmen und Eigentümer", "Alle aktiven Unternehmen, Fonds und öffentlichen Stellen mit Legal Entity Identifier (LEI): Ort, Rechtsform, Registernummer und Muttergesellschaften, dazu eine Tabelle der Eigentumsverhältnisse und Summen nach Land."],
-    scores: ["Länderbewertungen", "Der Index der menschlichen Entwicklung der UN und seine Bestandteile seit 1990, der Korruptionswahrnehmungsindex von Transparency International seit 2012 sowie die Werte der Weltbank zu „Women, Business and the Law“, mit Rang und Ausgabe in jeder Zeile."],
+    scores: ["Länderbewertungen", "Der Index der menschlichen Entwicklung der UN und seine Bestandteile seit 1990, der Korruptionswahrnehmungsindex von Transparency International seit 2012 sowie die Werte der Weltbank zu „Women, Business and the Law“, mit der Ausgabe in jeder Zeile und dem Rang, sofern vorhanden."],
     speeds: ["Internetgeschwindigkeit", "Median von Download und Upload, Latenz und Paketverlust nach Land und Monat seit 2020, aus Tests von Measurement Lab, mit Anzahl der Tests."],
     grounding: ["KI-Grounding-Passagen", "Eine Passage pro Land und Thema, jeder Fakt nummeriert mit Quelle, Lizenz und Link, bereit zum Einbetten für die Suche."],
   },

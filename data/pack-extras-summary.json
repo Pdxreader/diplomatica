@@ -1,17 +1,17 @@
 {
   "note": "Counts only, written by npm run fetch:pack-extras. The add-on data itself is sold in the Country Data Pack and not published.",
-  "built": "2026-12-20",
+  "built": "2026-12-22",
   "addons": {
     "sanctions": {
-      "retrieved_at": "2026-12-20",
-      "rows": 17760,
+      "retrieved_at": "2026-12-22",
+      "rows": 17759,
       "places": 178,
       "vessels": 2250,
       "aircraft": 343,
       "lists": 10
     },
     "conflict-events": {
-      "retrieved_at": "2026-12-20",
+      "retrieved_at": "2026-12-22",
       "rows": 417968,
       "places": 126,
       "years": [
@@ -20,7 +20,7 @@
       ]
     },
     "foreign-aid": {
-      "retrieved_at": "2026-12-20",
+      "retrieved_at": "2026-12-22",
       "rows": 15008,
       "places": 204,
       "years": [
@@ -29,7 +29,7 @@
       ]
     },
     "factbook-history": {
-      "retrieved_at": "2026-12-20",
+      "retrieved_at": "2026-12-22",
       "rows": 1041068,
       "places": 261,
       "editions": 36,
@@ -37,6 +37,42 @@
       "years": [
         1990,
         2025
+      ]
+    },
+    "minerals": {
+      "retrieved_at": "2026-12-22",
+      "rows": 3303,
+      "places": 116,
+      "minerals": 90,
+      "years": [
+        2023,
+        2025
+      ]
+    },
+    "companies": {
+      "retrieved_at": "2026-12-22",
+      "as_of": "2026-12-22",
+      "rows": 3131961,
+      "places": 228,
+      "relationships": 493324
+    },
+    "country-scores": {
+      "retrieved_at": "2026-12-22",
+      "rows": 60024,
+      "places": 198,
+      "indexes": 3,
+      "years": [
+        1990,
+        2025
+      ]
+    },
+    "internet-speeds": {
+      "retrieved_at": "2026-12-22",
+      "rows": 18927,
+      "places": 241,
+      "years": [
+        2020,
+        2026
       ]
     }
   }

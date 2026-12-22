@@ -141,7 +141,7 @@ export const FR = {
     history: ["Historique du Factbook, 1990 à 2025", "Chaque champ des 36 éditions du CIA World Factbook, une ligne par lieu, édition et champ, avec des noms de champ harmonisés au fil des ans."],
     minerals: ["Minéraux par pays", "Production, capacité et réserves de 90 minéraux selon l’US Geological Survey, avec l’indication des minéraux critiques, la part mondiale et le rang."],
     companies: ["Entreprises et propriétaires", "Toutes les entreprises, fonds et organismes publics actifs dotés d’un identifiant d’entité juridique (LEI) : lieu, forme juridique, numéro de registre et sociétés mères, avec une table des liens de propriété et des totaux par pays."],
-    scores: ["Scores des pays", "L’indice de développement humain de l’ONU et ses composantes depuis 1990, l’indice de perception de la corruption de Transparency International depuis 2012, et les scores « Women, Business and the Law » de la Banque mondiale, avec le rang et l’édition sur chaque ligne."],
+    scores: ["Scores des pays", "L’indice de développement humain de l’ONU et ses composantes depuis 1990, l’indice de perception de la corruption de Transparency International depuis 2012, et les scores « Women, Business and the Law » de la Banque mondiale, avec l’édition sur chaque ligne et le rang lorsqu’il existe."],
     speeds: ["Débits internet", "Débit descendant et montant médian, latence et perte de paquets par pays et par mois depuis 2020, d’après les tests de Measurement Lab, avec le nombre de tests."],
     grounding: ["Passages d’ancrage pour l’IA", "Un passage par pays et par thème, chaque fait numéroté avec sa source, sa licence et son lien, prêt à vectoriser pour la recherche."],
   },
