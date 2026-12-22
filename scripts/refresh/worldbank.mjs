@@ -206,11 +206,19 @@ export function compositeRows(comp, series) {
 }
 
 // Codes the Factbook never updated after a redenomination (Mozambique 2006, Ghana 2007, Zambia 2013,
-// Mauritania and Sao Tome 2018, Sierra Leone 2022).
+// Mauritania and Sao Tome 2018, Sierra Leone 2022). Peru dropped "nuevo" from the sol's name in December 2015.
 const OLD_CODES = { GHC: 'GHS', ZMK: 'ZMW', MZM: 'MZN', MRO: 'MRU', STD: 'STN', SLL: 'SLE' };
-export const currentCode = (line) => line?.replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`).replace(/^emalangeni per/, 'emalangeni (SZL) per') ?? null;
-// Zimbabwe replaced its dollar with Zimbabwe Gold in April 2024; rates from 2025 on are in the new currency.
-export const currencyInYear = (line, year) => (Number(year) >= 2025 ? line.replace('Zimbabwean dollars (ZWD)', 'Zimbabwe Gold (ZWG)') : line.replace('(ZWD)', '(ZWL)'));
+export const currentCode = (line) => line?.replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`).replace(/^emalangeni per/, 'emalangeni (SZL) per').replace(/^nuevo sol \(PEN\)/, 'soles (PEN)') ?? null;
+// Currencies replaced part-way through the series, by the year a rate is for. Zimbabwe Gold came in April 2024 and
+// the Caribbean guilder on 31 March 2025; Venezuela cut zeros in August 2018 (VEF to VES) and again in October 2021.
+const veb = (y) => (y < 2018 ? 'bolivars (VEF)' : 'bolivars (VES, partly before six zeros were cut in October 2021)');
+export const currencyInYear = (line, year) => {
+  const y = Number(year);
+  return line
+    .replace('Zimbabwean dollars (ZWD)', y >= 2025 ? 'Zimbabwe Gold (ZWG)' : 'Zimbabwean dollars (ZWL)')
+    .replace('Netherlands Antillean guilders (ANG)', y >= 2025 ? 'Caribbean guilders (XCG)' : 'Netherlands Antillean guilders (ANG)')
+    .replace('bolivars (VEB)', y > 2021 ? 'bolivars (VES)' : veb(y));
+};
 
 // The Factbook's currency line per entity ("euros (EUR) per US dollar -").
 function factbookCurrency(entityId) {

@@ -61,6 +61,12 @@ const AFRICA = ('algeria angola benin botswana burkina-faso burundi cabo-verde c
   + 'democratic-republic-of-the-congo djibouti egypt equatorial-guinea eritrea eswatini ethiopia gabon the-gambia ghana guinea guinea-bissau kenya '
   + 'lesotho liberia libya madagascar malawi mali mauritania mauritius morocco mozambique namibia niger nigeria republic-of-the-congo rwanda '
   + 'sao-tome-and-principe senegal seychelles sierra-leone somalia south-africa south-sudan sudan tanzania togo tunisia uganda western-sahara zambia zimbabwe').split(' ');
+const AMERICAS = ('anguilla antigua-and-barbuda aruba the-bahamas barbados belize british-virgin-islands cayman-islands costa-rica cuba curacao '
+  + 'dominica dominican-republic el-salvador grenada guatemala haiti honduras jamaica montserrat navassa-island nicaragua panama '
+  + 'puerto-rico saint-barthelemy saint-kitts-and-nevis saint-lucia saint-martin saint-vincent-and-the-grenadines sint-maarten '
+  + 'trinidad-and-tobago turks-and-caicos-islands virgin-islands argentina bolivia brazil chile colombia ecuador falkland-islands '
+  + 'guyana paraguay peru south-georgia-and-south-sandwich-islands suriname uruguay venezuela bermuda canada clipperton-island '
+  + 'greenland mexico saint-pierre-and-miquelon united-states').split(' ');
 const CHAMBERS = ['government.legislative_branch', 'government.legislature_lower', 'government.legislature_upper'];
 const item = (id, key, label) => currentValue(id, key)?.value?.items?.find((i) => i.label === label)?.text;
 
@@ -92,8 +98,40 @@ test('lists of regions match the number they start with', () => {
   }
 });
 
-test('African chambers: party seats never exceed the size, and dates are real dates', () => {
-  for (const id of AFRICA) {
+test('Americas pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['brazil', 'government.executive_branch', /25 October 2026/, /BOLSONARO \(PSL\) 4[39]/],
+    ['peru', 'government.legislative_branch', /bicameral/, /unicameral/],
+    ['peru', 'government.legislature_upper', /60 \(all directly elected\)/, null],
+    ['dominica', 'government.legislative_branch', /16 December 2026/, /proportional/],
+    ['nicaragua', 'government.executive_branch', /November 2027/, /1 November 2026/],
+    ['bolivia', 'government.executive_branch', /<em>2014:/, /no term limits/],
+    ['mexico', 'government.judicial_branch', /elected by popular vote/, /15-year terms/],
+    ['barbados', 'government.government_type', /republic/, /realm/],
+    ['canada', 'government.government_type', /provincial/, /federal and state/],
+    ['canada', 'government.national_anthem_s', /O Canada/, null],
+    ['jamaica', 'government.group_memberships', /6 August 1962/, /1978/],
+    ['ecuador', 'government.intl_org_participation', /OPANAL/, /OPEC/],
+    ['panama', 'people.religions', /Roman Catholic 65%/, /Evangelical 55%/],
+    ['peru', 'economy.exchange_rates', /soles \(PEN\)/, /nuevo sol/],
+    ['curacao', 'economy.exchange_rates', /\(XCG\)/, /\(ANG\)/],
+    ['anguilla', 'economy.economic_overview', /\.ai/, /refinery/],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+});
+
+test('no page in Africa or the Americas lists a UN mission that has closed', () => {
+  for (const id of [...AFRICA, ...AMERICAS]) {
+    const t = currentValue(id, 'government.intl_org_participation')?.value?.text ?? '';
+    assert.doesNotMatch(t, /MINUSTAH|UNAMID|UNMIL\b|UNOCI|MINUSMA/, id);
+  }
+});
+
+test('Africa and the Americas: party seats never exceed the size, and dates are real dates', () => {
+  for (const id of [...AFRICA, ...AMERICAS]) {
     for (const key of CHAMBERS) {
       const date = item(id, key, 'most recent election date');
       if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);
@@ -121,4 +159,8 @@ test('currency names follow redenominations', () => {
   assert.equal(currentCode('emalangeni per US dollar -'), 'emalangeni (SZL) per US dollar -');
   assert.equal(currencyInYear('Zimbabwean dollars (ZWD) per US dollar -', 2025), 'Zimbabwe Gold (ZWG) per US dollar -');
   assert.equal(currencyInYear('Zimbabwean dollars (ZWD) per US dollar -', 2024), 'Zimbabwean dollars (ZWL) per US dollar -');
+  assert.equal(currentCode('nuevo sol (PEN) per US dollar -'), 'soles (PEN) per US dollar -');
+  assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2025), 'Caribbean guilders (XCG) per US dollar -');
+  assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2024), 'Netherlands Antillean guilders (ANG) per US dollar -');
+  assert.equal(currencyInYear('bolivars (VEB) per US dollar -', 2017), 'bolivars (VEF) per US dollar -');
 });
