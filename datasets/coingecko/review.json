@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -54,7 +54,7 @@
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 35
+      "market_cap_rank": 34
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
@@ -87,15 +87,15 @@
       "market_cap_rank": 50
     },
     {
-      "id": "usdd",
-      "symbol": "USDD",
-      "name": "USDD",
-      "market_cap_rank": 51
-    },
-    {
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
+      "market_cap_rank": 51
+    },
+    {
+      "id": "usdd",
+      "symbol": "USDD",
+      "name": "USDD",
       "market_cap_rank": 52
     },
     {
@@ -135,15 +135,15 @@
       "market_cap_rank": 59
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
-      "market_cap_rank": 60
-    },
-    {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
+      "market_cap_rank": 60
+    },
+    {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
       "market_cap_rank": 61
     },
     {
@@ -168,13 +168,13 @@
       "id": "pump-fun",
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "market_cap_rank": 67
+      "market_cap_rank": 66
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 72
+      "market_cap_rank": 73
     },
     {
       "id": "gatechain-token",
@@ -216,42 +216,42 @@
       "id": "lighter",
       "symbol": "LIT",
       "name": "Lighter",
-      "market_cap_rank": 83
-    },
-    {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 85
+      "market_cap_rank": 84
     },
     {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 86
+      "market_cap_rank": 85
     },
     {
-      "id": "usual-usd",
-      "symbol": "USD0",
-      "name": "Usual USD",
-      "market_cap_rank": 89
-    },
-    {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 90
-    },
-    {
-      "id": "euro-coin",
-      "symbol": "EURC",
-      "name": "EURC",
-      "market_cap_rank": 91
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "market_cap_rank": 87
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
+      "market_cap_rank": 89
+    },
+    {
+      "id": "usual-usd",
+      "symbol": "USD0",
+      "name": "Usual USD",
+      "market_cap_rank": 90
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
+      "market_cap_rank": 91
+    },
+    {
+      "id": "euro-coin",
+      "symbol": "EURC",
+      "name": "EURC",
       "market_cap_rank": 92
     },
     {
@@ -264,7 +264,7 @@
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 95
+      "market_cap_rank": 96
     },
     {
       "id": "xdce-crowd-sale",

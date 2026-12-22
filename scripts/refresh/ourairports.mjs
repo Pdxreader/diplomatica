@@ -52,6 +52,13 @@ export function entityOf(a) {
   return FOLD[c] ?? byIso2.get(c) ?? null;
 }
 
+// Official renamings OurAirports has not caught up with.
+const RENAMED = {
+  // https://www.mot.gov.gh/10/16/1/328/government-reverts-kotoka-international-airport-to-accra-international-airport
+  DGAA: ['Kotoka International Airport', 'Accra International Airport'],
+};
+const currentName = (a) => (RENAMED[a.ident]?.[0] === a.name ? { ...a, name: RENAMED[a.ident][1] } : a);
+
 const TYPES = ['large_airport', 'medium_airport', 'small_airport', 'heliport', 'seaplane_base'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ORDER = ['large', 'medium', 'small', 'seaplane', 'heliport'];
@@ -79,7 +86,7 @@ export function junkRecords(list) {
 }
 
 export function build(csv, runways = new Map()) {
-  const all = parseCsv(csv).filter((a) => TYPES.includes(a.type));
+  const all = parseCsv(csv).filter((a) => TYPES.includes(a.type)).map(currentName);
   const junk = junkRecords(all);
   const list = all.filter((a) => !junk.has(a.ident));
   const by = new Map();
