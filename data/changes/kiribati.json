@@ -1,5 +1,157 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "kiribati",
+  "field_key": "economy.economic_overview",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "lower-middle income, Pacific island economy; environmentally fragile; sizable remittances; key phosphate mining fund; tourism and fishing industries; public sector-dominated economy; recent withdrawal from Pacific Islands Forum; ongoing constitutional crisis"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "lower-middle income, Pacific island economy; environmentally fragile; sizable remittances; key phosphate mining fund; tourism and fishing industries; public sector-dominated economy; left the Pacific Islands Forum in 2022 and rejoined in 2023"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "RNZ, \"Still work to do as Kiribati rejoins Forum\"",
+   "url": "https://www.rnz.co.nz/international/pacific-news/483471/still-work-to-do-as-kiribati-rejoins-forum-academic"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "kiribati",
+  "field_key": "government.diplomats_from_us",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "the US does not have an embassy in Kiribati but has announced its intention to open an embassy",
+    "items": [
+     {
+      "label": "chief of mission",
+      "text": "Ambassador Marie DAMOUR (since 6 December 2022); note - Ambassador DAMOUR is based in the US Embassy in the Republic of Fiji and is accredited to Kiribati as well as Nauru, Tonga, and Tuvalu"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "note": "the US does not have an embassy in Kiribati but has announced its intention to open an embassy",
+    "items": [
+     {
+      "label": "chief of mission",
+      "text": "Ambassador (vacant); note - the US Ambassador to Fiji is usually accredited to Kiribati as well"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+   "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "kiribati",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; non-party state to the ICCt"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"States parties to the Rome Statute\"",
+   "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "kiribati",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ABEDA, ACP, ADB, AOSIS, C, FAO, IBRD, ICAO, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, IOC, ITU, ITUC (NGOs), OPCW, PIF, Sparteca, SPC, UN, UNCTAD, UNDP, UNESCO, UPU, WHO, WIPO, WMO"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ABEDA, ACP, ADB, AOSIS, C, FAO, IBRD, ICAO, ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, IOC, ITU, ITUC (NGOs), OPCW, PIF, Sparteca, SPC, UN, UNCTAD, UNDP, UNESCO, UPU, WHO, WIPO, WMO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"States parties to the Rome Statute\"",
+   "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "kiribati",
   "field_key": "economy.gdp_by_sector",
