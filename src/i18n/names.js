@@ -78,7 +78,7 @@ export function capitalName(e, lang) {
 
 // Leaders shown from sources other than Wikidata (the US page uses official US sites),
 // with their Wikidata ids, so scripts/i18n/wikidata-names.mjs fetches their names too.
-export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885' };
+export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885', 'Mamitiana Rajaonarison': 'Q138678989' };
 
 // A person's name in this language, from their Wikidata id.
 export const personName = (qid, lang, fallback) => (qid && wikidata().people[qid]?.[lang]) || fallback;

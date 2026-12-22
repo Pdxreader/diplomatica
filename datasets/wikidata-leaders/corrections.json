@@ -244,5 +244,15 @@
     "start": "2026-12-10",
     "checked": "2026-12-11",
     "evidence": "https://www.timesofisrael.com/liveblog_entry/eisenkot-officially-sworn-in-as-israels-15th-prime-minister-as-members-of-38th-government-take-oaths-of-office/"
+  },
+  {
+    "entity_id": "madagascar",
+    "role": "hog",
+    "replaces": "Q136542212",
+    "name": "Mamitiana Rajaonarison",
+    "office": "Prime Minister of Madagascar",
+    "start": "2026-03-15",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison"
   }
 ]

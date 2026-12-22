@@ -170,6 +170,8 @@ function main() {
 
   const entities = [];
   const catalog = new Map();
+  // Capitals that moved after the final Factbook edition (evidence in datasets/checked-corrections).
+  const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz' };
   const usedSlugs = new Set();
   let obsCount = 0;
   let order = 0;
@@ -204,7 +206,7 @@ function main() {
         region: REGIONS[regionDir],
         region_id: regionDir,
         subregion: null,
-        capital: plain(raw?.Government?.Capital?.name?.text)?.split(/[;\n]/)[0].trim() || null,
+        capital: (CAPITAL_NOW[id] ?? plain(raw?.Government?.Capital?.name?.text)?.split(/[;\n]/)[0].trim()) || null,
         centroid: parseCoords(plain(raw?.Geography?.['Geographic coordinates']?.text)),
         bbox: null,
       });

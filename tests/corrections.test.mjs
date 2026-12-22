@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { currentValue, getEntities, getEntity } from '../src/lib/data.js';
 import { borderCountries } from '../src/lib/answers.js';
 import { gateGroups } from '../scripts/refresh/wikidata-groups.mjs';
-import { currentCode } from '../scripts/refresh/worldbank.mjs';
+import { currencyInYear, currentCode, rowsFor } from '../scripts/refresh/worldbank.mjs';
 import { build } from '../scripts/refresh/ourairports.mjs';
 
 const text = (key) => JSON.stringify(currentValue('ghana', key).value);
@@ -55,4 +55,70 @@ test('every land neighbour in the Factbook line is recognised', () => {
   for (const e of getEntities().filter((x) => x.kind === 'sovereign')) {
     for (const o of ids(e.id).filter((x) => x !== 'france' && getEntity(x).kind === 'sovereign')) assert.ok(ids(o).includes(e.id), `${e.id} and ${o}`);
   }
+});
+
+const AFRICA = ('algeria angola benin botswana burkina-faso burundi cabo-verde cameroon central-african-republic chad comoros cote-divoire '
+  + 'democratic-republic-of-the-congo djibouti egypt equatorial-guinea eritrea eswatini ethiopia gabon the-gambia ghana guinea guinea-bissau kenya '
+  + 'lesotho liberia libya madagascar malawi mali mauritania mauritius morocco mozambique namibia niger nigeria republic-of-the-congo rwanda '
+  + 'sao-tome-and-principe senegal seychelles sierra-leone somalia south-africa south-sudan sudan tanzania togo tunisia uganda western-sahara zambia zimbabwe').split(' ');
+const CHAMBERS = ['government.legislative_branch', 'government.legislature_lower', 'government.legislature_upper'];
+const item = (id, key, label) => currentValue(id, key)?.value?.items?.find((i) => i.label === label)?.text;
+
+test('African pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['cabo-verde', 'government.executive_branch', /15 November 2026/, /<em>2020/],
+    ['the-gambia', 'government.executive_branch', /5 December 2026/, null],
+    ['botswana', 'intro.background', /Duma BOKO/, /has won every national election/],
+    ['sierra-leone', 'intro.background', /Revolutionary United Front/, /Sierra Leonean soldiers launched/],
+    ['tanzania', 'government.capital', /6 10 S, 35 44 E/, /39 17 E/],
+    ['algeria', 'government.administrative_divisions', /69 provinces/, /58 provinces/],
+    ['burkina-faso', 'government.administrative_divisions', /17 regions/, /13 regions/],
+    ['equatorial-guinea', 'government.intl_law_participation', /non-party state/, null],
+    ['rwanda', 'government.citizenship', /at least one parent/, /the father must/],
+    ['zimbabwe', 'economy.exchange_rates', /\(ZWG\)/, /ZWD/],
+    ['mauritania', 'economy.exchange_rates', /\(MRU\)/, /MRO/],
+    ['nigeria', 'government.group_memberships', /1 October 1960/, /1999/],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+});
+
+test('lists of regions match the number they start with', () => {
+  for (const [id, n] of [['algeria', 69], ['burkina-faso', 17], ['ethiopia', 14]]) {
+    const list = currentValue(id, 'government.administrative_divisions').value.text.replace(/\([^)]*\)/g, '').split('; ').at(-1).split(',');
+    assert.equal(list.length, n, id);
+  }
+});
+
+test('African chambers: party seats never exceed the size, and dates are real dates', () => {
+  for (const id of AFRICA) {
+    for (const key of CHAMBERS) {
+      const date = item(id, key, 'most recent election date');
+      if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);
+      const seats = item(id, key, 'parties elected and seats per party');
+      if (!seats) continue;
+      const sum = [...seats.matchAll(/\((\d+)\)/g)].reduce((a, m) => a + Number(m[1]), 0);
+      assert.ok(sum <= parseInt(item(id, key, 'number of seats'), 10), `${id} ${key}: ${sum}`);
+    }
+  }
+});
+
+test('public debt is a plausible share of GDP', () => {
+  for (const e of getEntities()) {
+    const v = currentValue(e.id, 'economy.public_debt')?.value_num;
+    if (v != null) assert.ok(v >= 0 && v <= 400, `${e.id}: ${v}`);
+  }
+  const rows = rowsFor({ code: 'X', key: 'economy.public_debt', digits: 1, range: [0, 400], skip: { lesotho: ['2020'] } }, [
+    { countryiso3code: 'SOM', date: '2024', value: 345062.8 }, { countryiso3code: 'LSO', date: '2020', value: 3 }, { countryiso3code: 'LSO', date: '2019', value: 32.2 },
+  ], '2026-12-16');
+  assert.deepEqual(rows.map((r) => [r.entity_id, r.period]), [['lesotho', '2019']]);
+});
+
+test('currency names follow redenominations', () => {
+  assert.equal(currentCode('leones (SLL) per US dollar -'), 'leones (SLE) per US dollar -');
+  assert.equal(currentCode('emalangeni per US dollar -'), 'emalangeni (SZL) per US dollar -');
+  assert.equal(currencyInYear('Zimbabwean dollars (ZWD) per US dollar -', 2025), 'Zimbabwe Gold (ZWG) per US dollar -');
+  assert.equal(currencyInYear('Zimbabwean dollars (ZWD) per US dollar -', 2024), 'Zimbabwean dollars (ZWL) per US dollar -');
 });
