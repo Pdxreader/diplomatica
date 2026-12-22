@@ -7,6 +7,11 @@
    "commit": "9f468561"
   },
   {
+   "source_id": "eurostat-debt",
+   "date": "2026-12-22",
+   "commit": "fd4cb564"
+  },
+  {
    "source_id": "gh-mofep",
    "date": "2026-12-22",
    "commit": "9f468561"

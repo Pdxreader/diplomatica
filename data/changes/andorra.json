@@ -1,5 +1,95 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "andorra",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "CE, FAO, ICAO, ICC (NGOs), ICCt, ICRM, IFRCS, Interpol, IOC, IPU, ITU, OIF, OPCW, OSCE, UN, UNCTAD, UNESCO, Union Latina, UNWTO, WCO, WHO, WIPO, WTO (observer)"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "CE, FAO, ICAO, ICC (NGOs), ICCt, ICRM, IFRCS, IMF, Interpol, IOC, IPU, ITU, OIF, OPCW, OSCE, UN, UNCTAD, UNESCO, UNWTO, WCO, WHO, WIPO, WTO (observer)"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "International Monetary Fund, \"Principality of Andorra becomes IMF's 190th member\"",
+   "url": "https://www.imf.org/en/News/Articles/2020/10/16/pr20315-andorra-principality-of-andorra-becomes-imfs-190th-member"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "andorra",
+  "field_key": "government.leaders",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wikidata-leaders",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Episcopal Co-Prince (head of state)",
+      "text": "Josep-Lluís Serrano Pentinat, since 31 May 2025"
+     },
+     {
+      "label": "Prime Minister of Andorra (head of government)",
+      "text": "Xavier Espot Zamora, since 16 May 2019"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikidata, heads of state and government, queried 3 December 2026",
+   "url": "https://www.wikidata.org/wiki/Q228"
+  },
+  "next": {
+   "period": "2026-12",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "wikidata-leaders",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Co-Princes of Andorra (head of state)",
+      "text": "Josep-Lluís Serrano Pentinat and Emmanuel Macron"
+     },
+     {
+      "label": "Prime Minister of Andorra (head of government)",
+      "text": "Xavier Espot Zamora, since 16 May 2019"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikidata, heads of state and government, queried 22 December 2026, with corrections checked by Diplomatica",
+   "url": "https://en.wikipedia.org/wiki/Co-princes_of_Andorra"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "andorra",
   "field_key": "communications.mobile_phones",

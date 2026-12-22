@@ -1,5 +1,51 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "france",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government debt as a % of GDP",
+    "items": [
+     {
+      "label": "Public debt 2023",
+      "text": "98.5% of GDP (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 98.5,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-06-30",
+   "retrieved_at": "2026-12-22",
+   "source_id": "eurostat-debt",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2026 (second quarter)",
+      "text": "119.1% of GDP (2026)"
+     }
+    ]
+   },
+   "value_num": 119.1,
+   "unit": "percent of GDP",
+   "release": "Euro indicators, 21 October 2026",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "france",
   "field_key": "communications.internet_users",

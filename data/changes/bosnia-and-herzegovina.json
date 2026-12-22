@@ -1,5 +1,113 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "government.leaders",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12",
+   "as_of": "2026-12-03",
+   "retrieved_at": "2026-12-03",
+   "source_id": "wikidata-leaders",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Head of state",
+      "text": "Denis Bećirović, since 16 November 2022"
+     },
+     {
+      "label": "Chairman of the Council of Ministers of Bosnia and Herzegovina (head of government)",
+      "text": "Borjana Krišto, since 25 January 2023"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikidata, heads of state and government, queried 3 December 2026",
+   "url": "https://www.wikidata.org/wiki/Q225"
+  },
+  "next": {
+   "period": "2026-12",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "wikidata-leaders",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Chairperson of the Presidency of Bosnia and Herzegovina (head of state)",
+      "text": "Željka Cvijanović, since 16 November 2026"
+     },
+     {
+      "label": "Chairman of the Council of Ministers of Bosnia and Herzegovina (head of government)",
+      "text": "Borjana Krišto, since 25 January 2023"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikidata, heads of state and government, queried 22 December 2026, with corrections checked by Diplomatica",
+   "url": "https://europeanwesternbalkans.com/2026/11/16/newly-elected-members-of-bih-presidency-assume-office/"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "bosnia-and-herzegovina",
+  "field_key": "people.infant_mortality",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.8 deaths/1,000 live births (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "5.1 deaths/1,000 live births"
+     },
+     {
+      "label": "female",
+      "text": "4.9 deaths/1,000 live births"
+     }
+    ]
+   },
+   "value_num": 3.8,
+   "unit": "deaths per 1,000 live births"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.8 deaths/1,000 live births (2025 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "World Bank, infant mortality rate",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "bosnia-and-herzegovina",
   "field_key": "agriculture.coffee_consumption",

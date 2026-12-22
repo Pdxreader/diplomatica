@@ -1,5 +1,118 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "netherlands",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "data cover general government debt and include debt instruments issued (or owned) by government entities other than the treasury; the data include treasury debt held by foreign entities; the data include debt issued by subnational entities, as well as intragovernmental debt; intragovernmental debt consists of treasury borrowings from surpluses in the social funds, such as for retirement, medical care, and unemployment, debt instruments for the social funds are not sold at public auctions",
+    "items": [
+     {
+      "label": "Public debt 2017",
+      "text": "56.5% of GDP (2017 est.)"
+     }
+    ]
+   },
+   "value_num": 56.5,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-06-30",
+   "retrieved_at": "2026-12-22",
+   "source_id": "eurostat-debt",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2026 (second quarter)",
+      "text": "43.7% of GDP (2026)"
+     }
+    ]
+   },
+   "value_num": 43.7,
+   "unit": "percent of GDP",
+   "release": "Euro indicators, 21 October 2026",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "netherlands",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "nato",
+      "label": "NATO",
+      "text": "Member since 4 April 1949",
+      "since": "1949-04-04"
+     },
+     {
+      "slug": "european-union",
+      "label": "European Union",
+      "text": "Member since 25 March 1957",
+      "since": "1957-03-25"
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "nato",
+      "label": "NATO",
+      "text": "Member since 4 April 1949",
+      "since": "1949-04-04"
+     },
+     {
+      "slug": "european-union",
+      "label": "European Union",
+      "text": "Member since 1 January 1958",
+      "since": "1958-01-01"
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "netherlands",
   "field_key": "communications.mobile_phones",
