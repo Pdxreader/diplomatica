@@ -1,5 +1,121 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "belize",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1981",
+      "since": "1981-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 21 September 1981",
+      "since": "1981-09-21"
+     }
+    ]
+   }
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "belize",
+  "field_key": "government.national_anthem_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as a Commonwealth country"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;Land of the Free&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "Samuel Alfred HAYNES/Selwyn Walford YOUNG"
+     },
+     {
+      "label": "history",
+      "text": "national anthem, adopted 1981"
+     },
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as a Commonwealth country"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of national anthems\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "belize",
   "field_key": "economy.gdp_by_sector",

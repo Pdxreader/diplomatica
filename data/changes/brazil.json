@@ -1,5 +1,75 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "brazil",
+  "field_key": "geography.population_distribution",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "the vast majority of people live along or near the Atlantic coast in the east; the population core is in the southeast, anchored by the cities of São Paolo, Brasília, and Rio de Janeiro"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "the vast majority of people live along or near the Atlantic coast in the east; the population core is in the southeast, anchored by the cities of São Paulo, Brasília, and Rio de Janeiro"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"S%C3%A3o Paulo\"",
+   "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "brazil",
+  "field_key": "people.population_distribution",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "the vast majority of people live along or near the Atlantic coast in the east; the population core is in the southeast, anchored by the cities of São Paolo, Brasília, and Rio de Janeiro"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "the vast majority of people live along or near the Atlantic coast in the east; the population core is in the southeast, anchored by the cities of São Paulo, Brasília, and Rio de Janeiro"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"S%C3%A3o Paulo\"",
+   "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "brazil",
   "field_key": "agriculture.coffee_exports",

@@ -1,5 +1,40 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "chile",
+  "field_key": "government.suffrage",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "18 years of age; universal"
+   },
+   "value_num": 18,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "18 years of age; universal and compulsory"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Library of the National Congress of Chile, Law 21.524",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1187324"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "chile",
   "field_key": "agriculture.coffee_consumption",

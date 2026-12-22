@@ -1,5 +1,109 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "mexico",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "not specified"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes, for Mexicans by birth (since 1998); naturalized Mexicans can lose their nationality if they acquire another"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Mexican nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Mexican_nationality_law"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "mexico",
+  "field_key": "government.independence",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "16 September 1810 (declared independence from Spain); 27 September 1821 (recognized by Spain)"
+   },
+   "value_num": 16,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "16 September 1810 (declared independence from Spain); 27 September 1821 (independence achieved); 28 December 1836 (recognized by Spain)"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Santa María–Calatrava Treaty\"",
+   "url": "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa%E2%80%93Calatrava_Treaty"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "mexico",
   "field_key": "agriculture.coffee_consumption",

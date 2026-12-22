@@ -1,5 +1,117 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "venezuela",
+  "field_key": "government.diplomats_in_us",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "none<br><br><strong>note</strong>: the embassy, which had been run by the Venezuelan political opposition, announced on 5 January 2023, that it had ended all embassy functions"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-07-14",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "chief of mission",
+      "text": "Ambassador (vacant); Chargé d'Affaires Johann ÁLVAREZ Márquez (named 14 July 2026)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Connaissance des Énergies (AFP), on the new Venezuelan envoy to the United States",
+   "url": "https://www.connaissancedesenergies.org/afp/le-venezuela-nomme-un-nouveau-representant-diplomatique-aux-etats-unis-260714"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "venezuela",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-07-24",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction, but announced its withdrawal on 24 July 2026, which takes effect one year after formal notice"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Al Jazeera, \"What drove Venezuela's decision to leave the ICC?\"",
+   "url": "https://www.aljazeera.com/news/2026/7/27/what-drove-venezuelas-decision-to-leave-the-icc"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "venezuela",
+  "field_key": "terrorism.terrorist_group_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "National Liberation Army (ELN); Revolutionary Armed Forces of Colombia-People's Army (FARC-EP); Segundo Marquetalia (SM); Tren de Aragua (TdA)",
+    "note": "details about the history, aims, leadership, organization, areas of operation, tactics, targets, weapons, size, and sources of support of the group(s) appear(s) in the Terrorism reference guide"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "National Liberation Army (ELN); Revolutionary Armed Forces of Colombia-People's Army (FARC-EP); Segunda Marquetalia (SM); Tren de Aragua (TdA)",
+    "note": "details about the history, aims, leadership, organization, areas of operation, tactics, targets, weapons, size, and sources of support of the group(s) appear(s) in the Terrorism reference guide"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Segunda Marquetalia\"",
+   "url": "https://en.wikipedia.org/wiki/Segunda_Marquetalia"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "venezuela",
   "field_key": "communications.mobile_phones",
