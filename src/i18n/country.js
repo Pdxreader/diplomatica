@@ -14,6 +14,7 @@ import { firstText, borderCountries } from '../lib/answers.js';
 import { FACTBOOK } from '../lib/country-page.js';
 import { strings } from './strings/index.js';
 import { placeName, capitalName, personName, EXTRA_PEOPLE } from './names.js';
+import { localeOf } from './locales.js';
 import { value as fmtValue, period as fmtPeriod, pct, list as fmtList, num as fmtNum, roughCount } from './format.js';
 import { noPopulation, noCapital, placeIn } from '../lib/place-notes.js';
 
@@ -72,10 +73,15 @@ export function leaderLines(lang, entityId, items) {
     const en = text.split(/, since /)[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
     const sinceIso = parseDay(text.split(/, since /)[1]);
     const cand = candidates.find((c) => c.entity_id === entityId && c.name === en);
-    const qid = cand?.person ?? EXTRA_PEOPLE[en];
+    const nameOf = (n, qid = EXTRA_PEOPLE[n]) => personName(qid, lang, n);
+    // Two people can share an office (San Marino's captains regent, Andorra's co-princes).
+    const pair = en.split(' and ');
+    const name = pair.length === 2 && pair.every((n) => EXTRA_PEOPLE[n])
+      ? new Intl.ListFormat(localeOf(lang).intl, { type: 'conjunction' }).format(pair.map((n) => nameOf(n)))
+      : nameOf(en, cand?.person);
     lines.push({
       role, roleText: role === 'both' ? `${T.hos} / ${T.hog}` : T[role],
-      name: personName(qid, lang, en), en, since: sinceIso ? fmtPeriod(lang, sinceIso) : null, sinceIso,
+      name, en, since: sinceIso ? fmtPeriod(lang, sinceIso) : null, sinceIso,
     });
   }
   return lines;
