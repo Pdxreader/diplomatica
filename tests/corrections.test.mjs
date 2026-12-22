@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { currentValue, getEntities, getEntity } from '../src/lib/data.js';
+import { headingName, formerNames } from '../src/i18n/names.js';
 import { borderCountries } from '../src/lib/answers.js';
 import { gateGroups } from '../scripts/refresh/wikidata-groups.mjs';
 import { currencyInYear, currentCode, rowsFor } from '../scripts/refresh/worldbank.mjs';
@@ -72,6 +73,10 @@ const ASIA = ('afghanistan bangladesh bhutan india maldives nepal pakistan sri-l
   + 'saudi-arabia syria united-arab-emirates west-bank yemen brunei burma cambodia china hong-kong indonesia japan laos '
   + 'macau malaysia mongolia north-korea philippines singapore south-korea taiwan thailand timor-leste vietnam '
   + 'papua-new-guinea british-indian-ocean-territory paracel-islands spratly-islands').split(' ');
+const OCEANIA = ('australia fiji kiribati marshall-islands micronesia nauru new-zealand palau samoa solomon-islands tonga tuvalu vanuatu american-samoa '
+  + 'ashmore-and-cartier-islands christmas-island cocos-keeling-islands cook-islands coral-sea-islands french-polynesia guam new-caledonia niue norfolk-island '
+  + 'northern-mariana-islands pitcairn-islands tokelau united-states-pacific-island-wildlife-refuges wake-island wallis-and-futuna antarctica bouvet-island '
+  + 'french-southern-and-antarctic-lands heard-island-and-mcdonald-islands arctic-ocean atlantic-ocean indian-ocean pacific-ocean southern-ocean world').split(' ');
 const CHAMBERS = ['government.legislative_branch', 'government.legislature_lower', 'government.legislature_upper'];
 const item = (id, key, label) => currentValue(id, key)?.value?.items?.find((i) => i.label === label)?.text;
 
@@ -128,6 +133,39 @@ test('Americas pages show the corrected entries', () => {
   }
 });
 
+test('Oceania, Antarctica, ocean and world pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['australia', 'government.national_anthem_s', /Advance Australia Fair/, null],
+    ['new-zealand', 'government.national_anthem_s', /God Defend New Zealand/, null],
+    ['tuvalu', 'government.national_anthem_s', /Tuvalu mo te Atua/, null],
+    ['new-zealand', 'government.legislative_branch', /7 November 2026/, /10\/14\/2023/],
+    ['new-zealand', 'government.citizenship', /5 years/, /3 years/],
+    ['australia', 'government.legislature_upper', /\(ALP\) \(29\)/, /\(ALP\) \(16\)/],
+    ['samoa', 'government.legislative_branch', /\(HRPP\) \(14\)/, /\(22\)/],
+    ['tonga', 'government.legislative_branch', /November 2029/, null],
+    ['guam', 'government.executive_branch', /Vicente ADA elected governor/, null],
+    ['northern-mariana-islands', 'government.executive_branch', /20 November 2026/, /Sworn in by/],
+    ['american-samoa', 'government.executive_branch', /Pula Nikolao PULA elected governor/, null],
+    ['new-caledonia', 'government.legislative_branch', /28 June 2026/, /December 2025/],
+    ['nauru', 'government.country_name', /Republic of Naoero/, null],
+    ['nauru', 'government.executive_branch', /ADEANG elected/, /ADEAGN/],
+    ['kiribati', 'government.intl_law_participation', /accepts ICCt/, /non-party/],
+    ['tonga', 'government.group_memberships', /4 June 1970/, /1 January/],
+    ['vanuatu', 'people.religions', /Protestant 67\.1%/, /39\.9%/],
+    ['wallis-and-futuna', 'government.capital', /13 17 S, 176 11 W/, null],
+    ['french-southern-and-antarctic-lands', 'geography.elevation', /"Mont Ross on Iles Kerguelen 1,850 m"/, null],
+    ['atlantic-ocean', 'intro.background', /not formally adopted/, null],
+    ['world', 'geography.area', /361\.132 million/, /361,899,999/],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+  // People per sq km of land, not of land and ocean.
+  assert.ok(currentValue('world', 'derived.population_density').value_num > 50);
+  for (const id of OCEANIA) assert.doesNotMatch(currentValue(id, 'government.intl_org_participation')?.value?.text ?? '', /UNMIT/, id);
+});
+
 test('Asian and Middle Eastern pages show the corrected entries', () => {
   for (const [id, key, want, not] of [
     ['bangladesh', 'government.legislative_branch', /2026/, null],
@@ -156,15 +194,15 @@ test('Asian and Middle Eastern pages show the corrected entries', () => {
   assert.equal(currentValue('taiwan', 'economy.gdp_per_capita_ppp').value_num, 98051);
 });
 
-test('no page in Africa, the Americas or Asia lists a UN mission that has closed', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...ASIA]) {
+test('no reviewed page lists a UN mission that has closed', () => {
+  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
     const t = currentValue(id, 'government.intl_org_participation')?.value?.text ?? '';
     assert.doesNotMatch(t, /MINUSTAH|UNAMID|UNMIL\b|UNOCI|MINUSMA/, id);
   }
 });
 
-test('Africa, the Americas and Asia: party seats never exceed the size, and dates are real dates', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...ASIA]) {
+test('reviewed pages: party seats never exceed the size, and dates are real dates', () => {
+  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
     for (const key of CHAMBERS) {
       const date = item(id, key, 'most recent election date');
       if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);
@@ -196,4 +234,17 @@ test('currency names follow redenominations', () => {
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2025), 'Caribbean guilders (XCG) per US dollar -');
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2024), 'Netherlands Antillean guilders (ANG) per US dollar -');
   assert.equal(currencyInYear('bolivars (VEB) per US dollar -', 2017), 'bolivars (VEF) per US dollar -');
+});
+
+test('Naoero keeps its address and can still be found as Nauru in every language', () => {
+  const e = getEntity('nauru');
+  assert.equal(e.name, 'Naoero');
+  for (const lang of ['en', 'es', 'fr', 'pt', 'de']) assert.match(headingName(e, lang), /^Naoero \(.*Nauru\)$/, lang);
+  // Chinese and Japanese officially keep the old name.
+  assert.match(headingName(e, 'zh'), /^瑙鲁/);
+  assert.match(headingName(e, 'ja'), /^ナウル/);
+  assert.match(headingName(e, 'ko'), /나우루/);
+  assert.match(headingName(e, 'ar'), /ناورو/);
+  for (const lang of ['en', 'es', 'zh', 'ja', 'ko', 'ar', 'fr', 'pt', 'de']) assert.ok(formerNames(e, lang).includes('Nauru'), lang);
+  assert.equal(headingName(getEntity('fiji')), 'Fiji');
 });

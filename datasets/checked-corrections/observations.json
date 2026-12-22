@@ -11683,6 +11683,4137 @@
     "url": "https://en.wikipedia.org/wiki/Segunda_Marquetalia"
   },
   {
+    "entity_id": "australia",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "note": "the well-known and much-loved bush ballad &quot;Waltzing Matilda&quot; is often referred to as Australia's unofficial national anthem; Australian poet Banjo PATERSON wrote the original lyrics in 1895, and they were first published as sheet music in 1903; since 2012, a Waltzing Matilda Day has been held annually on 6 April, the anniversary of the first performance of the song in 1895",
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Advance Australia Fair&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Peter Dodds MCCORMICK"
+        },
+        {
+          "label": "history",
+          "text": "national anthem, adopted 1984"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as a Commonwealth country"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "note": "New Zealand is one of only two countries that has two national anthems of equal status (Denmark is the other)",
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;God Defend New Zealand&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Thomas BRACKEN [English], Thomas H. SMITH [Maori]/John Joseph WOODS"
+        },
+        {
+          "label": "history",
+          "text": "national hymn from 1940, national anthem since 1977; usually sung with the first verse in Maori and the second in English"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem and one of two official national anthems; usually played only when a member of the royal family or a representative is present or when allegiance to the crown is demonstrated"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;God Save Our Solomon Islands&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Panapasa BALEKANA and Matila BALEKANA/Panapasa BALEKANA"
+        },
+        {
+          "label": "history",
+          "text": "national anthem, adopted 1978"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as a Commonwealth realm"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "tuvalu",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Tuvalu mo te Atua&quot; (Tuvalu for the Almighty)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Afaese MANOA"
+        },
+        {
+          "label": "history",
+          "text": "national anthem, adopted 1978"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as a Commonwealth realm"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "cook-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Te Atua Mou E&quot; (God Is Truth)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Tepaeru Te RITO/Thomas DAVIS"
+        },
+        {
+          "label": "history",
+          "text": "national anthem, adopted 1982"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Te Atua Mou E\"",
+    "url": "https://en.wikipedia.org/wiki/Te_Atua_Mou_E"
+  },
+  {
+    "entity_id": "niue",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Ko e Iki he Lagi&quot; (The Lord in Heaven)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown/unknown, prepared by Sioeli FUSIKATA"
+        },
+        {
+          "label": "history",
+          "text": "national anthem, adopted 1974"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Ko e Iki he Lagi\"",
+    "url": "https://en.wikipedia.org/wiki/Ko_e_Iki_he_Lagi"
+  },
+  {
+    "entity_id": "tokelau",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Te Atua o Tokelau&quot; (The God of Tokelau)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Eric Lemuelu FALIMA"
+        },
+        {
+          "label": "history",
+          "text": "territorial anthem, adopted 2012"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a territory of New Zealand; normally played only when a member of the royal family or the governor-general is present"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Te Atua o Tokelau\"",
+    "url": "https://en.wikipedia.org/wiki/Te_Atua_o_Tokelau"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Come Ye Blessed&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "New Testament (Matthew 25)/John Prindle SCOTT"
+        },
+        {
+          "label": "history",
+          "text": "territorial song"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a UK overseas territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Come Ye Blessed\"",
+    "url": "https://en.wikipedia.org/wiki/Come_Ye_Blessed"
+  },
+  {
+    "entity_id": "norfolk-island",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Come Ye Blessed&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "New Testament (Matthew 25)/John Prindle SCOTT"
+        },
+        {
+          "label": "history",
+          "text": "territorial song, also known as the Pitcairn Anthem"
+        },
+        {
+          "label": "title",
+          "text": "&quot;Advance Australia Fair&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Peter Dodds MCCORMICK"
+        },
+        {
+          "label": "history",
+          "text": "national anthem of Australia"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as an Australian overseas territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Come Ye Blessed\"",
+    "url": "https://en.wikipedia.org/wiki/Come_Ye_Blessed"
+  },
+  {
+    "entity_id": "christmas-island",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Advance Australia Fair&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Peter Dodds MCCORMICK"
+        },
+        {
+          "label": "history",
+          "text": "national anthem of Australia"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as an Australian territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "cocos-keeling-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Advance Australia Fair&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Peter Dodds MCCORMICK"
+        },
+        {
+          "label": "history",
+          "text": "national anthem of Australia"
+        },
+        {
+          "label": "title",
+          "text": "&quot;God Save the King&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "unknown"
+        },
+        {
+          "label": "history",
+          "text": "royal anthem, as an Australian territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "guam",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Stand Ye Guamanians&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Ramon Manalisay SABLAN"
+        },
+        {
+          "label": "history",
+          "text": "territorial anthem"
+        },
+        {
+          "label": "title",
+          "text": "&quot;The Star-Spangled Banner&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Francis Scott KEY/John Stafford SMITH"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a US territory; played before &quot;Stand, Ye Guamanians&quot;"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of regional anthems\" (archived copy)",
+    "url": "https://wiki2.org/en/List_of_regional_anthems"
+  },
+  {
+    "entity_id": "northern-mariana-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Gi Talo Gi Halom Tasi&quot; (In the Middle of the Sea)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "David Kapileo Taulamwaar PETER/Wilhelm GANZHORN"
+        },
+        {
+          "label": "history",
+          "text": "commonwealth anthem, adopted 1996"
+        },
+        {
+          "label": "title",
+          "text": "&quot;The Star-Spangled Banner&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Francis Scott KEY/John Stafford SMITH"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a US commonwealth"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of regional anthems\" (archived copy)",
+    "url": "https://wiki2.org/en/List_of_regional_anthems"
+  },
+  {
+    "entity_id": "american-samoa",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Amerika Samoa&quot; (American Samoa)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Mariota Tiumalu TUIASOSOPO/Napoleon Andrew TUITELELEAPAGA"
+        },
+        {
+          "label": "history",
+          "text": "territorial anthem, adopted 1950"
+        },
+        {
+          "label": "title",
+          "text": "&quot;The Star-Spangled Banner&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Francis Scott KEY/John Stafford SMITH"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a US territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of regional anthems\" (archived copy)",
+    "url": "https://wiki2.org/en/List_of_regional_anthems"
+  },
+  {
+    "entity_id": "french-polynesia",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Ia Ora &#39;O Tahiti Nui&quot; (Long Live Tahiti Nui)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "multiple/unknown"
+        },
+        {
+          "label": "history",
+          "text": "territorial anthem, adopted 1993"
+        },
+        {
+          "label": "title",
+          "text": "&quot;La Marseillaise&quot; (The Song of Marseille)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Claude-Joseph ROUGET de Lisle"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a French territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of regional anthems\" (archived copy)",
+    "url": "https://wiki2.org/en/List_of_regional_anthems"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Soyons unis, devenons frères&quot; (Let Us Unite, Let Us Become Brothers)"
+        },
+        {
+          "label": "history",
+          "text": "territorial anthem, adopted 2010"
+        },
+        {
+          "label": "title",
+          "text": "&quot;La Marseillaise&quot; (The Song of Marseille)"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Claude-Joseph ROUGET de Lisle"
+        },
+        {
+          "label": "history",
+          "text": "official anthem, as a self-governing French territory"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed kept only the last anthem listed and dropped the others.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of regional anthems\" (archived copy)",
+    "url": "https://wiki2.org/en/List_of_regional_anthems"
+  },
+  {
+    "entity_id": "marshall-islands",
+    "field_key": "government.national_anthem_s",
+    "value": {
+      "items": [
+        {
+          "label": "title",
+          "text": "&quot;Forever Marshall Islands&quot;"
+        },
+        {
+          "label": "lyrics/music",
+          "text": "Amata KABUA"
+        },
+        {
+          "label": "history",
+          "text": "adopted 1991; words and music written by the first president of the Marshall Islands"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 1981; the anthem was adopted in 1991.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"List of national anthems\"",
+    "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Aboriginal Australians arrived on the continent at least 60,000 years ago and developed complex hunter-gatherer societies and oral histories. Dutch navigator Willem JANSZOON made the first recorded European landing in Australia in 1606, and later Dutch voyages, including those of Abel TASMAN in the 1640s, mapped the western and northern coasts. They named the continent New Holland but made no attempts to permanently settle it. In 1770, Englishman James COOK sailed to the east coast of Australia, named it New South Wales, and claimed it for Great Britain. In 1788 and 1825 respectively, Great Britain established New South Wales and then Tasmania as penal colonies. Great Britain and Ireland sent more than 150,000 convicts to Australia before ending the practice in 1868. As Europeans began settling areas away from the coasts, they came into more direct contact with Aboriginal Australians. Europeans also cleared land for agriculture, impacting Aboriginal Australians’ ways of life. These issues, along with disease and a policy in the 1900s that forcefully removed Aboriginal children from their parents, reduced the Aboriginal Australian population from more than 700,000 pre-European contact to a low of 74,000 in 1933.<br><br>Four additional colonies were established in Australia in the mid-1800s: Western Australia (1829), South Australia (1836), Victoria (1851), and Queensland (1859). Gold rushes beginning in the 1850s brought thousands of new immigrants to New South Wales and Victoria, helping to reorient Australia away from its penal colony roots. In the second half of the 1800s, the colonies were all gradually granted self-government, and in 1901, they federated and became the Commonwealth of Australia. Australia contributed more than 400,000 troops to Allied efforts during World War I, and Australian troops played a large role in the defeat of Japanese troops in the Pacific in World War II. Australia severed most constitutional links with the UK in 1942 but remained part of the British Commonwealth. Australia’s post-war economy boomed and by the 1970s, racial policies that prevented most non-Whites from immigrating to Australia were removed, greatly increasing Asian immigration to the country. In recent decades, Australia has become an internationally competitive, advanced market economy due in large part to economic reforms adopted in the 1980s and its proximity to East and Southeast Asia. <br><br>In the early 2000s, Australian politics became unstable with frequent attempts to oust party leaders, including five changes of prime minister between 2010 and 2018. As a result, both major parties instituted rules to make it harder to remove a party leader."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook credited Abel Tasman, whose voyages came in the 1640s, with the 1606 landing.",
+    "retrieved_at": "2026-12-22",
+    "release": "National Museum of Australia, \"Janszoon maps northern Australian coast\"",
+    "url": "https://nma.gov.au/defining-moments/resources/janszoon-maps-northern-australian-coast"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "government.constitution",
+    "value": {
+      "items": [
+        {
+          "label": "history",
+          "text": "approved in a series of referenda from 1898 through 1900 and became law 9 July 1900, effective 1 January 1901"
+        },
+        {
+          "label": "amendment process",
+          "text": "proposed by Parliament; passage requires approval of a referendum bill by absolute majority vote in both houses of Parliament, approval in a referendum by a majority of voters nationwide (territories included) and by a majority of voters in at least four of the six states, and Royal Assent; proposals that would reduce a state’s representation in either house or change a state’s boundaries require that state’s approval prior to Royal Assent"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook misstated the double majority: votes in the territories count only toward the national total.",
+    "retrieved_at": "2026-12-22",
+    "release": "Australian Electoral Commission, \"Referendums Overview\"",
+    "url": "https://www.aec.gov.au/elections/referendums/Referendums_Overview.htm"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "government.legislature_upper",
+    "value": {
+      "items": [
+        {
+          "label": "chamber name",
+          "text": "Senate"
+        },
+        {
+          "label": "number of seats",
+          "text": "76 (all directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "proportional representation"
+        },
+        {
+          "label": "scope of elections",
+          "text": "partial renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "6 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 May 2025 (40 of the 76 seats)"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "all 76 seats after the May 2025 election: Australian Labor Party (ALP) (29); Liberal/National coalition (27); The Greens (10); Pauline Hanson&#39;s One Nation (4); Jacqui Lambie Network (1); United Australia Party (1); Independents (4)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "56.6%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "May 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook listed only the seats contested in 2025. One Greens senator moved to Labor soon after the count (Labor 30, Greens 9).",
+    "retrieved_at": "2026-12-22",
+    "release": "Region, \"AEC confirms Senate composition after final distribution of preferences\"",
+    "url": "https://region.com.au/aec-confirms-senate-composition-after-final-distribution-of-preferences/874146/"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "government.diplomats_in_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador Greg MORIARTY (presented credentials in May 2026)"
+        },
+        {
+          "label": "chancery",
+          "text": "1601 Massachusetts Avenue NW, Washington, DC 20036"
+        },
+        {
+          "label": "telephone",
+          "text": "[1] (202) 797-3000"
+        },
+        {
+          "label": "FAX",
+          "text": "[1] (202) 797-3168"
+        },
+        {
+          "label": "email address and website",
+          "text": "info.us@dfat.gov.au<br><br>https://usa.embassy.gov.au/"
+        },
+        {
+          "label": "consulate(s) general",
+          "text": "Chicago, Honolulu, Houston, Los Angeles, New York, San Francisco"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change; Kevin Rudd has left the post.",
+    "retrieved_at": "2026-12-22",
+    "release": "Defence Connect, \"Australian ambassador Moriarty presents credentials to US President Donald Trump\"",
+    "url": "https://www.defenceconnect.com.au/geopolitics-and-policy/18287-australian-ambassador-moriarty-presents-credentials-to-us-president-donald-trump"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "government.intl_org_participation",
+    "value": {
+      "text": "ADB, ANZUS, APEC, ARF, ASEAN (dialogue partner), Australia Group, BIS, C, CD, CP, EAS, EBRD, EITI (implementing country), FAO, FATF, G-20, IAEA, IBRD, ICAO, ICC (national committees), ICCt, ICRM, IDA, IEA, IFC, IFRCS, IHO, ILO, IMF, IMO, IMSO, Interpol, IOC, IOM, IPU, ISO, ITSO, ITU, ITUC (NGOs), MIGA, NEA, NSG, OECD, OPCW, OSCE (partner), Pacific Alliance (observer), Paris Club, PCA, PIF, SAARC (observer), Quad, SICA (observer), Sparteca, SPC, UN, UNCTAD, UNESCO, UNHCR, UNMISS, UNOOSA, UNRWA, UNTSO, UNWTO, UPU, Wassenaar Arrangement, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO, ZC"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Removes the UN mission in Timor-Leste (UNMIT), which closed at the end of 2012.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"United Nations Integrated Mission in East Timor\"",
+    "url": "https://en.wikipedia.org/wiki/United_Nations_Integrated_Mission_in_East_Timor"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "space.key_space_program_milestones",
+    "value": {
+      "text": "1960 - built first space-tracking station outside the US<br><br>1967 - first domestically built satellite (WRESAT) launched on a US rocket from Australian test range<br><br>1981 - commissioned first national satellite system<br><br>1996 - first Australian in space on US Space Shuttle<br><br>2021 - announced intent to provide a robotic lunar lander for US Artemis project<br><br>2022 - launched a US NASA rocket from a commercial launch site; joint Australia-US space surveillance telescope based in Western Australia became operational<br><br>2025 - first attempted launch of Australian-designed and -manufactured orbital launch vehicle failed to reach orbit"
+    },
+    "value_num": 1960,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Corrects the name of the satellite.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"WRESAT\"",
+    "url": "https://en.wikipedia.org/wiki/WRESAT"
+  },
+  {
+    "entity_id": "australia",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador David BRAT (confirmed by the US Senate on 7 August 2026)"
+        },
+        {
+          "label": "embassy",
+          "text": "Moonah Place, Yarralumla, Australian Capital Territory 2600"
+        },
+        {
+          "label": "mailing address",
+          "text": "7800 Canberra Place, Washington DC 20512-7800"
+        },
+        {
+          "label": "telephone",
+          "text": "[61] (02) 6214-5600"
+        },
+        {
+          "label": "FAX",
+          "text": "[61] (02) 9373-9184"
+        },
+        {
+          "label": "email address and website",
+          "text": "AskEmbassyCanberra@state.gov<br><br>https://au.usembassy.gov/"
+        },
+        {
+          "label": "consulate(s) general",
+          "text": "Melbourne, Perth, Sydney"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador Jared NOVELLY (confirmed by the US Senate on 18 May 2026); note - also accredited to the Cook Islands and Niue"
+        },
+        {
+          "label": "embassy",
+          "text": "29 Fitzherbert Terrace, Thorndon, Wellington 6011"
+        },
+        {
+          "label": "mailing address",
+          "text": "4370 Auckland Place, Washington DC 20521-4370"
+        },
+        {
+          "label": "telephone",
+          "text": "[64] (4) 462-6000"
+        },
+        {
+          "label": "FAX",
+          "text": "[64] (4) 499-0490"
+        },
+        {
+          "label": "email address and website",
+          "text": "AucklandACS@state.gov<br><br>https://nz.usembassy.gov/"
+        },
+        {
+          "label": "consulate(s) general",
+          "text": "Auckland"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "fiji",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant); note - the post also covers Kiribati, Nauru, Tonga, and Tuvalu"
+        },
+        {
+          "label": "embassy",
+          "text": "158 Princes Road, Tamavua, Suva"
+        },
+        {
+          "label": "mailing address",
+          "text": "4290 Suva Place, Washington DC 20521-4290"
+        },
+        {
+          "label": "telephone",
+          "text": "[679] 331-4466"
+        },
+        {
+          "label": "FAX",
+          "text": "[679] 330-2267"
+        },
+        {
+          "label": "email address and website",
+          "text": "SuvaACS@state.gov<br><br>https://fj.usembassy.gov/"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "kiribati",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "note": "the US does not have an embassy in Kiribati but has announced its intention to open an embassy",
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant); note - the US Ambassador to Fiji is usually accredited to Kiribati as well"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "tonga",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant); note - the US Ambassador to Fiji is usually accredited to Tonga as well; a nominee, Justin BYTHEWAY, was awaiting Senate confirmation in November 2026"
+        },
+        {
+          "label": "embassy",
+          "text": "although the US opened an embassy in Tonga on 9 May 2023, the US Ambassador to Fiji is accredited to Tonga while the Embassy is being staffed"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant); note - the US Ambassador to Papua New Guinea, based in Port Moresby, is usually accredited to this country as well"
+        },
+        {
+          "label": "embassy",
+          "text": "BJS Building<br>Commonwealth Avenue<br>Honiara, Solomon Islands"
+        },
+        {
+          "label": "telephone",
+          "text": "[677] 23426"
+        },
+        {
+          "label": "FAX",
+          "text": "[677] 27429"
+        },
+        {
+          "label": "email address and website",
+          "text": "EmbassyHoniara@state.gov<br><br>https://pg.usembassy.gov/"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "vanuatu",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant); note - the US Ambassador to Papua New Guinea, based in Port Moresby, is usually accredited to this country as well"
+        },
+        {
+          "label": "embassy",
+          "text": "Port Vila"
+        },
+        {
+          "label": "email address and website",
+          "text": "https://vt.usembassy.gov/"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "marshall-islands",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant)"
+        },
+        {
+          "label": "embassy",
+          "text": "Mejen Weto, Ocean Side, Majuro"
+        },
+        {
+          "label": "mailing address",
+          "text": "4380 Majuro Place, Washington DC 20521-4380"
+        },
+        {
+          "label": "telephone",
+          "text": "[692] 247-4011"
+        },
+        {
+          "label": "FAX",
+          "text": "[692] 247-4012"
+        },
+        {
+          "label": "email address and website",
+          "text": "MAJConsular@state.gov<br><br>https://mh.usembassy.gov/"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "palau",
+    "field_key": "government.diplomats_from_us",
+    "value": {
+      "items": [
+        {
+          "label": "chief of mission",
+          "text": "Ambassador (vacant)"
+        },
+        {
+          "label": "embassy",
+          "text": "Omsangel/Beklelachieb, Airai 96940"
+        },
+        {
+          "label": "mailing address",
+          "text": "4260 Koror Place, Washington, DC 20521-4260"
+        },
+        {
+          "label": "telephone",
+          "text": "[680] 587-2920"
+        },
+        {
+          "label": "FAX",
+          "text": "[680] 587-2911"
+        },
+        {
+          "label": "email address and website",
+          "text": "ConsularKoror@state.gov<br><br>https://pw.usembassy.gov/"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+    "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "House of Representatives"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "130 (71 electorate seats and 59 party-list seats; the usual size is 120, and the 2026 election produced 10 overhang seats)"
+        },
+        {
+          "label": "electoral system",
+          "text": "mixed system"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "3 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "7 November 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "National Party (40); Labour Party (36); Green Party (17); ACT New Zealand (13); New Zealand First (12); Opportunity (7); Te Pāti Māori (5)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2029"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "New Zealand Electoral Commission, \"2026 General Election official results\"",
+    "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor-General Dame Cindy KIRO (since 21 October 2021)"
+        },
+        {
+          "label": "head of government",
+          "text": "Prime Minister Christopher LUXON (since 27 November 2023)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Executive Council appointed by the governor-general on the recommendation of the prime minister"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor-general appointed by the monarch on the advice of the prime minister; following legislative elections, the governor-general appoints the leader of the majority party or majority coalition as prime minister; deputy prime minister also appointed by the governor-general"
+        }
+      ],
+      "note": "Christopher LUXON remained prime minister in a caretaker role while parties negotiated a government after the 7 November 2026 election (as of 13 December 2026)"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the state of government talks; the National-led coalition won 65 of 130 seats, one short of a majority.",
+    "retrieved_at": "2026-12-22",
+    "release": "Newsminimalist, \"New Zealand coalition talks continue as Luxon targets pre-Christmas deal\"",
+    "url": "https://www.newsminimalist.com/articles/new-zealand-coalition-talks-continue-as-luxon-targets-pre-christmas-deal-da71fe2b"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of New Zealand"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "5 years"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 3 years; the requirement is 5.",
+    "retrieved_at": "2026-12-22",
+    "release": "New Zealand Government, \"Presence requirements\" for citizenship",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "government.political_parties",
+    "value": {
+      "text": "ACT New Zealand <br>Green Party <br>New Zealand First Party or NZ First <br>Labour Party <br>National Party <br>Opportunity <br>Te Pāti Māori"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Corrects the spelling of the Labour Party and adds a party that entered Parliament in 2026.",
+    "retrieved_at": "2026-12-22",
+    "release": "New Zealand Electoral Commission, \"2026 General Election official results\"",
+    "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results"
+  },
+  {
+    "entity_id": "new-zealand",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Polynesians settled New Zealand between the late 1200s and the mid-1300s. They called the land Aotearoa, which legend holds is the name of the canoe that Kupe, the first Polynesian in New Zealand, used to sail to the country; the name Aotearoa is now in widespread use as the local Maori name for the country. By the 1500s, competition for land and resources led to intermittent fighting between different Maori tribes as large game became extinct. Dutch explorer Abel TASMAN was the first European to see the islands in 1642 but left after an encounter with local Maori. British sea captain James COOK arrived in 1769, followed by whalers, sealers, and traders. The UK only nominally claimed New Zealand and included it as part of New South Wales in Australia. Concerns about increasing lawlessness led the UK to appoint its first British Resident in New Zealand in 1832, although the position had few legal powers. In 1835, some Maori tribes from the North Island declared independence. Fearing an impending French settlement and takeover, the majority of Maori chiefs signed the Treaty of Waitangi with the British in 1840. Land tenure issues stemming from the treaty are still being actively negotiated in New Zealand.<br><br>The UK declared New Zealand a separate colony in 1841 and granted limited self-government in 1852. Different traditions of authority and land use led to a series of wars between Europeans and various Maori tribes from the 1840s to the 1870s. Along with disease, these conflicts halved the Maori population. In the 1890s, New Zealand initially expressed interest in joining independence talks with Australia but ultimately opted against it and changed its status to an independent dominion in 1907. New Zealand provided more than 100,000 troops during each World War, many of whom fought as part of the Australia and New Zealand Army Corps (ANZAC). New Zealand reaffirmed its independence in 1947 and signed the Australia, New Zealand, and US (ANZUS) Treaty in 1951.<br><br>Beginning in 1984, New Zealand began to adopt nuclear-free policies, contributing to a dispute with the US over naval ship visits that led the US to suspend its defense obligations to New Zealand in 1986, but bilateral relations and military ties have been revitalized since the 2010s with new security agreements. A key challenge for Wellington that has emerged over the past decade is balancing concerns over China’s growing influence in the Pacific region with its role as New Zealand's largest export destination. New Zealand has close ties with Australia based to a large extent on the two nations’ common origins as British colonies and their shared military history."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook used Auckland to mean the government; the capital is Wellington.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Wellington\"",
+    "url": "https://en.wikipedia.org/wiki/Wellington"
+  },
+  {
+    "entity_id": "fiji",
+    "field_key": "government.constitution",
+    "value": {
+      "items": [
+        {
+          "label": "history",
+          "text": "several previous; latest signed into law 6 September 2013; in December 2026 Parliament passed a bill to replace it, which needs approval in a referendum"
+        },
+        {
+          "label": "amendment process",
+          "text": "proposed as a bill by Parliament and supported by at least two-thirds of its members, followed by a referendum; passage requires approval by a simple majority of those voting and assent by the president (thresholds set by a Supreme Court opinion of August 2025; the 2013 text asks for three-quarters of members and of registered voters)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Supreme Court lowered both thresholds in August 2025. The December 2026 vote is from Islands Business (PACNEWS, 18 December 2026).",
+    "retrieved_at": "2026-12-22",
+    "release": "International IDEA, \"Explainer: the Supreme Court of Fiji's advisory opinion on the amendment provisions of the 2013 Constitution\"",
+    "url": "https://www.idea.int/blog/explainer-supreme-court-fijis-advisory-opinion-amendment-provisions-2013-constitution-fiji"
+  },
+  {
+    "entity_id": "fiji",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Parliament"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "55 (all directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "proportional representation"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "14 December 2022"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "FijiFirst (26, party deregistered in 2024); People's Alliance (21); National Federation Party (NFP) (5); Social Democratic Liberal Party (SODELPA) (3)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "9.1%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "3 February 2027"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the election date announced in December 2026 and the end of FijiFirst.",
+    "retrieved_at": "2026-12-22",
+    "release": "Islands Business, PACNEWS, 18 December 2026",
+    "url": "https://islandsbusiness.com/pacnews/pacnews-one-18-december-2026/"
+  },
+  {
+    "entity_id": "fiji",
+    "field_key": "government.political_parties",
+    "value": {
+      "text": "Fiji Labour Party or FLP <br>Freedom Alliance (formerly Fiji United Freedom Party or FUFP)<br>National Federation Party or NFP <br>People's Alliance <br>Peoples Democratic Party or PDP <br>Social Democratic Liberal Party or SODELPA <br>Unity Fiji"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "FijiFirst was deregistered in 2024.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Next Fijian general election\"",
+    "url": "https://en.wikipedia.org/wiki/Next_Fijian_general_election"
+  },
+  {
+    "entity_id": "kiribati",
+    "field_key": "government.intl_law_participation",
+    "value": {
+      "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Kiribati joined the Rome Statute on 26 November 2019.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"States parties to the Rome Statute\"",
+    "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  {
+    "entity_id": "kiribati",
+    "field_key": "government.intl_org_participation",
+    "value": {
+      "text": "ABEDA, ACP, ADB, AOSIS, C, FAO, IBRD, ICAO, ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, IOC, ITU, ITUC (NGOs), OPCW, PIF, Sparteca, SPC, UN, UNCTAD, UNDP, UNESCO, UPU, WHO, WIPO, WMO"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Kiribati joined the Rome Statute on 26 November 2019.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"States parties to the Rome Statute\"",
+    "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  {
+    "entity_id": "kiribati",
+    "field_key": "economy.economic_overview",
+    "value": {
+      "text": "lower-middle income, Pacific island economy; environmentally fragile; sizable remittances; key phosphate mining fund; tourism and fishing industries; public sector-dominated economy; left the Pacific Islands Forum in 2022 and rejoined in 2023"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Kiribati returned to the Forum in 2023; the constitutional dispute described dates from 2022.",
+    "retrieved_at": "2026-12-22",
+    "release": "RNZ, \"Still work to do as Kiribati rejoins Forum\"",
+    "url": "https://www.rnz.co.nz/international/pacific-news/483471/still-work-to-do-as-kiribati-rejoins-forum-academic"
+  },
+  {
+    "entity_id": "micronesia",
+    "field_key": "economy.economic_overview",
+    "value": {
+      "text": "upper middle-income Pacific island economy; US aid reliance, renewed in 2024 for 20 years; low entrepreneurship; mostly fishing and farming; US dollar user; no patent laws; tourism remains underdeveloped; significant corruption"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "US compact funding was renewed in March 2024 through 2043. The World Bank classes the country as upper-middle income.",
+    "retrieved_at": "2026-12-22",
+    "release": "US Department of the Interior, \"Interior Department Applauds Renewed Economic Assistance for Compacts of Free Association\"",
+    "url": "https://www.doi.gov/pressreleases/interior-department-applauds-renewed-economic-assistance-compacts-free-association"
+  },
+  {
+    "entity_id": "micronesia",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of FSM"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes (since 2023)"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "5 years"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "A constitutional amendment ratified on 4 July 2023 allows dual citizenship.",
+    "retrieved_at": "2026-12-22",
+    "release": "Government of the Federated States of Micronesia, Executive Order 23-07",
+    "url": "https://gov.fm/president-simina-issues-executive-order-23-07-implementing-constitutional-amendment-for-dual-citizens-in-the-federated-states-of-micronesia/"
+  },
+  {
+    "entity_id": "micronesia",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Congress"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "14 (all directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "partial renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "2 years for the 10 constituency seats; 4 years for the 4 at-large seats"
+        },
+        {
+          "label": "most recent election date",
+          "text": "4 March 2025 (the 10 constituency seats)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "21.4%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "March 2027"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 2 years for every seat.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Congress of the Federated States of Micronesia\"",
+    "url": "https://en.wikipedia.org/wiki/Congress_of_the_Federated_States_of_Micronesia"
+  },
+  {
+    "entity_id": "marshall-islands",
+    "field_key": "government.executive_branch",
+    "value": {
+      "note": "the president is both chief of state and head of government",
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Hilda C. HEINE (since 3 January 2023)"
+        },
+        {
+          "label": "head of government",
+          "text": "President Hilda C. HEINE (since 3 January 2023)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet nominated by the president from among members of the Nitijela, appointed by Nitijela speaker"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "president indirectly elected by the Nitijela from among its members for a 4-year term (no term limits)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "2 January 2024"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2024: </em>Hilda C. HEINE elected president; National Parliament vote - Hilda C. HEINE (independent) 17, David KABUA (independent) 16<br><br><em>2020: </em>David KABUA elected president; National Parliament vote - David KABUA (independent) 20, Hilda C. HEINE (independent) 12"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "January 2028, after the November 2027 general election"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook dated the January 2024 vote to 2 January 2023.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2023 Marshallese general election\"",
+    "url": "https://en.wikipedia.org/wiki/2023_Marshallese_general_election"
+  },
+  {
+    "entity_id": "palau",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of Palau"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes (since 2008)"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "no route based on residence; naturalization is open only to people of Palauan ancestry"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "A 2008 constitutional amendment allows dual citizenship.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Palauan nationality law\"",
+    "url": "https://en.wikipedia.org/wiki/Palauan_nationality_law"
+  },
+  {
+    "entity_id": "palau",
+    "field_key": "government.intl_org_participation",
+    "value": {
+      "text": "ACP, ADB, AOSIS, FAO, IAEA, IBRD, ICAO, ICRM, IDA, IFC, IFRCS, ILO, IMF, IMO, IMSO, IOC, IPU, MIGA, OPCW, PIF, Sparteca, SPC, UN, UNCTAD, UNESCO, WHO, WIPO"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Removes the UN mission in Darfur (UNAMID), which closed at the end of 2020.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"United Nations–African Union Mission in Darfur\"",
+    "url": "https://en.wikipedia.org/wiki/United_Nations%E2%80%93African_Union_Mission_in_Darfur"
+  },
+  {
+    "entity_id": "palau",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Humans arrived in the Palauan archipelago from Southeast Asia around 1000 B.C. and developed a complex, highly organized matrilineal society where high-ranking women picked the chiefs. The islands were the westernmost part of the widely scattered Pacific islands north of New Guinea that Spanish explorers named the Caroline Islands in the 17th century. The 18th and 19th centuries saw occasional visits of whalers and traders as Spain gained some influence in the islands and administered it from the Philippines. Spain sold Palau to Germany in 1899 after losing the Philippines in the Spanish-American War.<br><br>Japan seized Palau in 1914, was granted a League of Nations mandate to administer the islands in 1920, and made Koror the capital of its South Seas Mandate in 1922. By the outbreak of World War II, there were four times as many Japanese living in Koror as Palauans. In 1944, the US invasion of the island of Peleliu was one of the bloodiest island fights of the Pacific War. After the war, Palau became part of the US-administered Trust Territory of the Pacific Islands.<br><br>Palau voted against joining the Federated States of Micronesia in 1978 and adopted its own constitution in 1981, which stated that Palau was a nuclear-free country. In 1982, Palau signed a Compact of Free Association (COFA) with the US, which granted Palau financial assistance and access to many US domestic programs in exchange for exclusive US military access and defense responsibilities. However, many Palauans saw the COFA as incompatible with the Palauan Constitution because of the US military’s nuclear arsenal, and seven referenda failed to achieve ratification. Following a constitutional amendment and eighth referendum in 1993, the COFA was ratified and entered into force in 1994 when the islands gained their independence. Its funding was renewed in 2010 and again in March 2024, when the US approved $889 million over 20 years.<br><br>Palau has been on the frontlines of combatting climate change and protecting marine resources. In 2011, Palau banned commercial shark fishing and created the world’s first shark sanctuary. In 2017, Palau began stamping the Palau Pledge into passports, reminding visitors to act in ecologically and culturally responsible ways. In 2020, Palau banned coral reef-toxic sunscreens and expanded its fishing prohibition to include 80% of its exclusive economic zone."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the 2024 renewal.",
+    "retrieved_at": "2026-12-22",
+    "release": "US Department of the Interior, \"Interior Department Applauds Renewed Economic Assistance for Compacts of Free Association\"",
+    "url": "https://www.doi.gov/pressreleases/interior-department-applauds-renewed-economic-assistance-compacts-free-association"
+  },
+  {
+    "entity_id": "nauru",
+    "field_key": "government.country_name",
+    "value": {
+      "items": [
+        {
+          "label": "conventional long form",
+          "text": "Republic of Naoero"
+        },
+        {
+          "label": "conventional short form",
+          "text": "Naoero (known as Nauru in English until 2026)"
+        },
+        {
+          "label": "local long form",
+          "text": "Repubrikin Naoero"
+        },
+        {
+          "label": "local short form",
+          "text": "Naoero"
+        },
+        {
+          "label": "former",
+          "text": "Nauru (Republic of Nauru), until 2026; Pleasant Island"
+        },
+        {
+          "label": "etymology",
+          "text": "the island name may derive from the Nauruan word &quot;anaoero&quot; meaning &quot;I go to the beach&quot;; the former name, Pleasant Island, came from British navigator John Frean, who visited in 1798"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Parliament changed the official English name by constitutional amendment, certified on 13 May 2026 and announced on 30 July 2026.",
+    "retrieved_at": "2026-12-22",
+    "release": "ABC News, \"Nauru officially changes name to Naoero\"",
+    "url": "https://www.abc.net.au/news/2026-07-30/nauru-officially-changes-name-to-naoero/106978670"
+  },
+  {
+    "entity_id": "nauru",
+    "field_key": "government.executive_branch",
+    "value": {
+      "note": "the president is both chief of state and head of government",
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President David ADEANG (since 30 October 2023)"
+        },
+        {
+          "label": "head of government",
+          "text": "President David ADEANG (since 30 October 2023)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet appointed by the president from among members of Parliament"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "president indirectly elected by Parliament for 3-year term (eligible for a second term)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "14 October 2025"
+        },
+        {
+          "label": "election results",
+          "text": "<em><br><br>2025:  </em>David ADEANG elected president (unopposed)<em><br><br>2023:</em> David ADEANG elected president over Delvin THOMA, 10-8"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Corrects the spelling of the president's name.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"David Adeang\"",
+    "url": "https://en.wikipedia.org/wiki/David_Adeang"
+  },
+  {
+    "entity_id": "nauru",
+    "field_key": "government.intl_org_participation",
+    "value": {
+      "text": "ACP, ADB, AOSIS, C, FAO, G-77, IBRD, ICAO, ICCt, IFAD, IMF, Interpol, IOC, IOM, ITU, OPCW, PIF, Sparteca, SPC, UN, UNCTAD, UNESCO, UPU, WHO, WMO"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Nauru joined the IMF and the World Bank in April 2016.",
+    "retrieved_at": "2026-12-22",
+    "release": "RNZ, \"Nauru joins IMF and World Bank\"",
+    "url": "https://www.rnz.co.nz/international/pacific-news/301364/nauru-joins-imf-and-world-bank"
+  },
+  {
+    "entity_id": "nauru",
+    "field_key": "government.intl_law_participation",
+    "value": {
+      "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction, but told the UN on 24 September 2026 that it will withdraw"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the withdrawal notice; it had not taken effect by December 2026.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"States parties to the Rome Statute\"",
+    "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  {
+    "entity_id": "nauru",
+    "field_key": "economy.economic_overview",
+    "value": {
+      "text": "high-income Pacific island country; phosphate resource exhaustion made island interior uninhabitable; licenses fishing rights; houses Australia’s Regional Processing Centre; former tax haven; largely dependent on foreign subsidies"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The World Bank classes the country as high income.",
+    "retrieved_at": "2026-12-22",
+    "release": "World Bank, country income classification",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=300"
+  },
+  {
+    "entity_id": "samoa",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Legislative Assembly (Fono)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "51 (all directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "5 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "29 August 2025"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "Faatuatua ile Atua Samoa ua Tasi (FAST) (30); Human Rights Protection Party (HRPP) (14); Sāmoa Uniting Party (SUP) (3); Independents (4)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "9.8%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "August 2030"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook listed 61 seats in a 51-seat chamber. Seats are as elected; an independent later joined FAST and two seats went to by-elections.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2025 Samoan general election\"",
+    "url": "https://en.wikipedia.org/wiki/2025_Samoan_general_election"
+  },
+  {
+    "entity_id": "samoa",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "TUIMALEALI'IFANO Va’aletoa Sualauvi II (since 21 July 2017)"
+        },
+        {
+          "label": "head of government",
+          "text": "Prime Minister LA'AULIALEMALIETOA La'auli Leuatea Schmidt (since 16 September 2025)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet appointed by the chief of state on the advice of the prime minister"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "chief of state indirectly elected by the Legislative Assembly to serve a 5-year term (2-term limit); following legislative elections, the chief of state usually appoints the leader of the majority party as prime minister, with the approval of the Legislative Assembly"
+        },
+        {
+          "label": "most recent election date",
+          "text": "23 August 2022"
+        },
+        {
+          "label": "election results",
+          "text": "TUIMALEALI'IFANO Va’aletoa Sualauvi II (independent) unanimously reelected by the Legislative Assembly"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2027"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The head of state was reelected in August 2022 for a 5-year term.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"O le Ao o le Malo\"",
+    "url": "https://en.wikipedia.org/wiki/O_le_Ao_o_le_Malo"
+  },
+  {
+    "entity_id": "samoa",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of Samoa"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "5 years"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Samoa has allowed dual citizenship since 2004.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Samoan nationality law\"",
+    "url": "https://en.wikipedia.org/wiki/Samoan_nationality_law"
+  },
+  {
+    "entity_id": "samoa",
+    "field_key": "economy.economic_overview",
+    "value": {
+      "text": "upper middle-income Pacific island economy; enormous fishing and agriculture industries; significant remittances; growing offshore financial hub; hosted the 2019 Pacific Games to drive tourism and infrastructure growth"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The World Bank classes Samoa as upper-middle income. The Factbook line also had a typing error, and the Games were in 2019.",
+    "retrieved_at": "2026-12-22",
+    "release": "World Bank, country income classification",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=300"
+  },
+  {
+    "entity_id": "tonga",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Legislative Assembly (Fale Alea)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "26 (17 directly elected; 9 elected by the nobles); ministers appointed from outside also sit in the Assembly"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "20 November 2025"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "3.8%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2029"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 30 seats, which did not match its own breakdown, and a next election in November 2025, a date that has passed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2025 Tongan general election\"",
+    "url": "https://en.wikipedia.org/wiki/2025_Tongan_general_election"
+  },
+  {
+    "entity_id": "tonga",
+    "field_key": "government.capital",
+    "value": {
+      "items": [
+        {
+          "label": "name",
+          "text": "Nuku'alofa"
+        },
+        {
+          "label": "geographic coordinates",
+          "text": "21 08 S, 175 12 W"
+        },
+        {
+          "label": "time difference",
+          "text": "UTC+13 (18 hours ahead of Washington, DC, during Standard Time)"
+        },
+        {
+          "label": "etymology",
+          "text": "name is said to be composed of the local words <em>nuku</em>, meaning &quot;residence or abode,&quot; and <em>alofa</em>, meaning &quot;love;&quot; it may also mean &quot;the south,&quot; describing Tonga's position in relation to most other Polynesian islands"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Tonga has not used daylight saving time since January 2017.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Time in Tonga\"",
+    "url": "https://en.wikipedia.org/wiki/Time_in_Tonga"
+  },
+  {
+    "entity_id": "tonga",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a native-born citizen of Tonga"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "5 years"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Since 2007 either parent can pass on citizenship.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Tongan nationality law\"",
+    "url": "https://en.wikipedia.org/wiki/Tongan_nationality_law"
+  },
+  {
+    "entity_id": "tuvalu",
+    "field_key": "government.constitution",
+    "value": {
+      "items": [
+        {
+          "label": "history",
+          "text": "previous 1978 (at independence), 1986; latest effective 1 October 2023"
+        },
+        {
+          "label": "amendment process",
+          "text": "proposed by the House of Assembly; passage requires at least two-thirds majority vote by the Assembly membership in the final reading"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates the 2023 constitution.",
+    "retrieved_at": "2026-12-22",
+    "release": "Pacific Islands News Association, \"Tuvalu Parliament unanimously approve new amended constitution\"",
+    "url": "https://pina.com.fj/2023/09/21/tuvalu-parliament-unanimously-approve-new-amended-constitution-to-come-into-force-on-01-october/"
+  },
+  {
+    "entity_id": "vanuatu",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of Vanuatu"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes (since 2013, if registered with the Citizenship Commission)"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "10 years"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Vanuatu has allowed dual citizenship since 2013. Under Article 11 of the constitution either parent can pass on citizenship (vancitizenship.gov.vu, Chapter 3 of the Constitution).",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Nationality law of Vanuatu\"",
+    "url": "https://en.wikipedia.org/wiki/Nationality_law_of_Vanuatu"
+  },
+  {
+    "entity_id": "vanuatu",
+    "field_key": "people.religions",
+    "value": {
+      "text": "Protestant 67.1% (Presbyterian 27.2%, Seventh Day Adventist 14.8%, Anglican 12%, Churches of Christ 5%, Assemblies of God 4.9%, Neil Thomas Ministry/Inner Life Ministry 3.2%), Roman Catholic 12.1%, Apostolic 2.3%, Church of Jesus Christ 1.8%, customary beliefs (including Jon Frum cargo cult) 3.1%, other 12%, none 1.4%, unspecified 0.1% (2020 est.)"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook total for Protestants did not match the denominations it listed, which add up to 67.1%; with that figure the whole list adds up to 100%.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, Vanuatu (sum of the listed denominations)",
+    "url": "https://github.com/factbook/factbook.json/blob/master/australia-oceania/nh.json"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "field_key": "government.citizenship",
+    "value": {
+      "items": [
+        {
+          "label": "citizenship by birth",
+          "text": "no"
+        },
+        {
+          "label": "citizenship by descent only",
+          "text": "at least one parent must be a citizen of the Solomon Islands"
+        },
+        {
+          "label": "dual citizenship recognized",
+          "text": "yes (since 2018)"
+        },
+        {
+          "label": "residency requirement for naturalization",
+          "text": "5 years within the last 10"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "A 2018 constitutional amendment allows dual citizenship.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Solomon Islands nationality law\"",
+    "url": "https://en.wikipedia.org/wiki/Solomon_Islands_nationality_law"
+  },
+  {
+    "entity_id": "solomon-islands",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Settlers from Papua arrived on the Solomon Islands around 30,000 years ago. About 6,000 years ago, Austronesian settlers came to the islands, and the two groups mixed extensively. Despite significant inter-island trade, no attempts were made to unite the islands into a single political entity. In 1568, a Spanish explorer became the first European to spot the islands. After a failed Spanish attempt at creating a permanent European settlement in the late 1500s, the Solomon Islands remained free of European contact until a British explorer arrived in 1767. European explorers and US and British whaling ships regularly visited the islands into the 1800s.<br><br>Germany declared a protectorate over the northern Solomon Islands in 1885, and the UK established a protectorate over the southern islands in 1893. In 1899, Germany transferred its islands to the UK in exchange for the UK relinquishing all claims in Samoa. In 1942, Japan invaded the islands, and the Guadalcanal Campaign (August 1942-February 1943) proved a turning point in the Pacific theater of WWII. The fighting destroyed large parts of the Solomon Islands, and a nationalist movement emerged near the end of the war. By 1960, the British allowed some local autonomy. The islands were granted self-government in 1976 and independence two years later under Prime Minister Sir Peter KENILOREA.<br><br>In 1999, longstanding tensions between ethnic Guale in Honiara and ethnic Malaitans in Honiara’s suburbs erupted in civil war, leading thousands of Malaitans to take refuge in Honiara and prompting Guale to flee the city. In 2000, newly elected Prime Minister Manasseh SOGAVARE focused on peace agreements and distributing resources equally among groups, but his actions bankrupted the government in 2001 and led to his ouster. In 2003, the Solomon Islands requested international assistance to reestablish law and order; the Australian-led Regional Assistance Mission to the Solomon Islands, which ended in 2017, improved the security situation. In 2006, however, riots broke out in Honiara, and the city’s Chinatown was burned amid allegations that the prime minister took money from China. SOGAVARE was reelected prime minister for a fourth time in 2019. When a small group of protestors, mostly from the island of Malaita, approached parliament to lodge a petition calling for SOGAVARE’s removal and more development in Malaita in 2021, police fired tear gas into the crowd which sparked rioting and looting in Honiara. In May 2026, parliament elected Matthew WALE prime minister by 26 votes to 22."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the 2026 change of government.",
+    "retrieved_at": "2026-12-22",
+    "release": "Pacific Islands News Association, \"Matthew Wale elected Solomon Islands Prime Minister after 26-22 vote\"",
+    "url": "https://pina.com.fj/2026/05/15/matthew-wale-elected-solomon-islands-prime-minister-after-26-22-vote/"
+  },
+  {
+    "entity_id": "american-samoa",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Donald J. TRUMP (since 20 January 2025)"
+        },
+        {
+          "label": "head of government",
+          "text": "Governor Nikolao PULA (since 3 January 2025)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet consists of 12 department directors appointed by the governor with the consent of the Legislature or Fono"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "president and vice president indirectly elected on the same ballot by an Electoral College of 'electors' chosen from each state to serve a 4-year term (eligible for a second term); under the US Constitution, residents of unincorporated territories such as American Samoa do not vote in elections for US president and vice president; however, they may vote in Democratic and Republican presidential primary elections; governor and lieutenant governor directly elected on the same ballot by absolute-majority popular vote in 2 rounds, if needed, for a 4-year term (eligible for a second term)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "5 November 2024, with a runoff held on 19 November 2024"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2024: </em>Pula Nikolao PULA elected governor in the second round; percent of vote in the first round - Pula Nikolao PULA 42.4%, Lemanu Peleti MAUGA 36.2%, Vaitautolu Talia IAULUALO 21.4%; percent of vote in the second round - Pula Nikolao PULA 59.8%, Lemanu Peleti MAUGA 40.2%<br><br><em>2020: </em>Lemanu Peleti MAUGA elected governor in the first round; percent of vote - Lemanu Peleti MAUGA (independent) 60.3%, Gaoteote Palaie TOFAU (independent) 21.9%, I&#39;aulualo Fa&#39;afetai TALIA (independent) 12.3%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook showed the 2020 result against the 2024 date.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2024 American Samoan general election\"",
+    "url": "https://en.wikipedia.org/wiki/2024_American_Samoan_general_election"
+  },
+  {
+    "entity_id": "american-samoa",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "American Samoa elects 1 member by simple majority popular vote to serve a 2-year term as a delegate to the US House of Representatives; the delegate can vote when serving on a committee and when the House meets as the Committee of the Whole House, but not when legislation is submitted for a “full floor” House vote",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Legislature of American Samoa (Fono)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "bicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "Senate 18 (chosen by county councils under Samoan custom); House of Representatives 21 (20 elected, plus the Swains Island delegate)"
+        },
+        {
+          "label": "term in office",
+          "text": "Senate 4 years; House of Representatives 2 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 November 2026"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "7 November 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed dropped the description of the legislature and kept only the note about the delegate to the US Congress.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"American Samoa Fono\"",
+    "url": "https://en.wikipedia.org/wiki/American_Samoa_Fono"
+  },
+  {
+    "entity_id": "guam",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Donald J. TRUMP (since 20 January 2025)"
+        },
+        {
+          "label": "head of government",
+          "text": "Governor Lourdes LEON GUERRERO (since 7 January 2019)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet appointed by the governor with the consent of the Legislature"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "president and vice president indirectly elected on the same ballot by an Electoral College of electors chosen from each state to serve a 4-year term (eligible for a second term); under the US Constitution, residents of unincorporated territories, such as Guam, do not vote in elections for US president and vice president, but they can vote in Democratic and Republican presidential primary elections; governor and lieutenant governor elected on the same ballot by absolute majority vote in 2 rounds, if needed, for a 4-year term (eligible for 2 consecutive terms)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 November 2026"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2026:</em> Vicente ADA elected governor; percent of vote - Vicente ADA (Republican Party) 51.5%, Therese TERLAJE (Democratic Party) 48.2%; Edward CALVO (Republican Party) elected lieutenant governor; they take office in January 2027<br><br><em>2022:</em> Lourdes LEON GUERRERO reelected governor; percent of vote - Lourdes LEON GUERRERO (Democratic Party) 55%, Felix CAMACHO (Republican Party) 44%; Josh TENORIO (Democratic Party) elected lieutenant governor<br><br><em>2018:</em> Lourdes LEON GUERRERO elected governor; percent of vote -  Lourdes LEON GUERRERO (Democratic Party) 50.7%, Ray TENORIO (Republican Party) 26.4%; Josh TENORIO (Democratic Party) elected lieutenant governor"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2030"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 Guam gubernatorial election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_Guam_gubernatorial_election"
+  },
+  {
+    "entity_id": "guam",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "Guam directly elects 1 member by simple majority vote to serve a 2-year term as delegate to the US House of Representatives; the delegate can vote when serving on a committee and when the House meets as the Committee of the Whole House, but not when legislation is submitted for a “full floor” House vote",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Legislature of Guam (Liheslaturan Guahan)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "15 (directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "2 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 November 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "Republican Party (8); Democratic Party (7)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Isla Public Media, Guam election results, 3 November 2026",
+    "url": "https://www.islapublic.org/2026-11-03/guam-election-results"
+  },
+  {
+    "entity_id": "northern-mariana-islands",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Donald J. TRUMP (since 20 January 2025)"
+        },
+        {
+          "label": "head of government",
+          "text": "Governor David M. APATANG (since 24 July 2025)"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "president and vice president indirectly elected on the same ballot by an Electoral College of electors chosen from each state; president and vice president serve a 4-year term (eligible for a second term); under the US Constitution, residents of the Northern Mariana Islands do not vote in elections for US president and vice president; however, they may vote in Democratic and Republican party presidential primary elections; governor directly elected by absolute majority vote in 2 rounds, if needed"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 November 2026, with a runoff held on 20 November 2026"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2026: </em>Ralph TORRES elected governor in the second round; percent of vote - Ralph TORRES (Republican) 53.1%, Blas Jonathan ATTAO (independent) 46.9%; Benjamin JONES Jr. (Republican) elected lieutenant governor; they take office on 11 January 2027<br><br><em>2022: </em>Arnold PALACIOS elected governor in second round; percent of vote in first round - Ralph TORRES (Republican) 38.8%; Arnold PALACIOS (independent) 32.2%, Tina SABLAN (Democrat) 28%; percent of vote in second round - Arnold PALACIOS 54%, Ralph TORRES 46%; David APATANG (independent) elected lieutenant governor<br><br><em>2018: </em>Ralph TORRES elected governor; percent of vote - Ralph TORRES (Republican) 62.2%, Juan BABAUTA (independent) 37.8%;  Arnold PALACIOS elected lieutenant governor"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2030"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The Factbook cabinet line described the governor's swearing-in, so it is left out.",
+    "retrieved_at": "2026-12-22",
+    "release": "Pasquines, \"Ralph Torres wins Northern Mariana Islands runoff\"",
+    "url": "https://pasquines.us/2026/12/07/northern-mariana-islands-runoff-results-torres-governor-attorney-general"
+  },
+  {
+    "entity_id": "northern-mariana-islands",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "the Northern Mariana Islands delegate to the US House of Representatives can vote when serving on a committee and when the House meets as the &quot;Committee of the Whole House,&quot; but not when legislation is submitted for a “full floor” House vote",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Northern Mariana Islands Commonwealth Legislature"
+        },
+        {
+          "label": "legislative structure",
+          "text": "bicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "29 (Senate 9; House of Representatives 20)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "3 November 2026 (6 of the 9 Senate seats and all 20 House seats)"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "Senate seats contested in 2026 - Republican Party (4), Democratic Party (1), Independents (1); House of Representatives - Independents (14), Republican Party (5), Democratic Party (1)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook data feed dropped the description of the legislature and kept only the note about the delegate to the US Congress.",
+    "retrieved_at": "2026-12-22",
+    "release": "Pasquines, \"Ralph Torres wins Northern Mariana Islands runoff\"",
+    "url": "https://pasquines.us/2026/12/07/northern-mariana-islands-runoff-results-torres-governor-attorney-general"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Emmanuel MACRON (since 14 May 2017); represented by High Commissioner Jacques BILLANT (since 3 May 2025)"
+        },
+        {
+          "label": "head of government",
+          "text": "President of the Government Alcide PONGA (since 8 January 2025)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet elected from and by the Territorial Congress"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "French president directly elected by absolute-majority popular vote in 2 rounds, if needed, for a 5-year term (eligible for a second term); high commissioner appointed by the French president on the advice of the French Ministry of Interior; president of New Caledonia elected by Territorial Congress for a 5-year term (no term limits)"
+        },
+        {
+          "label": "most recent election date",
+          "text": "31 July 2026"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2026: </em>Milakulo TUKUMULI (Oceanian Awakening) elected president by the new Territorial Congress<br><br><em>2025: </em>Alcide PONGA (The Republicans) elected president by Territorial Congress with 6 of 11 votes<em><br><br>2021:</em> Louis MAPOU (PALIKA) elected president by Territorial Congress with 6 of 11 votes"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2031"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates the 2026 election.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"President of the Government of New Caledonia\"",
+    "url": "https://en.wikipedia.org/wiki/President_of_the_Government_of_New_Caledonia"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "<strong>note 1:</strong> the Customary Senate is the assembly of the various traditional councils of the Kanaks, the indigenous population; it rules on laws affecting Kanaks <br><strong><br>note 2:</strong> New Caledonia indirectly elects 2 members to the French Senate and directly elects 2 members to the French National Assembly (see France entry for electoral details)",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Territorial Congress (Congrès du Territoire)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "54 (indirectly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "proportional representation"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "5 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "28 June 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "The Loyalists (with The Rally) 24, UC-FLNKS 10, FLNKS 6, UNI 6, Oceanian Awakening 4, Nation Autochtone 3, Palika Iles 1"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2031"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 New Caledonian legislative election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_New_Caledonian_legislative_election"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "intro.background",
+    "value": {
+      "text": "The first humans settled in New Caledonia around 1600 B.C. The Lapita were skilled navigators, and evidence of their pottery around the Pacific has served as a guide for understanding human expansion in the region. Successive waves of migrants from other islands in Melanesia intermarried with the Lapita, giving rise to the Kanak ethnic group considered indigenous to New Caledonia. British explorer James COOK was the first European to visit New Caledonia in 1774, giving it the Latin name for Scotland. Missionaries first landed in New Caledonia in 1840. In 1853, France annexed New Caledonia to preclude any British attempt to claim the island. France declared it a penal colony in 1864 and sent more than 20,000 prisoners to New Caledonia in the ensuing three decades.<br><br>Nickel was discovered in 1864, and French prisoners were directed to mine it. France brought in indentured servants and enslaved labor from elsewhere in Southeast Asia to work the mines, blocking Kanaks from accessing the most profitable part of the local economy. In 1878, High Chief ATAI led a rebellion against French rule. The Kanaks were relegated to reservations, leading to periodic smaller uprisings and culminating in a large revolt in 1917 that colonial authorities brutally suppressed. During World War II, New Caledonia became an important base for Allied troops, and the US moved its South Pacific headquarters to the island in 1942. Following the war, France made New Caledonia an overseas territory and granted French citizenship to all inhabitants in 1953, thereby permitting the Kanaks to move off the reservations.<br><br>The Kanak nationalist movement began in the 1950s, but most voters chose to remain a territory in an independence referendum in 1958. The European population of New Caledonia boomed in the 1970s with a renewed focus on nickel mining, reigniting Kanak nationalism. Key Kanak leaders were assassinated in the early 1980s, leading to escalating violence and dozens of fatalities. The Matignon Accords of 1988 provided for a 10-year transition period. The Noumea Accord of 1998 transferred increasing governing responsibility from France to New Caledonia over a 20-year period and provided for three independence referenda. In the first held in 2018, voters rejected independence by 57% to 43%; in the second held in 2020, voters rejected independence 53% to 47%. In the third referendum held in 2021, voters rejected independence 96% to 4%; however, a boycott by key Kanak groups spurred challenges about the legitimacy of the vote. In 2021, pro-independence parties won a majority in the New Caledonian Government for the first time. In May 2024, a French bill to widen voting rights in local elections set off riots, and France declared a state of emergency; the bill was dropped in October 2024. The Bougival Accord on the territory&#39;s future was signed in July 2025. Parties opposed to independence won the most seats in the Congress in June 2026."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the 2024 unrest, the 2025 accord, and the 2026 election.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 New Caledonian legislative election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_New_Caledonian_legislative_election"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "government.country_name",
+    "value": {
+      "items": [
+        {
+          "label": "conventional long form",
+          "text": "none"
+        },
+        {
+          "label": "conventional short form",
+          "text": "New Caledonia"
+        },
+        {
+          "label": "local long form",
+          "text": "none"
+        },
+        {
+          "label": "local short form",
+          "text": "Nouvelle-Calédonie"
+        },
+        {
+          "label": "etymology",
+          "text": "the name came from British explorer Captain James COOK in 1774 and uses the Latin name for Scotland, Caledonia"
+        },
+        {
+          "label": "former",
+          "text": "Territory of New Caledonia and Dependencies (Territoire de la Nouvelle-Calédonie et dépendances)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave a former name as the current one; since the Organic Law of 19 March 1999 the official name is Nouvelle-Calédonie.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"New Caledonia\"",
+    "url": "https://en.wikipedia.org/wiki/New_Caledonia"
+  },
+  {
+    "entity_id": "new-caledonia",
+    "field_key": "economy.economic_overview",
+    "value": {
+      "text": "high-income French Pacific territorial economy; enormous nickel reserves; ongoing French independence negotiations; large Chinese nickel exporter; luxury eco-tourism destination; large French aid recipient; high cost-of-living; lingering wealth disparities"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The World Bank classes New Caledonia as high income.",
+    "retrieved_at": "2026-12-22",
+    "release": "World Bank, country income classification",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=300"
+  },
+  {
+    "entity_id": "french-polynesia",
+    "field_key": "intro.background",
+    "value": {
+      "text": "French Polynesia consists of five archipelagos -- the Austral Islands, the Gambier Islands, the Marquesas Islands, the Society Islands, and the Tuamotu Archipelago. The Marquesas were first settled around 200 B.C. and the Society Islands around A.D. 300. Raiatea in the Society Islands became a center for religion and culture. Exploration of the other islands emanated from Raiatea, and by 1000, there were small permanent settlements in all the island groups. Ferdinand MAGELLAN was the first European to see the islands of French Polynesia in 1521. In 1767, British explorer Samuel WALLIS was the first European to visit Tahiti, followed by French navigator Louis Antoine de BOUGAINVILLE in 1768 and British explorer James COOK in 1769. King POMARE I united Tahiti and surrounding islands into the Kingdom of Tahiti in 1788. Protestant missionaries arrived in 1797, and POMARE I’s successor converted in the 1810s, along with most Tahitians. In the 1830s, Queen POMARE IV refused to allow French Catholic missionaries to operate, leading France to declare a protectorate over Tahiti and fight the French-Tahitian War of the 1840s in an attempt to annex the islands. <br><br>In 1880, King POMARE V ceded Tahiti and its possessions to France, changing its status into a colony. France then claimed the Gambier Islands and Tuamotu Archipelago and by 1901 had incorporated all five island groups into its establishments in Oceania. A Tahitian nationalist movement formed in 1940, leading France to grant French citizenship to the islanders in 1946 and change it to an overseas territory. In 1957, the islands’ name was changed to French Polynesia, and the following year, 64% of voters chose to stay part of France when they approved a new constitution. Uninhabited Mururoa Atoll was established as a French nuclear test site in 1962, and tests were conducted between 1966 and 1996 (underground beginning in 1975). France also conducted tests at Fangataufa Atoll, including its last nuclear test in 1996.<br><br>France granted French Polynesia partial internal autonomy in 1977 and expanded autonomy in 1984. French Polynesia was converted into an overseas collectivity in 2003 and renamed an overseas territory in 2004. Pro-independence politicians won a surprise majority in local elections that same year, but in subsequent elections, they have been relegated to a vocal minority. In 2013, French Polynesia was relisted on the UN List of Non-Self-Governing Territories."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Magellan sighted Puka-Puka in 1521. The Factbook gave 1992 for the end of testing, though the last tests were in 1995-96.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"French Polynesia\"",
+    "url": "https://en.wikipedia.org/wiki/French_Polynesia"
+  },
+  {
+    "entity_id": "french-polynesia",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "<strong>note 1:</strong> elections held in two rounds; in the second round, 38 members are directly elected in multi-seat constituencies by a closed-list proportional representation vote; the party receiving the most votes gets an additional 19 seats<br><br><strong>note 2:</strong> French Polynesia indirectly elects 2 senators to the French Senate for 6-year terms with one-half the membership renewed every 3 years and directly elects 3 deputies to the French National Assembly for 5-year terms",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Assembly of French Polynesia (Assemblée de la Polynésie française)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "57 (directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "proportional representation"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "5 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "30 April 2023"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "People's Servant People (38); List of the People (15); I Love Polynesia (3); Rally of the Maohi People (1)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "49.1%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Corrects the spelling of a party name.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2023 French Polynesian legislative election\"",
+    "url": "https://en.wikipedia.org/wiki/2023_French_Polynesian_legislative_election"
+  },
+  {
+    "entity_id": "wallis-and-futuna",
+    "field_key": "government.capital",
+    "value": {
+      "items": [
+        {
+          "label": "name",
+          "text": "Mata-Utu (on Ile Uvea)"
+        },
+        {
+          "label": "geographic coordinates",
+          "text": "13 17 S, 176 11 W"
+        },
+        {
+          "label": "time difference",
+          "text": "UTC+12 (17 hours ahead of Washington, DC, during Standard Time)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook coordinates point to open sea about 470 km east of the island.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Mata Utu\"",
+    "url": "https://en.wikipedia.org/wiki/Mata_Utu"
+  },
+  {
+    "entity_id": "french-southern-and-antarctic-lands",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "President Emmanuel MACRON (since 14 May 2017), represented by Prefect Mikael QUIMBERT (since 13 January 2026)"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "Terres australes et antarctiques françaises, \"Mikael Quimbert a pris ses fonctions\"",
+    "url": "https://taaf.fr/actualite/mikael-quimbert-a-pris-ses-fonctions-de-prefet-administrateur-superieur-des-taaf/"
+  },
+  {
+    "entity_id": "french-southern-and-antarctic-lands",
+    "field_key": "geography.elevation",
+    "value": {
+      "note": "<strong>highest points throughout the French Southern and Antarctic Lands:</strong> Crête de la Novara on Ile Saint-Paul (Ile Amsterdam et Ile Saint-Paul) 284 m; Pic Marion-Dufresne in Iles Crozet 1090 m; Mont de la Dives on Ile Amsterdam (Ile Amsterdam et Ile Saint-Paul) 867 m; unnamed location on Bassas de India (Iles Eparses) 2.4 m; unnamed location on Europa Island (Iles Eparses) 6 m; unnamed location on Glorioso Islands (Iles Eparses) 12 m; unnamed location on Juan de Nova Island (Iles Eparses) 10 m; unnamed location on Tromelin Island (Iles Eparses) 7 m",
+      "items": [
+        {
+          "label": "highest point",
+          "text": "Mont Ross on Iles Kerguelen 1,850 m"
+        },
+        {
+          "label": "lowest point",
+          "text": "Indian Ocean 0 m"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave a 867 m peak as the highest point while its own note listed Mont Ross at 1,850 m.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Kerguelen Islands\"",
+    "url": "https://en.wikipedia.org/wiki/Kerguelen_Islands"
+  },
+  {
+    "entity_id": "french-southern-and-antarctic-lands",
+    "field_key": "geography.geographic_coordinates",
+    "value": {
+      "text": "<strong>Ile Amsterdam (Ile Amsterdam et Ile Saint-Paul):</strong> 37 50 S, 77 32 E<br><br><strong>Ile Saint-Paul (Ile Amsterdam et Ile Saint-Paul):</strong> 38 43 S, 77 31 E<br><br><strong>Iles Crozet:</strong> 46 25 S, 51 00 E<br><br><strong>Iles Kerguelen:</strong> 49 15 S, 69 35 E<br><br><strong>Bassas da India (Iles Eparses):</strong> 21 30 S, 39 50 E<br><br><strong>Europa Island (Iles Eparses):</strong> 22 20 S, 40 22 E<br><br><strong>Glorioso Islands (Iles Eparses):</strong> 11 30 S, 47 20 E<br><br><strong>Juan de Nova Island (Iles Eparses):</strong> 17 03 S, 42 45 E<br><br><strong>Tromelin Island (Iles Eparses):</strong> 15 52 S, 54 25 E"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook latitude for Ile Saint-Paul had 72 minutes, which is impossible.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Île Saint-Paul\"",
+    "url": "https://en.wikipedia.org/wiki/%C3%8Ele_Saint-Paul"
+  },
+  {
+    "entity_id": "cook-islands",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "the House of Ariki, a 24-member parliamentary body of traditional leaders appointed by the King's representative, serves as a consultative body to the Parliament",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Parliament"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "24 (directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "12 August 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "Cook Islands Party (13); Cook Islands United Party (4); Independents (7)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2030"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 Cook Islands general election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_Cook_Islands_general_election"
+  },
+  {
+    "entity_id": "niue",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor-General of New Zealand Cindy KIRO (since 21 October 2021); the UK and New Zealand are represented by New Zealand High Commissioner Mark GIBBS (since 5 March 2024)"
+        },
+        {
+          "label": "head of government",
+          "text": "Premier Dalton TAGELAGI (since 10 June 2020)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Cabinet chosen by the premier"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; premier indirectly elected by the Legislative Assembly for a 3-year term"
+        },
+        {
+          "label": "most recent election date",
+          "text": "13 May 2026"
+        },
+        {
+          "label": "election results",
+          "text": "<em>2026: </em>Dalton TAGELAGI reelected premier; Legislative Assembly vote - Dalton TAGELAGI (independent) 11, Emani FAKAOTIMANAVA-LUI (independent) 9<br><br><em>2023: </em>Dalton TAGELAGI reelected premier; Legislative Assembly vote - Dalton TAGELAGI (independent) 16, O&#39;Love JACOBSEN (independent) 4"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2029"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The office is called premier.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 Niuean general election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_Niuean_general_election"
+  },
+  {
+    "entity_id": "niue",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Niue Assembly (Fono Ekepule)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "20"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "3 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "2 May 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "independents (20)"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "35%"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2029"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. Seven of the 20 members are women.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 Niuean general election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_Niuean_general_election"
+  },
+  {
+    "entity_id": "niue",
+    "field_key": "government.intl_org_participation",
+    "value": {
+      "text": "ACP, ADB, AOSIS, FAO, IFAD, OPCW, PIF, Sparteca, SPC, UNESCO, UPU, WHO, WIPO, WMO"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Niue joined the Asian Development Bank in March 2019.",
+    "retrieved_at": "2026-12-22",
+    "release": "Asian Development Bank, \"ADB welcomes Niue as newest member\"",
+    "url": "https://www.adb.org/news/adb-welcomes-niue-newest-member"
+  },
+  {
+    "entity_id": "tokelau",
+    "field_key": "government.executive_branch",
+    "value": {
+      "note": "the meeting place of the Tokelau Council and the head of government position rotates annually among the three atolls; this tradition has given rise to the somewhat misleading description that the capital rotates yearly between the three atolls, but Tokelau has no capital",
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor-General of New Zealand Dame Cindy KIRO (since 21 October 2021); New Zealand is represented by Administrator Don HIGGINS (since June 2022)"
+        },
+        {
+          "label": "head of government",
+          "text": "(Ulu o Tokelau) Alapati TAVITE (since 9 March 2026)"
+        },
+        {
+          "label": "cabinet",
+          "text": "Council for the Ongoing Government of Tokelau (or Tokelau Council) functions as a cabinet; consists of 3 village leaders (Faipule) and 3 village mayors (Pulenuku)"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor general appointed by the monarch; administrator appointed by the Minister of Foreign Affairs and Trade in New Zealand; head of government chosen from the Council of Faipule to serve a 1-year term"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The office rotates each year among the three village leaders.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Ulu-o-Tokelau\"",
+    "url": "https://en.wikipedia.org/wiki/Ulu-o-Tokelau"
+  },
+  {
+    "entity_id": "tokelau",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "General Fono (Fono Fakamua)"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "20"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "3 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "5 February 2026"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "independents (20)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "2029"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2026 Tokelauan general election\"",
+    "url": "https://en.wikipedia.org/wiki/2026_Tokelauan_general_election"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by UK High Commissioner to New Zealand and Governor (nonresident) of the Pitcairn Islands Louise CANTILLON (since 18 August 2026)"
+        },
+        {
+          "label": "head of government",
+          "text": "Mayor and Chairman of the Island Council Shawn CHRISTIAN (since 5 November 2025)"
+        },
+        {
+          "label": "cabinet",
+          "text": "none"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor and commissioner appointed by the monarch; island mayor directly elected by majority popular vote for a 3-year term"
+        },
+        {
+          "label": "most recent election date",
+          "text": "5 November 2025"
+        },
+        {
+          "label": "election results",
+          "text": "Shawn CHRISTIAN elected mayor and chairman of the Island Council"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2028"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Governor of Pitcairn\"",
+    "url": "https://en.wikipedia.org/wiki/Governor_of_Pitcairn"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "note": "the Council includes 5 councilors, the mayor, and the deputy mayor (who are elected by popular vote) and 3 ex officio non-voting members -- the administrator, who serves as both the head of government and the representative of the governor of Pitcairn Islands, the governor, and the deputy governor",
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Island Council"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "10 (directly elected and appointed)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "2 years note: the councilors and the deputy mayor serve 2-year terms, the mayor serves a 3-year term, and the administrator is appointed by the governor for an indefinite term"
+        },
+        {
+          "label": "most recent election date",
+          "text": "5 November 2025"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "independent (5)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "November 2027"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"2025 Pitcairnese general election\"",
+    "url": "https://en.wikipedia.org/wiki/2025_Pitcairnese_general_election"
+  },
+  {
+    "entity_id": "pitcairn-islands",
+    "field_key": "government.capital",
+    "value": {
+      "items": [
+        {
+          "label": "name",
+          "text": "Adamstown"
+        },
+        {
+          "label": "geographic coordinates",
+          "text": "25 04 S, 130 05 W"
+        },
+        {
+          "label": "time difference",
+          "text": "UTC-8"
+        },
+        {
+          "label": "etymology",
+          "text": "named after John ADAMS (1767–1829), the last survivor of the Bounty mutineers who settled on Pitcairn Island in 1790"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave UTC-9; Pitcairn uses UTC-8.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Pitcairn Islands\"",
+    "url": "https://en.wikipedia.org/wiki/Pitcairn_Islands"
+  },
+  {
+    "entity_id": "norfolk-island",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor General of the Commonwealth of Australia Samantha MOSTYN (since 1 July 2024)"
+        },
+        {
+          "label": "head of government",
+          "text": "Administrator Fiona MCKERGOW (since 1 June 2026)"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor general appointed by the monarch; administrator appointed by the governor general of Australia for a 2-year term and represents the monarch and Australia"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this change. It also gave the governor-general a military rank by mistake.",
+    "retrieved_at": "2026-12-22",
+    "release": "Australian Government, \"New Administrator appointed for Norfolk Island\"",
+    "url": "https://minister.infrastructure.gov.au/mcbain/media-release/new-administrator-appointed-norfolk-island"
+  },
+  {
+    "entity_id": "norfolk-island",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Norfolk Island Regional Council"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "5 (directly elected; none filled since December 2021)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "full renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "28 May 2016"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "March 2021 (postponed)"
+        }
+      ],
+      "note": "the elected council was dismissed in December 2021, and administrators appointed by the Australian Government run it; a five-member Norfolk Island Transition Assembly is to be elected on 20 March 2027"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook described the council elected in 2016, which was dismissed in 2021.",
+    "retrieved_at": "2026-12-22",
+    "release": "Norfolk Island Regional Council, \"About Council\"",
+    "url": "https://www.nirc.gov.au/Your-council/About-Council"
+  },
+  {
+    "entity_id": "christmas-island",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor-General of the Commonwealth of Australia Samantha MOSTYN (since 1 July 2024)"
+        },
+        {
+          "label": "head of government",
+          "text": "Administrator Farzian ZAINAL (since 26 May 2023; reappointed from 1 June 2026)"
+        },
+        {
+          "label": "cabinet",
+          "text": "NA"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor general appointed by the monarch on the recommendation of the Australian prime minister; administrator appointed by the governor-general of Australia for a 3-year term and represents the monarch and Australia"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the reappointment and corrects the term. The Factbook also gave the governor-general a military rank by mistake.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Farzian Zainal\"",
+    "url": "https://en.wikipedia.org/wiki/Farzian_Zainal"
+  },
+  {
+    "entity_id": "cocos-keeling-islands",
+    "field_key": "government.executive_branch",
+    "value": {
+      "items": [
+        {
+          "label": "chief of state",
+          "text": "King CHARLES III (since 8 September 2022); represented by Governor-General of the Commonwealth of Australia General Sam MOSTYN (since 1 July 2024)"
+        },
+        {
+          "label": "head of government",
+          "text": "Administrator Farzian ZAINAL (since 11 May 2023)"
+        },
+        {
+          "label": "cabinet",
+          "text": "NA"
+        },
+        {
+          "label": "election/appointment process",
+          "text": "the monarchy is hereditary; governor general appointed by the monarch on the recommendation of the Australian prime minister; administrator appointed by the governor-general for a 3-year term and represents the monarch and Australia"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The current administrator holds 3-year terms.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Farzian Zainal\"",
+    "url": "https://en.wikipedia.org/wiki/Farzian_Zainal"
+  },
+  {
+    "entity_id": "christmas-island",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Christmas Island Shire Council"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "9 (directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "partial renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "October 2025 (3 of the 9 seats)"
+        },
+        {
+          "label": "parties elected and seats per party",
+          "text": "independent (9)"
+        },
+        {
+          "label": "expected date of next election",
+          "text": "October 2027"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text predates this election. The share of women is left out until a figure for the new chamber is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Shire of Christmas Island, \"2025 local council election results\"",
+    "url": "https://www.shire.gov.cx/public-notices-1/2025-local-council-election-results-for-the-shire-of-christmas-island"
+  },
+  {
+    "entity_id": "cocos-keeling-islands",
+    "field_key": "government.legislative_branch",
+    "value": {
+      "items": [
+        {
+          "label": "legislature name",
+          "text": "Cocos (Keeling) Islands Shire Council"
+        },
+        {
+          "label": "legislative structure",
+          "text": "unicameral"
+        },
+        {
+          "label": "number of seats",
+          "text": "7 (directly elected)"
+        },
+        {
+          "label": "electoral system",
+          "text": "plurality/majority"
+        },
+        {
+          "label": "scope of elections",
+          "text": "partial renewal"
+        },
+        {
+          "label": "term in office",
+          "text": "4 years"
+        },
+        {
+          "label": "most recent election date",
+          "text": "21 October 2023"
+        },
+        {
+          "label": "percentage of women in chamber",
+          "text": "16.7%"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The next election date in the Factbook, October 2025, has passed; it is left out until the result is confirmed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Elections in Cocos (Keeling) Islands\"",
+    "url": "https://en.wikipedia.org/wiki/Elections_in_Cocos_(Keeling)_Islands"
+  },
+  {
+    "entity_id": "christmas-island",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Although Europeans sighted Christmas Island in 1615, it was named for the day of its rediscovery in 1643. Steep cliffs and dense jungle hampered attempts to explore the island over the next two centuries. The discovery of phosphate on the island in 1887 led to the UK annexing it the following year. In 1898, 200 Chinese indentured servants were brought in to work the mines, along with Malays, Sikhs, and a small number of Europeans. The UK administered Christmas Island from Singapore.<br><br>Japan invaded the island in 1942, but islanders sabotaged Japanese mining operations, making the mines relatively unproductive. After World War II, Australia and New Zealand bought the company mining the phosphate, and in 1958, the UK transferred sovereignty from Singapore to Australia in exchange for $20 million to compensate for the loss of future phosphate income. In 1980, Australia set up the Christmas Island National Park and expanded its boundaries throughout the 1980s until it covered more than 60% of the island’s territory. The Australian Government closed the phosphate mine in 1987, but it reopened in 1991 and still operates; its permit runs until 2034.<br><br>In the 1980s, boats of asylum seekers started landing on Christmas Island, and the migrants claimed refugee status because they were on Australian territory. In 2001, Australia declared Christmas Island to be outside the Australian migration zone and built an immigration detention center on the island. Completed in 2008, the controversial detention center was closed in 2018 but then reopened in 2019. In 2020, the center served as a coronavirus quarantine facility for Australian citizens evacuated from China."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook said the mine never reopened, which contradicted its own list of industries.",
+    "retrieved_at": "2026-12-22",
+    "release": "SBS News, \"Clock is ticking: The Australian island facing an uncertain future\"",
+    "url": "https://www.sbs.com.au/news/article/clock-is-ticking-the-australian-island-facing-an-uncertain-future/0ob1ta2k1"
+  },
+  {
+    "entity_id": "norfolk-island",
+    "field_key": "government.dependency_status",
+    "value": {
+      "text": "administered as a territory of Australia; administered by the Australian Government through the Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The department has been renamed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Australian National Audit Office, Auditor-General Report No. 13 2025-26",
+    "url": "https://www.anao.gov.au/sites/default/files/2025-12/Auditor-General_Report_2025-26_13.pdf"
+  },
+  {
+    "entity_id": "christmas-island",
+    "field_key": "government.dependency_status",
+    "value": {
+      "text": "non-self-governing territory of Australia; administered from Canberra by the Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The department has been renamed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Australian National Audit Office, Auditor-General Report No. 13 2025-26",
+    "url": "https://www.anao.gov.au/sites/default/files/2025-12/Auditor-General_Report_2025-26_13.pdf"
+  },
+  {
+    "entity_id": "cocos-keeling-islands",
+    "field_key": "government.dependency_status",
+    "value": {
+      "text": "non-self-governing territory of Australia; administered from Canberra by the Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The department has been renamed.",
+    "retrieved_at": "2026-12-22",
+    "release": "Australian National Audit Office, Auditor-General Report No. 13 2025-26",
+    "url": "https://www.anao.gov.au/sites/default/files/2025-12/Auditor-General_Report_2025-26_13.pdf"
+  },
+  {
+    "entity_id": "antarctica",
+    "field_key": "people.population",
+    "value": {
+      "text": "no permanent inhabitants, but staff is present at year-round and summer-only research stations<br><br><strong>note: </strong>58 countries are parties to the 1959 Antarctic Treaty; 30 of those operate a number of seasonal-only (summer) and year-round research stations on the continent and its nearby islands; the population  varies from approximately 5,000 in summer to 1,100 in winter, with about 1,000 support personnel on ships nearby<br><br>as of 2024, peak summer (December-February) maximum capacity in scientific stations - 4,713 total; Argentina 425, Australia 238, Belarus 15, Belgium 55, Brazil 64, Bulgaria 25, Chile 375, China 164, Czechia 32, Ecuador 35, Finland 16, France 136, France and Italy jointly 70, Germany 60, India 72, Italy 150, Japan 130, South Korea 158, New Zealand 85, Norway 60, Peru 30, Poland 41, Russia 211, South Africa 80, Spain 79, Sweden 16, Ukraine 15, United Kingdom 315, United States 1,495 , Uruguay 66 (2024)<br><br>winter (June-August) maximum capacity in scientific stations - 1,056 total; Argentina 221, Australia 52, Brazil 15, Chile 114, China 32, France 24, France and Italy jointly 13, Germany 9, India 48, Japan 40, Netherlands 10, South Korea 25, NZ 11, Norway 7, Poland 16, Russia 125, South Africa 15, Ukraine 12, UK 44, US 215, Uruguay 8 (2024)"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": "people",
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 56 here and 58 in its government section; there are 58 parties.",
+    "retrieved_at": "2026-12-22",
+    "release": "Ministry of Foreign Affairs of Japan, parties to the Antarctic Treaty, January 2026",
+    "url": "https://www.mofa.go.jp/ic/ge/pagewe_000001_00330.html"
+  },
+  {
+    "entity_id": "wake-island",
+    "field_key": "intro.background",
+    "value": {
+      "text": "Early Micronesian and Polynesian settlers probably visited Wake Island, and oral legends tell of periodic voyages to the islands by people from the Marshall Islands. Wake Island was uninhabited when Spanish explorer Alvaro de Mendana de NEYRA became the first European to see it in 1568 and still had no inhabitants when English captain Samuel WAKE sailed by it in 1796. The United States Exploring Expedition visited the island in 1841, and the US annexed it in 1899 to use as a cable and refueling station for its newly acquired Pacific territories of Hawaii, the Philippines, and Guam. In the 1930s, Pan American Airways built facilities on Wake Island so that it could be used as a stopover for flights from the US to China. In 1941, the US began to install military assets on Wake Island, and Japan then captured the island and held it until the end of World War II. In 1946, commercial airlines resumed using Wake Island as a refueling stop. <br><br>In 1973, the Marshall Islands claimed Wake Island, based on the oral legends, although the US has not recognized these claims. In 1974, the US military took exclusive control of the island’s airstrip and restricted visitors. In 1978, Bikini Islanders from the Marshall Islands, who were evacuated in the 1950s and 1960s because of US nuclear tests, considered rehoming on Wake Island, but the US military rejected that plan. Since the 1970s, the island has been important for missile defense testing. In 2009, Wake Island was included in the Pacific Remote Islands Marine National Monument, renamed the Pacific Islands Heritage Marine National Monument in January 2025."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the new name.",
+    "retrieved_at": "2026-12-22",
+    "release": "US Federal Register, Proclamation 10880 of January 2, 2025",
+    "url": "https://www.federalregister.gov/documents/full_text/html/2025/01/13/2025-00649.html"
+  },
+  {
+    "entity_id": "united-states-pacific-island-wildlife-refuges",
+    "field_key": "geography.geography_note",
+    "value": {
+      "text": "<strong>Baker, Howland, and Jarvis Islands:</strong> scattered vegetation consisting of grasses, vines, and low-growing shrubs; primarily a nesting, roosting, and foraging habitat for seabirds, shorebirds, and marine wildlife; closed to the public<br><br><strong>Johnston Atoll:</strong> Johnston Island and Sand Island are natural islands that have been expanded by coral dredging; North Island (Akau) and East Island (Hikina) are manmade islands formed from coral dredging; the egg-shaped reef is 34 km (21 mi) in circumference; closed to the public<br><br><strong>Kingman Reef:</strong> barren coral atoll with deep interior lagoon; closed to the public<br><br><strong>Midway Islands:</strong> a coral atoll managed as a National Wildlife Refuge; closed to the public<br><br><strong>Palmyra Atoll:</strong> high rainfall and lush vegetation make the environment of this atoll unique among the US Pacific Island territories; supports a large undisturbed stand of Pisonia beach forest"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook said in one place that Midway was open to visitors and in another that it was closed; it is closed.",
+    "retrieved_at": "2026-12-22",
+    "release": "US Fish and Wildlife Service, Midway Atoll National Wildlife Refuge",
+    "url": "https://fws.gov/refuge/midway-atoll/visit-us"
+  },
+  {
+    "entity_id": "atlantic-ocean",
+    "field_key": "intro.background",
+    "value": {
+      "text": "The Atlantic Ocean is the second largest of the world's five ocean basins (after the Pacific Ocean, but larger than the Indian Ocean, Southern Ocean, and Arctic Ocean). The Kiel Canal (Germany), Oresund (Denmark-Sweden), Bosporus (Turkey), Strait of Gibraltar (Morocco-Spain), and the Saint Lawrence Seaway (Canada-US) are important strategic access waterways. The International Hydrographic Organization proposed in 2000, but has not formally adopted, a fifth world ocean basin, the Southern Ocean; under that definition, which this page uses, the Atlantic Ocean ends at 60 degrees south latitude. For convenience and because of its immense size, the Atlantic Ocean is often divided at the Equator and designated as the North Atlantic Ocean and the South Atlantic Ocean."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The International Hydrographic Organization proposed these limits in 2000 but never formally adopted them, as the Factbook's own Southern Ocean entry says.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Southern Ocean\"",
+    "url": "https://en.wikipedia.org/wiki/Southern_Ocean"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "field_key": "intro.background",
+    "value": {
+      "text": "The Pacific Ocean is the largest of the world's five ocean basins (followed by the Atlantic Ocean, Indian Ocean, Southern Ocean, and Arctic Ocean). Strategically important access waterways include the La Perouse, Tsugaru, Tsushima, Taiwan, Singapore, and Torres Straits. The International Hydrographic Organization proposed in 2000, but has not formally adopted, a fifth world ocean basin, the Southern Ocean; under that definition, which this page uses, the Pacific Ocean ends at 60 degrees south latitude. For convenience and because of its immense size, the Pacific Ocean is often divided at the Equator and designated as the North Pacific Ocean and the South Pacific Ocean."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The International Hydrographic Organization proposed these limits in 2000 but never formally adopted them, as the Factbook's own Southern Ocean entry says.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Southern Ocean\"",
+    "url": "https://en.wikipedia.org/wiki/Southern_Ocean"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "field_key": "intro.background",
+    "value": {
+      "text": "The Indian Ocean is the third largest of the world's five ocean basins (after the Pacific Ocean and Atlantic Ocean, but larger than the Southern Ocean and Arctic Ocean). Four critically important access waterways are the Suez Canal (Egypt), Bab el Mandeb (Djibouti-Yemen), Strait of Hormuz (Iran-Oman), and Strait of Malacca (Indonesia-Malaysia). The International Hydrographic Organization proposed in 2000, but has not formally adopted, a fifth world ocean basin, the Southern Ocean; under that definition, which this page uses, the Indian Ocean ends at 60 degrees south latitude."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The International Hydrographic Organization proposed these limits in 2000 but never formally adopted them, as the Factbook's own Southern Ocean entry says.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Southern Ocean\"",
+    "url": "https://en.wikipedia.org/wiki/Southern_Ocean"
+  },
+  {
+    "entity_id": "southern-ocean",
+    "field_key": "intro.background",
+    "value": {
+      "text": "A large body of recent oceanographic research has shown that the Antarctic Circumpolar Current (ACC), an ocean current that flows from west to east around Antarctica, plays a crucial role in global ocean circulation. The region where the cold waters of the ACC meet and mingle with the warmer waters of the north defines a distinct border -- the Antarctic Convergence -- which fluctuates with the seasons but encompasses a discrete body of water and a unique ecologic region. The Convergence concentrates nutrients, which promotes marine plant life, which in turn allows for a greater abundance of animal life. In 2000, the International Hydrographic Organization proposed, but has not formally adopted, a fifth world ocean basin for the waters within the Convergence -- the Southern Ocean -- by combining the southern portions of the Atlantic Ocean, Indian Ocean, and Pacific Ocean. The Southern Ocean extends from the coast of Antarctica north to 60 degrees south latitude, which coincides with the Antarctic Treaty region and which approximates the extent of the Antarctic Convergence. As such, the Southern Ocean is now the fourth largest of the world's five ocean basins (after the Pacific Ocean, Atlantic Ocean, and Indian Ocean). It should be noted that inclusion of the Southern Ocean does not imply US Government recognition of this feature as one of the world's primary ocean basins."
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The International Hydrographic Organization proposed these limits in 2000 but never formally adopted them, as the Factbook's own Southern Ocean entry says.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"Southern Ocean\"",
+    "url": "https://en.wikipedia.org/wiki/Southern_Ocean"
+  },
+  {
+    "entity_id": "pacific-ocean",
+    "field_key": "environment.marine_fisheries",
+    "value": {
+      "text": "the Pacific Ocean fisheries are the most important in the world, accounting for 58.1%, or 45,800,000 mt, of the global marine capture in 2020; of the six regions delineated by the Food and Agriculture Organization in the Pacific Ocean, the following are the most important:<br><br><em>Northwest Pacific</em> region (Region 61) is the world’s most important fishery, producing 24.3% of the global catch or 19,150,000 mt in 2020; it encompasses the waters north of 20º north latitude and west of 175º west longitude, with the major producers including China, Japan, South Korea, and Taiwan; the principal catches include Alaska pollock, Japanese anchovy, chub mackerel, and scads<br><br><em>Western Central Pacific</em> region (Region 71) is the world’s second most important fishing region producing 16.8%, or 13,260,000 mt, of the global catch in 2020; tuna is the most important species in this region; the region includes the waters between 20º North and 25º South latitude and west of 175º West longitude with the major producers including Indonesia, Vietnam, Philippines, Thailand, and Malaysia; the principal catches include skipjack and yellowfin tuna, sardinellas, and cephalopods<br><br><em>Southeast Pacific </em>region (Region 87) is the third largest fishery in the world, producing 10.7%, or 8,400,000 mt, of the global catch in 2020; this region includes the nutrient-rich waters off the west coast of South America between 5º North and 60º South latitude and east of 120º West longitude, with the major producers including Peru, Chile, and Ecuador; the principal catches include Peruvian anchovy (68.5% of the catch), jumbo flying squid, and Chilean jack mackerel<br><br> <em>Pacific Northeast</em> region (Region 67) is the eighth largest fishery in the world, producing 3.6% of the global catch or 2,860,000 mt in 2020; this region encompasses the waters north of 40º North latitude and east of 175º West longitude, including the Gulf of Alaska and Bering Sea, with the major producers including the US, Canada, and Russia; the principal catches include Alaska pollock, Pacific cod, and North Pacific hake<br><br><strong>Regional fisheries bodies:</strong> Commission for the Conservation of Southern Bluefin Tuna, Inter-American Tropical Tuna Commission, International Council for the Exploration of the Seas, North Pacific Anadromous Fish Commission, North Pacific Fisheries Commission, South Pacific Regional Fisheries Management Organization, Southeast Asian Fisheries Development Center, Western and Central Pacific Fisheries Commission"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook tonnages for the main producing countries add up to more than the regional catch it gives, so only the countries are listed here.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, Pacific Ocean",
+    "url": "https://github.com/factbook/factbook.json/blob/master/oceans/zn.json"
+  },
+  {
+    "entity_id": "indian-ocean",
+    "field_key": "environment.marine_fisheries",
+    "value": {
+      "text": "the Indian Ocean fisheries are the third most important in the world, accounting for 15.5%, or 12,220,000 mt of the global catch in 2020; tuna, small pelagic fish, and shrimp are important species in these regions; the Food and Agriculture Organization delineated two fishing regions in the Indian Ocean:<br><br><em>Eastern Indian Ocean</em> region (Region 57) is the most important and the fifth-largest-producing region in the world with 8.4%, or 6,590,000 mt, of the global catch in 2020; the region encompasses the waters north of 55º South latitude and east of 80º East longitude, including the Bay of Bengal and Andaman Sea, with the major producers including India, Indonesia, Burma, Bangladesh, and Sri Lanka; the principal catches include shad, skipjack tuna, mackerel, shrimp, and sardinellas<br><br> <em>Western Indian Ocean</em> region (Region 51) is the world’s sixth-largest-producing region with more than 7.1% or 5,630,000 mt of the global catch in 2020; this region encompasses the waters north of 40º South latitude and west of 80º East longitude, including the western Indian Ocean, Arabian Sea, Persian Gulf, and Red Sea, as well as the waters along the east coast of Africa and Madagascar, the south coast of the Arabian Peninsula, and the west coast of India; major producers include India (2,207,125 mt), Oman (580,048 mt), Pakistan (341,730 mt), and Mozambique (274,791 mt); the principal catches include skipjack and yellowfin tuna, mackerel, sardines, shrimp, and cephalopods<br><br><strong>Regional fisheries bodies:</strong> Indian Ocean Tuna Commission, Commission for the Conservation of Southern Bluefin Tuna, Regional Commission for Fisheries (Persian Gulf/Gulf of Oman), Southeast Asia Fisheries Development Center, Southwest Indian Ocean Fisheries Commission, South Indian Ocean Fisheries Agreement"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook tonnages for the main producing countries add up to more than the regional catch it gives, so only the countries are listed here.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, Indian Ocean",
+    "url": "https://github.com/factbook/factbook.json/blob/master/oceans/xo.json"
+  },
+  {
+    "entity_id": "world",
+    "field_key": "geography.area",
+    "value": {
+      "note": "70.9% of the world's surface is water, 29.1% is land",
+      "items": [
+        {
+          "label": "total",
+          "text": "510.072 million sq km"
+        },
+        {
+          "label": "land",
+          "text": "148.94 million sq km"
+        },
+        {
+          "label": "water",
+          "text": "361.132 million sq km"
+        }
+      ]
+    },
+    "value_num": 510072000,
+    "value_text": null,
+    "unit": "sq km",
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook gave 361,899,999 sq km, which did not add up with its land and total areas.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, World",
+    "url": "https://github.com/factbook/factbook.json/blob/master/world/xx.json"
+  },
+  {
+    "entity_id": "world",
+    "field_key": "geography.area_rankings",
+    "value": {
+      "text": "<strong>top fifteen World Factbook entities ranked by size:</strong> Pacific Ocean 168,723,000 sq km; Atlantic Ocean 85,133,000 sq km; Indian Ocean 70,560,000 sq km; Southern Ocean 21,960,000 sq km; Russia 17,098,242 sq km; Arctic Ocean 15,558,000 sq km; Antarctica 14,200,000 sq km; Canada 9,984,670 sq km; United States 9,833,517 sq km; China 9,596,960 sq km; Brazil 8,515,770 sq km; Australia 7,741,220 sq km; European Union 4,236,351 sq km; India 3,287,263 sq km; Argentina 2,780,400 sq km<br><br><strong>top ten largest water bodies:</strong> Pacific Ocean 168,723,000 sq km; Atlantic Ocean 85,133,000 sq km; Indian Ocean 70,560,000 sq km; Southern Ocean 21,960,000 sq km; Arctic Ocean 15,558,000 sq km; Coral Sea 4,184,100 sq km; South China Sea 3,595,900 sq km; Caribbean Sea 2,834,000 sq km; Bering Sea 2,520,000 sq km; Mediterranean Sea 2,469,000 sq km<br><br><strong>top ten largest landmasses:</strong> Asia 44,568,500 sq km; Africa 30,065,000 sq km; North America 24,473,000 sq km; South America 17,819,000 sq km; Antarctica 14,200,000 sq km; Europe 9,948,000 sq km; Australia 7,741,220 sq km; Greenland 2,166,086 sq km; New Guinea 785,753 sq km; Borneo 751,929 sq km<br><br><strong>top ten largest islands:</strong> Greenland 2,166,086 sq km; New Guinea (Indonesia, Papua New Guinea) 785,753 sq km; Borneo (Brunei, Indonesia, Malaysia) 751,929 sq km; Madagascar 587,713 sq km; Baffin Island (Canada) 507,451 sq km; Sumatra (Indonesia) 472,784 sq km; Honshu (Japan) 227,963 sq km; Victoria Island (Canada) 217,291 sq km; Great Britain (United Kingdom) 209,331 sq km; Ellesmere Island (Canada) 196,236 sq km<br><br><strong>top ten longest* mountain ranges (land-based):</strong> Andes (Venezuela, Colombia, Ecuador, Peru, Bolivia, Chile, Argentina) 7,000 km; Rocky Mountains (Canada, US) 4,830 km; Great Dividing Range (Australia) 3,700 km; Transantarctic Mountains (Antarctica) 3,500 km; Kunlun Mountains (China) 3,000 km; Ural Mountains (Russia, Kazakhstan) 2,640 km; Atlas Mountains (Morocco, Algeria, Tunisia) 2,500 km; Appalachian Mountains (Canada, US) 2,400 km; Himalayas (Pakistan, Afghanistan, India, China, Nepal, Bhutan) 2,300 km; Altai Mountains (Kazakhstan, Russia, Mongolia) 2,000 km<br><br>*lengths are approximate; if oceans are included, the Mid-Ocean Ridge is by far the longest mountain range at 40,389 km<br><br><strong>top ten largest forested countries (sq km and percent of land):</strong> Russia 8,149,310 (49.8%); Brazil 4,935,380 (58.9%); Canada 3,470,690 (38.2%); United States 3,103,700 (33.9%); China 2,098,640 (22.3%); Democratic Republic of the Congo 1,522,670 (67.2%); Australia 1,250,590 (16.3%); Indonesia 903,250 (49.9%); Peru 738,054 (57.7%); India 708,600 (23.8%) (2016 est.)<br><br><strong>top ten most densely forested countries (percent of land):</strong> Suriname (98.3%), Federated States of Micronesia (91.9%), Gabon (90%), Seychelles (88.4%), Palau (87.6%), Guyana (83.9%), Laos (82.1%), Solomon Islands (77.9%), Papua New Guinea (74.1%), Finland (73.1%) (2016 est.)<br><br><strong>top ten largest (non-polar*) deserts:</strong> Sahara (Algeria, Chad, Egypt, Libya, Mali, Mauritania, Niger, Western Sahara, Sudan, Tunisia) 9,200,000 sq km; Arabian (Saudi Arabia, Iraq, Jordan, Kuwait, Oman, Qatar, United Arab Emirates, Yemen) 2,330,000 sq km; Gobi (China, Mongolia) 1,295,000 sq km; Kalahari (Botswana, Namibia, South Africa) 900,000 sq km; Patagonian (Argentina) 673,000 sq km; Syrian (Syria, Iraq, Jordan, Saudi Arabia) 500,000 sq km; Chihuahuan (Mexico) 362,000 sq km; Kara-Kum (Turkmenistan) 350,000 sq km; Great Victoria (Australia) 348,750 sq km; Great Basin (United States) 343,169 sq km<br><br>*if the two polar deserts were included, they would rank first and second: Antarctic Desert 14,200,000 sq km and Arctic Desert 13,900,000 sq km<br><br><strong>ten smallest independent countries:</strong> Holy See (Vatican City) 0.44 sq km; Monaco 2 sq km; Nauru 21 sq km; Tuvalu 26 sq km; San Marino 61 sq km; Liechtenstein 160 sq km; Marshall Islands 181 sq km; Saint Kitts and Nevis 261 sq km; Maldives 298 sq km; Malta 316 sq km"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook ranking used older areas than its own ocean, US and EU entries (the EU figure still included the UK), and its list of independent countries included the Cook Islands and Niue, which are in free association with New Zealand.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, World",
+    "url": "https://github.com/factbook/factbook.json/blob/master/world/xx.json"
+  },
+  {
+    "entity_id": "world",
+    "field_key": "geography.major_lakes",
+    "value": {
+      "text": "<strong>top ten largest natural lakes: </strong>Caspian Sea (Azerbaijan, Iran, Kazakhstan, Russia, Turkmenistan) 374,000 sq km; Lake Superior (Canada, United States) 82,100 sq km; Lake Victoria (Kenya, Tanzania, Uganda) 62,940 sq km; Lake Huron (Canada, United States) 59,600 sq km; Lake Michigan (United States) 57,750 sq km; Lake Tanganyika (Burundi, Democratic Republic of the Congo, Tanzania, Zambia) 32,000 sq km; Lake Baikal (Russia) 31,500 sq km; Great Bear Lake (Canada) 31,328 sq km; Great Slave Lake (Canada) 28,568 sq km; Lake Malawi (Malawi, Mozambique, Tanzania) 22,490 sq km<br><br><strong>note 1:</strong> the areas of the lakes are subject to seasonal variation; only the Caspian Sea is saline, the rest are fresh water<br><br><strong>note 2:</strong> Lakes Huron and Michigan are technically a single lake because the flow of water between the Straits of Mackinac that connects the two lakes keeps their water levels at near-equilibrium; combined, Lake Huron-Michigan is the largest freshwater lake by surface area in the world<br><br><strong>note 3:</strong> if ranked by water volume, the Caspian Sea would still be first, but it would be followed Lakes Baikal, Tanganyika, Superior, and Malawi; Lake Superior contains more water than the other four North American Great Lakes (Erie, Huron, Michigan, Ontario) combined"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Puts the lakes in order of the areas the Factbook gives.",
+    "retrieved_at": "2026-12-22",
+    "release": "CIA World Factbook, final edition, World",
+    "url": "https://github.com/factbook/factbook.json/blob/master/world/xx.json"
+  },
+  {
+    "entity_id": "world",
+    "field_key": "government.national_heritage",
+    "value": {
+      "note": "a summary of each country's UNESCO World Heritage sites can be found in the national heritage data field, under the Government category for the country",
+      "items": [
+        {
+          "label": "total World Heritage Sites",
+          "text": "1,273 (2026)"
+        }
+      ]
+    },
+    "value_num": 1223,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Adds the sites listed in 2025 and 2026.",
+    "retrieved_at": "2026-12-22",
+    "release": "Xinhua, \"25 new properties added to UNESCO World Heritage List\"",
+    "url": "https://english.news.cn/20260729/f68b144facab419da16579f4b88b7d1f/c.html"
+  },
+  {
+    "entity_id": "world",
+    "field_key": "government.intl_law_participation",
+    "value": {
+      "text": "all UN members are parties to the statute that established the International Court of Justice (ICJ) or World Court; as of September 2026, 125 countries have also ratified or acceded to the Rome Statute of the International Criminal Court (ICCt), the treaty that established the ICCt (see the reference guide on International Organizations and Groups for differences between the ICJ and ICCt mandates)"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-22",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "Checks the count again; several countries have given notice that they will leave.",
+    "retrieved_at": "2026-12-22",
+    "release": "Wikipedia, \"States parties to the Rome Statute\"",
+    "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  {
     "entity_id": "bangladesh",
     "field_key": "government.legislative_branch",
     "value": {

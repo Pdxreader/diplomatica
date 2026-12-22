@@ -41,6 +41,7 @@ const values = currentValues(e.id);
 const url = pageUrl(e);
 const sources = getSources();
 const licenses = getLicenses();
+const headName = headingName(e);
 const the = nameIn(e), The = NameIn(e);
 const sovereign = e.kind === 'sovereign';
 const possessiveName = e.name.endsWith('s') ? `${e.name}'` : `${e.name}'s`;
@@ -156,13 +157,13 @@ const lead = [
 ].filter(Boolean).join(', ');
 // Meta description: the lead facts, then as much of a closing line as fits in ~160 characters.
 const description = (() => {
-  const head = lead ? `${e.name} facts: ${lead}.` : `${e.name}: geography, people, economy and more.`;
+  const head = lead ? `${headName} facts: ${lead}.` : `${headName}: geography, people, economy and more.`;
   const tails = [' Leaders, economy, people and geography, each with its source and year.', ' Every figure cited with its source and year.', ' All cited.', ''];
   return head + (tails.find((t) => (head + t).length <= 160) ?? '');
 })();
 const pageTitle = e.kind === 'ocean' || e.kind === 'world'
   ? `${e.name}: facts, figures and data`
-  : [`${e.name}: population, GDP, capital, leaders and key facts`, `${e.name}: population, GDP, capital and key facts`, `${e.name}: key facts and figures`, e.name]
+  : [`${headName}: population, GDP, capital, leaders and key facts`, `${headName}: population, GDP, capital and key facts`, `${headName}: key facts and figures`, e.name]
     .find((t) => t.length <= 60) ?? e.name;
 
 // Freshest dates on the page: when facts were last checked, and the newest release.
@@ -179,7 +180,7 @@ const jsonld = {
         path: `/country/${e.id}/`,
         name: `${e.name}: country data from the Diplomatica Factbook`,
         description: `${shown.length} current facts about ${the} (population, economy, government, geography, energy and more), each with its source, license and the period it describes.`,
-        keywords: [e.name, e.iso3, 'country data', 'population', 'GDP', 'World Factbook'].filter(Boolean),
+        keywords: [e.name, e.former_name, e.iso3, 'country data', 'population', 'GDP', 'World Factbook'].filter(Boolean),
         sourceIds: shown.map((o) => o.source_id),
         distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
         temporal: yearSpan(shown),
@@ -220,7 +221,7 @@ const jsonld = {
       '@type': sovereign ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
       '@id': `${url}#entity`,
       name: e.name,
-      alternateName: [e.name_official, e.name_local].filter((x) => x && x !== e.name),
+      alternateName: [e.former_name, e.name_official, e.name_local].filter((x) => x && x !== e.name),
       identifier: [e.iso2, e.iso3].filter(Boolean),
       url,
       description: summary || firstSentence,
@@ -246,6 +247,8 @@ const jsonld = {
     },
   ],
 };
+import { titleCase } from '../../lib/title-case.js';
+import { headingName } from '../../i18n/names.js';
 import { hasCard, countrySnippet } from '../../lib/widgets.js';
 import { widgetStrings } from '../../i18n/widgets.js';
 import PageBar from '../../components/PageBar.astro';
@@ -263,7 +266,7 @@ const PB = searchStrings('en').page;
       ? <img class="flag-img" src={media.flag.path} width="72" height="54" alt={`Flag of ${the}`} />
       : flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
     <div class="country-title">
-      <h1>{e.name}</h1>
+      <h1>{e.former_name ? titleCase(headName) : headName}</h1>
       <p class="codes">
         <span class="badge">{KIND_LABEL[e.kind]}</span>
         {e.name_official && e.name_official !== e.name && <> · {e.name_official}</>}

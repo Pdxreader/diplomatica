@@ -1,6 +1,7 @@
 // Each country as Markdown, for AI agents and LLM tools that prefer text to HTML.
 // Same structure as the HTML page: summary, latest figures, questions and answers, rankings, every
 // field by category (lists as lists, prose as paragraphs), then numbered sources.
+import { headingName } from '../../i18n/names.js';
 import { getEntities, getEntity, getField, getSources, currentValues, formatNum, pageUrl, references, nameIn, CATEGORIES, KIND_LABEL, SITE, getMedia, getLicenses } from '../../lib/data.js';
 import { quickAnswers, TOPICS } from '../../lib/answers.js';
 import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
@@ -50,7 +51,7 @@ export function GET({ params }) {
     .sort((a, b) => (a.f.order ?? 1e6) - (b.f.order ?? 1e6)));
   const { refs, of: refOf } = references(rows.map((r) => r.o));
   const out = [];
-  out.push(`# ${e.name}`, '');
+  out.push(`# ${headingName(e)}`, '');
   out.push(`${KIND_LABEL[e.kind]}${e.region ? ` in ${e.region}` : ''}.${e.iso3 ? ` ISO codes ${e.iso2} / ${e.iso3}.` : ''} Source page: ${pageUrl(e)} · JSON: ${SITE}/v1/entities/${e.id}.json`, '');
   const updated = rows.map((r) => r.o.retrieved_at).filter(Boolean).sort().at(-1);
   if (updated) out.push(`Last updated: ${updated}.`, '');
