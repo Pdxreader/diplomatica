@@ -2,8 +2,8 @@
  {
   "entity_id": "philippines",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-07-15",
-  "as_of": "2026-07-15",
+  "period": "2026-12-21",
+  "as_of": "2026-12-21",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (15 July 2026): Information about typhoon season (‘Warnings and insurance’ page).",
-  "release": "FCDO travel advice: Philippines travel advice, updated 15 July 2026",
+  "note": "Latest FCDO update (21 December 2026): Updated information about the Mayon Volcano alert level (‘Safety and security’ page).",
+  "release": "FCDO travel advice: Philippines travel advice, updated 21 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/philippines"
  }
 ]
