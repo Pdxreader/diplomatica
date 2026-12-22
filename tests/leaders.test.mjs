@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { gate } from '../scripts/refresh/wikidata-leaders.mjs';
 import { checkPublished, checkRemovals, namesByRole } from '../scripts/check-leaders.mjs';
 import { currentValue } from '../src/lib/data.js';
+import { sameLeaders } from '../scripts/lib/leader-rows.mjs';
 
 // Leaders who must be on the live pages. When one of them really leaves office,
 // update this list in the same PR that approves the successor.
@@ -82,4 +83,12 @@ test('Leader check: unlisted names and dropped roles fail', () => {
   // A combined label counts for both roles.
   const combined = new Map([['brazil', { value: { items: [{ label: 'President of Brazil (head of state and government)', text: 'Lula, since 1 January 2023' }] } }]]);
   assert.deepEqual([...namesByRole(combined.get('brazil')).keys()].sort(), ['hog', 'hos']);
+});
+
+test('A reworded title is not logged as a change of leader; a new person is', () => {
+  const row = (label, text) => ({ value: { items: [{ label, text }] } });
+  const old = row('President of Nauru (head of state)', 'David Adeang, since 30 October 2023');
+  assert.ok(sameLeaders(old, row('President of Naoero (head of state)', 'David Adeang, since 30 October 2023')));
+  assert.ok(!sameLeaders(old, row('President of Naoero (head of state)', 'Someone Else, since 1 January 2027')));
+  assert.ok(!sameLeaders(old, null));
 });

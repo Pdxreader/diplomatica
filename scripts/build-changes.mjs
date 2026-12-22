@@ -16,11 +16,12 @@
 //
 // What counts: a field whose shown value changed (a new period with a different figure, a
 // revision of the same period, or a fresher source replacing an older one). New fields,
-// removed fields and long texts are not logged; see SKIP below.
+// removed fields, reworded leader titles and long texts are not logged; see SKIP below.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { sameLeaders } from './lib/leader-rows.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/changes');
@@ -75,6 +76,7 @@ function diff(a, b, date, commit) {
       if (!prev || SKIP.has(k)) continue;
       const fa = fingerprint(prev), fb = fingerprint(next);
       if (fa === fb) continue;
+      if (k === 'government.leaders' && sameLeaders(prev, next)) continue;
       if (fa.length > MAX_VALUE_CHARS || fb.length > MAX_VALUE_CHARS) continue;
       out.push({ date, entity_id: id, field_key: k, kind: kindOf(prev, next), prev, next, ...(commit ? { commit } : {}) });
     }
