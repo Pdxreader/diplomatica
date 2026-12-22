@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { currentValue, getEntities, getEntity } from '../src/lib/data.js';
+import { leaderLines } from '../src/i18n/country.js';
 import { headingName, formerNames } from '../src/i18n/names.js';
 import { borderCountries } from '../src/lib/answers.js';
 import { gateGroups } from '../scripts/refresh/wikidata-groups.mjs';
@@ -68,6 +69,10 @@ const AMERICAS = ('anguilla antigua-and-barbuda aruba the-bahamas barbados beliz
   + 'trinidad-and-tobago turks-and-caicos-islands virgin-islands argentina bolivia brazil chile colombia ecuador falkland-islands '
   + 'guyana paraguay peru south-georgia-and-south-sandwich-islands suriname uruguay venezuela bermuda canada clipperton-island '
   + 'greenland mexico saint-pierre-and-miquelon united-states').split(' ');
+const EUROPE = ('akrotiri albania andorra austria belarus belgium bosnia-and-herzegovina bulgaria croatia cyprus czechia denmark dhekelia '
+  + 'estonia european-union faroe-islands finland france germany gibraltar greece guernsey holy-see hungary iceland ireland isle-of-man italy '
+  + 'jan-mayen jersey kosovo latvia liechtenstein lithuania luxembourg malta moldova monaco montenegro netherlands north-macedonia norway poland '
+  + 'portugal romania russia san-marino serbia slovakia slovenia spain svalbard sweden switzerland turkey ukraine united-kingdom').split(' ');
 const ASIA = ('afghanistan bangladesh bhutan india maldives nepal pakistan sri-lanka armenia azerbaijan georgia kazakhstan '
   + 'kyrgyzstan tajikistan turkmenistan uzbekistan bahrain gaza-strip iran iraq israel jordan kuwait lebanon oman qatar '
   + 'saudi-arabia syria united-arab-emirates west-bank yemen brunei burma cambodia china hong-kong indonesia japan laos '
@@ -133,6 +138,39 @@ test('Americas pages show the corrected entries', () => {
   }
 });
 
+test('European pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['hungary', 'government.legislative_branch', /Tisza \(141\)/, /April 2026/],
+    ['hungary', 'government.executive_branch', /BAKA/, /April or May 2027/],
+    ['bulgaria', 'government.executive_branch', /1 November 2026/, /fall 2026/],
+    ['france', 'government.legislature_lower', /6\/30\/2024/, /9\/24\/2023/],
+    ['ireland', 'government.executive_branch', /CONNOLLY 63\.4%/, /Dali|Michael MARTIN/],
+    ['serbia', 'government.executive_branch', /27 December 2026/, /17 December 2023/],
+    ['svalbard', 'government.executive_branch', /HAAKON VIII/, /HARALD/],
+    ['norway', 'government.administrative_divisions', /15 counties/, /Viken/],
+    ['norway', 'government.national_anthem_s', /Ja, vi elsker/, null],
+    ['sweden', 'government.citizenship', /at least one parent/, /the father must/],
+    ['united-kingdom', 'government.intl_org_participation', /NATO/, /\bEU\b|ECB|EIB/],
+    ['belgium', 'energy.nuclear_energy', /2 \(2026\)/, /4 \(2025\)/],
+    ['european-union', 'intro.background', /membership to 21/, null],
+    ['belarus', 'economy.exchange_rates', /\(BYN\)/, /BYR/],
+    ['isle-of-man', 'government.leaders', /Chris Thomas/, /Cannan/],
+    ['san-marino', 'government.leaders', /Gerardo Giovagnoli and William Casali/, null],
+    ['kosovo', 'government.leaders', /Albin Kurti/, null],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+  assert.equal(currentValue('germany', 'economy.public_debt').value_num, 63.4);
+  assert.equal(currentValue('norway', 'government.administrative_divisions').value.text.split('; ').at(-1).split(',').length, 15);
+});
+
+test('two people who share an office are both translated', () => {
+  const [line] = leaderLines('fr', 'andorra', currentValue('andorra', 'government.leaders').value.items);
+  assert.match(line.name, / et Emmanuel Macron$/);
+});
+
 test('Oceania, Antarctica, ocean and world pages show the corrected entries', () => {
   for (const [id, key, want, not] of [
     ['australia', 'government.national_anthem_s', /Advance Australia Fair/, null],
@@ -195,21 +233,23 @@ test('Asian and Middle Eastern pages show the corrected entries', () => {
 });
 
 test('no reviewed page lists a UN mission that has closed', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
+  for (const id of [...AFRICA, ...AMERICAS, ...EUROPE, ...ASIA, ...OCEANIA]) {
     const t = currentValue(id, 'government.intl_org_participation')?.value?.text ?? '';
     assert.doesNotMatch(t, /MINUSTAH|UNAMID|UNMIL\b|UNOCI|MINUSMA/, id);
+    if (EUROPE.includes(id)) assert.doesNotMatch(t, /Union Latina|G-8|EAEC/, id);
   }
 });
 
 test('reviewed pages: party seats never exceed the size, and dates are real dates', () => {
-  for (const id of [...AFRICA, ...AMERICAS, ...ASIA, ...OCEANIA]) {
+  for (const id of [...AFRICA, ...AMERICAS, ...EUROPE, ...ASIA, ...OCEANIA]) {
     for (const key of CHAMBERS) {
       const date = item(id, key, 'most recent election date');
       if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);
       const seats = item(id, key, 'parties elected and seats per party');
       if (!seats) continue;
       const sum = [...seats.matchAll(/\((\d+)\)/g)].reduce((a, m) => a + Number(m[1]), 0);
-      assert.ok(sum <= parseInt(item(id, key, 'number of seats'), 10), `${id} ${key}: ${sum}`);
+      const size = item(id, key, 'number of seats').match(/^(?:Council - 27; EP - )?(\d+)/)[1];
+      assert.ok(sum <= Number(size), `${id} ${key}: ${sum}`);
     }
   }
 });
@@ -233,6 +273,9 @@ test('currency names follow redenominations', () => {
   assert.equal(currentCode('nuevo sol (PEN) per US dollar -'), 'soles (PEN) per US dollar -');
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2025), 'Caribbean guilders (XCG) per US dollar -');
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2024), 'Netherlands Antillean guilders (ANG) per US dollar -');
+  assert.equal(currentCode('Belarusian rubles (BYB/BYR) per US dollar -'), 'Belarusian rubles (BYN) per US dollar -');
+  assert.equal(currencyInYear('leva (BGN) per US dollar -', 2026), 'euros (EUR) per US dollar -');
+  assert.equal(currencyInYear('leva (BGN) per US dollar -', 2025), 'leva (BGN) per US dollar -');
   assert.equal(currencyInYear('bolivars (VEB) per US dollar -', 2017), 'bolivars (VEF) per US dollar -');
 });
 

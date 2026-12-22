@@ -83,7 +83,7 @@ export function pickCandidates(bindings) {
 }
 
 // Office labels are shown only when they read like a title (labels get vandalised too).
-const TITLE = /\b(co-presidents|president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|prince|co-prince|grand duke|pope|governor|chief minister|chief executive|captain regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
+const TITLE = /\b(co-presidents|president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|princes?|co-princes?|grand duke|pope|governor|chief minister|chief executive|captains? regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
 // Wikidata can keep a renamed country's old name in office titles ("President of Nauru").
 const renamed = (id, text) => { const e = entities.find((x) => x.id === id); return e?.former_name ? text.replace(new RegExp(`\\b${e.former_name}\\b`, 'g'), e.name) : text; };
 const officeLabel = (c, role) => renamed(c.entity_id, c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? `${c.office.charAt(0).toUpperCase() + c.office.slice(1)} (${role})` : role.charAt(0).toUpperCase() + role.slice(1));

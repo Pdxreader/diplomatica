@@ -254,5 +254,98 @@
     "start": "2026-03-15",
     "checked": "2026-12-22",
     "evidence": "https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison"
+  },
+  {
+    "entity_id": "isle-of-man",
+    "role": "hog",
+    "replaces": "Q25752002",
+    "name": "Chris Thomas",
+    "office": "Chief Minister of the Isle of Man",
+    "start": "2026-10-13",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/Chief_Minister_of_the_Isle_of_Man"
+  },
+  {
+    "entity_id": "bosnia-and-herzegovina",
+    "role": "hos",
+    "replaces": "Q13081568",
+    "name": "Željka Cvijanović",
+    "office": "Chairperson of the Presidency of Bosnia and Herzegovina",
+    "start": "2026-11-16",
+    "checked": "2026-12-22",
+    "evidence": "https://europeanwesternbalkans.com/2026/11/16/newly-elected-members-of-bih-presidency-assume-office/"
+  },
+  {
+    "entity_id": "jersey",
+    "role": "hog",
+    "replaces": "Q16196549",
+    "name": "Lyndon Farnham",
+    "office": "Chief Minister of Jersey",
+    "start": "2024-01-25",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/2026_Jersey_general_election"
+  },
+  {
+    "entity_id": "san-marino",
+    "role": "hos",
+    "replaces": "Q141531158",
+    "name": "Gerardo Giovagnoli and William Casali",
+    "office": "Captains Regent of San Marino",
+    "start": "2026-10-01",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/Captains_Regent"
+  },
+  {
+    "entity_id": "san-marino",
+    "role": "hog",
+    "replaces": null,
+    "name": "Luca Beccari",
+    "office": null,
+    "start": "2020-01-08",
+    "country": "Q238",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/2026_in_San_Marino"
+  },
+  {
+    "entity_id": "serbia",
+    "role": "hos",
+    "replaces": null,
+    "name": "Aleksandar Čupić",
+    "office": "Acting President of Serbia",
+    "start": "2026-11-19",
+    "country": "Q403",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/2026_in_Serbia"
+  },
+  {
+    "entity_id": "kosovo",
+    "role": "hos",
+    "replaces": null,
+    "name": "Justina Shiroka Pula",
+    "office": "President of Kosovo",
+    "start": "2026-10-07",
+    "country": "Q1246",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/2026_Kosovan_presidential_election"
+  },
+  {
+    "entity_id": "kosovo",
+    "role": "hog",
+    "replaces": null,
+    "name": "Albin Kurti",
+    "office": "Prime Minister of Kosovo",
+    "start": "2021-03-22",
+    "country": "Q1246",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/2026_in_Kosovo"
+  },
+  {
+    "entity_id": "andorra",
+    "role": "hos",
+    "replaces": "Q93244592",
+    "name": "Josep-Lluís Serrano Pentinat and Emmanuel Macron",
+    "office": "Co-Princes of Andorra",
+    "checked": "2026-12-22",
+    "evidence": "https://en.wikipedia.org/wiki/Co-princes_of_Andorra"
   }
 ]

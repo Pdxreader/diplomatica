@@ -499,5 +499,13 @@
     "start": "2026-03-15",
     "checked": "2026-12-22",
     "evidence": "https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison"
+  },
+  {
+    "entity_id": "gibraltar",
+    "role": "hog",
+    "person": "Q140680112",
+    "name": "Gemma Arias-Vasquez",
+    "checked": "2026-12-22",
+    "evidence": "https://euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
   }
 ]

@@ -206,12 +206,12 @@ export function compositeRows(comp, series) {
 }
 
 // Codes the Factbook never updated after a redenomination (Mozambique 2006, Ghana 2007, Zambia 2013,
-// Mauritania and Sao Tome 2018, Sierra Leone 2022, Afghanistan 2002, Turkmenistan 2009), and local
+// Mauritania and Sao Tome 2018, Sierra Leone 2022, Afghanistan 2002, Turkmenistan 2009; Belarus 2016, listed under two old codes), and local
 // short forms it used in place of the ISO code (Kuwait KD, China RMB). Peru dropped "nuevo" from the sol's name in December 2015.
 const OLD_CODES = { GHC: 'GHS', ZMK: 'ZMW', MZM: 'MZN', MRO: 'MRU', STD: 'STN', SLL: 'SLE', AFA: 'AFN', TMM: 'TMT' };
-export const currentCode = (line) => line?.replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`).replace(/^emalangeni per/, 'emalangeni (SZL) per').replace(/^nuevo sol \(PEN\)/, 'soles (PEN)')
+export const currentCode = (line) => line?.replace('(BYB/BYR)', '(BYN)').replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`).replace(/^emalangeni per/, 'emalangeni (SZL) per').replace(/^nuevo sol \(PEN\)/, 'soles (PEN)')
   .replace('(KD)', '(KWD)').replace('(RMB)', '(CNY)').replace(/^baht per/, 'baht (THB) per') ?? null;
-// Currencies replaced part-way through the series, by the year a rate is for. Zimbabwe Gold came in April 2024 and
+// Currencies replaced part-way through the series, by the year a rate is for. Bulgaria adopted the euro on 1 January 2026. Zimbabwe Gold came in April 2024 and
 // the Caribbean guilder on 31 March 2025; Venezuela cut zeros in August 2018 (VEF to VES) and again in October 2021.
 const veb = (y) => (y < 2018 ? 'bolivars (VEF)' : 'bolivars (VES, partly before six zeros were cut in October 2021)');
 export const currencyInYear = (line, year) => {
@@ -219,6 +219,7 @@ export const currencyInYear = (line, year) => {
   return line
     .replace('Zimbabwean dollars (ZWD)', y >= 2025 ? 'Zimbabwe Gold (ZWG)' : 'Zimbabwean dollars (ZWL)')
     .replace('Netherlands Antillean guilders (ANG)', y >= 2025 ? 'Caribbean guilders (XCG)' : 'Netherlands Antillean guilders (ANG)')
+    .replace('leva (BGN)', y >= 2026 ? 'euros (EUR)' : 'leva (BGN)')
     .replace('bolivars (VEB)', y > 2021 ? 'bolivars (VES)' : veb(y));
 };
 
