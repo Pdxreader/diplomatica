@@ -67,6 +67,10 @@ const AMERICAS = ('anguilla antigua-and-barbuda aruba the-bahamas barbados beliz
   + 'trinidad-and-tobago turks-and-caicos-islands virgin-islands argentina bolivia brazil chile colombia ecuador falkland-islands '
   + 'guyana paraguay peru south-georgia-and-south-sandwich-islands suriname uruguay venezuela bermuda canada clipperton-island '
   + 'greenland mexico saint-pierre-and-miquelon united-states').split(' ');
+const OCEANIA = ('australia fiji kiribati marshall-islands micronesia nauru new-zealand palau samoa solomon-islands tonga tuvalu vanuatu american-samoa '
+  + 'ashmore-and-cartier-islands christmas-island cocos-keeling-islands cook-islands coral-sea-islands french-polynesia guam new-caledonia niue norfolk-island '
+  + 'northern-mariana-islands pitcairn-islands tokelau united-states-pacific-island-wildlife-refuges wake-island wallis-and-futuna antarctica bouvet-island '
+  + 'french-southern-and-antarctic-lands heard-island-and-mcdonald-islands arctic-ocean atlantic-ocean indian-ocean pacific-ocean southern-ocean world').split(' ');
 const CHAMBERS = ['government.legislative_branch', 'government.legislature_lower', 'government.legislature_upper'];
 const item = (id, key, label) => currentValue(id, key)?.value?.items?.find((i) => i.label === label)?.text;
 
@@ -123,15 +127,48 @@ test('Americas pages show the corrected entries', () => {
   }
 });
 
-test('no page in Africa or the Americas lists a UN mission that has closed', () => {
-  for (const id of [...AFRICA, ...AMERICAS]) {
+test('Oceania, Antarctica, ocean and world pages show the corrected entries', () => {
+  for (const [id, key, want, not] of [
+    ['australia', 'government.national_anthem_s', /Advance Australia Fair/, null],
+    ['new-zealand', 'government.national_anthem_s', /God Defend New Zealand/, null],
+    ['tuvalu', 'government.national_anthem_s', /Tuvalu mo te Atua/, null],
+    ['new-zealand', 'government.legislative_branch', /7 November 2026/, /10\/14\/2023/],
+    ['new-zealand', 'government.citizenship', /5 years/, /3 years/],
+    ['australia', 'government.legislature_upper', /\(ALP\) \(29\)/, /\(ALP\) \(16\)/],
+    ['samoa', 'government.legislative_branch', /\(HRPP\) \(14\)/, /\(22\)/],
+    ['tonga', 'government.legislative_branch', /November 2029/, null],
+    ['guam', 'government.executive_branch', /Vicente ADA elected governor/, null],
+    ['northern-mariana-islands', 'government.executive_branch', /20 November 2026/, /Sworn in by/],
+    ['american-samoa', 'government.executive_branch', /Pula Nikolao PULA elected governor/, null],
+    ['new-caledonia', 'government.legislative_branch', /28 June 2026/, /December 2025/],
+    ['nauru', 'government.country_name', /Republic of Naoero/, null],
+    ['nauru', 'government.executive_branch', /ADEANG elected/, /ADEAGN/],
+    ['kiribati', 'government.intl_law_participation', /accepts ICCt/, /non-party/],
+    ['tonga', 'government.group_memberships', /4 June 1970/, /1 January/],
+    ['vanuatu', 'people.religions', /Protestant 67\.1%/, /39\.9%/],
+    ['wallis-and-futuna', 'government.capital', /13 17 S, 176 11 W/, null],
+    ['french-southern-and-antarctic-lands', 'geography.elevation', /"Mont Ross on Iles Kerguelen 1,850 m"/, null],
+    ['atlantic-ocean', 'intro.background', /not formally adopted/, null],
+    ['world', 'geography.area', /361\.132 million/, /361,899,999/],
+  ]) {
+    const t = JSON.stringify(currentValue(id, key).value);
+    assert.match(t, want, `${id} ${key}`);
+    if (not) assert.doesNotMatch(t, not, `${id} ${key}`);
+  }
+  // People per sq km of land, not of land and ocean.
+  assert.ok(currentValue('world', 'derived.population_density').value_num > 50);
+  for (const id of OCEANIA) assert.doesNotMatch(currentValue(id, 'government.intl_org_participation')?.value?.text ?? '', /UNMIT/, id);
+});
+
+test('no reviewed page lists a UN mission that has closed', () => {
+  for (const id of [...AFRICA, ...AMERICAS, ...OCEANIA]) {
     const t = currentValue(id, 'government.intl_org_participation')?.value?.text ?? '';
     assert.doesNotMatch(t, /MINUSTAH|UNAMID|UNMIL\b|UNOCI|MINUSMA/, id);
   }
 });
 
-test('Africa and the Americas: party seats never exceed the size, and dates are real dates', () => {
-  for (const id of [...AFRICA, ...AMERICAS]) {
+test('reviewed pages: party seats never exceed the size, and dates are real dates', () => {
+  for (const id of [...AFRICA, ...AMERICAS, ...OCEANIA]) {
     for (const key of CHAMBERS) {
       const date = item(id, key, 'most recent election date');
       if (date) assert.doesNotMatch(date, /^\d{5}$/, `${id} ${key}`);

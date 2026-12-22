@@ -172,6 +172,8 @@ function main() {
   const catalog = new Map();
   // Capitals that moved after the final Factbook edition (evidence in datasets/checked-corrections).
   const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz' };
+  // Countries renamed since the last Factbook edition (null: no long name).
+  const NAME_NOW = { nauru: { official: 'Republic of Naoero', local: 'Naoero' }, 'new-caledonia': { official: null } };
   const usedSlugs = new Set();
   let obsCount = 0;
   let order = 0;
@@ -199,8 +201,8 @@ function main() {
         m49: c.m49 ?? null,
         gec: gec.toUpperCase(),
         name,
-        name_official: official && official !== 'none' ? official : null,
-        name_local: local && local !== 'none' ? local : null,
+        name_official: NAME_NOW[id]?.official !== undefined ? NAME_NOW[id].official : official && official !== 'none' ? official : null,
+        name_local: NAME_NOW[id]?.local ?? (local && local !== 'none' ? local : null),
         kind: entityKind(gec, raw),
         parent_id: null,
         region: REGIONS[regionDir],
