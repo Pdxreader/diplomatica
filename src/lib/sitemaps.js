@@ -18,6 +18,7 @@ import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
 import { BULK_PATH, BULK_IMAGE_PATH, BULK_ROWS_IMAGE_PATH, BULK_DIAGRAM_PATH, BULK_HERO } from './bulk-license.js';
 const BULK_IMAGES = [BULK_HERO.path, BULK_DIAGRAM_PATH, BULK_ROWS_IMAGE_PATH, BULK_IMAGE_PATH];
+import { pressImages } from './press.js';
 import { timePlaces, TIME_MAP_PATH, PLANNER_IMAGE_PATH } from './world-time.js';
 import { TIME_CITIES, TIME_TRANSLATED_RE } from './time-paths.js';
 // Brand guide images for the image sitemap (share card, X header, horizontal logo).
@@ -42,7 +43,7 @@ const translated = (lang) => () => [
   // World Finance in the language.
   ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
   // Guides in the language.
-  [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6, guideImages(p)]), [`/${lang}/widgets/`, 0.6], [`/${lang}/brand/`, 0.4, BRAND_IMAGES], [`/${lang}${BULK_PATH}`, 0.4, BULK_IMAGES],
+  [`/${lang}/how-to-cite-country-data/`, 0.7], [`/${lang}/country-facts-api-for-ai/`, 0.6], ...GUIDE_EXTRA.map((p) => [`/${lang}${p}`, 0.6, guideImages(p)]), [`/${lang}/widgets/`, 0.6], [`/${lang}/brand/`, 0.4, BRAND_IMAGES], [`/${lang}/press/`, 0.4, pressImages()], [`/${lang}${BULK_PATH}`, 0.4, BULK_IMAGES],
   [`/${lang}/freshness/`, 0.5, [CHANGES_MAP_PATH]],
   // Travel advisories and the business-day API in the language (same drawn images as English).
   [`/${lang}/travel-advisories/`, 0.7, [ADVISORY_MAP_PATH]], [`/${lang}/travel-advisories/alerts/`, 0.6, [ALERT_MAP_PATH]], [`/${lang}/business-day-api/`, 0.6, [holidayImagePath('china', 2027)]],
@@ -65,7 +66,7 @@ const SITEMAPS_FINANCE = () => SITEMAPS.finance();
 export const SITEMAPS = {
   pages: () => [
     ['/', 1.0], ['/countries/', 0.9], ['/rank/', 0.8], ['/fields/', 0.7], ['/data/', 0.8], ['/cia-world-factbook/', 0.8], ['/cia-world-factbook-alternatives/', 0.7], ['/mcp-server/', 0.6], ['/how-to-cite-country-data/', 0.8], ['/country-facts-api-for-ai/', 0.7], ...GUIDE_EXTRA.map((p) => [p, 0.7, guideImages(p)]),
-    ['/widgets/', 0.7], ['/holidays/', 0.8], ['/travel-advisories/', 0.8, [ADVISORY_MAP_PATH]], ['/travel-advisories/alerts/', 0.7, [ALERT_MAP_PATH]], ['/business-day-api/', 0.7, [holidayImagePath('china', 2027)]], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6, [CHANGES_MAP_PATH]], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4], ['/brand/', 0.5, BRAND_IMAGES], [BULK_PATH, 0.5, BULK_IMAGES],
+    ['/widgets/', 0.7], ['/holidays/', 0.8], ['/travel-advisories/', 0.8, [ADVISORY_MAP_PATH]], ['/travel-advisories/alerts/', 0.7, [ALERT_MAP_PATH]], ['/business-day-api/', 0.7, [holidayImagePath('china', 2027)]], ['/security/', 0.8], ['/military-service/', 0.8], ['/conflicts/', 0.8], ['/risk/', 0.8], ['/sanctions/', 0.8], ['/groups/', 0.8], ['/teach/', 0.8], ['/freshness/', 0.6, [CHANGES_MAP_PATH]], ['/sources/', 0.5], ['/methodology/', 0.5], ['/about/', 0.4], ['/brand/', 0.5, BRAND_IMAGES], ['/press/', 0.5, pressImages()], [BULK_PATH, 0.5, BULK_IMAGES],
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],

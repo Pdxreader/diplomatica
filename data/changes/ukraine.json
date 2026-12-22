@@ -1,5 +1,109 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "ukraine",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Ukraine"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Ukraine"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes, with countries on a list set by the government"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Ukrainian nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Ukrainian_nationality_law"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "ukraine",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; non-party state to the ICCt"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction (since 1 January 2025)"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "International Criminal Court, \"ICC welcomes Ukraine as a new State Party\"",
+   "url": "https://www.icc-cpi.int/news/icc-welcomes-ukraine-new-state-party"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "ukraine",
   "field_key": "agriculture.coffee_consumption",

@@ -1,5 +1,144 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "tanzania",
+  "field_key": "government.capital",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Dodoma"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "6 48 S, 39 17 E"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC+3 (8 hours ahead of Washington, DC, during Standard Time)"
+     },
+     {
+      "label": "etymology",
+      "text": "the name comes from the name of a nearby mountain; the origin of the mountain's name is unclear"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Dodoma"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "6 10 S, 35 44 E"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC+3 (8 hours ahead of Washington, DC, during Standard Time)"
+     },
+     {
+      "label": "etymology",
+      "text": "the name comes from the name of a nearby mountain; the origin of the mountain's name is unclear"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Dodoma\"",
+   "url": "https://en.wikipedia.org/wiki/Dodoma"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "tanzania",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ACP, AfDB, AU, C, CD, EAC, EADB, EITI, FAO, G-77, IAEA, IBRD, ICAO, ICC (NGOs), ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, IMSO, Interpol, IOC, IOM, IPU, ISO, ITSO, ITU, ITUC (NGOs), MIGA, MONUSCO, NAM, OPCW, SADC, UN, UNAMID, UNCTAD, UNESCO, UNHCR, UNIDO, UNIFIL, UNISFA, UNMISS, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ACP, AfDB, AU, C, CD, EAC, EADB, EITI, FAO, G-77, IAEA, IBRD, ICAO, ICC (NGOs), ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, IMSO, Interpol, IOC, IOM, IPU, ISO, ITSO, ITU, ITUC (NGOs), MIGA, MONUSCO, NAM, OPCW, SADC, UN, UNCTAD, UNESCO, UNHCR, UNIDO, UNIFIL, UNISFA, UNMISS, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of United Nations peacekeeping missions\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_United_Nations_peacekeeping_missions"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "tanzania",
+  "field_key": "people.major_urban_areas_population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "262,000 Dodoma (legislative capital) (2018), 7.776 million DAR ES SALAAM (administrative capital), 1.311 million Mwanza, 800,000 Zanzibar (2023)"
+   },
+   "value_num": 262000,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "7.776 million DAR ES SALAAM, 1.311 million Mwanza, 800,000 Zanzibar (2023), 262,000 Dodoma (capital) (2018)"
+   },
+   "value_num": 7776000,
+   "unit": null,
+   "release": "Wikipedia, \"Dodoma\"",
+   "url": "https://en.wikipedia.org/wiki/Dodoma"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "tanzania",
   "field_key": "communications.mobile_phones",

@@ -1,5 +1,83 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "trinidad-and-tobago",
+  "field_key": "government.administrative_divisions",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "9 regions, 3 boroughs, 2 cities, 1 ward<br><br><strong>regions:</strong> Couva/Tabaquite/Talparo, Diego Martin, Mayaro/Rio Claro, Penal/Debe, Princes Town, Sangre Grande, San Juan/Laventille, Siparia, Tunapuna/Piarco<br><br><strong>borough:</strong> Arima, Chaguanas, Point Fortin<br><br><strong>cities:</strong> Port of Spain, San Fernando<br><br><strong>ward:</strong> Tobago"
+   },
+   "value_num": 9,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "7 regions, 5 boroughs, 2 cities, 1 ward<br><br><strong>regions:</strong> Couva/Tabaquite/Talparo, Mayaro/Rio Claro, Penal/Debe, Princes Town, Sangre Grande, San Juan/Laventille, Tunapuna/Piarco<br><br><strong>borough:</strong> Arima, Chaguanas, Diego Martin, Point Fortin, Siparia<br><br><strong>cities:</strong> Port of Spain, San Fernando<br><br><strong>ward:</strong> Tobago"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Parliament of Trinidad and Tobago, Act establishing the boroughs of Diego Martin and Siparia, 2023",
+   "url": "https://www.ttparliament.org/publication/the-miscellaneous-provisions-establishment-of-the-borough-of-diego-martin-and-the-borough-of-siparia-act-2023/"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "trinidad-and-tobago",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1962",
+      "since": "1962-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 31 August 1962",
+      "since": "1962-08-31"
+     }
+    ]
+   }
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "trinidad-and-tobago",
   "field_key": "communications.mobile_phones",

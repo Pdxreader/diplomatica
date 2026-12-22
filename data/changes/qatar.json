@@ -1,5 +1,120 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "qatar",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2016",
+      "text": "46.7% of GDP (2016 est.)"
+     }
+    ]
+   },
+   "value_num": 46.7,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "note": "general government gross debt",
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "41.4% of GDP (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 41.4,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "qatar",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "the father must be a citizen of Qatar"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "20 years; 15 years if an Arab national"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "the father must be a citizen of Qatar"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "25 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Qatari nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Qatari_nationality_law"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "qatar",
   "field_key": "communications.mobile_phones",

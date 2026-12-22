@@ -37,6 +37,10 @@ const MANUAL = {
   'paracel-islands': { es: 'Islas Paracelso', zh: '西沙群岛', ja: '西沙諸島', ko: '파라셀 제도', ar: 'جزر باراسيل', fr: 'Îles Paracels', pt: 'Ilhas Paracel', de: 'Paracel-Inseln' },
   'spratly-islands': { es: 'Islas Spratly', zh: '南沙群岛', ja: '南沙諸島', ko: '스프래틀리 군도', ar: 'جزر سبراتلي', fr: 'Îles Spratleys', pt: 'Ilhas Spratly', de: 'Spratly-Inseln' },
   'wake-island': { es: 'Isla Wake', zh: '威克岛', ja: 'ウェーク島', ko: '웨이크섬', ar: 'جزيرة ويك', fr: 'Île Wake', pt: 'Ilha Wake', de: 'Wake' },
+  // Renamed Republic of Naoero in 2026 (UN notified 26 June 2026), and CLDR still has the old
+  // name. Arabic as on the UN's page. Chinese keeps 瑙鲁 (state media, 4 Aug 2026) and
+  // Japan's foreign ministry keeps ナウル (country page of 8 Sep 2026).
+  'nauru': { es: 'Naoero', zh: '瑙鲁', ja: 'ナウル', ko: '나오에로', ar: 'ناويرو', fr: 'Naoero', pt: 'Naoero', de: 'Naoero' },
   'world': { es: 'El mundo', zh: '世界', ja: '世界', ko: '세계', ar: 'العالم', fr: 'Le monde', pt: 'O mundo', de: 'Die Welt' },
 };
 
@@ -68,6 +72,19 @@ export function placeName(e, lang) {
     ?? e.name;
 }
 
+// Renamed countries: the heading that also carries the name people still search for.
+const HEADINGS = {
+  nauru: { en: 'Naoero (formerly Nauru)', es: 'Naoero (antes Nauru)', zh: '瑙鲁（Naoero）', ja: 'ナウル（Naoero）', ko: '나오에로(옛 나우루)', ar: 'ناويرو (ناورو سابقًا)', fr: 'Naoero (anciennement Nauru)', pt: 'Naoero (antigo Nauru)', de: 'Naoero (früher Nauru)' },
+};
+export const headingName = (e, lang = 'en') => HEADINGS[e?.id]?.[lang] ?? placeName(e, lang);
+
+// Other names a renamed country is searched by: its old name in English and in this language.
+export function formerNames(e, lang = 'en') {
+  if (!e?.former_name) return [];
+  const old = lang !== 'en' && e.iso2 ? regionName(e.iso2, lang) : null;
+  return [...new Set([e.former_name, old, headingName(e, lang)])].filter((x) => x && x !== placeName(e, lang));
+}
+
 // The capital in this language when Wikidata's capital matches ours, else our English text.
 export function capitalName(e, lang) {
   if (!e || !capitalCity(e)) return null;
@@ -78,7 +95,10 @@ export function capitalName(e, lang) {
 
 // Leaders shown from sources other than Wikidata (the US page uses official US sites),
 // with their Wikidata ids, so scripts/i18n/wikidata-names.mjs fetches their names too.
-export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885' };
+export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885', 'Mamitiana Rajaonarison': 'Q138678989',
+  'Chris Thomas': 'Q112577965', 'Željka Cvijanović': 'Q5528031', 'Lyndon Farnham': 'Q12057510', 'Gerardo Giovagnoli': 'Q141538307', 'William Casali': 'Q141531158',
+  'Luca Beccari': 'Q15998324', 'Aleksandar Čupić': 'Q142195374', 'Justina Shiroka Pula': 'Q124608726', 'Albin Kurti': 'Q441633',
+  'Josep-Lluís Serrano Pentinat': 'Q93244592', 'Emmanuel Macron': 'Q3052772' };
 
 // A person's name in this language, from their Wikidata id.
 export const personName = (qid, lang, fallback) => (qid && wikidata().people[qid]?.[lang]) || fallback;

@@ -1,5 +1,109 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "micronesia",
+  "field_key": "economy.economic_overview",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "lower middle-income Pacific island economy; US aid reliance, sunsetting in 2024; low entrepreneurship; mostly fishing and farming; US dollar user; no patent laws; tourism remains underdeveloped; significant corruption"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "upper middle-income Pacific island economy; US aid reliance, renewed in 2024 for 20 years; low entrepreneurship; mostly fishing and farming; US dollar user; no patent laws; tourism remains underdeveloped; significant corruption"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "US Department of the Interior, \"Interior Department Applauds Renewed Economic Assistance for Compacts of Free Association\"",
+   "url": "https://www.doi.gov/pressreleases/interior-department-applauds-renewed-economic-assistance-compacts-free-association"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "micronesia",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of FSM"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of FSM"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes (since 2023)"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Government of the Federated States of Micronesia, Executive Order 23-07",
+   "url": "https://gov.fm/president-simina-issues-executive-order-23-07-implementing-constitutional-amendment-for-dual-citizens-in-the-federated-states-of-micronesia/"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "micronesia",
   "field_key": "economy.gdp_by_sector",

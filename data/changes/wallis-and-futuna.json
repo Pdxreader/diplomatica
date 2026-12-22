@@ -1,5 +1,66 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "wallis-and-futuna",
+  "field_key": "government.capital",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Mata-Utu (on Ile Uvea)"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "13 57 S, 171 56 W"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC+12"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Mata-Utu (on Ile Uvea)"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "13 17 S, 176 11 W"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC+12"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Mata Utu\"",
+   "url": "https://en.wikipedia.org/wiki/Mata_Utu"
+  },
+  "commit": "1059e2a"
+ },
+ {
   "date": "2026-12-03",
   "entity_id": "wallis-and-futuna",
   "field_key": "derived.population_density",

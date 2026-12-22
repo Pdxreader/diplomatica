@@ -1,0 +1,144 @@
+[
+ {
+  "date": "2026-12-22",
+  "entity_id": "pitcairn-islands",
+  "field_key": "government.capital",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Adamstown"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "25 04 S, 130 05 W"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC-9"
+     },
+     {
+      "label": "etymology",
+      "text": "named after John ADAMS (1767–1829), the last survivor of the Bounty mutineers who settled on Pitcairn Island in 1790"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "name",
+      "text": "Adamstown"
+     },
+     {
+      "label": "geographic coordinates",
+      "text": "25 04 S, 130 05 W"
+     },
+     {
+      "label": "time difference",
+      "text": "UTC-8"
+     },
+     {
+      "label": "etymology",
+      "text": "named after John ADAMS (1767–1829), the last survivor of the Bounty mutineers who settled on Pitcairn Island in 1790"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Pitcairn Islands\"",
+   "url": "https://en.wikipedia.org/wiki/Pitcairn_Islands"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "pitcairn-islands",
+  "field_key": "government.national_anthem_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "official anthem, as a UK overseas territory"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;Come Ye Blessed&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "New Testament (Matthew 25)/John Prindle SCOTT"
+     },
+     {
+      "label": "history",
+      "text": "territorial song"
+     },
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "official anthem, as a UK overseas territory"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Come Ye Blessed\"",
+   "url": "https://en.wikipedia.org/wiki/Come_Ye_Blessed"
+  },
+  "commit": "1059e2a"
+ }
+]

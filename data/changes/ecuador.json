@@ -1,5 +1,172 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "ecuador",
+  "field_key": "geography.elevation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "because the earth is not a perfect sphere and has an equatorial bulge, the highest point on the planet farthest from its center is Mount Chimborazo not Mount Everest, which is merely the highest peak above sea level",
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Chimborazo 6,267"
+     },
+     {
+      "label": "lowest point",
+      "text": "Pacific Ocean 0 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "1,117 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "note": "because the earth is not a perfect sphere and has an equatorial bulge, the highest point on the planet farthest from its center is Mount Chimborazo not Mount Everest, which is merely the highest peak above sea level",
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Chimborazo 6,267 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "Pacific Ocean 0 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "1,117 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Chimborazo\"",
+   "url": "https://en.wikipedia.org/wiki/Chimborazo"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "ecuador",
+  "field_key": "geography.geography_note",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Cotopaxi in the Andes is highest active volcano in world"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Cotopaxi (5,897 m), in the Andes, is one of the highest active volcanoes in the world"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of volcanoes by elevation\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_volcanoes_by_elevation"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "ecuador",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "3 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "3 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Ecuadorian nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Ecuadorian_nationality_law"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "ecuador",
   "field_key": "communications.internet_users",

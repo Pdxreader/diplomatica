@@ -1,5 +1,136 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "bahrain",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 111.6,
+   "value_num": 111.6,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "note": "general government gross debt",
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "147.6% of GDP (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 147.6,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "bahrain",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "arab-league",
+      "label": "Arab League",
+      "text": "Member since 11 September 1971",
+      "since": "1971-09-11"
+     },
+     {
+      "slug": "gcc",
+      "label": "Gulf Cooperation Council",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "arab-league",
+      "label": "Arab League",
+      "text": "Member since 11 September 1971",
+      "since": "1971-09-11"
+     },
+     {
+      "slug": "gcc",
+      "label": "Gulf Cooperation Council",
+      "text": "Member since 25 May 1981",
+      "since": "1981-05-25"
+     }
+    ]
+   }
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "bahrain",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ABEDA, AFESD, AMF, CAEU, CICA, FAO, G-77, GCC, IAEA, IBRD, ICAO, ICC (national committees), ICRM, IDA, IDB, IFC, IFRCS, IHO, ILO, IMF, IMO, IMSO, Interpol, IOC, IOM (observer), IPU, ISO, ITSO, ITU, ITUC (NGOs), LAS, MIGA, NAM, OAPEC, OIC, OPCW, PCA, UN, UNCTAD, UNESCO, UNIDO, UNOOSA, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ABEDA, AFESD, AMF, CAEU, CICA, FAO, G-77, GCC, IAEA, IBRD, ICAO, ICC (national committees), ICRM, IDA, IDB, IFC, IFRCS, IHO, ILO, IMF, IMO, IMSO, Interpol, IOC, IOM (observer), IPU, ISO, ITSO, ITU, ITUC (NGOs), LAS, MIGA, NAM, OAPEC, OIC, OPCW, PCA, UN, UN Security Council (temporary), UNCTAD, UNESCO, UNIDO, UNOOSA, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"United Nations Security Council\"",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "bahrain",
   "field_key": "communications.mobile_phones",

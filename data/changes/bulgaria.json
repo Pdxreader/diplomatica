@@ -1,5 +1,86 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "bulgaria",
+  "field_key": "economy.economic_overview",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "upper-middle-income EU economy; currency pegged to the euro, with eurozone accession pending; declining energy prices helping lower inflation rate; EU structural funds contributing to investment recovery; skilled labor shortage driven by emigration and aging population"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "high-income EU economy; joined the euro zone on 1 January 2026; declining energy prices helping lower inflation rate; EU structural funds contributing to investment recovery; skilled labor shortage driven by emigration and aging population"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Bulgaria and the euro\"",
+   "url": "https://en.wikipedia.org/wiki/Bulgaria_and_the_euro"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "bulgaria",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government debt as a % of GDP",
+    "items": [
+     {
+      "label": "Public debt 2023",
+      "text": "30.1% of GDP (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 30.1,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-06-30",
+   "retrieved_at": "2026-12-22",
+   "source_id": "eurostat-debt",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2026 (second quarter)",
+      "text": "28.7% of GDP (2026)"
+     }
+    ]
+   },
+   "value_num": 28.7,
+   "unit": "percent of GDP",
+   "release": "Euro indicators, 21 October 2026",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "bulgaria",
   "field_key": "communications.internet_users",

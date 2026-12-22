@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "mali",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "has not submitted an ICJ jurisdiction declaration; accepts ICCt jurisdiction; notified its withdrawal from the ICCt, effective 24 June 2027"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"States parties to the Rome Statute\"",
+   "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "mali",
+  "field_key": "people.languages",
+  "kind": "new_period",
+  "prev": {
+   "period": "2009",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Bambara (official), French 17.2%, Peuhl/Foulfoulbe/Fulani 9.4%, Dogon 7.2%, Maraka/Soninke 6.4%, Malinke 5.6%, Sonrhai/Djerma 5.6%, Minianka 4.3%, Tamacheq 3.5%, Senoufo 2.6%, Bobo 2.1%, other 6.3%, unspecified 0.7% (2009 est.)",
+    "note": "Mali has 13 national languages in addition to its official language"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Bambara, French (working language) 17.2%, Peuhl/Foulfoulbe/Fulani 9.4%, Dogon 7.2%, Maraka/Soninke 6.4%, Malinke 5.6%, Sonrhai/Djerma 5.6%, Minianka 4.3%, Tamacheq 3.5%, Senoufo 2.6%, Bobo 2.1%, other 6.3%, unspecified 0.7% (2009 est.)",
+    "note": "the 2023 constitution made 13 national languages official, including Bambara, and French a working language"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Languages of Mali\"",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Mali"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "mali",
   "field_key": "economy.gdp_by_sector",

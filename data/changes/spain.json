@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "spain",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 105.4,
+   "value_num": 105.4,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-06-30",
+   "retrieved_at": "2026-12-22",
+   "source_id": "eurostat-debt",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2026 (second quarter)",
+      "text": "101.4% of GDP (2026)"
+     }
+    ]
+   },
+   "value_num": 101.4,
+   "unit": "percent of GDP",
+   "release": "Euro indicators, 21 October 2026",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "spain",
   "field_key": "communications.internet_users",

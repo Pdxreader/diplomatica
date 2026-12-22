@@ -1,5 +1,40 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "curacao",
+  "field_key": "geography.geography_note",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Curaçao is a part of the Windward Islands (southern) group in the Lesser Antilles"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Curaçao is part of the Leeward Antilles, the island chain off the coast of Venezuela in the southwestern Lesser Antilles"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Leeward Antilles\"",
+   "url": "https://en.wikipedia.org/wiki/Leeward_Antilles"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "curacao",
   "field_key": "derived.population_density",

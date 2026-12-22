@@ -46,7 +46,7 @@ const ALIASES = {
   'crimea': 'ukraine', 'region crimea': 'ukraine', 'kyrgyz republic': 'kyrgyzstan', 'slovak republic': 'slovakia', 'holy see': 'holy-see', 'vatican city': 'holy-see',
 };
 const BY_NAME = new Map();
-for (const e of entities) for (const n of [e.name, e.name_official, e.name_local].filter(Boolean)) if (!BY_NAME.has(norm(n))) BY_NAME.set(norm(n), e.id);
+for (const e of entities) for (const n of [e.name, e.former_name, e.name_official, e.name_local].filter(Boolean)) if (!BY_NAME.has(norm(n))) BY_NAME.set(norm(n), e.id);
 export function countryId(name) {
   // OFAC writes some areas as "Region: Crimea"; match the area name.
   const k = norm(name).replace(/^region /, '');

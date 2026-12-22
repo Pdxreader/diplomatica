@@ -1,0 +1,188 @@
+---
+// Press and Updates (/press/ and /{lang}/press/): a short update each month on what
+// shipped and how search engines and AI assistants use the site, with press contacts.
+// Figures and links come from src/lib/press.js, words from src/i18n/press/{lang}.js.
+import Base from '../../layouts/Base.astro';
+import PageFigure from '../PageFigure.astro';
+import { SITE } from '../../lib/data.js';
+import { breadcrumbs, fitDescription, CONTACT_EMAIL, FOUNDER } from '../../lib/seo.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { titleCase } from '../../lib/title-case.js';
+import { langPath, localeOf } from '../../i18n/locales.js';
+import { num } from '../../i18n/format.js';
+import { pressStrings } from '../../i18n/press.js';
+import { PRESS_UPDATES, PRESS_SOURCES, PRESS_MODIFIED, REPO_URL, pressImage, statOf } from '../../lib/press.js';
+
+const { lang = 'en' } = Astro.props;
+const P = pressStrings(lang);
+const L = (p) => langPath(lang, p);
+const hl = localeOf(lang).hreflang;
+const url = `${SITE}${L('/press/')}`;
+const description = fitDescription([P.desc]);
+const card = { path: '/media/cards/press.jpg', width: 1200, height: 630, alt: P.h1 };
+const day = (d, opts = { year: 'numeric', month: 'long', day: 'numeric' }) => new Intl.DateTimeFormat(localeOf(lang).intl, { ...opts, timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+const short = (d) => day(d, { month: 'short', day: 'numeric' });
+// Figures formatted for the language, for the sentences in the update text.
+const figures = (u) => Object.fromEntries(u.stats.map((s) => [s.key, s.about ? P.about(num(lang, s.value)) : num(lang, s.value)]));
+const link = (item) => (item.path.startsWith('http') ? item.path : item.tr ? L(item.path) : item.path);
+const isEnOnly = (item) => lang !== 'en' && !item.tr && !item.path.startsWith('http');
+const period = (s) => (s.asOf ? P.asOf(day(s.asOf)) : P.span(day(s.from), day(s.to)));
+const value = (s) => {
+  const v = s.about ? P.about(num(lang, s.value)) : num(lang, s.value);
+  return s.extra ? `${v} ${P.fromBots(num(lang, s.extra))}` : v;
+};
+const srcHref = (k) => PRESS_SOURCES[k].url;
+// Quick answers: [[words]] link to the brand guide; the JSON-LD gets the plain text.
+const plain = (a) => a.replace(/\[\[|\]\]/g, '');
+const parts = (a) => a.split(/\[\[|\]\]/);
+
+const updates = PRESS_UPDATES.map((u) => {
+  const T = P.updates[u.id];
+  const n = figures(u);
+  const img = { ...pressImage(u), alt: T.imageAlt(n), caption: T.imageCaption };
+  const poster = { ...u.poster, alt: T.gifAlt(n) };
+  return { u, T, n, img, poster };
+});
+const latest = updates[0];
+const mb = num(lang, Math.round(latest.u.gif.bytes / 1e5) / 10, 1);
+const sections = [['contacts', P.kitH], ...updates.map(({ u, T }) => [`update-${u.id}`, T.title]), ['archive', P.archiveH], ['quick', P.quickH]];
+
+const imageNodes = updates.flatMap(({ img, poster }) => [
+  drawnImageObject(img, { lang: hl }),
+  { '@type': 'ImageObject', '@id': `${SITE}${poster.path}`, contentUrl: `${SITE}${poster.path}`, url: `${SITE}${poster.path}`, encodingFormat: 'image/webp', width: poster.width, height: poster.height, caption: poster.alt, description: poster.alt, inLanguage: hl,
+    creator: { '@type': 'Organization', name: 'Diplomatica', url: `${SITE}/` }, creditText: 'Diplomatica', copyrightNotice: 'Diplomatica', license: 'https://creativecommons.org/licenses/by/4.0/', acquireLicensePage: `${SITE}/image-credits/#drawn` },
+]);
+const jsonld = [
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: P.title, description, inLanguage: hl, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, dateModified: PRESS_MODIFIED,
+    primaryImageOfPage: { '@id': `${SITE}${latest.img.path}` }, image: imageNodes,
+    hasPart: updates.map(({ u }) => ({ '@id': `${url}#update-${u.id}` })) },
+  ...updates.map(({ u, T, n, img }) => ({
+    '@type': 'Article', '@id': `${url}#update-${u.id}`, url: `${url}#update-${u.id}`, headline: T.title, inLanguage: hl,
+    datePublished: u.published, dateModified: u.published, description: fitDescription([T.summary(n)]),
+    image: { '@id': `${SITE}${img.path}` }, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` },
+    isPartOf: { '@id': `${url}#page` }, license: 'https://creativecommons.org/licenses/by/4.0/',
+    temporalCoverage: `${u.period.from}/${u.period.to}`,
+  })),
+  breadcrumbs([['Diplomatica', L('/')], [P.crumb, L('/press/')]]),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hl, dateModified: PRESS_MODIFIED, mainEntity: P.qa.map(([q, a], i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a), url: `${url}#q${i + 1}` } })) },
+];
+const markdown = lang === 'en' ? '/press.md' : undefined;
+---
+<Base title={P.title} description={description} jsonld={jsonld} image={card} modified={PRESS_MODIFIED} markdown={markdown}>
+  <div class="presspage">
+    <nav class="breadcrumb"><a href={L('/')}>Diplomatica</a> / {P.crumb}</nav>
+    <h1>{lang === 'en' ? titleCase(P.h1) : P.h1}</h1>
+    <p class="lede">{P.lede}</p>
+
+    <nav class="pp-toc" aria-labelledby="pp-toc-h">
+      <h2 id="pp-toc-h">{P.onPage}</h2>
+      <ol>{sections.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+    </nav>
+
+    <section id="contacts" aria-labelledby="h-contacts" class="pp-kit">
+      <h2 id="h-contacts">{P.kitH}</h2>
+      <dl>
+        <div><dt>{P.kitBrand}</dt><dd><a href={L('/brand/')}>{P.kitBrandLink}</a></dd></div>
+        <div><dt>{P.kitEmail}</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
+        <div><dt>{P.kitX}</dt><dd><a href="https://x.com/DiplomaticaIO" rel="me noopener">@DiplomaticaIO</a></dd></div>
+        <div><dt>{P.kitGif}</dt><dd><a href={latest.u.gif.path} download>{P.gifLink(mb)}</a></dd></div>
+      </dl>
+      <p class="small muted">{P.founder(FOUNDER.name)}</p>
+    </section>
+
+    {updates.map(({ u, T, n, img, poster }, i) => (
+      <article id={`update-${u.id}`} class="pp-update" aria-labelledby={`h-${u.id}`}>
+        {i === 0 && <p class="eyebrow">{P.latestH}</p>}
+        <h2 id={`h-${u.id}`}>{T.title}</h2>
+        <p class="small muted"><time datetime={u.published}>{P.published(day(u.published))}</time></p>
+        <div class="prose">
+          <p>{T.summary(n)}</p>
+          <p>{T.ai(n)}</p>
+        </div>
+        <PageFigure img={img} caption={T.imageCaption} eager={i === 0} max={900}>{P.credit}</PageFigure>
+
+        <h3>{P.statsH}</h3>
+        <div class="table-wrap">
+          <table class="pp-stats">
+            <thead><tr><th scope="col">{P.th.measure}</th><th scope="col">{P.th.value}</th><th scope="col">{P.th.period}</th><th scope="col">{P.th.source}</th></tr></thead>
+            <tbody>
+              {u.stats.map((s) => (
+                <tr><th scope="row">{P.stats[s.key]}</th><td class="num">{value(s)}</td><td>{period(s)}</td><td><a href={srcHref(s.source)}>{PRESS_SOURCES[s.source].name}</a></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pp-two">
+          <div>
+            <h3>{P.assistantsH}</h3>
+            <ul class="pp-bars">{u.assistants.map(([name, v]) => <li><span>{name}</span><code>{num(lang, v)}</code></li>)}</ul>
+          </div>
+          <div>
+            <h3>{P.crawlersH}</h3>
+            <ul class="pp-bars">{u.crawlers.map(([name, v]) => <li><span>{name}</span><code>{num(lang, v)}</code></li>)}</ul>
+          </div>
+        </div>
+        <p class="small muted">{P.span(day(u.period.from), day(u.period.to))} · <a href={srcHref('crawl')}>{PRESS_SOURCES.crawl.name}</a></p>
+
+        <h3>{P.shippedH}</h3>
+        <ul class="pp-shipped">
+          {u.shipped.map((item) => (
+            <li><time datetime={item.date}>{short(item.date)}</time> <a href={link(item)} {...(isEnOnly(item) ? { hreflang: 'en' } : {})}>{T.shipped[item.key]}</a>{isEnOnly(item) && <span class="muted small"> ({P.enOnly})</span>}</li>
+          ))}
+        </ul>
+
+        <h3>{P.listingsH}</h3>
+        <p>{T.listings} {u.listings.map(([name, href], j) => <>{j > 0 && ', '}<a href={href} rel="external noopener">{name}</a></>)}.</p>
+
+        <figure class="locator page-fig pp-gif" style="max-width:600px">
+          <a href={u.gif.path}><img src={poster.small} srcset={`${poster.small} 600w, ${poster.path} 1200w`} sizes="(max-width: 640px) 100vw, 600px" width={poster.width} height={poster.height} alt={poster.alt} loading="lazy" decoding="async" /></a>
+          <figcaption><strong>{T.gifCaption}. </strong><a href={u.gif.path} download>{P.gifLink(mb)}</a>. {P.credit}</figcaption>
+        </figure>
+
+        <p class="small muted">{T.note} <a href={REPO_URL}>GitHub</a></p>
+      </article>
+    ))}
+
+    <section id="archive" aria-labelledby="h-archive">
+      <h2 id="h-archive">{P.archiveH}</h2>
+      <ul>{updates.map(({ u, T }) => <li><a href={`#update-${u.id}`}>{T.title}</a> · <time datetime={u.published}>{day(u.published)}</time></li>)}</ul>
+      <p class="small muted">{P.license}</p>
+    </section>
+
+    <section id="quick" class="answers prose" aria-labelledby="h-quick">
+      <h2 id="h-quick">{P.quickH}</h2>
+      {P.qa.map(([q, a], i) => <div class="qa" id={`q${i + 1}`}><h3>{q}</h3><p>{parts(a).map((t, k) => (k % 2 ? <a href={L('/brand/')}>{t}</a> : t))}</p></div>)}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .presspage { max-width: 960px; }
+  .pp-toc ol { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; list-style: none; }
+  .pp-toc h2 { font-size: .85rem; text-transform: none; margin: 18px 0 6px; color: var(--ink-2); }
+  .pp-kit { margin: 22px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .pp-kit h2 { margin-top: 0; }
+  .pp-kit dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 24px; margin: 0; }
+  .pp-kit dt { font-size: .85rem; color: var(--ink-2); }
+  .pp-kit dd { margin: 2px 0 0; font-weight: 600; }
+  .pp-update { margin: 34px 0; }
+  .pp-update > .eyebrow { margin: 0 0 4px; }
+  .pp-update > .eyebrow + h2 { margin-top: 0; }
+  .pp-stats td.num { font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .pp-stats thead { display: none; }
+    .pp-stats, .pp-stats tbody, .pp-stats tr, .pp-stats th, .pp-stats td { display: block; width: auto; }
+    .pp-stats tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .pp-stats th, .pp-stats td { padding: 2px 0; border: 0; background: none; text-align: start; }
+    .pp-stats td.num { font-size: 1.15rem; font-weight: 600; }
+  }
+  .pp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; }
+  .pp-bars { list-style: none; padding: 0; margin: 0; }
+  .pp-bars li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .pp-bars code { font-variant-numeric: tabular-nums; }
+  .pp-shipped { list-style: none; padding: 0; }
+  .pp-shipped li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .pp-shipped time { display: inline-block; min-width: 4.8em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .pp-gif img { width: 100%; height: auto; }
+</style>

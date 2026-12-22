@@ -1,5 +1,208 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "croatia",
+  "field_key": "economy.economic_overview",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "upper-middle-income Balkan economy; newest euro user (introduced in 2023); increased investments from EU structural funds and tourism sector contributing to strong but moderating economic growth; declining energy prices and restrictive monetary policy easing inflation; historically low unemployment rate with labor shortages within services and manufacturing sectors"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "high-income Balkan economy; uses the euro (introduced in 2023); increased investments from EU structural funds and tourism sector contributing to strong but moderating economic growth; declining energy prices and restrictive monetary policy easing inflation; historically low unemployment rate with labor shortages within services and manufacturing sectors"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Eurozone\"",
+   "url": "https://en.wikipedia.org/wiki/Eurozone"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "croatia",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government debt as a % of GDP",
+    "items": [
+     {
+      "label": "Public debt 2023",
+      "text": "75.6% of GDP (2023 est.)"
+     }
+    ]
+   },
+   "value_num": 75.6,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-06-30",
+   "retrieved_at": "2026-12-22",
+   "source_id": "eurostat-debt",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2026 (second quarter)",
+      "text": "56.2% of GDP (2026)"
+     }
+    ]
+   },
+   "value_num": 56.2,
+   "unit": "percent of GDP",
+   "release": "Euro indicators, 21 October 2026",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "croatia",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Croatia"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Croatia"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "8 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Croatian nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Croatian_nationality_law"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "croatia",
+  "field_key": "people.infant_mortality",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.4 deaths/1,000 live births (2025 est.)"
+     },
+     {
+      "label": "male",
+      "text": "8.2 deaths/1,000 live births"
+     },
+     {
+      "label": "female",
+      "text": "8.7 deaths/1,000 live births"
+     }
+    ]
+   },
+   "value_num": 3.4,
+   "unit": "deaths per 1,000 live births"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "3.4 deaths/1,000 live births (2025 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "World Bank, infant mortality rate",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "croatia",
   "field_key": "communications.internet_users",

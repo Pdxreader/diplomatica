@@ -30,7 +30,8 @@ const FIRST_YEAR = 2015;
 const LAST_YEAR = new Date().getUTCFullYear();
 
 // key: field key (reused from the Factbook catalog where it measures the same thing).
-// scale: multiply the API value. skipZero: drop values that round to 0. digits: rounding. method: reported | estimate.
+// scale: multiply the API value. skipZero: drop values that round to 0. range: drop values outside it (Somalia's debt
+// arrives as 345,063% of GDP). skip: single years known to be wrong (Lesotho's 2020 debt, 3% after 32% in 2019). digits: rounding. method: reported | estimate.
 // license: cc-by-4.0 unless the series comes from a third party with its own terms.
 export const INDICATORS = [
   { code: 'SP.POP.TOTL', name: 'Population, total', key: 'people.population', unit: 'people', digits: 0, method: 'estimate', from: 'World Bank staff estimates from UN World Population Prospects and national statistical offices' },
@@ -63,7 +64,7 @@ export const INDICATORS = [
   { code: 'SH.H2O.BASW.ZS', name: 'People using at least basic drinking water services (% of population)', key: 'people.drinking_water', unit: 'percent of population', digits: 1, method: 'estimate', from: 'WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene' },
   { code: 'SI.POV.DDAY', name: 'Poverty headcount ratio at the international poverty line (2021 PPP) (% of population)', key: 'economy.extreme_poverty', unit: 'percent', digits: 1, method: 'reported', from: 'World Bank Poverty and Inequality Platform' },
   { code: 'BN.CAB.XOKA.CD', name: 'Current account balance (BoP, current US$)', key: 'economy.current_account_balance', unit: 'USD', digits: 0, method: 'reported', from: 'International Monetary Fund, Balance of Payments Statistics', note: 'Balance of payments: net trade in goods and services plus net primary and secondary income, current US dollars.' },
-  { code: 'GC.DOD.TOTL.GD.ZS', name: 'Central government debt, total (% of GDP)', key: 'economy.public_debt', unit: 'percent of GDP', digits: 1, method: 'reported', from: 'International Monetary Fund, Government Finance Statistics', note: 'Central government debt only.' },
+  { code: 'GC.DOD.TOTL.GD.ZS', name: 'Central government debt, total (% of GDP)', key: 'economy.public_debt', unit: 'percent of GDP', digits: 1, method: 'reported', from: 'International Monetary Fund, Government Finance Statistics', note: 'Central government debt only.', range: [0, 400], skip: { lesotho: ['2020'] } },
   { code: 'DT.DOD.DECT.CD', name: 'External debt stocks, total (DOD, current US$)', key: 'economy.debt_external', unit: 'USD', digits: 0, method: 'reported', from: 'World Bank International Debt Statistics', note: 'Total external debt stocks at face value, current US dollars. Covers low- and middle-income countries only. The CIA World Factbook used a different measure (often the present value of external debt), so its figures are not directly comparable.' },
   { code: 'BX.TRF.PWKR.DT.GD.ZS', name: 'Personal remittances, received (% of GDP)', key: 'economy.remittances', unit: 'percent of GDP', digits: 1, method: 'reported', from: 'World Bank staff estimates based on IMF balance of payments data' },
   { code: 'AG.LND.FRST.ZS', name: 'Forest area (% of land area)', key: 'environment.forest_area', unit: 'percent of land area', digits: 1, method: 'estimate', from: 'Food and Agriculture Organization, Global Forest Resources Assessment' },
@@ -156,6 +157,8 @@ export function rowsFor(ind, apiRows, lastUpdated, license = ind.license ?? 'cc-
     const ys = [...years.keys()].sort((a, b) => Number(b) - Number(a)).slice(0, YEARS);
     for (const y of ys) {
       const v = round(years.get(y) * (ind.scale ?? 1), ind.digits);
+      if (ind.range && (v < ind.range[0] || v > ind.range[1])) continue;
+      if (ind.skip?.[entityId]?.includes(y)) continue;
       if (v === 0 && ind.skipZero) continue; // below the series' precision (tiny islands), not a real zero
       out.push({
         ...base(entityId, ind.key, y, lastUpdated, ind.license === 'wdi-third-party' ? 'wdi-third-party' : license, ind.method),
@@ -202,12 +205,30 @@ export function compositeRows(comp, series) {
   return out;
 }
 
+// Codes the Factbook never updated after a redenomination (Mozambique 2006, Ghana 2007, Zambia 2013,
+// Mauritania and Sao Tome 2018, Sierra Leone 2022, Afghanistan 2002, Turkmenistan 2009; Belarus 2016, listed under two old codes), and local
+// short forms it used in place of the ISO code (Kuwait KD, China RMB). Peru dropped "nuevo" from the sol's name in December 2015.
+const OLD_CODES = { GHC: 'GHS', ZMK: 'ZMW', MZM: 'MZN', MRO: 'MRU', STD: 'STN', SLL: 'SLE', AFA: 'AFN', TMM: 'TMT' };
+export const currentCode = (line) => line?.replace('(BYB/BYR)', '(BYN)').replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`).replace(/^emalangeni per/, 'emalangeni (SZL) per').replace(/^nuevo sol \(PEN\)/, 'soles (PEN)')
+  .replace('(KD)', '(KWD)').replace('(RMB)', '(CNY)').replace(/^baht per/, 'baht (THB) per') ?? null;
+// Currencies replaced part-way through the series, by the year a rate is for. Bulgaria adopted the euro on 1 January 2026. Zimbabwe Gold came in April 2024 and
+// the Caribbean guilder on 31 March 2025; Venezuela cut zeros in August 2018 (VEF to VES) and again in October 2021.
+const veb = (y) => (y < 2018 ? 'bolivars (VEF)' : 'bolivars (VES, partly before six zeros were cut in October 2021)');
+export const currencyInYear = (line, year) => {
+  const y = Number(year);
+  return line
+    .replace('Zimbabwean dollars (ZWD)', y >= 2025 ? 'Zimbabwe Gold (ZWG)' : 'Zimbabwean dollars (ZWL)')
+    .replace('Netherlands Antillean guilders (ANG)', y >= 2025 ? 'Caribbean guilders (XCG)' : 'Netherlands Antillean guilders (ANG)')
+    .replace('leva (BGN)', y >= 2026 ? 'euros (EUR)' : 'leva (BGN)')
+    .replace('bolivars (VEB)', y > 2021 ? 'bolivars (VES)' : veb(y));
+};
+
 // The Factbook's currency line per entity ("euros (EUR) per US dollar -").
 function factbookCurrency(entityId) {
   const f = path.join(ROOT, 'datasets/cia-factbook/observations', `${entityId}.json`);
   if (!fs.existsSync(f)) return null;
   const r = JSON.parse(fs.readFileSync(f, 'utf8')).find((x) => x.field_key === 'economy.exchange_rates');
-  return r?.value?.items?.find((i) => /^currency$/i.test(i.label))?.text ?? null;
+  return currentCode(r?.value?.items?.find((i) => /^currency$/i.test(i.label))?.text);
 }
 
 export function exchangeRows({ rows, lastUpdated, license }, currencyOf = factbookCurrency) {
@@ -220,7 +241,7 @@ export function exchangeRows({ rows, lastUpdated, license }, currencyOf = factbo
       const v = round(years.get(y), EXCHANGE.digits);
       out.push({
         ...base(entityId, EXCHANGE.key, y, lastUpdated, license, EXCHANGE.method),
-        value: { items: [{ label: 'Currency', text: cur }, { label: `Exchange rates ${y}`, text: `${num(v, EXCHANGE.digits)} (${y})` }] },
+        value: { items: [{ label: 'Currency', text: currencyInYear(cur, y) }, { label: `Exchange rates ${y}`, text: `${num(v, EXCHANGE.digits)} (${y})` }] },
         value_num: v, unit: 'local currency units per US dollar',
         note: `Annual average official rate. Compiled by the World Bank from ${EXCHANGE.from}. Indicator ${EXCHANGE.code}.`,
         release: `World Development Indicators: ${EXCHANGE.name} (${EXCHANGE.code}), released ${longDate(lastUpdated)}`,

@@ -29,8 +29,11 @@ for (const e of entities) {
   const fbPop = get('people.population');
   const pop = wbPop && (!fbPop || wbPop.period >= String(fbPop.period)) ? wbPop : fbPop;
   const area = get('geography.area');
-  if (pop?.value_num && area?.value_num) {
-    const density = Math.round((pop.value_num / area.value_num) * 10) / 10;
+  // The world's total area is mostly ocean, so its density uses land area only.
+  const landText = e.id === 'world' && area?.value?.items?.find((i) => i.label === 'land')?.text;
+  const sqkm = landText ? parseFloat(landText) * 1e6 : area?.value_num;
+  if (pop?.value_num && sqkm) {
+    const density = Math.round((pop.value_num / sqkm) * 10) / 10;
     observations.push({
       entity_id: e.id,
       field_key: 'derived.population_density',
@@ -43,8 +46,9 @@ for (const e of entities) {
       license_id: 'cc0-1.0',
       method: 'derived',
       note: pop === wbPop
-        ? `Population (${pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}) divided by total area (land and water, CIA World Factbook final edition).`
-        : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
+        ? `Population (${pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}) divided by ${landText ? 'land area (' : 'total area (land and water, '}CIA World Factbook final edition).`
+        : landText ? 'Population divided by land area, both from the CIA World Factbook final edition.'
+          : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
       retrieved_at: RETRIEVED,
     });
   }

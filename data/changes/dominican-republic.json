@@ -1,5 +1,78 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "dominican-republic",
+  "field_key": "economy.economic_overview",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "surging middle-income tourism, construction, mining, and telecommunications OECS economy; major foreign US direct investment and free-trade zones; developing local financial markets; improving debt management; declining poverty"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "surging middle-income tourism, construction, mining, and telecommunications economy; major foreign US direct investment and free-trade zones; developing local financial markets; improving debt management; declining poverty"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Organisation of Eastern Caribbean States, member states",
+   "url": "https://oecs.int/en/who-we-are/member-states"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "dominican-republic",
+  "field_key": "economy.public_debt",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": -0.2,
+   "value_num": -0.2,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+  },
+  "next": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2016",
+      "text": "34.6% of GDP (2016 est.)"
+     }
+    ]
+   },
+   "value_num": 34.6,
+   "unit": "percent of GDP"
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "dominican-republic",
   "field_key": "communications.mobile_phones",

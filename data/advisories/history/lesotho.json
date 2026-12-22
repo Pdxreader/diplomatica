@@ -13,6 +13,8 @@
   {"issuer":"nz","level_native":0,"level_text":"No advice level at this time","level_norm":1,"regional":false,"issued_at":"2025-07-24","retrieved_at":"2026-12-18","url":"https://www.safetravel.govt.nz/destinations/lesotho","source_id":"nz-safetravel","license_id":"cc-by-4.0"},
   {"issuer":"tw","level_native":3,"level_text":"Level 3 orange: avoid travel (橙色避免前往)","level_norm":3,"regional":false,"issued_at":"2026-08-24","retrieved_at":"2026-12-18","url":"https://www.boca.gov.tw/sp-trwa-content-2895-311ab-1.html","source_id":"tw-boca-travel","license_id":"tw-ogdl-1.0"},
   {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution","level_norm":2,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://travel.gc.ca/destinations/lesotho","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-19","retrieved_at":"2026-12-19","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-19","retrieved_at":"2026-12-19","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-20","retrieved_at":"2026-12-20","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }

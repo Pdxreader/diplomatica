@@ -1,5 +1,142 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "kazakhstan",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "csto",
+      "label": "CSTO",
+      "text": "Member since 1 January 1994",
+      "since": "1994-01-01"
+     },
+     {
+      "slug": "sco",
+      "label": "SCO",
+      "text": "Member since 26 April 1996",
+      "since": "1996-04-26"
+     },
+     {
+      "slug": "eaeu",
+      "label": "Eurasian Economic Union",
+      "text": "Member since 29 May 2014",
+      "since": "2014-05-29"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "csto",
+      "label": "CSTO",
+      "text": "Member since 20 April 1994",
+      "since": "1994-04-20"
+     },
+     {
+      "slug": "sco",
+      "label": "SCO",
+      "text": "Member since 15 June 2001",
+      "since": "2001-06-15"
+     },
+     {
+      "slug": "eaeu",
+      "label": "Eurasian Economic Union",
+      "text": "Member since 1 January 2015",
+      "since": "2015-01-01"
+     }
+    ]
+   }
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "kazakhstan",
+  "field_key": "government.political_parties",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "Ak Zhol Democratic Party or Ak Zhol<br>Amanat formerly Nur Otan<br>Auyl People's Democratic Patriotic Party or Auyl<br>Green Party of Kazakhstan orBaytaq<br>Nationwide Social Democratic Party or NSDP<br>People's Party of Kazakhstan or PPK<br>Respublica"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "Adilet (founded in 2026; Amanat, formerly Nur Otan, merged into it in June 2026)<br>Ak Zhol Democratic Party or Ak Zhol<br>Auyl People's Democratic Patriotic Party or Auyl<br>Green Party of Kazakhstan or Baytaq<br>Nationwide Social Democratic Party or NSDP<br>People's Party of Kazakhstan or PPK<br>Respublica"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"2026 Kazakh legislative election\"",
+   "url": "https://en.wikipedia.org/wiki/2026_Kazakh_legislative_election"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "kazakhstan",
+  "field_key": "people.major_urban_areas_population",
+  "kind": "source",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.987 million Almaty, 1.291 million NUR-SULTAN (capital), 1.155 million Shimkent (2023)"
+   },
+   "value_num": 1987000,
+   "unit": null
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "1.987 million Almaty, 1.291 million ASTANA (capital), 1.155 million Shymkent (2023)"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Astana\"",
+   "url": "https://en.wikipedia.org/wiki/Astana"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "kazakhstan",
   "field_key": "agriculture.coffee_consumption",

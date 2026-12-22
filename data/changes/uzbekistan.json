@@ -1,5 +1,139 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "uzbekistan",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2016",
+      "text": "10.5% of GDP (2016 est.)"
+     }
+    ]
+   },
+   "value_num": 10.5,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "note": "general government gross debt",
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "28.6% of GDP (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 28.6,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "uzbekistan",
+  "field_key": "government.constitution",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "history",
+      "text": "several previous; latest adopted 8 December 1992"
+     },
+     {
+      "label": "amendment process",
+      "text": "proposed by the Supreme Assembly or by referendum; passage requires two-thirds majority vote of both houses of the Assembly or passage in a referendum"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "history",
+      "text": "several previous; latest adopted 8 December 1992, substantially revised by referendum on 30 April 2023"
+     },
+     {
+      "label": "amendment process",
+      "text": "proposed by the Supreme Assembly or by referendum; passage requires two-thirds majority vote of both houses of the Assembly or passage in a referendum"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"2023 Uzbek constitutional referendum\"",
+   "url": "https://en.wikipedia.org/wiki/2023_Uzbek_constitutional_referendum"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "uzbekistan",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ADB, CICA, CIS, EAEU (observer), EAPC, EBRD, ECO, EEU (observer), FAO, IAEA, IBRD, ICAO, ICC (national committees), ICCt, ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, Interpol, IOC, ISO, ITSO, ITU, MIGA, NAM, OIC, OPCW, OSCE, PFP, SCO, UN, UNCTAD, UNESCO, UNIDO, UNOOSA, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO (observer)"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ADB, CICA, CIS, EAEU (observer), EAPC, EBRD, ECO, FAO, IAEA, IBRD, ICAO, ICC (national committees), ICRM, IDA, IDB, IFAD, IFC, IFRCS, ILO, IMF, Interpol, IOC, ISO, ITSO, ITU, MIGA, NAM, OIC, OPCW, OSCE, PFP, SCO, UN, UNCTAD, UNESCO, UNIDO, UNOOSA, UNWTO, UPU, WCO, WFTU (NGOs), WHO, WIPO, WMO, WTO (observer)"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"States parties to the Rome Statute\"",
+   "url": "https://en.wikipedia.org/wiki/States_parties_to_the_Rome_Statute"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "uzbekistan",
   "field_key": "communications.mobile_phones",

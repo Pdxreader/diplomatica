@@ -1,5 +1,109 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "united-states",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no, but the US government acknowledges such situtations exist; US citizens are not encouraged to seek dual citizenship since it limits protection by the US"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes; US law does not require a citizen to choose between US citizenship and another nationality"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "US Department of State, \"Dual Nationality\"",
+   "url": "https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/Relinquishing-US-Nationality/Dual-Nationality.html"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "united-states",
+  "field_key": "government.intl_law_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "withdrew acceptance of compulsory ICJ jurisdiction in 2005; withdrew acceptance of ICCt jurisdiction in 2002"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "withdrew acceptance of compulsory ICJ jurisdiction in 1986 (notice given in October 1985); withdrew acceptance of ICCt jurisdiction in 2002"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "International Legal Materials, US letter terminating acceptance of ICJ compulsory jurisdiction, 7 October 1985",
+   "url": "https://cambridge.org/core/journals/international-legal-materials/article/united-states-department-of-state-letter-and-statement-concerning-termination-of-acceptance-of-icj-compulsory-jurisdiction/322C152DC992D71E92F60D7733B960EF"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "united-states",
   "field_key": "agriculture.coffee_consumption",

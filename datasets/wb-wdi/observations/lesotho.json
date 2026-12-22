@@ -978,22 +978,6 @@
  {
   "entity_id": "lesotho",
   "field_key": "economy.public_debt",
-  "period": "2020",
-  "as_of": "2026-12-16",
-  "source_id": "wb-wdi",
-  "license_id": "wdi-third-party",
-  "method": "reported",
-  "retrieved_at": "2026-12-08",
-  "value": 3,
-  "value_num": 3,
-  "unit": "percent of GDP",
-  "note": "Central government debt only. Compiled by the World Bank from International Monetary Fund, Government Finance Statistics. Indicator GC.DOD.TOTL.GD.ZS.",
-  "release": "World Development Indicators: Central government debt, total (% of GDP) (GC.DOD.TOTL.GD.ZS), released 16 December 2026",
-  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
- },
- {
-  "entity_id": "lesotho",
-  "field_key": "economy.public_debt",
   "period": "2019",
   "as_of": "2026-12-16",
   "source_id": "wb-wdi",

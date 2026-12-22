@@ -2637,6 +2637,30 @@
       "fr": "Harare",
       "pt": "Harare",
       "de": "Harare"
+    },
+    "equatorial-guinea": {
+      "qid": "Q1140136",
+      "en": "Ciudad de la Paz",
+      "es": "Ciudad de la Paz",
+      "zh": "拉巴斯城",
+      "ja": "ラパス",
+      "ko": "오얄라",
+      "ar": "سيوداد دي لا باز",
+      "fr": "Ciudad de la Paz",
+      "pt": "Ciudad de la Paz",
+      "de": "Ciudad de la Paz"
+    },
+    "burma": {
+      "qid": "Q37400",
+      "en": "Naypyidaw",
+      "es": "Naipyidó",
+      "zh": "内比都",
+      "ja": "ネピドー",
+      "ko": "네피도",
+      "ar": "نايبيداو",
+      "fr": "Naypyidaw",
+      "pt": "Nepiedó",
+      "de": "Naypyidaw"
     }
   },
   "people": {
@@ -6242,6 +6266,76 @@
     },
     "Q125145901": {
       "en": "Alapati Tavite"
+    },
+    "Q138678989": {
+      "en": "Mamitiana Rajaonarison",
+      "es": "Mamitiana Rajaonarison",
+      "zh": "马米蒂亚纳·拉乔纳里松",
+      "ar": "ماميتيانا راجاوناريسون",
+      "fr": "Mamitiana Rajaonarison",
+      "pt": "Mamitiana Rajaonarison",
+      "de": "Mamitiana Rajaonarison"
+    },
+    "Q112577965": {
+      "en": "Chris Thomas"
+    },
+    "Q5528031": {
+      "en": "Željka Cvijanović",
+      "es": "Željka Cvijanović",
+      "zh": "热莉卡·茨维亚诺维奇",
+      "ja": "ジェリカ・ツヴィヤノヴィッチ",
+      "ar": "جليكا تسفيانوفتش",
+      "fr": "Željka Cvijanović",
+      "pt": "Željka Cvijanović",
+      "de": "Željka Cvijanović"
+    },
+    "Q12057510": {
+      "en": "Lyndon Farnham",
+      "es": "Lyndon Farnham",
+      "zh": "林登·法納姆",
+      "fr": "Lyndon Farnham",
+      "de": "Lyndon Farnham"
+    },
+    "Q141538307": {
+      "en": "Gerardo Giovagnoli",
+      "fr": "Gerardo Giovagnoli",
+      "de": "Gerardo Giovagnoli"
+    },
+    "Q15998324": {
+      "en": "Luca Beccari",
+      "es": "Luca Beccari",
+      "zh": "盧卡·貝卡里",
+      "ja": "ルカ・ベッカーリ",
+      "fr": "Luca Beccari",
+      "de": "Luca Beccari"
+    },
+    "Q142195374": {
+      "zh": "亞歷山大·丘皮奇"
+    },
+    "Q124608726": {
+      "en": "Justina Shiroka Pula",
+      "zh": "賈斯蒂娜·席洛卡·普拉",
+      "ja": "ジュスティナ・シロカ・プーラ",
+      "ko": "유스티나 풀라",
+      "ar": "يوستينا شيروكا بولا",
+      "fr": "Justina Pula",
+      "de": "Justina Pula"
+    },
+    "Q441633": {
+      "en": "Albin Kurti",
+      "es": "Albin Kurti",
+      "zh": "阿尔宾·库尔蒂",
+      "ja": "アルビン・クルティ",
+      "ko": "알빈 쿠르티",
+      "ar": "البين كورتي",
+      "fr": "Albin Kurti",
+      "pt": "Albin Kurti",
+      "de": "Albin Kurti"
+    },
+    "Q140680112": {
+      "en": "Gemma Arias-Vasquez",
+      "es": "Gemma Arias-Vasquez",
+      "pt": "Gemma Arias-Vasquez"
     }
   }
 }

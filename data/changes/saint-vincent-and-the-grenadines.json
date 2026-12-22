@@ -1,5 +1,83 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "saint-vincent-and-the-grenadines",
+  "field_key": "geography.natural_hazards",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "hurricanes; La Soufrière volcano on the island of Saint Vincent is a constant threat<br><br><strong>volcanism:</strong> La Soufrière (1,234 m) last erupted in 1979; the island of Saint Vincent is part of the volcanic-island arc of the Lesser Antilles that extends from Saba in the north to Grenada in the south"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "hurricanes; La Soufrière volcano on the island of Saint Vincent is a constant threat<br><br><strong>volcanism:</strong> La Soufrière (1,234 m) last erupted from December 2020 to April 2021; the island of Saint Vincent is part of the volcanic-island arc of the Lesser Antilles that extends from Saba in the north to Grenada in the south"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Smithsonian Institution, Global Volcanism Program, Soufrière St. Vincent",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=360150"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "saint-vincent-and-the-grenadines",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1979",
+      "since": "1979-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 27 October 1979",
+      "since": "1979-10-27"
+     }
+    ]
+   }
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "saint-vincent-and-the-grenadines",
   "field_key": "communications.mobile_phones",

@@ -1,5 +1,5 @@
 // Share cards (1200x630 JPEG) for section hubs that have no card of their own yet:
-// About, Airports, World clock, UTC, Meeting planner, Crops and food trade, Business-day API, Compare, Holidays, Travel advisories and their alerts, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
+// About, Airports, World clock, UTC, Meeting planner, Crops and food trade, Business-day API, Press and updates, Compare, Holidays, Travel advisories and their alerts, Sanctions, Widgets, the World and Security Monitors and the guides (how to cite, API for AI assistants). Drawn from our own layout and Natural Earth borders (public
 // domain), so each card is CC BY 4.0 like the other cards. No figures on the cards:
 // they are static images and figures would go stale.
 //
@@ -51,6 +51,7 @@ const jobs = [
   ['capital-cities', card({ kicker: 'Reference', title: 'Capital Cities of the World', sub: 'Every capital with its coordinates and time zone, and countries with more than one.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#5aa9ae') })],
   ['countries-by-continent', card({ kicker: 'Reference', title: 'Countries by Continent', sub: 'How many countries are on each continent, with capitals and populations.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['gdp-explained', card({ kicker: 'Explainer', title: 'GDP Explained', sub: 'Nominal, PPP and per capita: what each measures and which one to cite.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#5aa9ae') })],
+  ['press', card({ kicker: 'Press', title: 'Press and Updates', sub: 'What the Diplomatica Factbook shipped each month, and how search engines and AI assistants use it.', foot: 'Every figure with its period and source', side: worldSvg(() => '#5aa9ae') })],
   ['widgets', card({ kicker: 'Free widgets', title: 'Country Data Widgets for Your Site', sub: 'Country fact cards and ranking charts to paste into any page, in nine languages.', foot: 'Every figure with its source, license and year', side: worldSvg(() => '#5aa9ae') })],
   ['population-figures', card({ kicker: 'Explainer', title: 'Why Population Figures Differ', sub: 'World Bank, UN, CIA and national figures for the same year, compared.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['compare', card({ kicker: 'Compare', title: 'Country vs Country', sub: 'Two countries side by side: population, economy, health and more, every figure with its year and source.', foot: 'Popular comparisons in nine languages', side: worldSvg((id) => (id === 'brazil' ? '#0e5a63' : id === 'india' ? '#c9a227' : '#cfe3e4')) })],

@@ -21,6 +21,9 @@ const STATIC = `# Let the API also answer without ".json", matching the spec's G
 # Crawlers request the API root with a slash; point it at the index (found in Search Console crawl stats).
 /v1/                      /v1/index.json                   301
 /v1                       /v1/index.json                   301
+# The photo's file name follows its caption, which now uses the country's new name.
+/media/photos/nauru-coral-pinnacles-on-the-shore-of-nauru.webp       /media/photos/nauru-coral-pinnacles-on-the-shore-of-naoero.webp       301
+/media/photos/nauru-coral-pinnacles-on-the-shore-of-nauru-500.webp   /media/photos/nauru-coral-pinnacles-on-the-shore-of-naoero-500.webp   301
 `;
 
 function build() {

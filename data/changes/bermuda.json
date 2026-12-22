@@ -1,5 +1,82 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "bermuda",
+  "field_key": "government.legislature_upper",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "chamber name",
+      "text": "Senate"
+     },
+     {
+      "label": "number of seats",
+      "text": "11 (appointed)"
+     },
+     {
+      "label": "term in office",
+      "text": "5 years"
+     },
+     {
+      "label": "most recent election date",
+      "text": "2022"
+     },
+     {
+      "label": "percentage of women in chamber",
+      "text": "63.6%"
+     },
+     {
+      "label": "expected date of next election",
+      "text": "2027"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2025-02-18",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "chamber name",
+      "text": "Senate"
+     },
+     {
+      "label": "number of seats",
+      "text": "11 (appointed)"
+     },
+     {
+      "label": "term in office",
+      "text": "5 years"
+     },
+     {
+      "label": "expected date of next election",
+      "text": "after the next general election, due by 2030"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"2025 Bermudian general election\", citing the election authority",
+   "url": "https://en.wikipedia.org/wiki/2025_Bermudian_general_election"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "bermuda",
   "field_key": "economy.gdp_growth_real",

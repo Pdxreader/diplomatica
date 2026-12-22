@@ -1,5 +1,206 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "grenada",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1974",
+      "since": "1974-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 7 February 1974",
+      "since": "1974-02-07"
+     }
+    ]
+   }
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "grenada",
+  "field_key": "government.legislature_upper",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "chamber name",
+      "text": "Senate"
+     },
+     {
+      "label": "number of seats",
+      "text": "13 (all appointed)"
+     },
+     {
+      "label": "scope of elections",
+      "text": "full renewal"
+     },
+     {
+      "label": "term in office",
+      "text": "5 years"
+     },
+     {
+      "label": "most recent election date",
+      "text": "8/31/2022"
+     },
+     {
+      "label": "percentage of women in chamber",
+      "text": "30.8%"
+     },
+     {
+      "label": "expected date of next election",
+      "text": "August 2027"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-11-05",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "chamber name",
+      "text": "Senate"
+     },
+     {
+      "label": "number of seats",
+      "text": "13 (all appointed)"
+     },
+     {
+      "label": "scope of elections",
+      "text": "full renewal"
+     },
+     {
+      "label": "term in office",
+      "text": "5 years"
+     },
+     {
+      "label": "expected date of next election",
+      "text": "after the next general election, due by 2031"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "The Gleaner, \"PM Mitchell leads NDC to historic victory in Grenada\"",
+   "url": "https://jamaica-gleaner.com/article/world-news/20261106/pm-mitchell-leads-ndc-historic-victory-grenada"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "grenada",
+  "field_key": "government.national_anthem_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as a Commonwealth country"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;Hail Grenada&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "Irva Merle BAPTISTE/Louis Arnold MASANTO"
+     },
+     {
+      "label": "history",
+      "text": "national anthem, adopted 1974"
+     },
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as a Commonwealth country"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of national anthems\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  "commit": "366b76a"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "grenada",
   "field_key": "economy.gdp_by_sector",

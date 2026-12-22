@@ -1,5 +1,60 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "botswana",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member since 31 October 1966",
+      "since": "1966-10-31"
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1966",
+      "since": "1966-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member since 31 October 1966",
+      "since": "1966-10-31"
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 30 September 1966",
+      "since": "1966-09-30"
+     }
+    ]
+   }
+  },
+  "commit": "9f46856"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "botswana",
   "field_key": "communications.mobile_phones",

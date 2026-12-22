@@ -2,6 +2,26 @@
  "note": "Built by scripts/build-monitor-sources.mjs from git history: when each source dataset was added (the starting set is left out).",
  "data": [
   {
+   "source_id": "checked-corrections",
+   "date": "2026-12-22",
+   "commit": "9f468561"
+  },
+  {
+   "source_id": "eurostat-debt",
+   "date": "2026-12-22",
+   "commit": "fd4cb564"
+  },
+  {
+   "source_id": "gh-mofep",
+   "date": "2026-12-22",
+   "commit": "9f468561"
+  },
+  {
+   "source_id": "nrcan-rivers",
+   "date": "2026-12-21",
+   "commit": "d183ca01"
+  },
+  {
    "source_id": "fr-conseils-voyageurs",
    "date": "2026-12-18",
    "commit": "4406f868"

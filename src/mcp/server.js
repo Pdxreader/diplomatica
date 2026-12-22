@@ -167,7 +167,7 @@ export function createServer(loadJson) {
     const list = await entities();
     const n = norm(q);
     // Names in other languages ("日本", "Alemania", "ألمانيا") match too.
-    const local = (e) => Object.values(e.names ?? {}).map(norm);
+    const local = (e) => [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
     const hit = list.find((e) => e.id === q || norm(e.id) === n || norm(e.name) === n || (e.iso3 && e.iso3.toLowerCase() === n) || (e.iso2 && e.iso2.toLowerCase() === n))
       ?? (n ? list.find((e) => local(e).includes(n)) : undefined)
       ?? list.find((e) => norm(e.name).startsWith(n));
@@ -232,7 +232,7 @@ export function createServer(loadJson) {
       const score = (e) => {
         if (!n) return 1;
         const name = norm(e.name);
-        const local = Object.values(e.names ?? {}).map(norm);
+        const local = [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
         if (name === n || e.id === n || e.iso3?.toLowerCase() === n || e.iso2?.toLowerCase() === n || local.includes(n)) return 4;
         if (name.startsWith(n) || local.some((x) => x.startsWith(n))) return 3;
         if (name.includes(n)) return 2;

@@ -5,6 +5,7 @@ import { titleCase } from '../../../lib/title-case.js';
 // One country's public holidays for one year: dates, weekdays, long weekends,
 // one-day bridges, a calendar file, and the source. Built from datasets/public-holidays.
 import Base from '../../../layouts/Base.astro';
+import { headingName } from '../../../i18n/names.js';
 import { getEntity, currentValues, flagEmoji, nameIn, NameIn, possessive, SITE } from '../../../lib/data.js';
 import { holidayYears, holidaysFor, holidayCount, holidaySource, longBreaks, shortDate, isExtraDayOff, makeupDays, calendarYear, regionalHolidays } from '../../../lib/holidays.js';
 import { getLicenses } from '../../../lib/data.js';
@@ -27,12 +28,12 @@ const dayOfWeek = (iso) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursda
 const values = currentValues(id);
 const weekend = values.get('travel.weekend_days')?.value?.text ?? 'Saturday and Sunday';
 const n = holidayCount(rows);
-const the = nameIn(e), The = NameIn(e);
+const the = nameIn(e), The = NameIn(e), Head = e.former_name ? headingName(e) : The;
 const { breaks, bridges } = longBreaks(rows, weekend);
 const years = [...holidayYears().get(id).keys()].sort();
 const onWeekend = rows.filter((r) => weekend.includes(r.day) && !r.names.every(isExtraDayOff));
 const first = rows[0], last = rows.at(-1);
-const title = `${The} public holidays ${year}: all ${n} dates`;
+const title = `${Head} public holidays ${year}: all ${n} dates`;
 const reg = regionalHolidays(id, year);
 const description = fitDescription([
   `${The} has ${n} public holidays in ${year}.`,
@@ -66,7 +67,7 @@ const jsonld = [
 ---
 <Base title={title} description={description} jsonld={jsonld} nav="holidays" image={{ path: '/media/cards/holidays.jpg', width: 1200, height: 630, alt: 'Public holidays by country: dates, long weekends and calendar files' }}>
   <nav class="breadcrumb"><a href="/holidays/">Public holidays</a> / <a href={`/country/${id}/`}>{e.name}</a> / {year}</nav>
-  <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {titleCase(`${The} public holidays ${year}`)}</h1>
+  <h1><span class="flag" aria-hidden="true">{flagEmoji(e.iso2)}</span> {titleCase(`${Head} public holidays ${year}`)}</h1>
   <p class="lede">{The} has <strong>{n} public holidays</strong> (also called bank holidays or statutory holidays) in {year}. The weekend is {weekend}.{cy && <> There are <strong>{cy.working_days} working days</strong>{makeup.length ? <>, including <strong>{makeup.length} make-up working day{makeup.length === 1 ? '' : 's'}</strong> on the weekend</> : ''}.</>} <span data-next hidden></span></p>
   {cy && <p class="small"><span class="badge">{cy.status === 'predicted' ? 'Predicted' : 'Official'}</span> {cy.status === 'predicted' ? 'Dates are calculated from holiday rules. Governments can still move or add days.' : <>Confirmed by the <a href={cy.notice.url} rel="external">{cy.notice.title_en}</a>{cy.notice.number ? ` (${cy.notice.number})` : ''}, published {shortDate(cy.notice.published)} {cy.notice.published.slice(0, 4)}.</>} <a href="/business-day-api/">Business-day API</a></p>}
   <p class="chips">

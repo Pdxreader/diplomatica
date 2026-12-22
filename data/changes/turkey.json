@@ -1,5 +1,153 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "turkey",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkey"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes, but requires prior permission from the government"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkey"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes; the authorities must be notified"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Turkish nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Turkish_nationality_law"
+  },
+  "commit": "fd4cb56"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "turkey",
+  "field_key": "government.country_name",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "Turkiye is an approved English short-form name for Turkey",
+    "items": [
+     {
+      "label": "conventional long form",
+      "text": "Republic of Turkey"
+     },
+     {
+      "label": "conventional short form",
+      "text": "Turkey"
+     },
+     {
+      "label": "local long form",
+      "text": "Turkey Cumhuriyeti"
+     },
+     {
+      "label": "local short form",
+      "text": "Turkey"
+     },
+     {
+      "label": "etymology",
+      "text": "the name means &quot;Land of the Turks&quot;"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "note": "Turkiye is an approved English short-form name for Turkey",
+    "items": [
+     {
+      "label": "conventional long form",
+      "text": "Republic of Türkiye"
+     },
+     {
+      "label": "conventional short form",
+      "text": "Turkey (Türkiye)"
+     },
+     {
+      "label": "local long form",
+      "text": "Türkiye Cumhuriyeti"
+     },
+     {
+      "label": "local short form",
+      "text": "Türkiye"
+     },
+     {
+      "label": "etymology",
+      "text": "the name means &quot;Land of the Turks&quot;"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Name of Turkey\"",
+   "url": "https://en.wikipedia.org/wiki/Name_of_Turkey"
+  },
+  "commit": "fd4cb56"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "turkey",
   "field_key": "agriculture.coffee_consumption",

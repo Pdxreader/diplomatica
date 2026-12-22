@@ -49,15 +49,26 @@ export const TOPICS = [
 ];
 
 // Land neighbours named in the Factbook's "border countries" line, as entities.
+// Names are compared without accents, and the Factbook's short or old names are mapped.
+const plainName = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").toLowerCase().trim();
+const BORDER_NAMES = {
+  us: 'united-states', uk: 'united-kingdom', uae: 'united-arab-emirates', 'czech republic': 'czechia', macedonia: 'north-macedonia',
+  'french guiana': 'france', // an overseas department of France
+};
 export function borderCountries(e, entities) {
   const t = firstText(currentValues(e.id).get('geography.land_boundaries')?.value?.items?.find((i) => /border countries/i.test(i.label)) ?? null);
   if (!t) return [];
-  const byName = new Map(entities.map((x) => [x.name.toLowerCase(), x]));
+  const byName = new Map(entities.map((x) => [plainName(x.name), x]));
+  const byId = new Map(entities.map((x) => [x.id, x]));
+  const find = (raw) => {
+    const name = plainName(raw.replace(/\([^)]*\)/g, '').replace(/[\d,.]+\s*km.*$/, ''));
+    return byName.get(name) ?? byName.get(`the ${name}`) ?? byId.get(BORDER_NAMES[name]);
+  };
   const out = [];
-  for (const part of t.split(/;|\band\b/)) {
-    const name = part.replace(/\([^)]*\)/g, '').replace(/[\d,.]+\s*km.*$/, '').trim().toLowerCase();
-    const hit = byName.get(name) ?? byName.get(`the ${name}`);
-    if (hit && hit.id !== e.id && !out.includes(hit)) out.push(hit);
+  // Entries are split at semicolons, or at a comma after a length ("Niger 838 km, Senegal 489 km").
+  for (const part of t.split(/;|(?<=\bkm),/)) {
+    const whole = find(part);
+    for (const hit of whole ? [whole] : part.split(/\band\b/).map(find)) if (hit && hit.id !== e.id && !out.includes(hit)) out.push(hit);
   }
   return out;
 }
@@ -122,7 +133,7 @@ export function quickAnswers(e, entities = []) {
   if (leaders?.[0]) {
     const role = leaders[0].label.replace(/\s*\(.*\)$/, '').replace(/^Head of state$/i, 'head of state');
     const asOf = stamp({ ...v.get('government.leaders'), source_id: 'cia-factbook-final' }).replace(/^ \(|\)$/g, '');
-    const line = (it, r) => `${/ of (the )?[A-Z]/.test(r) ? r : `${lc(r)} of ${the}`} is ${strip(it.text).replace(/, since /, ', in office since ')}`;
+    const line = (it, r) => `${/ of (the )?[A-Z]/.test(r) ? r : `${lc(r)} of ${the}`} ${/^(co-|captains )/i.test(r) && / and /.test(it.text) ? 'are' : 'is'} ${strip(it.text).replace(/, since /, ', in office since ')}`;
     // When the head of state and head of government differ, name both (a monarch and a prime minister).
     const gov = !/head of government/i.test(leaders[0].label) && leaders.slice(1).find((i) => /head of government/i.test(i.label));
     add('basics', 'government.leaders', `Who leads ${the}?`, `${asOf ? `As of ${asOf}, the` : 'The'} ${line(leaders[0], role)}.${gov ? ` The ${line(gov, gov.label.replace(/\s*\(.*\)$/, ''))}.` : ''}`);
