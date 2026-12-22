@@ -1,5 +1,72 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "japan",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "g7",
+      "label": "G7",
+      "text": "Member since 1 January 1977",
+      "since": "1977-01-01"
+     },
+     {
+      "slug": "g20",
+      "label": "G20",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "g7",
+      "label": "G7",
+      "text": "Member since 15 November 1975",
+      "since": "1975-11-15"
+     },
+     {
+      "slug": "g20",
+      "label": "G20",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "oecd",
+      "label": "OECD",
+      "text": "Member",
+      "since": null
+     }
+    ]
+   }
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "japan",
   "field_key": "agriculture.coffee_consumption",

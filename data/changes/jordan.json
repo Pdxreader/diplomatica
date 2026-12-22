@@ -1,5 +1,48 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "jordan",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "arab-league",
+      "label": "Arab League",
+      "text": "Member since 25 May 1946",
+      "since": "1946-05-25"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "arab-league",
+      "label": "Arab League",
+      "text": "Member since 22 March 1945",
+      "since": "1945-03-22"
+     }
+    ]
+   }
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "jordan",
   "field_key": "agriculture.coffee_consumption",

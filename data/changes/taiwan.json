@@ -1,5 +1,161 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "taiwan",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$32,300 (2023 est.)",
+    "note": "data are in current dollars"
+   },
+   "value_num": 32300,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "text": "$98,051 (2026 est.)",
+    "note": "in current international dollars (purchasing power parity)"
+   },
+   "value_num": 98051,
+   "unit": "USD",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by GDP (PPP) per capita\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(PPP)_per_capita"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "taiwan",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "data for central government",
+    "items": [
+     {
+      "label": "Public debt 2017",
+      "text": "35.7% of GDP (2017 est.)"
+     }
+    ]
+   },
+   "value_num": 35.7,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "note": "general government gross debt",
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "22.4% of GDP (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 22.4,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "taiwan",
+  "field_key": "environment.renewable_water",
+  "kind": "source",
+  "prev": {
+   "period": "2011",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "67 cubic meters (2011)"
+   },
+   "value_num": 67,
+   "unit": null
+  },
+  "next": {
+   "period": "2011",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "67 billion cubic meters (2011)"
+   },
+   "value_num": 67000000000,
+   "unit": null,
+   "release": "FAO AQUASTAT, total renewable water resources",
+   "url": "https://www.fao.org/aquastat/en/"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "taiwan",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ADB (Chinese Taipei), APEC (Chinese Taipei), BCIE, CABEI, IOC, ITUC (NGOs), SICA (observer), WTO (Chinese Taipei)",
+    "note": "separate customs territory of Taiwan, Penghu, Kinmen, and Matsu"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ADB (Chinese Taipei), APEC (Chinese Taipei), CABEI, IOC, ITUC (NGOs), SICA (observer), WTO (Chinese Taipei)",
+    "note": "separate customs territory of Taiwan, Penghu, Kinmen, and Matsu"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Central American Bank for Economic Integration\"",
+   "url": "https://en.wikipedia.org/wiki/Central_American_Bank_for_Economic_Integration"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "taiwan",
   "field_key": "agriculture.coffee_consumption",

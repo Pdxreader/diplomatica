@@ -1,5 +1,197 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "turkmenistan",
+  "field_key": "economy.exchange_rates",
+  "kind": "source",
+  "prev": {
+   "period": "2017",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Turkmenistani manat (TMM) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2017",
+      "text": "4.125 (2017 est.)"
+     },
+     {
+      "label": "Exchange rates 2016",
+      "text": "3.5 (2016 est.)"
+     },
+     {
+      "label": "Exchange rates 2015",
+      "text": "3.5 (2015 est.)"
+     },
+     {
+      "label": "Exchange rates 2014",
+      "text": "3.5 (2014 est.)"
+     }
+    ]
+   },
+   "value_num": 4.125,
+   "unit": null
+  },
+  "next": {
+   "period": "2017",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Currency",
+      "text": "Turkmenistani manat (TMT) per US dollar -"
+     },
+     {
+      "label": "Exchange rates 2017",
+      "text": "4.125 (2017 est.)"
+     },
+     {
+      "label": "Exchange rates 2016",
+      "text": "3.5 (2016 est.)"
+     },
+     {
+      "label": "Exchange rates 2015",
+      "text": "3.5 (2015 est.)"
+     },
+     {
+      "label": "Exchange rates 2014",
+      "text": "3.5 (2014 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Turkmenistani manat\"",
+   "url": "https://en.wikipedia.org/wiki/Turkmenistani_manat"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "turkmenistan",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2016",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2016",
+      "text": "24.1% of GDP (2016 est.)"
+     }
+    ]
+   },
+   "value_num": 24.1,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "note": "general government gross debt",
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "3.8% of GDP (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 3.8,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "turkmenistan",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkmenistan"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "7 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkmenistan"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "7 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Turkmen nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Turkmen_nationality_law"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "turkmenistan",
   "field_key": "economy.imports",
