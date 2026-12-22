@@ -170,8 +170,8 @@ function main() {
 
   const entities = [];
   const catalog = new Map();
-  // Capitals that moved after the final Factbook edition (evidence in datasets/checked-corrections).
-  const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz' };
+  // Capitals the final Factbook edition does not have: a later move, or (Burma) an older one it left out (evidence in datasets/checked-corrections).
+  const CAPITAL_NOW = { 'equatorial-guinea': 'Ciudad de la Paz', burma: 'Nay Pyi Taw' };
   const usedSlugs = new Set();
   let obsCount = 0;
   let order = 0;

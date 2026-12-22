@@ -485,7 +485,7 @@ function* government() {
       yield mc({ id: `gov-${e.id}`, topic: 'government', base: 2, entity: e.id, fieldKey: 'government.government_type',
         q: `Which best describes the system of government of ${nameIn(e)}?`, open: `What type of government does ${nameIn(e)} have?`,
         answer: g.name, wrong: GOV_BUCKETS.map(([n]) => n).filter((n) => n !== g.name),
-        explain: `The CIA World Factbook describes ${nameIn(e)} as: ${g.text}.`, obs: [g.obs] });
+        explain: `${g.obs.source_id === 'cia-factbook-final' ? 'The CIA World Factbook describes' : 'The Diplomatica Factbook describes'} ${nameIn(e)} as: ${g.text}.`, obs: [g.obs] });
     }
     const ind = independenceOf(e.id);
     if (ind) {
