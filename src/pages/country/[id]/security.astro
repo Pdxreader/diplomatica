@@ -17,6 +17,8 @@ import {
   getEntities, getEntity, currentValues, getSources, getField, nameIn, NameIn, references, SITE, getAliasMap,
   SECURITY_CATEGORIES, isSecurityKey, securityPath, getMedia,
 } from '../../../lib/data.js';
+import { titleCase } from '../../../lib/title-case.js';
+import { headingName } from '../../../i18n/names.js';
 import { showPeriod, shortSource, fieldGroups } from '../../../lib/country-page.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated, fitDescription } from '../../../lib/seo.js';
 
@@ -41,7 +43,7 @@ const sources = getSources();
 const hasSanctionsPage = (placeSanctions(e.id)?.count ?? 0) > 0;
 const has = (cat) => groups.some((g) => g.id === cat);
 
-const title = [`${e.name}: military, armed conflict and security data`, `${e.name}: military, conflict and security`, `${e.name}: security data`]
+const title = [`${headingName(e)}: military, armed conflict and security data`, `${headingName(e)}: military, conflict and security`, `${headingName(e)}: security data`]
   .find((t) => t.length <= 60) ?? e.name;
 const topics = [risk && 'risk snapshot', has('military') && 'military', has('conflict') && 'conflict deaths', has('sanctions') && 'sanctions', has('transnational') && 'refugees'].filter(Boolean);
 const description = fitDescription([`${e.name} security data: ${topics.join(', ')}.`, 'Every figure cited with its source and year.']);
@@ -95,7 +97,7 @@ const jsonld = {
 
   <header class="country-head">
     <div class="country-title">
-      <h1>{e.name}: Military, Conflict and Security</h1>
+      <h1>{e.former_name ? titleCase(headingName(e)) : e.name}: Military, Conflict and Security</h1>
       <p class="codes"><a href={`/country/${e.id}/`}>Back to the main {e.name} page</a> · <a href="/security/">Security data for every country</a>{hasSanctionsPage && <> · <a href={`/sanctions/${e.id}/`}>{e.name} sanctions programs</a></>}</p>
     </div>
   </header>
