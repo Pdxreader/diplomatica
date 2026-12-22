@@ -1,6 +1,6 @@
 {
   "about": "PSD country names not mapped to a Diplomatica place (and so not shown). Aggregates such as \"Others\" and former states are skipped on purpose. Rewritten on every refresh.",
-  "generated": "2026-12-19",
+  "generated": "2026-12-22",
   "names": [
     {
       "name": "YE Yemen (Sanaa)",
