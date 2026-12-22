@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { currentValue, getEntities, getEntity } from '../src/lib/data.js';
+import { headingName, formerNames } from '../src/i18n/names.js';
 import { borderCountries } from '../src/lib/answers.js';
 import { gateGroups } from '../scripts/refresh/wikidata-groups.mjs';
 import { currencyInYear, currentCode, rowsFor } from '../scripts/refresh/worldbank.mjs';
@@ -200,4 +201,17 @@ test('currency names follow redenominations', () => {
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2025), 'Caribbean guilders (XCG) per US dollar -');
   assert.equal(currencyInYear('Netherlands Antillean guilders (ANG) per US dollar -', 2024), 'Netherlands Antillean guilders (ANG) per US dollar -');
   assert.equal(currencyInYear('bolivars (VEB) per US dollar -', 2017), 'bolivars (VEF) per US dollar -');
+});
+
+test('Naoero keeps its address and can still be found as Nauru in every language', () => {
+  const e = getEntity('nauru');
+  assert.equal(e.name, 'Naoero');
+  for (const lang of ['en', 'es', 'fr', 'pt', 'de']) assert.match(headingName(e, lang), /^Naoero \(.*Nauru\)$/, lang);
+  // Chinese and Japanese officially keep the old name.
+  assert.match(headingName(e, 'zh'), /^瑙鲁/);
+  assert.match(headingName(e, 'ja'), /^ナウル/);
+  assert.match(headingName(e, 'ko'), /나우루/);
+  assert.match(headingName(e, 'ar'), /ناورو/);
+  for (const lang of ['en', 'es', 'zh', 'ja', 'ko', 'ar', 'fr', 'pt', 'de']) assert.ok(formerNames(e, lang).includes('Nauru'), lang);
+  assert.equal(headingName(getEntity('fiji')), 'Fiji');
 });

@@ -23,7 +23,7 @@ import { pairsWith } from '../../../lib/versus.js';
 import { versusStrings } from '../../../i18n/versus.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { localeOf } from '../../../i18n/locales.js';
-import { placeName, capitalName } from '../../../i18n/names.js';
+import { placeName, capitalName, headingName, formerNames } from '../../../i18n/names.js';
 import { keyFacts, leaders, answers, stamp, shortSourceOf, translatedRankKeys } from '../../../i18n/country.js';
 import PageBar from '../../../components/PageBar.astro';
 import FoodSection from '../../../components/food/CountrySection.astro';
@@ -47,6 +47,7 @@ const e = getEntity(id);
 const WS = widgetStrings(lang);
 const cur = currencyOfPlace(e.id);
 const n = placeName(e, lang);
+const hn = headingName(e, lang);
 const values = currentValues(e.id);
 const sources = getSources();
 const licenses = getLicenses();
@@ -110,9 +111,9 @@ const lead = [
   cap && T.leadCap(cap),
   gdp?.value_num != null && T.leadGdp(fmtValue(lang, gdp, getField(gdpKey)), per(gdp)),
 ].filter(Boolean).join(lang === 'ja' || lang === 'zh' ? '、' : lang === 'ar' ? '، ' : ', ');
-const head = T.descHead(n, lead);
-const description = head.length > 160 ? T.descHead(n, lead.split(/, |、|، /).slice(0, 2).join(lang === 'ja' || lang === 'zh' ? '、' : lang === 'ar' ? '، ' : ', ')) : head + (T.descTails.find((t) => (head + t).length <= 160) ?? '');
-const pageTitle = ['world', 'ocean'].includes(e.kind) ? T.placeTitle(n) : T.countryTitle(n).find((t) => t.length <= 60) ?? n;
+const head = T.descHead(hn, lead);
+const description = head.length > 160 ? T.descHead(hn, lead.split(/, |、|، /).slice(0, 2).join(lang === 'ja' || lang === 'zh' ? '、' : lang === 'ar' ? '، ' : ', ')) : head + (T.descTails.find((t) => (head + t).length <= 160) ?? '');
+const pageTitle = ['world', 'ocean'].includes(e.kind) ? T.placeTitle(n) : T.countryTitle(hn).find((t) => t.length <= 60) ?? n;
 const today = new Date().toISOString().slice(0, 10);
 const citation = T.citation(n, url, fmtPeriod(lang, today));
 const shareImage = media.card ? { path: media.card.path, width: media.card.width, height: media.card.height, alt: `${n} · Diplomatica` } : undefined;
@@ -124,7 +125,7 @@ const jsonld = {
         path: `/${lang}/country/${e.id}/`,
         name: T.datasetName(n),
         description: T.datasetDesc(n, quoted.length),
-        keywords: [n, e.name, e.iso3].filter(Boolean),
+        keywords: [n, ...formerNames(e, lang), e.name, e.iso3].filter(Boolean),
         sourceIds: quoted.map((o) => o.source_id),
         distribution: [['application/json', `/v1/entities/${e.id}.json`], ['text/markdown', `/country/${e.id}.md`]],
         temporal: yearSpan(quoted),
@@ -147,7 +148,7 @@ const jsonld = {
       '@type': sovereign ? 'Country' : e.kind === 'dependency' ? 'AdministrativeArea' : 'Place',
       '@id': `${enUrl}#entity`,
       name: n,
-      alternateName: [e.name, e.name_local].filter((x) => x && x !== n),
+      alternateName: [e.name, ...formerNames(e, lang), e.name_local].filter((x) => x && x !== n),
       identifier: [e.iso2, e.iso3].filter(Boolean),
       url: enUrl,
       ...(summary ? { description: summary } : {}),
@@ -175,7 +176,7 @@ import { timeStrings } from '../../../i18n/time.js';
       ? <img class="flag-img" src={media.flag.path} width="72" height="54" alt={T.flagAlt(n)} />
       : flagEmoji(e.iso2) && <span class="flag-lg" aria-hidden="true">{flagEmoji(e.iso2)}</span>}
     <div class="country-title">
-      <h1>{n}</h1>
+      <h1>{hn}</h1>
       <p class="codes">
         <span class="badge">{S.kinds[e.kind]}</span>
         {n !== e.name && <> · <span lang="en">{e.name}</span></>}
