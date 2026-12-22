@@ -2637,6 +2637,18 @@
       "fr": "Harare",
       "pt": "Harare",
       "de": "Harare"
+    },
+    "equatorial-guinea": {
+      "qid": "Q1140136",
+      "en": "Ciudad de la Paz",
+      "es": "Ciudad de la Paz",
+      "zh": "拉巴斯城",
+      "ja": "ラパス",
+      "ko": "오얄라",
+      "ar": "سيوداد دي لا باز",
+      "fr": "Ciudad de la Paz",
+      "pt": "Ciudad de la Paz",
+      "de": "Ciudad de la Paz"
     }
   },
   "people": {
@@ -6242,6 +6254,15 @@
     },
     "Q125145901": {
       "en": "Alapati Tavite"
+    },
+    "Q138678989": {
+      "en": "Mamitiana Rajaonarison",
+      "es": "Mamitiana Rajaonarison",
+      "zh": "马米蒂亚纳·拉乔纳里松",
+      "ar": "ماميتيانا راجاوناريسون",
+      "fr": "Mamitiana Rajaonarison",
+      "pt": "Mamitiana Rajaonarison",
+      "de": "Mamitiana Rajaonarison"
     }
   }
 }
