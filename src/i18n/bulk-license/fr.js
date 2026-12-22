@@ -120,11 +120,12 @@ export const FR = {
   schemaLink: "Schéma gratuit (datapackage.json)",
   schemaNote: "Toutes les tables, colonnes, types et clés, pour vos ingénieurs. Aucune donnée à l’intérieur.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Modules : sécurité, référence et IA",
-  addonsP: "Trois modules optionnels pour toute offre, construits à partir de sources officielles dont les conditions autorisent la revente. Même format, mêmes identifiants de lieu : ils se joignent aux tables principales.",
+  addonsH: "Modules : sécurité, référence, économie et IA",
+  addonsP: "Quatre modules optionnels pour toute offre, construits à partir de sources officielles et ouvertes dont les conditions autorisent la revente. Même format, mêmes identifiants de lieu : ils se joignent aux tables principales.",
   addonGroups: {
     security: ["Option sécurité et conformité", "Pour les analystes risque, conformité, sûreté des voyageurs et défense."],
     reference: ["Module référence", "Pour les éditeurs, le voyage, l’éducation et les équipes de recherche qui ont besoin d’historique et de tables de correspondance."],
+    business: ["Module entreprises et marchés", "Pour les équipes d’études de marché, de chaîne d’approvisionnement, de finance et d’expansion."],
     ai: ["Option IA", "Pour les entreprises d’IA et d’agents qui ont besoin de faits sourcés que leurs modèles peuvent citer."],
   },
   addonItems: {
@@ -138,9 +139,13 @@ export const FR = {
     memberships: ["Adhésions aux alliances et groupes", "Membres de l’OTAN, de l’UE, des BRICS, de l’OPEP, de l’ASEAN, de l’Union africaine et de 11 autres groupes, avec les dates d’adhésion, chacun vérifié par rapport au nombre officiel de membres."],
     regions: ["Calendriers des jours fériés régionaux", "En quoi le calendrier de chaque État ou province diffère du calendrier national, de 2025 à 2028, dans 30 pays : jours fériés ajoutés ou retirés et week-ends régionaux."],
     history: ["Historique du Factbook, 1990 à 2025", "Chaque champ des 36 éditions du CIA World Factbook, une ligne par lieu, édition et champ, avec des noms de champ harmonisés au fil des ans."],
+    minerals: ["Minéraux par pays", "Production, capacité et réserves de 90 minéraux selon l’US Geological Survey, avec l’indication des minéraux critiques, la part mondiale et le rang."],
+    companies: ["Entreprises et propriétaires", "Toutes les entreprises, fonds et organismes publics actifs dotés d’un identifiant d’entité juridique (LEI) : lieu, forme juridique, numéro de registre et sociétés mères, avec une table des liens de propriété et des totaux par pays."],
+    scores: ["Scores des pays", "L’indice de développement humain de l’ONU et ses composantes depuis 1990, l’indice de perception de la corruption de Transparency International depuis 2012, et les scores « Women, Business and the Law » de la Banque mondiale, avec le rang et l’édition sur chaque ligne."],
+    speeds: ["Débits internet", "Débit descendant et montant médian, latence et perte de paquets par pays et par mois depuis 2020, d’après les tests de Measurement Lab, avec le nombre de tests."],
     grounding: ["Passages d’ancrage pour l’IA", "Un passage par pays et par thème, chaque fait numéroté avec sa source, sa licence et son lien, prêt à vectoriser pour la recherche."],
   },
   addonCount: (n) => `${n} lignes`,
   addonSoon: "en préparation",
-  addonNote: "Les personnes physiques inscrites ne figurent pas dans les tables de sanctions ; vérifiez-les directement dans les listes officielles. Le prix des options sera indiqué avec les offres.",
+  addonNote: "Les personnes physiques inscrites ne figurent pas dans les tables de sanctions ; vérifiez-les directement dans les listes officielles. Le prix des options sera indiqué avec les offres. Les tables d’entreprises excluent les entrepreneurs individuels et les adresses postales, et ne couvrent que les entités dotées d’un LEI, pas toutes les entreprises.",
 };

@@ -18,7 +18,7 @@
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "export:bulk": "node scripts/build-data-pack.mjs",
-    "build:pack": "node scripts/build-data-pack.mjs",
+    "build:pack": "node --max-old-space-size=12000 scripts/build-data-pack.mjs",
     "fetch:pack-extras": "node scripts/pack-extras/run-all.mjs",
     "refresh:wb": "node scripts/refresh/worldbank.mjs",
     "refresh:wb-countries": "node scripts/refresh/wb-countries.mjs",

@@ -10,6 +10,7 @@ import { getEntities, getFields, getSources, getLicenses, resolveFieldKey, CATEG
 import { exportable } from './export.mjs';
 import { extraTables, EXTRA_SOURCES } from './data-pack-extras.mjs';
 import { referenceTables, referenceSource } from './data-pack-reference.mjs';
+import { businessTables, BUSINESS_SOURCES } from './data-pack-business.mjs';
 import {
   tagRows, countryTable, tldOf, fieldCatalog, latestTable, wideFields, latestWide, countryYear, regionalTable, businessDays,
   columnType as columnTypeOf, NO_ATTRIBUTION, OBS_COLUMNS, COUNTRY_COLUMNS, FIELD_COLUMNS, LATEST_COLUMNS, REGIONAL_COLUMNS, BUSINESS_DAY_COLUMNS, CHANGE_COLUMNS, SCHEMA_VERSION,
@@ -86,6 +87,16 @@ export const DESCRIBE = {
   region_code: 'ISO 3166-2 code of the state or province', region_name: 'State or province', change: 'add (regional holiday), remove (national holiday not kept) or weekend', holiday_id: 'Stable holiday id',
   weekend: 'Regional weekend days where different (ISO weekday numbers, 1 = Monday, separated by ;)', status: 'predicted or confirmed by an official notice', release: 'Calendar library release used',
   cia_code: 'CIA World Factbook (GEC) code in that edition', edition: 'Factbook edition year', field: 'Field name, made consistent across editions', field_original: 'Field name as printed in that edition', content: 'Field text as published',
+  mineral_id: 'Stable id of the row', country_name: 'Country name as published', commodity: 'Mineral', us_critical_mineral: 'True when the mineral is on the 2025 US critical minerals list', measure: 'production, capacity or reserves', measured_as: 'What exactly is measured, in USGS\'s words (for example mine or refinery production)',
+  value_tonnes: 'The value in metric tonnes, where the unit is a weight', world_share_pct: 'Share of the world total USGS reports, percent (calculated by Diplomatica)',
+  lei: 'Legal Entity Identifier', name_latin: 'Name in Latin letters, where the legal name uses another script', legal_entity_id: 'Place of the registered address (entity_id is the place of the headquarters)', jurisdiction: 'Legal jurisdiction (ISO 3166 code)',
+  legal_form_code: 'Legal form (ISO 20275 code)', registry_code: 'Local business register (GLEIF registration authority code)', registry_number: 'Number in the local business register', founded: 'Date the entity was created', registration_status: 'State of the LEI record: issued (current), lapsed (not renewed) or other', updated_at: 'Date the LEI record was last updated',
+  direct_parent_lei: 'LEI of the direct parent, where reported', ultimate_parent_lei: 'LEI of the ultimate parent, where reported', foreign_owned: 'True when a reported parent is in another place; blank when no parent is known',
+  child_lei: 'LEI of the owned or managed entity', parent_lei: 'LEI of the parent, manager or head office', relationship: 'direct_parent, ultimate_parent, fund_manager, umbrella_fund, master_fund or head_office', child_entity_id: 'Place of the child', parent_entity_id: 'Place of the parent', cross_border: 'True when the two sides are in different places', start_date: 'Date the relationship began',
+  legal_entities: 'Active entities with an LEI', companies: 'Companies and other general entities', funds: 'Investment funds', branches: 'Branches of foreign companies', public_bodies: 'Government entities and international organizations', current_records: 'Entities whose LEI record is up to date', with_known_parent: 'Entities that report a parent with an LEI', foreign_owned_entities: 'Entities with a reported parent in another place', owned_abroad: 'Entities in other places with a reported parent here',
+  index_name: 'Name of the index', score_key: 'Stable key of the score', edition_name: 'Edition the value comes from; do not mix editions',
+  download_median_mbps: 'Median download speed, Mbit/s', download_slow_mbps: 'Download speed of the slowest tenth of tests (10th percentile), Mbit/s', download_fast_mbps: 'Download speed of the fastest tenth of tests (90th percentile), Mbit/s', upload_median_mbps: 'Median upload speed, Mbit/s',
+  latency_median_ms: 'Median latency, milliseconds', latency_slow_ms: 'Latency at the slowest tenth of tests, milliseconds', loss_median_pct: 'Median packet loss, percent', download_tests: 'Number of download tests', upload_tests: 'Number of upload tests', enough_tests: 'True when there were at least 100 tests of each kind',
   id: 'Source id', publisher: 'Publisher', dataset: 'Dataset name', license_name: 'License name', license_url: 'License text', cadence: 'How often the source publishes',
 };
 
@@ -147,15 +158,15 @@ export function assemblePack({ buildDate = new Date().toISOString().slice(0, 10)
   // Add-ons (scripts/lib/data-pack-extras.mjs): each needs its raw file in exports/raw/, except
   // the AI grounding passages, which are written from the latest values.
   if (withExtras) {
-    const extras = [...extraTables({ latest, sources, categories: CATEGORIES, site: SITE, noAttribution: NO_ATTRIBUTION }), ...referenceTables({ commercialOk: (id) => licenses.get(id)?.commercial === 'yes' })];
+    const extras = [...extraTables({ latest, sources, categories: CATEGORIES, site: SITE, noAttribution: NO_ATTRIBUTION }), ...referenceTables({ commercialOk: (id) => licenses.get(id)?.commercial === 'yes' }), ...businessTables({ entities, noAttribution: NO_ATTRIBUTION })];
     tables.push(...extras);
     const srcTable = tables.find((t) => t.name === 'sources');
     for (const x of extras) for (const id of new Set(x.rows.map((r) => r.source_id).filter(Boolean))) {
-      const s = EXTRA_SOURCES[id] ?? referenceSource(id);
+      const s = EXTRA_SOURCES[id] ?? BUSINESS_SOURCES[id] ?? referenceSource(id);
       const have = srcTable.rows.find((r) => r.id === id);
       if (have || !s) continue;
       const lic = licenses.get(s.license_id) ?? {};
-      srcTable.rows.push({ id, publisher: s.publisher, dataset: s.dataset, url: s.url, license_id: s.license_id, license_name: lic.name ?? null, license_url: lic.url ?? null, cadence: s.cadence, rows: x.rows.length });
+      srcTable.rows.push({ id, publisher: s.publisher, dataset: s.dataset, url: s.url, license_id: s.license_id, license_name: lic.name ?? null, license_url: lic.url ?? null, cadence: s.cadence, rows: x.rows.reduce((a, r) => a + (r.source_id === id), 0) });
     }
   }
   return { buildDate, tables, refused, licenses, sources, schemaVersion: SCHEMA_VERSION, changeColumns: CHANGE_COLUMNS, site: SITE };

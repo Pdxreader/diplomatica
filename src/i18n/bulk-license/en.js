@@ -123,11 +123,12 @@ export const EN = {
   schemaLink: "Free schema (datapackage.json)",
   schemaNote: "Every table, column, type and key, for your engineers. No data inside.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Add-ons: security, reference and AI",
-  addonsP: "Three optional add-ons for any plan, built from official sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
+  addonsH: "Add-ons: security, reference, business and AI",
+  addonsP: "Four optional add-ons for any plan, built from official and open sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
   addonGroups: {
     security: ["Security and compliance add-on", "For risk, compliance, travel security and defence analysts."],
     reference: ["Reference add-on", "For publishers, travel, education and research teams that need history and lookups."],
+    business: ["Business and markets add-on", "For market research, supply chain, finance and expansion teams."],
     ai: ["AI add-on", "For AI and agent companies that need cited facts their models can quote."],
   },
   addonItems: {
@@ -141,9 +142,13 @@ export const EN = {
     memberships: ["Alliance and group memberships", "Members of NATO, the EU, BRICS, OPEC, ASEAN, the African Union and 11 other groups, with join dates, each checked against the official member count."],
     regions: ["Regional holiday calendars", "How each state or province calendar differs from the national one, 2025 to 2028, in 30 countries: added and dropped holidays and regional weekends."],
     history: ["Factbook history, 1990 to 2025", "Every field of all 36 CIA World Factbook editions, one row per place, edition and field, with field names made consistent across the years."],
+    minerals: ["Minerals by country", "Production, capacity and reserves of 90 minerals from the US Geological Survey, with the critical minerals flag, share of the world total and rank."],
+    companies: ["Companies and owners", "Every active company, fund and public body with a Legal Entity Identifier (LEI): place, legal form, register number and parent companies, plus a who-owns-whom table and totals by country."],
+    scores: ["Country scores", "The UN Human Development Index and its parts since 1990, Transparency International’s Corruption Perceptions Index since 2012, and the World Bank’s Women, Business and the Law scores, with rank and edition on every row."],
+    speeds: ["Internet speeds", "Median download and upload speed, latency and packet loss by country and month since 2020, from Measurement Lab tests, with the number of tests."],
     grounding: ["AI grounding passages", "One passage per country and topic, each fact numbered with its source, license and link, ready to embed for retrieval."],
   },
   addonCount: (n) => `${n} rows`,
   addonSoon: "in preparation",
-  addonNote: "Listed individuals are left out of the sanctions tables; screen people against the official lists directly. Add-on prices will be quoted with the plans.",
+  addonNote: "Listed individuals are left out of the sanctions tables; screen people against the official lists directly. Add-on prices will be quoted with the plans. The company tables leave out sole proprietors and street addresses, and cover only entities with an LEI, not every business.",
 };

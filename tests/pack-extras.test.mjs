@@ -144,3 +144,94 @@ test('regional holidays: added, removed and weekend-only regions', () => {
   assert.equal(rows[2].weekend, '5;6');
   assert.equal(airportRows({ places: { z: { airports: [{ ident: 'ZZZZ', name: 'Z', type: 'large', lat: 1, lon: 2 }] } } })[0].latitude, 1);
 });
+
+// ---- Business and markets add-on (third wave) --------------------------------------
+import zlib from 'node:zlib';
+import { mineralRows, measured } from '../scripts/pack-extras/minerals.mjs';
+import { hdiRows, wblRows, cpiRows, WBL } from '../scripts/pack-extras/country-scores.mjs';
+import { speedRows } from '../scripts/pack-extras/internet-speeds.mjs';
+import { goldenRows, companyRow, relationRow, linkOwnership } from '../scripts/pack-extras/companies.mjs';
+import { readXlsx } from '../scripts/pack-extras/xlsx.mjs';
+import { mineralTable, scoreTable, companyCounts } from '../scripts/lib/data-pack-business.mjs';
+import { csvBuffer, toCsv } from '../scripts/lib/data-pack.mjs';
+
+test('minerals: tonnes, world share and rank only against a matching world total', () => {
+  const row = (country, value, x = {}) => ({ commodity: 'Cobalt', critical_mineral: 'true', country, measure: 'Production', detail: 'Mine production', unit: 'thousand metric tons', year: '2025', value, value_text: '', notes: 'Estimated.', ...x });
+  const rows = mineralRows([row('Congo (Kinshasa)', '230'), row('Indonesia', '44'), row('Canada', '', { value_text: 'W' }), row('World total', '310', { detail: 'Mine production: rounded' }), row('Chile', '5', { commodity: 'Boron', detail: 'Production—ulexite' })]);
+  const by = (n) => rows.find((r) => r.country_name === n);
+  assert.equal(by('Congo (Kinshasa)').entity_id, 'democratic-republic-of-the-congo');
+  assert.deepEqual([by('Congo (Kinshasa)').value_tonnes, by('Congo (Kinshasa)').world_share_pct, by('Congo (Kinshasa)').rank], [230000, 74.2, 1]);
+  assert.equal(by('Indonesia').rank, 2);
+  assert.deepEqual([by('Canada').value_num, by('Canada').value_text, by('Canada').rank], [null, 'W', null]);
+  assert.equal(by('Chile').rank, null, 'no world total, no rank');
+  assert.equal(measured('Mine production: natural, rounded'), 'Mine production: natural');
+  assert.equal(mineralTable(rows)[0].tags, 'minerals;critical minerals;production');
+});
+
+test('country scores: UNDP, World Bank and Transparency International rows, ranks and tags', () => {
+  const hdi = hdiRows([{ iso3: 'ISL', hdi_2024: '0.972', hdi_2025: '0.975', hdi_rank_2025: '1', gii_2025: '0.03' }, { iso3: 'JPN', hdi_2025: '0.93', gii_2025: '0.06' }, { iso3: 'ZZA.VHHD', hdi_2025: '0.9' }], 'HDR 2026');
+  assert.equal(hdi.length, 5, 'groups and rank columns are left out');
+  const wbl = wblRows('GD_WBL_OVL_LAW', [{ countryiso3code: 'JPN', date: '2025', value: 80.83 }, { countryiso3code: 'AFE', date: '2025', value: 50 }, { countryiso3code: 'ISL', date: '2025', value: null }]);
+  assert.equal(wbl.length, 1);
+  assert.equal(Object.keys(WBL).length, 33);
+  const cpi = cpiRows([['title'], ['Country / Territory', 'ISO3', 'Region', 'CPI score 2025', 'Rank 2025', 'Sources 2025', 'CPI score 2024', 'Rank 2024'], ['Kosovo', 'KSV', 'ECA', '43', '76', '6', '', '']]);
+  assert.deepEqual(cpi.map((r) => [r.entity_id, r.year, r.value_num, r.published_rank]), [['kosovo', 2025, 43, 76]]);
+  const t = scoreTable([...hdi, ...wbl, ...cpi], { sovereign: new Set(['iceland', 'japan', 'kosovo']), noAttribution: new Set() });
+  const pick = (e, k, y = 2025) => t.find((r) => r.entity_id === e && r.score_key === k && r.year === y);
+  assert.deepEqual([pick('japan', 'human_development.hdi').rank, pick('japan', 'human_development.hdi').rank_of], [2, 2]);
+  assert.equal(pick('iceland', 'human_development.gender_inequality_index').rank, 1, 'lower is better');
+  assert.equal(pick('iceland', 'human_development.hdi', 2024).is_latest, false);
+  assert.equal(pick('kosovo', 'corruption_perceptions.score').rank, 76, 'the published rank is kept');
+  assert.ok(t.every((r) => r.attribution_required && r.tags));
+});
+
+test('internet speeds: slow and fast ends, and a flag for too few tests', () => {
+  const d = { country_code: 'JP', sample_count: 5000n, download_p10: 5.226, download_p50: 72.03, download_p90: 459, latency_p10: 47.16, latency_p50: 12.69, loss_p50: 0.00106 };
+  const [j, k] = speedRows('2026-10', [d, { ...d, country_code: 'KE', sample_count: 40n }, { ...d, country_code: 'ZZ' }], [{ country_code: 'JP', sample_count: 900n, upload_p50: 43 }]);
+  assert.deepEqual([j.entity_id, j.download_slow_mbps, j.download_fast_mbps, j.latency_slow_ms, j.loss_median_pct, j.enough_tests], ['japan', 5.23, 459, 47.2, 0.106, true]);
+  assert.deepEqual([k.entity_id, k.enough_tests, k.upload_median_mbps], ['kenya', false, null]);
+});
+
+test('companies: no sole proprietors, closed records or streets; parents linked', async () => {
+  const head = ['LEI', 'Entity.LegalName', 'Entity.LegalAddress.FirstAddressLine', 'Entity.LegalAddress.Country', 'Entity.HeadquartersAddress.City', 'Entity.HeadquartersAddress.Country', 'Entity.EntityCategory', 'Entity.EntityStatus', 'Registration.RegistrationStatus', 'Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.1'];
+  const recs = [
+    ['A', 'Acme ""Best"","" Ltd', '1 Road', 'US', 'Boston', 'US', 'GENERAL', 'ACTIVE', 'ISSUED', ''],
+    ['B', '株式会社\nテスト', '2 Road', 'JP', 'Tokyo', 'JP', 'GENERAL', 'ACTIVE', 'LAPSED', 'Test KK'],
+    ['C', 'Jane Doe', '3 Road', 'DE', 'Berlin', 'DE', 'SOLE_PROPRIETOR', 'ACTIVE', 'ISSUED', ''],
+    ['D', 'Gone Inc', '4 Road', 'US', 'Reno', 'US', 'GENERAL', 'INACTIVE', 'RETIRED', ''],
+  ];
+  const text = Buffer.from([head, ...recs].map((r) => `"${r.join('","')}"`).join('\n') + '\n');
+  const cut = text.indexOf(Buffer.from('株')) + 1; // a chunk that ends inside a character
+  const rows = [];
+  for await (const [f, h] of goldenRows(Readable.from([text.subarray(0, cut), text.subarray(cut)]))) { const r = companyRow((x, k) => x[h.indexOf(k)] || null, f); if (r) rows.push(r); }
+  assert.deepEqual(rows.map((r) => r.lei), ['A', 'B']);
+  assert.equal(rows[0].name, 'Acme "Best"," Ltd');
+  assert.deepEqual([rows[1].name, rows[1].name_latin, rows[1].entity_id], ['株式会社\nテスト', 'Test KK', 'japan']);
+  assert.ok(!JSON.stringify(rows).includes('Road'));
+  const rel = { 'Relationship.RelationshipStatus': 'ACTIVE', 'Relationship.StartNode.NodeIDType': 'LEI', 'Relationship.EndNode.NodeIDType': 'LEI', 'Relationship.StartNode.NodeID': 'B', 'Relationship.EndNode.NodeID': 'A', 'Relationship.RelationshipType': 'IS_ULTIMATELY_CONSOLIDATED_BY' };
+  const r = relationRow((x, k) => x[k] ?? null, rel);
+  const own = linkOwnership(rows, [r, { ...r, child_lei: 'C' }]);
+  assert.equal(own.length, 1, 'both sides must be in the table');
+  assert.deepEqual([rows[1].ultimate_parent_lei, rows[1].foreign_owned, own[0].cross_border], ['A', true, true]);
+  const c = companyCounts(rows, own);
+  assert.deepEqual([c.find((x) => x.entity_id === 'japan').foreign_owned_entities, c.find((x) => x.entity_id === 'united-states').owned_abroad], [1, 1]);
+});
+
+test('large tables are written in pieces with the same CSV', () => {
+  const rows = [{ a: 1, b: 'x,"y"' }, { a: 2, b: null }, { a: 3, b: 'z' }];
+  assert.equal(csvBuffer(['a', 'b'], rows, 2).toString(), toCsv(['a', 'b'], rows));
+  assert.equal(csvBuffer(['a', 'b'], []).toString(), toCsv(['a', 'b'], []));
+});
+
+test('xlsx reader: shared strings, numbers and gaps', () => {
+  const files = { 'xl/workbook.xml': '<sheets><sheet name="A &amp; B" sheetId="1" r:id="r1"/></sheets>', 'xl/_rels/workbook.xml.rels': '<Relationship Id="r1" Type="t" Target="worksheets/sheet1.xml"/>', 'xl/sharedStrings.xml': '<sst><si><t>One</t></si></sst>', 'xl/worksheets/sheet1.xml': '<sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1"><v>42</v></c></row></sheetData>' };
+  const local = [], central = []; let at = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const n = Buffer.from(name), d = zlib.deflateRawSync(text);
+    const l = Buffer.alloc(30); l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(n.length, 26);
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(d.length, 20); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42);
+    local.push(l, n, d); central.push(c, n); at += 30 + n.length + d.length;
+  }
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(4, 10); end.writeUInt32LE(at, 16);
+  assert.deepEqual(readXlsx(Buffer.concat([...local, ...central, end])), { 'A & B': [['One', '', '42']] });
+});

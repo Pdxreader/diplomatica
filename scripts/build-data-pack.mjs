@@ -15,8 +15,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parquetWriteBuffer } from 'hyparquet-writer';
 import { assemblePack, datapackage, DESCRIBE } from './lib/data-pack-repo.mjs';
-import { toCsv, sha256, diffRows, columnType } from './lib/data-pack.mjs';
+import { toCsv, csvBuffer, sha256, diffRows, columnType } from './lib/data-pack.mjs';
 import { EXTRA_NOTICES } from './lib/data-pack-extras.mjs';
+import { BUSINESS_NOTICES } from './lib/data-pack-business.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -55,7 +56,7 @@ function parquet(cols, rows, numeric) {
 const files = {};
 for (const t of pack.tables) {
   const numeric = new Set(t.numericKeys ?? []);
-  write(`${t.file}.csv`, toCsv(t.columns, t.rows));
+  write(`${t.file}.csv`, csvBuffer(t.columns, t.rows));
   write(`${t.file}.parquet`, parquet(t.columns, t.rows, numeric));
   if (t.jsonl) write(`${t.file}.jsonl`, t.rows.map((r) => JSON.stringify(Object.fromEntries(t.columns.map((c) => [c, r[c] ?? null])))).join('\n') + '\n');
   const buf = written.get(`${t.file}.csv`);
@@ -105,7 +106,7 @@ ${[...licRows].sort((a, b) => b[1].rows - a[1].rows).map(([id, l]) => {
 }).join('\n')}
 ## Notices for the add-ons
 
-${EXTRA_NOTICES.map((t) => `- ${t}`).join('\n')}
+${[...EXTRA_NOTICES, ...BUSINESS_NOTICES].map((t) => `- ${t}`).join('\n')}
 
 ## Left out on purpose
 

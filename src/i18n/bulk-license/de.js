@@ -120,11 +120,12 @@ export const DE = {
   schemaLink: "Kostenloses Schema (datapackage.json)",
   schemaNote: "Alle Tabellen, Spalten, Typen und Schlüssel, für Ihr Technikteam. Ohne Daten.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Zusatzpakete: Sicherheit, Nachschlagewerk und KI",
-  addonsP: "Drei optionale Zusatzpakete für jeden Tarif, aus amtlichen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
+  addonsH: "Zusatzpakete: Sicherheit, Nachschlagewerk, Wirtschaft und KI",
+  addonsP: "Vier optionale Zusatzpakete für jeden Tarif, aus amtlichen und offenen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
   addonGroups: {
     security: ["Zusatzpaket Sicherheit und Compliance", "Für Analysten in Risiko, Compliance, Reisesicherheit und Verteidigung."],
     reference: ["Zusatzpaket Nachschlagewerk", "Für Verlage, Reisebranche, Bildung und Forschungsteams, die Historie und Nachschlagetabellen brauchen."],
+    business: ["Zusatzpaket Wirtschaft und Märkte", "Für Marktforschung, Lieferketten, Finanzen und Expansionsteams."],
     ai: ["Zusatzpaket KI", "Für KI- und Agentenfirmen, die belegte Fakten brauchen, die ihre Modelle zitieren können."],
   },
   addonItems: {
@@ -138,9 +139,13 @@ export const DE = {
     memberships: ["Mitgliedschaften in Bündnissen und Gruppen", "Mitglieder von NATO, EU, BRICS, OPEC, ASEAN, Afrikanischer Union und 11 weiteren Gruppen, mit Beitrittsdatum, jeweils mit der offiziellen Mitgliederzahl abgeglichen."],
     regions: ["Regionale Feiertagskalender", "Wie sich der Kalender jedes Bundesstaats oder jeder Provinz vom nationalen unterscheidet, 2025 bis 2028, in 30 Ländern: zusätzliche und entfallende Feiertage sowie regionale Wochenenden."],
     history: ["Factbook-Historie, 1990 bis 2025", "Jedes Feld aller 36 Ausgaben des CIA World Factbook, eine Zeile pro Ort, Ausgabe und Feld, mit über die Jahre vereinheitlichten Feldnamen."],
+    minerals: ["Mineralien nach Land", "Förderung, Kapazität und Reserven von 90 Mineralien laut US Geological Survey, mit Kennzeichnung kritischer Mineralien, Weltanteil und Rang."],
+    companies: ["Unternehmen und Eigentümer", "Alle aktiven Unternehmen, Fonds und öffentlichen Stellen mit Legal Entity Identifier (LEI): Ort, Rechtsform, Registernummer und Muttergesellschaften, dazu eine Tabelle der Eigentumsverhältnisse und Summen nach Land."],
+    scores: ["Länderbewertungen", "Der Index der menschlichen Entwicklung der UN und seine Bestandteile seit 1990, der Korruptionswahrnehmungsindex von Transparency International seit 2012 sowie die Werte der Weltbank zu „Women, Business and the Law“, mit Rang und Ausgabe in jeder Zeile."],
+    speeds: ["Internetgeschwindigkeit", "Median von Download und Upload, Latenz und Paketverlust nach Land und Monat seit 2020, aus Tests von Measurement Lab, mit Anzahl der Tests."],
     grounding: ["KI-Grounding-Passagen", "Eine Passage pro Land und Thema, jeder Fakt nummeriert mit Quelle, Lizenz und Link, bereit zum Einbetten für die Suche."],
   },
   addonCount: (n) => `${n} Zeilen`,
   addonSoon: "in Vorbereitung",
-  addonNote: "Gelistete Einzelpersonen sind nicht in den Sanktionstabellen enthalten; prüfen Sie Personen direkt anhand der amtlichen Listen. Preise für die Zusatzpakete folgen mit den Tarifen.",
+  addonNote: "Gelistete Einzelpersonen sind nicht in den Sanktionstabellen enthalten; prüfen Sie Personen direkt anhand der amtlichen Listen. Preise für die Zusatzpakete folgen mit den Tarifen. Die Unternehmenstabellen enthalten keine Einzelunternehmer und keine Straßenadressen und umfassen nur Einheiten mit LEI, nicht alle Betriebe.",
 };

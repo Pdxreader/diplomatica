@@ -418,10 +418,17 @@ export function diffRows(prev, next) {
 // CSV with quotes only where needed.
 const esc = (v) => (v == null ? '' : typeof v === 'boolean' ? (v ? 'true' : 'false') : /[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 export const toCsv = (cols, rows) => [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n') + '\n';
+// The same CSV as a Buffer, joined in pieces: a table with millions of rows is longer than the
+// longest string JavaScript allows.
+export function csvBuffer(cols, rows, step = 100000) {
+  const parts = [Buffer.from(cols.join(',') + '\n')];
+  for (let i = 0; i < rows.length; i += step) parts.push(Buffer.from(rows.slice(i, i + step).map((r) => cols.map((c) => esc(r[c])).join(',')).join('\n') + '\n'));
+  return Buffer.concat(parts);
+}
 export const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
 // Frictionless Table Schema type of each column.
-const NUMBER_COLS = new Set(['value_num', 'per_person', 'percentile', 'mean', 'median', 'min', 'max', 'total', 'latitude', 'longitude', 'deaths_best', 'deaths_low', 'deaths_high', 'deaths_civilians', 'value_total_usd', 'value_mde_usd', 'total_usd', 'peace_security_usd', 'military_usd']);
-const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year', 'fiscal_year', 'events', 'entries', 'facts', 'tokens_est', 'location_precision', 'date_precision', 'level_native', 'level_norm', 'elevation_ft', 'runway_ft', 'checked_count', 'edition']);
-const BOOL_COLS = new Set(['is_latest', 'is_stale', 'attribution_required', 'rankable', 'is_weekend', 'is_holiday', 'is_working_day', 'regional', 'scheduled']);
+const NUMBER_COLS = new Set(['value_num', 'per_person', 'percentile', 'mean', 'median', 'min', 'max', 'total', 'latitude', 'longitude', 'deaths_best', 'deaths_low', 'deaths_high', 'deaths_civilians', 'value_total_usd', 'value_mde_usd', 'total_usd', 'peace_security_usd', 'military_usd', 'value_tonnes', 'world_share_pct', 'download_median_mbps', 'download_slow_mbps', 'download_fast_mbps', 'upload_median_mbps', 'latency_median_ms', 'latency_slow_ms', 'loss_median_pct']);
+const INT_COLS = new Set(['period_year', 'rank', 'rank_of', 'countries', 'latest_year', 'year', 'places', 'rows', 'numeric_rows', 'first_year', 'last_year', 'fiscal_year', 'events', 'entries', 'facts', 'tokens_est', 'location_precision', 'date_precision', 'level_native', 'level_norm', 'elevation_ft', 'runway_ft', 'checked_count', 'edition', 'legal_entities', 'companies', 'funds', 'branches', 'public_bodies', 'current_records', 'with_known_parent', 'foreign_owned_entities', 'owned_abroad', 'download_tests', 'upload_tests']);
+const BOOL_COLS = new Set(['is_latest', 'is_stale', 'attribution_required', 'rankable', 'is_weekend', 'is_holiday', 'is_working_day', 'regional', 'scheduled', 'us_critical_mineral', 'foreign_owned', 'cross_border', 'enough_tests']);
 export const columnType = (c, numericKeys = new Set()) => (BOOL_COLS.has(c) ? 'boolean' : INT_COLS.has(c) ? 'integer' : NUMBER_COLS.has(c) || numericKeys.has(c) ? 'number' : c === 'date' ? 'date' : 'string');

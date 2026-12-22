@@ -120,11 +120,12 @@ export const PT = {
   schemaLink: "Esquema gratuito (datapackage.json)",
   schemaNote: "Todas as tabelas, colunas, tipos e chaves, para a sua equipe técnica. Sem dados.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
-  addonsH: "Complementos: segurança, referência e IA",
-  addonsP: "Três complementos opcionais para qualquer plano, criados a partir de fontes oficiais cujos termos permitem a revenda. Vêm no mesmo formato e com os mesmos identificadores de lugar, então se unem às tabelas principais.",
+  addonsH: "Complementos: segurança, referência, negócios e IA",
+  addonsP: "Quatro complementos opcionais para qualquer plano, criados a partir de fontes oficiais e abertas cujos termos permitem a revenda. Vêm no mesmo formato e com os mesmos identificadores de lugar, então se unem às tabelas principais.",
   addonGroups: {
     security: ["Complemento de segurança e conformidade", "Para analistas de risco, conformidade, segurança de viagens e defesa."],
     reference: ["Complemento de referência", "Para editoras, viagens, educação e equipes de pesquisa que precisam de histórico e tabelas de consulta."],
+    business: ["Complemento de negócios e mercados", "Para equipes de pesquisa de mercado, cadeia de suprimentos, finanças e expansão."],
     ai: ["Complemento de IA", "Para empresas de IA e agentes que precisam de fatos com fonte que seus modelos possam citar."],
   },
   addonItems: {
@@ -138,9 +139,13 @@ export const PT = {
     memberships: ["Membros de alianças e grupos", "Membros da OTAN, da UE, do BRICS, da OPEP, da ASEAN, da União Africana e de outros 11 grupos, com datas de adesão, cada um conferido com o número oficial de membros."],
     regions: ["Calendários de feriados regionais", "Como o calendário de cada estado ou província difere do nacional, de 2025 a 2028, em 30 países: feriados acrescentados e retirados e fins de semana regionais."],
     history: ["Histórico do Factbook, 1990 a 2025", "Cada campo das 36 edições do CIA World Factbook, uma linha por lugar, edição e campo, com nomes de campo padronizados ao longo dos anos."],
+    minerals: ["Minerais por país", "Produção, capacidade e reservas de 90 minerais segundo o Serviço Geológico dos EUA, com a marcação de minerais críticos, a participação mundial e a posição."],
+    companies: ["Empresas e proprietários", "Todas as empresas, fundos e órgãos públicos ativos com identificador de entidade jurídica (LEI): lugar, forma jurídica, número de registro e controladoras, além de uma tabela de quem controla quem e totais por país."],
+    scores: ["Pontuações dos países", "O Índice de Desenvolvimento Humano da ONU e seus componentes desde 1990, o Índice de Percepção da Corrupção da Transparência Internacional desde 2012 e as pontuações do “Women, Business and the Law” do Banco Mundial, com posição e edição em cada linha."],
+    speeds: ["Velocidade da internet", "Mediana de download e upload, latência e perda de pacotes por país e mês desde 2020, a partir de testes do Measurement Lab, com o número de testes."],
     grounding: ["Trechos de ancoragem para IA", "Um trecho por país e tema, com cada fato numerado junto da fonte, licença e link, pronto para gerar embeddings para busca."],
   },
   addonCount: (n) => `${n} linhas`,
   addonSoon: "em preparação",
-  addonNote: "Pessoas físicas listadas ficam de fora das tabelas de sanções; confira pessoas diretamente nas listas oficiais. Os preços dos complementos virão junto com os planos.",
+  addonNote: "Pessoas físicas listadas ficam de fora das tabelas de sanções; confira pessoas diretamente nas listas oficiais. Os preços dos complementos virão junto com os planos. As tabelas de empresas deixam de fora empresários individuais e endereços, e cobrem apenas entidades com LEI, não todos os negócios.",
 };
