@@ -97,7 +97,7 @@ const ALIASES = {
 };
 const nameIndex = once(() => {
   const m = new Map();
-  for (const e of sovereign()) { m.set(norm(e.name), e.id); if (e.name_local) m.set(norm(e.name_local), e.id); }
+  for (const e of sovereign()) { m.set(norm(e.name), e.id); if (e.name_local) m.set(norm(e.name_local), e.id); if (e.former_name) m.set(norm(e.former_name), e.id); }
   for (const [k, v] of Object.entries(ALIASES)) if (v && byId().has(v)) m.set(k, v);
   return m;
 });

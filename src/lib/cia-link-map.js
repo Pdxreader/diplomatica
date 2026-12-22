@@ -19,7 +19,7 @@ export const PLACE_ALIASES = {
   'czech-republic': 'czechia', 'cape-verde': 'cabo-verde', 'east-timor': 'timor-leste', 'ivory-coast': 'cote-divoire',
   'myanmar': 'burma', 'vatican-city': 'holy-see', 'virgin-islands-us': 'virgin-islands', 'us-virgin-islands': 'virgin-islands',
   'pitcairn-islands': 'pitcairn-islands', 'saint-helena': 'saint-helena-ascension-and-tristan-da-cunha',
-  'west-bank-and-gaza': 'west-bank', 'macao': 'macau', 'turkiye': 'turkey', 'russian-federation': 'russia',
+  'west-bank-and-gaza': 'west-bank', 'macao': 'macau', 'turkiye': 'turkey', 'russian-federation': 'russia', 'naoero': 'nauru',
 };
 
 // Section ids on the 2021-2026 country pages, and ours.

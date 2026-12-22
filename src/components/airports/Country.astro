@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { placeAirports, airportsAsOf, airportPath, metres, AIRPORT_TYPES } from '../../lib/airports.js';
 import { airportStrings } from '../../i18n/airports.js';
 import { num, period, list } from '../../i18n/format.js';
-import { placeName } from '../../i18n/names.js';
+import { placeName, headingName } from '../../i18n/names.js';
 import { langPath } from '../../i18n/locales.js';
 import { titleCase } from '../../lib/title-case.js';
 import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
@@ -21,7 +21,7 @@ const L = (p) => langPath(lang, p);
 const n = (x) => num(lang, x, 0);
 const p = placeAirports(id);
 const e = p.entity;
-const place = lang === 'en' ? nameIn(e) : placeName(e, lang);
+const place = e.former_name ? headingName(e, lang) : lang === 'en' ? nameIn(e) : placeName(e, lang);
 const asOf = airportsAsOf();
 const fmtCounts = { ...Object.fromEntries(Object.entries(p.counts).map(([k, v]) => [k, n(v)])), total: n(p.total) };
 const mainNames = (max) => {
