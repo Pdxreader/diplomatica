@@ -202,12 +202,16 @@ export function compositeRows(comp, series) {
   return out;
 }
 
+// Codes the Factbook never updated after a redenomination (Ghana 2007, Zambia 2013, Mozambique 2006).
+const OLD_CODES = { GHC: 'GHS', ZMK: 'ZMW', MZM: 'MZN' };
+export const currentCode = (line) => line?.replace(/\(([A-Z]{3})\)/, (m, c) => `(${OLD_CODES[c] ?? c})`) ?? null;
+
 // The Factbook's currency line per entity ("euros (EUR) per US dollar -").
 function factbookCurrency(entityId) {
   const f = path.join(ROOT, 'datasets/cia-factbook/observations', `${entityId}.json`);
   if (!fs.existsSync(f)) return null;
   const r = JSON.parse(fs.readFileSync(f, 'utf8')).find((x) => x.field_key === 'economy.exchange_rates');
-  return r?.value?.items?.find((i) => /^currency$/i.test(i.label))?.text ?? null;
+  return currentCode(r?.value?.items?.find((i) => /^currency$/i.test(i.label))?.text);
 }
 
 export function exchangeRows({ rows, lastUpdated, license }, currencyOf = factbookCurrency) {
