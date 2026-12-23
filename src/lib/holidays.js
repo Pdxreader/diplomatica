@@ -142,5 +142,6 @@ export function regionalHolidays(id, year) {
   }
   const sort = (m) => [...m.values()].map((x) => ({ ...x, regions: x.regions.map(name).sort((a, b) => a.localeCompare(b)) })).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
   const working = regionCalendars(id).map(({ region, place, calendar }) => ({ code: region.code, place, name: region.name, weekend: region.weekend ? calendar.weekend_names : null, working_days: calendar.years.find((x) => x.year === +year)?.working_days })).sort((a, b) => a.name.localeCompare(b.name));
-  return { count: file.subdivisions.length, iso2: file.iso2, word: regionWord(id), only: sort(only), skipped: sort(skipped), working, api: `/v1/calendars/${id}/subdivisions.json`, example: placeCode(file.iso2, file.subdivisions[0]) };
+  const confirmed = file.subdivisions.filter((r) => r.confirmed_years?.[y]).map(name).sort((a, b) => a.localeCompare(b));
+  return { confirmed, count: file.subdivisions.length, iso2: file.iso2, word: regionWord(id), only: sort(only), skipped: sort(skipped), working, api: `/v1/calendars/${id}/subdivisions.json`, example: placeCode(file.iso2, file.subdivisions[0]) };
 }

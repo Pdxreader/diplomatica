@@ -213,7 +213,7 @@ export function createServer(loadJson) {
       calendar: raw.url, cite: raw.cite };
   }
 
-  // Holidays that only some regions keep in one year, grouped by holiday: "Cesar Chavez Day: US-CA".
+  // Holidays that only some regions keep in one year, grouped by holiday: "Farmworkers Day: US-CA".
   function regionalSummary(file, y) {
     const by = new Map();
     for (const r of file.subdivisions) for (const d of r.add) {

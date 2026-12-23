@@ -7,7 +7,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 8,
@@ -23,7 +23,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 8,
@@ -39,7 +39,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -59,7 +59,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
+  "note": "Holidays in England and Wales. Scotland and Northern Ireland have some different bank holidays. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API. Checked against the official list (GOV.UK: UK bank holidays)."
  },
  {
   "entity_id": "united-kingdom",
@@ -69,7 +69,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -98,7 +98,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.weekend_days",
   "value": {
@@ -116,13 +116,13 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 253,
   "value_num": 253,
   "unit": "days",
-  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. The dates match the official list for the year."
  },
  {
   "entity_id": "united-kingdom",
@@ -132,7 +132,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 253,

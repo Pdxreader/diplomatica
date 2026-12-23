@@ -28,7 +28,7 @@ export function GET() {
     `## ${W.kindsH}`, '', W.kindsIntro, '', ...Object.entries(W.kinds).map(([k, v]) => `- ${k}: ${v}`), '',
     `## ${W.statusH}`, '', W.statusIntro(cals.length), '', ...Object.entries(W.statuses).map(([k, v]) => `- ${k}: ${v}`), '',
     `## ${W.officialH}`, '', '| Place | Year | Status | Working days | Notice |', '| --- | --- | --- | --- | --- |',
-    ...official.map(({ c, y }) => `| ${c.entity.name} | ${y.year} | ${y.status} | ${y.working_days} | ${y.notice?.number ?? y.notice?.title ?? ''} ${y.notice?.url ?? ''} |`), '', W.nextNotice, '',
+    ...official.map(({ c, y }) => `| ${c.entity.name} | ${y.year} | ${y.status} | ${y.working_days} | ${[y.notice?.publisher, y.notice?.number ?? y.notice?.title].filter(Boolean).join(', ')} ${y.notice?.url ?? ''} |`), '', W.nextNotice, '',
     `## ${W.mcpH}`, '', W.mcpText, `MCP server: ${SITE}/mcp`, '',
     `## ${W.sourcesH}`, '', W.sourcesText, '', `## ${W.limitsH}`, '', W.limitsText, '',
   ];

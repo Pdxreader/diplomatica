@@ -54,16 +54,25 @@ export const regionList = (file) => (file?.subdivisions ?? []).map((r) => ({ cod
 // National calendar + one region -> a full calendar in the /v1/calendars/{id}.json shape.
 export function mergeSubdivision(national, file, region) {
   const drop = new Set(region.remove.map(key));
-  const tag = { status: file.status, source_id: file.source_id, license_id: file.license_id, regional: true };
-  const days = national.days.filter((d) => !drop.has(key(d))).concat(region.add.map((d) => ({ ...d, ...tag })));
+  const confirmed = region.confirmed_years ?? {};
+  const tag = (d) => ({ status: confirmed[d.date.slice(0, 4)]?.status ?? file.status, source_id: d.source_id ?? file.source_id, license_id: d.license_id ?? file.license_id, regional: true });
+  // A national row is as firm as the region's own official list for that year, where there is one.
+  const own = (d) => (confirmed[d.date.slice(0, 4)] ? { ...d, status: confirmed[d.date.slice(0, 4)].status } : d);
+  const days = national.days.filter((d) => !drop.has(key(d))).map(own).concat(region.add.map((d) => ({ ...d, ...tag(d) })));
   days.sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
   const weekend = region.weekend ?? national.weekend;
   const place = placeCode(file.iso2, region);
   const years = national.years.map((y) => {
     const inYear = days.filter((d) => d.date.startsWith(String(y.year)));
-    const regional = region.add.some((d) => d.date.startsWith(String(y.year))) || region.remove.some((d) => d.date.startsWith(String(y.year)));
-    return { ...y, working_days: workingDaysOf(y.year, weekend, inYear), makeup_workdays: inYear.filter((d) => d.kind === 'makeup_workday').length,
-      ...(regional && y.status !== 'predicted' ? { regional_status: 'predicted' } : {}) };
+    const counts = { working_days: workingDaysOf(y.year, weekend, inYear), makeup_workdays: inYear.filter((d) => d.kind === 'makeup_workday').length };
+    // The region's own official list decides its status. Without one, a region with holidays of
+    // its own is only predicted, even in a year when the national calendar is confirmed.
+    const mine = confirmed[y.year];
+    if (mine) return { ...y, ...counts, status: mine.status, notice: mine };
+    const differs = region.add.length > 0 || region.remove.length > 0;
+    if (!differs || y.status === 'predicted') return { ...y, ...counts };
+    const { notice, ...rest } = y;
+    return { ...rest, ...counts, status: 'predicted', regional_status: 'predicted', national_status: y.status, ...(notice ? { national_notice: notice } : {}) };
   });
   const sources = { ...national.sources };
   if (!sources[file.source_id] && file.source) sources[file.source_id] = file.source;
@@ -84,7 +93,8 @@ export function mergeSubdivision(national, file, region) {
     notes: [
       `Business-day calendar for ${name}: the national calendar plus days that only apply there, minus national days it does not keep.`,
       ...(national.notes ?? []).slice(0, 2),
-      'Regional rows carry "regional": true. Regional holidays are predicted from python-holidays rules; local authorities can add one-off days.',
+      `Regional rows carry "regional": true. ${Object.keys(confirmed).length ? `Checked against an official list for ${Object.keys(confirmed).join(', ')}; other years are` : 'Regional holidays are'} predicted from python-holidays rules; local authorities can add one-off days.`,
+      ...Object.entries(confirmed).filter(([, n]) => n.note).map(([y, n]) => `${y}: ${n.note}`),
     ],
     cite: `${name} business-day calendar ${years[0].year}-${years.at(-1).year}. Diplomatica Factbook, ${SITE}/v1/workdays/${place}/calendar, from ${Object.values(sources).map((s) => s.name).filter(Boolean).join(' and ')}.`,
   };

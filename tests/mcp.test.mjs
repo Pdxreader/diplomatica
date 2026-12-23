@@ -102,7 +102,7 @@ test('business-day tools take a state or province', { skip: !built && 'no dist/ 
   assert.equal(r.working, false);
   r = parse(await tool('get_holiday_calendar', { country: 'united-states', year: 2027 }));
   assert.ok(r.regions.length >= 50);
-  assert.ok(r.regional_holidays.some((h) => h.name === 'Cesar Chavez Day' && h.places.includes('US-CA')));
+  assert.ok(r.regional_holidays.some((h) => h.name === 'Farmworkers Day' && h.places.includes('US-CA')));
   r = await tool('is_working_day', { country: 'US', region: 'Atlantis', date: '2027-03-31' });
   assert.equal(r.isError, true);
 });

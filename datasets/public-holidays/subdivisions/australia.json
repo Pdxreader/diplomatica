@@ -11,11 +11,11 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "subdivisions": [
-  {"code":"ACT","name":"Australian Capital Territory","iso_3166_2":"AU-ACT",
+  {"code":"ACT","name":"Australian Capital Territory","iso_3166_2":"AU-ACT","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-03-10","kind":"holiday","name":"Canberra Day","holiday_id":"au-canberra-day"},
@@ -50,10 +50,9 @@
     {"date":"2028-10-02","kind":"holiday","name":"Labor Day","holiday_id":"au-labor-day","local_name":"Labour Day"}
    ],
    "remove": [
-    {"date":"2025-01-26","kind":"holiday","name":"Australia Day"},
-    {"date":"2027-04-25","kind":"holiday","name":"ANZAC Day"}
+    {"date":"2025-01-26","kind":"holiday","name":"Australia Day"}
    ]},
-  {"code":"NSW","name":"New South Wales","iso_3166_2":"AU-NSW",
+  {"code":"NSW","name":"New South Wales","iso_3166_2":"AU-NSW","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-04-19","kind":"holiday","name":"Easter Saturday","holiday_id":"au-easter-saturday"},
@@ -82,7 +81,7 @@
    "remove": [
     {"date":"2025-01-26","kind":"holiday","name":"Australia Day"}
    ]},
-  {"code":"NT","name":"Northern Territory","iso_3166_2":"AU-NT",
+  {"code":"NT","name":"Northern Territory","iso_3166_2":"AU-NT","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-04-19","kind":"holiday","name":"Easter Saturday","holiday_id":"au-easter-saturday"},
@@ -115,7 +114,7 @@
     {"date":"2025-01-26","kind":"holiday","name":"Australia Day"},
     {"date":"2027-04-25","kind":"holiday","name":"ANZAC Day"}
    ]},
-  {"code":"QLD","name":"Queensland","iso_3166_2":"AU-QLD",
+  {"code":"QLD","name":"Queensland","iso_3166_2":"AU-QLD","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-04-19","kind":"holiday","name":"Easter Saturday","holiday_id":"au-easter-saturday"},
@@ -144,7 +143,7 @@
     {"date":"2025-01-26","kind":"holiday","name":"Australia Day"},
     {"date":"2027-04-25","kind":"holiday","name":"ANZAC Day"}
    ]},
-  {"code":"SA","name":"South Australia","iso_3166_2":"AU-SA",
+  {"code":"SA","name":"South Australia","iso_3166_2":"AU-SA","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-03-10","kind":"holiday","name":"Adelaide Cup Day","holiday_id":"au-adelaide-cup-day"},
@@ -183,7 +182,7 @@
     {"date":"2027-12-26","kind":"holiday","name":"Boxing Day"},
     {"date":"2028-12-26","kind":"holiday","name":"Boxing Day"}
    ]},
-  {"code":"TAS","name":"Tasmania","iso_3166_2":"AU-TAS",
+  {"code":"TAS","name":"Tasmania","iso_3166_2":"AU-TAS","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-03-10","kind":"holiday","name":"Eight Hours Day","holiday_id":"au-eight-hours-day"},
@@ -242,7 +241,7 @@
    "remove": [
     {"date":"2025-01-26","kind":"holiday","name":"Australia Day"}
    ]},
-  {"code":"WA","name":"Western Australia","iso_3166_2":"AU-WA",
+  {"code":"WA","name":"Western Australia","iso_3166_2":"AU-WA","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-03-03","kind":"holiday","name":"Labor Day","holiday_id":"au-labor-day","local_name":"Labour Day"},
@@ -300,7 +299,7 @@
    "remove": [
     {"date":"2025-01-26","kind":"holiday","name":"Australia Day"}
    ]},
-  {"code":"Brisbane","name":"City of Brisbane",
+  {"code":"Brisbane","name":"City of Brisbane","confirmed_years":{"2027":{"status":"announced","title":"2027 public holidays","title_en":"2027 public holidays","publisher":"Fair Work Ombudsman","url":"https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays","checked":"2026-12-23","note":"Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."}},
    "add": [
     {"date":"2025-01-27","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},
     {"date":"2025-04-19","kind":"holiday","name":"Easter Saturday","holiday_id":"au-easter-saturday"},

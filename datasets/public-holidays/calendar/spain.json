@@ -15,9 +15,22 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "gazetted",
+   "title": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027",
+   "title_en": "Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027",
+   "number": "BOE-A-2026-21254",
+   "publisher": "Boletín Oficial del Estado",
+   "published": "2026-10-13",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "checked": "2026-12-23",
+   "note": "Each town also sets up to two local holidays of its own, which are not included."
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"es-new-year-s-day","local_name":"Año Nuevo"},
   {"date":"2025-01-06","kind":"holiday","name":"Epiphany","holiday_id":"es-epiphany","local_name":"Epifanía del Señor"},
