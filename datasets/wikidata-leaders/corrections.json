@@ -347,5 +347,15 @@
     "office": "Co-Princes of Andorra",
     "checked": "2026-12-22",
     "evidence": "https://en.wikipedia.org/wiki/Co-princes_of_Andorra"
+  },
+  {
+    "entity_id": "laos",
+    "role": "hog",
+    "replaces": "Q104914585",
+    "name": "Saleumxay Kommasith",
+    "office": "Prime Minister of Laos",
+    "start": "2026-10-05",
+    "checked": "2026-12-22",
+    "evidence": "https://kpl.gov.la/En/detail.aspx?id=107870"
   }
 ]

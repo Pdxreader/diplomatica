@@ -507,5 +507,14 @@
     "name": "Gemma Arias-Vasquez",
     "checked": "2026-12-22",
     "evidence": "https://euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
+  },
+  {
+    "entity_id": "laos",
+    "role": "hog",
+    "person": "Q25999464",
+    "name": "Saleumxay Kommasith",
+    "start": "2026-10-05",
+    "checked": "2026-12-22",
+    "evidence": "https://kpl.gov.la/En/detail.aspx?id=107870"
   }
 ]
