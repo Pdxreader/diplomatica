@@ -4893,7 +4893,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "5 years"
+          "text": "15 years"
         }
       ]
     },
@@ -4905,10 +4905,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Either parent has passed on citizenship since 2004, and dual citizenship has been allowed since 2003.",
+    "note": "Either parent has passed on citizenship since 2004, dual citizenship is allowed, and the residence rule is 15 years under the 2021 nationality law.",
     "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Rwandan nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Rwandan_nationality_law"
+    "release": "Rwanda, Ministerial Order relating to Rwandan nationality",
+    "url": "https://www.migration.gov.rw/fileadmin/user_upload/pdf_files/ministerial_order_relating_to_rwandan_nationality1.pdf"
   },
   {
     "entity_id": "madagascar",
@@ -5073,7 +5073,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "5 years"
+          "text": "10 years"
         }
       ]
     },
@@ -5085,10 +5085,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Dual citizenship has been allowed since the 2004 constitution.",
+    "note": "Mozambicans do not lose their citizenship by holding another one, though Mozambique gives the other citizenship no effect at home. The residence rule is 10 years. Both are in the 2004 constitution.",
     "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Mozambican nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Mozambican_nationality_law"
+    "release": "Constitution of Mozambique, articles 27, 31 and 33",
+    "url": "https://www.wipo.int/wipolex/fr/text/496909"
   },
   {
     "entity_id": "angola",
@@ -10546,7 +10546,7 @@
       "items": [
         {
           "label": "chief of mission",
-          "text": "Ambassador (vacant)"
+          "text": "Ambassador Paul WATZLAVICK (confirmed 20 December 2026)"
         },
         {
           "label": "embassy",
@@ -10574,14 +10574,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-22",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The Factbook text predates this change.",
+    "note": "The US Senate confirmed a new ambassador on 20 December 2026.",
     "retrieved_at": "2026-12-22",
-    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
-    "url": "https://afsa.org/list-ambassadorial-appointments"
+    "release": "US Senate, nominations confirmed",
+    "url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
   },
   {
     "entity_id": "venezuela",
@@ -15051,7 +15051,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "8 years"
+          "text": "7 years"
         }
       ]
     },
@@ -15063,10 +15063,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Dual citizenship is allowed. The rest of the entry is the CIA World Factbook, final edition.",
+    "note": "Dual citizenship is allowed, and the residence rule is 7 years. The rest of the entry is the CIA World Factbook, final edition.",
     "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Nationality law of North Macedonia\"",
-    "url": "https://en.wikipedia.org/wiki/Macedonian_nationality_law"
+    "release": "North Macedonia, Law on Citizenship (consolidated text with amendment 67/22), articles 2 and 7",
+    "url": "https://www.refworld.org/sites/default/files/2026-10/law_on_citizenship_amended_as_of_2016.pdf"
   },
   {
     "entity_id": "monaco",
@@ -15913,7 +15913,7 @@
       "items": [
         {
           "label": "chief of mission",
-          "text": "Ambassador (vacant)"
+          "text": "Ambassador Peter McCOY (confirmed 20 December 2026)"
         },
         {
           "label": "embassy",
@@ -15945,10 +15945,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The ambassador named by the Factbook has left, and the association lists the post as vacant. The rest of the entry is the CIA World Factbook, final edition.",
+    "note": "The US Senate confirmed a new ambassador on 20 December 2026. The rest of the entry is the CIA World Factbook, final edition.",
     "retrieved_at": "2026-12-22",
-    "release": "American Foreign Service Association, list of ambassadorial appointments",
-    "url": "https://afsa.org/list-ambassadorial-appointments"
+    "release": "US Senate, nominations confirmed",
+    "url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
   },
   {
     "entity_id": "north-macedonia",
@@ -18827,7 +18827,7 @@
       "items": [
         {
           "label": "chief of mission",
-          "text": "Ambassador (vacant); note - the US Ambassador to Fiji is usually accredited to Tonga as well; a nominee, Justin BYTHEWAY, was awaiting Senate confirmation in November 2026"
+          "text": "Ambassador Justin BYTHEWAY (confirmed 20 December 2026)"
         },
         {
           "label": "embassy",
@@ -18843,10 +18843,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The Factbook text predates this change.",
+    "note": "The US Senate confirmed a new ambassador on 20 December 2026.",
     "retrieved_at": "2026-12-22",
-    "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
-    "url": "https://afsa.org/list-ambassadorial-appointments"
+    "release": "US Senate, nominations confirmed",
+    "url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
   },
   {
     "entity_id": "solomon-islands",
@@ -23198,7 +23198,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "7 years"
+          "text": "5 years"
         }
       ]
     },
@@ -23210,10 +23210,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Turkmenistan does not recognize dual citizenship.",
+    "note": "Turkmenistan does not recognize dual citizenship. The 2013 law set the residence rule at 5 years.",
     "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Turkmen nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Turkmen_nationality_law"
+    "release": "Turkmenistan, Law on Citizenship (2013, as amended in 2018), articles 5 and 12",
+    "url": "https://www.refworld.org/sites/default/files/2026-07/turkmenistan_zakon_o_grazhdanstve_turkmenistana_amended_as_of_2018_law_of_2013_on_citizenship.pdf"
   },
   {
     "entity_id": "uzbekistan",
@@ -25059,7 +25059,7 @@
         },
         {
           "label": "head of government",
-          "text": "Prime Minister SONEXAY (also spelled SONXAI) Siphandon (since 30 December 2022)"
+          "text": "Prime Minister SALEUMXAY Kommasith (since 5 October 2026)"
         },
         {
           "label": "cabinet",
@@ -25075,7 +25075,7 @@
         },
         {
           "label": "election results",
-          "text": "<em><br>2026: </em>THONGLOUN Sisoulith (LPRP) reelected president and SONEXAY Siphandone (LPRP) reelected prime minister by the National Assembly<br><em><br>2021: </em>THONGLOUN Sisoulith (LPRP) elected president; National Assembly vote - 161-1; PHANKHAM Viphavanh (LPRP) elected prime minister; National Assembly vote - 158-3<br><br><em>2016:</em> BOUNNHANG Vorachit (LPRP) elected president; percent of National Assembly vote - NA; THONGLOUN Sisoulith (LPRP) elected prime minister; percent of National Assembly vote - NA"
+          "text": "<em><br>2026: </em>THONGLOUN Sisoulith (LPRP) reelected president and SONEXAY Siphandone (LPRP) reelected prime minister by the National Assembly on 23 March 2026; SALEUMXAY Kommasith approved as prime minister on 5 October 2026, National Assembly vote - 158-0<br><em><br>2021: </em>THONGLOUN Sisoulith (LPRP) elected president; National Assembly vote - 161-1; PHANKHAM Viphavanh (LPRP) elected prime minister; National Assembly vote - 158-3<br><br><em>2016:</em> BOUNNHANG Vorachit (LPRP) elected president; percent of National Assembly vote - NA; THONGLOUN Sisoulith (LPRP) elected prime minister; percent of National Assembly vote - NA"
         },
         {
           "label": "expected date of next election",
@@ -25091,10 +25091,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The new National Assembly voted on 23 March 2026.",
+    "note": "The new National Assembly voted on 23 March 2026 and approved a new prime minister on 5 October 2026.",
     "retrieved_at": "2026-12-22",
-    "release": "Lao News Agency (KPL), March 2026",
-    "url": "https://kpl.gov.la/detail.aspx?id=97501"
+    "release": "Lao News Agency (KPL), 5 October 2026",
+    "url": "https://kpl.gov.la/En/detail.aspx?id=107870"
   },
   {
     "entity_id": "macau",
@@ -27645,7 +27645,7 @@
       "items": [
         {
           "label": "chief of mission",
-          "text": "Ambassador (vacant); Chargé d’Affaires Joy M. SAKURAI (as of December 2026)"
+          "text": "Ambassador William GRAYSON (confirmed 20 December 2026)"
         },
         {
           "label": "embassy",
@@ -27685,10 +27685,10 @@
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The post is vacant; updates who leads the embassy.",
+    "note": "The US Senate confirmed a new ambassador on 20 December 2026.",
     "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"List of ambassadors of the United States\"",
-    "url": "https://en.wikipedia.org/wiki/List_of_ambassadors_of_the_United_States"
+    "release": "US Senate, nominations confirmed",
+    "url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
   },
   {
     "entity_id": "laos",

@@ -95,7 +95,7 @@ export function capitalName(e, lang) {
 
 // Leaders shown from sources other than Wikidata (the US page uses official US sites),
 // with their Wikidata ids, so scripts/i18n/wikidata-names.mjs fetches their names too.
-export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885', 'Mamitiana Rajaonarison': 'Q138678989',
+export const EXTRA_PEOPLE = { 'Donald J. Trump': 'Q22686', 'Gadi Eisenkot': 'Q796885', 'Mamitiana Rajaonarison': 'Q138678989', 'Saleumxay Kommasith': 'Q25999464',
   'Chris Thomas': 'Q112577965', 'Željka Cvijanović': 'Q5528031', 'Lyndon Farnham': 'Q12057510', 'Gerardo Giovagnoli': 'Q141538307', 'William Casali': 'Q141531158',
   'Luca Beccari': 'Q15998324', 'Aleksandar Čupić': 'Q142195374', 'Justina Shiroka Pula': 'Q124608726', 'Albin Kurti': 'Q441633',
   'Josep-Lluís Serrano Pentinat': 'Q93244592', 'Emmanuel Macron': 'Q3052772' };
