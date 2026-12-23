@@ -1,5 +1,75 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "croatia",
+  "field_key": "military.conscription",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": {
+    "text": "No, volunteers only",
+    "code": "V"
+   }
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": {
+    "text": "Yes, compulsory",
+    "code": "C"
+   },
+   "release": "Croatian Ministry of Defence: Croatia introduces mandatory military service",
+   "url": "https://www.morh.hr/en/croatia-introduces-mandatory-military-service/"
+  },
+  "commit": "daa6822"
+ },
+ {
+  "date": "2026-12-23",
+  "entity_id": "croatia",
+  "field_key": "military.service_age_and_obligation",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "18-29 years of age for voluntary military service for men and women; conscription abolished in 2008 but will be reinstated in 2026 when it will become mandatory for men aged 19-29 to undergo two months of basic military training (2025)",
+    "note": "as of 2024, women comprised about 14% of the military's full-time personnel"
+   },
+   "value_num": 18,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "18-29 years of age for voluntary military service for men and women; conscription, abolished in 2008, was reinstated in 2026 and is mandatory for men, who undergo two months of basic military training (2026)",
+    "note": "as of 2024, women comprised about 14% of the military's full-time personnel"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Croatian Ministry of Defence: Croatia introduces mandatory military service",
+   "url": "https://www.morh.hr/en/croatia-introduces-mandatory-military-service/"
+  },
+  "commit": "daa6822"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "croatia",
   "field_key": "economy.economic_overview",

@@ -1,5 +1,66 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "montenegro",
+  "field_key": "geography.elevation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Zia Kolata 2,534 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "Adriatic Sea 0 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "1,086 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Zla Kolata 2,534 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "Adriatic Sea 0 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "1,086 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia: Zla Kolata",
+   "url": "https://en.wikipedia.org/wiki/Zla_Kolata"
+  },
+  "commit": "daa6822"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "montenegro",
   "field_key": "communications.internet_users",
