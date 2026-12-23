@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "url": "https://www.wikidata.org/",
   "license_id": "cc0-1.0",
-  "retrieved_at": "2026-12-11",
+  "retrieved_at": "2026-12-23",
   "note": "Capital and leader names in each site language, from Wikidata labels. Country names come from Unicode CLDR.",
   "entities": {},
   "capitals": {
@@ -725,6 +725,18 @@
       "fr": "San Salvador",
       "pt": "San Salvador",
       "de": "San Salvador"
+    },
+    "equatorial-guinea": {
+      "qid": "Q1140136",
+      "en": "Ciudad de la Paz",
+      "es": "Ciudad de la Paz",
+      "zh": "拉巴斯城",
+      "ja": "ラパス",
+      "ko": "오얄라",
+      "ar": "سيوداد دي لا باز",
+      "fr": "Ciudad de la Paz",
+      "pt": "Ciudad de la Paz",
+      "de": "Ciudad de la Paz"
     },
     "eritrea": {
       "qid": "Q3642",
@@ -1738,6 +1750,15 @@
       "fr": "Saïpan",
       "de": "Saipan"
     },
+    "norway": {
+      "qid": "Q585",
+      "en": "Oslo",
+      "zh": "奥斯陆",
+      "ja": "オスロ",
+      "ko": "오슬로",
+      "ar": "أوسلو",
+      "de": "Oslo"
+    },
     "oman": {
       "qid": "Q3826",
       "en": "Muscat",
@@ -2444,7 +2465,7 @@
       "ar": "عشق آباد",
       "fr": "Achgabat",
       "pt": "Asgabate",
-      "de": "Aşgabat"
+      "de": "Aschgabat"
     },
     "tuvalu": {
       "qid": "Q34126",
@@ -2558,10 +2579,10 @@
       "qid": "Q1533",
       "en": "Caracas",
       "es": "Caracas",
-      "zh": "加拉加斯",
+      "zh": "卡拉卡斯",
       "ja": "カラカス",
       "ko": "카라카스",
-      "ar": "كراكاس",
+      "ar": "كاراكاس",
       "fr": "Caracas",
       "pt": "Caracas",
       "de": "Caracas"
@@ -2637,30 +2658,6 @@
       "fr": "Harare",
       "pt": "Harare",
       "de": "Harare"
-    },
-    "equatorial-guinea": {
-      "qid": "Q1140136",
-      "en": "Ciudad de la Paz",
-      "es": "Ciudad de la Paz",
-      "zh": "拉巴斯城",
-      "ja": "ラパス",
-      "ko": "오얄라",
-      "ar": "سيوداد دي لا باز",
-      "fr": "Ciudad de la Paz",
-      "pt": "Ciudad de la Paz",
-      "de": "Ciudad de la Paz"
-    },
-    "burma": {
-      "qid": "Q37400",
-      "en": "Naypyidaw",
-      "es": "Naipyidó",
-      "zh": "内比都",
-      "ja": "ネピドー",
-      "ko": "네피도",
-      "ar": "نايبيداو",
-      "fr": "Naypyidaw",
-      "pt": "Nepiedó",
-      "de": "Naypyidaw"
     }
   },
   "people": {
@@ -2708,6 +2705,28 @@
       "pt": "Luiz Inácio Lula da Silva",
       "de": "Luiz Inácio Lula da Silva"
     },
+    "Q43274": {
+      "en": "Charles III",
+      "es": "Carlos III del Reino Unido",
+      "zh": "查尔斯三世",
+      "ja": "チャールズ3世",
+      "ko": "찰스 3세",
+      "ar": "تشارلز الثالث",
+      "fr": "Charles III",
+      "pt": "Charles III do Reino Unido",
+      "de": "Charles III."
+    },
+    "Q57319": {
+      "en": "Norodom Sihamoni",
+      "es": "Norodom Sihamoní",
+      "zh": "诺罗敦·西哈莫尼",
+      "ja": "ノロドム・シハモニ",
+      "ko": "노로돔 시하모니",
+      "ar": "نورودوم سيهاموني",
+      "fr": "Norodom Sihamoni",
+      "pt": "Norodom Sihamoni",
+      "de": "Norodom Sihamoni"
+    },
     "Q57327": {
       "en": "Hassanal Bolkiah I of Brunei",
       "es": "Muda Hassanal Bolkiah",
@@ -2718,6 +2737,17 @@
       "fr": "Hassanal Bolkiah",
       "pt": "Hassanal Bolkiah",
       "de": "Hassanal Bolkiah"
+    },
+    "Q57272": {
+      "en": "Paul Biya",
+      "es": "Paul Biya",
+      "zh": "保羅·比亞",
+      "ja": "ポール・ビヤ",
+      "ko": "폴 비야",
+      "ar": "بول بيا",
+      "fr": "Paul Biya",
+      "pt": "Paul Biya",
+      "de": "Paul Biya"
     },
     "Q57348": {
       "en": "Isaias Afwerki",
@@ -2741,16 +2771,16 @@
       "pt": "Hamad bin Isa al-Khalifa",
       "de": "Hamad bin Isa Al Chalifa"
     },
-    "Q43274": {
-      "en": "Charles III",
-      "es": "Carlos III del Reino Unido",
-      "zh": "查尔斯三世",
-      "ja": "チャールズ3世",
-      "ko": "찰스 3세",
-      "ar": "تشارلز الثالث",
-      "fr": "Charles III",
-      "pt": "Charles III do Reino Unido",
-      "de": "Charles III."
+    "Q57371": {
+      "en": "Ilham Aliyev",
+      "es": "Ilham Alíyev",
+      "zh": "伊利哈姆·阿利耶夫",
+      "ja": "イルハム・アリエフ",
+      "ko": "일함 알리예프",
+      "ar": "إلهام علييف",
+      "fr": "Ilham Aliyev",
+      "pt": "Ilham Aliyev",
+      "de": "İlham Əliyev"
     },
     "Q57376": {
       "en": "Jigme Khesar Namgyel Wangchuck",
@@ -2762,17 +2792,6 @@
       "fr": "Jigme Khesar Namgyel Wangchuck",
       "pt": "Jigme Khesar Namgyal Wangchuck",
       "de": "Jigme Khesar Namgyel Wangchuck"
-    },
-    "Q57371": {
-      "en": "Ilham Aliyev",
-      "es": "Ilham Alíyev",
-      "zh": "伊利哈姆·阿利耶夫",
-      "ja": "イルハム・アリエフ",
-      "ko": "일함 알리예프",
-      "ar": "إلهام علييف",
-      "fr": "Ilham Aliyev",
-      "pt": "Ilham Aliyev",
-      "de": "İlham Əliyev"
     },
     "Q57385": {
       "en": "Teodoro Obiang",
@@ -2796,61 +2815,6 @@
       "pt": "Ismaïl Omar Guelleh",
       "de": "Ismaïl Omar Guelleh"
     },
-    "Q57272": {
-      "en": "Paul Biya",
-      "es": "Paul Biya",
-      "zh": "保羅·比亞",
-      "ja": "ポール・ビヤ",
-      "ko": "폴 비야",
-      "ar": "بول بيا",
-      "fr": "Paul Biya",
-      "pt": "Paul Biya",
-      "de": "Paul Biya"
-    },
-    "Q57319": {
-      "en": "Norodom Sihamoni",
-      "es": "Norodom Sihamoní",
-      "zh": "诺罗敦·西哈莫尼",
-      "ja": "ノロドム・シハモニ",
-      "ko": "노로돔 시하모니",
-      "ar": "نورودوم سيهاموني",
-      "fr": "Norodom Sihamoni",
-      "pt": "Norodom Sihamoni",
-      "de": "Norodom Sihamoni"
-    },
-    "Q57758": {
-      "en": "Faustin-Archange Touadéra",
-      "es": "Faustin-Archange Touadéra",
-      "zh": "福斯坦-阿尔尚热·图瓦德拉",
-      "ja": "フォスタン＝アルシャンジュ・トゥアデラ",
-      "ko": "포스탱아르샹주 투아데라",
-      "ar": "فوستان آرشانج تواديرا",
-      "fr": "Faustin-Archange Touadéra",
-      "pt": "Faustin-Archange Touadéra",
-      "de": "Faustin-Archange Touadéra"
-    },
-    "Q57823": {
-      "en": "Roosevelt Skerrit",
-      "es": "Roosevelt Skerrit",
-      "zh": "羅斯福·斯凱里特",
-      "ja": "ルーズベルト・スカーリット",
-      "ko": "루스벨트 스케릿",
-      "ar": "روزفلت سكريت",
-      "fr": "Roosevelt Skerrit",
-      "pt": "Roosevelt Skerrit",
-      "de": "Roosevelt Skerrit"
-    },
-    "Q57413": {
-      "en": "Alassane Ouattara",
-      "es": "Alassane Ouattara",
-      "zh": "阿拉萨内·瓦塔拉",
-      "ja": "アラサン・ワタラ",
-      "ko": "알라산 우아타라",
-      "ar": "الحسن واتارا",
-      "fr": "Alassane Ouattara",
-      "pt": "Alassane Ouattara",
-      "de": "Alassane Ouattara"
-    },
     "Q57649": {
       "en": "José Maria Neves",
       "es": "José Maria Neves",
@@ -2872,6 +2836,71 @@
       "fr": "Zoran Milanović",
       "pt": "Zoran Milanović",
       "de": "Zoran Milanović"
+    },
+    "Q57758": {
+      "en": "Faustin-Archange Touadéra",
+      "es": "Faustin-Archange Touadéra",
+      "zh": "福斯坦-阿尔尚热·图瓦德拉",
+      "ja": "フォスタン＝アルシャンジュ・トゥアデラ",
+      "ko": "포스탱아르샹주 투아데라",
+      "ar": "فوستان آرشانج تواديرا",
+      "fr": "Faustin-Archange Touadéra",
+      "pt": "Faustin-Archange Touadéra",
+      "de": "Faustin-Archange Touadéra"
+    },
+    "Q57413": {
+      "en": "Alassane Ouattara",
+      "es": "Alassane Ouattara",
+      "zh": "阿拉萨内·瓦塔拉",
+      "ja": "アラサン・ワタラ",
+      "ko": "알라산 우아타라",
+      "ar": "الحسن واتارا",
+      "fr": "Alassane Ouattara",
+      "pt": "Alassane Ouattara",
+      "de": "Alassane Ouattara"
+    },
+    "Q57823": {
+      "en": "Roosevelt Skerrit",
+      "es": "Roosevelt Skerrit",
+      "zh": "羅斯福·斯凱里特",
+      "ja": "ルーズベルト・スカーリット",
+      "ko": "루스벨트 스케릿",
+      "ar": "روزفلت سكريت",
+      "fr": "Roosevelt Skerrit",
+      "pt": "Roosevelt Skerrit",
+      "de": "Roosevelt Skerrit"
+    },
+    "Q58140": {
+      "en": "Salman bin Hamad, Crown Prince of Bahrain",
+      "es": "Salman bin Hamad bin Isa al Khalifa",
+      "zh": "萨勒曼·本·哈迈德·本·伊萨·阿勒哈利法",
+      "ja": "シェイク・サルマン・ビン・ハマド・アール・ハリーファ",
+      "ar": "سلمان بن حمد آل خليفة",
+      "fr": "Salman bin Hamad bin Isa Al Khalifa",
+      "pt": "Salman bin Hamad bin Isa Al Khalifa",
+      "de": "Salman bin Hamad bin Isa Al Chalifa"
+    },
+    "Q78869": {
+      "en": "Alexander Van der Bellen",
+      "es": "Alexander Van der Bellen",
+      "zh": "亞歷山大·范德貝倫",
+      "ja": "アレキサンダー・ファン・デル・ベレン",
+      "ko": "알렉산더 판데어벨렌",
+      "ar": "ألكسندر فان دير بيلين",
+      "fr": "Alexander Van der Bellen",
+      "pt": "Alexander van der Bellen",
+      "de": "Alexander Van der Bellen"
+    },
+    "Q154952": {
+      "en": "William Alexander of the Netherlands",
+      "es": "Guillermo Alejandro de los Países Bajos",
+      "zh": "威廉-亚历山大",
+      "ja": "ウィレム＝アレクサンダー",
+      "ko": "빌럼알렉산더르",
+      "ar": "فيليم ألكسندر",
+      "fr": "Willem-Alexander des Pays-Bas",
+      "pt": "Guilherme Alexandre dos Países Baixos",
+      "de": "Willem-Alexander"
     },
     "Q155004": {
       "en": "Philippe of Belgium",
@@ -2906,16 +2935,6 @@
       "pt": "Abdul Fatah Khalil Al-Sisi",
       "de": "Abd al-Fattah as-Sisi"
     },
-    "Q58140": {
-      "en": "Salman bin Hamad, Crown Prince of Bahrain",
-      "es": "Salman bin Hamad bin Isa al Khalifa",
-      "zh": "萨勒曼·本·哈迈德·本·伊萨·阿勒哈利法",
-      "ja": "シェイク・サルマン・ビン・ハマド・アール・ハリーファ",
-      "ar": "سلمان بن حمد آل خليفة",
-      "fr": "Salman bin Hamad bin Isa Al Khalifa",
-      "pt": "Salman bin Hamad bin Isa Al Khalifa",
-      "de": "Salman bin Hamad bin Isa Al Chalifa"
-    },
     "Q316901": {
       "en": "Edi Rama",
       "es": "Edi Rama",
@@ -2938,28 +2957,6 @@
       "pt": "Anthony Albanese",
       "de": "Anthony Albanese"
     },
-    "Q78869": {
-      "en": "Alexander Van der Bellen",
-      "es": "Alexander Van der Bellen",
-      "zh": "亞歷山大·范德貝倫",
-      "ja": "アレキサンダー・ファン・デル・ベレン",
-      "ko": "알렉산더 판데어벨렌",
-      "ar": "ألكسندر فان دير بيلين",
-      "fr": "Alexander Van der Bellen",
-      "pt": "Alexander van der Bellen",
-      "de": "Alexander Van der Bellen"
-    },
-    "Q154952": {
-      "en": "William Alexander of the Netherlands",
-      "es": "Guillermo Alejandro de los Países Bajos",
-      "zh": "威廉-亚历山大",
-      "ja": "ウィレム＝アレクサンダー",
-      "ko": "빌럼알렉산더르",
-      "ar": "فيليم ألكسندر",
-      "fr": "Willem-Alexander des Pays-Bas",
-      "pt": "Guilherme Alexandre dos Países Baixos",
-      "de": "Willem-Alexander"
-    },
     "Q336599": {
       "en": "Bart De Wever",
       "es": "Bart De Wever",
@@ -2970,6 +2967,16 @@
       "fr": "Bart De Wever",
       "pt": "Bart De Wever",
       "de": "Bart De Wever"
+    },
+    "Q387491": {
+      "en": "Borjana Krišto",
+      "es": "Borjana Krišto",
+      "zh": "博里亚娜·克里什托",
+      "ja": "ボリャナ・クリシュト",
+      "ar": "بوريانا كريشتو",
+      "fr": "Borjana Krišto",
+      "pt": "Borjana Krišto",
+      "de": "Borjana Krišto"
     },
     "Q433338": {
       "en": "Iliana Iotova",
@@ -2993,15 +3000,16 @@
       "pt": "Azali Assoumani",
       "de": "Azali Assoumani"
     },
-    "Q387491": {
-      "en": "Borjana Krišto",
-      "es": "Borjana Krišto",
-      "zh": "博里亚娜·克里什托",
-      "ja": "ボリャナ・クリシュト",
-      "ar": "بوريانا كريشتو",
-      "fr": "Borjana Krišto",
-      "pt": "Borjana Krišto",
-      "de": "Borjana Krišto"
+    "Q1004037": {
+      "en": "Frederik X of Denmark",
+      "es": "Federico X de Dinamarca",
+      "zh": "弗雷德里克十世",
+      "ja": "フレデリック10世",
+      "ko": "프레데리크 10세",
+      "ar": "فريدريك العاشر",
+      "fr": "Frédéric X de Danemark",
+      "pt": "Frederico X da Dinamarca",
+      "de": "Frederik X. von Dänemark"
     },
     "Q1268462": {
       "en": "Mike Eman",
@@ -3024,16 +3032,16 @@
       "pt": "Kristen Michal",
       "de": "Kristen Michal"
     },
-    "Q1004037": {
-      "en": "Frederik X of Denmark",
-      "es": "Federico X de Dinamarca",
-      "zh": "弗雷德里克十世",
-      "ja": "フレデリック10世",
-      "ko": "프레데리크 10세",
-      "ar": "فريدريك العاشر",
-      "fr": "Frédéric X de Danemark",
-      "pt": "Frederico X da Dinamarca",
-      "de": "Frederik X. von Dänemark"
+    "Q2080040": {
+      "en": "Petr Pavel",
+      "es": "Petr Pavel",
+      "zh": "彼得·帕維爾",
+      "ja": "ペトル・パヴェル",
+      "ko": "페트르 파벨",
+      "ar": "بيتر بيفل",
+      "fr": "Petr Pavel",
+      "pt": "Petr Pavel",
+      "de": "Petr Pavel"
     },
     "Q2821166": {
       "en": "Abdelmadjid Tebboune",
@@ -3046,17 +3054,6 @@
       "pt": "Abdelmadjid Tebboune",
       "de": "Abdelmadjid Tebboune"
     },
-    "Q3434569": {
-      "en": "Robert Beugré Mambé",
-      "es": "Robert Beugré Mambé",
-      "zh": "罗贝尔·伯格雷·芒贝",
-      "ja": "ロベール・マンベ",
-      "ko": "로베르 뵈그레 망베",
-      "ar": "روبرت بوجري مامبي",
-      "fr": "Robert Beugré Mambé",
-      "pt": "Robert Beugré Mambé",
-      "de": "Robert Beugré Mambé"
-    },
     "Q1932603": {
       "en": "Miguel Díaz-Canel",
       "es": "Miguel Díaz-Canel",
@@ -3068,16 +3065,16 @@
       "pt": "Miguel Díaz-Canel",
       "de": "Miguel Díaz-Canel"
     },
-    "Q2080040": {
-      "en": "Petr Pavel",
-      "es": "Petr Pavel",
-      "zh": "彼得·帕維爾",
-      "ja": "ペトル・パヴェル",
-      "ko": "페트르 파벨",
-      "ar": "بيتر بيفل",
-      "fr": "Petr Pavel",
-      "pt": "Petr Pavel",
-      "de": "Petr Pavel"
+    "Q3553274": {
+      "en": "Vahagn Khachatryan",
+      "es": "Vahagn Jachaturián",
+      "zh": "瓦哈根·哈恰图良",
+      "ja": "ヴァハグン・ハチャトゥリアン",
+      "ko": "Vahagn Khachatryan",
+      "ar": "فاهاجن خاتشاتوريان",
+      "fr": "Vahagn Khatchatrian",
+      "pt": "Vahagn Khachaturyan",
+      "de": "Wahagn Chatschaturjan"
     },
     "Q4414390": {
       "en": "Li Qiang",
@@ -3090,17 +3087,6 @@
       "pt": "Li Qiang",
       "de": "Li Qiang"
     },
-    "Q5937916": {
-      "en": "José Antonio Kast",
-      "es": "José Antonio Kast",
-      "zh": "何塞·安东尼奥·卡斯特",
-      "ja": "ホセ・アントニオ・カスト",
-      "ko": "호세 안토니오 카스트",
-      "ar": "خوسيه أنطونيو كاست",
-      "fr": "José Antonio Kast",
-      "pt": "José Antonio Kast",
-      "de": "José Antonio Kast"
-    },
     "Q3462649": {
       "en": "Min Aung Hlaing",
       "es": "Min Aung Hlaing",
@@ -3112,26 +3098,16 @@
       "pt": "Min Aung Hlaing",
       "de": "Min Aung Hlaing"
     },
-    "Q6266369": {
-      "en": "Johnny Briceño",
-      "es": "Johnny Briceño",
-      "zh": "胡安·安东尼奥·布里塞尼奥",
-      "ja": "ジョニー・ブリセーニョ",
-      "ko": "조니 브리세뇨",
-      "ar": "جوني بريسينو",
-      "fr": "Johnny Briceño",
-      "pt": "Johnny Briceño",
-      "de": "Johnny Briceño"
-    },
-    "Q6766871": {
-      "en": "Mark Brown",
-      "es": "Mark Brown",
-      "zh": "馬克·布朗",
-      "ja": "マーク・ブラウン",
-      "ko": "마크 브라운",
-      "fr": "Mark Brown",
-      "pt": "Mark Brown",
-      "de": "Mark Brown"
+    "Q3434569": {
+      "en": "Robert Beugré Mambé",
+      "es": "Robert Beugré Mambé",
+      "zh": "罗贝尔·伯格雷·芒贝",
+      "ja": "ロベール・マンベ",
+      "ko": "로베르 뵈그레 망베",
+      "ar": "روبرت بوجري مامبي",
+      "fr": "Robert Beugré Mambé",
+      "pt": "Robert Beugré Mambé",
+      "de": "Robert Beugré Mambé"
     },
     "Q6827147": {
       "en": "Mia Mottley",
@@ -3164,16 +3140,37 @@
       "pt": "Nikol Pashinyan",
       "de": "Nikol Paschinjan"
     },
-    "Q3553274": {
-      "en": "Vahagn Khachatryan",
-      "es": "Vahagn Jachaturián",
-      "zh": "瓦哈根·哈恰图良",
-      "ja": "ヴァハグン・ハチャトゥリアン",
-      "ko": "Vahagn Khachatryan",
-      "ar": "فاهاجن خاتشاتوريان",
-      "fr": "Vahagn Khatchatrian",
-      "pt": "Vahagn Khachaturyan",
-      "de": "Wahagn Chatschaturjan"
+    "Q5937916": {
+      "en": "José Antonio Kast",
+      "es": "José Antonio Kast",
+      "zh": "何塞·安东尼奥·卡斯特",
+      "ja": "ホセ・アントニオ・カスト",
+      "ko": "호세 안토니오 카스트",
+      "ar": "خوسيه أنطونيو كاست",
+      "fr": "José Antonio Kast",
+      "pt": "José Antonio Kast",
+      "de": "José Antonio Kast"
+    },
+    "Q6266369": {
+      "en": "Johnny Briceño",
+      "es": "Johnny Briceño",
+      "zh": "胡安·安东尼奥·布里塞尼奥",
+      "ja": "ジョニー・ブリセーニョ",
+      "ko": "조니 브리세뇨",
+      "ar": "جوني بريسينو",
+      "fr": "Johnny Briceño",
+      "pt": "Johnny Briceño",
+      "de": "Johnny Briceño"
+    },
+    "Q6766871": {
+      "en": "Mark Brown",
+      "es": "Mark Brown",
+      "zh": "馬克·布朗",
+      "ja": "マーク・ブラウン",
+      "ko": "마크 브라운",
+      "fr": "Mark Brown",
+      "pt": "Mark Brown",
+      "de": "Mark Brown"
     },
     "Q7686199": {
       "en": "Tarique Rahman",
@@ -3219,6 +3216,39 @@
       "pt": "Andrej Babiš",
       "de": "Andrej Babiš"
     },
+    "Q12850075": {
+      "en": "Ali Asadov",
+      "es": "Ali Asadov",
+      "zh": "阿里·阿薩多夫",
+      "ja": "アリ・アサドフ",
+      "ko": "알리 아사도프",
+      "ar": "علي أسدوف",
+      "fr": "Ali Asadow",
+      "pt": "Ali Asadov",
+      "de": "Ali Asadow"
+    },
+    "Q13024351": {
+      "en": "Hun Manet",
+      "es": "Hun Manet",
+      "zh": "洪玛奈",
+      "ja": "フン・マネット",
+      "ko": "훈 마넷",
+      "ar": "هون مانيت",
+      "fr": "Hun Manet",
+      "pt": "Hun Manet",
+      "de": "Hun Manet"
+    },
+    "Q11685764": {
+      "en": "Andrej Plenković",
+      "es": "Andrej Plenković",
+      "zh": "安德烈·普蘭科維奇",
+      "ja": "アンドレイ・プレンコビッチ",
+      "ko": "안드레이 플렌코비치",
+      "ar": "أندريه بلينكوفيتش",
+      "fr": "Andrej Plenković",
+      "pt": "Andrej Plenković",
+      "de": "Andrej Plenković"
+    },
     "Q16206405": {
       "en": "Mahamat Déby",
       "es": "Mahamat Déby Itno",
@@ -3251,59 +3281,6 @@
       "fr": "Luis Abinader",
       "pt": "Luis Abinader",
       "de": "Luis Abinader"
-    },
-    "Q12850075": {
-      "en": "Ali Asadov",
-      "es": "Ali Asadov",
-      "zh": "阿里·阿薩多夫",
-      "ja": "アリ・アサドフ",
-      "ko": "알리 아사도프",
-      "ar": "علي أسدوف",
-      "fr": "Ali Asadow",
-      "pt": "Ali Asadov",
-      "de": "Ali Asadow"
-    },
-    "Q13024351": {
-      "en": "Hun Manet",
-      "es": "Hun Manet",
-      "zh": "洪玛奈",
-      "ja": "フン・マネット",
-      "ko": "훈 마넷",
-      "ar": "هون مانيت",
-      "fr": "Hun Manet",
-      "pt": "Hun Manet",
-      "de": "Hun Manet"
-    },
-    "Q13081568": {
-      "en": "Denis Bećirović",
-      "es": "Denis Bećirović",
-      "zh": "戴尼斯·贝契罗维奇",
-      "ja": "デニス・ベチロビッチ",
-      "ar": "دينيس بيتشيروفيتش",
-      "fr": "Denis Bećirović",
-      "pt": "Denis Bećirović",
-      "de": "Denis Bećirović"
-    },
-    "Q15429094": {
-      "en": "John Rankin",
-      "es": "John Rankin",
-      "zh": "约翰·蓝钦",
-      "ja": "ジョン・ランキン",
-      "ko": "존 랜킨",
-      "fr": "John Rankin",
-      "pt": "John Rankin",
-      "de": "John Rankin"
-    },
-    "Q11685764": {
-      "en": "Andrej Plenković",
-      "es": "Andrej Plenković",
-      "zh": "安德烈·普蘭科維奇",
-      "ja": "アンドレイ・プレンコビッチ",
-      "ko": "안드레이 플렌코비치",
-      "ar": "أندريه بلينكوفيتش",
-      "fr": "Andrej Plenković",
-      "pt": "Andrej Plenković",
-      "de": "Andrej Plenković"
     },
     "Q17177542": {
       "en": "Gaston Browne",
@@ -3360,6 +3337,48 @@
       "pt": "Hibatullah Akhundzada",
       "de": "Haibatullah Achundsada"
     },
+    "Q13081568": {
+      "en": "Denis Bećirović",
+      "es": "Denis Bećirović",
+      "zh": "戴尼斯·贝契罗维奇",
+      "ja": "デニス・ベチロビッチ",
+      "ar": "دينيس بيتشيروفيتش",
+      "fr": "Denis Bećirović",
+      "pt": "Denis Bećirović",
+      "de": "Denis Bećirović"
+    },
+    "Q15429094": {
+      "en": "John Rankin",
+      "es": "John Rankin",
+      "zh": "约翰·蓝钦",
+      "ja": "ジョン・ランキン",
+      "ko": "존 랜킨",
+      "fr": "John Rankin",
+      "pt": "John Rankin",
+      "de": "John Rankin"
+    },
+    "Q26257557": {
+      "en": "Rumen Radev",
+      "es": "Rumen Radev",
+      "zh": "魯門·雷德夫",
+      "ja": "ルメン・ラデフ",
+      "ko": "루멘 라데프",
+      "ar": "رومن راديف",
+      "fr": "Roumen Radev",
+      "pt": "Rumen Radev",
+      "de": "Rumen Radew"
+    },
+    "Q27329764": {
+      "en": "Évariste Ndayishimiye",
+      "es": "Évariste Ndayishimiye",
+      "zh": "埃瓦里斯特·恩达伊希米耶",
+      "ja": "エヴァリステ・ヌダイシミエ",
+      "ko": "에바리스트 은다이시미예",
+      "ar": "إيفاريست ندايشيميي",
+      "fr": "Évariste Ndayishimiye",
+      "pt": "Évariste Ndayishimiye",
+      "de": "Évariste Ndayishimiye"
+    },
     "Q28650390": {
       "en": "João Lourenço",
       "es": "João Lourenço",
@@ -3370,6 +3389,16 @@
       "fr": "João Lourenço",
       "pt": "João Lourenço",
       "de": "João Lourenço"
+    },
+    "Q24951128": {
+      "en": "Romuald Wadagni",
+      "es": "Romuald Wadagni",
+      "zh": "羅穆阿爾德·瓦達尼",
+      "ja": "ロミュアルド・ワダニ",
+      "ko": "로뮈알드 와다니",
+      "ar": "روموالد واداني",
+      "fr": "Romuald Wadagni",
+      "de": "Romuald Wadagni"
     },
     "Q29030093": {
       "en": "Gilmar Pisas",
@@ -3391,38 +3420,6 @@
       "pt": "Félix Tshisekedi",
       "de": "Félix Tshisekedi"
     },
-    "Q24951128": {
-      "en": "Romuald Wadagni",
-      "es": "Romuald Wadagni",
-      "zh": "羅穆阿爾德·瓦達尼",
-      "ja": "ロミュアルド・ワダニ",
-      "ko": "로뮈알드 와다니",
-      "ar": "روموالد واداني",
-      "fr": "Romuald Wadagni",
-      "de": "Romuald Wadagni"
-    },
-    "Q26257557": {
-      "en": "Rumen Radev",
-      "es": "Rumen Radev",
-      "zh": "魯門·雷德夫",
-      "ja": "ルメン・ラデフ",
-      "ko": "루멘 라데프",
-      "ar": "رومن راديف",
-      "fr": "Roumen Radev",
-      "pt": "Rumen Radev",
-      "de": "Rumen Radew"
-    },
-    "Q48905549": {
-      "en": "Nicos Christodoulides",
-      "es": "Níkos Christodoulídis",
-      "zh": "尼科斯·赫里斯托祖利季斯",
-      "ja": "ニコス・フリストドゥリディス",
-      "ko": "니코스 흐리스토둘리디스",
-      "ar": "نيكوس كريستودوليدس",
-      "fr": "Níkos Christodoulídis",
-      "pt": "Nikos Christodoulides",
-      "de": "Nikos Christodoulidis"
-    },
     "Q52395487": {
       "en": "Javier Milei",
       "es": "Javier Milei",
@@ -3442,16 +3439,16 @@
       "fr": "David Burt",
       "pt": "Edward David Burt"
     },
-    "Q27329764": {
-      "en": "Évariste Ndayishimiye",
-      "es": "Évariste Ndayishimiye",
-      "zh": "埃瓦里斯特·恩达伊希米耶",
-      "ja": "エヴァリステ・ヌダイシミエ",
-      "ko": "에바리스트 은다이시미예",
-      "ar": "إيفاريست ندايشيميي",
-      "fr": "Évariste Ndayishimiye",
-      "pt": "Évariste Ndayishimiye",
-      "de": "Évariste Ndayishimiye"
+    "Q48905549": {
+      "en": "Nicos Christodoulides",
+      "es": "Níkos Christodoulídis",
+      "zh": "尼科斯·赫里斯托祖利季斯",
+      "ja": "ニコス・フリストドゥリディス",
+      "ko": "니코스 흐리스토둘리디스",
+      "ar": "نيكوس كريستودوليدس",
+      "fr": "Níkos Christodoulídis",
+      "pt": "Nikos Christodoulides",
+      "de": "Nikos Christodoulidis"
     },
     "Q54901515": {
       "en": "Mostafa Madbouly",
@@ -3481,6 +3478,48 @@
       "zh": "科拉·理查森-霍奇",
       "fr": "Cora Richardson-Hodge"
     },
+    "Q60441515": {
+      "en": "Joseph Ngute",
+      "es": "Joseph Dion Ngute",
+      "zh": "约瑟*吴特",
+      "ja": "ジョセフ・ングテ",
+      "ko": "조제프 응테",
+      "ar": "جوزيف نغوت",
+      "fr": "Joseph Dion Ngute",
+      "pt": "Joseph Ngute",
+      "de": "Joseph Dion Ngute"
+    },
+    "Q64576653": {
+      "en": "Christian Stocker",
+      "es": "Christian Stocker",
+      "zh": "克里斯蒂安·施托克尔",
+      "ja": "クリスティアン・ストッカー",
+      "ko": "크리스티안 슈토커",
+      "ar": "كريستيان شتوكر",
+      "fr": "Christian Stocker",
+      "pt": "Christian Stocker",
+      "de": "Christian Stocker"
+    },
+    "Q79358625": {
+      "en": "Manuel Marrero Cruz",
+      "es": "Manuel Marrero Cruz",
+      "zh": "曼努埃尔·马雷罗",
+      "ja": "マヌエル・マレロ",
+      "ko": "마누엘 마레로 크루즈",
+      "ar": "مانويل ماريرو كروز",
+      "fr": "Manuel Marrero Cruz",
+      "pt": "Manuel Marrero Cruz",
+      "de": "Manuel Marrero Cruz"
+    },
+    "Q88310768": {
+      "en": "Félix Moloua",
+      "es": "Félix Moloua",
+      "zh": "菲利克斯·莫卢瓦",
+      "ja": "フェリックス・モルア",
+      "fr": "Félix Moloua",
+      "pt": "Félix Moloua",
+      "de": "Félix Moloua"
+    },
     "Q93244592": {
       "en": "Josep-Lluís Serrano Pentinat",
       "es": "Josep-Lluís Serrano Pentinat",
@@ -3489,6 +3528,47 @@
       "fr": "Josep-Lluís Serrano Pentinat",
       "pt": "Josep-Lluís Serrano Pentinat",
       "de": "Josep-Lluís Serrano Pentinat"
+    },
+    "Q114341246": {
+      "en": "Ibrahim Traoré",
+      "es": "Ibrahim Traoré",
+      "zh": "易卜拉欣·特拉奥雷",
+      "ja": "イブラヒム・トラオレ",
+      "ko": "이브라힘 트라오레",
+      "ar": "إبراهيم تراوري اليهودي",
+      "fr": "Ibrahim Traoré",
+      "pt": "Ibrahima Traoré",
+      "de": "Ibrahim Traoré"
+    },
+    "Q114705150": {
+      "en": "Laura Fernández Delgado",
+      "es": "Laura Fernández Delgado",
+      "zh": "劳拉·费尔南德斯",
+      "ja": "ラウラ・フェルナンデス・デルガド",
+      "ko": "라우라 페르난데스 델가도",
+      "ar": "لورا فرنانديز ديلغادو",
+      "fr": "Laura Fernández Delgado",
+      "pt": "Laura Fernández Delgado",
+      "de": "Laura Fernández Delgado"
+    },
+    "Q116056730": {
+      "en": "Jean Emmanuel Ouédraogo",
+      "es": "Jean Emmanuel Ouédraogo",
+      "fr": "Jean Emmanuel Ouédraogo",
+      "pt": "Jean Emmanuel Ouédraogo",
+      "de": "Jean Emmanuel Ouédraogo"
+    },
+    "Q116822184": {
+      "en": "Moe Aung"
+    },
+    "Q117472023": {
+      "en": "Judith Suminwa",
+      "es": "Judith Suminwa",
+      "ja": "ジュディス・スミンワ",
+      "ar": "جوديث سومينوا",
+      "fr": "Judith Tuluka Suminwa",
+      "pt": "Judith Tuluka",
+      "de": "Judith Tuluka Suminwa"
     },
     "Q107422711": {
       "en": "Bajram Begaj",
@@ -3546,78 +3626,6 @@
       "pt": "Rodrigo Paz Pereira",
       "de": "Rodrigo Paz Pereira"
     },
-    "Q64576653": {
-      "en": "Christian Stocker",
-      "es": "Christian Stocker",
-      "zh": "克里斯蒂安·施托克尔",
-      "ja": "クリスティアン・ストッカー",
-      "ko": "크리스티안 슈토커",
-      "ar": "كريستيان شتوكر",
-      "fr": "Christian Stocker",
-      "pt": "Christian Stocker",
-      "de": "Christian Stocker"
-    },
-    "Q79358625": {
-      "en": "Manuel Marrero Cruz",
-      "es": "Manuel Marrero Cruz",
-      "zh": "曼努埃尔·马雷罗",
-      "ja": "マヌエル・マレロ",
-      "ko": "마누엘 마레로 크루즈",
-      "ar": "مانويل ماريرو كروز",
-      "fr": "Manuel Marrero Cruz",
-      "pt": "Manuel Marrero Cruz",
-      "de": "Manuel Marrero Cruz"
-    },
-    "Q88310768": {
-      "en": "Félix Moloua",
-      "es": "Félix Moloua",
-      "zh": "菲利克斯·莫卢瓦",
-      "ja": "フェリックス・モルア",
-      "fr": "Félix Moloua",
-      "pt": "Félix Moloua",
-      "de": "Félix Moloua"
-    },
-    "Q60441515": {
-      "en": "Joseph Ngute",
-      "es": "Joseph Dion Ngute",
-      "zh": "约瑟*吴特",
-      "ja": "ジョセフ・ングテ",
-      "ko": "조제프 응테",
-      "ar": "جوزيف نغوت",
-      "fr": "Joseph Dion Ngute",
-      "pt": "Joseph Ngute",
-      "de": "Joseph Dion Ngute"
-    },
-    "Q137204778": {
-      "en": "Abelardo de la Espriella",
-      "es": "Abelardo de la Espriella",
-      "zh": "阿韦拉多·德拉埃斯普列亚",
-      "ja": "アベラルド・デ・ラ・エスプリエジャ",
-      "ko": "아벨라르도 데 라 에스프리에야",
-      "ar": "أبيلاردو دي لا إسبريلا",
-      "pt": "Abelardo de la Espriella",
-      "de": "Abelardo de la Espriella Otero"
-    },
-    "Q139594211": {
-      "en": "Francisco Carvalho",
-      "es": "Francisco Carvalho",
-      "ja": "フランシスコ・カルヴァーリョ",
-      "ko": "프란시스쿠 카르발류",
-      "ar": "فرانسيسكو كارفاليو",
-      "fr": "Francisco Carvalho",
-      "pt": "Francisco Carvalho",
-      "de": "Francisco Carvalho"
-    },
-    "Q112075625": {
-      "en": "Daniel Noboa",
-      "es": "Daniel Noboa",
-      "zh": "丹尼尔·诺沃亚",
-      "ja": "ダニエル・ノボア",
-      "ko": "다니엘 노보아",
-      "ar": "دانيال نوبوا",
-      "fr": "Daniel Noboa",
-      "de": "Daniel Noboa Azin"
-    },
     "Q122208779": {
       "en": "Sylvanie Burton",
       "es": "Sylvanie Burton",
@@ -3661,46 +3669,35 @@
       "pt": "Nestor Ntahontuye",
       "de": "Nestor Ntahontuye"
     },
-    "Q114341246": {
-      "en": "Ibrahim Traoré",
-      "es": "Ibrahim Traoré",
-      "zh": "易卜拉欣·特拉奥雷",
-      "ja": "イブラヒム・トラオレ",
-      "ko": "이브라힘 트라오레",
-      "ar": "إبراهيم تراوري اليهودي",
-      "fr": "Ibrahim Traoré",
-      "pt": "Ibrahima Traoré",
-      "de": "Ibrahim Traoré"
+    "Q112075625": {
+      "en": "Daniel Noboa",
+      "es": "Daniel Noboa",
+      "zh": "丹尼尔·诺沃亚",
+      "ja": "ダニエル・ノボア",
+      "ko": "다니엘 노보아",
+      "ar": "دانيال نوبوا",
+      "fr": "Daniel Noboa",
+      "de": "Daniel Noboa Azin"
     },
-    "Q114705150": {
-      "en": "Laura Fernández Delgado",
-      "es": "Laura Fernández Delgado",
-      "zh": "劳拉·费尔南德斯",
-      "ja": "ラウラ・フェルナンデス・デルガド",
-      "ko": "라우라 페르난데스 델가도",
-      "ar": "لورا فرنانديز ديلغادو",
-      "fr": "Laura Fernández Delgado",
-      "pt": "Laura Fernández Delgado",
-      "de": "Laura Fernández Delgado"
+    "Q137204778": {
+      "en": "Abelardo de la Espriella",
+      "es": "Abelardo de la Espriella",
+      "zh": "阿韦拉多·德拉埃斯普列亚",
+      "ja": "アベラルド・デ・ラ・エスプリエジャ",
+      "ko": "아벨라르도 데 라 에스프리에야",
+      "ar": "أبيلاردو دي لا إسبريلا",
+      "pt": "Abelardo de la Espriella",
+      "de": "Abelardo de la Espriella Otero"
     },
-    "Q116056730": {
-      "en": "Jean Emmanuel Ouédraogo",
-      "es": "Jean Emmanuel Ouédraogo",
-      "fr": "Jean Emmanuel Ouédraogo",
-      "pt": "Jean Emmanuel Ouédraogo",
-      "de": "Jean Emmanuel Ouédraogo"
-    },
-    "Q116822184": {
-      "en": "Moe Aung"
-    },
-    "Q117472023": {
-      "en": "Judith Suminwa",
-      "es": "Judith Suminwa",
-      "ja": "ジュディス・スミンワ",
-      "ar": "جوديث سومينوا",
-      "fr": "Judith Tuluka Suminwa",
-      "pt": "Judith Tuluka",
-      "de": "Judith Tuluka Suminwa"
+    "Q139594211": {
+      "en": "Francisco Carvalho",
+      "es": "Francisco Carvalho",
+      "ja": "フランシスコ・カルヴァーリョ",
+      "ko": "프란시스쿠 카르발류",
+      "ar": "فرانسيسكو كارفاليو",
+      "fr": "Francisco Carvalho",
+      "pt": "Francisco Carvalho",
+      "de": "Francisco Carvalho"
     },
     "Q1058": {
       "en": "Narendra Modi",
@@ -3709,17 +3706,6 @@
       "ja": "ナレンドラ・モディ",
       "ko": "나렌드라 모디",
       "ar": "ناريندرا مودي"
-    },
-    "Q43723": {
-      "en": "Benjamin Netanyahu",
-      "es": "Benjamín Netanyahu",
-      "zh": "本雅明·内塔尼亚胡",
-      "ja": "ベンヤミン・ネタニヤフ",
-      "ko": "베냐민 네타냐후",
-      "ar": "بنيامين نتنياهو",
-      "fr": "Benjamin Netanyahou",
-      "pt": "Benjamin Netanyahu",
-      "de": "Benjamin Netanjahu"
     },
     "Q50678": {
       "en": "John Mahama",
@@ -3732,17 +3718,6 @@
       "pt": "John Dramani Mahama",
       "de": "John Dramani Mahama"
     },
-    "Q57340": {
-      "en": "Mswati III",
-      "es": "Mswati III",
-      "zh": "姆斯瓦蒂三世",
-      "ja": "ムスワティ3世",
-      "ko": "음스와티 3세",
-      "ar": "مسواتي الثالث",
-      "fr": "Mswati III",
-      "pt": "Mswati III de Essuatíni",
-      "de": "Mswati III."
-    },
     "Q57464": {
       "en": "Abdullah II of Jordan",
       "es": "Abdalá II de Jordania",
@@ -3753,17 +3728,6 @@
       "fr": "Abdallah II de Jordanie",
       "pt": "Abdullah II da Jordânia",
       "de": "Abdullah II. bin al-Hussein"
-    },
-    "Q57454": {
-      "en": "Hans-Adam II, Prince of Liechtenstein",
-      "es": "Juan Adán II de Liechtenstein",
-      "zh": "汉斯·亚当二世",
-      "ja": "ハンス・アダム2世",
-      "ko": "한스아담 2세",
-      "ar": "هانز آدم الثاني",
-      "fr": "Hans-Adam II de Liechtenstein",
-      "pt": "João Adão II de Liechtenstein",
-      "de": "Hans-Adam II."
     },
     "Q57537": {
       "en": "Letsie III of Lesotho",
@@ -3776,16 +3740,16 @@
       "pt": "Letsie III do Lesoto",
       "de": "Letsie III."
     },
-    "Q57856": {
-      "en": "Raymond Ndong Sima",
-      "es": "Raymond Ndong Sima",
-      "zh": "雷蒙·恩东·希马",
-      "ja": "レイモン・ンドン・シマ",
-      "ko": "레몽 은동 시마",
-      "ar": "ريموند ندونغ سيما",
-      "fr": "Raymond Ndong Sima",
-      "pt": "Raymond Ndong Sima",
-      "de": "Raymond Ndong Sima"
+    "Q57340": {
+      "en": "Mswati III",
+      "es": "Mswati III",
+      "zh": "姆斯瓦蒂三世",
+      "ja": "ムスワティ3世",
+      "ko": "음스와티 3세",
+      "ar": "مسواتي الثالث",
+      "fr": "Mswati III",
+      "pt": "Mswati III de Essuatíni",
+      "de": "Mswati III."
     },
     "Q58323": {
       "en": "Thongloun Sisoulith",
@@ -3805,6 +3769,28 @@
       "ko": "프랑크발터 슈타인마이어",
       "ar": "فرانك-فالتر شتاينماير",
       "de": "Frank-Walter Steinmeier"
+    },
+    "Q57454": {
+      "en": "Hans-Adam II, Prince of Liechtenstein",
+      "es": "Juan Adán II de Liechtenstein",
+      "zh": "汉斯·亚当二世",
+      "ja": "ハンス・アダム2世",
+      "ko": "한스아담 2세",
+      "ar": "هانز آدم الثاني",
+      "fr": "Hans-Adam II de Liechtenstein",
+      "pt": "João Adão II de Liechtenstein",
+      "de": "Hans-Adam II."
+    },
+    "Q57856": {
+      "en": "Raymond Ndong Sima",
+      "es": "Raymond Ndong Sima",
+      "zh": "雷蒙·恩东·希马",
+      "ja": "レイモン・ンドン・シマ",
+      "ko": "레몽 은동 시마",
+      "ar": "ريموند ندونغ سيما",
+      "fr": "Raymond Ndong Sima",
+      "pt": "Raymond Ndong Sima",
+      "de": "Raymond Ndong Sima"
     },
     "Q161319": {
       "en": "Guillaume V, Grand Duke of Luxembourg",
@@ -3828,17 +3814,6 @@
       "pt": "William Ruto",
       "de": "William Ruto"
     },
-    "Q217096": {
-      "en": "Naruhito",
-      "es": "Naruhito",
-      "zh": "德仁",
-      "ja": "徳仁",
-      "ko": "나루히토",
-      "ar": "ناروهيتو",
-      "fr": "Naruhito",
-      "pt": "Naruhito, Príncipe Herdeiro do Japão",
-      "de": "Naruhito"
-    },
     "Q200881": {
       "en": "Kassym-Jomart Tokayev",
       "es": "Kasim-Yomart Tokaev",
@@ -3850,27 +3825,11 @@
       "pt": "Kassym-Jomart Tokayev",
       "de": "Qassym-Schomart Toqajew"
     },
-    "Q299574": {
-      "en": "Anwar Ibrahim",
-      "es": "Anwar Ibrahim",
-      "zh": "安瓦尔·易卜拉欣",
-      "ja": "アンワル・イブラヒム",
-      "ko": "안와르 이브라힘",
-      "ar": "أنور إبراهيم",
-      "fr": "Anwar Ibrahim",
-      "pt": "Anwar Ibrahim",
-      "de": "Anwar Ibrahim"
-    },
     "Q451791": {
-      "en": "Giorgia Meloni",
-      "es": "Giorgia Meloni",
       "zh": "焦尔吉娅·梅洛尼",
       "ja": "ジョルジャ・メローニ",
       "ko": "조르자 멜로니",
-      "ar": "جورجا ملوني",
-      "fr": "Giorgia Meloni",
-      "pt": "Giorgia Meloni",
-      "de": "Giorgia Meloni"
+      "ar": "جورجا ملوني"
     },
     "Q503143": {
       "en": "Alexander Stubb",
@@ -3882,6 +3841,28 @@
       "fr": "Alexander Stubb",
       "pt": "Alexander Stubb",
       "de": "Alexander Stubb"
+    },
+    "Q217096": {
+      "en": "Naruhito",
+      "es": "Naruhito",
+      "zh": "德仁",
+      "ja": "徳仁",
+      "ko": "나루히토",
+      "ar": "ناروهيتو",
+      "fr": "Naruhito",
+      "pt": "Naruhito, Príncipe Herdeiro do Japão",
+      "de": "Naruhito"
+    },
+    "Q299574": {
+      "en": "Anwar Ibrahim",
+      "es": "Anwar Ibrahim",
+      "zh": "安瓦尔·易卜拉欣",
+      "ja": "アンワル・イブラヒム",
+      "ko": "안와르 이브라힘",
+      "ar": "أنور إبراهيم",
+      "fr": "Anwar Ibrahim",
+      "pt": "Anwar Ibrahim",
+      "de": "Anwar Ibrahim"
     },
     "Q505200": {
       "en": "Andrew Holness",
@@ -3938,35 +3919,16 @@
       "pt": "Rui Duarte de Barros",
       "de": "Rui Duarte de Barros"
     },
-    "Q638463": {
-      "en": "Nawaf Salam",
-      "es": "Nawaf Salam",
-      "zh": "纳瓦夫·萨拉姆",
-      "ja": "ナワーフ・サラーム",
-      "ar": "نواف سلام",
-      "fr": "Nawaf Salam",
-      "pt": "Nawaf Salam",
-      "de": "Nawaf Salam"
-    },
-    "Q711893": {
-      "en": "Mikheil Kavelashvili",
-      "es": "Mikhail Kavelashvili",
-      "zh": "米哈伊尔·卡韦拉什维利",
-      "ja": "ミヘイル・カヴェラシュヴィリ",
-      "ko": "미헤일 카벨라슈빌리",
-      "ar": "ميخائيل كافالاشفيلي",
-      "fr": "Mikheïl Kavelachvili",
-      "pt": "Mikhail Kavelashvili",
-      "de": "Micheil Kawelaschwili"
-    },
-    "Q788903": {
-      "en": "András Baka",
-      "zh": "鲍卡·安德拉什",
-      "ja": "バカ・アンドラーシュ",
-      "ko": "버커 언드라시",
-      "ar": "أندراس باكا",
-      "fr": "Andras Baka",
-      "de": "András Baka"
+    "Q796885": {
+      "en": "Gadi Eisenkot",
+      "es": "Gadi Eisenkot",
+      "zh": "加迪·艾森科特",
+      "ja": "ガディ・エイゼンコット",
+      "ko": "가디 아이젠코트",
+      "ar": "غادي أيزنكوت",
+      "fr": "Gadi Eisenkot",
+      "pt": "Gadi Eisenkot",
+      "de": "Gadi Eisenkot"
     },
     "Q920403": {
       "en": "Micheál Martin",
@@ -3990,17 +3952,6 @@
       "pt": "Sitiveni Rabuka",
       "de": "Sitiveni Rabuka"
     },
-    "Q983258": {
-      "en": "Isaac Herzog",
-      "es": "Isaac Herzog",
-      "zh": "艾萨克·赫尔佐格",
-      "ja": "アイザック・ヘルツォーク",
-      "ko": "이츠하크 헤어초크",
-      "ar": "إسحاق هرتسوغ",
-      "fr": "Isaac Herzog",
-      "pt": "Isaac Herzog",
-      "de": "Jitzchak Herzog"
-    },
     "Q1106890": {
       "en": "Édouard Fritch",
       "es": "Édouard Fritch",
@@ -4011,15 +3962,6 @@
       "fr": "Édouard Fritch",
       "pt": "Édouard Fritch",
       "de": "Édouard Fritch"
-    },
-    "Q1442437": {
-      "en": "Joseph Garcia",
-      "es": "Joseph Garcia",
-      "zh": "约瑟夫·加西亚",
-      "ja": "ジョゼフ・ガルシア",
-      "fr": "Joseph Garcia",
-      "pt": "Joseph Garcia",
-      "de": "Joseph Garcia"
     },
     "Q1647394": {
       "en": "Myriam Spiteri Debono",
@@ -4032,16 +3974,26 @@
       "pt": "Myriam Spiteri Debono",
       "de": "Myriam Spiteri Debono"
     },
-    "Q1705028": {
-      "en": "Sanae Takaichi",
-      "es": "Sanae Takaichi",
-      "zh": "高市早苗",
-      "ja": "高市早苗",
-      "ko": "다카이치 사나에",
-      "ar": "ساناي تاكايتشي",
-      "fr": "Sanae Takaichi",
-      "pt": "Sanae Takaichi",
-      "de": "Sanae Takaichi"
+    "Q638463": {
+      "en": "Nawaf Salam",
+      "es": "Nawaf Salam",
+      "zh": "纳瓦夫·萨拉姆",
+      "ja": "ナワーフ・サラーム",
+      "ar": "نواف سلام",
+      "fr": "Nawaf Salam",
+      "pt": "Nawaf Salam",
+      "de": "Nawaf Salam"
+    },
+    "Q711893": {
+      "en": "Mikheil Kavelashvili",
+      "es": "Mikhail Kavelashvili",
+      "zh": "米哈伊尔·卡韦拉什维利",
+      "ja": "ミヘイル・カヴェラシュヴィリ",
+      "ko": "미헤일 카벨라슈빌리",
+      "ar": "ميخائيل كافالاشفيلي",
+      "fr": "Mikheïl Kavelachvili",
+      "pt": "Mikhail Kavelashvili",
+      "de": "Micheil Kawelaschwili"
     },
     "Q1936326": {
       "en": "Mindaugas Sinkevičius",
@@ -4051,6 +4003,26 @@
       "fr": "Mindaugas Sinkevičius",
       "pt": "Mindaugas Sinkevičius",
       "de": "Mindaugas Sinkevičius"
+    },
+    "Q2107268": {
+      "en": "Prabowo Subianto",
+      "es": "Prabowo Subianto",
+      "zh": "普拉博沃·苏比延多",
+      "ja": "プラボウォ・スビアント",
+      "ko": "프라보워 수비안토",
+      "ar": "فرابوو سوبيانتو",
+      "fr": "Prabowo Subianto",
+      "pt": "Prabowo Subianto",
+      "de": "Prabowo Subianto"
+    },
+    "Q788903": {
+      "en": "András Baka",
+      "zh": "鲍卡·安德拉什",
+      "ja": "バカ・アンドラーシュ",
+      "ko": "버커 언드라시",
+      "ar": "أندراس باكا",
+      "fr": "Andras Baka",
+      "de": "András Baka"
     },
     "Q2630483": {
       "en": "Joseph Boakai",
@@ -4074,6 +4046,78 @@
       "pt": "Ibrahim Ismail de Johor",
       "de": "Ibrahim Ismail von Johor"
     },
+    "Q3047551": {
+      "en": "Edgars Rinkēvičs",
+      "es": "Edgars Rinkēvičs",
+      "zh": "埃德加斯·林克維奇斯",
+      "ja": "エドガルス・リンケーヴィッチ",
+      "ko": "에드가르스 링케비치",
+      "ar": "إدغار رينكيفيتش",
+      "fr": "Edgars Rinkēvičs",
+      "pt": "Edgars Rinkēvičs",
+      "de": "Edgars Rinkēvičs"
+    },
+    "Q1705028": {
+      "en": "Sanae Takaichi",
+      "es": "Sanae Takaichi",
+      "zh": "高市早苗",
+      "ja": "高市早苗",
+      "ko": "다카이치 사나에",
+      "ar": "ساناي تاكايتشي",
+      "fr": "Sanae Takaichi",
+      "pt": "Sanae Takaichi",
+      "de": "Sanae Takaichi"
+    },
+    "Q983258": {
+      "en": "Isaac Herzog",
+      "es": "Isaac Herzog",
+      "zh": "艾萨克·赫尔佐格",
+      "ja": "アイザック・ヘルツォーク",
+      "ko": "이츠하크 헤어초크",
+      "ar": "إسحاق هرتسوغ",
+      "fr": "Isaac Herzog",
+      "pt": "Isaac Herzog",
+      "de": "Jitzchak Herzog"
+    },
+    "Q3052772": {
+      "en": "Emmanuel Macron",
+      "zh": "埃马纽埃尔·马克龙",
+      "ja": "エマニュエル・マクロン",
+      "ko": "에마뉘엘 마크롱",
+      "ar": "إيمانويل ماكرون",
+      "pt": "Emmanuel Macron",
+      "de": "Emmanuel Macron"
+    },
+    "Q6959729": {
+      "en": "Naiqama Lalabalavu",
+      "es": "Naiqama Lalabalavu",
+      "zh": "纳因加马·拉兰班拉武",
+      "ja": "ナインガマ・ラランバラヴ",
+      "ko": "나잉가마 랄람발라부",
+      "fr": "Naiqama Lalabalavu",
+      "pt": "Naiqama Lalabalavu",
+      "de": "Naiqama Lalabalavu"
+    },
+    "Q7176020": {
+      "en": "Peter Mutharika",
+      "es": "Peter Mutharika",
+      "zh": "彼得·穆塔里卡",
+      "ja": "ピーター・ムタリカ",
+      "ko": "피터 무타리카",
+      "ar": "بيتر موثاريكا",
+      "fr": "Peter Mutharika",
+      "pt": "Peter Mutharika",
+      "de": "Peter Mutharika"
+    },
+    "Q3956186": {
+      "en": "Sergio Mattarella",
+      "zh": "塞尔焦·马塔雷拉",
+      "ja": "セルジョ・マッタレッラ",
+      "ko": "세르조 마타렐라",
+      "ar": "سيرجيو ماتاريلا",
+      "fr": "Sergio Mattarella",
+      "de": "Sergio Mattarella"
+    },
     "Q5933752": {
       "en": "Masoud Pezeshkian",
       "es": "Masoud Pezeshkian",
@@ -4096,57 +4140,38 @@
       "pt": "Petteri Orpo",
       "de": "Petteri Orpo"
     },
-    "Q6109517": {
-      "en": "Leo XIV",
-      "es": "León XIV",
-      "zh": "利奥十四世",
-      "ja": "レオ14世",
-      "ko": "교황 레오 14세",
-      "ar": "لاون الرابع عشر",
-      "fr": "Léon XIV",
-      "pt": "Leão XIV",
-      "de": "Leo XIV."
+    "Q5052598": {
+      "en": "Catherine Connolly",
+      "es": "Catherine Connolly",
+      "zh": "凱瑟琳·康諾利",
+      "ja": "キャサリン・コノリー",
+      "ko": "캐서린 코널리",
+      "ar": "كاثرين كونولي",
+      "fr": "Catherine Connolly",
+      "pt": "Catherine Connolly",
+      "de": "Catherine Connolly"
     },
-    "Q2107268": {
-      "en": "Prabowo Subianto",
-      "es": "Prabowo Subianto",
-      "zh": "普拉博沃·苏比延多",
-      "ja": "プラボウォ・スビアント",
-      "ko": "프라보워 수비안토",
-      "ar": "فرابوو سوبيانتو",
-      "fr": "Prabowo Subianto",
-      "pt": "Prabowo Subianto",
-      "de": "Prabowo Subianto"
+    "Q9268379": {
+      "en": "Gitanas Nausėda",
+      "es": "Gitanas Nausėda",
+      "zh": "吉塔纳斯·瑙塞达",
+      "ja": "ギタナス・ナウセダ",
+      "ko": "기타나스 나우세다",
+      "ar": "غيتاناس ناوسيدا",
+      "fr": "Gitanas Nausėda",
+      "pt": "Gitanas Nausėda",
+      "de": "Gitanas Nausėda"
     },
-    "Q3047551": {
-      "en": "Edgars Rinkēvičs",
-      "es": "Edgars Rinkēvičs",
-      "zh": "埃德加斯·林克維奇斯",
-      "ja": "エドガルス・リンケーヴィッチ",
-      "ko": "에드가르스 링케비치",
-      "ar": "إدغار رينكيفيتش",
-      "fr": "Edgars Rinkēvičs",
-      "pt": "Edgars Rinkēvičs",
-      "de": "Edgars Rinkēvičs"
-    },
-    "Q3052772": {
-      "en": "Emmanuel Macron",
-      "zh": "埃马纽埃尔·马克龙",
-      "ja": "エマニュエル・マクロン",
-      "ko": "에마뉘엘 마크롱",
-      "ar": "إيمانويل ماكرون",
-      "pt": "Emmanuel Macron",
-      "de": "Emmanuel Macron"
-    },
-    "Q6959729": {
-      "en": "Naiqama Lalabalavu",
-      "es": "Naiqama Lalabalavu",
-      "zh": "纳因加马·拉兰班拉武",
-      "ja": "ナインガマ・ラランバラヴ",
-      "ko": "나잉가마 랄람발라부",
-      "fr": "Naiqama Lalabalavu",
-      "pt": "Naiqama Lalabalavu",
-      "de": "Naiqama Lalabalavu"
+    "Q12243161": {
+      "en": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "es": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "zh": "米沙勒·艾哈迈德·贾比尔·萨巴赫",
+      "ja": "ミシュアル・アル＝アフマド・アッ＝サバーハ",
+      "ko": "미샬 알-아마드 알-자베르 알-사바",
+      "ar": "مشعل الأحمد الجابر الصباح",
+      "fr": "Mechaal al-Ahmad al-Jaber al-Sabah",
+      "pt": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "de": "Mischal al-Ahmad al-Dschabir as-Sabah"
     },
     "Q7407632": {
       "en": "Sam Hou Fai",
@@ -4170,36 +4195,14 @@
       "pt": "John Lee",
       "de": "John Lee Ka-chiu"
     },
-    "Q9268379": {
-      "en": "Gitanas Nausėda",
-      "es": "Gitanas Nausėda",
-      "zh": "吉塔纳斯·瑙塞达",
-      "ja": "ギタナス・ナウセダ",
-      "ko": "기타나스 나우세다",
-      "ar": "غيتاناس ناوسيدا",
-      "fr": "Gitanas Nausėda",
-      "pt": "Gitanas Nausėda",
-      "de": "Gitanas Nausėda"
-    },
-    "Q7176020": {
-      "en": "Peter Mutharika",
-      "es": "Peter Mutharika",
-      "zh": "彼得·穆塔里卡",
-      "ja": "ピーター・ムタリカ",
-      "ko": "피터 무타리카",
-      "ar": "بيتر موثاريكا",
-      "fr": "Peter Mutharika",
-      "pt": "Peter Mutharika",
-      "de": "Peter Mutharika"
-    },
     "Q16262782": {
       "en": "Jens-Frederik Nielsen",
-      "es": "Jens-Frederik Nielsen",
+      "es": "Jens Frederik Nielsen",
       "zh": "延斯-弗雷德里克·尼尔森",
       "ja": "イェンス＝フレデリック・ニールセン",
       "ko": "옌스프레데리크 닐센",
       "ar": "ينس فريدريك نيلسن",
-      "fr": "Jens-Frederik Nielsen",
+      "fr": "Jens Frederik Nielsen",
       "pt": "Jens-Frederik Nielsen",
       "de": "Jens-Frederik Nielsen"
     },
@@ -4229,91 +4232,16 @@
       "fr": "John Le Fondré Jr",
       "de": "John Le Fondré Jr"
     },
-    "Q3956186": {
-      "en": "Sergio Mattarella",
-      "zh": "塞尔焦·马塔雷拉",
-      "ja": "セルジョ・マッタレッラ",
-      "ko": "세르조 마타렐라",
-      "ar": "سيرجيو ماتاريلا",
-      "fr": "Sergio Mattarella",
-      "de": "Sergio Mattarella"
-    },
-    "Q5052598": {
-      "en": "Catherine Connolly",
-      "es": "Catherine Connolly",
-      "zh": "凱瑟琳·康諾利",
-      "ja": "キャサリン・コノリー",
-      "ko": "캐서린 코널리",
-      "ar": "كاثرين كونولي",
-      "fr": "Catherine Connolly",
-      "pt": "Catherine Connolly",
-      "de": "Catherine Connolly"
-    },
-    "Q12243161": {
-      "en": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
-      "es": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
-      "zh": "米沙勒·艾哈迈德·贾比尔·萨巴赫",
-      "ja": "ミシュアル・アル＝アフマド・アッ＝サバーハ",
-      "ko": "미샬 알-아마드 알-자베르 알-사바",
-      "ar": "مشعل الأحمد الجابر الصباح",
-      "fr": "Mechaal al-Ahmad al-Jaber al-Sabah",
-      "pt": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
-      "de": "Mischal al-Ahmad al-Dschabir as-Sabah"
-    },
-    "Q19901232": {
-      "en": "Droupadi Murmu",
-      "es": "Draupadi Murmu",
-      "zh": "德劳帕迪·穆尔穆",
-      "ja": "ドラウパディ・ムルム",
-      "ko": "드라우파디 무르무",
-      "ar": "دروبدي مرمو",
-      "fr": "Draupadi Murmu",
-      "pt": "Droupadi Murmu",
-      "de": "Draupadi Murmu"
-    },
-    "Q20089181": {
-      "en": "Sébastien Lecornu",
-      "es": "Sébastien Lecornu",
-      "zh": "塞巴斯蒂安·勒科尔尼",
-      "ja": "セバスチャン・ルコルニュ",
-      "ko": "세바스티앵 르코르뉘",
-      "ar": "سيباستيان لوكورنو",
-      "fr": "Sébastien Lecornu",
-      "pt": "Sébastien Lecornu",
-      "de": "Sébastien Lecornu"
-    },
-    "Q20090884": {
-      "en": "Hilda Heine",
-      "es": "Hilda Heine",
-      "zh": "希尔达·海因",
-      "ja": "ヒルダ・ハイネ",
-      "ko": "힐다 하이네",
-      "ar": "هيلدا هاين",
-      "fr": "Hilda Heine",
-      "pt": "Hilda Heine",
-      "de": "Hilda Heine"
-    },
-    "Q20995518": {
-      "en": "Konstantinos Tasoulas",
-      "es": "Konstantínos Tasoúlas",
-      "zh": "康斯坦丁诺斯·塔苏拉斯",
-      "ja": "コンスタンティノス・タスラス",
-      "ko": "콘스탄티노스 타술라스",
-      "ar": "كونستانتينوس تاسولاس",
-      "fr": "Konstantínos Tasoúlas",
-      "pt": "Konstantinos Tasoulas",
-      "de": "Konstantinos Tasoulas"
-    },
-    "Q23034482": {
-      "en": "Taneti Maamau",
-      "es": "Taneti Maamau",
-      "zh": "塔内希·马茂",
-      "ja": "タネスィ・マアマウ",
-      "ko": "타네티 마마우",
-      "ar": "تانيتي مامو",
-      "fr": "Taneti Maamau",
-      "pt": "Taneti Maamau",
-      "de": "Taneti Maamau"
+    "Q6109517": {
+      "en": "Leo XIV",
+      "es": "León XIV",
+      "zh": "利奥十四世",
+      "ja": "レオ14世",
+      "ko": "교황 레오 14세",
+      "ar": "لاون الرابع عشر",
+      "fr": "Léon XIV",
+      "pt": "Leão XIV",
+      "de": "Leo XIV."
     },
     "Q24494577": {
       "en": "Halla Tómasdóttir",
@@ -4325,6 +4253,17 @@
       "fr": "Halla Tómasdóttir",
       "pt": "Halla Tómasdóttir",
       "de": "Halla Tómasdóttir"
+    },
+    "Q20995518": {
+      "en": "Konstantinos Tasoulas",
+      "es": "Konstantínos Tasoúlas",
+      "zh": "康斯坦丁诺斯·塔苏拉斯",
+      "ja": "コンスタンティノス・タスラス",
+      "ko": "콘스탄티노스 타술라스",
+      "ar": "كونستانتينوس تاسولاس",
+      "fr": "Konstantínos Tasoúlas",
+      "pt": "Konstantinos Tasoulas",
+      "de": "Konstantinos Tasoulas"
     },
     "Q21066675": {
       "en": "Lou Leon Guerrero",
@@ -4343,6 +4282,28 @@
       "fr": "Bah Oury",
       "pt": "Bah Oury",
       "de": "Bah Oury"
+    },
+    "Q19901232": {
+      "en": "Droupadi Murmu",
+      "es": "Draupadi Murmu",
+      "zh": "德劳帕迪·穆尔穆",
+      "ja": "ドラウパディ・ムルム",
+      "ko": "드라우파디 무르무",
+      "ar": "دروبدي مرمو",
+      "fr": "Draupadi Murmu",
+      "pt": "Droupadi Murmu",
+      "de": "Draupadi Murmu"
+    },
+    "Q23034482": {
+      "en": "Taneti Maamau",
+      "es": "Taneti Maamau",
+      "zh": "塔内希·马茂",
+      "ja": "タネスィ・マアマウ",
+      "ko": "타네티 마마우",
+      "ar": "تانيتي مامو",
+      "fr": "Taneti Maamau",
+      "pt": "Taneti Maamau",
+      "de": "Taneti Maamau"
     },
     "Q25597826": {
       "en": "Sadyr Japarov",
@@ -4363,6 +4324,26 @@
       "fr": "Alfred Cannan",
       "pt": "Alfred Cannan",
       "de": "Alfred Cannan"
+    },
+    "Q98053664": {
+      "en": "Hugo Chávez",
+      "es": "Mark Phillips",
+      "zh": "馬克·菲利普斯",
+      "ja": "マーク・フィリップス",
+      "fr": "Mark Phillips",
+      "pt": "Mark Phillips",
+      "de": "Mark Phillips"
+    },
+    "Q98497406": {
+      "en": "Assimi Goïta",
+      "es": "Assimi Goita",
+      "zh": "阿西米·戈伊塔",
+      "ja": "アシミ・ゴイタ",
+      "ko": "아시미 고이타",
+      "ar": "أسيمي غويتا",
+      "fr": "Assimi Goïta",
+      "pt": "Assimi Goita",
+      "de": "Assimi Goita"
     },
     "Q27885302": {
       "en": "Irakli Kobakhidze",
@@ -4386,6 +4367,49 @@
       "pt": "Joseph Aoun",
       "de": "Joseph Aoun"
     },
+    "Q104914585": {
+      "en": "Sonexay Siphandone",
+      "es": "Sonexay Siphandone",
+      "zh": "宋赛·西潘敦",
+      "ja": "ソーンサイ・シーパンドーン",
+      "ko": "손사이 시판돈",
+      "fr": "Sonexay Siphandone",
+      "pt": "Sonexay Siphandone",
+      "de": "Sonexay Siphandone"
+    },
+    "Q105319610": {
+      "en": "Mohamed al-Menfi",
+      "es": "Mohamed Menfi",
+      "zh": "穆罕默德·門菲",
+      "ja": "ムハンマド・アル＝メンフィ",
+      "ko": "모하메드 알멘피",
+      "ar": "محمد المنفي",
+      "fr": "Mohamed Menfi",
+      "pt": "Mohamed al-Menfi",
+      "de": "Mohamed al-Menfi"
+    },
+    "Q20089181": {
+      "en": "Sébastien Lecornu",
+      "es": "Sébastien Lecornu",
+      "zh": "塞巴斯蒂安·勒科尔尼",
+      "ja": "セバスチャン・ルコルニュ",
+      "ko": "세바스티앵 르코르뉘",
+      "ar": "سيباستيان لوكورنو",
+      "fr": "Sébastien Lecornu",
+      "pt": "Sébastien Lecornu",
+      "de": "Sébastien Lecornu"
+    },
+    "Q20090884": {
+      "en": "Hilda Heine",
+      "es": "Hilda Heine",
+      "zh": "希尔达·海因",
+      "ja": "ヒルダ・ハイネ",
+      "ko": "힐다 하이네",
+      "ar": "هيلدا هاين",
+      "fr": "Hilda Heine",
+      "pt": "Hilda Heine",
+      "de": "Hilda Heine"
+    },
     "Q37860840": {
       "en": "Robert Abela",
       "es": "Robert Abela",
@@ -4408,84 +4432,6 @@
       "pt": "Abiy Ahmed",
       "de": "Abiy Ahmed"
     },
-    "Q63285566": {
-      "en": "Fathi Bashagha",
-      "es": "Fathi Bashagha",
-      "zh": "法特希·巴沙哈",
-      "ja": "ファティ・バシャガ",
-      "ar": "فتحي باشاغا",
-      "fr": "Fathi Bashagha",
-      "pt": "Fathi Bashagha",
-      "de": "Fathi Baschagha"
-    },
-    "Q64840184": {
-      "en": "Irfaan Ali",
-      "es": "Irfaan Ali",
-      "zh": "伊尔法安·阿里",
-      "ja": "イルファーン・アリ",
-      "ko": "이르판 알리",
-      "ar": "محمد عرفان علي",
-      "fr": "Irfaan Ali",
-      "pt": "Irfaan Ali",
-      "de": "Irfaan Ali"
-    },
-    "Q98497406": {
-      "en": "Assimi Goïta",
-      "es": "Assimi Goita",
-      "zh": "阿西米·戈伊塔",
-      "ja": "アシミ・ゴイタ",
-      "ko": "아시미 고이타",
-      "ar": "أسيمي غويتا",
-      "fr": "Assimi Goïta",
-      "pt": "Assimi Goita",
-      "de": "Assimi Goita"
-    },
-    "Q104914585": {
-      "en": "Sonexay Siphandone",
-      "es": "Sonexay Siphandone",
-      "zh": "宋赛·西潘敦",
-      "ja": "ソーンサイ・シーパンドーン",
-      "ko": "손사이 시판돈",
-      "fr": "Sonexay Siphandone",
-      "pt": "Sonexay Siphandone",
-      "de": "Sonexay Siphandone"
-    },
-    "Q69304565": {
-      "en": "Beinir Johannesen",
-      "es": "Beinir Johannesen",
-      "fr": "Beinir Johannesen",
-      "de": "Beinir Johannesen"
-    },
-    "Q97011032": {
-      "en": "Jafar Hassan",
-      "es": "Jafar Hassan",
-      "zh": "贾法尔·哈桑",
-      "ja": "ジャアファル・ハッサーン",
-      "ar": "جعفر حسان",
-      "fr": "Jafar Hassan",
-      "pt": "Jafar Hassan",
-      "de": "Jafar Hassan"
-    },
-    "Q98053664": {
-      "en": "Hugo Chávez",
-      "es": "Mark Phillips",
-      "zh": "馬克·菲利普斯",
-      "ja": "マーク・フィリップス",
-      "fr": "Mark Phillips",
-      "pt": "Mark Phillips",
-      "de": "Mark Phillips"
-    },
-    "Q105319610": {
-      "en": "Mohamed al-Menfi",
-      "es": "Mohamed Menfi",
-      "zh": "穆罕默德·門菲",
-      "ja": "ムハンマド・アル＝メンフィ",
-      "ko": "모하메드 알멘피",
-      "ar": "محمد المنفي",
-      "fr": "Mohamed Menfi",
-      "pt": "Mohamed al-Menfi",
-      "de": "Mohamed al-Menfi"
-    },
     "Q107254030": {
       "en": "Bernardo Arévalo de León",
       "es": "Bernardo Arévalo de León",
@@ -4507,25 +4453,6 @@
       "fr": "Mamadi Doumbouya",
       "pt": "Mamadi Doumbouya",
       "de": "Mamadi Doumbouya"
-    },
-    "Q108856371": {
-      "en": "Kristrún Mjöll Frostadóttir",
-      "es": "Kristrún Frostadottir",
-      "zh": "克丽丝特伦·弗罗斯塔多蒂尔",
-      "ja": "クリストルン・フロスタドッティル",
-      "ko": "크리스트룬 프로스타도티르",
-      "ar": "كريسترون فروستادوتير",
-      "fr": "Kristrún Mjöll Frostadóttir",
-      "pt": "Kristrún Frostadóttir",
-      "de": "Kristrún Mjöll Frostadóttir"
-    },
-    "Q109385659": {
-      "en": "Raffaella Petrini",
-      "es": "Raffaella Petrini",
-      "zh": "拉法埃拉·彼得里尼",
-      "fr": "Raffaella Petrini",
-      "pt": "Raffaella Petrini",
-      "de": "Raffaella Petrini"
     },
     "Q112679881": {
       "en": "Dickon Mitchell",
@@ -4572,6 +4499,35 @@
       "ko": "니자르 아미디",
       "ar": "نزار آميدي",
       "fr": "Nizar Mohammed Saïd Amidi"
+    },
+    "Q108856371": {
+      "en": "Kristrún Mjöll Frostadóttir",
+      "es": "Kristrún Frostadottir",
+      "zh": "克丽丝特伦·弗罗斯塔多蒂尔",
+      "ja": "クリストルン・フロスタドッティル",
+      "ko": "크리스트룬 프로스타도티르",
+      "ar": "كريسترون فروستادوتير",
+      "fr": "Kristrún Mjöll Frostadóttir",
+      "pt": "Kristrún Frostadóttir",
+      "de": "Kristrún Mjöll Frostadóttir"
+    },
+    "Q109385659": {
+      "en": "Raffaella Petrini",
+      "es": "Raffaella Petrini",
+      "zh": "拉法埃拉·彼得里尼",
+      "fr": "Raffaella Petrini",
+      "pt": "Raffaella Petrini",
+      "de": "Raffaella Petrini"
+    },
+    "Q63285566": {
+      "en": "Fathi Bashagha",
+      "es": "Fathi Bashagha",
+      "zh": "法特希·巴沙哈",
+      "ja": "ファティ・バシャガ",
+      "ar": "فتحي باشاغا",
+      "fr": "Fathi Bashagha",
+      "pt": "Fathi Bashagha",
+      "de": "Fathi Baschagha"
     },
     "Q115604300": {
       "en": "Andris Kulbergs",
@@ -4625,8 +4581,34 @@
       "pt": "Oljas Bektenov",
       "de": "Olschas Bektenow"
     },
+    "Q64840184": {
+      "en": "Irfaan Ali",
+      "es": "Irfaan Ali",
+      "zh": "伊尔法安·阿里",
+      "ja": "イルファーン・アリ",
+      "ko": "이르판 알리",
+      "ar": "محمد عرفان علي",
+      "fr": "Irfaan Ali",
+      "pt": "Irfaan Ali",
+      "de": "Irfaan Ali"
+    },
+    "Q69304565": {
+      "en": "Beinir Johannesen",
+      "es": "Beinir Johannesen",
+      "fr": "Beinir Johannesen",
+      "de": "Beinir Johannesen"
+    },
+    "Q97011032": {
+      "en": "Jafar Hassan",
+      "es": "Jafar Hassan",
+      "zh": "贾法尔·哈桑",
+      "ja": "ジャアファル・ハッサーン",
+      "ar": "جعفر حسان",
+      "fr": "Jafar Hassan",
+      "pt": "Jafar Hassan",
+      "de": "Jafar Hassan"
+    },
     "Q124488292": {
-      "en": "Péter Magyar",
       "zh": "毛焦尔·彼得",
       "ja": "マジャル・ペーテル",
       "ko": "머저르 페테르",
@@ -4675,6 +4657,21 @@
       "en": "Lindsay de Sausmarez",
       "fr": "Lindsay de Sausmarez"
     },
+    "Q139573306": {
+      "en": "Ali Falih Al-Zaidi",
+      "es": "Ali Falih Al-Zaidi",
+      "ja": "アリ・ファリフ・アル＝ザイディ",
+      "ko": "알리 알자이디",
+      "ar": "علي فالح الزيدي",
+      "fr": "Ali Falih Al-Zaidi",
+      "pt": "Ali Falih Al-Zaidi",
+      "de": "Ali al-Saidi"
+    },
+    "Q140680112": {
+      "en": "Gemma Arias-Vasquez",
+      "es": "Gemma Arias-Vasquez",
+      "pt": "Gemma Arias-Vasquez"
+    },
     "Q135494387": {
       "en": "Colin Martin-Reynolds"
     },
@@ -4707,16 +4704,6 @@
       "pt": "Horta Inta-A Na Man",
       "de": "Horta Inta-A Na Man"
     },
-    "Q139573306": {
-      "en": "Ali Falih Al-Zaidi",
-      "es": "Ali Falih Al-Zaidi",
-      "ja": "アリ・ファリフ・アル＝ザイディ",
-      "ko": "알리 알자이디",
-      "ar": "علي فالح الزيدي",
-      "fr": "Ali Falih Al-Zaidi",
-      "pt": "Ali Falih Al-Zaidi",
-      "de": "Ali al-Saidi"
-    },
     "Q7747": {
       "en": "Vladimir Putin",
       "es": "Vladímir Putin",
@@ -4739,17 +4726,6 @@
       "pt": "Donald Tusk",
       "de": "Donald Tusk"
     },
-    "Q3910": {
-      "en": "Albert II, Prince of Monaco",
-      "es": "Alberto II de Mónaco",
-      "zh": "阿尔贝二世",
-      "ja": "アルベール2世",
-      "ko": "알베르 2세",
-      "ar": "ألبير الثاني من موناكو",
-      "fr": "Albert II de Monaco",
-      "pt": "Alberto II de Mônaco",
-      "de": "Albert II."
-    },
     "Q56226": {
       "en": "Kim Jong-un",
       "es": "Kim Jong-un",
@@ -4760,6 +4736,17 @@
       "fr": "Kim Jong-un",
       "pt": "Kim Jong-un",
       "de": "Kim Jong-un"
+    },
+    "Q3910": {
+      "en": "Albert II, Prince of Monaco",
+      "es": "Alberto II de Mónaco",
+      "zh": "阿尔贝二世",
+      "ja": "アルベール2世",
+      "ko": "알베르 2세",
+      "ar": "ألبير الثاني من موناكو",
+      "fr": "Albert II de Monaco",
+      "pt": "Alberto II de Mônaco",
+      "de": "Albert II."
     },
     "Q57315": {
       "en": "Salva Kiir Mayardit",
@@ -4794,6 +4781,17 @@
       "pt": "Denis Sassou-Nguesso",
       "de": "Denis Sassou-Nguesso"
     },
+    "Q57606": {
+      "en": "Robert Fico",
+      "es": "Robert Fico",
+      "zh": "罗伯特·菲乔",
+      "ja": "ロベルト・フィツォ",
+      "ko": "로베르트 피초",
+      "ar": "روبرت فيكو",
+      "fr": "Robert Fico",
+      "pt": "Robert Fico",
+      "de": "Robert Fico"
+    },
     "Q57627": {
       "en": "Janez Janša",
       "es": "Janez Janša",
@@ -4804,6 +4802,17 @@
       "fr": "Janez Janša",
       "pt": "Janez Janša",
       "de": "Janez Janša"
+    },
+    "Q57553": {
+      "en": "Mohammed VI of Morocco",
+      "es": "Mohamed VI de Marruecos",
+      "zh": "穆罕默德六世",
+      "ja": "ムハンマド6世",
+      "ko": "무함마드 6세",
+      "ar": "محمد السادس بن الحسن",
+      "fr": "Mohammed VI",
+      "pt": "Mohammed VI de Marrocos",
+      "de": "Mohammed VI."
     },
     "Q57800": {
       "en": "Ralph Gonsalves",
@@ -4838,16 +4847,38 @@
       "pt": "Haakon VIII da Noruega",
       "de": "Haakon VIII. von Norwegen"
     },
-    "Q57606": {
-      "en": "Robert Fico",
-      "es": "Robert Fico",
-      "zh": "罗伯特·菲乔",
-      "ja": "ロベルト・フィツォ",
-      "ko": "로베르트 피초",
-      "ar": "روبرت فيكو",
-      "fr": "Robert Fico",
-      "pt": "Robert Fico",
-      "de": "Robert Fico"
+    "Q191045": {
+      "en": "Felipe VI of Spain",
+      "es": "Felipe VI de España",
+      "zh": "费利佩六世",
+      "ja": "フェリペ6世",
+      "ko": "펠리페 6세",
+      "ar": "فيليب السادس",
+      "fr": "Philippe VI d'Espagne",
+      "pt": "Filipe VI da Espanha",
+      "de": "Felipe VI."
+    },
+    "Q235137": {
+      "en": "Keiko Fujimori",
+      "es": "Keiko Fujimori",
+      "zh": "藤森惠子",
+      "ja": "ケイコ・フジモリ",
+      "ko": "게이코 후지모리",
+      "ar": "كيكو فوجيموري",
+      "fr": "Keiko Fujimori",
+      "pt": "Keiko Fujimori",
+      "de": "Keiko Fujimori"
+    },
+    "Q283829": {
+      "en": "Julius Maada Bio",
+      "es": "Julius Maada Bio",
+      "zh": "朱利叶斯·马达·比奥",
+      "ja": "ジュリアス・ビオ",
+      "ko": "줄리어스 마다 비오",
+      "ar": "جوليوس مادا بيو",
+      "fr": "Julius Maada Bio",
+      "pt": "Julius Maada Bio",
+      "de": "Julius Maada Bio"
     },
     "Q367825": {
       "en": "Salman bin Abdulaziz Al Saud",
@@ -4860,17 +4891,6 @@
       "pt": "Salman da Arábia Saudita",
       "de": "Salman ibn Abd al-Aziz"
     },
-    "Q57553": {
-      "en": "Mohammed VI of Morocco",
-      "es": "Mohamed VI de Marruecos",
-      "zh": "穆罕默德六世",
-      "ja": "ムハンマド6世",
-      "ko": "무함마드 6세",
-      "ar": "محمد السادس بن الحسن",
-      "fr": "Mohammed VI",
-      "pt": "Mohammed VI de Marrocos",
-      "de": "Mohammed VI."
-    },
     "Q466819": {
       "en": "Josefina Vázquez Mota",
       "es": "Josefina Vázquez Mota",
@@ -4881,39 +4901,6 @@
       "fr": "Josefina Vázquez Mota",
       "pt": "Josefina Vázquez Mota",
       "de": "Josefina Vázquez Mota"
-    },
-    "Q191045": {
-      "en": "Felipe VI of Spain",
-      "es": "Felipe VI de España",
-      "zh": "费利佩六世",
-      "ja": "フェリペ6世",
-      "ko": "펠리페 6세",
-      "ar": "فيليب السادس",
-      "fr": "Philippe VI d'Espagne",
-      "pt": "Filipe VI da Espanha",
-      "de": "Felipe VI."
-    },
-    "Q983752": {
-      "en": "Tharman Shanmugaratnam",
-      "es": "Tharman Shanmugaratnam",
-      "zh": "尚达曼",
-      "ja": "ターマン・シャンムガラトナム",
-      "ko": "타르만 샨무가라트남",
-      "ar": "ثارمان شانموجاراتنام",
-      "fr": "Tharman Shanmugaratnam",
-      "pt": "Tharman Shanmugaratnam",
-      "de": "Tharman Shanmugaratnam"
-    },
-    "Q1148669": {
-      "en": "Cyril Ramaphosa",
-      "es": "Cyril Ramaphosa",
-      "zh": "西里尔·拉马福萨",
-      "ja": "シリル・ラマポーザ",
-      "ko": "시릴 라마포사",
-      "ar": "سيريل رامافوزا",
-      "fr": "Cyril Ramaphosa",
-      "pt": "Cyril Ramaphosa",
-      "de": "Cyril Ramaphosa"
     },
     "Q467948": {
       "en": "Jonas Gahr Støre",
@@ -4937,28 +4924,6 @@
       "pt": "Netumbo Nandi-Ndaitwah",
       "de": "Netumbo Nandi-Ndaitwah"
     },
-    "Q1231345": {
-      "en": "Paul Kagame",
-      "es": "Paul Kagame",
-      "zh": "保罗·卡加梅",
-      "ja": "ポール・カガメ",
-      "ko": "폴 카가메",
-      "ar": "بول كاغامه",
-      "fr": "Paul Kagame",
-      "pt": "Paul Kagame",
-      "de": "Paul Kagame"
-    },
-    "Q235137": {
-      "en": "Keiko Fujimori",
-      "es": "Keiko Fujimori",
-      "zh": "藤森惠子",
-      "ja": "ケイコ・フジモリ",
-      "ko": "게이코 후지모리",
-      "ar": "كيكو فوجيموري",
-      "fr": "Keiko Fujimori",
-      "pt": "Keiko Fujimori",
-      "de": "Keiko Fujimori"
-    },
     "Q983324": {
       "en": "Bongbong Marcos",
       "es": "Ferdinand R. Marcos",
@@ -4970,16 +4935,57 @@
       "pt": "Bongbong Marcos",
       "de": "Ferdinand Marcos, Jr."
     },
-    "Q1580316": {
-      "en": "António José Seguro",
-      "es": "António José Seguro",
-      "zh": "安东尼奥·若泽·塞古罗",
-      "ja": "アントニオ・ジョゼ・セグーロ",
-      "ko": "안토니우 조제 세구루",
-      "ar": "أنطونيو خوسيه سيغورو",
-      "fr": "António José Seguro",
-      "pt": "Antônio José Seguro",
-      "de": "António José Seguro"
+    "Q983752": {
+      "en": "Tharman Shanmugaratnam",
+      "es": "Tharman Shanmugaratnam",
+      "zh": "尚达曼",
+      "ja": "ターマン・シャンムガラトナム",
+      "ko": "타르만 샨무가라트남",
+      "ar": "ثارمان شانموجاراتنام",
+      "fr": "Tharman Shanmugaratnam",
+      "pt": "Tharman Shanmugaratnam",
+      "de": "Tharman Shanmugaratnam"
+    },
+    "Q1148669": {
+      "en": "Cyril Ramaphosa",
+      "es": "Cyril Ramaphosa",
+      "zh": "西里尔·拉马福萨",
+      "ja": "シリル・ラマポーザ",
+      "ko": "시릴 라마포사",
+      "ar": "سيريل رامافوزا",
+      "fr": "Cyril Ramaphosa",
+      "pt": "Cyril Ramaphosa",
+      "de": "Cyril Ramaphosa"
+    },
+    "Q319153": {
+      "en": "Hassan Sheikh Mohamud",
+      "es": "Hassan Sheikh Mohamud",
+      "zh": "哈桑·谢赫·马哈茂德",
+      "ja": "ハッサン・シェイク・モハムド",
+      "ko": "하산 셰흐 마하무드",
+      "ar": "حسن شيخ محمود",
+      "fr": "Hassan Sheikh Mohamoud",
+      "pt": "Hassan Sheikh Mohamud",
+      "de": "Hassan Sheikh Mohamud"
+    },
+    "Q339964": {
+      "en": "Louis Sylvain Goma",
+      "es": "Louis Sylvain Goma",
+      "zh": "路易·西尔万·戈马",
+      "ja": "ルイス・シルヴァン・ゴマ",
+      "fr": "Louis Sylvain-Goma",
+      "de": "Louis Sylvain Goma"
+    },
+    "Q1231345": {
+      "en": "Paul Kagame",
+      "es": "Paul Kagame",
+      "zh": "保罗·卡加梅",
+      "ja": "ポール・カガメ",
+      "ko": "폴 카가메",
+      "ar": "بول كاغامه",
+      "fr": "Paul Kagame",
+      "pt": "Paul Kagame",
+      "de": "Paul Kagame"
     },
     "Q1855372": {
       "en": "Tamim bin Hamad Al Thani",
@@ -4992,16 +4998,54 @@
       "pt": "Tamim bin Hamad Al Thani",
       "de": "Tamim bin Hamad Al Thani"
     },
-    "Q283829": {
-      "en": "Julius Maada Bio",
-      "es": "Julius Maada Bio",
-      "zh": "朱利叶斯·马达·比奥",
-      "ja": "ジュリアス・ビオ",
-      "ko": "줄리어스 마다 비오",
-      "ar": "جوليوس مادا بيو",
-      "fr": "Julius Maada Bio",
-      "pt": "Julius Maada Bio",
-      "de": "Julius Maada Bio"
+    "Q1862326": {
+      "en": "Reuben Meade",
+      "es": "Reuben Meade",
+      "zh": "鲁本·米德",
+      "fr": "Reuben Meade",
+      "de": "Reuben Meade"
+    },
+    "Q2096387": {
+      "en": "Shehbaz Sharif",
+      "es": "Shahbaz Sharif",
+      "zh": "夏巴兹·谢里夫",
+      "ja": "シャバズ・シャリフ",
+      "ko": "셰바즈 샤리프",
+      "ar": "شهباز شريف",
+      "fr": "Shahbaz Sharif",
+      "pt": "Shehbaz Sharif",
+      "de": "Shahbaz Sharif"
+    },
+    "Q1580316": {
+      "en": "António José Seguro",
+      "es": "António José Seguro",
+      "zh": "安东尼奥·若泽·塞古罗",
+      "ja": "アントニオ・ジョゼ・セグーロ",
+      "ko": "안토니우 조제 세구루",
+      "ar": "أنطونيو خوسيه سيغورو",
+      "fr": "António José Seguro",
+      "pt": "Antônio José Seguro",
+      "de": "António José Seguro"
+    },
+    "Q2298739": {
+      "en": "Eugene Holiday",
+      "es": "Eugene Holiday",
+      "zh": "尤金·霍利迪",
+      "ja": "ユージン・ホリデイ",
+      "ar": "يوجين هوليداي",
+      "fr": "Eugene Holiday",
+      "pt": "Eugene Holiday",
+      "de": "Eugene Holiday"
+    },
+    "Q2646711": {
+      "en": "Ali Lamine Zeine",
+      "es": "Ali Lamine Zeine",
+      "zh": "阿里·拉明·泽因",
+      "ja": "アリ・ラミネ・ゼイン",
+      "ar": "علي الأمين زين",
+      "fr": "Ali Mahamane Lamine Zeine",
+      "pt": "Ali Lamine Zeine",
+      "de": "Ali Lamine Zeine"
     },
     "Q3034382": {
       "en": "Rosario Murillo",
@@ -5014,26 +5058,25 @@
       "pt": "Rosario Murillo",
       "de": "Rosario Murillo"
     },
-    "Q3067221": {
-      "en": "Fatima Ezzahra El Mansouri",
-      "es": "Fatima Ezzahra El Mansouri",
-      "zh": "法蒂玛·扎赫拉·曼苏里",
-      "ja": "ファティマ・エッザフラ・エル＝マンスーリ",
-      "ar": "فاطمة الزهراء المنصوري",
-      "fr": "Fatima Ezzahra El Mansouri",
-      "pt": "Fatima Ezzahra El Mansouri",
-      "de": "Fatima Ezzahra El Mansouri"
+    "Q3401447": {
+      "en": "Pravind Jugnauth",
+      "es": "Pravind Jugnauth",
+      "zh": "普拉文·賈諾纳特",
+      "ja": "プラビンド・ジュグノート",
+      "ko": "프라빈드 주그노트",
+      "ar": "برافيند جوكناوت",
+      "fr": "Pravind Jugnauth",
+      "pt": "Pravind Jugnauth",
+      "de": "Pravind Jugnauth"
     },
-    "Q3183124": {
-      "en": "Ram Chandra Poudel",
-      "es": "Ram Chandra Poudel",
-      "zh": "拉姆·昌德拉·鲍德尔",
-      "ja": "ラム・チャンドラ・パウデル",
-      "ko": "람 찬드라 파우델",
-      "ar": "رام شاندرا بودل",
-      "fr": "Ram Chandra Poudel",
-      "pt": "Ram Chandra Poudel",
-      "de": "Ram Chandra Poudel"
+    "Q3501568": {
+      "en": "Stéphane Artano",
+      "es": "Stéphane Artano",
+      "zh": "斯特凡纳·阿尔塔诺",
+      "ja": "ステファヌ・アルターノ",
+      "fr": "Stéphane Artano",
+      "pt": "Stéphane Artano",
+      "de": "Stéphane Artano"
     },
     "Q3510872": {
       "en": "Bola Tinubu",
@@ -5057,23 +5100,46 @@
       "pt": "Miail Mixustin",
       "de": "Michail Wladimirowitsch Mischustin"
     },
-    "Q1862326": {
-      "en": "Reuben Meade",
-      "es": "Reuben Meade",
-      "zh": "鲁本·米德",
-      "fr": "Reuben Meade",
-      "de": "Reuben Meade"
+    "Q3067221": {
+      "en": "Fatima Ezzahra El Mansouri",
+      "es": "Fatima Ezzahra El Mansouri",
+      "zh": "法蒂玛·扎赫拉·曼苏里",
+      "ja": "ファティマ・エッザフラ・エル＝マンスーリ",
+      "ar": "فاطمة الزهراء المنصوري",
+      "fr": "Fatima Ezzahra El Mansouri",
+      "pt": "Fatima Ezzahra El Mansouri",
+      "de": "Fatima Ezzahra El Mansouri"
     },
-    "Q2096387": {
-      "en": "Shehbaz Sharif",
-      "es": "Shahbaz Sharif",
-      "zh": "夏巴兹·谢里夫",
-      "ja": "シャバズ・シャリフ",
-      "ko": "셰바즈 샤리프",
-      "ar": "شهباز شريف",
-      "fr": "Shahbaz Sharif",
-      "pt": "Shehbaz Sharif",
-      "de": "Shahbaz Sharif"
+    "Q3183124": {
+      "en": "Ram Chandra Poudel",
+      "es": "Ram Chandra Poudel",
+      "zh": "拉姆·昌德拉·鲍德尔",
+      "ja": "ラム・チャンドラ・パウデル",
+      "ko": "람 찬드라 파우델",
+      "ar": "رام شاندرا بودل",
+      "fr": "Ram Chandra Poudel",
+      "pt": "Ram Chandra Poudel",
+      "de": "Ram Chandra Poudel"
+    },
+    "Q4777855": {
+      "en": "Anura Kurankan Dissanayake",
+      "es": "Anura Kumara Dissanayake",
+      "zh": "阿努拉·库马拉·迪萨纳亚克",
+      "ja": "アヌラ・クマラ・ディサナヤカ",
+      "ko": "아누라 쿠마라 디사나야카",
+      "ar": "أنورا كومارا ديساناياكي",
+      "fr": "Anura Kumara Dissanayake",
+      "pt": "Anura Kumara Dissanayaka",
+      "de": "Anura Kumara Dissanayake"
+    },
+    "Q3341354": {
+      "en": "Nigel Haywood",
+      "es": "Nigel Haywood",
+      "zh": "奈杰尔·海伍德",
+      "ar": "نايجل هايوود",
+      "fr": "Nigel Haywood",
+      "pt": "Nigel Haywood",
+      "de": "Nigel Haywood"
     },
     "Q6070218": {
       "en": "Pedro Sánchez",
@@ -5096,45 +5162,6 @@
       "pt": "James Marape",
       "de": "James Marape"
     },
-    "Q319153": {
-      "en": "Hassan Sheikh Mohamud",
-      "es": "Hassan Sheikh Mohamud",
-      "zh": "哈桑·谢赫·马哈茂德",
-      "ja": "ハッサン・シェイク・モハムド",
-      "ko": "하산 셰흐 마하무드",
-      "ar": "حسن شيخ محمود",
-      "fr": "Hassan Sheikh Mohamoud",
-      "pt": "Hassan Sheikh Mohamud",
-      "de": "Hassan Sheikh Mohamud"
-    },
-    "Q339964": {
-      "en": "Louis Sylvain Goma",
-      "es": "Louis Sylvain Goma",
-      "zh": "路易·西尔万·戈马",
-      "ja": "ルイス・シルヴァン・ゴマ",
-      "fr": "Louis Sylvain-Goma",
-      "de": "Louis Sylvain Goma"
-    },
-    "Q3341354": {
-      "en": "Nigel Haywood",
-      "es": "Nigel Haywood",
-      "zh": "奈杰尔·海伍德",
-      "ar": "نايجل هايوود",
-      "fr": "Nigel Haywood",
-      "pt": "Nigel Haywood",
-      "de": "Nigel Haywood"
-    },
-    "Q3401447": {
-      "en": "Pravind Jugnauth",
-      "es": "Pravind Jugnauth",
-      "zh": "普拉文·賈諾纳特",
-      "ja": "プラビンド・ジュグノート",
-      "ko": "프라빈드 주그노트",
-      "ar": "برافيند جوكناوت",
-      "fr": "Pravind Jugnauth",
-      "pt": "Pravind Jugnauth",
-      "de": "Pravind Jugnauth"
-    },
     "Q6504758": {
       "en": "Lawrence Wong",
       "es": "Lawrence Wong",
@@ -5145,84 +5172,6 @@
       "fr": "Lawrence Wong",
       "pt": "Lawrence Wong",
       "de": "Lawrence Wong"
-    },
-    "Q4777855": {
-      "en": "Anura Kurankan Dissanayake",
-      "es": "Anura Kumara Dissanayake",
-      "zh": "阿努拉·库马拉·迪萨纳亚克",
-      "ja": "アヌラ・クマラ・ディサナヤカ",
-      "ko": "아누라 쿠마라 디사나야카",
-      "ar": "أنورا كومارا ديساناياكي",
-      "fr": "Anura Kumara Dissanayake",
-      "pt": "Anura Kumara Dissanayaka",
-      "de": "Anura Kumara Dissanayake"
-    },
-    "Q11764394": {
-      "en": "Luís Montenegro",
-      "es": "Luís Montenegro",
-      "zh": "路易斯·蒙特内格罗",
-      "ja": "ルイス・モンテネグロ",
-      "ko": "루이스 몬테네그로",
-      "ar": "لويس مونتينيغرو",
-      "fr": "Luís Montenegro",
-      "pt": "Luís Montenegro"
-    },
-    "Q12241106": {
-      "en": "Mohamed Ould Ghazouani",
-      "es": "Mohamed Ould Ghazouani",
-      "zh": "穆罕默德·乌尔德·加兹瓦尼",
-      "ja": "モハメド・ウルド・ガズワニ",
-      "ko": "무함마드 울드가즈와니",
-      "ar": "محمد ولد الغزواني",
-      "fr": "Mohammed ould al-Ghazouani",
-      "pt": "Mohamed Ould Ghazouani",
-      "de": "Mohamed Ould Ghazouani"
-    },
-    "Q12250314": {
-      "en": "Haitham bin Tarik Al Said",
-      "es": "Haitham de Omán",
-      "zh": "海赛姆·本·塔里克·阿勒赛义德",
-      "ja": "ハイサム・ビン・タリク・サイード",
-      "ko": "하이탐 빈 타리크 알사이드",
-      "ar": "هيثم بن طارق",
-      "fr": "Haïtham bin Tariq Al Saïd",
-      "pt": "Haitham bin Tarik Al Said",
-      "de": "Haitham bin Tariq Al Said"
-    },
-    "Q2298739": {
-      "en": "Eugene Holiday",
-      "es": "Eugene Holiday",
-      "zh": "尤金·霍利迪",
-      "ja": "ユージン・ホリデイ",
-      "ar": "يوجين هوليداي",
-      "fr": "Eugene Holiday",
-      "pt": "Eugene Holiday",
-      "de": "Eugene Holiday"
-    },
-    "Q2646711": {
-      "en": "Ali Lamine Zeine",
-      "es": "Ali Lamine Zeine",
-      "zh": "阿里·拉明·泽因",
-      "ja": "アリ・ラミネ・ゼイン",
-      "ar": "علي الأمين زين",
-      "fr": "Ali Mahamane Lamine Zeine",
-      "pt": "Ali Lamine Zeine",
-      "de": "Ali Lamine Zeine"
-    },
-    "Q5360975": {
-      "en": "Elijah Ngurare",
-      "es": "Elijah Ngurare",
-      "fr": "Elijah Ngurare",
-      "de": "Elijah Ngurare"
-    },
-    "Q3501568": {
-      "en": "Stéphane Artano",
-      "es": "Stéphane Artano",
-      "zh": "斯特凡纳·阿尔塔诺",
-      "ja": "ステファヌ・アルターノ",
-      "fr": "Stéphane Artano",
-      "pt": "Stéphane Artano",
-      "de": "Stéphane Artano"
     },
     "Q6761049": {
       "en": "Maria Benvinda Levy",
@@ -5253,60 +5202,6 @@
       "pt": "Mohammad bin Salman",
       "de": "Mohammad bin Salman Al Saud"
     },
-    "Q12277168": {
-      "en": "Gordana Siljanovska-Davkova",
-      "es": "Gordana Siljanovska-Davkova",
-      "zh": "戈尔达娜·斯利娅诺夫斯卡-达夫科娃",
-      "ja": "ゴルダナ・シルヤノフスカ＝ダフコバ",
-      "ko": "고르다나 실리아노프스카다프코바",
-      "fr": "Gordana Siljanovska-Davkova",
-      "pt": "Gordana Siljanovska-Davkova",
-      "de": "Gordana Siljanovska-Davkova"
-    },
-    "Q12612463": {
-      "en": "Lee Jae Myung",
-      "es": "Lee Jae-myung",
-      "zh": "李在明",
-      "ja": "李在明",
-      "ko": "이재명",
-      "ar": "لي جاي ميونغ",
-      "fr": "Lee Jae-myung",
-      "pt": "Lee Jae-myung",
-      "de": "Lee Jae-myung"
-    },
-    "Q12797332": {
-      "en": "Nataša Pirc Musar",
-      "es": "Nataša Pirc Musar",
-      "zh": "娜塔莎·皮尔茨·穆萨尔",
-      "ja": "ナターシャ・ピルツ・ムサール",
-      "ko": "나타샤 피르크 무사르",
-      "ar": "ناتاشا بيرك موزار",
-      "fr": "Nataša Pirc Musar",
-      "pt": "Nataša Pirc Musar",
-      "de": "Nataša Pirc Musar"
-    },
-    "Q15071069": {
-      "en": "Maia Sandu",
-      "es": "Maia Sandu",
-      "zh": "玛雅·桑杜",
-      "ja": "マイア・サンドゥ",
-      "ko": "마이아 산두",
-      "ar": "مايا ساندو",
-      "fr": "Maia Sandu",
-      "pt": "Maia Sandu",
-      "de": "Maia Sandu"
-    },
-    "Q7184214": {
-      "en": "Philip J. Pierre",
-      "es": "Philip J. Pierre",
-      "zh": "菲利浦·皮耶",
-      "ja": "フィリップ・ピエール",
-      "ko": "필립 J. 피에르",
-      "ar": "فيليب جيه بيير",
-      "fr": "Philip Pierre",
-      "pt": "Philip Pierre",
-      "de": "Philip Pierre"
-    },
     "Q7984081": {
       "en": "Wesley Simina",
       "es": "Wesly Simina",
@@ -5327,6 +5222,95 @@
       "fr": "Nicușor Dan",
       "pt": "Nicușor Dan",
       "de": "Nicușor Dan"
+    },
+    "Q11764394": {
+      "en": "Luís Montenegro",
+      "es": "Luís Montenegro",
+      "zh": "路易斯·蒙特内格罗",
+      "ja": "ルイス・モンテネグロ",
+      "ko": "루이스 몬테네그로",
+      "ar": "لويس مونتينيغرو",
+      "fr": "Luís Montenegro",
+      "pt": "Luís Montenegro"
+    },
+    "Q5360975": {
+      "en": "Elijah Ngurare",
+      "es": "Elijah Ngurare",
+      "fr": "Elijah Ngurare",
+      "de": "Elijah Ngurare"
+    },
+    "Q12241106": {
+      "en": "Mohamed Ould Ghazouani",
+      "es": "Mohamed Ould Ghazouani",
+      "zh": "穆罕默德·乌尔德·加兹瓦尼",
+      "ja": "モハメド・ウルド・ガズワニ",
+      "ko": "무함마드 울드가즈와니",
+      "ar": "محمد ولد الغزواني",
+      "fr": "Mohammed ould al-Ghazouani",
+      "pt": "Mohamed Ould Ghazouani",
+      "de": "Mohamed Ould Ghazouani"
+    },
+    "Q12250314": {
+      "en": "Haitham bin Tarik Al Said",
+      "es": "Haitham de Omán",
+      "zh": "海赛姆·本·塔里克·阿勒赛义德",
+      "ja": "ハイサム・ビン・タリク・サイード",
+      "ko": "하이탐 빈 타리크 알사이드",
+      "ar": "هيثم بن طارق",
+      "fr": "Haïtham bin Tariq Al Saïd",
+      "pt": "Haitham bin Tarik Al Said",
+      "de": "Haitham bin Tariq Al Said"
+    },
+    "Q12277168": {
+      "en": "Gordana Siljanovska-Davkova",
+      "es": "Gordana Siljanovska-Davkova",
+      "zh": "戈尔达娜·斯利娅诺夫斯卡-达夫科娃",
+      "ja": "ゴルダナ・シルヤノフスカ＝ダフコバ",
+      "ko": "고르다나 실리아노프스카다프코바",
+      "fr": "Gordana Siljanovska-Davkova",
+      "pt": "Gordana Siljanovska-Davkova",
+      "de": "Gordana Siljanovska-Davkova"
+    },
+    "Q15071069": {
+      "en": "Maia Sandu",
+      "es": "Maia Sandu",
+      "zh": "玛雅·桑杜",
+      "ja": "マイア・サンドゥ",
+      "ko": "마이아 산두",
+      "ar": "مايا ساندو",
+      "fr": "Maia Sandu",
+      "pt": "Maia Sandu",
+      "de": "Maia Sandu"
+    },
+    "Q12797332": {
+      "en": "Nataša Pirc Musar",
+      "es": "Nataša Pirc Musar",
+      "zh": "娜塔莎·皮尔茨·穆萨尔",
+      "ja": "ナターシャ・ピルツ・ムサール",
+      "ko": "나타샤 피르크 무사르",
+      "ar": "ناتاشا بيرك موزار",
+      "fr": "Nataša Pirc Musar",
+      "pt": "Nataša Pirc Musar",
+      "de": "Nataša Pirc Musar"
+    },
+    "Q17330556": {
+      "en": "Peter Pellegrini",
+      "es": "Peter Pellegrini",
+      "zh": "彼得·佩列格里尼",
+      "ja": "ペテル・ペレグリニ",
+      "ko": "페테르 펠레그리니",
+      "ar": "بيتر بيليجريني",
+      "fr": "Peter Pellegrini",
+      "pt": "Peter Pellegrini",
+      "de": "Peter Pellegrini"
+    },
+    "Q17704749": {
+      "en": "Karol Nawrocki",
+      "zh": "卡罗尔·纳瓦罗基",
+      "ja": "カロル・ナヴロツキ",
+      "ko": "카롤 나브로츠키",
+      "ar": "كارول ناوروتسكي",
+      "de": "Karol Nawrocki"
     },
     "Q19876617": {
       "en": "Dalton Tagelagi",
@@ -5359,24 +5343,60 @@
       "pt": "David Sengeh",
       "de": "David Sengeh"
     },
-    "Q17330556": {
-      "en": "Peter Pellegrini",
-      "es": "Peter Pellegrini",
-      "zh": "彼得·佩列格里尼",
-      "ja": "ペテル・ペレグリニ",
-      "ko": "페테르 펠레그리니",
-      "ar": "بيتر بيليجريني",
-      "fr": "Peter Pellegrini",
-      "pt": "Peter Pellegrini",
-      "de": "Peter Pellegrini"
+    "Q25035961": {
+      "en": "Kim Tok-hun",
+      "es": "Kim Tok-hun",
+      "zh": "金德訓",
+      "ja": "金徳訓",
+      "ko": "김덕훈",
+      "ar": "كيم توك هون",
+      "fr": "Kim Tok-hun",
+      "pt": "Kim Tok-hun",
+      "de": "Kim Tok-hun"
     },
-    "Q17704749": {
-      "en": "Karol Nawrocki",
-      "zh": "卡罗尔·纳瓦罗基",
-      "ja": "カロル・ナヴロツキ",
-      "ko": "카롤 나브로츠키",
-      "ar": "كارول ناوروتسكي",
-      "de": "Karol Nawrocki"
+    "Q12612463": {
+      "en": "Lee Jae Myung",
+      "es": "Lee Jae-myung",
+      "zh": "李在明",
+      "ja": "李在明",
+      "ko": "이재명",
+      "ar": "لي جاي ميونغ",
+      "fr": "Lee Jae-myung",
+      "pt": "Lee Jae-myung",
+      "de": "Lee Jae-myung"
+    },
+    "Q7184214": {
+      "en": "Philip J. Pierre",
+      "es": "Philip J. Pierre",
+      "zh": "菲利浦·皮耶",
+      "ja": "フィリップ・ピエール",
+      "ko": "필립 J. 피에르",
+      "ar": "فيليب جيه بيير",
+      "fr": "Philip Pierre",
+      "pt": "Philip Pierre",
+      "de": "Philip Pierre"
+    },
+    "Q26703072": {
+      "en": "Surangel Whipps Jr.",
+      "es": "Surangel Whipps Jr.",
+      "zh": "惠恕仁",
+      "ja": "スランゲル・ウィップス・ジュニア",
+      "ko": "수랑겔 휩스 주니어",
+      "ar": "سورانجل ويبس جونيور",
+      "fr": "Surangel Whipps Jr.",
+      "pt": "Surangel Whipps Jr.",
+      "de": "Surangel Whipps Jr."
+    },
+    "Q27058418": {
+      "en": "Khurelsukh Ukhnaa",
+      "es": "Ukhnaagiin Khürelsükh",
+      "zh": "乌赫那·呼日勒苏赫",
+      "ja": "ウフナーギーン・フレルスフ",
+      "ko": "오흐나긴 후렐수흐",
+      "ar": "أوخنانغين خورلسوخ",
+      "fr": "Ukhnaagiin Khürelsükh",
+      "pt": "Ukhnaagiin Khürelsükh",
+      "de": "Uchnaagiin Chürelsüch"
     },
     "Q42478807": {
       "en": "Đuro Macut",
@@ -5415,275 +5435,6 @@
       "fr": "Philip Rushbrook",
       "de": "Philip Edward Rushbrook"
     },
-    "Q16190544": {
-      "en": "Patrick Herminie",
-      "es": "Patrick Herminie",
-      "zh": "帕特里克·赫米尼耶",
-      "ja": "パトリック・エルミニー",
-      "ar": "باتريك هيرميني",
-      "fr": "Patrick Herminie",
-      "pt": "Patrick Herminie",
-      "de": "Patrick Herminie"
-    },
-    "Q16215793": {
-      "en": "Jenniffer González",
-      "es": "Jenniffer González",
-      "zh": "詹妮弗·冈萨雷斯",
-      "ja": "ヘニフェル・ゴンサレス",
-      "fr": "Jenniffer González",
-      "pt": "Jenniffer González",
-      "de": "Jenniffer González"
-    },
-    "Q16734600": {
-      "en": "Laʻauli Leuatea Schmidt",
-      "es": "Leuatea Polataivao",
-      "zh": "拉乌利",
-      "fr": "Leuatea Polataivao",
-      "pt": "Laʻauli Leuatea Schmidt",
-      "de": "Laauli Leuatea Polataivao"
-    },
-    "Q65743450": {
-      "en": "Milakulo Tukumuli",
-      "es": "Milakulo Tukumuli",
-      "fr": "Milakulo Tukumuli",
-      "pt": "Milakulo Tukumuli",
-      "de": "Milakulo Tukumuli"
-    },
-    "Q66793577": {
-      "en": "Moctar Ould Djay",
-      "es": "Moctar Ould Djay",
-      "ja": "モクタル・ウルド・ジャイ",
-      "ar": "المختار ولد أجاي",
-      "fr": "Moctar Ould Djay",
-      "pt": "Moctar Ould Diay",
-      "de": "Moctar Ould Diay"
-    },
-    "Q74370310": {
-      "en": "Christopher Luxon",
-      "es": "Christopher Luxon",
-      "zh": "克里斯托弗·拉克森",
-      "ja": "クリストファー・ラクソン",
-      "ko": "크리스토퍼 럭슨",
-      "ar": "كريستوفر لوكسون",
-      "fr": "Christopher Luxon",
-      "pt": "Christopher Luxon",
-      "de": "Christopher Luxon"
-    },
-    "Q113443525": {
-      "en": "Terrance Drew",
-      "es": "Terrance Drew",
-      "zh": "特倫斯·德魯",
-      "ja": "テランス・ドリュー",
-      "ko": "테런스 드류",
-      "fr": "Terrance Drew",
-      "pt": "Terrance Drew",
-      "de": "Terrance Drew"
-    },
-    "Q115917098": {
-      "en": "Simon Young",
-      "zh": "西蒙·杨",
-      "ja": "サイモン・ヤング",
-      "de": "Simon Young"
-    },
-    "Q120965176": {
-      "en": "Abdourahamane Tiani",
-      "es": "Abdourahamane Tchiani",
-      "zh": "阿卜杜拉赫曼·奇亚尼",
-      "ja": "アブドゥラハマネ・チアニ",
-      "ko": "오마르 치아니",
-      "ar": "عبد الرحمن تشياني",
-      "fr": "Abdourahamane Tchiani",
-      "pt": "Abdourahamane Tchiani",
-      "de": "Abdourahamane Tiani"
-    },
-    "Q121140873": {
-      "en": "Luca Niculescu",
-      "zh": "卢卡·尼古列斯库",
-      "fr": "Luca Niculescu",
-      "de": "Luca Niculescu"
-    },
-    "Q25035961": {
-      "en": "Kim Tok-hun",
-      "es": "Kim Tok-hun",
-      "zh": "金德訓",
-      "ja": "金徳訓",
-      "ko": "김덕훈",
-      "ar": "كيم توك هون",
-      "fr": "Kim Tok-hun",
-      "pt": "Kim Tok-hun",
-      "de": "Kim Tok-hun"
-    },
-    "Q26703072": {
-      "en": "Surangel Whipps Jr.",
-      "es": "Surangel Whipps Jr.",
-      "zh": "惠恕仁",
-      "ja": "スランゲル・ウィップス・ジュニア",
-      "ko": "수랑겔 휩스 주니어",
-      "ar": "سورانجل ويبس جونيور",
-      "fr": "Surangel Whipps Jr.",
-      "pt": "Surangel Whipps Jr.",
-      "de": "Surangel Whipps Jr."
-    },
-    "Q104417661": {
-      "en": "Jakov Milatović",
-      "es": "Jakov Milatović",
-      "zh": "雅科夫·米拉托维奇",
-      "ja": "ヤコブ・ミラトビッチ",
-      "ko": "야코브 밀라토비치",
-      "ar": "ياكوف ميلاتوفيتش",
-      "fr": "Jakov Milatović",
-      "pt": "Jakov Milatović",
-      "de": "Jakov Milatović"
-    },
-    "Q108413751": {
-      "en": "David M. Apatang",
-      "zh": "大衛·M·阿帕唐",
-      "ja": "デビッド・M・アパタン",
-      "pt": "David M. Apatang",
-      "de": "David Apatang"
-    },
-    "Q108454869": {
-      "en": "José Raúl Mulino",
-      "es": "José Raúl Mulino",
-      "zh": "何塞·劳尔·穆利诺",
-      "ja": "ホセ・ラウル・ムリーノ",
-      "ko": "호세 라울 물리노",
-      "ar": "خوسيه راؤول مولينو",
-      "fr": "José Raúl Mulino",
-      "pt": "José Raúl Mulino",
-      "de": "José Raúl Mulino"
-    },
-    "Q110962738": {
-      "en": "Uchral Nyam-Osor",
-      "es": "Uchral Nyam-Osor",
-      "zh": "尼亚木奥斯尔·乌其尔勒",
-      "fr": "Uchral Nyam-Osor",
-      "pt": "Uchral Nyam-Osor",
-      "de": "Uchral Nyam-Osor"
-    },
-    "Q97058466": {
-      "en": "Daniel Chapo",
-      "es": "Daniel Chapo",
-      "zh": "丹尼尔·查波",
-      "ja": "ダニエル・チャポ",
-      "ko": "다니엘 샤푸",
-      "ar": "دانيال شابو",
-      "fr": "Daniel Chapo",
-      "pt": "Daniel Chapo",
-      "de": "Daniel Chapo"
-    },
-    "Q98425237": {
-      "en": "Harriet Cross",
-      "de": "Harriet Cross"
-    },
-    "Q111772343": {
-      "en": "Balendra Shah",
-      "es": "Balendra Shah",
-      "zh": "巴倫德拉·沙阿",
-      "ja": "バレン・シャハ",
-      "ko": "발렌드라 샤",
-      "ar": "باليندرا شاه",
-      "fr": "Balendra Shah",
-      "pt": "Balendra Shah",
-      "de": "Balendra Shah"
-    },
-    "Q112598575": {
-      "en": "Hamza Abdi Barre",
-      "es": "Hamza Abdi Barre",
-      "zh": "哈姆扎·阿卜迪·巴雷",
-      "ja": "ハムザ・アブディ・バーレ",
-      "ar": "حمزة عبدي بري",
-      "fr": "Hamza Abdi Barre",
-      "pt": "Hamza Abdi Barre",
-      "de": "Hamza Abdi Barre"
-    },
-    "Q124343904": {
-      "en": "Luc Mercelina",
-      "fr": "Luc Mercelina"
-    },
-    "Q124382437": {
-      "en": "Bassirou Diomaye Faye",
-      "es": "Bassirou Diomaye Diakhar Faye",
-      "zh": "巴西鲁·迪奥马耶·法耶",
-      "ja": "バシル・ジョマイ・ファイ",
-      "ko": "바시루 디오마이 파이",
-      "ar": "بشير جمعة فاي",
-      "fr": "Bassirou Diomaye Faye",
-      "pt": "Bassirou Diomaye Diakhar Faye",
-      "de": "Bassirou Diomaye Faye"
-    },
-    "Q131403499": {
-      "en": "Dharam Gokhool",
-      "es": "Dharam Gokhool",
-      "zh": "达朗·戈库尔",
-      "ja": "ダランビア・ゴクール",
-      "fr": "Dharam Gokhool",
-      "pt": "Dharam Gokhool",
-      "de": "Dharam Gokhool"
-    },
-    "Q131749390": {
-      "en": "Américo Ramos",
-      "es": "Américo Ramos",
-      "zh": "阿梅里科·拉莫斯",
-      "fr": "Américo Ramos",
-      "pt": "Américo Ramos",
-      "de": "Américo Ramos"
-    },
-    "Q27058418": {
-      "en": "Khurelsukh Ukhnaa",
-      "es": "Ukhnaagiin Khürelsükh",
-      "zh": "乌赫那·呼日勒苏赫",
-      "ja": "ウフナーギーン・フレルスフ",
-      "ko": "오흐나긴 후렐수흐",
-      "ar": "أوخنانغين خورلسوخ",
-      "fr": "Ukhnaagiin Khürelsükh",
-      "pt": "Ukhnaagiin Khürelsükh",
-      "de": "Uchnaagiin Chürelsüch"
-    },
-    "Q135454730": {
-      "en": "Justin Nsengiyumva",
-      "es": "Justin Nsengiyumva",
-      "zh": "贾斯廷·恩森吉尤姆瓦",
-      "fr": "Justin Nsengiyumva",
-      "de": "Justin Nsengiyumva"
-    },
-    "Q140480413": {
-      "en": "Vasile Tofan",
-      "es": "Vasile Tofan",
-      "ar": "فاسيلي توفان",
-      "fr": "Vasile Tofan",
-      "pt": "Vasile Tofan",
-      "de": "Vasile Tofan"
-    },
-    "Q141531158": {
-      "en": "William Casali",
-      "es": "William Casali",
-      "fr": "William Casali",
-      "pt": "William Casali",
-      "de": "William Casali"
-    },
-    "Q101225458": {
-      "en": "Milojko Spajić",
-      "es": "Milojko Spajić",
-      "zh": "米洛伊科·斯帕伊奇",
-      "ja": "ミロイコ・スパジッチ",
-      "ko": "밀로이코 스파이치",
-      "ar": "ميلويكو سبايتش",
-      "fr": "Milojko Spajić",
-      "pt": "Milojko Spajić",
-      "de": "Milojko Spajić"
-    },
-    "Q27982047": {
-      "en": "Carlos Vila Nova",
-      "es": "Carlos Vila Nova",
-      "zh": "卡諾佤",
-      "ja": "カルロス・ビーラ・ノヴァ",
-      "ko": "카를루스 빌라 노바",
-      "ar": "كارلوس فيلا نوفا",
-      "fr": "Carlos Vila Nova",
-      "pt": "Carlos Vila Nova",
-      "de": "Carlos Vila Nova"
-    },
     "Q28860866": {
       "en": "Rob Jetten",
       "es": "Rob Jetten",
@@ -5713,16 +5464,243 @@
       "pt": "Va'aletoa Sualauvi II",
       "de": "Vaʻaletoa Sualauvi II."
     },
-    "Q11665": {
-      "en": "José Ramos-Horta",
-      "es": "José Ramos-Horta",
-      "zh": "若泽·拉莫斯·奥尔塔",
-      "ja": "ジョゼ・ラモス＝ホルタ",
-      "ko": "호세 라모스-오르타",
-      "ar": "جوزيه راموس هورتا",
-      "fr": "José Ramos-Horta",
-      "pt": "José Ramos-Horta",
-      "de": "José Ramos-Horta"
+    "Q98425237": {
+      "en": "Harriet Cross",
+      "de": "Harriet Cross"
+    },
+    "Q101225458": {
+      "en": "Milojko Spajić",
+      "es": "Milojko Spajić",
+      "zh": "米洛伊科·斯帕伊奇",
+      "ja": "ミロイコ・スパジッチ",
+      "ko": "밀로이코 스파이치",
+      "ar": "ميلويكو سبايتش",
+      "fr": "Milojko Spajić",
+      "pt": "Milojko Spajić",
+      "de": "Milojko Spajić"
+    },
+    "Q104417661": {
+      "en": "Jakov Milatović",
+      "es": "Jakov Milatović",
+      "zh": "雅科夫·米拉托维奇",
+      "ja": "ヤコブ・ミラトビッチ",
+      "ko": "야코브 밀라토비치",
+      "ar": "ياكوف ميلاتوفيتش",
+      "fr": "Jakov Milatović",
+      "pt": "Jakov Milatović",
+      "de": "Jakov Milatović"
+    },
+    "Q16190544": {
+      "en": "Patrick Herminie",
+      "es": "Patrick Herminie",
+      "zh": "帕特里克·赫米尼耶",
+      "ja": "パトリック・エルミニー",
+      "ar": "باتريك هيرميني",
+      "fr": "Patrick Herminie",
+      "pt": "Patrick Herminie",
+      "de": "Patrick Herminie"
+    },
+    "Q16215793": {
+      "en": "Jenniffer González",
+      "es": "Jenniffer González",
+      "zh": "詹妮弗·冈萨雷斯",
+      "ja": "ヘニフェル・ゴンサレス",
+      "fr": "Jenniffer González",
+      "pt": "Jenniffer González",
+      "de": "Jenniffer González"
+    },
+    "Q16734600": {
+      "en": "Laʻauli Leuatea Schmidt",
+      "es": "Leuatea Polataivao",
+      "zh": "拉乌利",
+      "fr": "Leuatea Polataivao",
+      "pt": "Laʻauli Leuatea Schmidt",
+      "de": "Laauli Leuatea Polataivao"
+    },
+    "Q27982047": {
+      "en": "Carlos Vila Nova",
+      "es": "Carlos Vila Nova",
+      "zh": "卡諾佤",
+      "ja": "カルロス・ビーラ・ノヴァ",
+      "ko": "카를루스 빌라 노바",
+      "ar": "كارلوس فيلا نوفا",
+      "fr": "Carlos Vila Nova",
+      "pt": "Carlos Vila Nova",
+      "de": "Carlos Vila Nova"
+    },
+    "Q65743450": {
+      "en": "Milakulo Tukumuli",
+      "es": "Milakulo Tukumuli",
+      "fr": "Milakulo Tukumuli",
+      "pt": "Milakulo Tukumuli",
+      "de": "Milakulo Tukumuli"
+    },
+    "Q66793577": {
+      "en": "Moctar Ould Djay",
+      "es": "Moctar Ould Djay",
+      "ja": "モクタル・ウルド・ジャイ",
+      "ar": "المختار ولد أجاي",
+      "fr": "Moctar Ould Djay",
+      "pt": "Moctar Ould Diay",
+      "de": "Moctar Ould Diay"
+    },
+    "Q74370310": {
+      "en": "Christopher Luxon",
+      "es": "Christopher Luxon",
+      "zh": "克里斯托弗·拉克森",
+      "ja": "クリストファー・ラクソン",
+      "ko": "크리스토퍼 럭슨",
+      "ar": "كريستوفر لوكسون",
+      "fr": "Christopher Luxon",
+      "pt": "Christopher Luxon",
+      "de": "Christopher Luxon"
+    },
+    "Q108413751": {
+      "en": "David M. Apatang",
+      "zh": "大衛·M·阿帕唐",
+      "ja": "デビッド・M・アパタン",
+      "pt": "David M. Apatang",
+      "de": "David Apatang"
+    },
+    "Q108454869": {
+      "en": "José Raúl Mulino",
+      "es": "José Raúl Mulino",
+      "zh": "何塞·劳尔·穆利诺",
+      "ja": "ホセ・ラウル・ムリーノ",
+      "ko": "호세 라울 물리노",
+      "ar": "خوسيه راؤول مولينو",
+      "fr": "José Raúl Mulino",
+      "pt": "José Raúl Mulino",
+      "de": "José Raúl Mulino"
+    },
+    "Q110962738": {
+      "en": "Uchral Nyam-Osor",
+      "es": "Uchral Nyam-Osor",
+      "zh": "尼亚木奥斯尔·乌其尔勒",
+      "ar": "نيام أوسورين أوتشرال",
+      "fr": "Uchral Nyam-Osor",
+      "pt": "Uchral Nyam-Osor",
+      "de": "Uchral Nyam-Osor"
+    },
+    "Q121140873": {
+      "en": "Luca Niculescu",
+      "zh": "卢卡·尼古列斯库",
+      "fr": "Luca Niculescu",
+      "de": "Luca Niculescu"
+    },
+    "Q124343904": {
+      "en": "Luc Mercelina",
+      "fr": "Luc Mercelina"
+    },
+    "Q124382437": {
+      "en": "Bassirou Diomaye Faye",
+      "es": "Bassirou Diomaye Diakhar Faye",
+      "zh": "巴西鲁·迪奥马耶·法耶",
+      "ja": "バシル・ジョマイ・ファイ",
+      "ko": "바시루 디오마이 파이",
+      "ar": "بشير جمعة فاي",
+      "fr": "Bassirou Diomaye Faye",
+      "pt": "Bassirou Diomaye Diakhar Faye",
+      "de": "Bassirou Diomaye Faye"
+    },
+    "Q131403499": {
+      "en": "Dharam Gokhool",
+      "es": "Dharam Gokhool",
+      "zh": "达朗·戈库尔",
+      "ja": "ダランビア・ゴクール",
+      "fr": "Dharam Gokhool",
+      "pt": "Dharam Gokhool",
+      "de": "Dharam Gokhool"
+    },
+    "Q131749390": {
+      "en": "Américo Ramos",
+      "es": "Américo Ramos",
+      "zh": "阿梅里科·拉莫斯",
+      "ar": "أمريكو راموس",
+      "fr": "Américo Ramos",
+      "pt": "Américo Ramos",
+      "de": "Américo Ramos"
+    },
+    "Q135454730": {
+      "en": "Justin Nsengiyumva",
+      "es": "Justin Nsengiyumva",
+      "zh": "贾斯廷·恩森吉尤姆瓦",
+      "fr": "Justin Nsengiyumva",
+      "de": "Justin Nsengiyumva"
+    },
+    "Q140480413": {
+      "en": "Vasile Tofan",
+      "es": "Vasile Tofan",
+      "ar": "فاسيلي توفان",
+      "fr": "Vasile Tofan",
+      "pt": "Vasile Tofan",
+      "de": "Vasile Tofan"
+    },
+    "Q141531158": {
+      "en": "William Casali",
+      "es": "William Casali",
+      "fr": "William Casali",
+      "pt": "William Casali",
+      "de": "William Casali"
+    },
+    "Q97058466": {
+      "en": "Daniel Chapo",
+      "es": "Daniel Chapo",
+      "zh": "丹尼尔·查波",
+      "ja": "ダニエル・チャポ",
+      "ko": "다니엘 샤푸",
+      "ar": "دانيال شابو",
+      "fr": "Daniel Chapo",
+      "pt": "Daniel Chapo",
+      "de": "Daniel Chapo"
+    },
+    "Q113443525": {
+      "en": "Terrance Drew",
+      "es": "Terrance Drew",
+      "zh": "特倫斯·德魯",
+      "ja": "テランス・ドリュー",
+      "ko": "테런스 드류",
+      "fr": "Terrance Drew",
+      "pt": "Terrance Drew",
+      "de": "Terrance Drew"
+    },
+    "Q115917098": {
+      "en": "Simon Young",
+      "zh": "西蒙·杨",
+      "ja": "サイモン・ヤング",
+      "de": "Simon Young"
+    },
+    "Q120965176": {
+      "en": "Abdourahamane Tiani",
+      "es": "Abdourahamane Tchiani",
+      "zh": "阿卜杜拉赫曼·奇亚尼",
+      "ja": "アブドゥラハマネ・チアニ",
+      "ko": "오마르 치아니",
+      "ar": "عبد الرحمن تشياني",
+      "fr": "Abdourahamane Tchiani",
+      "pt": "Abdourahamane Tchiani",
+      "de": "Abdourahamane Tiani"
+    },
+    "Q111772343": {
+      "en": "Balendra Shah",
+      "es": "Balendra Shah",
+      "zh": "巴倫德拉·沙阿",
+      "ja": "バレン・シャハ",
+      "ko": "발렌드라 샤",
+      "ar": "باليندرا شاه",
+      "fr": "Balendra Shah",
+      "pt": "Balendra Shah",
+      "de": "Balendra Shah"
+    },
+    "Q112598575": {
+      "en": "Hamza Abdi Barre",
+      "es": "Hamza Abdi Barre",
+      "zh": "哈姆扎·阿卜迪·巴雷",
+      "ja": "ハムザ・アブディ・バーレ",
+      "ar": "حمزة عبدي بري",
+      "fr": "Hamza Abdi Barre",
+      "pt": "Hamza Abdi Barre",
+      "de": "Hamza Abdi Barre"
     },
     "Q22686": {
       "en": "Donald Trump",
@@ -5731,6 +5709,14 @@
       "ko": "도널드 트럼프",
       "ar": "دونالد ترمب",
       "de": "Donald Trump"
+    },
+    "Q39259": {
+      "en": "Recep Tayyip Erdoğan",
+      "zh": "雷杰普·塔伊普·埃尔多安",
+      "ja": "レジェップ・タイイップ・エルドアン",
+      "ko": "레제프 타이이프 에르도안",
+      "ar": "رجب طيب أردوغان",
+      "de": "Recep Tayyip Erdoğan"
     },
     "Q11509": {
       "en": "Xanana Gusmão",
@@ -5743,24 +5729,16 @@
       "pt": "Xanana Gusmão",
       "de": "Xanana Gusmão"
     },
-    "Q4414": {
-      "en": "Faure Essozimna Gnassingbé",
-      "es": "Faure Gnassingbé",
-      "zh": "福雷·纳辛贝",
-      "ja": "フォール・ニャシンベ",
-      "ko": "포르 냐싱베",
-      "ar": "فور غناسينغبي",
-      "fr": "Faure Essozimna Gnassingbé",
-      "pt": "Faure Gnassingbé",
-      "de": "Faure Gnassingbé"
-    },
-    "Q39259": {
-      "en": "Recep Tayyip Erdoğan",
-      "zh": "雷杰普·塔伊普·埃尔多安",
-      "ja": "レジェップ・タイイップ・エルドアン",
-      "ko": "레제프 타이이프 에르도안",
-      "ar": "رجب طيب أردوغان",
-      "de": "Recep Tayyip Erdoğan"
+    "Q11665": {
+      "en": "José Ramos-Horta",
+      "es": "José Ramos-Horta",
+      "zh": "若泽·拉莫斯·奥尔塔",
+      "ja": "ジョゼ・ラモス＝ホルタ",
+      "ko": "호세 라모스-오르타",
+      "ar": "جوزيه راموس هورتا",
+      "fr": "José Ramos-Horta",
+      "pt": "José Ramos-Horta",
+      "de": "José Ramos-Horta"
     },
     "Q45068": {
       "en": "Carl XVI Gustaf of Sweden",
@@ -5806,16 +5784,69 @@
       "pt": "Mohammed bin Rashid Al Maktoum",
       "de": "Muhammad bin Raschid Al Maktum"
     },
-    "Q57712": {
-      "en": "Kamla Persad-Bissessar",
-      "es": "Kamla Persad-Bissessar",
-      "zh": "卡姆拉·珀塞德－比塞萨尔",
-      "ja": "カムラ・パサード＝ビセッサー",
-      "ko": "캄라 퍼사드비세사",
-      "ar": "كاملا بيرساد-بيسيسار",
-      "fr": "Kamla Persad-Bissessar",
-      "pt": "Kamla Persad-Bissessar",
-      "de": "Kamla Persad-Bissessar"
+    "Q4414": {
+      "en": "Faure Essozimna Gnassingbé",
+      "es": "Faure Gnassingbé",
+      "zh": "福雷·纳辛贝",
+      "ja": "フォール・ニャシンベ",
+      "ko": "포르 냐싱베",
+      "ar": "فور غناسينغبي",
+      "fr": "Faure Essozimna Gnassingbé",
+      "pt": "Faure Gnassingbé",
+      "de": "Faure Gnassingbé"
+    },
+    "Q57808": {
+      "en": "Shavkat Mirziyoyev",
+      "es": "Shavkat Mirziyoyev",
+      "zh": "沙夫卡特·米尔济约耶夫",
+      "ja": "シャヴカト・ミルズィヤエフ",
+      "ko": "샤브카트 미르지요예프",
+      "ar": "شوكت ميرضيايف",
+      "fr": "Chavkat Mirzioïev",
+      "pt": "Shavkat Mirziyayev",
+      "de": "Schawkat Mirsijojew"
+    },
+    "Q121160": {
+      "en": "Guy Parmelin",
+      "es": "Guy Parmelin",
+      "zh": "蓋伊·帕爾莫蘭",
+      "ja": "ギー・パルムラン",
+      "ko": "기 파르믈랭",
+      "ar": "غي بارمولان",
+      "fr": "Guy Parmelin",
+      "pt": "Guy Parmelin",
+      "de": "Guy Parmelin"
+    },
+    "Q208497": {
+      "en": "Tupou VI of Tonga",
+      "es": "Tupou VI",
+      "zh": "图普六世",
+      "ja": "トゥポウ6世",
+      "ko": "투포우 6세",
+      "ar": "توبو السادس",
+      "fr": "Tupou VI de Tonga",
+      "pt": "Tupou VI",
+      "de": "Tupou VI von Tonga"
+    },
+    "Q269909": {
+      "en": "Andy Burnham",
+      "es": "Andy Burnham",
+      "zh": "安迪·伯納姆",
+      "ja": "アンディ・バーナム",
+      "ko": "앤디 버넘",
+      "ar": "أندي بيرنهام",
+      "de": "Andy Burnham"
+    },
+    "Q441633": {
+      "en": "Albin Kurti",
+      "es": "Albin Kurti",
+      "zh": "阿尔宾·库尔蒂",
+      "ja": "アルビン・クルティ",
+      "ko": "알빈 쿠르티",
+      "ar": "البين كورتي",
+      "fr": "Albin Kurti",
+      "pt": "Albin Kurti",
+      "de": "Albin Kurti"
     },
     "Q510523": {
       "en": "Emmerson Mnangagwa",
@@ -5850,14 +5881,16 @@
       "pt": "Hakainde Hichilema",
       "de": "Hakainde Hichilema"
     },
-    "Q796885": {
-      "en": "Gadi Eisenkot",
-      "zh": "加迪·艾森科特",
-      "ja": "ガディ・エイゼンコット",
-      "ko": "가디 아이젠코트",
-      "ar": "غادي أيزنكوت",
-      "fr": "Gadi Eisenkot",
-      "de": "Gadi Eizenkot"
+    "Q57712": {
+      "en": "Kamla Persad-Bissessar",
+      "es": "Kamla Persad-Bissessar",
+      "zh": "卡姆拉·珀塞德－比塞萨尔",
+      "ja": "カムラ・パサード＝ビセッサー",
+      "ko": "캄라 퍼사드비세사",
+      "ar": "كاملا بيرساد-بيسيسار",
+      "fr": "Kamla Persad-Bissessar",
+      "pt": "Kamla Persad-Bissessar",
+      "de": "Kamla Persad-Bissessar"
     },
     "Q1780398": {
       "en": "Ulf Kristersson",
@@ -5880,17 +5913,6 @@
       "pt": "Maomé bin Zayed Al Nahyan",
       "de": "Muhammad bin Zayid Al Nahyan"
     },
-    "Q57808": {
-      "en": "Shavkat Mirziyoyev",
-      "es": "Shavkat Mirziyoyev",
-      "zh": "沙夫卡特·米尔济约耶夫",
-      "ja": "シャヴカト・ミルズィヤエフ",
-      "ko": "샤브카트 미르지요예프",
-      "ar": "شوكت ميرضيايف",
-      "fr": "Chavkat Mirzioïev",
-      "pt": "Shavkat Mirziyayev",
-      "de": "Schawkat Mirsijojew"
-    },
     "Q3847080": {
       "en": "Lai Ching-te",
       "es": "Lai Ching‑te",
@@ -5901,6 +5923,97 @@
       "fr": "Lai Ching‑te",
       "pt": "Lai Ching‑te",
       "de": "Lai Ching‑te"
+    },
+    "Q3874799": {
+      "en": "Volodymyr Zelenskyy",
+      "es": "Volodímir Zelenski",
+      "zh": "弗拉基米尔·泽连斯基",
+      "ja": "ウォロディミル・ゼレンスキー",
+      "ko": "볼로디미르 젤렌스키",
+      "ar": "فولوديمير زيلينسكي",
+      "fr": "Volodymyr Zelensky",
+      "pt": "Volodymyr Zelenski",
+      "de": "Wolodymyr Selenskyj"
+    },
+    "Q440403": {
+      "en": "Jennifer Geerlings-Simons",
+      "es": "Jennifer Simons",
+      "zh": "珍妮弗·西蒙斯",
+      "ja": "イェニファー・シモンス",
+      "ko": "예니퍼 헤를링스시몬스",
+      "fr": "Jennifer Simons",
+      "pt": "Jennifer Geerlings-Simons",
+      "de": "Jennifer Simons"
+    },
+    "Q5528031": {
+      "en": "Željka Cvijanović",
+      "es": "Željka Cvijanović",
+      "zh": "热莉卡·茨维亚诺维奇",
+      "ja": "ジェリカ・ツヴィヤノヴィッチ",
+      "ar": "جليكا تسفيانوفتش",
+      "fr": "Željka Cvijanović",
+      "pt": "Željka Cvijanović",
+      "de": "Željka Cvijanović"
+    },
+    "Q6169516": {
+      "en": "Jean-Lucien Savi de Tové",
+      "es": "Jean-Lucien Savi de Tové",
+      "zh": "让-吕西安·萨维·德托夫",
+      "ja": "ジャン＝リュシアン・サヴィ・デ・トーヴ",
+      "ar": "جان لوسيان سافي دي توفي",
+      "fr": "Jean-Lucien Savi de Tové",
+      "de": "Jean-Lucien Savi de Tové"
+    },
+    "Q6357939": {
+      "en": "Kamil Idris",
+      "es": "Kamil Idris",
+      "ja": "カミール・イドリス",
+      "ko": "카밀 이드리스",
+      "ar": "كامل إدريس",
+      "fr": "Kamil Idris",
+      "pt": "Kamil Idris",
+      "de": "Kamil Idris"
+    },
+    "Q7183082": {
+      "en": "Philip \"Brave\" Davis",
+      "es": "Philip \"Brave\" Davis",
+      "zh": "菲利普·戴维斯",
+      "ja": "フィリップ・エドワード・デイヴィス",
+      "ko": "필립 데이비스",
+      "fr": "Philip \"Brave\" Davis",
+      "pt": "Philip Edward Davis",
+      "de": "Philip Davis"
+    },
+    "Q5437258": {
+      "en": "Fatafehi Fakafānua, 8th Lord Fakafānua",
+      "es": "Fatafehi Kinikinilau Lolomana‘ia Fakafanua",
+      "zh": "法塔菲希·法卡法努阿",
+      "ja": "ファタフェヒ・ファカファヌア",
+      "ar": "فاتافيهي فاكافانوا",
+      "fr": "Fatafehi Fakafanua",
+      "pt": "Fatafehi Fakafānua",
+      "de": "Fatafehi Kinikinilau Lolomana‘ia Fakafanua"
+    },
+    "Q5441662": {
+      "en": "Ben Do",
+      "es": "Feleti Teo",
+      "zh": "费莱蒂·泰奥",
+      "ko": "펠레티 테오",
+      "ar": "فيليتي تيو",
+      "fr": "Feleti Teo",
+      "pt": "Feleti Teo",
+      "de": "Feleti Teo"
+    },
+    "Q5116472": {
+      "en": "Cho Jung-tai",
+      "es": "Chuo Rung-tai",
+      "zh": "卓荣泰",
+      "ja": "卓栄泰",
+      "ko": "줘룽타이",
+      "ar": "شو جونغ تاي",
+      "fr": "Cho Jung-tai",
+      "pt": "Cho Jung-tai",
+      "de": "Cho Jung-tai"
     },
     "Q7934206": {
       "en": "Ahmed al-Sharaa",
@@ -5932,17 +6045,6 @@
       "pt": "Tô Lâm",
       "de": "Tô Lâm"
     },
-    "Q12213376": {
-      "en": "Rashad al-Alimi",
-      "es": "Rashad al-Alimi",
-      "zh": "拉沙德·穆罕默德·阿里米",
-      "ja": "ラシャド・アル＝アリミ",
-      "ko": "라샤드 알알리미",
-      "ar": "رشاد العليمي",
-      "fr": "Rashad al-Alimi",
-      "pt": "Rashad al-Alimi",
-      "de": "Rashad al-Alimi"
-    },
     "Q7460973": {
       "en": "Shaya al-Zindani",
       "es": "Shaea Muhssin",
@@ -5952,77 +6054,16 @@
       "pt": "Shaea al-Zindani",
       "de": "Shaea Muhssin"
     },
-    "Q3874799": {
-      "en": "Volodymyr Zelenskyy",
-      "es": "Volodímir Zelenski",
-      "zh": "弗拉基米尔·泽连斯基",
-      "ja": "ウォロディミル・ゼレンスキー",
-      "ko": "볼로디미르 젤렌스키",
-      "ar": "فولوديمير زيلينسكي",
-      "fr": "Volodymyr Zelensky",
-      "pt": "Volodymyr Zelenski",
-      "de": "Wolodymyr Selenskyj"
-    },
-    "Q121160": {
-      "en": "Guy Parmelin",
-      "es": "Guy Parmelin",
-      "zh": "蓋伊·帕爾莫蘭",
-      "ja": "ギー・パルムラン",
-      "ko": "기 파르믈랭",
-      "ar": "غي بارمولان",
-      "fr": "Guy Parmelin",
-      "pt": "Guy Parmelin",
-      "de": "Guy Parmelin"
-    },
-    "Q208497": {
-      "en": "Tupou VI of Tonga",
-      "es": "Tupou VI",
-      "zh": "图普六世",
-      "ja": "トゥポウ6世",
-      "ko": "투포우 6세",
-      "ar": "توبو السادس",
-      "fr": "Tupou VI de Tonga",
-      "pt": "Tupou VI",
-      "de": "Tupou VI von Tonga"
-    },
-    "Q5441662": {
-      "en": "Ben Do",
-      "es": "Feleti Teo",
-      "zh": "费莱蒂·泰奥",
-      "ko": "펠레티 테오",
-      "ar": "فيليتي تيو",
-      "fr": "Feleti Teo",
-      "pt": "Feleti Teo",
-      "de": "Feleti Teo"
-    },
-    "Q6169516": {
-      "en": "Jean-Lucien Savi de Tové",
-      "es": "Jean-Lucien Savi de Tové",
-      "zh": "让-吕西安·萨维·德托夫",
-      "ja": "ジャン＝リュシアン・サヴィ・デ・トーヴ",
-      "ar": "جان لوسيان سافي دي توفي",
-      "fr": "Jean-Lucien Savi de Tové",
-      "de": "Jean-Lucien Savi de Tové"
-    },
-    "Q6357939": {
-      "en": "Kamil Idris",
-      "es": "Kamil Idris",
-      "ja": "カミール・イドリス",
-      "ko": "카밀 이드리스",
-      "ar": "كامل إدريس",
-      "fr": "Kamil Idris",
-      "pt": "Kamil Idris",
-      "de": "Kamil Idris"
-    },
-    "Q7183082": {
-      "en": "Philip \"Brave\" Davis",
-      "es": "Philip \"Brave\" Davis",
-      "zh": "菲利普·戴维斯",
-      "ja": "フィリップ・エドワード・デイヴィス",
-      "ko": "필립 데이비스",
-      "fr": "Philip \"Brave\" Davis",
-      "pt": "Philip Edward Davis",
-      "de": "Philip Davis"
+    "Q16139757": {
+      "en": "Anutin Charnvirakul",
+      "es": "Anutin Charnvirakul",
+      "zh": "阿努廷·参威拉恭",
+      "ja": "アヌティン・チャーンウィーラクーン",
+      "ko": "아누틴 찬위라꾼",
+      "ar": "أنوتين تشارنفيراكول",
+      "fr": "Anutin Charnvirakul",
+      "pt": "Anutin Charnvirakul",
+      "de": "Anutin Charnvirakul"
     },
     "Q16190741": {
       "en": "Bob Loughman",
@@ -6045,27 +6086,6 @@
       "pt": "Samia Suluhu",
       "de": "Samia Hassan Suluhu"
     },
-    "Q5116472": {
-      "en": "Cho Jung-tai",
-      "es": "Chuo Rung-tai",
-      "zh": "卓荣泰",
-      "ja": "卓栄泰",
-      "ko": "줘룽타이",
-      "ar": "شو جونغ تاي",
-      "fr": "Cho Jung-tai",
-      "pt": "Cho Jung-tai",
-      "de": "Cho Jung-tai"
-    },
-    "Q15081116": {
-      "en": "Delcy Rodriguez",
-      "es": "Delcy Rodríguez",
-      "zh": "德尔西·罗德里格斯",
-      "ja": "デルシー・ロドリゲス",
-      "ko": "델시 로드리게스",
-      "ar": "دلسي رودريغيز",
-      "fr": "Delcy Rodríguez",
-      "de": "Delcy Rodríguez"
-    },
     "Q15222839": {
       "en": "Kokhir Rasulzoda",
       "es": "Kokhir Rasulzoda",
@@ -6077,36 +6097,13 @@
       "pt": "Kokhir Rasulzoda",
       "de": "Kochir Rasulsoda"
     },
-    "Q16139757": {
-      "en": "Anutin Charnvirakul",
-      "es": "Anutin Charnvirakul",
-      "zh": "阿努廷·参威拉恭",
-      "ja": "アヌティン・チャーンウィーラクーン",
-      "ko": "아누틴 찬위라꾼",
-      "ar": "أنوتين تشارنفيراكول",
-      "fr": "Anutin Charnvirakul",
-      "pt": "Anutin Charnvirakul",
-      "de": "Anutin Charnvirakul"
-    },
-    "Q269909": {
-      "en": "Andy Burnham",
-      "es": "Andy Burnham",
-      "zh": "安迪·伯納姆",
-      "ja": "アンディ・バーナム",
-      "ko": "앤디 버넘",
-      "ar": "أندي بيرنهام",
-      "de": "Andy Burnham"
-    },
-    "Q27917049": {
-      "en": "Adama Barrow",
-      "es": "Adama Barrow",
-      "zh": "阿達馬·巴羅",
-      "ja": "アダマ・バロウ",
-      "ko": "아다마 배로",
-      "ar": "آداما بارو",
-      "fr": "Adama Barrow",
-      "pt": "Adama Barrow",
-      "de": "Adama Barrow"
+    "Q15998324": {
+      "en": "Luca Beccari",
+      "es": "Luca Beccari",
+      "zh": "盧卡·貝卡里",
+      "ja": "ルカ・ベッカーリ",
+      "fr": "Luca Beccari",
+      "de": "Luca Beccari"
     },
     "Q16120878": {
       "en": "Kais Saied",
@@ -6118,38 +6115,6 @@
       "fr": "Kaïs Saïed",
       "pt": "Kaïs Saïed",
       "de": "Kais Saied"
-    },
-    "Q19946921": {
-      "en": "Yamandú Orsi",
-      "es": "Yamandú Orsi",
-      "zh": "亚曼杜·奥尔西",
-      "ja": "ヤマンドゥ・オルシ",
-      "ko": "야만두 오르시",
-      "ar": "ياماندو أورسي",
-      "fr": "Yamandú Orsi",
-      "pt": "Yamandú Orsi",
-      "de": "Yamandú Orsi"
-    },
-    "Q24254499": {
-      "en": "Lê Minh Hưng",
-      "es": "Lê Minh Hưng",
-      "zh": "黎敏雄",
-      "ja": "レ・ミン・フン",
-      "ko": "레민훙",
-      "ar": "لي مينه هونغ",
-      "fr": "Lê Minh Hưng",
-      "pt": "Lê Minh Hưng",
-      "de": "Lê Minh Hưng"
-    },
-    "Q5437258": {
-      "en": "Fatafehi Fakafānua, 8th Lord Fakafānua",
-      "es": "Fatafehi Kinikinilau Lolomana‘ia Fakafanua",
-      "zh": "法塔菲希·法卡法努阿",
-      "ja": "ファタフェヒ・ファカファヌア",
-      "ar": "فاتافيهي فاكافانوا",
-      "fr": "Fatafehi Fakafanua",
-      "pt": "Fatafehi Fakafānua",
-      "de": "Fatafehi Kinikinilau Lolomana‘ia Fakafanua"
     },
     "Q28002959": {
       "en": "Abdulla Aripov",
@@ -6182,15 +6147,75 @@
       "pt": "Serdar Berdimuhammedow",
       "de": "Serdar Berdimuhamedow"
     },
-    "Q59302363": {
-      "en": "Albert Bryan Jr.",
-      "es": "Albert Bryan Jr.",
-      "zh": "小艾伯特·布赖恩",
-      "ja": "アルバート・ブライアン",
-      "ar": "ألبرت بريان",
-      "fr": "Albert Bryan",
-      "pt": "Albert Bryan",
-      "de": "Albert Bryan"
+    "Q24254499": {
+      "en": "Lê Minh Hưng",
+      "es": "Lê Minh Hưng",
+      "zh": "黎敏雄",
+      "ja": "レ・ミン・フン",
+      "ko": "레민훙",
+      "ar": "لي مينه هونغ",
+      "fr": "Lê Minh Hưng",
+      "pt": "Lê Minh Hưng",
+      "de": "Lê Minh Hưng"
+    },
+    "Q25999464": {
+      "en": "Saleumxay Kommasith",
+      "es": "Saleumxay Kommasith",
+      "zh": "沙伦赛·贡玛西",
+      "ja": "サルムサイ・コンマシット",
+      "ar": "ساليومكسي كوماسيث",
+      "fr": "Saleumxay Kommasith",
+      "de": "Saleumxay Kommasith"
+    },
+    "Q27917049": {
+      "en": "Adama Barrow",
+      "es": "Adama Barrow",
+      "zh": "阿達馬·巴羅",
+      "ja": "アダマ・バロウ",
+      "ko": "아다마 배로",
+      "ar": "آداما بارو",
+      "fr": "Adama Barrow",
+      "pt": "Adama Barrow",
+      "de": "Adama Barrow"
+    },
+    "Q12057510": {
+      "en": "Lyndon Farnham",
+      "es": "Lyndon Farnham",
+      "zh": "林登·法納姆",
+      "fr": "Lyndon Farnham",
+      "de": "Lyndon Farnham"
+    },
+    "Q12213376": {
+      "en": "Rashad al-Alimi",
+      "es": "Rashad al-Alimi",
+      "zh": "拉沙德·穆罕默德·阿里米",
+      "ja": "ラシャド・アル＝アリミ",
+      "ko": "라샤드 알알리미",
+      "ar": "رشاد العليمي",
+      "fr": "Rashad al-Alimi",
+      "pt": "Rashad al-Alimi",
+      "de": "Rashad al-Alimi"
+    },
+    "Q15081116": {
+      "en": "Delcy Rodriguez",
+      "es": "Delcy Rodríguez",
+      "zh": "德尔西·罗德里格斯",
+      "ja": "デルシー・ロドリゲス",
+      "ko": "델시 로드리게스",
+      "ar": "دلسي رودريغيز",
+      "fr": "Delcy Rodríguez",
+      "de": "Delcy Rodríguez"
+    },
+    "Q19946921": {
+      "en": "Yamandú Orsi",
+      "es": "Yamandú Orsi",
+      "zh": "亚曼杜·奥尔西",
+      "ja": "ヤマンドゥ・オルシ",
+      "ko": "야만두 오르시",
+      "ar": "ياماندو أورسي",
+      "fr": "Yamandú Orsi",
+      "pt": "Yamandú Orsi",
+      "de": "Yamandú Orsi"
     },
     "Q62481397": {
       "en": "Nabbanja Robinah",
@@ -6201,16 +6226,6 @@
       "fr": "Robinah Nabbanja",
       "pt": "Robinah Nabbanja",
       "de": "Robinah Nabbanja"
-    },
-    "Q440403": {
-      "en": "Jennifer Geerlings-Simons",
-      "es": "Jennifer Simons",
-      "zh": "珍妮弗·西蒙斯",
-      "ja": "イェニファー・シモンス",
-      "ko": "예니퍼 헤를링스시몬스",
-      "fr": "Jennifer Simons",
-      "pt": "Jennifer Geerlings-Simons",
-      "de": "Jennifer Simons"
     },
     "Q63111184": {
       "en": "Abdel Fattah al-Burhan",
@@ -6233,26 +6248,18 @@
       "pt": "Christine Kangaloo",
       "de": "Christine Kangaloo"
     },
-    "Q108892374": {
-      "en": "Sarra Zaafrani",
-      "es": "Sara Zaafarani",
-      "zh": "萨拉·扎法拉尼",
-      "ja": "サッラ・ザアフラニ",
-      "ar": "سارة الزعفراني",
-      "fr": "Sarra Zaafrani",
-      "pt": "Sara Zaafarani",
-      "de": "Sarra Zaafrani"
+    "Q59302363": {
+      "en": "Albert Bryan Jr.",
+      "es": "Albert Bryan Jr.",
+      "zh": "小艾伯特·布赖恩",
+      "ja": "アルバート・ブライアン",
+      "ar": "ألبرت بريان",
+      "fr": "Albert Bryan",
+      "pt": "Albert Bryan",
+      "de": "Albert Bryan"
     },
-    "Q113239716": {
-      "en": "Nikenike Vurobaravu",
-      "es": "Nikenike Vurobaravu",
-      "zh": "尼克尼克·武罗巴拉武",
-      "ja": "ニケニケ・ヴロバラブ",
-      "ko": "니케니케 부로바라부",
-      "ar": "نيكينيكي فوروبارافو",
-      "fr": "Nikenike Vurobaravu",
-      "pt": "Nikenike Vurobaravu",
-      "de": "Nikenike Vurobaravu"
+    "Q142195374": {
+      "zh": "亞歷山大·丘皮奇"
     },
     "Q124101558": {
       "en": "Serhii Koretskyi",
@@ -6263,6 +6270,15 @@
       "fr": "Serhiï Koretskyï",
       "pt": "Sergii Koretskyi",
       "de": "Serhij Korezkyj"
+    },
+    "Q124608726": {
+      "en": "Justina Shiroka Pula",
+      "zh": "賈斯蒂娜·席洛卡·普拉",
+      "ja": "ジュスティナ・シロカ・プーラ",
+      "ko": "유스티나 풀라",
+      "ar": "يوستينا شيروكا بولا",
+      "fr": "Justina Pula",
+      "de": "Justina Pula"
     },
     "Q125145901": {
       "en": "Alapati Tavite"
@@ -6276,66 +6292,34 @@
       "pt": "Mamitiana Rajaonarison",
       "de": "Mamitiana Rajaonarison"
     },
-    "Q112577965": {
-      "en": "Chris Thomas"
-    },
-    "Q5528031": {
-      "en": "Željka Cvijanović",
-      "es": "Željka Cvijanović",
-      "zh": "热莉卡·茨维亚诺维奇",
-      "ja": "ジェリカ・ツヴィヤノヴィッチ",
-      "ar": "جليكا تسفيانوفتش",
-      "fr": "Željka Cvijanović",
-      "pt": "Željka Cvijanović",
-      "de": "Željka Cvijanović"
-    },
-    "Q12057510": {
-      "en": "Lyndon Farnham",
-      "es": "Lyndon Farnham",
-      "zh": "林登·法納姆",
-      "fr": "Lyndon Farnham",
-      "de": "Lyndon Farnham"
-    },
     "Q141538307": {
       "en": "Gerardo Giovagnoli",
       "fr": "Gerardo Giovagnoli",
       "de": "Gerardo Giovagnoli"
     },
-    "Q15998324": {
-      "en": "Luca Beccari",
-      "es": "Luca Beccari",
-      "zh": "盧卡·貝卡里",
-      "ja": "ルカ・ベッカーリ",
-      "fr": "Luca Beccari",
-      "de": "Luca Beccari"
+    "Q108892374": {
+      "en": "Sarra Zaafrani",
+      "es": "Sara Zaafarani",
+      "zh": "萨拉·扎法拉尼",
+      "ja": "サッラ・ザアフラニ",
+      "ar": "سارة الزعفراني",
+      "fr": "Sarra Zaafrani",
+      "pt": "Sara Zaafarani",
+      "de": "Sarra Zaafrani"
     },
-    "Q142195374": {
-      "zh": "亞歷山大·丘皮奇"
+    "Q112577965": {
+      "en": "Chris Thomas"
     },
-    "Q124608726": {
-      "en": "Justina Shiroka Pula",
-      "zh": "賈斯蒂娜·席洛卡·普拉",
-      "ja": "ジュスティナ・シロカ・プーラ",
-      "ko": "유스티나 풀라",
-      "ar": "يوستينا شيروكا بولا",
-      "fr": "Justina Pula",
-      "de": "Justina Pula"
-    },
-    "Q441633": {
-      "en": "Albin Kurti",
-      "es": "Albin Kurti",
-      "zh": "阿尔宾·库尔蒂",
-      "ja": "アルビン・クルティ",
-      "ko": "알빈 쿠르티",
-      "ar": "البين كورتي",
-      "fr": "Albin Kurti",
-      "pt": "Albin Kurti",
-      "de": "Albin Kurti"
-    },
-    "Q140680112": {
-      "en": "Gemma Arias-Vasquez",
-      "es": "Gemma Arias-Vasquez",
-      "pt": "Gemma Arias-Vasquez"
+    "Q113239716": {
+      "en": "Nikenike Vurobaravu",
+      "es": "Nikenike Vurobaravu",
+      "zh": "尼克尼克·武罗巴拉武",
+      "ja": "ニケニケ・ヴロバラブ",
+      "ko": "니케니케 부로바라부",
+      "ar": "نيكينيكي فوروبارافو",
+      "fr": "Nikenike Vurobaravu",
+      "pt": "Nikenike Vurobaravu",
+      "de": "Nikenike Vurobaravu"
     }
   }
 }
