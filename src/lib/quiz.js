@@ -10,7 +10,7 @@ import { citeOf } from './lessons.js';
 import fs from 'node:fs';
 
 export const QUIZ_NAME = 'Diplomatica World Quiz';
-export const QUIZ_DATE = '2026-12-10';
+export const QUIZ_DATE = '2026-12-23';
 
 export const QUIZ_LEVELS = [
   {
@@ -167,8 +167,16 @@ const neighborsOf = (id) => {
   const t = itemText(obs, 'border countries');
   if (!t) return { ids: [], obs };
   const ids = [...new Set(t.split(/;/).map((p) => idFromName(p.replace(/[\d.,]+\s*km.*$/, '').trim())).filter(Boolean))];
-  return { ids, obs, text: t };
+  // Morocco and Mauritania only meet through Western Sahara, whose status is disputed.
+  const other = { morocco: 'mauritania', mauritania: 'morocco' }[id];
+  const note = other ? ' Western Sahara, a disputed territory, lies between Morocco and Mauritania.'
+    : id === 'denmark' ? ' Denmark meets Canada on tiny Hans Island, off Greenland.' : '';
+  return { ids: ids.filter((x) => x !== other), obs, text: t, note };
 };
+// Pairs that meet only through an overseas territory or a disputed area: never offered as
+// "not a neighbor", because a well-read student could argue the point.
+const ARGUABLE_BORDERS = [['morocco', 'mauritania'], ['afghanistan', 'india'], ['france', 'netherlands'], ['france', 'brazil'], ['france', 'suriname'], ['united-kingdom', 'spain'], ['united-kingdom', 'cyprus']];
+const arguableBorder = (a, b) => ARGUABLE_BORDERS.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 
 const coastOf = (id) => {
   const obs = currentValue(id, 'geography.coastline');
@@ -176,31 +184,61 @@ const coastOf = (id) => {
   return { landlocked: /landlocked/i.test(textOf(obs)) || obs.value_num === 0, obs };
 };
 
+// Left out: Israel (the Golan Heights are disputed), Burma and Kosovo (two peaks are
+// both claimed as the highest) and Saudi Arabia (the source names a range, not a peak).
+const NO_HIGH_POINT = new Set(['israel', 'burma', 'kosovo', 'saudi-arabia']);
+const HIGH_POINT_NAMES = { armenia: 'Mount Aragats' };
 const highPointOf = (id) => {
+  if (NO_HIGH_POINT.has(id)) return null;
   const obs = currentValue(id, 'geography.elevation');
   const t = itemText(obs, 'highest point');
   if (!t) return null;
   const m = t.match(/^(.+?)\s+(-?[\d,.]+)\s*m\b/);
   if (!m) return null;
-  const name = m[1].replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const name = HIGH_POINT_NAMES[id] ?? m[1].replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   if (name.length > 38 || /[;:\d]|unnamed|location|point on|\bkm\b|golf/i.test(name)) return null;
   return { name, height: m[2], obs };
 };
 
+// Never offered as a wrong answer: official languages the source does not mark as official,
+// and close relatives of the national language under another name.
+const NOT_WRONG_LANGUAGE = {
+  morocco: 'Tamazight', algeria: 'Tamazight', colombia: 'Quechua',
+  indonesia: 'Bahasa Malaysia, Malay', malaysia: 'Bahasa Indonesia', brunei: 'Bahasa Indonesia, Bahasa Malaysia',
+  tajikistan: 'Dari, Persian Farsi', iran: 'Dari, Tajik', afghanistan: 'Tajik, Persian Farsi',
+};
 const officialLanguages = (id) => {
   const obs = currentValue(id, 'people.languages');
   const t = itemText(obs, 'Languages') || textOf(obs);
   const langs = [];
-  for (const tok of t.split(/[,;]/)) {
-    if (!/\(official/.test(tok)) continue;
-    const name = tok.replace(/\(.*$/, '').replace(/[\d.%]+/g, '').replace(/^\s*(note|and)\b.*?-?\s*/i, '').trim();
+  // Split on commas and semicolons, but not inside brackets.
+  for (const tok of t.split(/[,;](?![^(]*\))/)) {
+    // Only languages official in the whole country, not in one region ("official in Burgenland").
+    if (!/\(official/.test(tok) || /official in |regional|only in |locally used/.test(tok)) continue;
+    const name = tok.replace(/\(.*$/, '').replace(/\s+only\s*$/, '').replace(/[\d.%]+/g, '').replace(/^\s*(note|and)\b.*?-?\s*/i, '').trim();
     if (/^[A-Z][A-Za-z' -]{2,24}$/.test(name) && !/languages?$/i.test(name)) langs.push(name);
   }
-  return { langs: [...new Set(langs)], text: t, obs };
+  // Everything the source says about languages, notes included, so that a language named
+  // anywhere is never offered as a wrong answer.
+  const all = strip(`${t} ${obs?.value?.text ?? ''} ${obs?.value?.note ?? ''} ${NOT_WRONG_LANGUAGE[id] ?? ''}`);
+  const partial = (all.match(/\bofficial\b/g) ?? []).length > new Set(langs).size;
+  return { langs: [...new Set(langs)], text: all, partial, obs };
 };
 
 const dn = new Intl.DisplayNames(['en'], { type: 'currency' });
+// Currencies changed after the latest exchange rate on file, with the source of the change.
+const CURRENCY_NOW = {
+  bulgaria: { code: 'EUR', since: 'Bulgaria replaced the lev with the euro on 1 January 2026.', cite: { source: 'European Central Bank, "Bulgaria joins the euro area"', source_url: 'https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html', period: '2026', source_id: 'ecb-press', license_id: 'facts-cited' } },
+};
+const CURRENCY_NAMES = { GYD: 'Guyanese Dollar' };
+// Money that is also legal tender next to the national currency, so never a wrong answer.
+const ALSO_USED = { bhutan: ['INR'], lesotho: ['ZAR'], eswatini: ['ZAR'], namibia: ['ZAR'], panama: ['USD'], zimbabwe: ['USD', 'ZAR'], liberia: ['USD'], cambodia: ['USD'] };
 const currencyOf = (id) => {
+  const now = CURRENCY_NOW[id];
+  if (now) {
+    const lic = getLicenses().get(now.cite.license_id);
+    return { name: dn.of(now.code), code: now.code, note: ` ${now.since}`, cites: [{ ...now.cite, license: lic?.name ?? now.cite.license_id, license_url: lic?.url ?? null }] };
+  }
   const obs = currentValue(id, 'economy.exchange_rates');
   const t = strip(obs?.value?.items?.[0]?.text ?? '');
   const m = t.match(/\(([A-Z]{3})(?:\/[A-Z]{3})?\)/);
@@ -208,17 +246,19 @@ const currencyOf = (id) => {
   let name;
   try { name = dn.of(m[1]); } catch { return null; }
   if (!name || name === m[1]) return null;
-  name = name.replace(/\s*\(.*\)$/, '').replace(/ & /g, ' and ');
+  name = CURRENCY_NAMES[m[1]] ?? name.replace(/\s*\(.*\)$/, '').replace(/ & /g, ' and ');
   return { name, code: m[1], obs };
 };
 
 const tldOf = (id) => {
+  if (id === 'kosovo') return null; // .xk is a placeholder that is not in use on the internet
   const obs = currentValue(id, 'communications.internet_country_code');
   const m = textOf(obs).match(/^\.[a-z]{2}\b/);
   return m ? { code: m[0], obs } : null;
 };
 
 const symbolOf = (id) => {
+  if (id === 'iran') return null; // the lion has not been an official symbol since 1979
   const obs = currentValue(id, 'government.national_symbol_s');
   const t = textOf(obs);
   // Weapons appear in a few national symbols; they are left out of the quiz.
@@ -236,7 +276,17 @@ const GOV_BUCKETS = [
   ['presidential republic', /presidential republic/],
   ['parliamentary republic', /parliamentary (democratic )?republic/],
 ];
+// Left out: countries under military or transitional rule, where the constitution's label
+// does not describe who governs, and Somalia, whose 2026 constitution mixes both systems.
+const NO_GOV = new Set(['mali', 'burkina-faso', 'guinea-bissau', 'madagascar', 'sudan', 'haiti', 'somalia']);
+// Labels that experts apply to the same country, so they never appear as each other's wrong answer.
+const GOV_OVERLAP = {
+  'semi-presidential republic': ['presidential republic', 'parliamentary republic'],
+  'presidential republic': ['semi-presidential republic'], 'parliamentary republic': ['semi-presidential republic'],
+  'absolute monarchy': ['constitutional monarchy'], 'constitutional monarchy': ['absolute monarchy'],
+};
 const govOf = (id) => {
+  if (NO_GOV.has(id)) return null;
   const obs = currentValue(id, 'government.government_type');
   const t = textOf(obs);
   if (!t || /dictatorship|authoritarian|in name|transition|formerly|free association|theocra|military|Cyprus|co-principality/i.test(t)) return null;
@@ -274,6 +324,7 @@ const RELIGION_GROUPS = [
   ['Judaism', /^Jewish/i],
 ];
 const majorityReligion = (id) => {
+  if (id === 'united-kingdom') return null; // the figure is from 2011; under half were Christian in the 2021 census
   const obs = currentValue(id, 'people.religions');
   const t = textOf(obs);
   const m = t.match(/^([A-Za-z ]+?)\s*(?:\([^)]*\)\s*)?([\d.]+)%/);
@@ -299,12 +350,14 @@ function* capitals() {
 }
 
 function* flags() {
+  // Afghanistan: the flag used abroad differs from the one flown in the country since 2021.
+  const alike = { netherlands: 'luxembourg', luxembourg: 'netherlands' };
   for (const e of sovereign()) {
     const m = getMedia(e.id).flag;
-    if (!m) continue;
+    if (!m || e.id === 'afghanistan') continue;
     yield mc({ id: `flag-${e.id}`, topic: 'flags', base: 2, entity: e.id, fieldKey: 'government.flag',
       q: 'Which country does this flag belong to?', open: 'Which country does this flag belong to?',
-      answer: e.name, wrong: regionPool(e).filter((x) => getMedia(x.id).flag).map((x) => x.name),
+      answer: e.name, wrong: regionPool(e).filter((x) => getMedia(x.id).flag && x.id !== alike[e.id]).map((x) => x.name),
       explain: `This is the flag of ${nameIn(e)}.`, image: { kind: 'flag', src: m.path, alt: 'A national flag', width: m.width, height: m.height },
       extraCites: [mediaCite(m)], obs: [currentValue(e.id, 'government.flag')] });
   }
@@ -324,22 +377,31 @@ function* maps() {
 }
 
 function* pictures() {
+  // Places that straddle a border: the other country is not offered as a wrong answer.
+  const shared = { zimbabwe: ['zambia'], bangladesh: ['india'], 'holy-see': ['italy'] };
   for (const e of sovereign()) {
     const m = getMedia(e.id).photo;
-    if (!m?.caption || norm(m.caption).includes(norm(e.name))) continue;
+    if (!m?.caption || e.id === 'papua-new-guinea' /* a reef fish, not a place */ || norm(m.caption).includes(norm(e.name))) continue;
     yield mc({ id: `pic-${e.id}`, topic: 'pictures', base: 2, entity: e.id,
       q: `This photo shows: ${m.caption}. In which country was it taken?`, open: `This photo shows: ${m.caption}. In which country was it taken?`,
-      answer: e.name, wrong: regionPool(e).map((x) => x.name), explain: `The photo was taken in ${nameIn(e)}.`,
+      answer: e.name, wrong: regionPool(e).filter((x) => !shared[e.id]?.includes(x.id)).map((x) => x.name), explain: `The photo was taken in ${nameIn(e)}.`,
       image: { kind: 'photo', src: `/teach/quiz/photos/${photoCode(e.id)}.jpg`, alt: 'A photo of a place', width: 400, height: Math.round(400 * (m.height / m.width)), credit: `${m.creator}, ${m.license_name}` },
       extraCites: [mediaCite(m)] });
   }
 }
 
 function* regions() {
+  // Regions that can also be right for a country are never offered as wrong answers.
+  const overlaps = {
+    Asia: ['Southeast Asia', 'Middle East'], 'Southeast Asia': ['Asia', 'Oceania'], 'Middle East': ['Asia'], Oceania: ['Southeast Asia'],
+    'North America': ['Central America and the Caribbean'], 'Central America and the Caribbean': ['North America'],
+  };
+  const also = { Europe: ['armenia', 'azerbaijan', 'georgia', 'kazakhstan', 'cyprus', 'turkey'], Asia: ['egypt'], 'South America': ['trinidad-and-tobago', 'panama'], 'Middle East': ['egypt', 'libya', 'sudan', 'algeria', 'tunisia', 'morocco'], 'Central America and the Caribbean': ['guyana', 'suriname', 'colombia', 'venezuela'] };
   for (const e of sovereign()) {
     const r = regionOf(e.id);
-    if (!r) continue;
-    const overlap = { Asia: ['Southeast Asia', 'Middle East'], 'Southeast Asia': ['Asia'], 'Middle East': ['Asia'] }[r.name] ?? [];
+    // The Factbook puts Russia on its Asia map and Taiwan on its Southeast Asia map; most books do not.
+    if (!r || e.id === 'russia' || e.id === 'taiwan') continue;
+    const overlap = [...(overlaps[r.name] ?? []), ...Object.keys(also).filter((k) => also[k].includes(e.id))];
     yield mc({ id: `reg-${e.id}`, topic: 'regions', base: 1, entity: e.id, fieldKey: 'geography.map_references',
       q: `In which world region is ${nameIn(e)}?`, open: `In which world region is ${nameIn(e)}?`,
       answer: r.name, wrong: FACTBOOK_REGIONS.filter((x) => x !== r.name && !overlap.includes(x)),
@@ -352,19 +414,21 @@ function* borders() {
     const n = neighborsOf(e.id);
     if (n.ids.length) {
       const r = rng(`bor-${e.id}`);
-      const ans = byId().get(n.ids[Math.floor(r() * n.ids.length)]);
-      const others = regionPool(e).filter((x) => !n.ids.includes(x.id));
+      // Tiny Hans Island is a trick answer, so Denmark and Canada are never the answer for each other.
+      const askable = n.ids.filter((x) => !(['denmark', 'canada'].includes(x) && ['denmark', 'canada'].includes(e.id)));
+      const ans = byId().get(askable[Math.floor(r() * askable.length)]);
+      const others = regionPool(e).filter((x) => !n.ids.includes(x.id) && !arguableBorder(e.id, x.id));
       yield mc({ id: `bor-${e.id}`, topic: 'borders', base: 2, entity: e.id, fieldKey: 'geography.land_boundaries',
         q: `Which of these countries shares a land border with ${nameIn(e)}?`,
         answer: ans.name, wrong: others.map((x) => x.name),
-        explain: `${NameIn(e)}'s land neighbors: ${n.ids.map((x) => byId().get(x).name).join(', ')}.`, obs: [n.obs] });
+        explain: `${NameIn(e)}'s land neighbors: ${n.ids.map((x) => byId().get(x).name).join(', ')}.${n.note}`, obs: [n.obs] });
       if (n.ids.length >= 3) {
         const pick = shuffle(n.ids, r).slice(0, 3).map((x) => byId().get(x).name);
         const out = others[Math.floor(r() * others.length)];
         if (out) {
           const q = mc({ id: `borx-${e.id}`, topic: 'borders', base: 3, entity: e.id, fieldKey: 'geography.land_boundaries',
             q: `Which of these countries does NOT share a land border with ${nameIn(e)}?`,
-            answer: out.name, wrong: pick, explain: `${NameIn(out)} does not border ${nameIn(e)}. Its land neighbors are ${n.ids.map((x) => byId().get(x).name).join(', ')}.`, obs: [n.obs] });
+            answer: out.name, wrong: pick, explain: `${NameIn(out)} does not border ${nameIn(e)}. ${NameIn(e)}'s land neighbors: ${n.ids.map((x) => byId().get(x).name).join(', ')}.${n.note}`, obs: [n.obs] });
           if (q) { q.levels = ['high']; yield q; }
         }
       }
@@ -376,7 +440,7 @@ function* borders() {
       yield mc({ id: `ll-${e.id}`, topic: 'borders', base: 2, entity: e.id, fieldKey: 'geography.coastline',
         q: 'Which of these countries is landlocked, with no coastline on the ocean or sea?',
         answer: e.name, wrong: wrong.map((x) => x.name),
-        explain: `${NameIn(e)} is landlocked. ${listJoin(wrong.map((x) => x.name))} all have coastlines.`,
+        explain: `${NameIn(e)} is landlocked. ${listJoin(wrong.map((x, i) => (i ? nameIn(x) : NameIn(x))))} all have coastlines.`,
         obs: [c.obs, ...wrong.map((x) => coastOf(x.id).obs)] });
     }
   }
@@ -394,19 +458,19 @@ function* landforms() {
 
 // "Which of these has the most/least ...?" sets: the anchor wins by a clear margin over
 // three countries from the same region.
-function* compare({ topic, key, prefix, q, most = true, margin = 1.15, every = 1, base = 2, levels, sensitive = false }) {
+function* compare({ topic, key, prefix, q, most = true, margin = 1.15, every = 1, base = 2, levels, sensitive = false, sameYear = false, skip = [] }) {
   const f = getField(key);
-  const rows = sovereign().map((e) => ({ e, obs: currentValue(e.id, key) })).filter((r) => r.obs?.value_num != null && r.obs.value_num > 0);
+  const rows = sovereign().map((e) => ({ e, obs: currentValue(e.id, key) })).filter((r) => r.obs?.value_num != null && r.obs.value_num > 0 && !skip.includes(r.e.id));
   rows.sort((a, b) => a.e.id.localeCompare(b.e.id));
   for (const [i, a] of rows.entries()) {
     if (i % every) continue;
     const v = a.obs.value_num;
-    const ok = rows.filter((b) => b.e.region === a.e.region && b.e.id !== a.e.id && (most ? b.obs.value_num * margin <= v : b.obs.value_num >= v * margin));
+    const ok = rows.filter((b) => b.e.region === a.e.region && b.e.id !== a.e.id && (!sameYear || b.obs.period === a.obs.period) && (most ? b.obs.value_num * margin <= v : b.obs.value_num >= v * margin));
     if (ok.length < 3) continue;
     const others = shuffle(ok, rng(`${prefix}-${a.e.id}`)).slice(0, 3);
     const set = [a, ...others];
     const item = mc({ id: `${prefix}-${a.e.id}`, topic, base, entity: a.e.id, fieldKey: key, sensitive,
-      q, answer: a.e.name, wrong: others.map((o) => o.e.name),
+      q: sameYear ? `In ${a.obs.period}, ${q[0].toLowerCase()}${q.slice(1)}` : q, answer: a.e.name, wrong: others.map((o) => o.e.name),
       explain: `${set.map((s) => `${NameIn(s.e)}: ${formatNum(s.obs, f).replace(/^1 (\w+)s$/, '1 $1').replace(/^1 time zones$/, '1 time zone')}`).join('; ')}.`, obs: set.map((s) => s.obs) });
     if (item) { if (levels) item.levels = levels; yield item; }
   }
@@ -415,7 +479,7 @@ function* compare({ topic, key, prefix, q, most = true, margin = 1.15, every = 1
 function* size() {
   yield* compare({ topic: 'size', key: 'geography.area', prefix: 'area', q: 'Which of these countries has the largest total area?', margin: 1.2, every: 2, base: 1 });
   yield* compare({ topic: 'size', key: 'people.population', prefix: 'pop', q: 'Which of these countries has the most people?', margin: 1.2, every: 2, base: 1 });
-  yield* compare({ topic: 'size', key: 'travel.time_zone_count', prefix: 'tz', q: 'Which of these countries uses the most time zones, counting its overseas territories?', margin: 2, base: 2 });
+  yield* compare({ topic: 'size', key: 'travel.time_zone_count', prefix: 'tz', q: 'Which of these countries uses the most time zones, counting its overseas territories?', margin: 2, base: 2, skip: ['china'] }); // China officially keeps one time zone; the tz database lists a second for Xinjiang
   yield* compare({ topic: 'size', key: 'derived.population_density', prefix: 'dens', q: 'Which of these countries is the most crowded, with the most people per square kilometer?', margin: 1.3, every: 3, base: 3, levels: ['high'] });
 }
 
@@ -426,18 +490,18 @@ function* culture() {
     const r = rng(`lang-${e.id}`);
     const ans = l.langs[Math.floor(r() * l.langs.length)];
     const nearby = new Set(langs.filter(([x]) => x.region === e.region).flatMap(([, x]) => x.langs));
-    const wrong = [...nearby, ...langPool].filter((x) => !norm(l.text).includes(norm(x)));
+    const wrong = [...nearby, ...langPool].filter((x) => !x.split(/ or |\//).some((n) => norm(l.text).includes(norm(n))));
     const item = mc({ id: `lang-${e.id}`, topic: 'culture', base: 2, entity: e.id, fieldKey: 'people.languages',
       q: `Which of these is an official language of ${nameIn(e)}?`,
-      answer: ans, wrong: [...new Set(wrong)].slice(0, 12), explain: `Official language${l.langs.length > 1 ? 's' : ''} of ${nameIn(e)}: ${l.langs.join(', ')}.`, obs: [l.obs] });
+      answer: ans, wrong: [...new Set(wrong)].slice(0, 12), explain: l.partial ? `${ans} is an official language of ${nameIn(e)}.` : `Official language${l.langs.length > 1 ? 's' : ''} of ${nameIn(e)}: ${l.langs.join(', ')}.`, obs: [l.obs] });
     if (item) yield item;
   }
   const curs = sovereign().map((e) => [e, currencyOf(e.id)]).filter(([, c]) => c);
   for (const [e, c] of curs) {
-    const wrong = [...curs.filter(([x]) => x.region === e.region && x.id !== e.id), ...curs].map(([, x]) => x.name).filter((n) => n !== c.name);
+    const wrong = [...curs.filter(([x]) => x.region === e.region && x.id !== e.id), ...curs].filter(([, x]) => !ALSO_USED[e.id]?.includes(x.code)).map(([, x]) => x.name).filter((n) => n !== c.name);
     yield mc({ id: `cur-${e.id}`, topic: 'culture', base: 2, entity: e.id, fieldKey: 'economy.exchange_rates',
       q: `Which currency is used in ${nameIn(e)}?`, open: `What is the currency of ${nameIn(e)}?`,
-      answer: c.name, wrong: [...new Set(wrong)].slice(0, 12), explain: `${NameIn(e)} uses the ${c.name}.`, obs: [c.obs] });
+      answer: c.name, wrong: [...new Set(wrong)].slice(0, 12), explain: `${NameIn(e)} uses the ${c.name}.${c.note ?? ''}`, obs: [c.obs], extraCites: c.cites ?? [] });
   }
   const tlds = sovereign().map((e) => [e, tldOf(e.id)]).filter(([, t]) => t);
   for (const [e, t] of tlds) {
@@ -465,7 +529,8 @@ function* groups() {
     if (!g || members.length < 3) continue;
     const memberIds = new Set(members.map((m) => m.entity.id));
     const regionsOf = new Set(members.map((m) => m.entity.region));
-    const outside = sovereign().filter((e) => !memberIds.has(e.id));
+    // Saudi Arabia was invited to BRICS and is sometimes listed as a member.
+    const outside = sovereign().filter((e) => !memberIds.has(e.id) && !(slug === 'brics' && e.id === 'saudi-arabia'));
     const near = outside.filter((e) => regionsOf.has(e.region));
     const pool = near.length >= 6 ? near : outside;
     for (const m of shuffle(members, rng(`grp-${slug}`)).slice(0, 14)) {
@@ -484,7 +549,7 @@ function* government() {
     if (g) {
       yield mc({ id: `gov-${e.id}`, topic: 'government', base: 2, entity: e.id, fieldKey: 'government.government_type',
         q: `Which best describes the system of government of ${nameIn(e)}?`, open: `What type of government does ${nameIn(e)} have?`,
-        answer: g.name, wrong: GOV_BUCKETS.map(([n]) => n).filter((n) => n !== g.name),
+        answer: g.name, wrong: GOV_BUCKETS.map(([n]) => n).filter((n) => n !== g.name && !GOV_OVERLAP[g.name]?.includes(n)),
         explain: `${g.obs.source_id === 'cia-factbook-final' ? 'The CIA World Factbook describes' : 'The Diplomatica Factbook describes'} ${nameIn(e)} as: ${g.text}.`, obs: [g.obs] });
     }
     const ind = independenceOf(e.id);
@@ -492,7 +557,7 @@ function* government() {
       const froms = ['the United Kingdom', 'France', 'Spain', 'Portugal', 'the Soviet Union', 'the Netherlands', 'Belgium', 'Italy', 'the United States', 'Yugoslavia', 'Ethiopia', 'Pakistan', 'Malaysia', 'Sudan', 'Australia', 'New Zealand', 'Japan', 'Denmark', 'Sweden'];
       yield mc({ id: `ind-${e.id}`, topic: 'government', base: 2, entity: e.id, fieldKey: 'government.independence',
         q: `In ${ind.year}, ${nameIn(e)} became independent from which country?`, open: `${NameIn(e)} became independent in ${ind.year}. From which country?`,
-        answer: ind.from, wrong: froms.filter((f) => f !== ind.from).slice(0, 8),
+        answer: ind.from, wrong: froms.filter((f) => f !== ind.from && !(e.id === 'morocco' && f === 'Spain')).slice(0, 8),
         explain: `${NameIn(e)} became independent from ${ind.from} on ${ind.date}.`, obs: [ind.obs] });
     }
   }
@@ -504,12 +569,12 @@ function* economy() {
     if (!p) continue;
     const ans = byId().get(p.id);
     yield mc({ id: `exp-${e.id}`, topic: 'economy', base: 3, entity: e.id, fieldKey: 'economy.exports_partners',
-      q: `In ${p.year}, which country bought the largest share of ${nameIn(e)}'s exports?`, open: `Which country is the biggest buyer of ${nameIn(e)}'s exports?`,
+      q: `In ${p.year}, which country bought the largest share of ${nameIn(e)}'s exports?`, open: `Which country was the biggest buyer of ${nameIn(e)}'s exports in ${p.year}?`,
       answer: ans.name, wrong: PARTNER_POOL.filter((x) => !p.listed.has(x) && x !== e.id).map((x) => byId().get(x).name),
       explain: `${NameIn(ans)} took ${p.pct ? `${p.pct}%` : 'the largest share'} of ${nameIn(e)}'s exports in ${p.year}.`, obs: [p.obs] });
   }
-  yield* compare({ topic: 'economy', key: 'economy.gdp_per_capita_ppp', prefix: 'gdppc', q: 'Which of these countries has the highest GDP per person (adjusted for prices, PPP)?', margin: 1.25, every: 2, base: 3 });
-  yield* compare({ topic: 'economy', key: 'economy.inflation_cpi', prefix: 'infl', q: 'Which of these countries had the highest inflation (rise in consumer prices)?', margin: 1.6, every: 4, base: 3 });
+  yield* compare({ topic: 'economy', key: 'economy.gdp_per_capita_ppp', prefix: 'gdppc', q: 'Which of these countries has the highest GDP per person (adjusted for prices, PPP)?', sameYear: true, margin: 1.25, every: 2, base: 3 });
+  yield* compare({ topic: 'economy', key: 'economy.inflation_cpi', prefix: 'infl', q: 'Which of these countries had the highest inflation (rise in consumer prices)?', sameYear: true, margin: 1.6, every: 4, base: 3 });
   yield* compare({ topic: 'economy', key: 'environment.forest_area', prefix: 'forest', q: 'Which of these countries has the largest share of its land covered by forest?', margin: 1.3, every: 3, base: 2 });
 }
 
@@ -517,7 +582,7 @@ function* people() {
   yield* compare({ topic: 'people', key: 'people.life_expectancy', prefix: 'life', q: 'In which of these countries do people live longest on average (life expectancy at birth)?', margin: 1.06, every: 2, base: 2 });
   yield* compare({ topic: 'people', key: 'people.median_age', prefix: 'age', q: 'Which of these countries has the youngest population (lowest median age)?', most: false, margin: 1.2, every: 2, base: 2 });
   yield* compare({ topic: 'people', key: 'people.urbanization', prefix: 'urb', q: 'Which of these countries has the largest share of its people living in cities?', margin: 1.2, every: 3, base: 2 });
-  yield* compare({ topic: 'people', key: 'people.fertility_rate', prefix: 'fert', q: 'In which of these countries do women have the most children on average (fertility rate)?', margin: 1.25, every: 3, base: 3 });
+  yield* compare({ topic: 'people', key: 'people.fertility_rate', prefix: 'fert', q: 'In which of these countries do women have the most children on average (fertility rate)?', skip: ['holy-see'], margin: 1.25, every: 3, base: 3 });
   for (const e of sovereign()) {
     const r = majorityReligion(e.id);
     if (!r) continue;
@@ -544,15 +609,15 @@ function* defense() {
   }
   const cons = sovereign().map((e) => [e, currentValue(e.id, 'military.conscription')]).filter(([, o]) => o?.value?.code);
   for (const [e, o] of cons.filter(([, o]) => o.value.code === 'C')) {
-    const vol = cons.filter(([x, ox]) => ox.value.code === 'V' && x.region === e.region);
+    const vol = cons.filter(([x, ox]) => ox.value.code === 'V' && x.region === e.region && !['serbia', 'malaysia'].includes(x.id)); // Serbia restarts service in 2027; Malaysia has short compulsory training
     const pick = shuffle(vol, rng(`cons-${e.id}`)).slice(0, 3);
     const item = mc({ id: `cons-${e.id}`, topic: 'defense', base: 2, entity: e.id, fieldKey: 'military.conscription', sensitive: true,
-      q: 'Which of these countries requires its citizens to do military service?',
+      q: 'Which of these countries has compulsory military service (in many countries, for men only)?',
       answer: e.name, wrong: pick.map(([x]) => x.name),
-      explain: `${NameIn(e)}: ${o.value.text}. ${pick.map(([x]) => x.name).join(', ')}: volunteers only.`, obs: [o, ...pick.map(([, ox]) => ox)] });
+      explain: `${NameIn(e)}: ${o.value.text.replace('Yes, c', 'c')}. ${pick.map(([x]) => x.name).join(', ')}: volunteers only.`, obs: [o, ...pick.map(([, ox]) => ox)] });
     if (item) yield item;
   }
-  yield* compare({ topic: 'defense', key: 'military.expenditure_pct_gdp', prefix: 'milx', q: 'Which of these countries spends the largest share of its economy (GDP) on its military?', margin: 1.4, every: 3, base: 3, sensitive: true });
+  yield* compare({ topic: 'defense', key: 'military.expenditure_pct_gdp', prefix: 'milx', q: 'Which of these countries spent the largest share of its economy (GDP) on its military?', sameYear: true, skip: ['costa-rica', 'panama', 'iceland'], margin: 1.4, every: 3, base: 3, sensitive: true });
 }
 
 const GENERATORS = [capitals, flags, maps, pictures, regions, borders, landforms, size, culture, groups, government, economy, people, defense];

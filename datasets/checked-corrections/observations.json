@@ -28591,5 +28591,206 @@
     "retrieved_at": "2026-12-22",
     "release": "Wikipedia, \"Bougainville conflict\"",
     "url": "https://en.wikipedia.org/wiki/Bougainville_conflict"
+  },
+  {
+    "entity_id": "sweden",
+    "field_key": "geography.elevation",
+    "value": {
+      "items": [
+        {
+          "label": "highest point",
+          "text": "Kebnekaise North 2,097 m"
+        },
+        {
+          "label": "lowest point",
+          "text": "reclaimed bay of Lake Hammarsjon, near Kristianstad -2.4 m"
+        },
+        {
+          "label": "mean elevation",
+          "text": "320 m"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook names the ice-covered south peak (2,100 m). It has melted below the rocky north peak, which has been the highest point since 2019.",
+    "retrieved_at": "2026-12-23",
+    "release": "Stockholm University: Kebnekaise’s southern peak continues to melt",
+    "url": "https://www.su.se/english/news/articles/2025-09-12-kebnekaises-southern-peak-continues-to-melt"
+  },
+  {
+    "entity_id": "antigua-and-barbuda",
+    "field_key": "geography.elevation",
+    "value": {
+      "items": [
+        {
+          "label": "highest point",
+          "text": "Boggy Peak 402 m"
+        },
+        {
+          "label": "lowest point",
+          "text": "Caribbean Sea 0 m"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook uses the name Mount Obama. The original name, Boggy Peak, was restored in 2016.",
+    "retrieved_at": "2026-12-23",
+    "release": "Wikipedia: Boggy Peak",
+    "url": "https://en.wikipedia.org/wiki/Boggy_Peak"
+  },
+  {
+    "entity_id": "luxembourg",
+    "field_key": "geography.elevation",
+    "value": {
+      "items": [
+        {
+          "label": "highest point",
+          "text": "Kneiff 560 m"
+        },
+        {
+          "label": "lowest point",
+          "text": "Moselle River 133 m"
+        },
+        {
+          "label": "mean elevation",
+          "text": "325 m"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook names Buurgplaatz (559 m). The national survey found the Kneiff to be one metre higher.",
+    "retrieved_at": "2026-12-23",
+    "release": "Luxembourg land registry (Administration du cadastre et de la topographie): point culminant du Luxembourg",
+    "url": "https://act.public.lu/fr/actualites/2010/01/point-culminant-luxembourg.html"
+  },
+  {
+    "entity_id": "montenegro",
+    "field_key": "geography.elevation",
+    "value": {
+      "items": [
+        {
+          "label": "highest point",
+          "text": "Zla Kolata 2,534 m"
+        },
+        {
+          "label": "lowest point",
+          "text": "Adriatic Sea 0 m"
+        },
+        {
+          "label": "mean elevation",
+          "text": "1,086 m"
+        }
+      ]
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook misspells the name as \"Zia Kolata\".",
+    "retrieved_at": "2026-12-23",
+    "release": "Wikipedia: Zla Kolata",
+    "url": "https://en.wikipedia.org/wiki/Zla_Kolata"
+  },
+  {
+    "entity_id": "georgia",
+    "field_key": "government.government_type",
+    "value": {
+      "text": "parliamentary republic"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook says semi-presidential. Constitutional amendments of 2017 and 2018 completed the move to a parliamentary system.",
+    "retrieved_at": "2026-12-23",
+    "release": "International IDEA: Transitions to parliamentary systems, lessons learned from practice",
+    "url": "https://www.idea.int/sites/default/files/2023-11/transitions-to-parliamentary-systems-lessons-learned-from-practice.pdf"
+  },
+  {
+    "entity_id": "togo",
+    "field_key": "government.government_type",
+    "value": {
+      "text": "parliamentary republic"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook says presidential. The constitution of 6 May 2024 moved the country to a parliamentary system.",
+    "retrieved_at": "2026-12-23",
+    "release": "International IDEA, Global State of Democracy: Togo",
+    "url": "https://www.idea.int/democracytracker/country/togo"
+  },
+  {
+    "entity_id": "tunisia",
+    "field_key": "government.government_type",
+    "value": {
+      "text": "presidential republic"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook says parliamentary. The constitution approved in July 2022 lets the president appoint and dismiss the government without a vote in parliament.",
+    "retrieved_at": "2026-12-23",
+    "release": "Library of Congress: Tunisia, new constitution consolidates powers in the hands of the president",
+    "url": "https://www.loc.gov/item/global-legal-monitor/2022-08-23/tunisia-new-constitution-consolidates-powers-in-the-hands-of-the-president/"
+  },
+  {
+    "entity_id": "croatia",
+    "field_key": "military.service_age_and_obligation",
+    "value": {
+      "text": "18-29 years of age for voluntary military service for men and women; conscription, abolished in 2008, was reinstated in 2026 and is mandatory for men, who undergo two months of basic military training (2026)",
+      "note": "as of 2024, women comprised about 14% of the military's full-time personnel"
+    },
+    "value_num": null,
+    "value_text": null,
+    "unit": null,
+    "period": "2026",
+    "as_of": "2026-12-23",
+    "source_id": "checked-corrections",
+    "license_id": "facts-cited",
+    "method": "reported",
+    "note": "The Factbook text, written in 2025, says that conscription will return in 2026. It has.",
+    "retrieved_at": "2026-12-23",
+    "release": "Croatian Ministry of Defence: Croatia introduces mandatory military service",
+    "url": "https://www.morh.hr/en/croatia-introduces-mandatory-military-service/"
   }
 ]
