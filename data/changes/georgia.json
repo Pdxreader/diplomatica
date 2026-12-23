@@ -1,5 +1,40 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "georgia",
+  "field_key": "government.government_type",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "semi-presidential republic"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "parliamentary republic"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "International IDEA: Transitions to parliamentary systems, lessons learned from practice",
+   "url": "https://www.idea.int/sites/default/files/2023-11/transitions-to-parliamentary-systems-lessons-learned-from-practice.pdf"
+  },
+  "commit": "daa6822"
+ },
+ {
   "date": "2026-12-18",
   "entity_id": "georgia",
   "field_key": "agriculture.coffee_consumption",

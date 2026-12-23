@@ -16,6 +16,7 @@
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-19","retrieved_at":"2026-12-19","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://www.gov.uk/foreign-travel-advice/luxembourg","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-20","retrieved_at":"2026-12-20","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-23","retrieved_at":"2026-12-23","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }

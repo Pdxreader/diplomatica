@@ -1,5 +1,60 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "tonga",
+  "field_key": "government.diplomats_from_us",
+  "kind": "revised",
+  "prev": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "chief of mission",
+      "text": "Ambassador (vacant); note - the US Ambassador to Fiji is usually accredited to Tonga as well; a nominee, Justin BYTHEWAY, was awaiting Senate confirmation in November 2026"
+     },
+     {
+      "label": "embassy",
+      "text": "although the US opened an embassy in Tonga on 9 May 2023, the US Ambassador to Fiji is accredited to Tonga while the Embassy is being staffed"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "American Foreign Service Association, list of ambassadorial appointments, November 2026",
+   "url": "https://afsa.org/list-ambassadorial-appointments"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "chief of mission",
+      "text": "Ambassador Justin BYTHEWAY (confirmed 20 December 2026)"
+     },
+     {
+      "label": "embassy",
+      "text": "although the US opened an embassy in Tonga on 9 May 2023, the US Ambassador to Fiji is accredited to Tonga while the Embassy is being staffed"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "US Senate, nominations confirmed",
+   "url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
+  },
+  "commit": "1ae6251"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "tonga",
   "field_key": "government.citizenship",

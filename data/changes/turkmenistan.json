@@ -1,5 +1,76 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "turkmenistan",
+  "field_key": "government.citizenship",
+  "kind": "revised",
+  "prev": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkmenistan"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "7 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Turkmen nationality law\"",
+   "url": "https://en.wikipedia.org/wiki/Turkmen_nationality_law"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "no"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "at least one parent must be a citizen of Turkmenistan"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "5 years"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Turkmenistan, Law on Citizenship (2013, as amended in 2018), articles 5 and 12",
+   "url": "https://www.refworld.org/sites/default/files/2026-07/turkmenistan_zakon_o_grazhdanstve_turkmenistana_amended_as_of_2018_law_of_2013_on_citizenship.pdf"
+  },
+  "commit": "1ae6251"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "turkmenistan",
   "field_key": "economy.exchange_rates",

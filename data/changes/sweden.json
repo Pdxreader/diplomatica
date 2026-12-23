@@ -1,5 +1,66 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "sweden",
+  "field_key": "geography.elevation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Kebnekaise South 2,100 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "reclaimed bay of Lake Hammarsjon, near Kristianstad -2.4 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "320 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Kebnekaise North 2,097 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "reclaimed bay of Lake Hammarsjon, near Kristianstad -2.4 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "320 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Stockholm University: Kebnekaise’s southern peak continues to melt",
+   "url": "https://www.su.se/english/news/articles/2025-09-12-kebnekaises-southern-peak-continues-to-melt"
+  },
+  "commit": "daa6822"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "sweden",
   "field_key": "economy.public_debt",

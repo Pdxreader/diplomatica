@@ -74,3 +74,29 @@ test('a PDF exists for every guide, test, deck and bank', () => {
     }
   }
 });
+
+test('answers found wrong or arguable in the December 2026 review stay fixed', () => {
+  const bank = questionBank('high');
+  const q = (id) => bank.find((x) => x.id === id);
+  const answers = {
+    'cur-bulgaria': 'Euro', 'cur-guyana': 'Guyanese Dollar',
+    'gov-georgia': 'parliamentary republic', 'gov-togo': 'parliamentary republic', 'gov-tunisia': 'presidential republic',
+    'mtn-sweden': 'Kebnekaise North', 'mtn-antigua-and-barbuda': 'Boggy Peak', 'mtn-luxembourg': 'Kneiff', 'mtn-montenegro': 'Zla Kolata',
+    'lang-spain': 'Castilian Spanish', 'lang-slovenia': 'Slovene', 'lang-netherlands': 'Dutch', 'lang-portugal': 'Portuguese', 'lang-united-states': 'English',
+  };
+  for (const [id, a] of Object.entries(answers)) assert.equal(q(id)?.answerText, a, id);
+  // No single right answer: military or transitional rule, disputed peaks, an inactive domain.
+  for (const id of ['gov-mali', 'gov-sudan', 'gov-haiti', 'gov-burkina-faso', 'mtn-israel', 'mtn-kosovo', 'mtn-saudi-arabia', 'tld-kosovo', 'tz-china', 'reg-russia', 'reg-taiwan']) assert.equal(q(id), undefined, id);
+});
+
+test('a second option is never also right', () => {
+  for (const x of questionBank('high')) {
+    const has = (o) => x.options.includes(o);
+    if (x.id.startsWith('gov-')) assert.ok(!(has('semi-presidential republic') && (has('presidential republic') || has('parliamentary republic')) && !/monarchy|communist/.test(x.answerText)), x.id);
+    if (x.id.startsWith('gov-')) assert.ok(!(has('absolute monarchy') && has('constitutional monarchy') && /monarchy/.test(x.answerText)), x.id);
+    if (x.id.startsWith('cons-') && x.entity !== 'croatia') assert.ok(!has('Croatia') && !has('Serbia'), x.id);
+    if (x.id.startsWith('grp-brics')) assert.ok(!has('Saudi Arabia'), x.id);
+    if (/^(infl|gdppc|milx)-/.test(x.id)) assert.match(x.q, /^In 20\d\d, /, x.id);
+    if (x.id.startsWith('borx-')) assert.doesNotMatch(x.explain, /\bIts land neighbors/, x.id);
+  }
+});

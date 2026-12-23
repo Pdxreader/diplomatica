@@ -1,5 +1,52 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "somalia",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2023",
+      "text": "less than 6% of GDP (end of 2023)"
+     }
+    ]
+   },
+   "value_num": 6,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund, Key Questions on Somalia",
+   "url": "https://www.imf.org/en/countries/som/key-questions-on-somalia"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2025",
+      "text": "8.6% of GDP (2025)"
+     }
+    ]
+   },
+   "value_num": 8.6,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund, 2026 Article IV Consultation with Somalia, press release",
+   "url": "https://www.miragenews.com/imf-concludes-2026-consultation-with-somalia-1790652/"
+  },
+  "commit": "b7f18ac"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "somalia",
   "field_key": "economy.public_debt",

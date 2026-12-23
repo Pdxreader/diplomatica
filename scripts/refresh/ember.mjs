@@ -21,6 +21,22 @@ export const FUELS = [
   ['Hydro', 'hydroelectricity'], ['Wind', 'wind'], ['Solar', 'solar'], ['Bioenergy', 'biomass and waste'], ['Other Renewables', 'other renewables'],
 ];
 
+// A year that lost the source behind most of the power the year before is incomplete, not a real
+// change: Ember listed Lesotho 2023 and 2024 as solar only, after 99.8% hydro in 2022. Such years
+// are left out. Takes a Map of year -> Map of fuel -> share.
+const MAIN_SOURCE_PCT = 50;
+export function dropIncompleteYears(years) {
+  const kept = new Map();
+  let last = null;
+  for (const y of [...years.keys()].sort((a, b) => Number(a) - Number(b))) {
+    const now = years.get(y);
+    if (last && [...last].some(([fuel, pct]) => pct >= MAIN_SOURCE_PCT && !(now.get(fuel) > 0))) continue;
+    kept.set(y, now);
+    last = now;
+  }
+  return kept;
+}
+
 const col = (row, ...names) => { for (const n of names) if (row[n] != null) return row[n]; return undefined; };
 
 // Two layouts: the 2026 file (one row per area, year and source, with a
@@ -48,7 +64,8 @@ export function rowsFrom(records) {
     data.get(id).get(y).set(fuel, v);
   }
   const out = new Map();
-  for (const [id, years] of data) {
+  for (const [id, all] of data) {
+    const years = dropIncompleteYears(all);
     const rows = [...years.keys()].sort((a, b) => Number(b) - Number(a)).slice(0, YEARS).map((y) => {
       const shares = years.get(y);
       const items = FUELS.filter(([f]) => shares.get(f) > 0).map(([f, label]) => ({ label, text: `${Math.round(shares.get(f) * 10) / 10}% of total generation (${y})` }));

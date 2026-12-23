@@ -1,5 +1,66 @@
 [
  {
+  "date": "2026-12-23",
+  "entity_id": "luxembourg",
+  "field_key": "geography.elevation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Buurgplaatz 559 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "Moselle River 133 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "325 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "highest point",
+      "text": "Kneiff 560 m"
+     },
+     {
+      "label": "lowest point",
+      "text": "Moselle River 133 m"
+     },
+     {
+      "label": "mean elevation",
+      "text": "325 m"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Luxembourg land registry (Administration du cadastre et de la topographie): point culminant du Luxembourg",
+   "url": "https://act.public.lu/fr/actualites/2010/01/point-culminant-luxembourg.html"
+  },
+  "commit": "daa6822"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "luxembourg",
   "field_key": "economy.public_debt",
