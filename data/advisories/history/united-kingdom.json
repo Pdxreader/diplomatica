@@ -14,6 +14,7 @@
   {"issuer":"ca","level_native":1,"level_text":"Exercise a high degree of caution","level_norm":2,"regional":false,"issued_at":"2026-12-18","retrieved_at":"2026-12-19","url":"https://travel.gc.ca/destinations/united-kingdom","source_id":"ca-travel-advice","license_id":"ogl-canada-2.0"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-19","retrieved_at":"2026-12-19","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-20","retrieved_at":"2026-12-20","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
-  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-22","retrieved_at":"2026-12-21","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-23","retrieved_at":"2026-12-23","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }
