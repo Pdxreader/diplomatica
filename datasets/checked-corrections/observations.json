@@ -1117,7 +1117,7 @@
         },
         {
           "label": "most recent election date",
-          "text": "29 April to 26 May 2024"
+          "text": "29 April to 26 May 2024; the last 8 senators (Kwilu and Nord-Ubangi) on 2 April 2025"
         },
         {
           "label": "percentage of women in chamber",
@@ -1132,15 +1132,15 @@
     "value_num": null,
     "value_text": null,
     "unit": null,
-    "period": "2024",
-    "as_of": "2024-01-09",
+    "period": "2025",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook swapped the dates of the two chambers.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2023 Democratic Republic of the Congo general election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2023_Democratic_Republic_of_the_Congo_general_election"
+    "retrieved_at": "2026-12-23",
+    "release": "Wikipedia, \"2024 Democratic Republic of the Congo Senate elections\"",
+    "url": "https://en.wikipedia.org/wiki/2024_Democratic_Republic_of_the_Congo_Senate_elections"
   },
   {
     "entity_id": "djibouti",
@@ -1857,22 +1857,23 @@
         },
         {
           "label": "expected date of next election",
-          "text": "31 December 2026"
+          "text": "no date set; the election planned for 11 December 2025 was postponed indefinitely"
         }
-      ]
+      ],
+      "note": "the Senate has had no members since 18 January 2026, when its mandate ended; the National Assembly alone exercises legislative power until a new Senate is in place"
     },
     "value_num": null,
     "value_text": null,
     "unit": null,
-    "period": "2024",
-    "as_of": "2024-05-29",
+    "period": "2026",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The Factbook swapped the dates of the two chambers.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2024 Malagasy parliamentary election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2024_Malagasy_parliamentary_election"
+    "note": "The Factbook swapped the dates of the two chambers. The postponement without a date is from 2424.mg, 29 January 2026, on a second opinion of the court.",
+    "retrieved_at": "2026-12-23",
+    "release": "High Constitutional Court of Madagascar, opinion no. 02-HCC/AV of 19 January 2026",
+    "url": "https://www.hcc.gov.mg/?p=9804"
   },
   {
     "entity_id": "malawi",
@@ -2138,14 +2139,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-09-24",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The Factbook text predates this election. Seats are from the provisional results.",
-    "retrieved_at": "2026-12-22",
-    "release": "Al-Monitor, provisional results of the September 2026 election",
-    "url": "https://www.al-monitor.com/originals/2026/09/moroccos-ruling-coalition-dominates-low-turnout-parliament-election"
+    "note": "The Factbook text predates this election. Seats are from the final results.",
+    "retrieved_at": "2026-12-23",
+    "release": "Médias24, final results of the September 2026 election",
+    "url": "https://medias24.com/2026/09/25/legislatives-2026-les-resultats-definitifs-confirment-la-victoire-du-pam-1765643/"
   },
   {
     "entity_id": "namibia",
@@ -3003,7 +3004,7 @@
     "entity_id": "tanzania",
     "field_key": "government.legislative_branch",
     "value": {
-      "note": "the Attorney General fills the &quot;other&quot; seat as an ex-officio member",
+      "note": "the Attorney General sits as an ex-officio member without a party",
       "items": [
         {
           "label": "legislature name",
@@ -3015,7 +3016,7 @@
         },
         {
           "label": "number of seats",
-          "text": "403 (272 directly elected; 120 indirectly elected; 10 appointed; 1 other)"
+          "text": "404 (272 directly elected; 116 women in special seats; 5 chosen by the Zanzibar House of Representatives; 10 appointed by the president; the Attorney General); 2 appointed seats were empty in June 2026"
         },
         {
           "label": "electoral system",
@@ -3035,7 +3036,7 @@
         },
         {
           "label": "parties elected and seats per party",
-          "text": "Revolutionary Party of Tanzania (CCM) (383); ACT-Wazalendo (2); CHAUMMA (2)"
+          "text": "Revolutionary Party of Tanzania (CCM) (388); ACT-Wazalendo (9); CHAUMMA (3); NCCR-Mageuzi (1)"
         },
         {
           "label": "percentage of women in chamber",
@@ -3050,15 +3051,15 @@
     "value_num": null,
     "value_text": null,
     "unit": null,
-    "period": "2025",
-    "as_of": "2025-10-29",
+    "period": "2026",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Adds a party the Factbook left out.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2025 Tanzanian general election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2025_Tanzanian_general_election"
+    "note": "Members by party as listed in June 2026, including special and appointed seats.",
+    "retrieved_at": "2026-12-23",
+    "release": "Parliament of Tanzania, list of members, fourth edition, June 2026",
+    "url": "https://www.parliament.go.tz/uploads/documents/sw-1781600450-ORODHA%20YA%20WABUNGE%20TOLEO%20LA%20NNE%20JUNI%202026.pdf"
   },
   {
     "entity_id": "togo",
@@ -5037,7 +5038,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "5 years"
+          "text": "10 years; 5 years if born in Mauritania, married to a Mauritanian, or for exceptional services"
         }
       ]
     },
@@ -5045,14 +5046,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Dual citizenship has been allowed since 2010.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Mauritanian nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Mauritanian_nationality_law"
+    "note": "The Factbook gives 5 years, which applies only in special cases. The law on dual citizenship was changed in 2021.",
+    "retrieved_at": "2026-12-23",
+    "release": "Mauritanian nationality code (law 61-112 as amended in 2010), text on Cridem",
+    "url": "https://cridem.org/C_Info.php?article=640979"
   },
   {
     "entity_id": "mozambique",
@@ -6098,23 +6099,23 @@
     "value": {
       "items": [
         {
-          "label": "Public debt 2023",
-          "text": "less than 6% of GDP (end of 2023)"
+          "label": "Public debt 2025",
+          "text": "8.6% of GDP (2025)"
         }
       ]
     },
-    "value_num": 6,
+    "value_num": 8.6,
     "value_text": null,
     "unit": "percent of GDP",
-    "period": "2023",
-    "as_of": "2026-12-22",
+    "period": "2025",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The World Bank series gives impossible values (345,063% of GDP for 2024) and the Factbook figure was from 2014. Debt fell from 64% of GDP in 2018 after the debt relief of December 2023.",
-    "retrieved_at": "2026-12-22",
-    "release": "International Monetary Fund, Key Questions on Somalia",
-    "url": "https://www.imf.org/en/countries/som/key-questions-on-somalia"
+    "retrieved_at": "2026-12-23",
+    "release": "International Monetary Fund, 2026 Article IV Consultation with Somalia, press release",
+    "url": "https://www.miragenews.com/imf-concludes-2026-consultation-with-somalia-1790652/"
   },
   {
     "entity_id": "namibia",
@@ -7033,7 +7034,7 @@
         },
         {
           "label": "expected date of next election",
-          "text": "no date set; the election planned for 13 December 2026 was postponed indefinitely"
+          "text": "18 July 2027 for the first round, under the calendar published on 28 October 2026; the election planned for 13 December 2026 was postponed"
         }
       ]
     },
@@ -7041,14 +7042,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook gave August 2026 for the election and described the Transitional Presidential Council as still in office. The end of its mandate is confirmed by the French foreign ministry statement of 9 February 2026.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2026 Haitian general election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2026_Haitian_general_election"
+    "retrieved_at": "2026-12-23",
+    "release": "Radio Télé Olé, 3 November 2026, on the calendar of the Provisional Electoral Council",
+    "url": "https://radioteleole.com/news/5bf6b318-5c3a-4901-b21c-beab802b3ac7"
   },
   {
     "entity_id": "haiti",
@@ -7089,7 +7090,7 @@
         },
         {
           "label": "expected date of next election",
-          "text": "no date set; the election planned for 13 December 2026 was postponed indefinitely"
+          "text": "18 July 2027 for the first round, under the calendar published on 28 October 2026; the election planned for 13 December 2026 was postponed"
         }
       ]
     },
@@ -7097,14 +7098,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook gave August 2026, which passed without an election.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2026 Haitian general election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2026_Haitian_general_election"
+    "retrieved_at": "2026-12-23",
+    "release": "Radio Télé Olé, 3 November 2026, on the calendar of the Provisional Electoral Council",
+    "url": "https://radioteleole.com/news/5bf6b318-5c3a-4901-b21c-beab802b3ac7"
   },
   {
     "entity_id": "haiti",
@@ -7141,7 +7142,7 @@
         },
         {
           "label": "expected date of next election",
-          "text": "no date set; the election planned for 13 December 2026 was postponed indefinitely"
+          "text": "18 July 2027 for the first round, under the calendar published on 28 October 2026; the election planned for 13 December 2026 was postponed"
         }
       ]
     },
@@ -7149,14 +7150,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook gave August 2026, which passed without an election.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2026 Haitian general election\", citing the election authority",
-    "url": "https://en.wikipedia.org/wiki/2026_Haitian_general_election"
+    "retrieved_at": "2026-12-23",
+    "release": "Radio Télé Olé, 3 November 2026, on the calendar of the Provisional Electoral Council",
+    "url": "https://radioteleole.com/news/5bf6b318-5c3a-4901-b21c-beab802b3ac7"
   },
   {
     "entity_id": "honduras",
@@ -9227,7 +9228,7 @@
         },
         {
           "label": "dual citizenship recognized",
-          "text": "yes; under the citizenship law published in May 2026 Cubans can hold another citizenship, but must use their Cuban citizenship in legal acts inside Cuba"
+          "text": "yes; under the citizenship law in force since 1 November 2026 Cubans can hold another citizenship, but must use their Cuban citizenship in legal acts inside Cuba"
         },
         {
           "label": "residency requirement for naturalization",
@@ -9239,14 +9240,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The Factbook said \"no\". The law set 180 days from publication before it took effect.",
-    "retrieved_at": "2026-12-22",
-    "release": "CiberCuba, on the migration and citizenship laws published on 5 May 2026",
-    "url": "https://en.cibercuba.com/noticias/2026-05-05-u1-e135253-s27061-nid328180-regimen-cubano-publica-nuevas-leyes-migracion"
+    "note": "The Factbook said \"no\". The law was published on 5 May 2026 and took effect 180 days later.",
+    "retrieved_at": "2026-12-23",
+    "release": "Escambray, on the migration and citizenship laws in force since 1 November 2026",
+    "url": "https://www.escambray.cu/2026/entran-en-vigor-las-nuevas-leyes-de-migracion-ciudadania-y-extranjeria-en-cuba/"
   },
   {
     "entity_id": "el-salvador",
@@ -12576,7 +12577,7 @@
         },
         {
           "label": "parties elected and seats per party",
-          "text": "The Republicans (124); Centrist Union (63); Socialist, Ecologist and Republican group (62); European Democratic and Social Rally (18); Communist group (18); Democrats, Progressives and Independents (16); Independents group (LIRT) (15); Ecologists (15); UNT (15); unaffiliated (2)"
+          "text": "The Republicans (124); Centrist Union (63); Socialist, Ecologist and Republican group (62); European Democratic and Social Rally (18); Communist group (18); Democrats, Progressives and Independents (16); Independents group (LIRT) (14); Ecologists (15); UNT (15); unaffiliated (3)"
         }
       ]
     },
@@ -12584,14 +12585,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook gave the date of the Assembly election, and half of the Senate has been renewed since. Seats are by parliamentary group. Women's share: IPU Parline, 1 November 2026. The rest of the entry is the CIA World Factbook, final edition.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2026 French Senate election\"",
-    "url": "https://en.wikipedia.org/wiki/2026_French_Senate_election"
+    "retrieved_at": "2026-12-23",
+    "release": "French Senate, senators by political group",
+    "url": "https://www.senat.fr/senateurs/grp.html"
   },
   {
     "entity_id": "serbia",
@@ -13230,11 +13231,11 @@
         },
         {
           "label": "number of seats",
-          "text": "796 members eligible to sit (26 November 2026; most appointed for life, 25 bishops)"
+          "text": "791 members listed by party or group (22 December 2026; most appointed for life, 25 bishops)"
         },
         {
           "label": "parties elected and seats per party",
-          "text": "Conservative Party (246); Labour Party (232); Crossbench (154); Liberal Democrats (79); non-affiliated (45); bishops (25); Democratic Unionist Party (6); Ulster Unionist Party (3); Green Party (2); Plaid Cymru (2); independent (1); Lord Speaker (1)"
+          "text": "Conservative Party (243); Labour Party (232); Crossbench (154); Liberal Democrats (77); non-affiliated (45); bishops (25); Democratic Unionist Party (6); Ulster Unionist Party (3); Green Party (2); Plaid Cymru (2); independent (1); Lord Speaker (1)"
         },
         {
           "label": "percentage of women in chamber",
@@ -13246,14 +13247,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The last hereditary peers left the House on 29 April 2026. Women's share: IPU Parline, 1 November 2026. The rest of the entry is the CIA World Factbook, final edition.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"House of Lords\"",
-    "url": "https://en.wikipedia.org/wiki/House_of_Lords"
+    "retrieved_at": "2026-12-23",
+    "release": "UK Parliament, \"Lords membership by party\"",
+    "url": "https://members.parliament.uk/parties/lords"
   },
   {
     "entity_id": "germany",
@@ -13584,7 +13585,7 @@
     "entity_id": "kosovo",
     "field_key": "government.executive_branch",
     "value": {
-      "note": "Prime Minister Albin KURTI resigned on 15 April 2025; a replacement has not yet been selected",
+      "note": "the Assembly confirmed the current government of Prime Minister Albin KURTI on 13 September 2026, vote - 62 in favor, after an early election on 7 June 2026",
       "items": [
         {
           "label": "chief of state",
@@ -13620,14 +13621,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook still showed the previous election. The rest of the entry is the CIA World Factbook, final edition.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"2026 Kosovan presidential election\"",
-    "url": "https://en.wikipedia.org/wiki/2026_Kosovan_presidential_election"
+    "retrieved_at": "2026-12-23",
+    "release": "Security Council Report, \"Kosovo: Briefing\", October 2026",
+    "url": "https://www.securitycouncilreport.org/whatsinblue/2026/10/kosovo-briefing-10.php"
   },
   {
     "entity_id": "isle-of-man",
@@ -14403,7 +14404,7 @@
         },
         {
           "label": "residency requirement for naturalization",
-          "text": "5 years"
+          "text": "3 years as a permanent resident, with a stable income and a place to live; 10 years of legal residence in other cases"
         }
       ]
     },
@@ -14411,14 +14412,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "One Polish parent is enough, and Polish law does not forbid a second citizenship. The rest of the entry is the CIA World Factbook, final edition.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Polish nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Polish_nationality_law"
+    "note": "The Factbook gives 5 years. One Polish parent is enough, and Polish law does not forbid a second citizenship. The rest of the entry is the CIA World Factbook, final edition.",
+    "retrieved_at": "2026-12-23",
+    "release": "Pomeranian Voivodeship Office (gov.pl), recognition as a Polish citizen",
+    "url": "https://www.gov.pl/web/uw-pomorski/uznanie-za-obywatela-polskiego2"
   },
   {
     "entity_id": "malta",
@@ -21295,7 +21296,7 @@
         },
         {
           "label": "expected date of next election",
-          "text": "March 2021 (postponed)"
+          "text": "none set for the council; the Transition Assembly is to be elected on 20 March 2027"
         }
       ],
       "note": "the elected council was dismissed in December 2021, and administrators appointed by the Australian Government run it; a five-member Norfolk Island Transition Assembly is to be elected on 20 March 2027"
@@ -21304,12 +21305,12 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
     "note": "The Factbook described the council elected in 2016, which was dismissed in 2021.",
-    "retrieved_at": "2026-12-22",
+    "retrieved_at": "2026-12-23",
     "release": "Norfolk Island Regional Council, \"About Council\"",
     "url": "https://www.nirc.gov.au/Your-council/About-Council"
   },
@@ -21472,11 +21473,11 @@
         },
         {
           "label": "most recent election date",
-          "text": "21 October 2023"
+          "text": "18 October 2025 (4 members, elected unopposed)"
         },
         {
-          "label": "percentage of women in chamber",
-          "text": "16.7%"
+          "label": "expected date of next election",
+          "text": "October 2027"
         }
       ]
     },
@@ -21484,14 +21485,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "The next election date in the Factbook, October 2025, has passed; it is left out until the result is confirmed.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Elections in Cocos (Keeling) Islands\"",
-    "url": "https://en.wikipedia.org/wiki/Elections_in_Cocos_(Keeling)_Islands"
+    "note": "The share of women is left out until a figure for the new council is confirmed. The next vote is for the seats whose terms end in October 2027.",
+    "retrieved_at": "2026-12-23",
+    "release": "Shire of Cocos (Keeling) Islands, notice of election results, 18 October 2025",
+    "url": "https://shire.cc/images/files/LG019_-_Results_of_Election_-_Cocos_Keeling_Islands_DISTRICT.pdf"
   },
   {
     "entity_id": "christmas-island",
@@ -25892,7 +25893,7 @@
         },
         {
           "label": "dual citizenship recognized",
-          "text": "yes, since 2014, but only with certain countries, such as Australia, Fiji, Germany, New Zealand, Samoa, the UK, the US, and Vanuatu"
+          "text": "yes, since 2016, but only with certain countries, such as Australia, Fiji, Germany, New Zealand, Samoa, the UK, the US, and Vanuatu"
         },
         {
           "label": "residency requirement for naturalization",
@@ -25904,14 +25905,14 @@
     "value_text": null,
     "unit": null,
     "period": "2026",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "reported",
-    "note": "Papua New Guinea has allowed dual citizenship with some countries since 2014.",
-    "retrieved_at": "2026-12-22",
-    "release": "Wikipedia, \"Papua New Guinean nationality law\"",
-    "url": "https://en.wikipedia.org/wiki/Papua_New_Guinean_nationality_law"
+    "note": "Papua New Guinea has allowed dual citizenship with some countries since 2016. The residence requirement is from Wikipedia, \"Papua New Guinean nationality law\".",
+    "retrieved_at": "2026-12-23",
+    "release": "Papua New Guinea Immigration and Citizenship Authority, \"Citizenship and Dual Citizenship\"",
+    "url": "https://ica.gov.pg/citizenship/citizenship-and-dual-citizenship"
   },
   {
     "entity_id": "british-indian-ocean-territory",
@@ -27807,22 +27808,22 @@
       "items": [
         {
           "label": "Public debt 2025",
-          "text": "125.4% of GDP (2025 est.)"
+          "text": "129.4% of GDP (2025 est.)"
         }
       ]
     },
-    "value_num": 125.4,
+    "value_num": 129.4,
     "value_text": null,
     "unit": "percent of GDP",
     "period": "2025",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "estimate",
     "note": "Replaces a figure for 2016.",
-    "retrieved_at": "2026-12-22",
-    "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
-    "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+    "retrieved_at": "2026-12-23",
+    "release": "International Monetary Fund, World Economic Outlook, October 2026",
+    "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO"
   },
   {
     "entity_id": "pakistan",
@@ -27882,22 +27883,22 @@
       "items": [
         {
           "label": "Public debt 2025",
-          "text": "21.6% of GDP (2025 est.)"
+          "text": "18.6% of GDP (2025 est.)"
         }
       ]
     },
-    "value_num": 21.6,
+    "value_num": 18.6,
     "value_text": null,
     "unit": "percent of GDP",
     "period": "2025",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "estimate",
     "note": "Replaces a figure for 2016.",
-    "retrieved_at": "2026-12-22",
-    "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
-    "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+    "retrieved_at": "2026-12-23",
+    "release": "International Monetary Fund, World Economic Outlook, October 2026",
+    "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO"
   },
   {
     "entity_id": "turkmenistan",
@@ -27957,22 +27958,22 @@
       "items": [
         {
           "label": "Public debt 2025",
-          "text": "147.6% of GDP (2025 est.)"
+          "text": "144.3% of GDP (2025 est.)"
         }
       ]
     },
-    "value_num": 147.6,
+    "value_num": 144.3,
     "value_text": null,
     "unit": "percent of GDP",
     "period": "2025",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "estimate",
     "note": "Replaces a figure for 2020.",
-    "retrieved_at": "2026-12-22",
-    "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
-    "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+    "retrieved_at": "2026-12-23",
+    "release": "International Monetary Fund, World Economic Outlook, October 2026",
+    "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO"
   },
   {
     "entity_id": "iran",
@@ -28307,22 +28308,22 @@
       "items": [
         {
           "label": "Public debt 2025",
-          "text": "80.6% of GDP (2025 est.)"
+          "text": "88.8% of GDP (2025 est.)"
         }
       ]
     },
-    "value_num": 80.6,
+    "value_num": 88.8,
     "value_text": null,
     "unit": "percent of GDP",
     "period": "2025",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source_id": "checked-corrections",
     "license_id": "facts-cited",
     "method": "estimate",
     "note": "Replaces a figure for 2016.",
-    "retrieved_at": "2026-12-22",
-    "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by government debt\"",
-    "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt"
+    "retrieved_at": "2026-12-23",
+    "release": "International Monetary Fund, World Economic Outlook, October 2026",
+    "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO"
   },
   {
     "entity_id": "philippines",
