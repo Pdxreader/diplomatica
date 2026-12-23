@@ -6,7 +6,7 @@
   "license_id": "cc-by-4.0",
   "cadence": "yearly, with monthly updates for large economies; checked monthly by the Refresh data workflow",
   "priority": 50,
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-23",
   "short_name": "Ember",
   "refresh": "npm run refresh:ember"
 }

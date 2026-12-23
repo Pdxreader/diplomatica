@@ -7,7 +7,7 @@
   "license_note": "USDA lists the PSD database on data.gov under CC BY 4.0 (https://catalog.data.gov/dataset/production-supply-and-distribution-database). Commercial reuse allowed with credit.",
   "cadence": "USDA updates PSD monthly with the WASDE report; checked monthly by the Refresh data workflow",
   "priority": 60,
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-23",
   "short_name": "USDA FAS",
   "refresh": "npm run refresh:usda"
 }

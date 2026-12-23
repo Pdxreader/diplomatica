@@ -1,6 +1,6 @@
 {
   "about": "Licence of each WGI series as read from the World Bank metadata API on the last refresh.",
-  "checked": "2026-12-18",
+  "checked": "2026-12-23",
   "series": {
     "GOV_WGI_VA.SC": {
       "license_type": "CC BY-4.0",
