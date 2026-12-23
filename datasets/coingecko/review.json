@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -24,7 +24,7 @@
       "id": "canton-network",
       "symbol": "CC",
       "name": "Canton",
-      "market_cap_rank": 24
+      "market_cap_rank": 23
     },
     {
       "id": "ripple-usd",
@@ -54,7 +54,7 @@
       "id": "spiko-amundi-overnight-swap-fund-eur",
       "symbol": "EURSAFO",
       "name": "Spiko Amundi Overnight Swap Fund (EUR)",
-      "market_cap_rank": 35
+      "market_cap_rank": 34
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
@@ -66,7 +66,7 @@
       "id": "usd1-wlfi",
       "symbol": "USD1",
       "name": "USD1",
-      "market_cap_rank": 40
+      "market_cap_rank": 39
     },
     {
       "id": "united-stables",
@@ -87,27 +87,27 @@
       "market_cap_rank": 50
     },
     {
-      "id": "venice-token",
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "market_cap_rank": 51
-    },
-    {
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 52
+      "market_cap_rank": 51
     },
     {
-      "id": "bfusd",
-      "symbol": "BFUSD",
-      "name": "BFUSD",
-      "market_cap_rank": 54
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "market_cap_rank": 52
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
+      "market_cap_rank": 54
+    },
+    {
+      "id": "bfusd",
+      "symbol": "BFUSD",
+      "name": "BFUSD",
       "market_cap_rank": 55
     },
     {
@@ -117,15 +117,15 @@
       "market_cap_rank": 56
     },
     {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 57
-    },
-    {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
+      "market_cap_rank": 57
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
       "market_cap_rank": 58
     },
     {
@@ -168,7 +168,7 @@
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 69
+      "market_cap_rank": 70
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -213,15 +213,15 @@
       "market_cap_rank": 82
     },
     {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 84
-    },
-    {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 85
     },
     {
@@ -252,12 +252,6 @@
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
-      "market_cap_rank": 92
-    },
-    {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 93
     },
     {
@@ -265,6 +259,12 @@
       "symbol": "NEXO",
       "name": "NEXO",
       "market_cap_rank": 94
+    },
+    {
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
+      "market_cap_rank": 95
     },
     {
       "id": "true-usd",
