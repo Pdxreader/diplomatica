@@ -213,5 +213,12 @@
     "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
     "commercial": "yes",
     "attribution_template": "{entity}, {label} ({period}). {publisher}, {dataset}, via Diplomatica Factbook. Licence Ouverte 2.0."
+  },
+  {
+    "id": "oecd-terms",
+    "name": "OECD terms and conditions (any use with credit, for OECD's own data)",
+    "url": "https://t4.oecd.org/termsandconditions",
+    "commercial": "yes",
+    "attribution_template": "{entity}, {label} ({period}). Source: OECD, {dataset}, via Diplomatica Factbook."
   }
 ]

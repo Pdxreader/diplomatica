@@ -103,9 +103,14 @@ offer individuals at all.
 | --- | --- | --- |
 | minerals | USGS Mineral Commodity Summaries 2026 (public domain) | Read from DataHub's copy at a pinned commit, because sciencebase.gov is not on the environment's allowed hosts. Tonnes, world share and rank are ours; share and rank are blank where USGS gives no matching world total. New edition each January or February: change `COMMIT`. |
 | companies, company-ownership, companies-by-country | GLEIF LEI Golden Copy (CC0), from GLEIF's bucket on AWS Open Data | Active entities only. Sole proprietors and street addresses are left out (personal data). Only entities with an LEI, so never present the counts as "number of businesses". Needs about 3 GB of memory and several minutes. No GLEIF logo or endorsement. |
-| country-scores | UNDP HDI and related indices, HDR 2026 (CC BY 3.0 IGO); World Bank Women, Business and the Law (CC BY 3.0 IGO in the API metadata, CC BY 4.0 in the catalog); Transparency International CPI 2025, 2012 on (CC BY 4.0) | UNDP recalculates all years each edition: replace the series whole, never mix, and update when a new edition is out (UNDP's terms ask for this). TI asks that its scores are not changed: keep scores and ranks as published. The CPI workbook also holds ratings from the surveys behind the index (EIU, Freedom House and others); those are not ours to sell and are never read. |
+| country-scores | World Bank Business Ready 2025 (CC BY 4.0, added 2026-12-23, about 100 economies, no single overall score); UNDP HDI and related indices, HDR 2026 (CC BY 3.0 IGO); World Bank Women, Business and the Law (CC BY 3.0 IGO in the API metadata, CC BY 4.0 in the catalog); Transparency International CPI 2025, 2012 on (CC BY 4.0) | UNDP recalculates all years each edition: replace the series whole, never mix, and update when a new edition is out (UNDP's terms ask for this). TI asks that its scores are not changed: keep scores and ranks as published. The CPI workbook also holds ratings from the surveys behind the index (EIU, Freedom House and others); those are not ours to sell and are never read. |
 | internet-speeds | Measurement Lab NDT monthly country statistics (CC0) | From January 2020. M-Lab turns latency percentiles around (p10 is the slow end), so columns say slow and fast. `enough_tests` is false under 100 tests. |
+| corporate-tax-rates, withholding-tax-rates, treaty-tax-rates | OECD Corporate Tax Statistics (OECD terms: any use with credit, for OECD's own data) | Added 2026-12-23; code in the private pack repo. Headline rates only. Treaty rates give one rate per kind of income; a few pairs have two entries, kept and flagged. The dataset pages name no third-party owner. |
+| energy, energy-monthly | US EIA International Energy Statistics (public domain) | Added 2026-12-23; code in the private pack repo. One unit kept per measure. About half of the yearly values are true zeros (a place with no coal output, for example), so do not sell on the row count. Former states are left out. |
 
+Waiting: State Department per diem and living-cost tables (allowances.state.gov did not answer on
+2026-12-23) and World Bank contract awards (its data service returned errors on 2026-12-23; leave
+out individual consultants).
 Waiting: CEPII BACI trade flows (Etalab Open Licence 2.0, but built from UN Comtrade). Not
 included until CEPII confirms resale in writing.
 
@@ -118,7 +123,8 @@ included until CEPII confirms resale in writing.
    for CC BY / OGL rows, warranty and liability caps, term and renewal).
 3. A lawyer reviews `wb-wgi` (World Bank WGI is CC BY 4.0 but aggregates other surveys)
    and `ucdp-*` (CC BY 4.0) for resale, and confirms the `facts-cited` and Wikidata rules.
-4. A lawyer checks the company tables (names of firms can include a person's name) and the CPI and HDI terms.
+4. A lawyer checks the company tables (names of firms can include a person's name) and the CPI and HDI terms,
+   that the OECD withholding and treaty rates are the OECD's own data, and EIA's use of commercial inputs.
 5. US arms sales and ports are fetched, or their "in preparation" lines are dropped.
 6. Billing (Stripe or invoices) and delivery (signed download links or a bucket).
 7. Then replace the placeholder prices and the "Planned, not on sale yet" note in every

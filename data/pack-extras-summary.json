@@ -1,6 +1,6 @@
 {
   "note": "Counts only, written by npm run fetch:pack-extras. The add-on data itself is sold in the Country Data Pack and not published.",
-  "built": "2026-12-22",
+  "built": "2026-12-23",
   "addons": {
     "sanctions": {
       "retrieved_at": "2026-12-22",
@@ -57,10 +57,10 @@
       "relationships": 493324
     },
     "country-scores": {
-      "retrieved_at": "2026-12-22",
-      "rows": 60024,
+      "retrieved_at": "2026-12-23",
+      "rows": 64281,
       "places": 198,
-      "indexes": 3,
+      "indexes": 4,
       "years": [
         1990,
         2025
@@ -72,6 +72,29 @@
       "places": 241,
       "years": [
         2020,
+        2026
+      ]
+    },
+    "energy": {
+      "retrieved_at": "2026-12-23",
+      "rows": 1237072,
+      "places": 215,
+      "measures": 103,
+      "years": [
+        1949,
+        2025
+      ],
+      "monthly_rows": 355483
+    },
+    "tax-rates": {
+      "retrieved_at": "2026-12-23",
+      "rows": 75735,
+      "places": 146,
+      "withholding_places": 147,
+      "treaty_rows": 59205,
+      "treaty_pairs": 5287,
+      "years": [
+        2000,
         2026
       ]
     }

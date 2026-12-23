@@ -107,7 +107,7 @@ export function bulkFiles() {
 export const BULK_ADDONS = [
   ['security', [['sanctions', 'sanctions'], ['events', 'conflict-events'], ['arms', 'arms-sales'], ['aid', 'foreign-aid'], ['ports', 'ports']]],
   ['reference', [['advisories', 'ref:travel_advisories'], ['airports', 'ref:airports'], ['memberships', 'ref:memberships'], ['regions', 'ref:regional_holidays'], ['history', 'factbook-history']]],
-  ['business', [['minerals', 'minerals'], ['companies', 'companies'], ['scores', 'country-scores'], ['speeds', 'internet-speeds']]],
+  ['business', [['minerals', 'minerals'], ['companies', 'companies'], ['scores', 'country-scores'], ['speeds', 'internet-speeds'], ['taxes', 'tax-rates'], ['energy', 'energy']]],
   ['ai', [['grounding', null]]],
 ];
 export function bulkAddons() {
