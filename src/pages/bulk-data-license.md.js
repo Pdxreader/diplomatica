@@ -12,7 +12,7 @@ export function GET() {
   const plain = (html) => html.replaceAll('{email}', CONTACT_EMAIL).replace(/<[^>]+>/g, '');
   const usd = (v) => `$${n(v)}`;
   const lines = [
-    `# ${B.title}`, '', B.lede, '', plain(B.status), '', `Page: ${SITE}${BULK_PATH} · Free sample (CSV): ${SITE}${BULK_SAMPLE_PATH} · Free schema: ${SITE}${BULK_SCHEMA_PATH}`, '',
+    `# ${B.title}`, '', B.pitch, '', B.lede, '', plain(B.status), '', `Page: ${SITE}${BULK_PATH} · Free sample (CSV): ${SITE}${BULK_SAMPLE_PATH} · Free schema: ${SITE}${BULK_SCHEMA_PATH}`, '',
     `## ${B.statsH}`, '', `- ${x.rows} ${B.stats.rows}`, `- ${x.places} ${B.stats.places}`, `- ${x.fields} ${B.stats.fields}`, `- ${x.sources} ${B.stats.sources}`, `- ${p.minYear}–${p.maxYear} ${B.stats.years}`, '', B.statsNote, '',
     `## ${B.whyH}`, '', B.whyP, '', ...B.why.map(([t, d]) => `- **${t}**: ${d}`), '',
     `## ${B.filesH}`, '', B.filesP, '', '| File | Formats | What it is | Size |', '| --- | --- | --- | --- |',

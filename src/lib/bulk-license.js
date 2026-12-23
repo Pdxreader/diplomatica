@@ -15,7 +15,7 @@ export const BULK_PATH = '/bulk-data-license/';
 export const BULK_SAMPLE_PATH = '/bulk-data-license-sample.csv';
 export const BULK_IMAGE_PATH = '/media/data/resale-safe-country-data-by-source.svg';
 export const BULK_CARD = 'bulk-data-license';
-export const BULK_MODIFIED = '2026-12-22';
+export const BULK_MODIFIED = '2026-12-23';
 // Countries in the free sample file: four continents, all with a full set of fields.
 export const SAMPLE_IDS = ['japan', 'germany', 'brazil', 'kenya'];
 

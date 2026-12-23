@@ -6,6 +6,7 @@ export const PT = {
   h1: 'Licença de dados em massa',
   desc: (x) => `Licença anual prevista para os dados da Diplomatica liberados para revenda: ${x.rows} fatos sobre ${x.places} lugares em arquivos, com direitos comerciais, histórico e atualizações programadas.`,
   crumb: 'Licença de dados em massa',
+  pitch: "Dados de países que dizem ao seu agente de IA o que dizer, o que verificar e o que ele não sabe.",
   lede: 'Todos os fatos da Diplomatica podem ser lidos, consultados e citados de graça. A licença de dados em massa é um plano anual previsto para equipes que precisam do conjunto completo em arquivos, com direitos comerciais por escrito, histórico e um cronograma de atualização garantido.',
   status: '<strong>Previsto, ainda não está à venda.</strong> Os preços abaixo são faixas provisórias, não orçamentos, e os termos da licença ainda estão sendo redigidos. Para entrar na lista de interessados ou nos contar do que precisa, escreva para <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
   imageAlt: 'Gráfico de barras dos fatos do pacote de dados previsto da Diplomatica por fonte, liderado pela edição final do CIA World Factbook, dados de conflitos da UCDP, indicadores do Banco Mundial e dados agrícolas do USDA, com uma barra cinza para as linhas excluídas porque a licença não permite revenda.',

@@ -6,6 +6,7 @@ export const FR = {
   h1: 'Licence de données en masse',
   desc: (x) => `Licence annuelle prévue pour les données Diplomatica revendables : ${x.rows} faits sur ${x.places} lieux en fichiers, avec droits commerciaux, historique et mises à jour planifiées.`,
   crumb: 'Licence de données en masse',
+  pitch: "Des données sur les pays qui disent à votre agent IA quoi dire, quoi vérifier et ce qu’il ne sait pas.",
   lede: 'Toutes les données de Diplomatica sont libres de lecture, d’interrogation et de citation. La licence de données en masse est une offre annuelle prévue pour les équipes qui ont besoin de tout le jeu de données en fichiers, avec des droits commerciaux écrits, l’historique et un calendrier de mise à jour garanti.',
   status: '<strong>Prévue, pas encore en vente.</strong> Les prix ci-dessous sont des fourchettes provisoires, pas des devis, et les conditions de la licence sont en cours de rédaction. Pour rejoindre la liste d’attente ou nous dire ce dont vous avez besoin, écrivez à <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
   imageAlt: 'Diagramme en barres des faits du paquet de données prévu par Diplomatica, par source : en tête l’édition finale du CIA World Factbook, les données de conflits UCDP, les indicateurs de la Banque mondiale et les données agricoles de l’USDA, avec une barre grise pour les lignes exclues parce que leur licence n’autorise pas la revente.',

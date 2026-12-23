@@ -9,6 +9,7 @@ export const EN = {
   h1: 'Bulk Data License',
   desc: (x) => `Planned yearly license for the resale-safe Diplomatica country data: ${x.rows} facts on ${x.places} places as files, with commercial rights, history and a set refresh schedule.`,
   crumb: 'Bulk data license',
+  pitch: "Country data that tells your AI agent what to say, what to check, and what it does not know.",
   lede: 'Every fact on Diplomatica is free to read, query and cite. The bulk data license is a planned yearly plan for teams that need the whole dataset as files, with written commercial rights, history and a promised refresh schedule.',
   status: '<strong>Planned, not on sale yet.</strong> Prices below are placeholder ranges, not quotes, and the license terms are still being written. To join the early list or tell us what you need, email <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
   imageAlt: 'Bar chart of the facts in the planned Diplomatica bulk data pack by source, led by the CIA World Factbook final edition, UCDP conflict data, World Bank indicators and USDA crop data, with a grey bar for rows left out because their license does not allow resale.',

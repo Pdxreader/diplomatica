@@ -6,6 +6,7 @@ export const DE = {
   h1: 'Massendaten-Lizenz',
   desc: (x) => `Geplante Jahreslizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten: ${x.rows} Fakten zu ${x.places} Orten als Dateien, mit kommerziellen Rechten, Historie und festem Aktualisierungsplan.`,
   crumb: 'Massendaten-Lizenz',
+  pitch: "Länderdaten, die Ihrem KI-Agenten sagen, was er sagen kann, was er prüfen soll und was er nicht weiß.",
   lede: 'Alle Fakten auf Diplomatica sind frei lesbar, abfragbar und zitierbar. Die Massendaten-Lizenz ist ein geplanter Jahrestarif für Teams, die den gesamten Datensatz als Dateien brauchen, mit schriftlich geregelten kommerziellen Rechten, Historie und einem zugesagten Aktualisierungsplan.',
   status: '<strong>Geplant, noch nicht erhältlich.</strong> Die Preise unten sind vorläufige Spannen, keine Angebote, und die Lizenzbedingungen werden noch ausgearbeitet. Wenn Sie auf die Interessentenliste möchten oder uns Ihren Bedarf schildern wollen, schreiben Sie an <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
   imageAlt: 'Balkendiagramm der Fakten im geplanten Diplomatica-Datenpaket nach Quelle, angeführt von der letzten Ausgabe des CIA World Factbook, UCDP-Konfliktdaten, Weltbank-Indikatoren und USDA-Agrardaten, mit einem grauen Balken für Zeilen, die fehlen, weil ihre Lizenz keinen Weiterverkauf erlaubt.',

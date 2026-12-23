@@ -6,6 +6,7 @@ export const ES = {
   h1: 'Licencia de datos masivos',
   desc: (x) => `Licencia anual prevista para los datos de Diplomatica aptos para reventa: ${x.rows} datos sobre ${x.places} lugares en archivos, con derechos comerciales, historial y actualizaciones programadas.`,
   crumb: 'Licencia de datos masivos',
+  pitch: "Datos de países que le dicen a su agente de IA qué decir, qué comprobar y qué no sabe.",
   lede: 'Todos los datos de Diplomatica se pueden leer, consultar y citar gratis. La licencia de datos masivos es un plan anual previsto para equipos que necesitan todo el conjunto en archivos, con derechos comerciales por escrito, historial y un calendario de actualizaciones garantizado.',
   status: '<strong>Previsto, aún no está a la venta.</strong> Los precios son rangos provisionales, no presupuestos, y los términos de la licencia todavía se están redactando. Para entrar en la lista de interesados o contarnos lo que necesita, escriba a <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
   imageAlt: 'Gráfico de barras de los datos del paquete masivo previsto de Diplomatica por fuente, encabezado por la edición final del CIA World Factbook, los datos de conflictos de UCDP, los indicadores del Banco Mundial y los datos agrícolas del USDA, con una barra gris para las filas excluidas porque su licencia no permite la reventa.',

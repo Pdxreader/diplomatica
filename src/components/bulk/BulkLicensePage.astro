@@ -65,6 +65,7 @@ const ICONS = [
       <div class="bl-hero-text">
         <p class="bl-kicker">{B.heroKicker}</p>
         <h1>{lang === 'en' ? titleCase(B.h1) : B.h1}</h1>
+        <p class="bl-pitch">{B.pitch}</p>
         <p class="bl-lede">{B.lede}</p>
         <p class="bl-ctas">
           <a class="bl-btn bl-btn-primary" href={mailto}>{B.ctaJoin}</a>
@@ -229,6 +230,7 @@ const ICONS = [
     background: radial-gradient(ellipse 80% 90% at 70% 45%, #0c3136 0%, #0b2b30 35%, var(--bl-night) 100%); }
   .bl-hero h1 { color: var(--bl-cream); font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.05; letter-spacing: -.025em; margin: 10px 0 14px; }
   .bl-kicker { font-family: var(--mono, ui-monospace, monospace); font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--bl-signal); margin: 0; }
+  .bl-pitch { font-size: 1.32rem; line-height: 1.4; font-weight: 600; color: #fff; margin: 0 0 14px; text-wrap: balance; }
   .bl-lede { font-size: 1.12rem; line-height: 1.55; color: #cfd8da; margin: 0 0 20px; }
   .bl-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
   .bl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 600 .95rem var(--sans); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
