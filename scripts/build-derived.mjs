@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { activePersonnel, expenditurePct } from './lib/military.mjs';
-import { CONSCRIPTION, CONSCRIPTION_LABEL } from './lib/conscription.mjs';
+import { CONSCRIPTION, CONSCRIPTION_LABEL, CONSCRIPTION_UPDATE } from './lib/conscription.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'datasets/diplomatica-derived');
@@ -78,11 +78,13 @@ for (const e of entities) {
   const svc = get('military.service_age_and_obligation');
   const cs = CONSCRIPTION[e.id];
   if (svc && cs) {
-    const yr = String(svc.value.text.match(/\((20\d\d)\)\s*$/)?.[1] ?? svc.period ?? '2025');
-    const note = `Classified by Diplomatica from the CIA World Factbook's "Military service age and obligation" text (final edition). See that field for ages and exceptions.`;
-    observations.push({ ...dbase, field_key: 'military.conscription', value: { text: CONSCRIPTION_LABEL[cs[0]], code: cs[0] }, period: yr, note });
+    const upd = CONSCRIPTION_UPDATE[e.id];
+    const yr = upd?.period ?? String(svc.value.text.match(/\((20\d\d)\)\s*$/)?.[1] ?? svc.period ?? '2025');
+    const from = upd ? { release: upd.release, url: upd.url } : {};
+    const note = upd?.note ?? `Classified by Diplomatica from the CIA World Factbook's "Military service age and obligation" text (final edition). See that field for ages and exceptions.`;
+    observations.push({ ...dbase, field_key: 'military.conscription', value: { text: CONSCRIPTION_LABEL[cs[0]], code: cs[0] }, period: yr, note, ...from });
     if (cs[1] != null) observations.push({ ...dbase, field_key: 'military.conscription_months', value: cs[1], value_num: cs[1], unit: 'months', period: yr,
-      note: `${note} The shortest standard conscript term the text gives.` });
+      note: upd ? note : `${note} The shortest standard conscript term the text gives.`, ...from });
   }
 }
 
