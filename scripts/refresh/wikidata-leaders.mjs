@@ -159,8 +159,14 @@ export function gate(rawCandidates, approved, factbookText = factbookLeaders, co
       if (prev) rows.set(entityId, [prev]);
       continue;
     }
-    // An approval may correct the start date (Wikidata sometimes has the nomination date).
-    for (const c of cs) { const a = ok.get(`${entityId}|${c.role}|${c.person}`); if (a?.start) c.start = a.start; }
+    // An approval may correct the start date (Wikidata sometimes has the nomination date). It
+    // also fixes the name: labels get vandalised (on 23 December 2026 the item of Nepal's
+    // prime minister was relabelled with the name of Kathmandu's acting mayor for nine hours).
+    for (const c of cs) {
+      const a = ok.get(`${entityId}|${c.role}|${c.person}`);
+      if (a?.start) c.start = a.start;
+      if (a?.name) c.name = a.name;
+    }
     const hos = cs.find((c) => c.role === 'hos');
     const hog = cs.find((c) => c.role === 'hog');
     const since = (c) => (c.start ? `, since ${longDate(c.start)}` : '');
