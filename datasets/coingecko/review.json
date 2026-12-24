@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -36,7 +36,7 @@
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
-      "market_cap_rank": 29
+      "market_cap_rank": 30
     },
     {
       "id": "hashnote-usyc",
@@ -54,7 +54,7 @@
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 34
+      "market_cap_rank": 35
     },
     {
       "id": "ondo-us-dollar-yield",
@@ -129,9 +129,9 @@
       "market_cap_rank": 58
     },
     {
-      "id": "morpho",
-      "symbol": "MORPHO",
-      "name": "Morpho",
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 59
     },
     {
@@ -141,9 +141,9 @@
       "market_cap_rank": 60
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
+      "id": "morpho",
+      "symbol": "MORPHO",
+      "name": "Morpho",
       "market_cap_rank": 61
     },
     {
@@ -168,7 +168,7 @@
       "id": "bitway",
       "symbol": "BTW",
       "name": "Bitway",
-      "market_cap_rank": 73
+      "market_cap_rank": 68
     },
     {
       "id": "sofiusd",
@@ -207,22 +207,22 @@
       "market_cap_rank": 80
     },
     {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
-      "market_cap_rank": 83
-    },
-    {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 84
+      "market_cap_rank": 83
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 86
+      "market_cap_rank": 84
+    },
+    {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "market_cap_rank": 85
     },
     {
       "id": "lighter",
@@ -258,7 +258,7 @@
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
-      "market_cap_rank": 93
+      "market_cap_rank": 94
     },
     {
       "id": "nexo",
