@@ -7,7 +7,7 @@
   "license_id": "cc-by-4.0",
   "cadence": "new version each June; checked monthly by the Refresh data workflow",
   "priority": 50,
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-24",
   "note": "Covers 1989-2025. Deaths are counted where they happened, by the country's borders. Citation: Sundberg, Ralph & Erik Melander (2013). Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4); and the UCDP Country-Year Dataset on Organized Violence within Country Borders codebook, version 26.1.",
   "refresh": "npm run refresh:conflict"
 }

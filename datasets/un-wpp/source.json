@@ -6,7 +6,7 @@
   "license_id": "cc-by-3.0-igo",
   "cadence": "every two years; checked monthly by the Refresh data workflow",
   "priority": 45,
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-24",
   "short_name": "UN Population Division",
   "refresh": "npm run refresh:wpp"
 }

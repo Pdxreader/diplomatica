@@ -2,7 +2,7 @@
   "source": "World Bank country classifications (api.worldbank.org/v2/country)",
   "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
   "license_id": "cc-by-4.0",
-  "retrieved_at": "2026-12-20",
+  "retrieved_at": "2026-12-24",
   "countries": [
     {
       "iso3": "ABW",
