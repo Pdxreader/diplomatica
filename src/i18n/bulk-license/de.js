@@ -146,6 +146,7 @@ export const DE = {
     speeds: ["Internetgeschwindigkeit", "Median von Download und Upload, Latenz und Paketverlust nach Land und Monat seit 2020, aus Tests von Measurement Lab, mit Anzahl der Tests."],
     taxes: ["Unternehmenssteuern", "Körperschaftsteuersätze seit 2000, Quellensteuern auf ins Ausland gezahlte Dividenden, Zinsen, Lizenzgebühren und technische Leistungen sowie die Sätze aus Steuerabkommen je Länderpaar, von der OECD."],
     energy: ["Energie", "Erzeugung, Verbrauch und Handel von Energie, Strom nach Quelle, Kohlereserven und energiebedingtes CO2 nach Land und Jahr seit 1980 sowie die monatliche Ölförderung, von der US-Energieinformationsbehörde EIA."],
+    contracts: ["Aufträge der Weltbank", "Verträge aus Weltbank-Projekten seit dem Geschäftsjahr 2017: Land, Projekt, was gekauft wurde, Land des Lieferanten und Wert. Ohne Einzelberater und ohne Lieferantennamen, die Privatpersonen gehören könnten."],
     grounding: ["KI-Grounding-Passagen", "Eine Passage pro Land und Thema, jeder Fakt nummeriert mit Quelle, Lizenz und Link, bereit zum Einbetten für die Suche."],
   },
   addonCount: (n) => `${n} Zeilen`,

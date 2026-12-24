@@ -1,6 +1,6 @@
 {
   "note": "Counts only, written by npm run fetch:pack-extras. The add-on data itself is sold in the Country Data Pack and not published.",
-  "built": "2026-12-23",
+  "built": "2026-12-24",
   "addons": {
     "sanctions": {
       "retrieved_at": "2026-12-22",
@@ -96,6 +96,15 @@
       "years": [
         2000,
         2026
+      ]
+    },
+    "contract-awards": {
+      "retrieved_at": "2026-12-24",
+      "rows": 284105,
+      "places": 138,
+      "years": [
+        2017,
+        2027
       ]
     }
   }

@@ -146,6 +146,7 @@ export const FR = {
     speeds: ["Débits internet", "Débit descendant et montant médian, latence et perte de paquets par pays et par mois depuis 2020, d’après les tests de Measurement Lab, avec le nombre de tests."],
     taxes: ["Fiscalité des entreprises", "Taux de l’impôt sur les sociétés depuis 2000, retenues à la source sur les dividendes, intérêts, redevances et services techniques payés à l’étranger, et taux des conventions fiscales par paire de pays, d’après l’OCDE."],
     energy: ["Énergie", "Production, consommation et commerce d’énergie, électricité par source, réserves de charbon et CO2 lié à l’énergie par pays et par année depuis 1980, et production de pétrole par mois, d’après l’agence américaine d’information sur l’énergie (EIA)."],
+    contracts: ["Marchés attribués de la Banque mondiale", "Contrats signés dans le cadre de projets de la Banque mondiale depuis l’exercice 2017 : pays, projet, objet de l’achat, pays du fournisseur et montant. Sans les consultants individuels ni les noms de fournisseurs pouvant être ceux de particuliers."],
     grounding: ["Passages d’ancrage pour l’IA", "Un passage par pays et par thème, chaque fait numéroté avec sa source, sa licence et son lien, prêt à vectoriser pour la recherche."],
   },
   addonCount: (n) => `${n} lignes`,

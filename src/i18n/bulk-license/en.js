@@ -149,6 +149,7 @@ export const EN = {
     speeds: ["Internet speeds", "Median download and upload speed, latency and packet loss by country and month since 2020, from Measurement Lab tests, with the number of tests."],
     taxes: ["Business tax rates", "Corporate tax rates since 2000, the tax taken from dividends, interest, royalties and technical fees paid abroad, and tax treaty rates by pair of countries, from the OECD."],
     energy: ["Energy", "Energy production, use and trade, electricity by source, coal reserves and energy CO2 by country and year since 1980, and oil production by month, from the US Energy Information Administration."],
+    contracts: ["World Bank contract awards", "Contracts signed under World Bank projects since fiscal year 2017: country, project, what was bought, the supplier’s country and the value. Individual consultants are left out, and so are supplier names that may belong to private people."],
     grounding: ["AI grounding passages", "One passage per country and topic, each fact numbered with its source, license and link, ready to embed for retrieval."],
   },
   addonCount: (n) => `${n} rows`,

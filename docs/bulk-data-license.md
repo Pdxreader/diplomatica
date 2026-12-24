@@ -107,10 +107,10 @@ offer individuals at all.
 | internet-speeds | Measurement Lab NDT monthly country statistics (CC0) | From January 2020. M-Lab turns latency percentiles around (p10 is the slow end), so columns say slow and fast. `enough_tests` is false under 100 tests. |
 | corporate-tax-rates, withholding-tax-rates, treaty-tax-rates | OECD Corporate Tax Statistics (OECD terms: any use with credit, for OECD's own data) | Added 2026-12-23; code in the private pack repo. Headline rates only. Treaty rates give one rate per kind of income; a few pairs have two entries, kept and flagged. The dataset pages name no third-party owner. |
 | energy, energy-monthly | US EIA International Energy Statistics (public domain) | Added 2026-12-23; code in the private pack repo. One unit kept per measure. About half of the yearly values are true zeros (a place with no coal output, for example), so do not sell on the row count. Former states are left out. |
+| contract-awards, contracts-by-country | World Bank contract awards, FY2017 on (CC BY 4.0) | Added 2026-12-24; code in the private pack repo. 83,347 individual consultant contracts left out. A supplier name is kept only when it reads like an organization, so about a third of names (14% of the value) are withheld, including some short company names. Shared contracts are split equally by the World Bank. |
 
 Waiting: State Department per diem and living-cost tables (allowances.state.gov did not answer on
-2026-12-23) and World Bank contract awards (its data service returned errors on 2026-12-23; leave
-out individual consultants).
+2026-12-23 or 2026-12-24).
 Waiting: CEPII BACI trade flows (Etalab Open Licence 2.0, but built from UN Comtrade). Not
 included until CEPII confirms resale in writing.
 
@@ -123,7 +123,7 @@ included until CEPII confirms resale in writing.
    for CC BY / OGL rows, warranty and liability caps, term and renewal).
 3. A lawyer reviews `wb-wgi` (World Bank WGI is CC BY 4.0 but aggregates other surveys)
    and `ucdp-*` (CC BY 4.0) for resale, and confirms the `facts-cited` and Wikidata rules.
-4. A lawyer checks the company tables (names of firms can include a person's name) and the CPI and HDI terms,
+4. A lawyer checks the company tables (names of firms can include a person's name), the contract supplier names and the CPI and HDI terms,
    that the OECD withholding and treaty rates are the OECD's own data, and EIA's use of commercial inputs.
 5. US arms sales and ports are fetched, or their "in preparation" lines are dropped.
 6. Billing (Stripe or invoices) and delivery (signed download links or a bucket).
