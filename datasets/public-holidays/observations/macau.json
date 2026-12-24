@@ -7,7 +7,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 10,
@@ -23,7 +23,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 10,
@@ -39,7 +39,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -59,7 +59,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only. Regional holidays for 2 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+  "note": "National public holidays only. Regional holidays for 2 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them. Checked against the official list (Macao SAR Government: Government holidays map 2027). Lists the ten mandatory holidays for private employers. Government offices also close on 26 and 27 March, 13 May, 9 June, 2 October, 2 November and 8, 22, 24 and 25 December 2027, on compensatory rest days, and on the afternoons of 5 February and 31 December."
  },
  {
   "entity_id": "macau",
@@ -69,7 +69,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -99,7 +99,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.weekend_days",
   "value": {
@@ -117,13 +117,13 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 254,
   "value_num": 254,
   "unit": "days",
-  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. The dates match the official list for the year."
  },
  {
   "entity_id": "macau",
@@ -133,7 +133,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 255,

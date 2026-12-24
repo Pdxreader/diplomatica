@@ -1,4 +1,4 @@
 # Python packages for scripts/refresh/time_holidays.py, pinned so a refresh is reproducible.
 # holidays: MIT-licensed holiday rules for 240+ countries. tzdata: the IANA tz database (public domain data).
-holidays==0.110
+holidays==0.111
 tzdata==2026.6

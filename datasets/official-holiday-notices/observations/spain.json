@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "spain",
+  "period": "2027",
+  "as_of": "2026-12-23",
+  "source_id": "official-holiday-notices",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "retrieved_at": "2026-12-23",
+  "release": "Boletín Oficial del Estado: Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027 (BOE-A-2026-21254)",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+  "field_key": "travel.calendar_status",
+  "value": {
+   "text": "Confirmed by Boletín Oficial del Estado: Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027 (BOE-A-2026-21254)"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ }
+]

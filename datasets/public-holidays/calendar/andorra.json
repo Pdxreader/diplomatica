@@ -15,9 +15,19 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "Calendari laboral per al 2027",
+   "title_en": "Labour calendar for 2027",
+   "publisher": "Govern d’Andorra",
+   "url": "https://www.govern.ad/ca/w/s-aprova-el-calendari-laboral-per-al-2027",
+   "checked": "2026-12-23"
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"ad-new-year-s-day","local_name":"Cap d'Any"},
   {"date":"2025-01-06","kind":"holiday","name":"Epiphany","holiday_id":"ad-epiphany","local_name":"Reis"},

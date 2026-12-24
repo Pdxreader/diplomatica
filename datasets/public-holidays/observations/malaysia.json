@@ -7,7 +7,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 13,
@@ -23,7 +23,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 14,
@@ -34,12 +34,12 @@
  {
   "entity_id": "malaysia",
   "period": "2027",
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-23",
   "source_id": "public-holidays",
   "license_id": "mit",
   "method": "derived",
-  "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "retrieved_at": "2026-12-23",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -54,6 +54,7 @@
     "20 May (Thursday): Vesak Day",
     "6 June (Sunday): Islamic New Year",
     "7 June (Monday): Birthday of HM Yang di-Pertuan Agong",
+    "8 June (Tuesday): Islamic New Year (observed)",
     "15 August (Sunday): Prophet Muhammad's Birthday",
     "16 August (Monday): Prophet Muhammad's Birthday (observed)",
     "31 August (Tuesday): National Day",
@@ -64,7 +65,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only. Regional holidays for 16 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them."
+  "note": "National public holidays only. Regional holidays for 16 states, provinces or regions are on the holiday page and in the business-day API. Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them. Checked against the official list (Cabinet Division, Prime Minister’s Department of Malaysia: Federal and state public holidays 2027). The list marks Eid al-Fitr, Eid al-Adha, the start of Ramadan and Deepavali as subject to change. Substitute days follow the Holidays Act 1951 and are not printed in the list. Dates the library had wrong were corrected: Awal Muharram falls on Sunday 6 June and Monday 7 June is already a holiday, so the next day is the substitute (Holidays Act 1951). Kedah, Kelantan and Terengganu rest on Friday and Saturday and get no substitute."
  },
  {
   "entity_id": "malaysia",
@@ -74,7 +75,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -110,7 +111,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.weekend_days",
   "value": {
@@ -123,18 +124,18 @@
  {
   "entity_id": "malaysia",
   "period": "2027",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-23",
   "source_id": "public-holidays",
   "license_id": "mit",
   "method": "derived",
-  "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "retrieved_at": "2026-12-23",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
-  "value": 252,
-  "value_num": 252,
+  "value": 251,
+  "value_num": 251,
   "unit": "days",
-  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. The dates match the official list for the year."
  },
  {
   "entity_id": "malaysia",
@@ -144,7 +145,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 248,

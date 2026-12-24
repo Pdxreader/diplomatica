@@ -60,7 +60,7 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/(?:rank|field)\/([^/]+)\/$/))) return fieldUpdated(m[1]) ?? dataDate();
   if (/^\/(?:finance|currencies|crypto)\//.test(p)) return BUILD_DATE;
   if (/^\/airports\//.test(p)) return sourceDate('ourairports');
-  if (/^\/holidays\//.test(p) || /^\/business-day-api\//.test(p)) return sourceDate('public-holidays', 'cn-state-council-holidays');
+  if (/^\/holidays\//.test(p) || /^\/business-day-api\//.test(p)) return sourceDate('public-holidays', 'official-holiday-notices', 'cn-state-council-holidays');
   if (/^\/time\//.test(p)) return sourceDate('iana-tz');
   if (/^\/food\//.test(p)) return sourceDate('usda-psd');
   if (/^\/travel-advisories\//.test(p)) return sourceDate(...ADVISORY_SOURCES);
