@@ -37,8 +37,8 @@
     {
      "slug": "commonwealth",
      "label": "Commonwealth of Nations",
-     "text": "Member",
-     "since": null
+     "text": "Member since 11 December 1931",
+     "since": "1931-12-11"
     },
     {
      "slug": "oecd",
@@ -48,12 +48,12 @@
     }
    ]
   },
-  "period": "2026-12-09",
-  "as_of": "2026-12-09",
+  "period": "2026-12-24",
+  "as_of": "2026-12-24",
   "source_id": "wikidata-groups",
   "license_id": "cc0-community",
   "method": "reported",
-  "retrieved_at": "2026-12-09",
+  "retrieved_at": "2026-12-24",
   "note": "Full members only; observers and partners are not listed. Join dates are from Wikidata and may be the signing or accession date."
  }
 ]

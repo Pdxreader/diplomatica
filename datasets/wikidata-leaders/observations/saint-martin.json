@@ -1,0 +1,25 @@
+[
+ {
+  "entity_id": "saint-martin",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "Head of government",
+     "text": "Louis Mussington, since 3 April 2022"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-24",
+  "source_id": "wikidata-leaders",
+  "license_id": "cc0-community",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
+  "retrieved_at": "2026-12-24",
+  "release": "Wikidata, heads of state and government, queried 24 December 2026",
+  "url": "https://www.wikidata.org/wiki/Q126125"
+ }
+]
