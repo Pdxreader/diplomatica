@@ -166,6 +166,10 @@ shown free on the site but never ends up in files we sell.
   from two pinned Python packages (`pip install -r scripts/refresh/requirements.txt`): `tzdata` (the IANA tz
   database, public domain) and `holidays` (MIT). Holiday year pages live at `/holidays/<id>/<year>/` with an
   `.ics` calendar file.
+- `official-holiday-notices/`: other governments' official holiday lists, entered by hand in `notices.json`.
+  `notices` sets a year to announced or gazetted (per country, and per region), `corrections` fixes dates the
+  library has wrong, and `region_rules` copies a holiday between regions. `npm run refresh:time` applies it, and
+  stops if a correction no longer matches the library. China has its own folder, `cn-state-council-holidays/`.
 - `us-state-travel/`, `uk-fcdo-travel/`: the US State Department advisory level (1 to 4, with its reasons) and
   the UK FCDO's travel advice (from "see our advice" to "advise against all travel"), built by
   `npm run refresh:travel` and refreshed daily by the Travel advisories workflow. The UK data is under the

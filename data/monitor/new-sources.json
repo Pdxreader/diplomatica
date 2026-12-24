@@ -2,6 +2,11 @@
  "note": "Built by scripts/build-monitor-sources.mjs from git history: when each source dataset was added (the starting set is left out).",
  "data": [
   {
+   "source_id": "official-holiday-notices",
+   "date": "2026-12-24",
+   "commit": "4dc8b860"
+  },
+  {
    "source_id": "checked-corrections",
    "date": "2026-12-22",
    "commit": "9f468561"

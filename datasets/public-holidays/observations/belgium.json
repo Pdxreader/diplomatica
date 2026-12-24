@@ -7,7 +7,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 12,
@@ -23,7 +23,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 12,
@@ -39,7 +39,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -61,7 +61,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API."
+  "note": "National public holidays only. Regional holidays for 3 states, provinces or regions are on the holiday page and in the business-day API. Checked against the official list (European Medicines Agency: European Union Member State public holidays recorded in CTIS, 2027 (EMA/167500/2026)). The dates each country reported for official deadlines."
  },
  {
   "entity_id": "belgium",
@@ -71,7 +71,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -103,7 +103,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.weekend_days",
   "value": {
@@ -121,13 +121,13 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 254,
   "value_num": 254,
   "unit": "days",
-  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it."
+  "note": "Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. The dates match the official list for the year."
  },
  {
   "entity_id": "belgium",
@@ -137,7 +137,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 253,

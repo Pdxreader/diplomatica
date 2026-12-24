@@ -60,6 +60,13 @@ test('Refresh keeps the last published leaders while a new name waits for review
   assert.equal(ok.rows.get('hungary')[0].value.items[1].text, 'New Premier, since 9 May 2026');
 });
 
+test('A vandalised Wikidata label does not rename an approved leader (Nepal, 23 Dec 2026)', () => {
+  const { rows, review } = gate([c('hos', 'Q1', 'András Baka'), c('hog', 'Q2', 'Vandal Name')], approved, noFactbook);
+  assert.equal(rows.get('hungary')[0].value.items[1].text, 'Péter Magyar, since 9 May 2026');
+  assert.deepEqual(review, []);
+  assert.deepEqual(checkPublished(new Map([['hungary', rows.get('hungary')[0]]]), { approved, factbookText: noFactbook }), []);
+});
+
 test('Same person found without an office title keeps the published title', () => {
   const previous = new Map([['hungary', published('András Baka', 'Péter Magyar')]]);
   const { rows } = gate([c('hos', 'Q1', 'András Baka'), { ...c('hog', 'Q2', 'Péter Magyar'), office: null, via: 'direct' }], approved, noFactbook, [], previous);

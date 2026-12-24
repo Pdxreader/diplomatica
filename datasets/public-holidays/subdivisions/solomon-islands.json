@@ -11,9 +11,9 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "subdivisions": [
   {"code":"CE","name":"Central","iso_3166_2":"SB-CE",
    "add": [
@@ -84,7 +84,7 @@
   {"code":"TE","name":"Temotu","iso_3166_2":"SB-TE",
    "add": [
     {"date":"2025-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
-    {"date":"2025-06-09","kind":"observed","name":"Temotu Province Day (observed)","holiday_id":"sb-temotu-province-day"},
+    {"date":"2025-06-09","kind":"observed","name":"Temotu Province Day (observed)","holiday_id":"sb-temotu-province-day","local_name":"Whit Monday"},
     {"date":"2026-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
     {"date":"2027-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"},
     {"date":"2028-06-08","kind":"holiday","name":"Temotu Province Day","holiday_id":"sb-temotu-province-day"}

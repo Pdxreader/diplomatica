@@ -1,5 +1,38 @@
 [
  {
+  "date": "2026-12-24",
+  "entity_id": "marshall-islands",
+  "field_key": "travel.public_holiday_count",
+  "kind": "revised",
+  "prev": {
+   "period": "2027",
+   "as_of": "2026-12-08",
+   "retrieved_at": "2026-12-08",
+   "source_id": "public-holidays",
+   "license_id": "mit",
+   "method": "derived",
+   "value": 14,
+   "value_num": 14,
+   "unit": "days",
+   "release": "python-holidays 0.110",
+   "url": "https://github.com/vacanza/holidays"
+  },
+  "next": {
+   "period": "2027",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "public-holidays",
+   "license_id": "mit",
+   "method": "derived",
+   "value": 11,
+   "value_num": 11,
+   "unit": "days",
+   "release": "python-holidays 0.111",
+   "url": "https://github.com/vacanza/holidays"
+  },
+  "commit": "4dc8b86"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "marshall-islands",
   "field_key": "government.national_anthem_s",

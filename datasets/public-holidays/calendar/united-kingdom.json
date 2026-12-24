@@ -15,9 +15,27 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "UK bank holidays",
+   "title_en": "UK bank holidays",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/bank-holidays",
+   "checked": "2026-12-23"
+  },
+  "2028": {
+   "status": "announced",
+   "title": "UK bank holidays",
+   "title_en": "UK bank holidays",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/bank-holidays",
+   "checked": "2026-12-23"
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"gb-new-year-s-day"},
   {"date":"2025-04-18","kind":"holiday","name":"Good Friday","holiday_id":"gb-good-friday"},

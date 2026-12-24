@@ -14,6 +14,7 @@ import { localeOf, langPath } from '../../i18n/locales.js';
 import { placeName } from '../../i18n/names.js';
 import { titleCase } from '../../lib/title-case.js';
 import { SITE, getEntity } from '../../lib/data.js';
+import { holidaysFor } from '../../lib/holidays.js';
 import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
 
 const { lang = 'en' } = Astro.props;
@@ -58,7 +59,7 @@ const jsonld = [
     primaryImageOfPage: { '@id': figLd['@id'] }, image: figLd },
   dataset({
     path: L('/business-day-api/'), name: W.datasetName, description: W.datasetDesc(total),
-    keywords: ['business days', 'working days', 'public holidays', 'make-up workdays', '调休', 'holiday API'], sourceIds: ['public-holidays', 'cn-state-council-holidays'],
+    keywords: ['business days', 'working days', 'public holidays', 'make-up workdays', '调休', 'holiday API'], sourceIds: ['public-holidays', 'official-holiday-notices', 'cn-state-council-holidays'],
     distribution: [['application/json', '/v1/calendars/status.json'], ['application/json', '/v1/calendars/china.json']], spatial: { '@type': 'Place', name: 'World' }, modified,
     variables: [{ '@type': 'PropertyValue', name: 'Working days in the year', propertyID: 'travel.working_days_count' }, { '@type': 'PropertyValue', name: 'Make-up working days', propertyID: 'travel.makeup_workdays' }],
   }),
@@ -138,10 +139,10 @@ curl "{SITE}/v1/workdays/canada/between?start=2027-01-01&amp;end=2027-12-31&amp;
           {official.map(({ c, y }) => (
             <tr>
               <td><a href={L(`/country/${c.entity.id}/`)}>{placeName(getEntity(c.entity.id), lang)}</a></td>
-              <td class="num"><a href={`/holidays/${c.entity.id}/${y.year}/`}>{y.year}</a></td>
+              <td class="num">{holidaysFor(c.entity.id, y.year) ? <a href={`/holidays/${c.entity.id}/${y.year}/`}>{y.year}</a> : y.year}</td>
               <td><code>{y.status}</code></td>
               <td class="num">{n(y.working_days)}</td>
-              <td>{noticeUrl(y) ? <a href={noticeUrl(y)} rel="external">{y.notice.number ?? y.notice.title}</a> : y.notice?.title}</td>
+              <td>{noticeUrl(y) ? <><a href={noticeUrl(y)} rel="external">{y.notice.number ?? y.notice.title}</a>{y.notice.publisher ? ` (${y.notice.publisher})` : ''}</> : y.notice?.title}</td>
             </tr>
           ))}
         </tbody>

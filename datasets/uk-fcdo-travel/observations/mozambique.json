@@ -2,8 +2,8 @@
  {
   "entity_id": "mozambique",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-08-20",
-  "as_of": "2026-08-20",
+  "period": "2026-12-24",
+  "as_of": "2026-12-24",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (20 August 2026): New information about requirement for Electronic Travel Authorisation (ETA) ('Entry requirements' page).",
-  "release": "FCDO travel advice: Mozambique travel advice, updated 20 August 2026",
+  "note": "Latest FCDO update (24 December 2026): FCDO now advises against all but essential travel to the district of Nipepe in Niassa Province. FCDO continues to advise against all and all but essential travel to other parts of Mozambique (‘Warnings and insurance’ and ‘Regional risks’ pages).",
+  "release": "FCDO travel advice: Mozambique travel advice, updated 24 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/mozambique"
  }
 ]

@@ -15,9 +15,22 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "European Union Member State public holidays recorded in CTIS, 2027",
+   "title_en": "European Union Member State public holidays recorded in CTIS, 2027",
+   "number": "EMA/167500/2026",
+   "publisher": "European Medicines Agency",
+   "published": "2026-07-31",
+   "url": "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+   "checked": "2026-12-23",
+   "note": "The dates each country reported for official deadlines."
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"pl-new-year-s-day","local_name":"Nowy Rok"},
   {"date":"2025-01-06","kind":"holiday","name":"Epiphany","holiday_id":"pl-epiphany","local_name":"Święto Trzech Króli"},

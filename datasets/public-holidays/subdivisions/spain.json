@@ -11,11 +11,11 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "subdivisions": [
-  {"code":"AN","name":"Andalucía","iso_3166_2":"ES-AN",
+  {"code":"AN","name":"Andalucía","iso_3166_2":"ES-AN","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-02-28","kind":"holiday","name":"Andalusia Day","holiday_id":"es-andalusia-day","local_name":"Día de Andalucía"},
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -31,7 +31,7 @@
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"}
    ],
    "remove": []},
-  {"code":"AR","name":"Aragón","iso_3166_2":"ES-AR",
+  {"code":"AR","name":"Aragón","iso_3166_2":"ES-AR","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"es-saint-george-s-day","local_name":"Día de San Jorge"},
@@ -47,7 +47,7 @@
     {"date":"2028-04-24","kind":"holiday","name":"Monday following Saint George's Day","holiday_id":"es-monday-following-saint-george-s-day","local_name":"Lunes siguiente a Día de San Jorge"}
    ],
    "remove": []},
-  {"code":"AS","name":"Asturias","iso_3166_2":"ES-AS",
+  {"code":"AS","name":"Asturias","iso_3166_2":"ES-AS","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-09-08","kind":"holiday","name":"Asturias Day","holiday_id":"es-asturias-day","local_name":"Día de Asturias"},
@@ -63,7 +63,7 @@
     {"date":"2028-09-08","kind":"holiday","name":"Asturias Day","holiday_id":"es-asturias-day","local_name":"Día de Asturias"}
    ],
    "remove": []},
-  {"code":"CB","name":"Cantabria","iso_3166_2":"ES-CB",
+  {"code":"CB","name":"Cantabria","iso_3166_2":"ES-CB","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-07-28","kind":"holiday","name":"Cantabria Institutions Day","holiday_id":"es-cantabria-institutions-day","local_name":"Día de las Instituciones de Cantabria"},
@@ -80,7 +80,7 @@
     {"date":"2028-09-15","kind":"holiday","name":"Our Lady of Bien Aparecida","holiday_id":"es-our-lady-of-bien-aparecida","local_name":"La Bien Aparecida"}
    ],
    "remove": []},
-  {"code":"CE","name":"Ceuta","iso_3166_2":"ES-CE",
+  {"code":"CE","name":"Ceuta","iso_3166_2":"ES-CE","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-03-31","kind":"holiday","name":"Eid al-Fitr","holiday_id":"es-eid-al-fitr","local_name":"Fiesta de Culminación del Ramadán-Eidul Fitr"},
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -93,12 +93,9 @@
     {"date":"2026-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"es-saint-anthony-s-day","local_name":"San Antonio"},
     {"date":"2026-08-05","kind":"holiday","name":"Santa Maria of Africa","holiday_id":"es-santa-maria-of-africa","local_name":"Nuestra Señora de África"},
     {"date":"2026-09-02","kind":"holiday","name":"Ceuta Day","holiday_id":"es-ceuta-day","local_name":"Día de Ceuta"},
-    {"date":"2027-03-09","kind":"holiday","name":"Eid al-Fitr (estimated)","holiday_id":"es-eid-al-fitr","local_name":"Fiesta de Culminación del Ramadán-Eidul Fitr (estimado)"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
-    {"date":"2027-05-16","kind":"holiday","name":"Eid al-Adha (estimated)","holiday_id":"es-eid-al-adha","local_name":"Fiesta del Sacrificio-Eidul Adha (estimado)"},
-    {"date":"2027-06-14","kind":"holiday","name":"Monday following Saint Anthony's Day","holiday_id":"es-monday-following-saint-anthony-s-day","local_name":"Lunes siguiente a San Antonio"},
+    {"date":"2027-05-17","kind":"holiday","name":"Eid al-Adha","holiday_id":"es-eid-al-adha","local_name":"Eidul Adha (Fiesta del Sacrificio)","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2027-08-05","kind":"holiday","name":"Santa Maria of Africa","holiday_id":"es-santa-maria-of-africa","local_name":"Nuestra Señora de África"},
-    {"date":"2027-09-02","kind":"holiday","name":"Ceuta Day","holiday_id":"es-ceuta-day","local_name":"Día de Ceuta"},
     {"date":"2028-02-26","kind":"holiday","name":"Eid al-Fitr (estimated)","holiday_id":"es-eid-al-fitr","local_name":"Fiesta de Culminación del Ramadán-Eidul Fitr (estimado)"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-05-05","kind":"holiday","name":"Eid al-Adha (estimated)","holiday_id":"es-eid-al-adha","local_name":"Fiesta del Sacrificio-Eidul Adha (estimado)"},
@@ -107,7 +104,7 @@
     {"date":"2028-09-02","kind":"holiday","name":"Ceuta Day","holiday_id":"es-ceuta-day","local_name":"Día de Ceuta"}
    ],
    "remove": []},
-  {"code":"CL","name":"Castilla y León","iso_3166_2":"ES-CL",
+  {"code":"CL","name":"Castilla y León","iso_3166_2":"ES-CL","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-04-23","kind":"holiday","name":"Castile and León Day","holiday_id":"es-castile-and-le-n-day","local_name":"Fiesta de Castilla y León"},
@@ -123,7 +120,7 @@
     {"date":"2028-04-24","kind":"holiday","name":"Monday following Castile and León Day","holiday_id":"es-monday-following-castile-and-le-n-day","local_name":"Lunes siguiente a Fiesta de Castilla y León"}
    ],
    "remove": []},
-  {"code":"CM","name":"Castilla-La Mancha","iso_3166_2":"ES-CM",
+  {"code":"CM","name":"Castilla-La Mancha","iso_3166_2":"ES-CM","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-05-31","kind":"holiday","name":"Castilla-La Mancha Day","holiday_id":"es-castilla-la-mancha-day","local_name":"Día de Castilla-La Mancha"},
@@ -140,7 +137,7 @@
     {"date":"2028-06-15","kind":"holiday","name":"Corpus Christi","holiday_id":"es-corpus-christi"}
    ],
    "remove": []},
-  {"code":"CN","name":"Canarias","iso_3166_2":"ES-CN",
+  {"code":"CN","name":"Canarias","iso_3166_2":"ES-CN","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-05-30","kind":"holiday","name":"Day of the Canary Islands","holiday_id":"es-day-of-the-canary-islands","local_name":"Día de Canarias"},
@@ -148,13 +145,12 @@
     {"date":"2026-05-30","kind":"holiday","name":"Day of the Canary Islands","holiday_id":"es-day-of-the-canary-islands","local_name":"Día de Canarias"},
     {"date":"2026-11-02","kind":"holiday","name":"Monday following All Saints' Day","holiday_id":"es-monday-following-all-saints-day","local_name":"Lunes siguiente a Todos los Santos"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
-    {"date":"2027-05-31","kind":"holiday","name":"Monday following Day of the Canary Islands","holiday_id":"es-monday-following-day-of-the-canary-islands","local_name":"Lunes siguiente a Día de Canarias"},
     {"date":"2027-08-16","kind":"holiday","name":"Monday following Assumption Day","holiday_id":"es-monday-following-assumption-day","local_name":"Lunes siguiente a Asunción de la Virgen"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-05-30","kind":"holiday","name":"Day of the Canary Islands","holiday_id":"es-day-of-the-canary-islands","local_name":"Día de Canarias"}
    ],
    "remove": []},
-  {"code":"CT","name":"Cataluña","other_names":["Catalunya"],"iso_3166_2":"ES-CT",
+  {"code":"CT","name":"Cataluña","other_names":["Catalunya"],"iso_3166_2":"ES-CT","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-21","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2025-06-24","kind":"holiday","name":"Saint John the Baptist","holiday_id":"es-saint-john-the-baptist","local_name":"San Juan"},
@@ -173,7 +169,7 @@
     {"date":"2028-12-26","kind":"holiday","name":"Saint Stephen's Day","holiday_id":"es-saint-stephen-s-day","local_name":"San Esteban"}
    ],
    "remove": []},
-  {"code":"EX","name":"Extremadura","iso_3166_2":"ES-EX",
+  {"code":"EX","name":"Extremadura","iso_3166_2":"ES-EX","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-09-08","kind":"holiday","name":"Extremadura Day","holiday_id":"es-extremadura-day","local_name":"Día de Extremadura"},
@@ -184,11 +180,12 @@
     {"date":"2026-12-07","kind":"holiday","name":"Monday following Constitution Day","holiday_id":"es-monday-following-constitution-day","local_name":"Lunes siguiente a Día de la Constitución Española"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2027-09-08","kind":"holiday","name":"Extremadura Day","holiday_id":"es-extremadura-day","local_name":"Día de Extremadura"},
+    {"date":"2027-10-11","kind":"holiday","name":"Day in place of Assumption Day","holiday_id":"es-day-in-place-of-assumption-day","local_name":"Sustitución del 15 de agosto","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-09-08","kind":"holiday","name":"Extremadura Day","holiday_id":"es-extremadura-day","local_name":"Día de Extremadura"}
    ],
    "remove": []},
-  {"code":"GA","name":"Galicia","iso_3166_2":"ES-GA",
+  {"code":"GA","name":"Galicia","iso_3166_2":"ES-GA","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-05-17","kind":"holiday","name":"Galician Literature Day","holiday_id":"es-galician-literature-day","local_name":"Día de las Letras Gallegas"},
@@ -197,6 +194,7 @@
     {"date":"2026-04-02","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2026-06-24","kind":"holiday","name":"Saint John the Baptist","holiday_id":"es-saint-john-the-baptist","local_name":"San Juan"},
     {"date":"2026-07-25","kind":"holiday","name":"Galician National Day","holiday_id":"es-galician-national-day","local_name":"Día Nacional de Galicia"},
+    {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2027-05-17","kind":"holiday","name":"Galician Literature Day","holiday_id":"es-galician-literature-day","local_name":"Día de las Letras Gallegas"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -204,7 +202,7 @@
     {"date":"2028-07-25","kind":"holiday","name":"Galician National Day","holiday_id":"es-galician-national-day","local_name":"Día Nacional de Galicia"}
    ],
    "remove": []},
-  {"code":"IB","name":"Islas Baleares","other_names":["Illes Balears"],"iso_3166_2":"ES-IB",
+  {"code":"IB","name":"Islas Baleares","other_names":["Illes Balears"],"iso_3166_2":"ES-IB","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-03-01","kind":"holiday","name":"Day of the Balearic Islands","holiday_id":"es-day-of-the-balearic-islands","local_name":"Día de las Islas Baleares"},
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -221,7 +219,7 @@
     {"date":"2028-04-17","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"}
    ],
    "remove": []},
-  {"code":"MC","name":"Murcia","iso_3166_2":"ES-MC",
+  {"code":"MC","name":"Murcia","iso_3166_2":"ES-MC","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José"},
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -237,7 +235,7 @@
     {"date":"2028-06-09","kind":"holiday","name":"Murcia Day","holiday_id":"es-murcia-day","local_name":"Día de la Región de Murcia"}
    ],
    "remove": []},
-  {"code":"MD","name":"Madrid","iso_3166_2":"ES-MD",
+  {"code":"MD","name":"Madrid","iso_3166_2":"ES-MD","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-05-02","kind":"holiday","name":"Madrid Day","holiday_id":"es-madrid-day","local_name":"Fiesta de la Comunidad de Madrid"},
@@ -248,12 +246,12 @@
     {"date":"2026-12-07","kind":"holiday","name":"Monday following Constitution Day","holiday_id":"es-monday-following-constitution-day","local_name":"Lunes siguiente a Día de la Constitución Española"},
     {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
-    {"date":"2027-05-03","kind":"holiday","name":"Monday following Madrid Day","holiday_id":"es-monday-following-madrid-day","local_name":"Lunes siguiente a Fiesta de la Comunidad de Madrid"},
+    {"date":"2027-08-16","kind":"holiday","name":"Monday following Assumption Day","holiday_id":"es-monday-following-assumption-day","local_name":"Lunes siguiente a la Asunción de la Virgen","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-05-02","kind":"holiday","name":"Madrid Day","holiday_id":"es-madrid-day","local_name":"Fiesta de la Comunidad de Madrid"}
    ],
    "remove": []},
-  {"code":"ML","name":"Melilla","iso_3166_2":"ES-ML",
+  {"code":"ML","name":"Melilla","iso_3166_2":"ES-ML","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-03-31","kind":"holiday","name":"Eid al-Fitr","holiday_id":"es-eid-al-fitr","local_name":"Fiesta del Eid Fitr"},
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
@@ -266,11 +264,9 @@
     {"date":"2026-09-08","kind":"holiday","name":"Day of Our Lady of Victory","holiday_id":"es-day-of-our-lady-of-victory","local_name":"Día de Nuestra Señora la Virgen de la Victoria"},
     {"date":"2026-09-17","kind":"holiday","name":"Melilla Day","holiday_id":"es-melilla-day","local_name":"Día de Melilla"},
     {"date":"2026-12-07","kind":"holiday","name":"Monday following Constitution Day","holiday_id":"es-monday-following-constitution-day","local_name":"Lunes siguiente a Día de la Constitución Española"},
-    {"date":"2027-03-09","kind":"holiday","name":"Eid al-Fitr (estimated)","holiday_id":"es-eid-al-fitr","local_name":"Fiesta del Eid Fitr (estimado)"},
+    {"date":"2027-03-10","kind":"holiday","name":"Eid al-Fitr","holiday_id":"es-eid-al-fitr","local_name":"Fiesta del Eid Fitr","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
-    {"date":"2027-05-16","kind":"holiday","name":"Eid al-Adha (estimated)","holiday_id":"es-eid-al-adha","local_name":"Fiesta del Sacrificio-Aid Al Adha (estimado)"},
-    {"date":"2027-09-08","kind":"holiday","name":"Day of Our Lady of Victory","holiday_id":"es-day-of-our-lady-of-victory","local_name":"Día de Nuestra Señora la Virgen de la Victoria"},
-    {"date":"2027-09-17","kind":"holiday","name":"Melilla Day","holiday_id":"es-melilla-day","local_name":"Día de Melilla"},
+    {"date":"2027-05-17","kind":"holiday","name":"Eid al-Adha","holiday_id":"es-eid-al-adha","local_name":"Fiesta del Sacrificio (Aid al Adha)","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2028-02-26","kind":"holiday","name":"Eid al-Fitr (estimated)","holiday_id":"es-eid-al-fitr","local_name":"Fiesta del Eid Fitr (estimado)"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-05-05","kind":"holiday","name":"Eid al-Adha (estimated)","holiday_id":"es-eid-al-adha","local_name":"Fiesta del Sacrificio-Aid Al Adha (estimado)"},
@@ -278,7 +274,7 @@
     {"date":"2028-09-18","kind":"holiday","name":"Monday following Melilla Day","holiday_id":"es-monday-following-melilla-day","local_name":"Lunes siguiente a Día de Melilla"}
    ],
    "remove": []},
-  {"code":"NC","name":"Navarra","iso_3166_2":"ES-NC",
+  {"code":"NC","name":"Navarra","iso_3166_2":"ES-NC","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-04-21","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
@@ -289,15 +285,15 @@
     {"date":"2026-04-06","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2026-11-02","kind":"holiday","name":"Monday following All Saints' Day","holiday_id":"es-monday-following-all-saints-day","local_name":"Lunes siguiente a Todos los Santos"},
     {"date":"2026-12-03","kind":"holiday","name":"Saint Francis Xavier's Day","holiday_id":"es-saint-francis-xavier-s-day","local_name":"San Francisco Javier"},
+    {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2027-03-29","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
-    {"date":"2027-12-03","kind":"holiday","name":"Saint Francis Xavier's Day","holiday_id":"es-saint-francis-xavier-s-day","local_name":"San Francisco Javier"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-04-17","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2028-12-04","kind":"holiday","name":"Monday following Saint Francis Xavier's Day","holiday_id":"es-monday-following-saint-francis-xavier-s-day","local_name":"Lunes siguiente a San Francisco Javier"}
    ],
    "remove": []},
-  {"code":"PV","name":"País Vasco","iso_3166_2":"ES-PV",
+  {"code":"PV","name":"País Vasco","iso_3166_2":"ES-PV","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-04-21","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
@@ -306,15 +302,15 @@
     {"date":"2026-04-02","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2026-04-06","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2026-07-25","kind":"holiday","name":"Saint James' Day","holiday_id":"es-saint-james-day","local_name":"Santiago Apóstol"},
-    {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José"},
     {"date":"2027-03-25","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2027-03-29","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
+    {"date":"2027-10-07","kind":"holiday","name":"Anniversary of the First Basque Government","holiday_id":"es-anniversary-of-the-first-basque-government","local_name":"Aniversario del primer Gobierno Vasco","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"},
     {"date":"2028-04-13","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2028-04-17","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2028-07-25","kind":"holiday","name":"Saint James' Day","holiday_id":"es-saint-james-day","local_name":"Santiago Apóstol"}
    ],
    "remove": []},
-  {"code":"RI","name":"La Rioja","iso_3166_2":"ES-RI",
+  {"code":"RI","name":"La Rioja","iso_3166_2":"ES-RI","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-04-17","kind":"holiday","name":"Maundy Thursday","holiday_id":"es-maundy-thursday","local_name":"Jueves Santo"},
     {"date":"2025-04-21","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
@@ -331,7 +327,7 @@
     {"date":"2028-06-09","kind":"holiday","name":"La Rioja Day","holiday_id":"es-la-rioja-day","local_name":"Día de La Rioja"}
    ],
    "remove": []},
-  {"code":"VC","name":"Valenciana","iso_3166_2":"ES-VC",
+  {"code":"VC","name":"Valenciana","iso_3166_2":"ES-VC","confirmed_years":{"2027":{"status":"gazetted","title":"Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027","title_en":"Resolution of 8 October 2026 of the Directorate-General for Labour publishing the list of public holidays for 2027","number":"BOE-A-2026-21254","publisher":"Boletín Oficial del Estado","published":"2026-10-13","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254","checked":"2026-12-23","note":"Each town also sets up to two local holidays of its own, which are not included."}},
    "add": [
     {"date":"2025-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José"},
     {"date":"2025-04-21","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
@@ -343,7 +339,6 @@
     {"date":"2026-10-09","kind":"holiday","name":"Valencian Community Day","holiday_id":"es-valencian-community-day","local_name":"Día de la Comunidad Valenciana"},
     {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"es-saint-joseph-s-day","local_name":"San José"},
     {"date":"2027-03-29","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
-    {"date":"2027-06-24","kind":"holiday","name":"Saint John the Baptist","holiday_id":"es-saint-john-the-baptist","local_name":"San Juan"},
     {"date":"2027-10-09","kind":"holiday","name":"Valencian Community Day","holiday_id":"es-valencian-community-day","local_name":"Día de la Comunidad Valenciana"},
     {"date":"2028-04-17","kind":"holiday","name":"Easter Monday","holiday_id":"es-easter-monday","local_name":"Lunes de Pascua"},
     {"date":"2028-06-24","kind":"holiday","name":"Saint John the Baptist","holiday_id":"es-saint-john-the-baptist","local_name":"San Juan"},

@@ -1,5 +1,49 @@
 [
  {
+  "date": "2026-12-24",
+  "entity_id": "vietnam",
+  "field_key": "travel.makeup_workdays",
+  "kind": "revised",
+  "prev": {
+   "period": "2026",
+   "as_of": "2026-12-15",
+   "retrieved_at": "2026-12-15",
+   "source_id": "public-holidays",
+   "license_id": "mit",
+   "method": "derived",
+   "value": {
+    "list": [
+     "22 August (Saturday)"
+    ],
+    "ordered": true
+   },
+   "value_num": 1,
+   "unit": "days",
+   "release": "python-holidays 0.110",
+   "url": "https://github.com/vacanza/holidays"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "public-holidays",
+   "license_id": "mit",
+   "method": "derived",
+   "value": {
+    "list": [
+     "10 January (Saturday)",
+     "22 August (Saturday)"
+    ],
+    "ordered": true
+   },
+   "value_num": 2,
+   "unit": "days",
+   "release": "python-holidays 0.111",
+   "url": "https://github.com/vacanza/holidays"
+  },
+  "commit": "4dc8b86"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "vietnam",
   "field_key": "economy.public_debt",

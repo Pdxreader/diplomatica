@@ -39,7 +39,7 @@ test('regional files exist for the big federal countries and cite their source',
 test('a region merges back from its differences', () => {
   const ca = region('united-states', 'CA').calendar;
   const days = (d) => ca.days.filter((x) => x.date === d).map((x) => x.name);
-  assert.ok(days('2027-03-31').includes('Cesar Chavez Day'));
+  assert.ok(days('2027-03-31').includes('Farmworkers Day'));
   assert.ok(!ca.days.some((x) => x.name === 'Columbus Day'), 'California does not keep Columbus Day');
   assert.ok(days('2027-11-26').includes('Day After Thanksgiving'));
   for (const d of ca.days) assert.ok(d.source_id && d.license_id && d.status, d.date);

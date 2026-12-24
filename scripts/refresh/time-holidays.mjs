@@ -24,6 +24,8 @@ const group = (rows) => {
 // tz facts describe the current year; a new year's run replaces last year's row.
 const tz = writeObservations('iana-tz', group(out.tz), { keyOf: (r) => r.field_key, preserve: ['retrieved_at', 'as_of'] });
 const hol = writeObservations('public-holidays', group(out.holidays), { preserve: ['retrieved_at', 'as_of'] });
+// Which years an official list confirms (datasets/official-holiday-notices/notices.json).
+writeObservations('official-holiday-notices', group(out.official));
 // One day per line keeps the files small and the git diffs readable.
 export const calendarJson = (cal) => {
   const { days, ...head } = cal;
@@ -46,7 +48,7 @@ for (const [id, cal] of Object.entries(out.calendars)) {
   const file = path.join(calDir, `${id}.json`);
   keepCal.add(`${id}.json`);
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-  const same = old && JSON.stringify(old.days) === JSON.stringify(cal.days) && JSON.stringify(old.weekend) === JSON.stringify(cal.weekend) && JSON.stringify(old.years) === JSON.stringify(cal.years);
+  const same = old && JSON.stringify(old.days) === JSON.stringify(cal.days) && JSON.stringify(old.weekend) === JSON.stringify(cal.weekend) && JSON.stringify(old.years) === JSON.stringify(cal.years) && JSON.stringify(old.notices ?? {}) === JSON.stringify(cal.notices);
   if (same) continue;
   calChanged++;
   fs.writeFileSync(file, calendarJson(cal));

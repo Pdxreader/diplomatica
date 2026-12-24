@@ -11,11 +11,11 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "subdivisions": [
-  {"code":"NIR","name":"Northern Ireland","iso_3166_2":"GB-NIR",
+  {"code":"NIR","name":"Northern Ireland","iso_3166_2":"GB-NIR","confirmed_years":{"2027":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"},"2028":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"}},
    "add": [
     {"date":"2025-03-17","kind":"holiday","name":"Saint Patrick's Day","holiday_id":"gb-saint-patrick-s-day"},
     {"date":"2025-07-12","kind":"holiday","name":"Battle of the Boyne","holiday_id":"gb-battle-of-the-boyne"},
@@ -29,7 +29,7 @@
     {"date":"2028-07-12","kind":"holiday","name":"Battle of the Boyne","holiday_id":"gb-battle-of-the-boyne"}
    ],
    "remove": []},
-  {"code":"SCT","name":"Scotland","iso_3166_2":"GB-SCT",
+  {"code":"SCT","name":"Scotland","iso_3166_2":"GB-SCT","confirmed_years":{"2027":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"},"2028":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"}},
    "add": [
     {"date":"2025-01-02","kind":"holiday","name":"New Year Holiday","holiday_id":"gb-new-year-holiday"},
     {"date":"2025-08-04","kind":"holiday","name":"Summer Bank Holiday","holiday_id":"gb-summer-bank-holiday"},
@@ -58,7 +58,7 @@
     {"date":"2028-04-17","kind":"holiday","name":"Easter Monday"},
     {"date":"2028-08-28","kind":"holiday","name":"Late Summer Bank Holiday"}
    ]},
-  {"code":"WLS","name":"Wales","iso_3166_2":"GB-WLS",
+  {"code":"WLS","name":"Wales","iso_3166_2":"GB-WLS","confirmed_years":{"2027":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"},"2028":{"status":"announced","title":"UK bank holidays","title_en":"UK bank holidays","publisher":"GOV.UK","url":"https://www.gov.uk/bank-holidays","checked":"2026-12-23"}},
    "add": [],
    "remove": []}
  ]

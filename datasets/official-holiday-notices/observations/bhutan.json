@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "bhutan",
+  "period": "2027",
+  "as_of": "2026-12-23",
+  "source_id": "official-holiday-notices",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "retrieved_at": "2026-12-23",
+  "release": "Ministry of Home Affairs, Royal Government of Bhutan: Calendar for Year 2027",
+  "url": "https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf",
+  "field_key": "travel.calendar_status",
+  "value": {
+   "text": "Confirmed by Ministry of Home Affairs, Royal Government of Bhutan: Calendar for Year 2027"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ }
+]

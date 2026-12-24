@@ -2,8 +2,8 @@
  {
   "entity_id": "somalia",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-06-04",
-  "as_of": "2026-06-04",
+  "period": "2026-12-24",
+  "as_of": "2026-12-24",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (4 June 2026): Updated information about the political situation ('Safety and security' page).",
-  "release": "FCDO travel advice: Somalia travel advice, updated 4 June 2026",
+  "note": "Latest FCDO update (24 December 2026): This travel advice has been reviewed for accuracy with changes made throughout, including to the Terrorism, Political situation, Crime and Public offences sections (‘Safety and Security’ page)",
+  "release": "FCDO travel advice: Somalia travel advice, updated 24 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/somalia"
  }
 ]
