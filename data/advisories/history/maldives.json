@@ -22,6 +22,7 @@
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-23","retrieved_at":"2026-12-23","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-24","retrieved_at":"2026-12-24","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"},
   {"issuer":"nz","level_native":2,"level_text":"Exercise increased caution","level_norm":2,"regional":false,"issued_at":"2026-12-24","retrieved_at":"2026-12-24","url":"https://www.safetravel.govt.nz/destinations/maldives","source_id":"nz-safetravel","license_id":"cc-by-4.0"},
-  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-12-23","retrieved_at":"2026-12-24","url":"https://www.gov.uk/foreign-travel-advice/maldives","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"}
+  {"issuer":"uk","level_native":0,"level_text":"No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks.","level_norm":1,"regional":false,"issued_at":"2026-12-23","retrieved_at":"2026-12-24","url":"https://www.gov.uk/foreign-travel-advice/maldives","source_id":"uk-fcdo-travel","license_id":"ogl-uk-3.0"},
+  {"issuer":"jp","level_native":0,"level_text":"No danger level","level_norm":1,"regional":false,"issued_at":"2026-12-25","retrieved_at":"2026-12-25","url":"https://www.anzen.mofa.go.jp/","source_id":"jp-mofa-anzen","license_id":"mofa-japan-opendata"}
  ]
 }
