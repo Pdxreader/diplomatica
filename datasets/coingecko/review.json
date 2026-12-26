@@ -12,7 +12,7 @@
       "id": "usds",
       "symbol": "USDS",
       "name": "USDS",
-      "market_cap_rank": 15
+      "market_cap_rank": 13
     },
     {
       "id": "whitebit",
@@ -36,7 +36,7 @@
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
-      "market_cap_rank": 30
+      "market_cap_rank": 29
     },
     {
       "id": "hashnote-usyc",
@@ -48,7 +48,7 @@
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 34
+      "market_cap_rank": 33
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
@@ -99,51 +99,51 @@
       "market_cap_rank": 52
     },
     {
-      "id": "just",
-      "symbol": "JST",
-      "name": "JUST",
-      "market_cap_rank": 54
-    },
-    {
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
-      "market_cap_rank": 55
+      "market_cap_rank": 54
     },
     {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
-      "market_cap_rank": 56
+      "market_cap_rank": 55
     },
     {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 57
-    },
-    {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 58
-    },
-    {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 59
-    },
-    {
-      "id": "morpho",
-      "symbol": "MORPHO",
-      "name": "Morpho",
-      "market_cap_rank": 60
+      "market_cap_rank": 56
     },
     {
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
+      "market_cap_rank": 57
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
+      "market_cap_rank": 58
+    },
+    {
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
+      "market_cap_rank": 60
+    },
+    {
+      "id": "morpho",
+      "symbol": "MORPHO",
+      "name": "Morpho",
       "market_cap_rank": 61
     },
     {
@@ -168,7 +168,7 @@
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 73
+      "market_cap_rank": 72
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -195,21 +195,21 @@
       "market_cap_rank": 77
     },
     {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 80
-    },
-    {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 82
+      "market_cap_rank": 80
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_rank": 81
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
       "market_cap_rank": 83
     },
     {
@@ -237,15 +237,15 @@
       "market_cap_rank": 89
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 90
-    },
-    {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
+      "market_cap_rank": 90
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
       "market_cap_rank": 91
     },
     {
@@ -264,7 +264,7 @@
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
-      "market_cap_rank": 96
+      "market_cap_rank": 93
     },
     {
       "id": "nexo",
@@ -273,15 +273,15 @@
       "market_cap_rank": 97
     },
     {
-      "id": "starknet",
-      "symbol": "STRK",
-      "name": "Starknet",
-      "market_cap_rank": 98
-    },
-    {
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
+      "market_cap_rank": 98
+    },
+    {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
       "market_cap_rank": 99
     },
     {
