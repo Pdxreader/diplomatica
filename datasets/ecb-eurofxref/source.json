@@ -6,7 +6,7 @@
   "license_id": "ecb-reuse",
   "cadence": "daily on TARGET working days around 16:00 CET; checked four times a day by the Finance rates workflow",
   "priority": 60,
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "short_name": "ECB",
   "refresh": "npm run refresh:ecb",
   "scope": "finance",
