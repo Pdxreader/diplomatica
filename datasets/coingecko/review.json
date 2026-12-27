@@ -60,7 +60,7 @@
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 35
+      "market_cap_rank": 36
     },
     {
       "id": "usd1-wlfi",
@@ -84,7 +84,7 @@
       "id": "falcon-finance",
       "symbol": "USDF",
       "name": "Falcon USD",
-      "market_cap_rank": 49
+      "market_cap_rank": 48
     },
     {
       "id": "open-usd",
@@ -99,27 +99,27 @@
       "market_cap_rank": 52
     },
     {
-      "id": "bfusd",
-      "symbol": "BFUSD",
-      "name": "BFUSD",
-      "market_cap_rank": 54
-    },
-    {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
-      "market_cap_rank": 55
+      "market_cap_rank": 54
     },
     {
-      "id": "usdgo",
-      "symbol": "USDGO",
-      "name": "USDGO",
-      "market_cap_rank": 56
+      "id": "bfusd",
+      "symbol": "BFUSD",
+      "name": "BFUSD",
+      "market_cap_rank": 55
     },
     {
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
+      "market_cap_rank": 56
+    },
+    {
+      "id": "usdgo",
+      "symbol": "USDGO",
+      "name": "USDGO",
       "market_cap_rank": 57
     },
     {
@@ -216,42 +216,42 @@
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
-      "market_cap_rank": 84
+      "market_cap_rank": 83
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 85
-    },
-    {
-      "id": "xdce-crowd-sale",
-      "symbol": "XDC",
-      "name": "XDC Network",
-      "market_cap_rank": 88
+      "market_cap_rank": 86
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 90
+      "id": "xdce-crowd-sale",
+      "symbol": "XDC",
+      "name": "XDC Network",
+      "market_cap_rank": 89
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 91
+      "market_cap_rank": 90
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
+      "market_cap_rank": 91
+    },
+    {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
       "market_cap_rank": 92
     },
     {
@@ -261,27 +261,27 @@
       "market_cap_rank": 93
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
-      "market_cap_rank": 94
-    },
-    {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 97
-    },
-    {
-      "id": "true-usd",
-      "symbol": "TUSD",
-      "name": "TrueUSD",
-      "market_cap_rank": 98
+      "market_cap_rank": 94
     },
     {
       "id": "starknet",
       "symbol": "STRK",
       "name": "Starknet",
+      "market_cap_rank": 97
+    },
+    {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
+      "market_cap_rank": 98
+    },
+    {
+      "id": "true-usd",
+      "symbol": "TUSD",
+      "name": "TrueUSD",
       "market_cap_rank": 99
     },
     {
