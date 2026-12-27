@@ -235,3 +235,9 @@ test('xlsx reader: shared strings, numbers and gaps', () => {
   const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(4, 10); end.writeUInt32LE(at, 16);
   assert.deepEqual(readXlsx(Buffer.concat([...local, ...central, end])), { 'A & B': [['One', '', '42']] });
 });
+
+test('GovInfo Federal Register pages: text comes out of the pre block', async () => {
+  const { govinfoText, govinfoUrl } = await import('../scripts/pack-extras/arms-sales.mjs');
+  assert.equal(govinfoUrl({ publication_date: '2026-11-20', document_number: '2026-23654' }), 'https://www.govinfo.gov/content/pkg/FR-2026-11-20/html/2026-23654.htm');
+  assert.equal(govinfoText('<html><body><pre>A &amp; B\n<a href="x">link</a>&#160;end</pre></body></html>'), 'A & B\nlink end');
+});
