@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -60,7 +60,7 @@
       "id": "ondo-us-dollar-yield",
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
-      "market_cap_rank": 36
+      "market_cap_rank": 35
     },
     {
       "id": "usd1-wlfi",
@@ -105,45 +105,45 @@
       "market_cap_rank": 54
     },
     {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
+      "market_cap_rank": 55
+    },
+    {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
-      "market_cap_rank": 55
+      "market_cap_rank": 56
     },
     {
       "id": "pieverse",
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "market_cap_rank": 56
+      "market_cap_rank": 57
     },
     {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 57
+      "market_cap_rank": 58
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 58
+      "market_cap_rank": 59
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
-      "market_cap_rank": 59
+      "market_cap_rank": 60
     },
     {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
-      "market_cap_rank": 60
-    },
-    {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
       "market_cap_rank": 61
     },
     {
@@ -195,22 +195,22 @@
       "market_cap_rank": 77
     },
     {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "market_cap_rank": 80
+    },
+    {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
-      "market_cap_rank": 80
+      "market_cap_rank": 81
     },
     {
       "id": "janus-henderson-anemoy-aaa-clo-fund",
       "symbol": "JAAA",
       "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 81
-    },
-    {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 83
+      "market_cap_rank": 82
     },
     {
       "id": "midnight-3",
@@ -225,45 +225,45 @@
       "market_cap_rank": 85
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
-      "market_cap_rank": 87
-    },
-    {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 90
+      "market_cap_rank": 89
     },
     {
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 91
+      "market_cap_rank": 90
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 92
+      "market_cap_rank": 91
     },
     {
       "id": "pancakeswap-token",
       "symbol": "CAKE",
       "name": "PancakeSwap",
-      "market_cap_rank": 93
+      "market_cap_rank": 92
     },
     {
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
+      "market_cap_rank": 93
+    },
+    {
+      "id": "bitway",
+      "symbol": "BTW",
+      "name": "Bitway",
       "market_cap_rank": 94
     },
     {
