@@ -6,10 +6,11 @@ import { titleCase } from '../lib/title-case.js';
 import Base from '../layouts/Base.astro';
 import { getEntities } from '../lib/data.js';
 import { webPage, breadcrumbs } from '../lib/seo.js';
-const title = 'CIA World Factbook alternatives compared (2026)';
-const description = 'Free sites that carry on the CIA World Factbook after it ended in February 2026, compared: what each covers, whether it is updated, and how it cites sources.';
-const MODIFIED = '2026-12-09';
+import { ALTERNATIVES_MODIFIED } from '../lib/lastmod.js';
+const title = 'What replaced the CIA World Factbook? Alternatives compared';
+const description = 'No official site replaced the CIA World Factbook when it was discontinued in February 2026. Free successors compared: coverage, updates and how each cites sources.';
 const CHECKED = '9 December 2026';
+const CHECKED_LATER = '28 December 2026'; // entries with `later: true`
 const n = getEntities().length;
 
 // Each claim below is what the site itself says on its homepage, checked on CHECKED.
@@ -30,6 +31,14 @@ const sites = [
     updated: 'Not stated. Lists the CIA World Factbook, World Bank and REST Countries as its data.',
     citations: 'One sources line for the whole site.',
     reuse: 'Data is public domain; links to the factbook.json repository.',
+  },
+  {
+    name: 'WorldFactbook.io', url: 'https://worldfactbook.io/', later: true,
+    what: 'Factbook-style profiles built from the factbook.json files and other open datasets, with AI-written answers.',
+    entities: '261 countries and territories',
+    updated: 'Yes. States weekly updates from eight sources, including the World Bank, IMF and UN Data.',
+    citations: 'Partly. Its live feed names a source for each figure; its country cards do not.',
+    reuse: 'Free JSON API; describes its data as public domain and open license.',
   },
   {
     name: 'WorldFactbooks', url: 'https://worldfactbooks.com/',
@@ -56,6 +65,14 @@ const sites = [
     reuse: 'Not stated on the homepage.',
   },
   {
+    name: 'Civica Atlas', url: 'https://civicaatlas.org/', later: true,
+    what: 'Comparative reference on how countries are governed: institutions, constitutions, elections and leaders, with economy and society facts.',
+    entities: '253 countries and territories',
+    updated: 'Not stated on the homepage.',
+    citations: 'Partly. Profiles carry source details; its homepage says the summary cards do not show provenance for every value.',
+    reuse: 'Free to access, with reuse terms that vary by source; API documentation.',
+  },
+  {
     name: 'CIA World Factbook Archive', url: 'https://worldfactbookarchive.org/',
     what: 'Historical archive of past editions, not a continuation.',
     entities: '306 entities across 63 editions, 1971 to 2025',
@@ -68,7 +85,7 @@ const sites = [
 const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 const jsonld = [
   { ...drawnImageObject(pageImg), representativeOfPage: true },
-  { ...webPage('WebPage', '/cia-world-factbook-alternatives/', title, description, MODIFIED),
+  { ...webPage('WebPage', '/cia-world-factbook-alternatives/', title, description, ALTERNATIVES_MODIFIED),
     mainEntity: { '@type': 'ItemList', name: 'CIA World Factbook alternatives', itemListElement: sites.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url })) } },
   breadcrumbs([['Home', '/'], ['What happened to the CIA World Factbook?', '/cia-world-factbook/'], ['Alternatives compared', '/cia-world-factbook-alternatives/']]),
 ];
@@ -77,9 +94,9 @@ const jsonld = [
   <div class="prose">
     <nav class="breadcrumb" style="margin-top:24px"><a href="/cia-world-factbook/">What happened to the CIA World Factbook?</a> / Alternatives</nav>
     <h1>{titleCase(title)}</h1>
-    <p class="lede">There is no official replacement. The CIA discontinued <em>The World Factbook</em> on 4 February 2026 and named no successor. Because the Factbook is public domain, several free sites now carry its final edition forward. They differ in whether they add newer data, how they cite it, and whether software and AI assistants can read it.</p>
+    <p class="lede">Nothing official replaced it. The CIA discontinued <em>The World Factbook</em> on 4 February 2026 and named no successor. Because the Factbook is public domain, several free sites now carry its final edition forward, including the Diplomatica Factbook, OpenFactBook, WorldFactbook.io and WorldFactbooks. They differ in whether they add newer data, how they cite it, and whether software and AI assistants can read it.</p>
     <PageFigure img={pageImg} caption={pageImg.caption} max={720}>Regions as the CIA World Factbook groups them. Map: Diplomatica, CC BY 4.0, from Natural Earth (public domain).</PageFigure>
-    <p>We run one of these sites, the Diplomatica Factbook, so read this with that in mind. Every statement about the other sites is what that site says on its own homepage, checked on {CHECKED}. "Not stated" means its homepage does not say, not that the site lacks the feature. To correct an entry, use the <a href="/contact/">contact page</a>.</p>
+    <p>We run one of these sites, the Diplomatica Factbook, so read this with that in mind. Every statement about the other sites is what that site says on its own homepage, checked on {CHECKED} ({sites.filter((s) => s.later).map((s) => s.name).join(' and ')}: {CHECKED_LATER}). "Not stated" means its homepage does not say, not that the site lacks the feature. To correct an entry, use the <a href="/contact/">contact page</a>.</p>
 
     <h2 id="at-a-glance">At a glance</h2>
     <div class="table-wrap">
