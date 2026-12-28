@@ -126,7 +126,8 @@ and nightly off-site backups go to a GitLab mirror and Backblaze B2. See
 
 ## License
 
-- **Code** (everything outside `datasets/`, `data/`, `public/media/` and `media-review/`): [MIT](LICENSE).
+- **Code** (everything outside `datasets/`, `data/`, `public/media/`, `media-review/` and `.claude/skills/`): [MIT](LICENSE).
 - **Data** keeps the licence of its source. Every fact carries a `license_id`; the licences are listed in `data/licenses.json` and on [/sources/](https://diplomatica.io/sources/). Some sources are public domain or CC0, others need attribution (for example CC BY 4.0 or OGL v3), and `facts-cited` values are excluded from bulk exports.
 - **Images** (flags, maps, photos) keep their Wikimedia Commons licences, credited on [/image-credits/](https://diplomatica.io/image-credits/).
+- **Claude skills** in `.claude/skills/` each keep their own licence, listed in [their README](.claude/skills/README.md).
 - The **Diplomatica** name and logo are not covered by the MIT licence.
