@@ -1,0 +1,8 @@
+---
+import Page from '../../components/pricing/PricingPage.astro';
+import { translatedLangs } from '../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<Page lang={Astro.params.lang} />
