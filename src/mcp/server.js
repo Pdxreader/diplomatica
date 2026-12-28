@@ -17,6 +17,7 @@ const SITE = 'https://diplomatica.io';
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
 For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy.
+Lists that take a limit say how many rows exist (total) and whether any were left out (truncated).
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -150,6 +151,26 @@ function rowLimit(limit, max, fallback = 10) {
   return Number.isNaN(n) ? fallback : Math.min(max, Math.max(1, n));
 }
 
+// The first rows of a list, with counts that say whether any were left out.
+function firstRows(rows, limit, max, fallback = 10) {
+  const n = rowLimit(limit, max, fallback);
+  const cut = rows.length > n;
+  return {
+    results: rows.slice(0, n),
+    counts: { total: rows.length, returned: Math.min(n, rows.length), truncated: cut, ...(cut ? { more: `Showing the first ${n} of ${rows.length}. ${n < max ? `Pass a higher limit (up to ${max}) for more.` : `${max} is the most one call returns.`}` } : {}) },
+  };
+}
+
+// A list argument as an array. Clients often send one value, or a list written as text, instead.
+function asList(value, name) {
+  let v = value;
+  if (typeof v === 'string' && v.trim().startsWith('[')) { try { v = JSON.parse(v); } catch { /* not JSON: treat it as a plain value */ } }
+  if (v == null || v === '') return [];
+  v = Array.isArray(v) ? v : [v];
+  if (v.some((x) => typeof x !== 'string')) throw new ToolError(`"${name}" must be a list of text values, e.g. ${name === 'countries' ? '["japan", "DE"]' : name === 'fields' ? '["people.population"]' : '["economy"]'}.`);
+  return v.map((x) => x.trim()).filter(Boolean);
+}
+
 // A fact in the compact shape agents need.
 function slim(f, rank) {
   const out = { field: f.field, label: f.label, value: f.value };
@@ -187,6 +208,16 @@ export function createServer(loadJson) {
     if (!f) throw new ToolError(`No field "${q}". Use list_fields to find field keys.`);
     if (f.tier === 'premium') throw new ToolError(`Field "${q}" is not in the free API.`);
     return f;
+  }
+  // Looks up each name in a list. "japan, france" in one string counts as two, unless the
+  // whole string is itself a name ("Saint Helena, Ascension, and Tristan da Cunha").
+  async function findAll(list, find, max, name) {
+    let names = list;
+    if (names.length === 1 && names[0].includes(',')) {
+      try { return [await find(names[0])]; } catch { names = names[0].split(',').map((x) => x.trim()).filter(Boolean); }
+    }
+    if (names.length > max) throw new ToolError(`Give at most ${max} ${name} per call (you gave ${names.length}).`);
+    return Promise.all(names.map(find));
   }
   async function entityFacts(id) {
     const body = await get(`/v1/entities/${id}.json`);
@@ -246,27 +277,30 @@ export function createServer(loadJson) {
         if (norm(e.region).includes(n) || norm(e.capital).includes(n)) return 1;
         return 0;
       };
-      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, rowLimit(limit, 261)).map(([, e]) => e);
-      return { count: hits.length, results: hits.map(({ api, names, ...e }) => e) };
+      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).map(([, e]) => e);
+      const { results, counts } = firstRows(hits, limit, 261);
+      return { count: results.length, ...counts, results: results.map(({ api, names, ...e }) => e) };
     },
     async get_country({ country, categories }) {
       const e = await findEntity(country);
       const { body, all } = await entityFacts(e.id);
+      const cats = asList(categories, 'categories').flatMap((c) => c.split(',')).map((c) => c.trim().toLowerCase()).filter(Boolean);
       let facts;
-      if (categories?.length) {
-        facts = Object.fromEntries(categories.map((c) => [c, (body.facts[c] ?? []).map((f) => slim(f))]));
+      if (cats.length) {
+        facts = Object.fromEntries(cats.map((c) => [c, (body.facts[c] ?? []).map((f) => slim(f))]));
       } else {
         const byKey = new Map(all.map((f) => [f.field, f]));
         facts = KEY_FIELDS.map((k) => byKey.get(k)).filter(Boolean).map((f) => slim(f));
       }
-      return { country: { id: e.id, name: e.name, kind: e.kind, region: e.region, iso3: e.iso3 }, url: body.url, facts, more: categories?.length ? undefined : 'Pass "categories" for full sections, or use get_facts for specific fields.' };
+      return { country: { id: e.id, name: e.name, kind: e.kind, region: e.region, iso3: e.iso3 }, url: body.url, facts, more: cats.length ? undefined : 'Pass "categories" for full sections, or use get_facts for specific fields.' };
     },
-    async get_facts({ countries = [], fields: keys = [] }) {
-      if (!countries.length || !keys.length) throw new ToolError('Give at least one country and one field.');
-      const fs = await Promise.all(keys.slice(0, 20).map(findField));
+    async get_facts({ countries, fields: keys }) {
+      const places = asList(countries, 'countries');
+      const wanted = asList(keys, 'fields');
+      if (!places.length || !wanted.length) throw new ToolError('Give at least one country and one field.');
+      const fs = await findAll(wanted, findField, 20, 'fields');
       const results = [];
-      for (const c of countries.slice(0, 20)) {
-        const e = await findEntity(c);
+      for (const e of await findAll(places, findEntity, 20, 'countries')) {
         const { all } = await entityFacts(e.id);
         const byKey = new Map(all.map((f) => [f.field, f]));
         results.push({ country: e.name, id: e.id, facts: fs.map((f) => (byKey.has(f.key) ? slim(byKey.get(f.key)) : { field: f.key, label: f.label, value: null, note: 'No value for this country.' })) });
@@ -278,7 +312,8 @@ export function createServer(loadJson) {
       if (!f.rankable) throw new ToolError(`Field "${f.key}" is not numeric, so it cannot be ranked. Use list_fields with rankable_only.`);
       const r = await get(`/v1/fields/${f.key}/ranking.json`);
       const rows = order === 'asc' ? [...r.data].reverse() : r.data;
-      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, rowLimit(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
+      const { results, counts } = firstRows(rows, limit, 200);
+      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, ...counts, results: results.map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
     },
     async recent_changes({ country, type, limit = 10 }) {
       const m = await get('/v1/monitor.json');
@@ -292,7 +327,8 @@ export function createServer(loadJson) {
           url: ev.url, cite: ev.cite,
         };
       };
-      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, rowLimit(limit, 50)).map(pick) };
+      const { results, counts } = firstRows(list, limit, 50);
+      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, ...counts, results: results.map(pick) };
     },
     async is_working_day({ country, region, date }) {
       const { raw, cal } = await calendarFor(country, region);
@@ -344,10 +380,10 @@ export function createServer(loadJson) {
       if (e && !all.names[e.id]) throw new ToolError(`No travel advisories for ${e.name}.`);
       const list = all.data.filter((a) => (!e || a.entity_id === e.id) && (!since || a.date >= since) && (!issuer || a.issuer === issuer) && (!levels_only || a.kind !== 'updated'));
       const gov = Object.fromEntries(all.issuers.map((i) => [i.id, i.government]));
-      const n = rowLimit(limit, 100, 20);
+      const { results, counts } = firstRows(list, limit, 100, 20);
       return {
-        ...(e ? { country: e.name, id: e.id } : {}), count: list.length, history_since: all.history_since, retrieved_at: all.retrieved_at, kinds: all.kinds, scale: all.scale,
-        results: list.slice(0, n).map((a) => ({ ...a, country: all.names[a.entity_id]?.en ?? a.entity_id, government: gov[a.issuer] ?? a.issuer })),
+        ...(e ? { country: e.name, id: e.id } : {}), count: list.length, ...counts, history_since: all.history_since, retrieved_at: all.retrieved_at, kinds: all.kinds, scale: all.scale,
+        results: results.map((a) => ({ ...a, country: all.names[a.entity_id]?.en ?? a.entity_id, government: gov[a.issuer] ?? a.issuer })),
         feed: e ? `${SITE}/v1/advisories/alerts/${e.id}.xml` : all.feeds.rss, page: e ? `${SITE}/travel-advisories/alerts/#${e.id}` : all.page,
         sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite,
       };
@@ -368,7 +404,8 @@ export function createServer(loadJson) {
       }
       if (c) {
         const m = ['production', 'consumption', 'imports', 'exports'].includes(measure) ? measure : 'production';
-        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, rowLimit(limit, 200)), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
+        const { results, counts } = firstRows(c.rankings[m], limit, 200);
+        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', ...counts, results, source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
       }
       const hub = await get('/v1/food.json');
       return { marketing_year: hub.marketing_year, crops: hub.crops, source: hub.source.publisher + ', ' + hub.source.dataset, license: hub.source.license, retrieved_at: hub.retrieved_at, notes: hub.notes, url: `${SITE}/food/`, cite: hub.cite };
