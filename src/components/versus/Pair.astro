@@ -3,10 +3,10 @@ import fs from 'node:fs';
 // One country vs country page, in any language (lang prop): quick answers on
 // population, area, economy, income and life expectancy, then every shared figure side
 // by side with its year and source, flags where the two describe different years or
-// come from different publishers, and the sources and licenses used.
+// come from different publishers, GDP by year and source, and the sources and licenses used.
 // Rendered by /compare/{a}-vs-{b}/ and /{lang}/compare/{a}-vs-{b}/.
 import Base from '../../layouts/Base.astro';
-import { getPair, pairIndexable } from '../../lib/versus.js';
+import { getPair, pairIndexable, VERSUS_MODIFIED } from '../../lib/versus.js';
 import { pairView } from './view.js';
 import { langPath } from '../../i18n/locales.js';
 import { titleCase } from '../../lib/title-case.js';
@@ -36,6 +36,7 @@ const image = fs.existsSync(`public${pairCard}`)
   ? { path: pairCard, width: 1200, height: 630, alt: V.pairCardAlt(A, B) }
   : { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
 const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
+const pageModified = v.modified > VERSUS_MODIFIED ? v.modified : VERSUS_MODIFIED;
 const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
 // Both countries' locator maps (Natural Earth, already on the country pages).
 const UI = en ? null : strings(lang).ui;
@@ -43,7 +44,7 @@ const maps = [a, b].map((e) => ({ e, m: getMedia(e.id).locator_map })).filter((x
 const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
 const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: v.modified, primaryImageOfPage: ownImageObject(image),
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: pageModified, primaryImageOfPage: ownImageObject(image),
     about: [placeNode(a), placeNode(b)], ...(maps.length ? { image: maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) })) } : {}) },
   dataset({
     path, name: V.datasetName(A, B), description: V.datasetDesc(A, B, v.rows.length),
@@ -74,6 +75,19 @@ const pairName = (p) => V.pairH1(v.title(p.a), v.title(p.b));
     <section class="answers" aria-label="Questions and answers">
       <div class="qa-grid">
         {v.headlines.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  {v.gdp && (
+    <section class="section" id="gdp" aria-labelledby="h-gdp">
+      <h2 id="h-gdp">{v.gdp.h}</h2>
+      <p class="small muted">{v.gdp.note}</p>
+      <div class="table-wrap">
+        <table class="versus">
+          <thead><tr><th scope="col">{V.gdp.thMeasure}</th><th scope="col">{V.gdp.thYear}</th><th scope="col" class="num">{A}</th><th scope="col" class="num">{B}</th><th scope="col">{V.gdp.thSource}</th></tr></thead>
+          <tbody>{v.gdp.rows.map((r) => <tr><td>{r.label}</td><td>{r.year}</td><td class="num">{r.cells[0]}</td><td class="num">{r.cells[1]}</td><td class="small muted">{r.source}</td></tr>)}</tbody>
+        </table>
       </div>
     </section>
   )}
@@ -130,5 +144,6 @@ const pairName = (p) => V.pairH1(v.title(p.a), v.title(p.b));
   .versus-maps { margin: 8px 0 24px; }
   .versus-maps > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .versus-maps img { width: 100%; height: auto; border-radius: 8px; display: block; }
+  #gdp td:first-child { min-width: 9.5rem; }
   .mix-flag { display: inline-block; font-size: .75rem; line-height: 1.2; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--gold, #b8860b); color: inherit; white-space: nowrap; }
 </style>

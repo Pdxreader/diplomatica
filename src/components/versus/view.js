@@ -2,12 +2,12 @@
 // answers, table rows with formatted values and flags, and the sources used. Shared
 // by the page (Pair.astro), its Markdown copy and the tests.
 import { getField, getSources, getLicenses, nameIn, formatNum } from '../../lib/data.js';
-import { pairRows, pairHeadlines, pairsWith } from '../../lib/versus.js';
+import { pairRows, pairHeadlines, pairGdp, pairsWith } from '../../lib/versus.js';
 import { showPeriod, FACTBOOK } from '../../lib/country-page.js';
 import { versusStrings } from '../../i18n/versus.js';
 import { strings } from '../../i18n/strings/index.js';
 import { placeName, capitalName } from '../../i18n/names.js';
-import { value as fmtValue, num, usd } from '../../i18n/format.js';
+import { value as fmtValue, num, usd, period as fmtPeriod } from '../../i18n/format.js';
 import { stamp, fieldLabel, translatedRankKeys } from '../../i18n/country.js';
 import { localeOf, langPath } from '../../i18n/locales.js';
 
@@ -77,6 +77,15 @@ export function pairView(pair, lang = 'en') {
     };
   });
 
+  // GDP by year and source, same year and same publisher in every row.
+  const gdpObs = pairGdp(pair).filter((r) => label(r.key));
+  const wbDates = [...new Set(gdpObs.flatMap((r) => [r.a, r.b]).filter((o) => o.source_id === 'wb-wdi').map((o) => o.as_of))];
+  const gdp = gdpObs.length < 2 ? null : {
+    h: V.gdp.h(inline(a), inline(b)),
+    note: [V.gdp.same, wbDates.length === 1 && wbDates[0] ? V.gdp.released(en ? showPeriod(wbDates[0]) : fmtPeriod(lang, wbDates[0])) : null, V.gdp.revised].filter(Boolean).join(['zh', 'ja'].includes(lang) ? '' : ' '),
+    rows: gdpObs.map((r) => ({ ...r, label: label(r.key), year: en ? showPeriod(r.period) : fmtPeriod(lang, r.period), cells: [valueText(r.key, r.a, a), valueText(r.key, r.b, b)], source: cellSource(r.a) })),
+  };
+
   // Short figures for the meta description: population and GDP.
   const short = (id) => {
     const h = pairHeadlines(pair).find((x) => x.id === id);
@@ -85,7 +94,7 @@ export function pairView(pair, lang = 'en') {
     return V.vs(f(h.a.value_num), f(h.b.value_num));
   };
 
-  const shown = rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
+  const shown = [...rows, ...(gdp?.rows ?? [])].flatMap((r) => [r.a, r.b]).filter(Boolean);
   const sourceIds = [...new Set(shown.map((o) => o.source_id))];
   const licenseIds = (sid) => [...new Set(shown.filter((o) => o.source_id === sid).map((o) => o.license_id))];
   const sources = sourceIds.map((id) => {
@@ -95,5 +104,5 @@ export function pairView(pair, lang = 'en') {
   const modified = shown.map((o) => o.retrieved_at).filter(Boolean).sort().at(-1);
   const related = (e) => pairsWith(e.id).filter((p) => p.slug !== pair.slug);
 
-  return { V, A, B, a, b, rows, headlines, short, sources, sourceIds, modified, related, shared: rows.filter((r) => r.both).length, title, inline };
+  return { V, A, B, a, b, rows, headlines, gdp, short, sources, sourceIds, modified, related, shared: rows.filter((r) => r.both).length, title, inline };
 }

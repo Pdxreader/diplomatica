@@ -15,7 +15,7 @@
 import { PRESS_MODIFIED } from './press.js';
 import { getEntities, getEntity, getSources, currentValue } from './data.js';
 import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
-import { getPair } from './versus.js';
+import { getPair, VERSUS_MODIFIED } from './versus.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
@@ -38,6 +38,8 @@ export const sourceDate = (...ids) => max(ids.map((id) => getSources().get(id)?.
 
 const ADVISORY_SOURCES = ['advisory-consensus', 'us-state-travel', 'uk-fcdo-travel', 'ca-travel-advice', 'jp-mofa-anzen', 'nl-reisadvies', 'nz-safetravel', 'fr-conseils-voyageurs', 'tw-boca-travel'];
 const SANCTIONS_SOURCES = ['sanctions-regimes', 'ofac-sdn', 'uk-sanctions-list'];
+// Hand-written comparison of other sites: the date its text last changed.
+export const ALTERNATIVES_MODIFIED = '2026-12-28';
 const POLICY_PAGES = new Set(['/privacy/', '/terms/', '/accessibility/', '/corrections/']);
 // Pages whose content follows the whole dataset: home, hubs, list guides, change feeds.
 const DATA_PAGES = /^\/(?:|countries\/|rank\/|fields\/|data\/|groups\/(?:[^/]+\/)?|compare\/|security\/(?:monitor\/)?|military-service\/|conflicts\/|risk\/|world-monitor\/|freshness\/|cia-world-factbook\/|countries-by-continent\/|capital-cities\/|country-codes\/|[a-z-]*countr[a-z-]*\/|largest-economies-in-the-world\/|richest-countries-in-the-world\/|smallest-countries-in-the-world\/|landlocked-countries\/|most-populous-countries\/|life-expectancy-by-country\/|extreme-poverty-by-country\/)$/;
@@ -55,7 +57,7 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/country\/([^/]+)\/(?:security\/)?$/))) return countryUpdated(m[1]);
   if ((m = p.match(/^\/compare\/([^/]+)\/$/))) {
     const pair = getPair(m[1]);
-    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id)]);
+    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED]);
   }
   if ((m = p.match(/^\/(?:rank|field)\/([^/]+)\/$/))) return fieldUpdated(m[1]) ?? dataDate();
   if (/^\/(?:finance|currencies|crypto)\//.test(p)) return BUILD_DATE;
@@ -65,6 +67,7 @@ export function pageLastmod(path) {
   if (/^\/food\//.test(p)) return sourceDate('usda-psd');
   if (/^\/travel-advisories\//.test(p)) return sourceDate(...ADVISORY_SOURCES);
   if ((m = p.match(/^\/sanctions\/(?:([^/]+)\/)?$/))) return max([sourceDate(...SANCTIONS_SOURCES), m[1] && getEntity(m[1]) ? countryUpdated(m[1]) : null]);
+  if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
   if (DATA_PAGES.test(p)) return dataDate();

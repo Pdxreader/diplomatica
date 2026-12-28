@@ -1,7 +1,7 @@
 // One curated country vs country comparison: both places' latest figure for every
 // compared field, each in the API fact shape (source, license, period, cite), with
 // flags where the two describe different years or come from different sources.
-import { getPairs, getPair, pairRows } from '../../../lib/versus.js';
+import { getPairs, getPair, pairRows, pairGdp } from '../../../lib/versus.js';
 import { SITE, fact } from '../../../lib/data.js';
 
 export function getStaticPaths() {
@@ -22,5 +22,7 @@ export function GET({ params }) {
       [p.a.id]: r.a ? fact(p.a, r.a) : null,
       [p.b.id]: r.b ? fact(p.b, r.b) : null,
     })),
+    // Same year and same publisher in every row.
+    gdp_by_year: pairGdp(p).map((r) => ({ field: r.key, period: r.period, source_id: r.a.source_id, [p.a.id]: fact(p.a, r.a), [p.b.id]: fact(p.b, r.b) })),
   }));
 }
