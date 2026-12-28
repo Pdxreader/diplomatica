@@ -195,3 +195,11 @@ test('UN WPP rows: quoted CSV, thousands to people, no year after last year, pro
   const onlyAge = rowsFor(recs, 2024, { skip: new Set(['anguilla']) }).get('anguilla');
   assert.deepEqual([...new Set(onlyAge.map((r) => r.field_key))], ['people.median_age']);
 });
+
+test('Ember: a year that lost its main power source is left out', async () => {
+  const { dropIncompleteYears } = await import('../scripts/refresh/ember.mjs');
+  const years = (o) => new Map(Object.entries(o).map(([y, f]) => [y, new Map(Object.entries(f))]));
+  const kept = (o) => [...dropIncompleteYears(years(o)).keys()];
+  assert.deepEqual(kept({ 2022: { Hydro: 99.8, Solar: 0.2 }, 2023: { Hydro: 0, Solar: 99.6 }, 2024: { Solar: 99.7 } }), ['2022']);
+  assert.deepEqual(kept({ 2022: { Gas: 67, 'Other Fossil': 7, Solar: 26 }, 2023: { Gas: 64, Solar: 36 } }), ['2022', '2023'], 'a small source may end');
+});

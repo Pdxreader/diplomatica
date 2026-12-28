@@ -1,10 +1,11 @@
 ---
+import { siteUpdated } from '../../../lib/changes.js';
 // Translated countries list. Mirrors src/pages/countries/index.astro.
 import Base from '../../../layouts/Base.astro';
 import Search from '../../../components/Search.astro';
 import { getEntities, flagEmoji, SITE } from '../../../lib/data.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
-import { placeName } from '../../../i18n/names.js';
+import { headingName } from '../../../i18n/names.js';
 import { localeOf } from '../../../i18n/locales.js';
 import { breadcrumbs } from '../../../lib/seo.js';
 import RegionsMap from '../../../components/RegionsMap.astro';
@@ -27,13 +28,13 @@ const jsonld = [{
   inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: drawnImageObject(rmap, { lang }),
 }, breadcrumbs([[T.breadcrumb, `/${lang}/countries/`]])];
 ---
-<Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld}>
+<Base title={T.countriesTitle} description={T.countriesDesc(all.length)} nav="countries" jsonld={jsonld} modified={siteUpdated().date}>
   <h1 style="margin-top:40px">{T.countriesH1}</h1>
   <p class="lede" set:html={T.countriesLede(all.length)} />
   <Search lang={lang} filter />
   <RegionsMap lang={lang} />
   {regions.map(([rid, rname]) => {
-    const list = all.filter((e) => e.region_id === rid).map((e) => ({ e, n: placeName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
+    const list = all.filter((e) => e.region_id === rid).map((e) => ({ e, n: headingName(e, lang) })).sort((a, b) => coll.compare(a.n, b.n));
     return (
       <section id={rid}>
         <h2>{rname} <span class="muted" style="font:400 1rem var(--sans)">({list.length})</span></h2>

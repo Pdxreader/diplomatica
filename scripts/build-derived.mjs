@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { activePersonnel, expenditurePct } from './lib/military.mjs';
-import { CONSCRIPTION, CONSCRIPTION_LABEL } from './lib/conscription.mjs';
+import { CONSCRIPTION, CONSCRIPTION_LABEL, CONSCRIPTION_UPDATE } from './lib/conscription.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'datasets/diplomatica-derived');
@@ -29,8 +29,11 @@ for (const e of entities) {
   const fbPop = get('people.population');
   const pop = wbPop && (!fbPop || wbPop.period >= String(fbPop.period)) ? wbPop : fbPop;
   const area = get('geography.area');
-  if (pop?.value_num && area?.value_num) {
-    const density = Math.round((pop.value_num / area.value_num) * 10) / 10;
+  // The world's total area is mostly ocean, so its density uses land area only.
+  const landText = e.id === 'world' && area?.value?.items?.find((i) => i.label === 'land')?.text;
+  const sqkm = landText ? parseFloat(landText) * 1e6 : area?.value_num;
+  if (pop?.value_num && sqkm) {
+    const density = Math.round((pop.value_num / sqkm) * 10) / 10;
     observations.push({
       entity_id: e.id,
       field_key: 'derived.population_density',
@@ -43,8 +46,9 @@ for (const e of entities) {
       license_id: 'cc0-1.0',
       method: 'derived',
       note: pop === wbPop
-        ? `Population (${pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}) divided by total area (land and water, CIA World Factbook final edition).`
-        : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
+        ? `Population (${pop.source_id === 'un-wpp' ? 'UN World Population Prospects' : 'World Bank WDI'}, ${pop.period}) divided by ${landText ? 'land area (' : 'total area (land and water, '}CIA World Factbook final edition).`
+        : landText ? 'Population divided by land area, both from the CIA World Factbook final edition.'
+          : 'Population divided by total area (land and water), both from the CIA World Factbook final edition.',
       retrieved_at: RETRIEVED,
     });
   }
@@ -74,11 +78,13 @@ for (const e of entities) {
   const svc = get('military.service_age_and_obligation');
   const cs = CONSCRIPTION[e.id];
   if (svc && cs) {
-    const yr = String(svc.value.text.match(/\((20\d\d)\)\s*$/)?.[1] ?? svc.period ?? '2025');
-    const note = `Classified by Diplomatica from the CIA World Factbook's "Military service age and obligation" text (final edition). See that field for ages and exceptions.`;
-    observations.push({ ...dbase, field_key: 'military.conscription', value: { text: CONSCRIPTION_LABEL[cs[0]], code: cs[0] }, period: yr, note });
+    const upd = CONSCRIPTION_UPDATE[e.id];
+    const yr = upd?.period ?? String(svc.value.text.match(/\((20\d\d)\)\s*$/)?.[1] ?? svc.period ?? '2025');
+    const from = upd ? { release: upd.release, url: upd.url } : {};
+    const note = upd?.note ?? `Classified by Diplomatica from the CIA World Factbook's "Military service age and obligation" text (final edition). See that field for ages and exceptions.`;
+    observations.push({ ...dbase, field_key: 'military.conscription', value: { text: CONSCRIPTION_LABEL[cs[0]], code: cs[0] }, period: yr, note, ...from });
     if (cs[1] != null) observations.push({ ...dbase, field_key: 'military.conscription_months', value: cs[1], value_num: cs[1], unit: 'months', period: yr,
-      note: `${note} The shortest standard conscript term the text gives.` });
+      note: upd ? note : `${note} The shortest standard conscript term the text gives.`, ...from });
   }
 }
 

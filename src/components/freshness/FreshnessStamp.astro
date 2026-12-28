@@ -1,0 +1,27 @@
+---
+// Site-wide "Data last updated" line in every page footer: the date the data last changed
+// or was last checked, the 30-day change count, and links to the update log on /freshness/,
+// the World Monitor and its RSS feed. Figures come from data/changes at build time.
+import { freshnessStrings } from '../../i18n/freshness.js';
+import { monitorStrings } from '../../i18n/monitor.js';
+import { langPath } from '../../i18n/locales.js';
+import { num, period } from '../../i18n/format.js';
+import { showPeriod } from '../../lib/country-page.js';
+import { siteUpdated } from '../../lib/changes.js';
+
+const { lang = 'en' } = Astro.props;
+const S = freshnessStrings(lang).stamp;
+const u = siteUpdated();
+const L = (p) => langPath(lang, p);
+const date = u.date ? (lang === 'en' ? showPeriod(u.date) : period(lang, u.date)) : null;
+---
+{date && (
+  <p class="footer-fresh">
+    <span class="fresh-dot" aria-hidden="true"></span>
+    <span>{S.footer}<time datetime={u.date}>{date}</time></span>
+    {u.changes30 > 0 && <span> · {S.changes30(num(lang, u.changes30, 0))}</span>}
+    {' '}· <a href={`${L('/freshness/')}#log`}>{S.logLink}</a>
+    {' '}· <a href={L('/world-monitor/')}>{monitorStrings(lang).linkText}</a>
+    {' '}· <a href={`${L('/world-monitor/')}feed.xml`} type="application/rss+xml">{S.rss}</a>
+  </p>
+)}

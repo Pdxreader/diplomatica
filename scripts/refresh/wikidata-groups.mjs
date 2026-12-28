@@ -68,12 +68,15 @@ export function gateGroups(candidates, published, list = groups) {
   const final = new Map(); // slug -> members
   for (const g of list) {
     // Checked corrections in data/groups.json, for changes Wikidata has not caught up with:
-    // "left": [{ id, date, evidence }] drops a member; "joined": [{ id, since, evidence }] adds one.
+    // "left": [{ id, date, evidence }] drops a member; "joined": [{ id, since, evidence }] adds one;
+    // "dates": [{ id, since, evidence }] replaces a wrong join date.
     let got = candidates[g.slug];
     if (got) {
       const left = new Set((g.left ?? []).map((x) => x.id));
       got = got.filter((m) => !left.has(m.id));
       for (const j of g.joined ?? []) if (!got.some((m) => m.id === j.id)) got.push({ id: j.id, start: j.since ?? null });
+      const dates = new Map((g.dates ?? []).map((x) => [x.id, x.since]));
+      got = got.map((m) => (dates.has(m.id) ? { ...m, start: dates.get(m.id) } : m));
       got.sort((a, b) => a.id.localeCompare(b.id));
     }
     if (got && got.length === g.expected) { final.set(g.slug, got); continue; }

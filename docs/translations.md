@@ -102,7 +102,8 @@ the security section and the standard pages stay English for now.
 `npm run i18n:names` fetches capital and leader names into `data/i18n/wikidata-names.json`.
 The build never calls Wikidata and falls back to English names when the file lacks one. The
 GitHub Action "Translated names" runs it monthly (pull request) and on `claude/**` branches
-that change the script (commit back). A capital is only translated when Wikidata's capital
+that change the script (pushed to `i18n-names/<branch>`, never to the branch itself, so
+merging a PR cannot carry unreviewed names). A capital is only translated when Wikidata's capital
 matches the one the English page shows.
 
 ## Review status

@@ -1,0 +1,110 @@
+[
+ {
+  "date": "2026-12-22",
+  "entity_id": "cocos-keeling-islands",
+  "field_key": "government.dependency_status",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "non-self-governing territory of Australia; administered from Canberra by the Department of Infrastructure, Transport, Cities &amp; Regional Development"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "non-self-governing territory of Australia; administered from Canberra by the Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Australian National Audit Office, Auditor-General Report No. 13 2025-26",
+   "url": "https://www.anao.gov.au/sites/default/files/2025-12/Auditor-General_Report_2025-26_13.pdf"
+  },
+  "commit": "1059e2a"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "cocos-keeling-islands",
+  "field_key": "government.national_anthem_s",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as an Australian territory"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "title",
+      "text": "&quot;Advance Australia Fair&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "Peter Dodds MCCORMICK"
+     },
+     {
+      "label": "history",
+      "text": "national anthem of Australia"
+     },
+     {
+      "label": "title",
+      "text": "&quot;God Save the King&quot;"
+     },
+     {
+      "label": "lyrics/music",
+      "text": "unknown"
+     },
+     {
+      "label": "history",
+      "text": "royal anthem, as an Australian territory"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of national anthems\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_national_anthems"
+  },
+  "commit": "1059e2a"
+ }
+]

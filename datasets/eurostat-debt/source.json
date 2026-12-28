@@ -1,0 +1,11 @@
+{
+  "id": "eurostat-debt",
+  "publisher": "Eurostat, European Commission",
+  "dataset": "Quarterly government debt, second quarter of 2026",
+  "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp",
+  "license_id": "cc-by-4.0",
+  "cadence": "quarterly; checked by hand",
+  "priority": 60,
+  "last_checked": "2026-12-22",
+  "short_name": "Eurostat"
+}

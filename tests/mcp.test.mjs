@@ -47,6 +47,10 @@ test('tools return cited facts', { skip: !built && 'no dist/ build' }, async () 
   assert.ok(rc.structuredContent.results.length > 0 && rc.structuredContent.results.every((e) => e.date && e.title && e.cite));
   const il = await tool('recent_changes', { country: 'Israel', type: 'leader' });
   assert.ok(il.structuredContent.results.every((e) => e.type === 'leader' && e.changes.every((c) => c.current.source && c.current.license)));
+  const aa = await tool('get_advisory_alerts', { limit: 5 });
+  assert.ok(aa.structuredContent.results.length > 0 && aa.structuredContent.results.every((a) => a.kind && a.after && a.government && a.country) && aa.structuredContent.feed);
+  const ab = await tool('get_advisory_alerts', { country: 'Barbados', levels_only: true });
+  assert.ok(ab.structuredContent.feed.endsWith('/v1/advisories/alerts/barbados.xml') && ab.structuredContent.results.every((a) => a.entity_id === 'barbados' && a.kind !== 'updated'));
   const ft = await tool('get_food_trade', { crop: 'wheat', measure: 'exports', limit: 5 });
   assert.equal(ft.structuredContent.results.length, 5);
   assert.ok(ft.structuredContent.results[0].tonnes > 1e6 && ft.structuredContent.cite && ft.structuredContent.license);
@@ -87,4 +91,31 @@ test('every OpenAPI operation has a tag and the spec names a contact', { skip: !
   const names = new Set(spec.tags.map((t) => t.name));
   for (const [p, item] of Object.entries(spec.paths)) for (const [m, op] of Object.entries(item)) assert.ok(op.tags?.length && names.has(op.tags[0]), `${m} ${p}`);
   assert.equal(spec.info.contact.email, 'hello@diplomatica.io');
+});
+
+test('business-day tools take a state or province', { skip: !built && 'no dist/ build' }, async () => {
+  const parse = (r) => JSON.parse(r.content[0].text);
+  let r = parse(await tool('is_working_day', { country: 'US-CA', date: '2027-03-31' }));
+  assert.equal(r.working, false);
+  assert.equal(r.place, 'US-CA');
+  r = parse(await tool('is_working_day', { country: 'germany', region: 'Bayern', date: '2027-05-27' }));
+  assert.equal(r.working, false);
+  r = parse(await tool('get_holiday_calendar', { country: 'united-states', year: 2027 }));
+  assert.ok(r.regions.length >= 50);
+  assert.ok(r.regional_holidays.some((h) => h.name === 'Farmworkers Day' && h.places.includes('US-CA')));
+  r = await tool('is_working_day', { country: 'US', region: 'Atlantis', date: '2027-03-31' });
+  assert.equal(r.isError, true);
+});
+
+test('a limit outside the schema never returns more than asked for', { skip: !built && 'no dist/ build' }, async () => {
+  const cases = [['search_countries', {}, 10, 261], ['rank_countries', { field: 'people.population' }, 10, 200], ['recent_changes', {}, 10, 50], ['get_advisory_alerts', {}, 20, 100], ['get_food_trade', { crop: 'wheat' }, 10, 200]];
+  for (const [name, args, fallback, max] of cases) {
+    const rows = async (limit) => (await tool(name, { ...args, limit })).structuredContent.results.length;
+    const all = await rows(max);
+    assert.ok(all > 1 && all <= max, name);
+    for (const bad of [-1, -3, 0, 0.5]) assert.equal(await rows(bad), 1, `${name} limit ${bad}`);
+    for (const none of [undefined, null, '', 'many']) assert.equal(await rows(none), Math.min(fallback, all), `${name} limit ${none}`);
+    assert.equal(await rows('2'), 2, `${name} limit "2"`);
+    assert.equal(await rows(1e9), all, `${name} huge limit`);
+  }
 });

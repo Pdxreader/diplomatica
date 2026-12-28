@@ -1,0 +1,211 @@
+{
+ "entity_id": "cabo-verde",
+ "iso2": "CV",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"BR","name":"Brava","iso_3166_2":"CV-BR",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Brava Municipality Day","holiday_id":"cv-brava-municipality-day","local_name":"Dia do Município da Brava"},
+    {"date":"2026-06-24","kind":"holiday","name":"Brava Municipality Day","holiday_id":"cv-brava-municipality-day","local_name":"Dia do Município da Brava"},
+    {"date":"2027-06-24","kind":"holiday","name":"Brava Municipality Day","holiday_id":"cv-brava-municipality-day","local_name":"Dia do Município da Brava"},
+    {"date":"2028-06-24","kind":"holiday","name":"Brava Municipality Day","holiday_id":"cv-brava-municipality-day","local_name":"Dia do Município da Brava"}
+   ],
+   "remove": []},
+  {"code":"BV","name":"Boa Vista","iso_3166_2":"CV-BV",
+   "add": [
+    {"date":"2025-07-04","kind":"holiday","name":"Boa Vista Municipality Day","holiday_id":"cv-boa-vista-municipality-day","local_name":"Dia do Município da Boa Vista"},
+    {"date":"2026-07-04","kind":"holiday","name":"Boa Vista Municipality Day","holiday_id":"cv-boa-vista-municipality-day","local_name":"Dia do Município da Boa Vista"},
+    {"date":"2027-07-04","kind":"holiday","name":"Boa Vista Municipality Day","holiday_id":"cv-boa-vista-municipality-day","local_name":"Dia do Município da Boa Vista"},
+    {"date":"2028-07-04","kind":"holiday","name":"Boa Vista Municipality Day","holiday_id":"cv-boa-vista-municipality-day","local_name":"Dia do Município da Boa Vista"}
+   ],
+   "remove": []},
+  {"code":"CA","name":"Santa Catarina","iso_3166_2":"CV-CA",
+   "add": [
+    {"date":"2025-11-25","kind":"holiday","name":"Santa Catarina de Santiago Municipality Day","holiday_id":"cv-santa-catarina-de-santiago-municipality-day","local_name":"Dia do Município de Santa Catarina de Santiago"},
+    {"date":"2026-11-25","kind":"holiday","name":"Santa Catarina de Santiago Municipality Day","holiday_id":"cv-santa-catarina-de-santiago-municipality-day","local_name":"Dia do Município de Santa Catarina de Santiago"},
+    {"date":"2027-11-25","kind":"holiday","name":"Santa Catarina de Santiago Municipality Day","holiday_id":"cv-santa-catarina-de-santiago-municipality-day","local_name":"Dia do Município de Santa Catarina de Santiago"},
+    {"date":"2028-11-25","kind":"holiday","name":"Santa Catarina de Santiago Municipality Day","holiday_id":"cv-santa-catarina-de-santiago-municipality-day","local_name":"Dia do Município de Santa Catarina de Santiago"}
+   ],
+   "remove": []},
+  {"code":"CF","name":"Santa Catarina do Fogo","iso_3166_2":"CV-CF",
+   "add": [
+    {"date":"2025-11-25","kind":"holiday","name":"Santa Catarina do Fogo Municipality Day","holiday_id":"cv-santa-catarina-do-fogo-municipality-day","local_name":"Dia do Município de Santa Catarina do Fogo"},
+    {"date":"2026-11-25","kind":"holiday","name":"Santa Catarina do Fogo Municipality Day","holiday_id":"cv-santa-catarina-do-fogo-municipality-day","local_name":"Dia do Município de Santa Catarina do Fogo"},
+    {"date":"2027-11-25","kind":"holiday","name":"Santa Catarina do Fogo Municipality Day","holiday_id":"cv-santa-catarina-do-fogo-municipality-day","local_name":"Dia do Município de Santa Catarina do Fogo"},
+    {"date":"2028-11-25","kind":"holiday","name":"Santa Catarina do Fogo Municipality Day","holiday_id":"cv-santa-catarina-do-fogo-municipality-day","local_name":"Dia do Município de Santa Catarina do Fogo"}
+   ],
+   "remove": []},
+  {"code":"CR","name":"Santa Cruz","iso_3166_2":"CV-CR",
+   "add": [
+    {"date":"2025-07-25","kind":"holiday","name":"Santa Cruz Municipality Day","holiday_id":"cv-santa-cruz-municipality-day","local_name":"Dia do Município de Santa Cruz"},
+    {"date":"2026-07-25","kind":"holiday","name":"Santa Cruz Municipality Day","holiday_id":"cv-santa-cruz-municipality-day","local_name":"Dia do Município de Santa Cruz"},
+    {"date":"2027-07-25","kind":"holiday","name":"Santa Cruz Municipality Day","holiday_id":"cv-santa-cruz-municipality-day","local_name":"Dia do Município de Santa Cruz"},
+    {"date":"2028-07-25","kind":"holiday","name":"Santa Cruz Municipality Day","holiday_id":"cv-santa-cruz-municipality-day","local_name":"Dia do Município de Santa Cruz"}
+   ],
+   "remove": []},
+  {"code":"MA","name":"Maio","iso_3166_2":"CV-MA",
+   "add": [
+    {"date":"2025-09-08","kind":"holiday","name":"Maio Municipality Day","holiday_id":"cv-maio-municipality-day","local_name":"Dia do Município do Maio"},
+    {"date":"2026-09-08","kind":"holiday","name":"Maio Municipality Day","holiday_id":"cv-maio-municipality-day","local_name":"Dia do Município do Maio"},
+    {"date":"2027-09-08","kind":"holiday","name":"Maio Municipality Day","holiday_id":"cv-maio-municipality-day","local_name":"Dia do Município do Maio"},
+    {"date":"2028-09-08","kind":"holiday","name":"Maio Municipality Day","holiday_id":"cv-maio-municipality-day","local_name":"Dia do Município do Maio"}
+   ],
+   "remove": []},
+  {"code":"MO","name":"Mosteiros","iso_3166_2":"CV-MO",
+   "add": [
+    {"date":"2025-08-15","kind":"holiday","name":"Mosteiros Municipality Day","holiday_id":"cv-mosteiros-municipality-day","local_name":"Dia do Município dos Mosteiros"},
+    {"date":"2026-08-15","kind":"holiday","name":"Mosteiros Municipality Day","holiday_id":"cv-mosteiros-municipality-day","local_name":"Dia do Município dos Mosteiros"},
+    {"date":"2027-08-15","kind":"holiday","name":"Mosteiros Municipality Day","holiday_id":"cv-mosteiros-municipality-day","local_name":"Dia do Município dos Mosteiros"},
+    {"date":"2028-08-15","kind":"holiday","name":"Mosteiros Municipality Day","holiday_id":"cv-mosteiros-municipality-day","local_name":"Dia do Município dos Mosteiros"}
+   ],
+   "remove": []},
+  {"code":"PA","name":"Paul","iso_3166_2":"CV-PA",
+   "add": [
+    {"date":"2025-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2025-06-13","kind":"holiday","name":"Paúl Municipality Day","holiday_id":"cv-pa-l-municipality-day","local_name":"Dia do Município do Paúl"},
+    {"date":"2026-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2026-06-13","kind":"holiday","name":"Paúl Municipality Day","holiday_id":"cv-pa-l-municipality-day","local_name":"Dia do Município do Paúl"},
+    {"date":"2027-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2027-06-13","kind":"holiday","name":"Paúl Municipality Day","holiday_id":"cv-pa-l-municipality-day","local_name":"Dia do Município do Paúl"},
+    {"date":"2028-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2028-06-13","kind":"holiday","name":"Paúl Municipality Day","holiday_id":"cv-pa-l-municipality-day","local_name":"Dia do Município do Paúl"}
+   ],
+   "remove": []},
+  {"code":"PN","name":"Porto Novo","iso_3166_2":"CV-PN",
+   "add": [
+    {"date":"2025-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2025-09-02","kind":"holiday","name":"Porto Novo Municipality Day","holiday_id":"cv-porto-novo-municipality-day","local_name":"Dia do Município do Porto Novo"},
+    {"date":"2026-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2026-09-02","kind":"holiday","name":"Porto Novo Municipality Day","holiday_id":"cv-porto-novo-municipality-day","local_name":"Dia do Município do Porto Novo"},
+    {"date":"2027-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2027-09-02","kind":"holiday","name":"Porto Novo Municipality Day","holiday_id":"cv-porto-novo-municipality-day","local_name":"Dia do Município do Porto Novo"},
+    {"date":"2028-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2028-09-02","kind":"holiday","name":"Porto Novo Municipality Day","holiday_id":"cv-porto-novo-municipality-day","local_name":"Dia do Município do Porto Novo"}
+   ],
+   "remove": []},
+  {"code":"PR","name":"Praia","iso_3166_2":"CV-PR",
+   "add": [
+    {"date":"2025-05-19","kind":"holiday","name":"Praia Municipality Day","holiday_id":"cv-praia-municipality-day","local_name":"Dia do Município da Praia"},
+    {"date":"2026-05-19","kind":"holiday","name":"Praia Municipality Day","holiday_id":"cv-praia-municipality-day","local_name":"Dia do Município da Praia"},
+    {"date":"2027-05-19","kind":"holiday","name":"Praia Municipality Day","holiday_id":"cv-praia-municipality-day","local_name":"Dia do Município da Praia"},
+    {"date":"2028-05-19","kind":"holiday","name":"Praia Municipality Day","holiday_id":"cv-praia-municipality-day","local_name":"Dia do Município da Praia"}
+   ],
+   "remove": []},
+  {"code":"RB","name":"Ribeira Brava","iso_3166_2":"CV-RB",
+   "add": [
+    {"date":"2025-12-06","kind":"holiday","name":"Ribeira Brava Municipality Day","holiday_id":"cv-ribeira-brava-municipality-day","local_name":"Dia do Município de Ribeira Brava"},
+    {"date":"2026-12-06","kind":"holiday","name":"Ribeira Brava Municipality Day","holiday_id":"cv-ribeira-brava-municipality-day","local_name":"Dia do Município de Ribeira Brava"},
+    {"date":"2027-12-06","kind":"holiday","name":"Ribeira Brava Municipality Day","holiday_id":"cv-ribeira-brava-municipality-day","local_name":"Dia do Município de Ribeira Brava"},
+    {"date":"2028-12-06","kind":"holiday","name":"Ribeira Brava Municipality Day","holiday_id":"cv-ribeira-brava-municipality-day","local_name":"Dia do Município de Ribeira Brava"}
+   ],
+   "remove": []},
+  {"code":"RG","name":"Ribeira Grande","iso_3166_2":"CV-RG",
+   "add": [
+    {"date":"2025-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2025-05-07","kind":"holiday","name":"Ribeira Grande Municipality Day","holiday_id":"cv-ribeira-grande-municipality-day","local_name":"Dia do Município de Ribeira Grande"},
+    {"date":"2026-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2026-05-07","kind":"holiday","name":"Ribeira Grande Municipality Day","holiday_id":"cv-ribeira-grande-municipality-day","local_name":"Dia do Município de Ribeira Grande"},
+    {"date":"2027-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2027-05-07","kind":"holiday","name":"Ribeira Grande Municipality Day","holiday_id":"cv-ribeira-grande-municipality-day","local_name":"Dia do Município de Ribeira Grande"},
+    {"date":"2028-01-17","kind":"holiday","name":"Santo Antão Island Day","holiday_id":"cv-santo-ant-o-island-day","local_name":"Dia da Ilha de Santo Antão"},
+    {"date":"2028-05-07","kind":"holiday","name":"Ribeira Grande Municipality Day","holiday_id":"cv-ribeira-grande-municipality-day","local_name":"Dia do Município de Ribeira Grande"}
+   ],
+   "remove": []},
+  {"code":"RS","name":"Ribeira Grande de Santiago","iso_3166_2":"CV-RS",
+   "add": [
+    {"date":"2025-01-31","kind":"holiday","name":"Ribeira Grande de Santiago Municipality Day","holiday_id":"cv-ribeira-grande-de-santiago-municipality-day","local_name":"Dia do Município de Ribeira Grande de Santiago"},
+    {"date":"2026-01-31","kind":"holiday","name":"Ribeira Grande de Santiago Municipality Day","holiday_id":"cv-ribeira-grande-de-santiago-municipality-day","local_name":"Dia do Município de Ribeira Grande de Santiago"},
+    {"date":"2027-01-31","kind":"holiday","name":"Ribeira Grande de Santiago Municipality Day","holiday_id":"cv-ribeira-grande-de-santiago-municipality-day","local_name":"Dia do Município de Ribeira Grande de Santiago"},
+    {"date":"2028-01-31","kind":"holiday","name":"Ribeira Grande de Santiago Municipality Day","holiday_id":"cv-ribeira-grande-de-santiago-municipality-day","local_name":"Dia do Município de Ribeira Grande de Santiago"}
+   ],
+   "remove": []},
+  {"code":"SD","name":"São Domingos","iso_3166_2":"CV-SD",
+   "add": [
+    {"date":"2025-03-13","kind":"holiday","name":"São Domingos Municipality Day","holiday_id":"cv-s-o-domingos-municipality-day","local_name":"Dia do Município de São Domingos"},
+    {"date":"2026-03-13","kind":"holiday","name":"São Domingos Municipality Day","holiday_id":"cv-s-o-domingos-municipality-day","local_name":"Dia do Município de São Domingos"},
+    {"date":"2027-03-13","kind":"holiday","name":"São Domingos Municipality Day","holiday_id":"cv-s-o-domingos-municipality-day","local_name":"Dia do Município de São Domingos"},
+    {"date":"2028-03-13","kind":"holiday","name":"São Domingos Municipality Day","holiday_id":"cv-s-o-domingos-municipality-day","local_name":"Dia do Município de São Domingos"}
+   ],
+   "remove": []},
+  {"code":"SF","name":"São Filipe","iso_3166_2":"CV-SF",
+   "add": [
+    {"date":"2025-05-01","kind":"holiday","name":"São Filipe Municipality Day","holiday_id":"cv-s-o-filipe-municipality-day","local_name":"Dia do Município de São Filipe"},
+    {"date":"2026-05-01","kind":"holiday","name":"São Filipe Municipality Day","holiday_id":"cv-s-o-filipe-municipality-day","local_name":"Dia do Município de São Filipe"},
+    {"date":"2027-05-01","kind":"holiday","name":"São Filipe Municipality Day","holiday_id":"cv-s-o-filipe-municipality-day","local_name":"Dia do Município de São Filipe"},
+    {"date":"2028-05-01","kind":"holiday","name":"São Filipe Municipality Day","holiday_id":"cv-s-o-filipe-municipality-day","local_name":"Dia do Município de São Filipe"}
+   ],
+   "remove": []},
+  {"code":"SL","name":"Sal","iso_3166_2":"CV-SL",
+   "add": [
+    {"date":"2025-09-15","kind":"holiday","name":"Sal Municipality Day","holiday_id":"cv-sal-municipality-day","local_name":"Dia do Município do Sal"},
+    {"date":"2026-09-15","kind":"holiday","name":"Sal Municipality Day","holiday_id":"cv-sal-municipality-day","local_name":"Dia do Município do Sal"},
+    {"date":"2027-09-15","kind":"holiday","name":"Sal Municipality Day","holiday_id":"cv-sal-municipality-day","local_name":"Dia do Município do Sal"},
+    {"date":"2028-09-15","kind":"holiday","name":"Sal Municipality Day","holiday_id":"cv-sal-municipality-day","local_name":"Dia do Município do Sal"}
+   ],
+   "remove": []},
+  {"code":"SM","name":"São Miguel","iso_3166_2":"CV-SM",
+   "add": [
+    {"date":"2025-09-29","kind":"holiday","name":"São Miguel Municipality Day","holiday_id":"cv-s-o-miguel-municipality-day","local_name":"Dia do Município de São Miguel"},
+    {"date":"2026-09-29","kind":"holiday","name":"São Miguel Municipality Day","holiday_id":"cv-s-o-miguel-municipality-day","local_name":"Dia do Município de São Miguel"},
+    {"date":"2027-09-29","kind":"holiday","name":"São Miguel Municipality Day","holiday_id":"cv-s-o-miguel-municipality-day","local_name":"Dia do Município de São Miguel"},
+    {"date":"2028-09-29","kind":"holiday","name":"São Miguel Municipality Day","holiday_id":"cv-s-o-miguel-municipality-day","local_name":"Dia do Município de São Miguel"}
+   ],
+   "remove": []},
+  {"code":"SO","name":"São Lourenço dos Órgãos","iso_3166_2":"CV-SO",
+   "add": [
+    {"date":"2025-05-09","kind":"holiday","name":"São Lourenço dos Órgãos Municipality Day","holiday_id":"cv-s-o-louren-o-dos-rg-os-municipality-day","local_name":"Dia do Município de São Lourenço dos Órgãos"},
+    {"date":"2026-05-09","kind":"holiday","name":"São Lourenço dos Órgãos Municipality Day","holiday_id":"cv-s-o-louren-o-dos-rg-os-municipality-day","local_name":"Dia do Município de São Lourenço dos Órgãos"},
+    {"date":"2027-05-09","kind":"holiday","name":"São Lourenço dos Órgãos Municipality Day","holiday_id":"cv-s-o-louren-o-dos-rg-os-municipality-day","local_name":"Dia do Município de São Lourenço dos Órgãos"},
+    {"date":"2028-05-09","kind":"holiday","name":"São Lourenço dos Órgãos Municipality Day","holiday_id":"cv-s-o-louren-o-dos-rg-os-municipality-day","local_name":"Dia do Município de São Lourenço dos Órgãos"}
+   ],
+   "remove": []},
+  {"code":"SS","name":"São Salvador do Mundo","iso_3166_2":"CV-SS",
+   "add": [
+    {"date":"2025-07-19","kind":"holiday","name":"São Salvador do Mundo Municipality Day","holiday_id":"cv-s-o-salvador-do-mundo-municipality-day","local_name":"Dia do Município de São Salvador do Mundo"},
+    {"date":"2026-07-19","kind":"holiday","name":"São Salvador do Mundo Municipality Day","holiday_id":"cv-s-o-salvador-do-mundo-municipality-day","local_name":"Dia do Município de São Salvador do Mundo"},
+    {"date":"2027-07-19","kind":"holiday","name":"São Salvador do Mundo Municipality Day","holiday_id":"cv-s-o-salvador-do-mundo-municipality-day","local_name":"Dia do Município de São Salvador do Mundo"},
+    {"date":"2028-07-19","kind":"holiday","name":"São Salvador do Mundo Municipality Day","holiday_id":"cv-s-o-salvador-do-mundo-municipality-day","local_name":"Dia do Município de São Salvador do Mundo"}
+   ],
+   "remove": []},
+  {"code":"SV","name":"São Vicente","iso_3166_2":"CV-SV",
+   "add": [
+    {"date":"2025-01-22","kind":"holiday","name":"São Vicente Municipality Day","holiday_id":"cv-s-o-vicente-municipality-day","local_name":"Dia do Município de São Vicente"},
+    {"date":"2025-03-04","kind":"holiday","name":"Carnival Tuesday","holiday_id":"cv-carnival-tuesday","local_name":"Terça-feira de Carnaval"},
+    {"date":"2026-01-22","kind":"holiday","name":"São Vicente Municipality Day","holiday_id":"cv-s-o-vicente-municipality-day","local_name":"Dia do Município de São Vicente"},
+    {"date":"2026-02-17","kind":"holiday","name":"Carnival Tuesday","holiday_id":"cv-carnival-tuesday","local_name":"Terça-feira de Carnaval"},
+    {"date":"2027-01-22","kind":"holiday","name":"São Vicente Municipality Day","holiday_id":"cv-s-o-vicente-municipality-day","local_name":"Dia do Município de São Vicente"},
+    {"date":"2027-02-09","kind":"holiday","name":"Carnival Tuesday","holiday_id":"cv-carnival-tuesday","local_name":"Terça-feira de Carnaval"},
+    {"date":"2028-01-22","kind":"holiday","name":"São Vicente Municipality Day","holiday_id":"cv-s-o-vicente-municipality-day","local_name":"Dia do Município de São Vicente"},
+    {"date":"2028-02-29","kind":"holiday","name":"Carnival Tuesday","holiday_id":"cv-carnival-tuesday","local_name":"Terça-feira de Carnaval"}
+   ],
+   "remove": []},
+  {"code":"TA","name":"Tarrafal","iso_3166_2":"CV-TA",
+   "add": [
+    {"date":"2025-01-15","kind":"holiday","name":"Tarrafal de Santiago Municipality Day","holiday_id":"cv-tarrafal-de-santiago-municipality-day","local_name":"Dia do Município do Tarrafal de Santiago"},
+    {"date":"2026-01-15","kind":"holiday","name":"Tarrafal de Santiago Municipality Day","holiday_id":"cv-tarrafal-de-santiago-municipality-day","local_name":"Dia do Município do Tarrafal de Santiago"},
+    {"date":"2027-01-15","kind":"holiday","name":"Tarrafal de Santiago Municipality Day","holiday_id":"cv-tarrafal-de-santiago-municipality-day","local_name":"Dia do Município do Tarrafal de Santiago"},
+    {"date":"2028-01-15","kind":"holiday","name":"Tarrafal de Santiago Municipality Day","holiday_id":"cv-tarrafal-de-santiago-municipality-day","local_name":"Dia do Município do Tarrafal de Santiago"}
+   ],
+   "remove": []},
+  {"code":"TS","name":"Tarrafal de São Nicolau","iso_3166_2":"CV-TS",
+   "add": [
+    {"date":"2025-08-02","kind":"holiday","name":"Tarrafal de São Nicolau Municipality Day","holiday_id":"cv-tarrafal-de-s-o-nicolau-municipality-day","local_name":"Dia do Município do Tarrafal de São Nicolau"},
+    {"date":"2026-08-02","kind":"holiday","name":"Tarrafal de São Nicolau Municipality Day","holiday_id":"cv-tarrafal-de-s-o-nicolau-municipality-day","local_name":"Dia do Município do Tarrafal de São Nicolau"},
+    {"date":"2027-08-02","kind":"holiday","name":"Tarrafal de São Nicolau Municipality Day","holiday_id":"cv-tarrafal-de-s-o-nicolau-municipality-day","local_name":"Dia do Município do Tarrafal de São Nicolau"},
+    {"date":"2028-08-02","kind":"holiday","name":"Tarrafal de São Nicolau Municipality Day","holiday_id":"cv-tarrafal-de-s-o-nicolau-municipality-day","local_name":"Dia do Município do Tarrafal de São Nicolau"}
+   ],
+   "remove": []}
+ ]
+}

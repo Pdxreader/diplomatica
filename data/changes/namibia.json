@@ -1,5 +1,311 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "namibia",
+  "field_key": "economy.public_debt",
+  "kind": "new_period",
+  "prev": {
+   "period": "2019",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "central government debt as a % of GDP",
+    "items": [
+     {
+      "label": "Public debt 2019",
+      "text": "4.64% of GDP (2019 est.)"
+     }
+    ]
+   },
+   "value_num": 4.64,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Public debt 2024",
+      "text": "66.2% of GDP (2024)"
+     }
+    ]
+   },
+   "value_num": 66.2,
+   "unit": "percent of GDP",
+   "release": "International Monetary Fund, 2025 Article IV consultation with Namibia, June 2025",
+   "url": "https://www.imf.org/en/news/articles/2025/06/13/pr-25198-namibia-imf-executive-board-concludes-2025-art-iv-consult/index.md"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "namibia",
+  "field_key": "government.group_memberships",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 1 January 1990",
+      "since": "1990-01-01"
+     }
+    ]
+   }
+  },
+  "next": {
+   "period": "2026-12-09",
+   "as_of": "2026-12-09",
+   "retrieved_at": "2026-12-09",
+   "source_id": "wikidata-groups",
+   "license_id": "cc0-community",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "slug": "african-union",
+      "label": "African Union",
+      "text": "Member",
+      "since": null
+     },
+     {
+      "slug": "commonwealth",
+      "label": "Commonwealth of Nations",
+      "text": "Member since 21 March 1990",
+      "since": "1990-03-21"
+     }
+    ]
+   }
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "namibia",
+  "field_key": "government.intl_org_participation",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "ACP, AfDB, AU, C, CD, CPLP (associate observer), FAO, G-77, IAEA, IBRD, ICAO, ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, Interpol, IOC, IOM, IPU, ISO, ITSO, ITU, ITUC (NGOs), MIGA, NAM, OPCW, SACU, SADC, UN, UNAMID, UNCTAD, UNESCO, UNHCR, UNHRC, UNIDO, UNISFA, UNMIL, UNMISS, UNOCI, UNWTO, UPU, WCO, WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "ACP, AfDB, AU, C, CD, CPLP (associate observer), FAO, G-77, IAEA, IBRD, ICAO, ICCt, ICRM, IDA, IFAD, IFC, IFRCS, ILO, IMF, IMO, Interpol, IOC, IOM, IPU, ISO, ITSO, ITU, ITUC (NGOs), MIGA, NAM, OPCW, SACU, SADC, UN, UNCTAD, UNESCO, UNHCR, UNHRC, UNIDO, UNISFA, UNMISS, UNWTO, UPU, WCO, WHO, WIPO, WMO, WTO"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"List of United Nations peacekeeping missions\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_United_Nations_peacekeeping_missions"
+  },
+  "commit": "9f46856"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "namibia",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "2.6 million (2024)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "85 (2024)"
+     }
+    ]
+   },
+   "value_num": 85,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "2.8 million (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "90 (2025)"
+     }
+    ]
+   },
+   "value_num": 90,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "namibia",
+  "field_key": "economy.current_account_balance",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -1829686536,
+   "value_num": -1829686536,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": -1981840038,
+   "value_num": -1981840038,
+   "unit": "USD",
+   "release": "World Development Indicators: Current account balance (BoP, current US$) (BN.CAB.XOKA.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.CD"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "namibia",
+  "field_key": "economy.remittances",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-11-11",
+   "retrieved_at": "2026-12-08",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 0.7,
+   "value_num": 0.7,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 11 November 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 0.9,
+   "value_num": 0.9,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "namibia",
+  "field_key": "people.education_expenditure",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "9.1% of GDP (2024 est.)"
+     },
+     {
+      "label": "Education expenditure (% national budget)",
+      "text": "24.6% national budget (2025 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-18",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "Education expenditure (% GDP)",
+      "text": "8.4% of GDP (2025)"
+     }
+    ]
+   },
+   "value_num": 8.4,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SE.XPD.TOTL.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "namibia",
   "field_key": "communications.mobile_phones",

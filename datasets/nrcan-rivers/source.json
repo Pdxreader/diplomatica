@@ -1,0 +1,12 @@
+{
+  "id": "nrcan-rivers",
+  "publisher": "Natural Resources Canada",
+  "dataset": "The Atlas of Canada: Rivers (drainage areas)",
+  "url": "https://web.unbc.ca/~sdery/datafiles/rivers.html",
+  "license_id": "facts-cited",
+  "cadence": "static reference table; checked by hand",
+  "priority": 60,
+  "last_checked": "2026-12-21",
+  "short_name": "Atlas of Canada",
+  "note": "Read from the copy of the Atlas of Canada rivers table hosted by the University of Northern British Columbia (page dated 2004). The Canadian areas for the Saint Lawrence, Mackenzie, Yukon, Columbia, Fraser and Churchill match Statistics Canada, Canada Year Book 2012, table 15.4 (https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/tbl/tbl04-eng.htm), which is also the source of the Nelson figure."
+}

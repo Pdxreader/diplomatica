@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "india",
+  "period": "2027",
+  "as_of": "2026-12-23",
+  "source_id": "official-holiday-notices",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "retrieved_at": "2026-12-23",
+  "release": "Department of Personnel and Training, Government of India: List of holidays to be observed in Central Government offices during 2027 (F. No. 12/2/2023-JCA)",
+  "url": "https://www.staffnews.in/2026/07/list-of-holidays-for-the-year-2027-gazetted.html",
+  "field_key": "travel.calendar_status",
+  "value": {
+   "text": "Confirmed by Department of Personnel and Training, Government of India: List of holidays to be observed in Central Government offices during 2027 (F. No. 12/2/2023-JCA)"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ }
+]

@@ -2,8 +2,8 @@
  {
   "entity_id": "iraq",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-11-18",
-  "as_of": "2026-11-18",
+  "period": "2026-12-22",
+  "as_of": "2026-12-22",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (18 November 2026): Updated information about regional tensions (‘Warnings and insurance’ page).",
-  "release": "FCDO travel advice: Iraq travel advice, updated 18 November 2026",
+  "note": "Latest FCDO update (22 December 2026): Updated emergency services contact details in Iraq and the Kurdistan region of Iraq (‘Health’ and 'Getting help' pages).",
+  "release": "FCDO travel advice: Iraq travel advice, updated 22 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/iraq"
  }
 ]

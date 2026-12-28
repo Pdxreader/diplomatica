@@ -91,7 +91,7 @@ function splitLine(line) {
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const byGec = new Map(entities.filter((e) => e.gec).map((e) => [e.gec.toUpperCase(), e.id]));
 const byName = new Map();
-for (const e of entities) for (const n of [e.name, e.name_official]) if (n) byName.set(norm(n), e.id);
+for (const e of entities) for (const n of [e.name, e.former_name, e.name_official]) if (n) byName.set(norm(n), e.id);
 const NAMES = {
   'european union': 'european-union', 'eu 27': 'european-union', 'eu 28': 'european-union',
   'burma': 'burma', 'myanmar': 'burma', 'korea south': 'south-korea', 'korea north': 'north-korea',

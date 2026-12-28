@@ -1,0 +1,8 @@
+---
+import C from '../../components/guides/LinkFixer.astro';
+import { translatedLangs } from '../../i18n/strings/index.js';
+export function getStaticPaths() {
+  return translatedLangs().map((lang) => ({ params: { lang } }));
+}
+---
+<C lang={Astro.params.lang} />

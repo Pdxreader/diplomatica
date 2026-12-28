@@ -1,0 +1,21 @@
+[
+ {
+  "entity_id": "brazil",
+  "field_key": "travel.nz_advice_level",
+  "period": "2025-10-29",
+  "as_of": "2025-10-29",
+  "source_id": "nz-safetravel",
+  "license_id": "cc-by-4.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-18",
+  "value": {
+   "text": "Exercise increased caution"
+  },
+  "value_num": 2,
+  "unit": "level (0-4)",
+  "note": "New Zealand Ministry of Foreign Affairs and Trade (SafeTravel) advice level for the country as a whole: 1 exercise normal safety and security precautions, 2 exercise increased caution, 3 avoid non-essential travel, 4 do not travel; 0 means no advice level at this time. Some regions may carry a higher level.",
+  "release": "SafeTravel travel advice: Brazil, updated 29 October 2025",
+  "url": "https://www.safetravel.govt.nz/destinations/brazil",
+  "regional": false
+ }
+]

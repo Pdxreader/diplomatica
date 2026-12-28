@@ -1,19 +1,19 @@
 [
  {
   "entity_id": "trinidad-and-tobago",
-  "period": "2026-04-12",
-  "as_of": "2026-04-12",
+  "period": "2026-12-17",
+  "as_of": "2026-12-17",
   "source_id": "us-state-travel",
   "license_id": "public-domain-us-gov",
   "method": "reported",
-  "retrieved_at": "2026-12-08",
-  "release": "Trinidad and Tobago travel advisory, issued or updated 12 April 2026",
+  "retrieved_at": "2026-12-18",
+  "release": "Trinidad and Tobago travel advisory, issued or updated 17 December 2026",
   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
   "field_key": "travel.us_advisory_level",
   "value": {
-   "text": "Level 3: Reconsider travel (due to crime, health, and terrorism)"
+   "text": "Level 2: Exercise increased caution (due to crime and terrorism)"
   },
-  "value_num": 3,
+  "value_num": 2,
   "unit": "level (1-4)",
   "note": "US State Department advice for US citizens: Level 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel. Some areas may carry a higher level than the country as a whole."
  }

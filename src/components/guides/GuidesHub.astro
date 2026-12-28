@@ -15,7 +15,7 @@ const cs = codeStats(), caps = capitalRows(lang);
 const sov = caps.filter((r) => r.e.kind === 'sovereign');
 const x = { places: num(lang, cs.places, 0), all: num(lang, caps.length, 0), multi: num(lang, sov.filter((r) => r.multi).length, 0) };
 const item = (k) => {
-  const t = { cite: [G.common.linkCite, G.cite.desc], ai: [G.common.linkAi, G.ai.desc] }[k] ?? (G.lists[k] ? [G.lists[k].link, G.lists[k].hubDesc] : [G.links[k], G[k].desc]);
+  const t = { cite: [G.common.linkCite, G.cite.desc], ai: [G.common.linkAi, G.ai.desc], fixlinks: [G.fixlinks.link, G.fixlinks.desc] }[k] ?? (G.lists[k] ? [G.lists[k].link, G.lists[k].hubDesc] : [G.links[k], G[k].desc]);
   return { k, href: L(GUIDE_PATHS[k]), title: t[0], desc: typeof t[1] === 'function' ? t[1](x) : t[1] };
 };
 const items = GUIDE_ORDER.map(item);

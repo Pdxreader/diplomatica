@@ -15,9 +15,19 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "Calendar for Year 2027",
+   "title_en": "Calendar for Year 2027",
+   "publisher": "Ministry of Home Affairs, Royal Government of Bhutan",
+   "url": "https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf",
+   "checked": "2026-12-23"
+  }
+ },
  "days": [
   {"date":"2025-01-02","kind":"holiday","name":"Winter Solstice","holiday_id":"bt-winter-solstice","local_name":"དགུན་ཉི་ལྡོག་གི་ངལ་གསོལ།"},
   {"date":"2025-01-30","kind":"holiday","name":"Traditional Day of Offering","holiday_id":"bt-traditional-day-of-offering","local_name":"སྔར་སྲོལ་འབུལ་བའི་ལོ་གསར་གྱི་ངལ་གསོལ།"},
@@ -65,10 +75,10 @@
   {"date":"2027-04-16","kind":"holiday","name":"Death Anniversary of Zhabdrung","holiday_id":"bt-death-anniversary-of-zhabdrung","local_name":"མཐུ་ཆེན་ཆོས་ཀྱི་རྒྱལ་པོའི་དུས་ཆེན་ངལ་གསོལ།"},
   {"date":"2027-05-02","kind":"holiday","name":"Birth Anniversary of the 3rd Druk Gyalpo","holiday_id":"bt-birth-anniversary-of-the-3rd-druk-gyalpo","local_name":"མི་དབང་འབྲུག་རྒྱལ་གསུམ་པའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོལ།"},
   {"date":"2027-05-20","kind":"holiday","name":"Lord Buddha's Parinirvana","holiday_id":"bt-lord-buddha-s-parinirvana","local_name":"སངས་རྒྱས་བཅོམ་ལྡན་འདས་ཀྱི་དུས་ཆེན་ལྔ་འཛོམས་ངལ་གསོལ།"},
-  {"date":"2027-06-13","kind":"holiday","name":"Birth Anniversary of Guru Rinpoche","holiday_id":"bt-birth-anniversary-of-guru-rinpoche","local_name":"ཨོ་རྒྱན་གུ་རུ་རིན་པོ་ཆེའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོ།"},
+  {"date":"2027-07-13","kind":"holiday","name":"Birth Anniversary of Guru Rinpoche","holiday_id":"bt-birth-anniversary-of-guru-rinpoche","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf"},
   {"date":"2027-08-06","kind":"holiday","name":"First Sermon of Lord Buddha","holiday_id":"bt-first-sermon-of-lord-buddha","local_name":"སྟོན་པ་མཆོག་ཝ་ར་ན་སིར་བདེན་བཞིའི་ཆོས་འཁོར་བསྐོར་བའི་དུས་ཆེན་ངལ་གསོ།"},
   {"date":"2027-09-24","kind":"holiday","name":"Blessed Rainy Day","holiday_id":"bt-blessed-rainy-day","local_name":"རྒྱལ་ཡོངས་ཁྲུས་བབས་ངལ་གསོ།"},
-  {"date":"2027-10-09","kind":"holiday","name":"Dassain (estimated)","holiday_id":"bt-dassain","local_name":"ལྷོ་མཚམས་ད་སའིན་ངལ་གསོ། (ཚོད་དཔག་གི།)"},
+  {"date":"2027-10-10","kind":"holiday","name":"Dassain","holiday_id":"bt-dassain","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.moha.gov.bt/wp-content/uploads/2026/11/Clender-for-Year-2027.pdf"},
   {"date":"2027-11-01","kind":"holiday","name":"Coronation of His Majesty the King","holiday_id":"bt-coronation-of-his-majesty-the-king","local_name":"མི་དབང་མངའ་བདག་རིན་པོ་ཆེའི་གསེར་ཁྲི་མངའ་གསོལ་གྱི་དུས་ཆེན་ངལ་གསོལ།"},
   {"date":"2027-11-11","kind":"holiday","name":"Birth Anniversary of the 4th Druk Gyalpo - Constitution Day","holiday_id":"bt-birth-anniversary-of-the-4th-druk-gyalpo-constitution-day","local_name":"མི་དབང་འབྲུག་རྒྱལ་བཞི་པའི་འཁྲུངས་སྐར་དུས་ཆེན་ངལ་གསོལ།"},
   {"date":"2027-11-20","kind":"holiday","name":"Descending Day of Lord Buddha","holiday_id":"bt-descending-day-of-lord-buddha","local_name":"རྒྱལ་བ་ལྷ་ལས་བབས་པའི་དུས་ཆེན་ངལ་གསོ།"},

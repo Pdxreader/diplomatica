@@ -9,3 +9,4 @@
 - Every page and content change that goes live is optimized for search and agentic search, images included: a relevant data-driven or openly licensed image with a descriptive file name, translated alt text, set size, lazy loading, ImageObject credits and an image sitemap entry (checklist section "Images").
 - A change to a page that has translations goes into every language version (`/es/ /zh/ /ja/ /ko/ /ar/ /fr/ /pt/ /de/`) in the same PR.
 - English page titles and `<h1>`s use Title Case (`src/lib/title-case.js`); section headings and questions use sentence case.
+- Project skills live in `.claude/skills/` (list and sources in its README). Run `scan-skill` before adding a third-party one, and `seo-drift` before merging a change to a template, layout or `src/lib`.

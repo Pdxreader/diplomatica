@@ -2,19 +2,19 @@
  {
   "entity_id": "colombia",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-11-23",
-  "as_of": "2026-11-23",
+  "period": "2026-12-18",
+  "as_of": "2026-12-18",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
-  "retrieved_at": "2026-12-08",
+  "retrieved_at": "2026-12-19",
   "value": {
-   "text": "The FCDO advises against all but essential travel to parts of the country."
+   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
   },
-  "value_num": 2,
+  "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (23 November 2026): Removal of information about the the temporary deployment of security forces in the city of Cucuta (‘Warnings and Insurance’ page).",
-  "release": "FCDO travel advice: Colombia travel advice, updated 23 November 2026",
+  "note": "Latest FCDO update (18 December 2026): FCDO now advises against all travel to the Catatumbo region of Norte de Santander Department and against all but essential travel to the southern part of Cesar Department, from Augustin Codazzi to El Paso and La Jagua de Ibirico. FCDO continues to advise against all but essential travel to other parts of Colombia ('Warnings and insurance' page).",
+  "release": "FCDO travel advice: Colombia travel advice, updated 18 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/colombia"
  }
 ]

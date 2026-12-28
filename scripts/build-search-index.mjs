@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEntities, currentValue, getSources, getLicenses, flagEmoji } from '../src/lib/data.js';
 import { strings, translatedLangs } from '../src/i18n/strings/index.js';
-import { placeName, capitalName } from '../src/i18n/names.js';
+import { placeName, capitalName, headingName, formerNames } from '../src/i18n/names.js';
 import { searchStrings } from '../src/i18n/search.js';
 
 const DIST = path.join(process.cwd(), 'dist');
@@ -111,11 +111,11 @@ for (const lang of LANGS) {
   const countries = getEntities().map((e) => {
     const p = `${prefix}/country/${e.id}/`;
     const page = byPath.get(p);
-    const name = lang === 'en' ? e.name : placeName(e, lang);
+    const name = headingName(e, lang);
     const capital = lang === 'en' ? e.capital : capitalName(e, lang);
     // The common English name from Unicode CLDR too, so "Myanmar" finds Burma.
     const cldr = e.iso2 && e.iso2 !== 'XK' ? EN_REGION.of(e.iso2) : null;
-    const aliases = [...new Set([e.name, e.name_official, e.name_local, cldr, ...(cldr ? cldr.split(/ \(|\)/) : []), e.iso2, e.iso3, e.gec, capital, e.capital].map((x) => x?.trim()).filter((x) => x && x !== name))].join('|');
+    const aliases = [...new Set([e.name, placeName(e, lang), ...formerNames(e, lang), e.name_official, e.name_local, cldr, ...(cldr ? cldr.split(/ \(|\)/) : []), e.iso2, e.iso3, e.gec, capital, e.capital].map((x) => x?.trim()).filter((x) => x && x !== name))].join('|');
     const region = S ? S.regions[e.region_id] ?? e.region : e.region;
     const { facts, leaders, lmeta } = page ? countryFacts(page, e.id) : { facts: [], leaders: [], lmeta: -1 };
     return [e.id, name, p, flagEmoji(e.iso2) || '', region || '', aliases, facts, leaders, lmeta, e.kind === 'sovereign' ? 1 : 0];

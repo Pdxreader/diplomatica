@@ -2,19 +2,19 @@
  {
   "entity_id": "guam",
   "field_key": "travel.advisory_consensus",
-  "period": "2026-12-15",
-  "as_of": "2026-12-15",
+  "period": "2026-12-18",
+  "as_of": "2026-12-18",
   "source_id": "advisory-consensus",
   "license_id": "cc-by-4.0",
   "method": "derived",
-  "retrieved_at": "2026-12-15",
+  "retrieved_at": "2026-12-18",
   "value": {
-   "text": "Level 1 (normal precautions): all 2 governments agree"
+   "text": "Level 1 (normal precautions): all 3 governments agree"
   },
   "value_num": 1,
   "unit": "level (1-4)",
-  "note": "Median of 2 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: Canada, Japan.",
-  "release": "Diplomatica comparison of Canada, Japan travel advisories",
+  "note": "Median of 3 government travel advisories on one scale: 1 normal precautions, 2 increased caution, 3 avoid non-essential travel, 4 do not travel. Each government's level is the highest it gives any part of the country where its feed says so. Sources: Canada, Japan, New Zealand.",
+  "release": "Diplomatica comparison of Canada, Japan, New Zealand travel advisories",
   "url": "https://diplomatica.io/travel-advisories/"
  }
 ]

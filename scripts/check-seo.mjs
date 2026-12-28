@@ -34,11 +34,15 @@ const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
 const text = (s) => decode(s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
+// Paths served by Pages Functions (public/_routes.json), such as the per-country alert feeds.
+const FUNCTION_ROUTES = JSON.parse(fs.readFileSync(path.join(DIST, '_routes.json'), 'utf8')).include.map((r) => new RegExp(`^${r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`));
+
 // Does a link target exist in the build? Mirrors the rewrites in scripts/write-redirects.mjs.
 function resolves(href) {
   const p = decodeURI(href.split('#')[0].split('?')[0]);
   if (!p || p === '/') return true;
   if (/^\/(v1|rankings)\//.test(p) && !p.endsWith('.json')) return true;
+  if (FUNCTION_ROUTES.some((r) => r.test(p))) return true;
   return exists.has(p) || exists.has(p.replace(/\/?$/, '/index.html')) || exists.has(`${p}.html`);
 }
 
@@ -108,7 +112,8 @@ for (const f of html) {
   else if (og.endsWith('/og.png')) defaultImage++;
   for (const m of src.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) if (!resolves(decode(m[1]).replace(SITE, '') || '/')) err(rel, `hreflang alternate ${m[1]} does not exist`);
   for (const m of src.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) err(rel, `<img> without alt text: ${m[0].slice(0, 90)}`);
-  if (!/"dateModified"/.test(src)) noModified++;
+  // Every indexable page says when it last changed (docs/new-page-checklist.md, Freshness).
+  if (!/"dateModified"/.test(src)) { noModified++; err(rel, 'no dateModified in its JSON-LD (set it on the page node, or pass modified= to Base.astro)'); }
   const main = src.split(/<main\b/)[1] ?? '';
   if (!NO_IMAGE_OK.has(p) && !/<img\b[^>]*\salt="[^"]+"/.test(main) && !/<svg\b[^>]*role="img"/.test(main)) {
     const sec = p.split('/').filter((x) => x && !LANGS.has(x))[0] ?? '(home)';
@@ -132,6 +137,9 @@ for (const f of html) {
   }
 
   const visible = norm(text(src.replace(/<head>[\s\S]*?<\/head>/, ' ')));
+  // The same text with inline tags (links, emphasis, code) removed without a space, so an
+  // answer with a link in the middle of a sentence still matches its JSON-LD text.
+  const visibleInline = norm(text(src.replace(/<head>[\s\S]*?<\/head>/, ' ').replace(/<\/?(?:a|em|strong|code|span)\b[^>]*>/g, '')));
   const headings = [...src.matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/g)].map((m) => norm(text(m[1])));
 
   for (const m of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -163,7 +171,7 @@ for (const f of html) {
         faqCount++;
         for (const q of n.mainEntity ?? []) {
           if (!headings.includes(norm(q.name))) err(rel, `FAQ question is not a visible heading: "${q.name}"`);
-          if (!visible.includes(norm(q.acceptedAnswer?.text ?? ''))) err(rel, `FAQ answer is not visible on the page: "${q.acceptedAnswer?.text?.slice(0, 80)}"`);
+          if (![visible, visibleInline].some((v) => v.includes(norm(q.acceptedAnswer?.text ?? '')))) err(rel, `FAQ answer is not visible on the page: "${q.acceptedAnswer?.text?.slice(0, 80)}"`);
           const anchor = q.acceptedAnswer?.url?.split('#')[1];
           if (anchor && !src.includes(`id="${anchor}"`)) err(rel, `FAQ answer link #${anchor} has no target`);
         }
@@ -207,7 +215,6 @@ if (noImage.size) {
   const top = [...noImage].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `/${k}/ ${n}`).join(', ');
   warn.unshift(`${total} indexable pages have no content image with alt text (see docs/new-page-checklist.md, Images). Most: ${top}`);
 }
-if (noModified) warn.push(`${noModified} pages have no dateModified in their JSON-LD`);
 
 const unique = [...new Set(errors)];
 for (const w of [...new Set(warn)].slice(0, 20)) console.warn(`warning: ${w}`);

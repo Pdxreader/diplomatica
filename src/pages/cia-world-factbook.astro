@@ -8,7 +8,7 @@ import { getEntities, publicFields, getSources, CATEGORIES } from '../lib/data.j
 import { webPage, breadcrumbs } from '../lib/seo.js';
 const title = 'What happened to the CIA World Factbook?';
 const description = 'The CIA shut down The World Factbook on 4 February 2026. Here is what happened, where its data lives now, and how to find and cite each Factbook section on Diplomatica.';
-const MODIFIED = '2026-12-06';
+const MODIFIED = '2026-12-18';
 const pageImg = { ...regionsImage(), alt: imageStrings('en').regionsAlt, caption: imageStrings('en').regionsCaption, name: imageStrings('en').regionsCaption };
 const jsonld = [
   { ...drawnImageObject(pageImg), representativeOfPage: true },
@@ -46,6 +46,7 @@ const sovereign = getEntities().filter((e) => e.kind === 'sovereign').length;
 
     <h2 id="old-copies">Can I still see the original Factbook?</h2>
     <p>Snapshots of the old site are in the <a href="https://web.archive.org/web/2026/https://www.cia.gov/the-world-factbook/">Internet Archive</a>, though some pages were captured only in part. The final data is also kept as JSON in the open <a href="https://github.com/factbook/factbook.json">factbook.json</a> project, which is the copy Diplomatica imports.</p>
+    <p><strong>Have a dead cia.gov link?</strong> The <a href="/fix-cia-world-factbook-links/">CIA World Factbook link fixer</a> turns any old Factbook link into the page for the same country, field or ranking, with an archived copy and a citation. You can also replace <code>www.cia.gov</code> with <code>diplomatica.io</code> in the link.</p>
 
     <h2 id="cite">How to cite Factbook facts now</h2>
     <p>Link the fact's permanent address, for example <a href="/country/france/#people.population">diplomatica.io/country/france/#people.population</a>, and give the year the figure describes. Each fact on a country page and in the API includes a ready-made citation. Values that come from the CIA's final edition say so in their source.</p>

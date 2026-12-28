@@ -475,10 +475,6 @@
   ],
   "asean": [
     {
-      "id": "australia",
-      "start": null
-    },
-    {
       "id": "brunei",
       "start": "1984-01-08"
     },
@@ -847,10 +843,6 @@
       "start": "1969-07-01"
     },
     {
-      "id": "angola",
-      "start": "2007-03-01"
-    },
-    {
       "id": "equatorial-guinea",
       "start": "2017-05-01"
     },
@@ -885,10 +877,6 @@
     {
       "id": "saudi-arabia",
       "start": "1960-09-01"
-    },
-    {
-      "id": "united-arab-emirates",
-      "start": "1967-03-01"
     },
     {
       "id": "venezuela",

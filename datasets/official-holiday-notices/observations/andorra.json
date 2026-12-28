@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "andorra",
+  "period": "2027",
+  "as_of": "2026-12-23",
+  "source_id": "official-holiday-notices",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "retrieved_at": "2026-12-23",
+  "release": "Govern d’Andorra: Labour calendar for 2027",
+  "url": "https://www.govern.ad/ca/w/s-aprova-el-calendari-laboral-per-al-2027",
+  "field_key": "travel.calendar_status",
+  "value": {
+   "text": "Confirmed by Govern d’Andorra: Labour calendar for 2027"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ }
+]

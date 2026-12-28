@@ -15,7 +15,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { getJson, entityByIso3, writeObservations, writeJson, longDate, TODAY, ROOT } from './lib.mjs';
+import { getJson, entities, entityByIso3, writeObservations, writeJson, longDate, TODAY, ROOT } from './lib.mjs';
 
 const SOURCE = 'wikidata-leaders';
 // Pages with their own official officeholder source.
@@ -83,8 +83,10 @@ export function pickCandidates(bindings) {
 }
 
 // Office labels are shown only when they read like a title (labels get vandalised too).
-const TITLE = /\b(co-presidents|president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|prince|co-prince|grand duke|pope|governor|chief minister|chief executive|captain regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
-const officeLabel = (c, role) => (c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? `${c.office.charAt(0).toUpperCase() + c.office.slice(1)} (${role})` : role.charAt(0).toUpperCase() + role.slice(1));
+const TITLE = /\b(co-presidents|president|prime minister|premier|chancellor|king|queen|monarch|emperor|emir|sultan|princes?|co-princes?|grand duke|pope|governor|chief minister|chief executive|captains? regent|chairman|chairperson|head of|supreme leader|taoiseach|mayor)\b/i;
+// Wikidata can keep a renamed country's old name in office titles ("President of Nauru").
+const renamed = (id, text) => { const e = entities.find((x) => x.id === id); return e?.former_name ? text.replace(new RegExp(`\\b${e.former_name}\\b`, 'g'), e.name) : text; };
+const officeLabel = (c, role) => renamed(c.entity_id, c.office && TITLE.test(c.office) && !/deputy|vice|member of/i.test(c.office) ? `${c.office.charAt(0).toUpperCase() + c.office.slice(1)} (${role})` : role.charAt(0).toUpperCase() + role.slice(1));
 
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // The Factbook's final chief-of-state and head-of-government text (February 2026), by role.
@@ -117,7 +119,23 @@ export function applyCorrections(candidates, corrections) {
   return out;
 }
 
-export function gate(rawCandidates, approved, factbookText = factbookLeaders, corrections = []) {
+// Which roles a published leaders row names, read from its item labels.
+export function rolesOf(row) {
+  const roles = new Set();
+  for (const i of row?.value?.items ?? []) {
+    if (/head of state and government/i.test(i.label)) { roles.add('hos'); roles.add('hog'); }
+    else if (/head of state/i.test(i.label)) roles.add('hos');
+    else if (/head of government/i.test(i.label)) roles.add('hog');
+  }
+  return roles;
+}
+
+// `previous`: the rows published last time, by entity. A leader who was checked and
+// published is never dropped by a refresh: if Wikidata stops returning a role (an edit,
+// a vandalised statement or a query hiccup, as with Hungary's and Italy's prime
+// ministers on 19 December 2026), or a new name waits for review, the entity keeps
+// its last published row and the gap is listed in review.json.
+export function gate(rawCandidates, approved, factbookText = factbookLeaders, corrections = [], previous = new Map()) {
   const candidates = applyCorrections(rawCandidates, corrections);
   const ok = new Map(approved.map((a) => [`${a.entity_id}|${a.role}|${a.person}`, a]));
   const byEntity = new Map();
@@ -125,28 +143,47 @@ export function gate(rawCandidates, approved, factbookText = factbookLeaders, co
     if (!byEntity.has(c.entity_id)) byEntity.set(c.entity_id, []);
     byEntity.get(c.entity_id).push(c);
   }
+  for (const entityId of previous.keys()) if (!byEntity.has(entityId) && !SKIP.has(entityId)) byEntity.set(entityId, []);
   const rows = new Map();
   const review = [];
   for (const [entityId, cs] of byEntity) {
     const fb = factbookText(entityId);
+    const prev = previous.get(entityId);
     // Compared role by role, so a president who became prime minister still needs a check.
     const status = (c) => (c.via === 'checked' ? 'corrected' : ok.has(`${entityId}|${c.role}|${c.person}`) ? 'approved' : fb[c.role] && namedIn(c.name, fb[c.role]) ? 'matches_factbook' : null);
     const pending = cs.filter((c) => !status(c));
-    if (pending.length) {
+    const missing = [...rolesOf(prev)].filter((role) => !cs.some((c) => c.role === role));
+    if (pending.length || missing.length) {
       review.push(...pending.map((c) => ({ ...c, reason: fb[c.role] ? 'differs from the Factbook final edition (Feb 2026)' : 'no Factbook leader to compare' })));
+      review.push(...missing.map((role) => ({ entity_id: entityId, role, person: null, name: null, reason: 'Wikidata returned nobody for this role; the last published leaders are kept', published: prev.value.items.map((i) => i.text).join('; ') })));
+      if (prev) rows.set(entityId, [prev]);
       continue;
     }
-    // An approval may correct the start date (Wikidata sometimes has the nomination date).
-    for (const c of cs) { const a = ok.get(`${entityId}|${c.role}|${c.person}`); if (a?.start) c.start = a.start; }
+    // An approval may correct the start date (Wikidata sometimes has the nomination date). It
+    // also fixes the name: labels get vandalised (on 23 December 2026 the item of Nepal's
+    // prime minister was relabelled with the name of Kathmandu's acting mayor for nine hours).
+    for (const c of cs) {
+      const a = ok.get(`${entityId}|${c.role}|${c.person}`);
+      if (a?.start) c.start = a.start;
+      if (a?.name) c.name = a.name;
+    }
     const hos = cs.find((c) => c.role === 'hos');
     const hog = cs.find((c) => c.role === 'hog');
     const since = (c) => (c.start ? `, since ${longDate(c.start)}` : '');
+    // Wikidata sometimes finds the same person only through the country's direct statement,
+    // which has no office title: keep the title published last time for that person.
+    const label = (c, role) => {
+      const fresh = officeLabel(c, role);
+      if (c.office) return fresh;
+      const old = (prev?.value?.items ?? []).find((i) => i.text.replace(/,\s*since\b.*$/i, '') === c.name && i.label.toLowerCase().endsWith(`(${role})`));
+      return old?.label ?? fresh;
+    };
     const items = [];
     if (hos && hog && (hos.person === hog.person || hos.name === hog.name)) {
-      items.push({ label: officeLabel(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
+      items.push({ label: label(hos, 'head of state and government'), text: `${hos.name}${since(hos)}` });
     } else {
-      if (hos) items.push({ label: officeLabel(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
-      if (hog) items.push({ label: officeLabel(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
+      if (hos) items.push({ label: label(hos, 'head of state'), text: `${hos.name}${since(hos)}` });
+      if (hog) items.push({ label: label(hog, 'head of government'), text: `${hog.name}${since(hog)}` });
     }
     const checked = cs.some((c) => status(c) === 'approved');
     const fix = cs.find((c) => c.via === 'checked');
@@ -190,10 +227,16 @@ async function main() {
     }
     writeJson(`${DIR}/candidates.json`, pickCandidates(bindings));
   }
-  const { rows, review } = gate(readIf(`${DIR}/candidates.json`, []), readIf(`${DIR}/approved.json`, []), factbookLeaders, readIf(`${DIR}/corrections.json`, []));
+  const previous = new Map();
+  const obsDir = path.join(ROOT, DIR, 'observations');
+  if (fs.existsSync(obsDir)) for (const f of fs.readdirSync(obsDir)) {
+    const row = JSON.parse(fs.readFileSync(path.join(obsDir, f), 'utf8')).find((r) => r.field_key === 'government.leaders');
+    if (row) previous.set(f.replace(/\.json$/, ''), row);
+  }
+  const { rows, review } = gate(readIf(`${DIR}/candidates.json`, []), readIf(`${DIR}/approved.json`, []), factbookLeaders, readIf(`${DIR}/corrections.json`, []), previous);
   writeJson(`${DIR}/review.json`, review);
-  // Leaders are a snapshot: keep the old row (and its date) when nobody changed.
-  const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key, preserve: ['period', 'as_of', 'retrieved_at', 'release'] });
+  // Leaders are a snapshot: keep the old row (its dates and note) when nobody changed.
+  const res = writeObservations(SOURCE, rows, { keyOf: (r) => r.field_key, preserve: ['period', 'as_of', 'retrieved_at', 'release', 'note'] });
   writeJson(`${DIR}/source.json`, {
     id: SOURCE,
     publisher: 'Wikidata (Wikimedia Foundation, community-edited)',

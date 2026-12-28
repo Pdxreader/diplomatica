@@ -1,0 +1,28 @@
+{
+ "entity_id": "netherlands",
+ "iso2": "NL",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"Midden","name":"Midden",
+   "add": [],
+   "remove": []},
+  {"code":"Noord","name":"Noord",
+   "add": [],
+   "remove": []},
+  {"code":"Zuid","name":"Zuid",
+   "add": [],
+   "remove": []}
+ ]
+}

@@ -52,6 +52,13 @@ export function entityOf(a) {
   return FOLD[c] ?? byIso2.get(c) ?? null;
 }
 
+// Official renamings OurAirports has not caught up with.
+const RENAMED = {
+  // https://www.mot.gov.gh/10/16/1/328/government-reverts-kotoka-international-airport-to-accra-international-airport
+  DGAA: ['Kotoka International Airport', 'Accra International Airport'],
+};
+const currentName = (a) => (RENAMED[a.ident]?.[0] === a.name ? { ...a, name: RENAMED[a.ident][1] } : a);
+
 const TYPES = ['large_airport', 'medium_airport', 'small_airport', 'heliport', 'seaplane_base'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ORDER = ['large', 'medium', 'small', 'seaplane', 'heliport'];
@@ -68,8 +75,20 @@ export function longestRunways(csv) {
   return m;
 }
 
+// Records that OurAirports volunteers have marked as duplicates but not yet closed
+// ("[Duplicate] ...", "(Duplicate)YEG", "(Misplaced duplicate?) ..."), and stub
+// records named only with another airport's IATA code (CA-1292 "YEG"). Left out of
+// counts, lists and maps; reported upstream instead.
+export function junkRecords(list) {
+  const iata = new Set(list.map((a) => a.iata_code).filter(Boolean));
+  return new Set(list.filter((a) => /duplicate/i.test(a.name)
+    || (iata.has(a.name.trim()) && a.iata_code !== a.name.trim())).map((a) => a.ident));
+}
+
 export function build(csv, runways = new Map()) {
-  const list = parseCsv(csv).filter((a) => TYPES.includes(a.type));
+  const all = parseCsv(csv).filter((a) => TYPES.includes(a.type)).map(currentName);
+  const junk = junkRecords(all);
+  const list = all.filter((a) => !junk.has(a.ident));
   const by = new Map();
   for (const a of list) {
     const id = entityOf(a);

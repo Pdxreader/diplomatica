@@ -5,17 +5,18 @@
 // Runs as a Cloudflare Pages Function (functions/mcp.js). `loadJson(path)` reads a
 // file of the built site, e.g. loadJson('/v1/entities.json'); tests pass one that reads dist/.
 
-import { authenticate } from '../api/keys.js';
-import { planOf, trimCalendar, trimAdvisoryIndex, trimAdvisoryPlace, holidayYearAllowed, PRICING_URL, CONTACT_EMAIL } from '../lib/plans.js';
+import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion, placeCode } from '../lib/subdivisions.js';
+import { resolveCiaLink } from '../lib/cia-links.js';
+import { linkResult } from '../api/cia-link.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.5.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: get_holiday_calendar gives a country's public holidays and working days for the current year. get_travel_advisories gives the latest US and UK advice on one 1-4 scale. With a Builder or Business API key (sent as an Authorization: Bearer header), is_working_day, add_working_days and count_working_days do business-day math with observed holidays and make-up working days (China's 调休), get_holiday_calendar covers more years, get_travel_advisories adds Canada, Japan and the Netherlands with a consensus level, and get_advisory_history lists past levels; plans at https://diplomatica.io/pricing/. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant.
+For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy.
 When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -66,44 +67,51 @@ export const TOOLS = [
   {
     name: 'is_working_day',
     title: 'Is it a working day?',
-    description: 'Whether a date is a working day in a country, and why (weekend, public holiday, observed substitute day, swapped day off, or make-up working day on a weekend, as with China\'s 调休). Says whether the year is predicted from rules or confirmed by an official notice, with the source. Needs a Builder or Business API key (https://diplomatica.io/pricing/).',
-    inputSchema: { type: 'object', required: ['country', 'date'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "china", "CN".' }, date: { type: 'string', description: 'Date as YYYY-MM-DD, e.g. "2027-01-31".' } } },
+    description: 'Whether a date is a working day in a country or one of its states or provinces, and why (weekend, public holiday, observed substitute day, swapped day off, or make-up working day on a weekend, as with China\'s 调休). Says whether the year is predicted from rules or confirmed by an official notice, with the source.',
+    inputSchema: { type: 'object', required: ['country', 'date'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "china", "CN", or a state or province as an ISO 3166-2 code, e.g. "US-CA".' }, date: { type: 'string', description: 'Date as YYYY-MM-DD, e.g. "2027-01-31".' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Is it a working day?', ...READ_ONLY },
   },
   {
     name: 'add_working_days',
     title: 'Add working days',
-    description: 'The date that is N working days after (or, with negative N, before) a start date in a country, skipping weekends and public holidays and counting make-up working days. The start date is not counted. Needs a Builder or Business API key (https://diplomatica.io/pricing/).',
-    inputSchema: { type: 'object', required: ['country', 'date', 'days'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, date: { type: 'string', description: 'Start date, YYYY-MM-DD.' }, days: { type: 'integer', minimum: -2500, maximum: 2500, description: 'Working days to add (negative to go back).' } } },
+    description: 'The date that is N working days after (or, with negative N, before) a start date in a country, skipping weekends and public holidays and counting make-up working days. The start date is not counted.',
+    inputSchema: { type: 'object', required: ['country', 'date', 'days'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, date: { type: 'string', description: 'Start date, YYYY-MM-DD.' }, days: { type: 'integer', minimum: -2500, maximum: 2500, description: 'Working days to add (negative to go back).' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Add working days', ...READ_ONLY },
   },
   {
     name: 'count_working_days',
     title: 'Count working days',
-    description: 'How many working days fall between two dates (both included) in a country, with the holidays and make-up working days in the range. Needs a Builder or Business API key (https://diplomatica.io/pricing/).',
-    inputSchema: { type: 'object', required: ['country', 'start', 'end'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, start: { type: 'string', description: 'First date, YYYY-MM-DD.' }, end: { type: 'string', description: 'Last date, YYYY-MM-DD.' } } },
+    description: 'How many working days fall between two dates (both included) in a country, with the holidays and make-up working days in the range.',
+    inputSchema: { type: 'object', required: ['country', 'start', 'end'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, start: { type: 'string', description: 'First date, YYYY-MM-DD.' }, end: { type: 'string', description: 'Last date, YYYY-MM-DD.' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Count working days', ...READ_ONLY },
   },
   {
     name: 'get_holiday_calendar',
     title: 'Get a holiday calendar',
-    description: 'A country\'s business-day calendar for one year: public holidays, observed and swapped days off, make-up working days, the weekend, the working-day count, and whether the year is predicted or confirmed by an official notice. Free for the current year; other years need a Builder or Business API key (https://diplomatica.io/pricing/).',
-    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, year: { type: 'integer', description: 'Year, e.g. 2027. Defaults to the current year.' } } },
+    description: 'A country\'s (or a state\'s or province\'s) business-day calendar for one year: public holidays, observed and swapped days off, make-up working days, the weekend, the working-day count, and whether the year is predicted or confirmed by an official notice. For a country with regional calendars, also lists its regions and the holidays that only some regions keep.',
+    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, year: { type: 'integer', description: 'Year, e.g. 2027. Defaults to the current year.' }, region: { type: 'string', description: 'Optional state, province or region: code ("CA"), ISO 3166-2 code ("US-CA") or name ("California", "Bayern"). get_holiday_calendar lists the regions of a country.' } } },
     annotations: { title: 'Get a holiday calendar', ...READ_ONLY },
   },
   {
     name: 'get_travel_advisories',
     title: 'Get travel advisories',
-    description: 'Current travel advice for a country on one shared 1-4 scale (1 normal precautions to 4 do not travel), each with its own wording and a link to the full advice. Free: the US and UK governments. With a Builder or Business API key (https://diplomatica.io/pricing/): also Canada, Japan and the Netherlands, and the median (consensus) level. Without a country, lists places at or above min_level.',
-    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty to list places.' }, min_level: { type: 'integer', minimum: 1, maximum: 4, default: 4, description: 'When listing, only places at or above this level (default 4): the median level with a paid key, the higher of the US and UK levels without one.' } } },
+    description: 'Current travel advice for a country from the US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese governments, each on its own scale and on one shared 1-4 scale (1 normal precautions to 4 do not travel), with the median level and links to the full advice. Without a country, lists places at or above min_level.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty to list places.' }, min_level: { type: 'integer', minimum: 1, maximum: 4, default: 4, description: 'When listing, only places whose median level is at least this (default 4).' } } },
     annotations: { title: 'Get travel advisories', ...READ_ONLY },
   },
   {
     name: 'get_advisory_history',
     title: 'Get travel advisory history',
-    description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government. Needs a Builder or Business API key (https://diplomatica.io/pricing/).',
+    description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government.',
     inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
     annotations: { title: 'Get travel advisory history', ...READ_ONLY },
+  },
+  {
+    name: 'get_advisory_alerts',
+    title: 'Get travel advisory alerts',
+    description: 'Recent changes to government travel advice (US, UK, Canada, Japan, Netherlands, New Zealand, France, Taiwan), newest first: a level raised or lowered, parts of a country given a different level, or advice reissued with a new date. Each alert has both levels, the government\'s own wording, dates and a link to the full advice, plus the address of a free RSS feed for the country.',
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty for every country.' }, since: { type: 'string', description: 'Only alerts found on or after this date, YYYY-MM-DD.' }, levels_only: { type: 'boolean', default: false, description: 'Only level changes (raised, lowered, regional), not reissued advice.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: 'How many alerts (1-100, default 20).' } } },
+    annotations: { title: 'Get travel advisory alerts', ...READ_ONLY },
   },
   {
     name: 'get_food_trade',
@@ -119,6 +127,13 @@ export const TOOLS = [
     inputSchema: { type: 'object', required: ['place'], properties: { place: { type: 'string', description: 'Country id, name or ISO code ("japan", "DE"), a city with its own page ("new-york", "Sydney"), an IANA zone ("America/Chicago") or "UTC". Countries use their capital\'s zone.' }, at: { type: 'string', description: 'Instant to convert, ISO 8601 with an offset or Z, e.g. "2027-01-20T15:00:00Z". Defaults to now.' } } },
     annotations: { title: 'Get local time', ...READ_ONLY },
   },
+  {
+    name: 'resolve_cia_factbook_link',
+    title: 'Fix a dead CIA World Factbook link',
+    description: 'Turn an old CIA World Factbook link (any cia.gov or odci.gov Factbook URL from the 1990s to 2026, or an Internet Archive copy of one) into the matching Diplomatica page for the same country, field or ranking, with an Internet Archive link to the old page, the edition it pointed to and a citation.',
+    inputSchema: { type: 'object', required: ['url'], properties: { url: { type: 'string', description: 'The old link, e.g. "https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html" or "https://www.cia.gov/the-world-factbook/field/population/".' } } },
+    annotations: { title: 'Fix a dead CIA World Factbook link', ...READ_ONLY },
+  },
 ];
 
 const KEY_FIELDS = ['intro.background', 'government.capital', 'government.country_name', 'government.government_type', 'government.executive_branch', 'people.population', 'geography.area', 'people.languages', 'people.religions', 'government.leaders', 'economy.gdp_nominal', 'economy.gdp_ppp', 'economy.gdp_per_capita_ppp', 'economy.gdp_growth_real', 'economy.exchange_rates', 'geography.location', 'geography.land_boundaries', 'derived.population_density'];
@@ -127,6 +142,13 @@ class ToolError extends Error {}
 
 // Letters of every script count, so names in Japanese, Arabic or Korean match too.
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+// How many rows to return: a whole number from 1 to max. Clients do not always keep to the
+// schema, and slice(0, -1) would return nearly everything. Anything that is not a number gets the default.
+function rowLimit(limit, max, fallback = 10) {
+  const n = limit == null || limit === '' ? NaN : Math.trunc(Number(limit));
+  return Number.isNaN(n) ? fallback : Math.min(max, Math.max(1, n));
+}
 
 // A fact in the compact shape agents need.
 function slim(f, rank) {
@@ -142,10 +164,7 @@ function slim(f, rank) {
   return out;
 }
 
-// auth comes from src/api/keys.js authenticate(); without it the server answers as Free.
-export function createServer(loadJson, auth = { plan: planOf('free'), key: null }, now = () => Date.now()) {
-  const plan = auth.plan ?? planOf('free');
-  const needPaid = (what) => { if (!plan.workdays) throw new ToolError(`${what} needs a Builder or Business API key. Send it as an "Authorization: Bearer dpk_..." header when you connect to https://diplomatica.io/mcp. Plans: ${PRICING_URL}. Free sandbox keys for testing: ${CONTACT_EMAIL}.`); };
+export function createServer(loadJson) {
   const cache = new Map();
   const get = (p) => { if (!cache.has(p)) cache.set(p, loadJson(p)); return cache.get(p); };
   const entities = async () => (await get('/v1/entities.json')).data;
@@ -155,7 +174,7 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
     const list = await entities();
     const n = norm(q);
     // Names in other languages ("日本", "Alemania", "ألمانيا") match too.
-    const local = (e) => Object.values(e.names ?? {}).map(norm);
+    const local = (e) => [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
     const hit = list.find((e) => e.id === q || norm(e.id) === n || norm(e.name) === n || (e.iso3 && e.iso3.toLowerCase() === n) || (e.iso2 && e.iso2.toLowerCase() === n))
       ?? (n ? list.find((e) => local(e).includes(n)) : undefined)
       ?? list.find((e) => norm(e.name).startsWith(n));
@@ -174,19 +193,43 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
     return { body, all: Object.values(body.facts).flat() };
   }
 
-  async function calendarFor(q) {
-    const e = await findEntity(q);
+  async function calendarFor(q, region) {
+    const place = splitPlace(q);
+    let e;
+    try { e = await findEntity(q); } catch (err) { if (!place) throw err; }
+    if (place && (!e || e.iso2?.toLowerCase() !== String(q).toLowerCase())) { e = await findEntity(place.country); region = region || place.region; }
     let raw;
     try { raw = await get(`/v1/calendars/${e.id}.json`); } catch { throw new ToolError(`No business-day calendar for ${e.name}.`); }
-    raw = trimCalendar(raw, plan.id, now());
-    return { raw, cal: makeCalendar(raw) };
+    let file = null;
+    if (raw.subdivisions) { try { file = await get(`/v1/calendars/${e.id}/subdivisions.json`); } catch { file = null; } }
+    if (region != null && region !== '') {
+      if (!file) throw new ToolError(`No regional calendars for ${e.name}; only the national calendar.`);
+      if (!isNationalRegion(file, region)) {
+        const r = findSubdivision(file, region);
+        if (!r) throw new ToolError(`No region "${region}" in ${e.name}. Known: ${regionList(file).map((x) => `${x.place} (${x.name})`).join(', ')}.`);
+        raw = mergeSubdivision(raw, file, r);
+      }
+    }
+    return { raw, cal: makeCalendar(raw), file };
   }
   // Business-day answers carry the calendar's status and sources for the years they touch.
   function withCalendar(raw, cal, a, b, body) {
     const years = statusesBetween(cal, a, b);
-    return { country: raw.entity.name, id: raw.entity.id, ...body, status: years,
+    return { country: raw.entity.name, id: raw.entity.id, ...(raw.subdivision?.place ? { region: raw.subdivision.name, place: raw.subdivision.place } : {}), ...body, status: years,
       sources: Object.keys(years).map((y) => raw.years.find((x) => x.year === +y)).filter(Boolean).map((y) => ({ year: y.year, status: y.status, source: raw.sources[y.source_id]?.name, license: raw.sources[y.source_id]?.license?.name, url: y.notice?.url ?? raw.sources[y.source_id]?.url })),
       calendar: raw.url, cite: raw.cite };
+  }
+
+  // Holidays that only some regions keep in one year, grouped by holiday: "Farmworkers Day: US-CA".
+  function regionalSummary(file, y) {
+    const by = new Map();
+    for (const r of file.subdivisions) for (const d of r.add) {
+      if (!d.date.startsWith(String(y)) || d.kind === 'observed') continue;
+      const k = `${d.date}|${d.name}`;
+      if (!by.has(k)) by.set(k, { date: d.date, name: d.name, kind: d.kind, places: [] });
+      by.get(k).places.push(placeCode(file.iso2, r));
+    }
+    return [...by.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
 
   const tools = {
@@ -196,14 +239,14 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
       const score = (e) => {
         if (!n) return 1;
         const name = norm(e.name);
-        const local = Object.values(e.names ?? {}).map(norm);
+        const local = [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
         if (name === n || e.id === n || e.iso3?.toLowerCase() === n || e.iso2?.toLowerCase() === n || local.includes(n)) return 4;
         if (name.startsWith(n) || local.some((x) => x.startsWith(n))) return 3;
         if (name.includes(n)) return 2;
         if (norm(e.region).includes(n) || norm(e.capital).includes(n)) return 1;
         return 0;
       };
-      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(limit, 261)).map(([, e]) => e);
+      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, rowLimit(limit, 261)).map(([, e]) => e);
       return { count: hits.length, results: hits.map(({ api, names, ...e }) => e) };
     },
     async get_country({ country, categories }) {
@@ -235,7 +278,7 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
       if (!f.rankable) throw new ToolError(`Field "${f.key}" is not numeric, so it cannot be ranked. Use list_fields with rankable_only.`);
       const r = await get(`/v1/fields/${f.key}/ranking.json`);
       const rows = order === 'asc' ? [...r.data].reverse() : r.data;
-      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, Math.min(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
+      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, rowLimit(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
     },
     async recent_changes({ country, type, limit = 10 }) {
       const m = await get('/v1/monitor.json');
@@ -249,54 +292,65 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
           url: ev.url, cite: ev.cite,
         };
       };
-      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, Math.min(limit, 50)).map(pick) };
+      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, rowLimit(limit, 50)).map(pick) };
     },
-    async is_working_day({ country, date }) {
-      needPaid('Business-day math (is_working_day)');
-      const { raw, cal } = await calendarFor(country);
+    async is_working_day({ country, region, date }) {
+      const { raw, cal } = await calendarFor(country, region);
       return withCalendar(raw, cal, date, date, dayInfo(cal, date));
     },
-    async add_working_days({ country, date, days }) {
-      needPaid('Business-day math (add_working_days)');
-      const { raw, cal } = await calendarFor(country);
+    async add_working_days({ country, region, date, days }) {
+      const { raw, cal } = await calendarFor(country, region);
       const r = addWorkingDays(cal, date, Number(days));
       return withCalendar(raw, cal, date, r.date, { date, days: Number(days), result: r.date, result_day: r.info, holidays_skipped: r.skipped });
     },
-    async count_working_days({ country, start, end }) {
-      needPaid('Business-day math (count_working_days)');
-      const { raw, cal } = await calendarFor(country);
+    async count_working_days({ country, region, start, end }) {
+      const { raw, cal } = await calendarFor(country, region);
       return withCalendar(raw, cal, start, end, countWorkingDays(cal, start, end));
     },
-    async get_holiday_calendar({ country, year }) {
-      const { raw } = await calendarFor(country);
-      const y = Number(year ?? new Date(now()).getUTCFullYear());
+    async get_holiday_calendar({ country, region, year }) {
+      const { raw, file } = await calendarFor(country, region);
+      const y = Number(year ?? new Date().getUTCFullYear());
       const info = raw.years.find((x) => x.year === y);
-      if (!info && !holidayYearAllowed(plan.id, y, now())) throw new ToolError(`${y} needs ${plan.id === 'free' ? 'a Builder or Business' : 'a Business'} API key (${PRICING_URL}); this plan covers ${raw.years.map((x) => x.year).join(', ')}. The holidays are also on the free web page ${SITE}/holidays/${raw.entity.id}/${y}/ where that year is published.`);
       if (!info) throw new ToolError(`The ${raw.entity.name} calendar covers ${raw.years.map((x) => x.year).join(', ')}.`);
       const src = raw.sources[info.source_id];
-      return { country: raw.entity.name, id: raw.entity.id, year: y, plan: plan.id, status: info.status, weekend: raw.weekend_names, working_days: info.working_days,
+      return { country: raw.entity.name, id: raw.entity.id, year: y, status: info.status, weekend: raw.weekend_names, working_days: info.working_days,
         days: raw.days.filter((d) => d.date.startsWith(String(y))).map(({ source_id, license_id, ...d }) => d),
-        source: src?.name, license: src?.license?.name, url: info.notice?.url ?? src?.url, notice: info.notice, calendar: raw.url, cite: raw.cite };
+        source: src?.name, license: src?.license?.name, url: info.notice?.url ?? src?.url, notice: info.notice, calendar: raw.url, cite: raw.cite,
+        ...(raw.subdivision?.place ? { region: raw.subdivision.name, place: raw.subdivision.place, national_calendar: raw.national_calendar } : {}),
+        ...(file && !raw.subdivision?.place ? { regional_holidays: regionalSummary(file, y), regions: regionList(file), regional_calendars: file.url } : {}) };
     },
     async get_travel_advisories({ country, min_level = 4 }) {
-      const all = trimAdvisoryIndex(await get('/v1/advisories.json'), plan.id);
-      const levelOf = (p) => p.consensus?.level ?? Math.max(0, ...p.advisories.map((a) => a.level ?? 0));
+      const all = await get('/v1/advisories.json');
       if (country) {
         const e = await findEntity(country);
         const p = all.data.find((x) => x.entity_id === e.id);
         if (!p) throw new ToolError(`No travel advisories for ${e.name}.`);
-        return { ...p, scale: all.scale, retrieved_at: all.retrieved_at, sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), plan: all.plan, cite: all.cite };
+        return { ...p, scale: all.scale, retrieved_at: all.retrieved_at, sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite };
       }
-      const list = all.data.filter((p) => levelOf(p) >= min_level).sort((a, b) => levelOf(b) - levelOf(a) || a.name.localeCompare(b.name));
-      return { min_level, plan: all.plan, count: list.length, scale: all.scale, retrieved_at: all.retrieved_at, page: all.page, results: list.map((p) => ({ country: p.name, id: p.entity_id, ...(p.consensus ? { consensus: p.consensus } : { level: levelOf(p) }), advisories: p.advisories.map((a) => ({ government: a.government, level: a.level, native_text: a.native_text, url: a.url })) })) };
+      const list = all.data.filter((p) => (p.consensus?.level ?? 0) >= min_level).sort((a, b) => b.consensus.level - a.consensus.level || a.name.localeCompare(b.name));
+      return { min_level, count: list.length, scale: all.scale, retrieved_at: all.retrieved_at, page: all.page, results: list.map((p) => ({ country: p.name, id: p.entity_id, consensus: p.consensus, advisories: p.advisories.map((a) => ({ government: a.government, level: a.level, native_text: a.native_text, url: a.url })) })) };
     },
     async get_advisory_history({ country, issuer, since }) {
-      needPaid('Travel advisory history (get_advisory_history)');
       const e = await findEntity(country);
       let p;
-      try { p = trimAdvisoryPlace(await get(`/v1/advisories/${e.id}.json`), plan.id, now()); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
+      try { p = await get(`/v1/advisories/${e.id}.json`); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
       const keep = (x, d) => (!issuer || x.issuer === issuer) && (!since || d >= since);
       return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
+    },
+    async get_advisory_alerts({ country, since, levels_only = false, issuer, limit = 20 }) {
+      if (since && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new ToolError('since must be YYYY-MM-DD.');
+      const all = await get('/v1/advisories/alerts.json');
+      const e = country ? await findEntity(country) : null;
+      if (e && !all.names[e.id]) throw new ToolError(`No travel advisories for ${e.name}.`);
+      const list = all.data.filter((a) => (!e || a.entity_id === e.id) && (!since || a.date >= since) && (!issuer || a.issuer === issuer) && (!levels_only || a.kind !== 'updated'));
+      const gov = Object.fromEntries(all.issuers.map((i) => [i.id, i.government]));
+      const n = rowLimit(limit, 100, 20);
+      return {
+        ...(e ? { country: e.name, id: e.id } : {}), count: list.length, history_since: all.history_since, retrieved_at: all.retrieved_at, kinds: all.kinds, scale: all.scale,
+        results: list.slice(0, n).map((a) => ({ ...a, country: all.names[a.entity_id]?.en ?? a.entity_id, government: gov[a.issuer] ?? a.issuer })),
+        feed: e ? `${SITE}/v1/advisories/alerts/${e.id}.xml` : all.feeds.rss, page: e ? `${SITE}/travel-advisories/alerts/#${e.id}` : all.page,
+        sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite,
+      };
     },
     async get_food_trade({ country, crop, measure = 'production', limit = 10 }) {
       const slug = crop ? String(crop).toLowerCase().replace(/_/g, '-') : null;
@@ -314,7 +368,7 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
       }
       if (c) {
         const m = ['production', 'consumption', 'imports', 'exports'].includes(measure) ? measure : 'production';
-        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, Math.min(200, Math.max(1, limit))), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
+        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, rowLimit(limit, 200)), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
       }
       const hub = await get('/v1/food.json');
       return { marketing_year: hub.marketing_year, crops: hub.crops, source: hub.source.publisher + ', ' + hub.source.dataset, license: hub.source.license, retrieved_at: hub.retrieved_at, notes: hub.notes, url: `${SITE}/food/`, cite: hub.cite };
@@ -356,6 +410,13 @@ export function createServer(loadJson, auth = { plan: planOf('free'), key: null 
         note: 'Local time is computed with the server\'s copy of the IANA tz rules; offsets, daylight saving dates and holidays are from the cited sources.',
         cite: t.cite,
       };
+    },
+    async resolve_cia_factbook_link({ url }) {
+      if (!url || String(url).length > 2000) throw new ToolError('Pass one old CIA World Factbook link (under 2000 characters).');
+      const M = await get('/v1/cia-factbook-links.json');
+      const r = linkResult(resolveCiaLink(String(url), M), M);
+      if (r.error) throw new ToolError(`${r.error} Pass a link that starts with https://www.cia.gov/ (or an Internet Archive copy of one).`);
+      return r;
     },
     async list_fields({ category, query, rankable_only = false }) {
       const n = norm(query);
@@ -401,7 +462,7 @@ const CORS = {
   'X-Content-Type-Options': 'nosniff',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization, X-API-Key, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID',
   'Access-Control-Expose-Headers': 'Mcp-Session-Id',
 };
 const json = (body, status = 200) => new Response(body == null ? null : JSON.stringify(body), { status, headers: { ...CORS, ...(body == null ? {} : { 'Content-Type': 'application/json' }) } });
@@ -410,7 +471,8 @@ const MAX_BODY = 64 * 1024;
 const MAX_BATCH = 20;
 
 // HTTP entry point: POST JSON-RPC in, JSON out. No sessions, no server-sent events.
-export async function handleRequest(request, loadJson, env) {
+// onMessage (optional) sees the parsed JSON-RPC body, for anonymous usage counts.
+export async function handleRequest(request, loadJson, onMessage) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ name: SERVER_INFO.title, description: 'MCP server (Streamable HTTP). Connect an MCP client to this URL; it accepts JSON-RPC over POST.', docs: `${SITE}/mcp-server/` }), { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Content-Type': 'application/json' } });
@@ -424,10 +486,8 @@ export async function handleRequest(request, loadJson, env) {
     if (text.length > MAX_BODY) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `Request body over ${MAX_BODY} bytes` } }, 413);
     msg = JSON.parse(text);
   } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
-  // No key = Free. A bad key is refused (401) so a client with a typo finds out at connect time.
-  const auth = await authenticate(request, env);
-  if (auth.error) return json({ jsonrpc: '2.0', id: null, error: { code: -32001, message: auth.error.message } }, 401);
-  const server = createServer(loadJson, auth);
+  if (onMessage) { try { onMessage(msg); } catch { /* never break a call */ } }
+  const server = createServer(loadJson);
   if (Array.isArray(msg)) {
     if (msg.length > MAX_BATCH) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } }, 400);
     const out = (await Promise.all(msg.map(server.handle))).filter(Boolean);

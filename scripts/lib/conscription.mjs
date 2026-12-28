@@ -20,7 +20,7 @@ export const CONSCRIPTION = {
   bolivia: ['S', 12], 'bosnia-and-herzegovina': ['V'], botswana: ['V'], brazil: ['S', 12], brunei: ['V'],
   bulgaria: ['V'], 'burkina-faso': ['V'], burma: ['C', 24], burundi: ['V'], 'cabo-verde': ['S', 14],
   cameroon: ['V'], canada: ['V'], 'central-african-republic': ['V'], chad: ['C', 18], chile: ['S'],
-  china: ['S', 24], colombia: ['C', 12], comoros: ['V'], 'cote-divoire': ['N'], croatia: ['V'],
+  china: ['S', 24], colombia: ['C', 12], comoros: ['V'], 'cote-divoire': ['N'], croatia: ['C', 2],
   cuba: ['C', 24], cyprus: ['C', 14], czechia: ['V'], denmark: ['C', 11], djibouti: ['V'],
   'dominican-republic': ['V'], ecuador: ['V'], egypt: ['C', 14], 'el-salvador': ['S'], 'equatorial-guinea': ['S', 24],
   eritrea: ['C', 18], estonia: ['C', 8], eswatini: ['V'], ethiopia: ['V'], fiji: ['V'],
@@ -47,6 +47,14 @@ export const CONSCRIPTION = {
   'trinidad-and-tobago': ['V'], tunisia: ['C', 12], turkey: ['C', 6], turkmenistan: ['C', 24], uganda: ['V'],
   ukraine: ['C', 18], 'united-arab-emirates': ['C', 11], 'united-kingdom': ['V'], 'united-states': ['V'], uruguay: ['V'],
   uzbekistan: ['C', 12], vietnam: ['C', 24], zambia: ['V'], zimbabwe: ['V'],
+};
+
+// Countries whose law changed after the Factbook text: the year and the source of the code above.
+export const CONSCRIPTION_UPDATE = {
+  croatia: {
+    period: '2026', url: 'https://www.morh.hr/en/croatia-introduces-mandatory-military-service/', release: 'Croatian Ministry of Defence: Croatia introduces mandatory military service',
+    note: 'Classified by Diplomatica from the Croatian Ministry of Defence: two months of basic military training became compulsory for men in 2026. The CIA World Factbook text, written in 2025, announced the change.',
+  },
 };
 
 export const CONSCRIPTION_LABEL = {

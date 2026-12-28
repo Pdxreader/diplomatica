@@ -4,6 +4,8 @@ import Search from '../components/Search.astro';
 import HomeMap from '../components/home/HomeMap.astro';
 import HomeStats from '../components/home/HomeStats.astro';
 import HomeTrust from '../components/home/HomeTrust.astro';
+import HomeFreshness from '../components/home/HomeFreshness.astro';
+import { siteUpdated } from '../lib/changes.js';
 import HomeCards from '../components/home/HomeCards.astro';
 import { getEntities, getFields, SITE } from '../lib/data.js';
 
@@ -19,6 +21,7 @@ const jsonld = [{
   name: 'Diplomatica Factbook: country facts you can cite',
   description,
   isPartOf: { '@id': `${SITE}/#website` },
+  dateModified: siteUpdated().date ?? undefined,
   about: { '@id': `${SITE}/data/#catalog` },
 }];
 ---
@@ -34,6 +37,7 @@ const jsonld = [{
   </section>
 
   <HomeStats />
+  <HomeFreshness />
   <HomeTrust />
 
   <h2 style="margin-top:8px;font-size:1.2rem">Popular countries</h2>

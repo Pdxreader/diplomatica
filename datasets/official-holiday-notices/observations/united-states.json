@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "united-states",
+  "period": "2027",
+  "as_of": "2026-12-23",
+  "source_id": "official-holiday-notices",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "retrieved_at": "2026-12-23",
+  "release": "U.S. Office of Personnel Management: Federal holidays 2027",
+  "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/?year=2027",
+  "field_key": "travel.calendar_status",
+  "value": {
+   "text": "Confirmed by U.S. Office of Personnel Management: Federal holidays 2027"
+  },
+  "value_num": null,
+  "unit": null,
+  "note": null
+ }
+]

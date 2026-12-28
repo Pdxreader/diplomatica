@@ -2,8 +2,8 @@
  {
   "entity_id": "liechtenstein",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-08-11",
-  "as_of": "2026-08-11",
+  "period": "2026-12-18",
+  "as_of": "2026-12-18",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 0,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (11 August 2026): Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page).",
-  "release": "FCDO travel advice: Liechtenstein travel advice, updated 11 August 2026",
+  "note": "Latest FCDO update (18 December 2026): Updated information about EES EU-Schengen entry requirements ('Entry requirements' page).",
+  "release": "FCDO travel advice: Liechtenstein travel advice, updated 18 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/liechtenstein"
  }
 ]

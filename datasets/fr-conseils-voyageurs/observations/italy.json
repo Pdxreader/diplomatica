@@ -1,0 +1,21 @@
+[
+ {
+  "entity_id": "italy",
+  "field_key": "travel.fr_vigilance_colour",
+  "period": "2026-05-22",
+  "as_of": "2026-05-22",
+  "source_id": "fr-conseils-voyageurs",
+  "license_id": "etalab-2.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-18",
+  "value": {
+   "text": "Green: normal vigilance (vigilance normale)"
+  },
+  "value_num": 1,
+  "unit": "colour (1-4)",
+  "note": "French Ministry for Europe and Foreign Affairs vigilance colour, the highest for any zone of the country: green (1) normal vigilance, yellow (2) increased vigilance, orange (3) advised against except for compelling reasons, red (4) formally advised against. Read by Diplomatica from the zone wording of the Conseils aux voyageurs security page.",
+  "release": "Conseils aux voyageurs, Italie: sécurité, mis à jour le 22 May 2026",
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-securite",
+  "regional": false
+ }
+]

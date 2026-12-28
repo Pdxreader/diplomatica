@@ -15,7 +15,7 @@ test('guide text exists in English and every translated language, with the same 
   const en = shape(guideStrings('en'));
   for (const l of translatedLangs()) {
     assert.deepEqual(shape(guideStrings(l)), en, `guide strings for ${l} differ from English`);
-    for (const k of ['cite', 'ai', 'factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub']) assert.notEqual(guideStrings(l)[k].h1, guideStrings('en')[k].h1, `${l} ${k} is not translated`);
+    for (const k of ['cite', 'ai', 'factbook', 'fixlinks', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub']) assert.notEqual(guideStrings(l)[k].h1, guideStrings('en')[k].h1, `${l} ${k} is not translated`);
   }
 });
 

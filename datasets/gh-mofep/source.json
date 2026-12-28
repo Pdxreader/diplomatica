@@ -1,0 +1,11 @@
+{
+  "id": "gh-mofep",
+  "publisher": "Ministry of Finance of Ghana",
+  "dataset": "Budget statements and speeches",
+  "url": "https://mofep.gov.gh/",
+  "license_id": "facts-cited",
+  "cadence": "each budget; checked by hand",
+  "priority": 60,
+  "last_checked": "2026-12-21",
+  "short_name": "Ghana Ministry of Finance"
+}

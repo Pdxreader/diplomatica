@@ -49,7 +49,7 @@ const sources = [...getSources().values()].sort((a, b) => b.priority - a.priorit
     <p>Some fields are derived by us, for example population density (latest population divided by total area). These are labeled "derived", name the inputs they use, and are released under CC0. We don't adjust, smooth or fill in values that sources did not publish.</p>
 
     <h2 id="numbers">Numbers, units and rounding</h2>
-    <p>We show figures as the source published them, in the source's units, and we don't convert currencies. Money is in U.S. dollars where the source gives it that way. Factbook text values are kept word for word. Numbers used for rankings and comparisons are read from that text and may lose qualifiers like "est.", which the page still shows.</p>
+    <p>We show figures as the source published them, in the source's units, and we don't convert currencies. Money is in U.S. dollars where the source gives it that way. Factbook text values are kept word for word, apart from the <a href="#neutral">US-centred lines described below</a>. Numbers used for rankings and comparisons are read from that text and may lose qualifiers like "est.", which the page still shows.</p>
 
     <h2 id="rankings">Rankings</h2>
     <p>Rankings list sovereign countries only, by each country's current value. Countries' values can describe different years, so each row shows its period. A country is left out of a ranking when no source has a value for it.</p>
@@ -70,6 +70,15 @@ const sources = [...getSources().values()].sort((a, b) => b.priority - a.priorit
       <li><strong>The <a href="/country/paracel-islands/">Paracel Islands</a> and the <a href="/country/spratly-islands/">Spratly Islands</a></strong> are listed as disputed territories, as in the Factbook.</li>
     </ul>
     <p>Our locator maps use Natural Earth's boundaries, which show who controls an area on the ground rather than any legal claim. Neither the maps nor the names imply a view on disputed territory or political status. Some sources group places differently; the conflict data, for example, records the West Bank and Gaza under Israel. When a source does this, the page that uses it says so. If you think a name or note here is wrong or unclear, please <a href="/corrections/">tell us</a>.</p>
+
+    <h2 id="neutral">US-centred wording in the Factbook</h2>
+    <p>The CIA wrote the <em>World Factbook</em> for American readers. On every entry except the United States, we change three things so the text works for readers anywhere:</p>
+    <ul>
+      <li><strong>Capital city times</strong> show the UTC offset only. The Factbook also gave the difference from Washington, DC. For Australia and Chile it gave the daylight saving offset, so we show both.</li>
+      <li><strong>Size comparisons</strong> start with a country of similar area. We work it out from the Factbook's own areas and keep its own comparison, usually with a US state, after it. A few entries whose Factbook areas are unclear or listed island by island have no added comparison.</li>
+      <li><strong>The Gulf of Mexico</strong> goes by that name. The Factbook's final edition says "Gulf of America", the name the US government adopted in 2025, and our United States page keeps it.</li>
+    </ul>
+    <p>The original wording stays in our copy of the Factbook's final edition, which is <a href="https://github.com/Pdxreader/diplomatica/tree/main/datasets/cia-factbook" rel="external">public on GitHub</a>. If you spot other wording that assumes a US reader, please <a href="/corrections/">tell us</a>.</p>
 
     <h2 id="licenses">Licenses</h2>
     <p>Every fact carries its source's license. Facts whose commercial reuse needs checking are labeled "review" and kept out of any paid bulk files until cleared. See <a href="/sources/#licenses">licenses</a> and <a href="/terms/#reuse">reusing our data</a>.</p>

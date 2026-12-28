@@ -1,0 +1,91 @@
+{
+ "entity_id": "bolivia",
+ "iso2": "BO",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"B","name":"El Beni","iso_3166_2":"BO-B",
+   "add": [
+    {"date":"2025-11-18","kind":"holiday","name":"Beni Day","holiday_id":"bo-beni-day","local_name":"Día del departamento de Beni"},
+    {"date":"2026-11-18","kind":"holiday","name":"Beni Day","holiday_id":"bo-beni-day","local_name":"Día del departamento de Beni"},
+    {"date":"2027-11-18","kind":"holiday","name":"Beni Day","holiday_id":"bo-beni-day","local_name":"Día del departamento de Beni"},
+    {"date":"2028-11-18","kind":"holiday","name":"Beni Day","holiday_id":"bo-beni-day","local_name":"Día del departamento de Beni"}
+   ],
+   "remove": []},
+  {"code":"C","name":"Cochabamba","iso_3166_2":"BO-C",
+   "add": [
+    {"date":"2025-09-14","kind":"holiday","name":"Cochabamba Day","holiday_id":"bo-cochabamba-day","local_name":"Día del departamento de Cochabamba"},
+    {"date":"2026-09-14","kind":"holiday","name":"Cochabamba Day","holiday_id":"bo-cochabamba-day","local_name":"Día del departamento de Cochabamba"},
+    {"date":"2027-09-14","kind":"holiday","name":"Cochabamba Day","holiday_id":"bo-cochabamba-day","local_name":"Día del departamento de Cochabamba"},
+    {"date":"2028-09-14","kind":"holiday","name":"Cochabamba Day","holiday_id":"bo-cochabamba-day","local_name":"Día del departamento de Cochabamba"}
+   ],
+   "remove": []},
+  {"code":"H","name":"Chuquisaca","iso_3166_2":"BO-H",
+   "add": [
+    {"date":"2025-05-25","kind":"holiday","name":"Chuquisaca Day","holiday_id":"bo-chuquisaca-day","local_name":"Día del departamento de Chuquisaca"},
+    {"date":"2026-05-25","kind":"holiday","name":"Chuquisaca Day","holiday_id":"bo-chuquisaca-day","local_name":"Día del departamento de Chuquisaca"},
+    {"date":"2027-05-25","kind":"holiday","name":"Chuquisaca Day","holiday_id":"bo-chuquisaca-day","local_name":"Día del departamento de Chuquisaca"},
+    {"date":"2028-05-25","kind":"holiday","name":"Chuquisaca Day","holiday_id":"bo-chuquisaca-day","local_name":"Día del departamento de Chuquisaca"}
+   ],
+   "remove": []},
+  {"code":"L","name":"La Paz","iso_3166_2":"BO-L",
+   "add": [
+    {"date":"2025-07-16","kind":"holiday","name":"La Paz Day","holiday_id":"bo-la-paz-day","local_name":"Día del departamento de La Paz"},
+    {"date":"2026-07-16","kind":"holiday","name":"La Paz Day","holiday_id":"bo-la-paz-day","local_name":"Día del departamento de La Paz"},
+    {"date":"2027-07-16","kind":"holiday","name":"La Paz Day","holiday_id":"bo-la-paz-day","local_name":"Día del departamento de La Paz"},
+    {"date":"2028-07-16","kind":"holiday","name":"La Paz Day","holiday_id":"bo-la-paz-day","local_name":"Día del departamento de La Paz"}
+   ],
+   "remove": []},
+  {"code":"N","name":"Pando","iso_3166_2":"BO-N",
+   "add": [
+    {"date":"2025-10-11","kind":"holiday","name":"Pando Day","holiday_id":"bo-pando-day","local_name":"Día del departamento de Pando"},
+    {"date":"2026-10-11","kind":"holiday","name":"Pando Day","holiday_id":"bo-pando-day","local_name":"Día del departamento de Pando"},
+    {"date":"2027-10-11","kind":"holiday","name":"Pando Day","holiday_id":"bo-pando-day","local_name":"Día del departamento de Pando"},
+    {"date":"2028-10-11","kind":"holiday","name":"Pando Day","holiday_id":"bo-pando-day","local_name":"Día del departamento de Pando"}
+   ],
+   "remove": []},
+  {"code":"O","name":"Oruro","iso_3166_2":"BO-O",
+   "add": [
+    {"date":"2025-02-28","kind":"holiday","name":"Carnival in Oruro","holiday_id":"bo-carnival-in-oruro","local_name":"Carnaval de Oruro"},
+    {"date":"2026-02-13","kind":"holiday","name":"Carnival in Oruro","holiday_id":"bo-carnival-in-oruro","local_name":"Carnaval de Oruro"},
+    {"date":"2027-02-05","kind":"holiday","name":"Carnival in Oruro","holiday_id":"bo-carnival-in-oruro","local_name":"Carnaval de Oruro"},
+    {"date":"2028-02-25","kind":"holiday","name":"Carnival in Oruro","holiday_id":"bo-carnival-in-oruro","local_name":"Carnaval de Oruro"}
+   ],
+   "remove": []},
+  {"code":"P","name":"Potosí","iso_3166_2":"BO-P",
+   "add": [
+    {"date":"2025-11-10","kind":"holiday","name":"Potosí Day","holiday_id":"bo-potos-day","local_name":"Día del departamento de Potosí"},
+    {"date":"2026-11-10","kind":"holiday","name":"Potosí Day","holiday_id":"bo-potos-day","local_name":"Día del departamento de Potosí"},
+    {"date":"2027-11-10","kind":"holiday","name":"Potosí Day","holiday_id":"bo-potos-day","local_name":"Día del departamento de Potosí"},
+    {"date":"2028-11-10","kind":"holiday","name":"Potosí Day","holiday_id":"bo-potos-day","local_name":"Día del departamento de Potosí"}
+   ],
+   "remove": []},
+  {"code":"S","name":"Santa Cruz","iso_3166_2":"BO-S",
+   "add": [
+    {"date":"2025-09-24","kind":"holiday","name":"Santa Cruz Day","holiday_id":"bo-santa-cruz-day","local_name":"Día del departamento de Santa Cruz"},
+    {"date":"2026-09-24","kind":"holiday","name":"Santa Cruz Day","holiday_id":"bo-santa-cruz-day","local_name":"Día del departamento de Santa Cruz"},
+    {"date":"2027-09-24","kind":"holiday","name":"Santa Cruz Day","holiday_id":"bo-santa-cruz-day","local_name":"Día del departamento de Santa Cruz"},
+    {"date":"2028-09-24","kind":"holiday","name":"Santa Cruz Day","holiday_id":"bo-santa-cruz-day","local_name":"Día del departamento de Santa Cruz"}
+   ],
+   "remove": []},
+  {"code":"T","name":"Tarija","iso_3166_2":"BO-T",
+   "add": [
+    {"date":"2025-04-15","kind":"holiday","name":"La Tablada","holiday_id":"bo-la-tablada"},
+    {"date":"2026-04-15","kind":"holiday","name":"La Tablada","holiday_id":"bo-la-tablada"},
+    {"date":"2027-04-15","kind":"holiday","name":"La Tablada","holiday_id":"bo-la-tablada"},
+    {"date":"2028-04-15","kind":"holiday","name":"La Tablada","holiday_id":"bo-la-tablada"}
+   ],
+   "remove": []}
+ ]
+}

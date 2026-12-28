@@ -1,0 +1,21 @@
+[
+ {
+  "entity_id": "azerbaijan",
+  "field_key": "travel.fr_vigilance_colour",
+  "period": "2026-12-11",
+  "as_of": "2026-12-11",
+  "source_id": "fr-conseils-voyageurs",
+  "license_id": "etalab-2.0",
+  "method": "reported",
+  "retrieved_at": "2026-12-18",
+  "value": {
+   "text": "Red: formally advised against (formellement déconseillé) (highest colour; other areas lower)"
+  },
+  "value_num": 4,
+  "unit": "colour (1-4)",
+  "note": "French Ministry for Europe and Foreign Affairs vigilance colour, the highest for any zone of the country: green (1) normal vigilance, yellow (2) increased vigilance, orange (3) advised against except for compelling reasons, red (4) formally advised against. Read by Diplomatica from the zone wording of the Conseils aux voyageurs security page.",
+  "release": "Conseils aux voyageurs, Azerbaïdjan: sécurité, mis à jour le 11 December 2026",
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/azerbaidjan/conseils-aux-voyageurs-securite",
+  "regional": true
+ }
+]

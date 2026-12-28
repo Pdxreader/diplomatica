@@ -32,6 +32,11 @@ it on every pull request and on main, so a page that misses one fails the build.
   (an `ImageObject`; use `ownImageObject()` from `src/lib/seo.js` for images we made) when the page
   has its own image **(checked: creator, creditText, copyrightNotice, license, acquireLicensePage)**.
 - Every figure shows its source, license and "as of" date on the page (CLAUDE.md rule).
+- **(checked)** The JSON-LD says when the page last changed (`dateModified`). Set it on the
+  page node from the data's own date; otherwise pass `modified=` to `Base.astro`, which also
+  copies the newest date of the page's Dataset or FAQ node onto a page node that lacks one.
+  The footer of every page shows the site-wide "Data last updated" line and links to the
+  update log at `/freshness/#log` (`src/components/freshness/FreshnessStamp.astro`).
 
 ## Images
 
@@ -112,7 +117,12 @@ clearly on the legitimate side:
 
 ## After it goes live
 
-- IndexNow pings Bing and Yandex on every push to main (`indexnow.yml`); the sitemap is
-  resubmitted to Google by `search-console.yml`.
+- IndexNow pings Bing and Yandex on every push to main (`indexnow.yml`) with new URLs and
+  URLs whose lastmod changed; the sitemap is resubmitted to Google by `search-console.yml`.
+- A new section gets a real `<lastmod>`: add its path to `pageLastmod()` in
+  `src/lib/lastmod.js` (the date of the data it shows). Never the build date, except pages
+  whose content truly changes every day; Bing and Google ignore lastmod that moves on its own.
+- For Bing, also inspect the hub page in Bing Webmaster Tools (URL Inspection, "Request
+  indexing"). Bing crawls a young site slowly and follows links from pages it already has.
 - For a new section, ask Google to index its hub page in Search Console (URL Inspection,
   "Request indexing") and check the sitemap report a few days later.

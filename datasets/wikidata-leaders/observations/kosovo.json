@@ -1,0 +1,29 @@
+[
+ {
+  "entity_id": "kosovo",
+  "field_key": "government.leaders",
+  "value": {
+   "items": [
+    {
+     "label": "President of Kosovo (head of state)",
+     "text": "Justina Shiroka Pula, since 7 October 2026"
+    },
+    {
+     "label": "Prime Minister of Kosovo (head of government)",
+     "text": "Albin Kurti, since 22 March 2021"
+    }
+   ]
+  },
+  "value_num": null,
+  "unit": null,
+  "period": "2026-12",
+  "as_of": "2026-12-22",
+  "source_id": "wikidata-leaders",
+  "license_id": "facts-cited",
+  "method": "reported",
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing. Wikidata was out of date for Justina Shiroka Pula and Albin Kurti; that entry was checked against the linked page on 22 December 2026.",
+  "retrieved_at": "2026-12-22",
+  "release": "Wikidata, heads of state and government, queried 22 December 2026, with corrections checked by Diplomatica",
+  "url": "https://en.wikipedia.org/wiki/2026_Kosovan_presidential_election"
+ }
+]

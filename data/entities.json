@@ -872,7 +872,7 @@
   "region": "East and Southeast Asia",
   "region_id": "east-n-southeast-asia",
   "subregion": null,
-  "capital": "Rangoon (aka Yangon, continues to be recognized as the primary Burmese capital by the US Government)",
+  "capital": "Nay Pyi Taw",
   "centroid": [
    22,
    98
@@ -1620,7 +1620,7 @@
   "region": "Africa",
   "region_id": "africa",
   "subregion": null,
-  "capital": "Malabo",
+  "capital": "Ciudad de la Paz",
   "centroid": [
    2,
    10
@@ -3479,9 +3479,10 @@
   "iso_num": "520",
   "m49": "520",
   "gec": "NR",
-  "name": "Nauru",
-  "name_official": "Republic of Nauru",
-  "name_local": "Nauru",
+  "name": "Naoero",
+  "former_name": "Nauru",
+  "name_official": "Republic of Naoero",
+  "name_local": "Naoero",
   "kind": "sovereign",
   "parent_id": null,
   "region": "Australia and Oceania",
@@ -3568,7 +3569,7 @@
   "m49": "540",
   "gec": "NC",
   "name": "New Caledonia",
-  "name_official": "Territory of New Caledonia and Dependencies",
+  "name_official": null,
   "name_local": "Nouvelle-Calédonie",
   "kind": "dependency",
   "parent_id": null,

@@ -12,16 +12,21 @@ import { monitorStrings } from '../i18n/monitor.js';
 import { pricingStrings } from '../i18n/pricing.js';
 import { widgetStrings } from '../i18n/widgets.js';
 import { brandStrings } from '../i18n/brand.js';
+import { pressStrings } from '../i18n/press.js';
 import SocialLinks from '../components/SocialLinks.astro';
 import { searchStrings } from '../i18n/search.js';
 import { timeStrings } from '../i18n/time.js';
 import Search from '../components/Search.astro';
+import FreshnessStamp from '../components/freshness/FreshnessStamp.astro';
 
 const {
   title, description = 'Clear, cited facts about every country, for people and AI agents.',
   jsonld, nav = '', noindex = false, ogType = 'website', markdown,
   // Feeds for this page (RSS, JSON Feed), as autodiscovery links: [{ type, href, title }].
   feeds = [],
+  // When this page's content or data last changed (YYYY-MM-DD). Added as dateModified to
+  // the page's WebPage node when the page did not set one.
+  modified,
   // Share image: a path under public/, with its size and alt text.
   image = { path: '/og.png', width: 1200, height: 630, alt: 'Diplomatica Factbook: every country, in plain facts you can cite' },
 } = Astro.props;
@@ -46,7 +51,17 @@ const navHref = (p) => (lang !== 'en' && isTranslatable(p, rankKeys) ? L(p) : p)
 const bannerText = Object.fromEntries(active.map((l) => [l.code, strings(l.code).ui.banner]));
 
 // Every page carries the site and publisher; page-specific nodes join the same @graph.
-const pageNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
+const rawNodes = !jsonld ? [] : jsonld['@graph'] ?? (Array.isArray(jsonld) ? jsonld : [jsonld]);
+// Every WebPage-type node carries dateModified: the page's own date, else the `modified`
+// prop, else the latest dateModified of another node on the page (its Dataset or FAQ).
+const isPageNode = (n) => [].concat(n['@type'] ?? []).some((t) => /Page$/.test(t));
+const nodeDates = rawNodes.map((n) => n.dateModified).filter((d) => typeof d === 'string' && d).sort();
+const fallbackModified = modified ?? nodeDates.at(-1);
+const pageNodes = rawNodes.map((n) => (isPageNode(n) && !n.dateModified && fallbackModified ? { ...n, dateModified: fallbackModified } : n));
+// A page with a `modified` date but no WebPage node of its own gets a plain one.
+if (modified && !noindex && !rawNodes.some(isPageNode)) {
+  pageNodes.unshift({ '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: fullTitle.replace(/ \| Diplomatica$/, ''), description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${new URL('/', Astro.site).href}#website` }, dateModified: modified });
+}
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [ORG, WEBSITE, ...pageNodes.map(({ '@context': _, ...n }) => n)],
@@ -103,12 +118,17 @@ const ogImage = new URL(image.path, Astro.site).href;
         <script is:inline define:vars={{ GA_ID }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
-          // No cookies for visitors in the EEA, UK and Switzerland unless they consent (no banner yet, so never).
+          // No cookies for visitors in the EEA (with France's overseas regions, which Google geolocates
+          // separately), the UK, Switzerland and Quebec (Law 25: tracking off by default) unless they
+          // consent (no banner yet, so never).
           gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH',
+              'GF','GP','MQ','RE','YT','MF','CA-QC'] });
           // Browsers that send Global Privacy Control get no analytics cookies anywhere.
+          // Classroom pages (/teach/, used by students) never get analytics cookies either (COPPA).
           const gpc = navigator.globalPrivacyControl === true;
-          gtag('consent', 'default', { analytics_storage: gpc ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          const classroom = /^\/(?:[a-z]{2}\/)?teach\//.test(location.pathname);
+          gtag('consent', 'default', { analytics_storage: gpc || classroom ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           gtag('js', new Date());
           // Google signals and ad personalization stay off; see /privacy/.
           gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
@@ -232,7 +252,7 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href={L('/guides/')}>{guideStrings(lang).links.hub}</a></li>
                 <li><a href={L('/widgets/')}>{widgetStrings(lang).link}</a></li>
                 <li><a href={L('/time/')}>{timeStrings(lang).hubLink}</a></li>
-                <li><a href={L('/pricing/')}>{pricingStrings(lang).h1}</a></li>
+                <li><a href={L('/pricing/')}>{pricingStrings(lang).section}</a></li>
                 <li><a href={`/${lang}/llms.txt`}>llms.txt</a></li>
               </ul>
             </nav>
@@ -255,11 +275,13 @@ const ogImage = new URL(image.path, Astro.site).href;
                 <li><a href="/about/" hreflang="en">{T.nav.about}</a></li>
                 <li><a href="/contact/" hreflang="en">{T.contact}</a></li>
                 <li><a href={L('/brand/')}>{brandStrings(lang).link}</a></li>
+                <li><a href={L('/press/')}>{pressStrings(lang).link}</a></li>
                 <li><a href="/privacy/" hreflang="en">{T.privacy}</a></li>
                 <li><a href="/terms/" hreflang="en">{T.terms}</a></li>
               </ul>
             </nav>
           </div>
+          <FreshnessStamp lang={lang} />
           <p class="footer-legal">{T.rights(new Date().getFullYear())}</p>
         </div>
       </footer>
@@ -313,6 +335,7 @@ const ogImage = new URL(image.path, Astro.site).href;
               <li><a href="/cia-world-factbook/">What happened to the CIA Factbook</a></li>
               <li><a href="/contact/">Contact</a></li>
               <li><a href="/brand/">Brand guide and press kit</a></li>
+              <li><a href="/press/">Press and updates</a></li>
               <li><a href="/corrections/">Corrections</a></li>
               <li><a href="/accessibility/">Accessibility</a></li>
             </ul>
@@ -325,6 +348,7 @@ const ogImage = new URL(image.path, Astro.site).href;
             </ul>
           </nav>
         </div>
+        <FreshnessStamp />
         <p class="footer-legal">© {new Date().getFullYear()} Diplomatica. Facts carry their own source licenses; see <a href="/terms/#reuse">reusing our data</a>.</p>
       </div>
     </footer>

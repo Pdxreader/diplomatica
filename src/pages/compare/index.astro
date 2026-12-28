@@ -94,7 +94,10 @@ const jsonld = [
       return `<tr><td><a href="/field/${k}/">${esc(label)}</a>${flags.map((t) => ` <span class="mix-flag">${t}</span>`).join('')}</td>${cell(x, a)}${cell(y, b)}</tr>`;
     });
     mixOut.hidden = mixed === 0;
-    out.innerHTML = `<thead><tr><th>Field</th><th class="num"><a href="/country/${a.entity.id}/">${esc(a.entity.name)}</a></th><th class="num"><a href="/country/${b.entity.id}/">${esc(b.entity.name)}</a></th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    // Built from parts so crawlers don't read a template string as a link (Google tried
+    // /country/${c.entity.id}/ from the minified script and logged a 404).
+    const countryUrl = (id: string) => ['', 'country', id, ''].join('/');
+    out.innerHTML = `<thead><tr><th>Field</th><th class="num"><a href="${countryUrl(a.entity.id)}">${esc(a.entity.name)}</a></th><th class="num"><a href="${countryUrl(b.entity.id)}">${esc(b.entity.name)}</a></th></tr></thead><tbody>${rows.join('')}</tbody>`;
   }
   form.addEventListener('change', render);
   render();

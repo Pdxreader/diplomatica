@@ -1,0 +1,63 @@
+---
+// "Recently updated" block on the home page: when the data last changed, how many values
+// changed in the last 30 days, the latest few changes (each with its period and source),
+// and links to the full update log, the World Monitor and its RSS feed. Built from
+// data/changes (scripts/build-changes.mjs) at build time, in every language.
+import { freshnessStrings } from '../../i18n/freshness.js';
+import { monitorStrings } from '../../i18n/monitor.js';
+import { strings } from '../../i18n/strings/index.js';
+import { langPath, dirOf } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, period as fmtPeriod, value as fmtValue } from '../../i18n/format.js';
+import { getEntity, getField, isSecurityKey, factAnchor } from '../../lib/data.js';
+import { showPeriod, shortSource } from '../../lib/country-page.js';
+import { siteUpdated, latestChanges, changeValues, isNumericChange } from '../../lib/changes.js';
+
+const { lang = 'en' } = Astro.props;
+const F = freshnessStrings(lang), S = F.stamp;
+const M = monitorStrings(lang);
+const T = lang === 'en' ? null : strings(lang);
+const L = (p) => langPath(lang, p);
+const arrow = dirOf(lang) === 'rtl' ? '←' : '→';
+const u = siteUpdated();
+const D = (d) => (lang === 'en' ? showPeriod(d) : fmtPeriod(lang, d));
+const label = (k) => (lang === 'en' ? getField(k)?.label : T.fields[k]) ?? getField(k)?.label ?? k;
+const place = (id) => { const e = getEntity(id); return lang === 'en' ? e.name : placeName(e, lang); };
+// Figures only (a short before and after); security fields (military, conflict) stay off
+// the home page, as on other general pages.
+const rows = latestChanges(5, (c) => !isSecurityKey(c.field_key) && isNumericChange(c) && (lang === 'en' || T.fields[c.field_key]) && getEntity(c.entity_id), { perPlace: 1, perField: 1 })
+  .map((c) => {
+    const v = lang === 'en' ? changeValues(c) : { prev: fmtValue(lang, c.prev, getField(c.field_key)), next: fmtValue(lang, c.next, getField(c.field_key)) };
+    return { c, v, meta: [c.next.period && D(c.next.period), shortSource(c.next)].filter(Boolean).join(', ') };
+  });
+---
+{u.date && (
+  <section class="home-fresh" aria-labelledby="home-fresh-h">
+    <h2 id="home-fresh-h" style="font-size:1.2rem"><span class="fresh-dot" aria-hidden="true"></span>{S.homeH}</h2>
+    <p class="muted">{S.homeLede(D(u.date), num(lang, u.changes30, 0), num(lang, u.places30, 0))}</p>
+    {rows.length > 0 && (
+      <ul class="home-fresh-list">
+        {rows.map(({ c, v, meta }) => (
+          <li>
+            <time datetime={c.date}>{D(c.date)}</time>
+            <span><a href={`${L(`/country/${c.entity_id}/`)}#${factAnchor(c.field_key)}`}>{place(c.entity_id)}</a> · {label(c.field_key)}: <bdi><s class="muted">{v.prev}</s></bdi> {arrow} <bdi><b>{v.next}</b></bdi> <bdi class="muted small">({meta})</bdi></span>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="home-fresh-links">
+      <a class="chip" href={`${L('/freshness/')}#log`}>{S.homeMore} {arrow}</a>
+      <a class="chip" href={L('/world-monitor/')}>{M.linkText}</a>
+      <a class="chip" href={`${L('/world-monitor/')}feed.xml`} type="application/rss+xml">{S.rss}</a>
+    </p>
+  </section>
+)}
+<style>
+  .home-fresh { margin: 0 0 24px; }
+  .home-fresh-list { list-style: none; padding: 0; margin: 8px 0 12px; border-top: 1px solid var(--line); }
+  .home-fresh-list li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .home-fresh-list time { color: var(--ink-3); font-size: .88rem; }
+  .home-fresh-list s { text-decoration-thickness: 1px; }
+  .home-fresh-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 560px) { .home-fresh-list li { grid-template-columns: 1fr; gap: 2px; } }
+</style>

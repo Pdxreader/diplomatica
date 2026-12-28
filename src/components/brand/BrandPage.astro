@@ -11,6 +11,7 @@ import { breadcrumbs, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { titleCase } from '../../lib/title-case.js';
 import { langPath, localeOf } from '../../i18n/locales.js';
 import { brandStrings } from '../../i18n/brand.js';
+import { pressStrings } from '../../i18n/press.js';
 import { BRAND_MODIFIED, COLORS, COLOR, LOGO_FILES, BRAND_DIR, KIT_ZIP, X_HEADER, BRAND_CARD, SOCIAL_SIZES, MARK_PATHS, hexToRgb, contrast } from '../../lib/brand.js';
 
 const { lang = 'en' } = Astro.props;
@@ -168,6 +169,7 @@ const jsonld = [
       <h3>{B.factsH}</h3>
       <dl class="bp-facts">{B.facts(places).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p set:html={B.contact} />
+      <p>{pressStrings(lang).brandLine} <a href={L('/press/')}>{pressStrings(lang).link}</a></p>
     </section>
 
     <section id="quick" class="answers prose" aria-labelledby="h-quick">

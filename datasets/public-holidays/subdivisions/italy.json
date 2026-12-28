@@ -1,0 +1,961 @@
+{
+ "entity_id": "italy",
+ "iso2": "IT",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"AG","name":"Agrigento","iso_3166_2":"IT-AG",
+   "add": [
+    {"date":"2025-02-25","kind":"holiday","name":"Saint Gerland's Day","holiday_id":"it-saint-gerland-s-day","local_name":"San Gerlando"},
+    {"date":"2026-02-25","kind":"holiday","name":"Saint Gerland's Day","holiday_id":"it-saint-gerland-s-day","local_name":"San Gerlando"},
+    {"date":"2027-02-25","kind":"holiday","name":"Saint Gerland's Day","holiday_id":"it-saint-gerland-s-day","local_name":"San Gerlando"},
+    {"date":"2028-02-25","kind":"holiday","name":"Saint Gerland's Day","holiday_id":"it-saint-gerland-s-day","local_name":"San Gerlando"}
+   ],
+   "remove": []},
+  {"code":"AL","name":"Alessandria","iso_3166_2":"IT-AL",
+   "add": [
+    {"date":"2025-11-10","kind":"holiday","name":"Saint Baudolino's Day","holiday_id":"it-saint-baudolino-s-day","local_name":"San Baudolino"},
+    {"date":"2026-11-10","kind":"holiday","name":"Saint Baudolino's Day","holiday_id":"it-saint-baudolino-s-day","local_name":"San Baudolino"},
+    {"date":"2027-11-10","kind":"holiday","name":"Saint Baudolino's Day","holiday_id":"it-saint-baudolino-s-day","local_name":"San Baudolino"},
+    {"date":"2028-11-10","kind":"holiday","name":"Saint Baudolino's Day","holiday_id":"it-saint-baudolino-s-day","local_name":"San Baudolino"}
+   ],
+   "remove": []},
+  {"code":"AN","name":"Ancona","iso_3166_2":"IT-AN",
+   "add": [
+    {"date":"2025-05-04","kind":"holiday","name":"Saint Cyriacus's Day","holiday_id":"it-saint-cyriacus-s-day","local_name":"San Ciriaco"},
+    {"date":"2026-05-04","kind":"holiday","name":"Saint Cyriacus's Day","holiday_id":"it-saint-cyriacus-s-day","local_name":"San Ciriaco"},
+    {"date":"2027-05-04","kind":"holiday","name":"Saint Cyriacus's Day","holiday_id":"it-saint-cyriacus-s-day","local_name":"San Ciriaco"},
+    {"date":"2028-05-04","kind":"holiday","name":"Saint Cyriacus's Day","holiday_id":"it-saint-cyriacus-s-day","local_name":"San Ciriaco"}
+   ],
+   "remove": []},
+  {"code":"AO","name":"Aosta","iso_3166_2":"IT-AO",
+   "add": [
+    {"date":"2025-09-07","kind":"holiday","name":"Saint Grat's Day","holiday_id":"it-saint-grat-s-day","local_name":"San Grato"},
+    {"date":"2026-09-07","kind":"holiday","name":"Saint Grat's Day","holiday_id":"it-saint-grat-s-day","local_name":"San Grato"},
+    {"date":"2027-09-07","kind":"holiday","name":"Saint Grat's Day","holiday_id":"it-saint-grat-s-day","local_name":"San Grato"},
+    {"date":"2028-09-07","kind":"holiday","name":"Saint Grat's Day","holiday_id":"it-saint-grat-s-day","local_name":"San Grato"}
+   ],
+   "remove": []},
+  {"code":"AP","name":"Ascoli Piceno","iso_3166_2":"IT-AP",
+   "add": [
+    {"date":"2025-08-05","kind":"holiday","name":"Saint Emidius's Day","holiday_id":"it-saint-emidius-s-day","local_name":"Sant'Emidio"},
+    {"date":"2026-08-05","kind":"holiday","name":"Saint Emidius's Day","holiday_id":"it-saint-emidius-s-day","local_name":"Sant'Emidio"},
+    {"date":"2027-08-05","kind":"holiday","name":"Saint Emidius's Day","holiday_id":"it-saint-emidius-s-day","local_name":"Sant'Emidio"},
+    {"date":"2028-08-05","kind":"holiday","name":"Saint Emidius's Day","holiday_id":"it-saint-emidius-s-day","local_name":"Sant'Emidio"}
+   ],
+   "remove": []},
+  {"code":"AQ","name":"L'Aquila","iso_3166_2":"IT-AQ",
+   "add": [
+    {"date":"2025-06-10","kind":"holiday","name":"Saint Maximus of Aveia's Day","holiday_id":"it-saint-maximus-of-aveia-s-day","local_name":"San Massimo d'Aveia"},
+    {"date":"2026-06-10","kind":"holiday","name":"Saint Maximus of Aveia's Day","holiday_id":"it-saint-maximus-of-aveia-s-day","local_name":"San Massimo d'Aveia"},
+    {"date":"2027-06-10","kind":"holiday","name":"Saint Maximus of Aveia's Day","holiday_id":"it-saint-maximus-of-aveia-s-day","local_name":"San Massimo d'Aveia"},
+    {"date":"2028-06-10","kind":"holiday","name":"Saint Maximus of Aveia's Day","holiday_id":"it-saint-maximus-of-aveia-s-day","local_name":"San Massimo d'Aveia"}
+   ],
+   "remove": []},
+  {"code":"AR","name":"Arezzo","iso_3166_2":"IT-AR",
+   "add": [
+    {"date":"2025-08-07","kind":"holiday","name":"Saint Donatus of Arezzo's Day","holiday_id":"it-saint-donatus-of-arezzo-s-day","local_name":"San Donato d'Arezzo"},
+    {"date":"2026-08-07","kind":"holiday","name":"Saint Donatus of Arezzo's Day","holiday_id":"it-saint-donatus-of-arezzo-s-day","local_name":"San Donato d'Arezzo"},
+    {"date":"2027-08-07","kind":"holiday","name":"Saint Donatus of Arezzo's Day","holiday_id":"it-saint-donatus-of-arezzo-s-day","local_name":"San Donato d'Arezzo"},
+    {"date":"2028-08-07","kind":"holiday","name":"Saint Donatus of Arezzo's Day","holiday_id":"it-saint-donatus-of-arezzo-s-day","local_name":"San Donato d'Arezzo"}
+   ],
+   "remove": []},
+  {"code":"AT","name":"Asti","iso_3166_2":"IT-AT",
+   "add": [
+    {"date":"2025-05-06","kind":"holiday","name":"Saint Secundus of Asti's Day","holiday_id":"it-saint-secundus-of-asti-s-day","local_name":"San Secondo di Asti"},
+    {"date":"2026-05-05","kind":"holiday","name":"Saint Secundus of Asti's Day","holiday_id":"it-saint-secundus-of-asti-s-day","local_name":"San Secondo di Asti"},
+    {"date":"2027-05-04","kind":"holiday","name":"Saint Secundus of Asti's Day","holiday_id":"it-saint-secundus-of-asti-s-day","local_name":"San Secondo di Asti"},
+    {"date":"2028-05-02","kind":"holiday","name":"Saint Secundus of Asti's Day","holiday_id":"it-saint-secundus-of-asti-s-day","local_name":"San Secondo di Asti"}
+   ],
+   "remove": []},
+  {"code":"AV","name":"Avellino","iso_3166_2":"IT-AV",
+   "add": [
+    {"date":"2025-02-14","kind":"holiday","name":"Saint Modestinus's Day","holiday_id":"it-saint-modestinus-s-day","local_name":"San Modestino"},
+    {"date":"2026-02-14","kind":"holiday","name":"Saint Modestinus's Day","holiday_id":"it-saint-modestinus-s-day","local_name":"San Modestino"},
+    {"date":"2027-02-14","kind":"holiday","name":"Saint Modestinus's Day","holiday_id":"it-saint-modestinus-s-day","local_name":"San Modestino"},
+    {"date":"2028-02-14","kind":"holiday","name":"Saint Modestinus's Day","holiday_id":"it-saint-modestinus-s-day","local_name":"San Modestino"}
+   ],
+   "remove": []},
+  {"code":"BA","name":"Bari","iso_3166_2":"IT-BA",
+   "add": [
+    {"date":"2025-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2026-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2027-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2028-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"}
+   ],
+   "remove": []},
+  {"code":"BG","name":"Bergamo","iso_3166_2":"IT-BG",
+   "add": [
+    {"date":"2025-08-26","kind":"holiday","name":"Saint Alexander of Bergamo's Day","holiday_id":"it-saint-alexander-of-bergamo-s-day","local_name":"Sant'Alessandro di Bergamo"},
+    {"date":"2026-08-26","kind":"holiday","name":"Saint Alexander of Bergamo's Day","holiday_id":"it-saint-alexander-of-bergamo-s-day","local_name":"Sant'Alessandro di Bergamo"},
+    {"date":"2027-08-26","kind":"holiday","name":"Saint Alexander of Bergamo's Day","holiday_id":"it-saint-alexander-of-bergamo-s-day","local_name":"Sant'Alessandro di Bergamo"},
+    {"date":"2028-08-26","kind":"holiday","name":"Saint Alexander of Bergamo's Day","holiday_id":"it-saint-alexander-of-bergamo-s-day","local_name":"Sant'Alessandro di Bergamo"}
+   ],
+   "remove": []},
+  {"code":"BI","name":"Biella","iso_3166_2":"IT-BI",
+   "add": [],
+   "remove": []},
+  {"code":"BL","name":"Belluno","iso_3166_2":"IT-BL",
+   "add": [
+    {"date":"2025-11-11","kind":"holiday","name":"Saint Martin's Day","holiday_id":"it-saint-martin-s-day","local_name":"San Martino"},
+    {"date":"2026-11-11","kind":"holiday","name":"Saint Martin's Day","holiday_id":"it-saint-martin-s-day","local_name":"San Martino"},
+    {"date":"2027-11-11","kind":"holiday","name":"Saint Martin's Day","holiday_id":"it-saint-martin-s-day","local_name":"San Martino"},
+    {"date":"2028-11-11","kind":"holiday","name":"Saint Martin's Day","holiday_id":"it-saint-martin-s-day","local_name":"San Martino"}
+   ],
+   "remove": []},
+  {"code":"BN","name":"Benevento","iso_3166_2":"IT-BN",
+   "add": [
+    {"date":"2025-08-24","kind":"holiday","name":"Saint Bartholomew's Day","holiday_id":"it-saint-bartholomew-s-day","local_name":"San Bartolomeo apostolo"},
+    {"date":"2026-08-24","kind":"holiday","name":"Saint Bartholomew's Day","holiday_id":"it-saint-bartholomew-s-day","local_name":"San Bartolomeo apostolo"},
+    {"date":"2027-08-24","kind":"holiday","name":"Saint Bartholomew's Day","holiday_id":"it-saint-bartholomew-s-day","local_name":"San Bartolomeo apostolo"},
+    {"date":"2028-08-24","kind":"holiday","name":"Saint Bartholomew's Day","holiday_id":"it-saint-bartholomew-s-day","local_name":"San Bartolomeo apostolo"}
+   ],
+   "remove": []},
+  {"code":"BO","name":"Bologna","iso_3166_2":"IT-BO",
+   "add": [
+    {"date":"2025-10-04","kind":"holiday","name":"Saint Petronius's Day","holiday_id":"it-saint-petronius-s-day","local_name":"San Petronio"},
+    {"date":"2026-10-04","kind":"holiday","name":"Saint Petronius's Day","holiday_id":"it-saint-petronius-s-day","local_name":"San Petronio"},
+    {"date":"2027-10-04","kind":"holiday","name":"Saint Petronius's Day","holiday_id":"it-saint-petronius-s-day","local_name":"San Petronio"},
+    {"date":"2028-10-04","kind":"holiday","name":"Saint Petronius's Day","holiday_id":"it-saint-petronius-s-day","local_name":"San Petronio"}
+   ],
+   "remove": []},
+  {"code":"BR","name":"Brindisi","iso_3166_2":"IT-BR",
+   "add": [
+    {"date":"2025-09-07","kind":"holiday","name":"Saint Theodore of Amasea and Saint Lawrence of Brindisi's Day","holiday_id":"it-saint-theodore-of-amasea-and-saint-lawrence-of-brindisi-s-day","local_name":"San Teodoro d'Amasea e San Lorenzo da Brindisi"},
+    {"date":"2026-09-06","kind":"holiday","name":"Saint Theodore of Amasea and Saint Lawrence of Brindisi's Day","holiday_id":"it-saint-theodore-of-amasea-and-saint-lawrence-of-brindisi-s-day","local_name":"San Teodoro d'Amasea e San Lorenzo da Brindisi"},
+    {"date":"2027-09-05","kind":"holiday","name":"Saint Theodore of Amasea and Saint Lawrence of Brindisi's Day","holiday_id":"it-saint-theodore-of-amasea-and-saint-lawrence-of-brindisi-s-day","local_name":"San Teodoro d'Amasea e San Lorenzo da Brindisi"},
+    {"date":"2028-09-03","kind":"holiday","name":"Saint Theodore of Amasea and Saint Lawrence of Brindisi's Day","holiday_id":"it-saint-theodore-of-amasea-and-saint-lawrence-of-brindisi-s-day","local_name":"San Teodoro d'Amasea e San Lorenzo da Brindisi"}
+   ],
+   "remove": []},
+  {"code":"BS","name":"Brescia","iso_3166_2":"IT-BS",
+   "add": [
+    {"date":"2025-02-15","kind":"holiday","name":"Saints Faustinus and Jovita's Day","holiday_id":"it-saints-faustinus-and-jovita-s-day","local_name":"Santi Faustino e Giovita"},
+    {"date":"2026-02-15","kind":"holiday","name":"Saints Faustinus and Jovita's Day","holiday_id":"it-saints-faustinus-and-jovita-s-day","local_name":"Santi Faustino e Giovita"},
+    {"date":"2027-02-15","kind":"holiday","name":"Saints Faustinus and Jovita's Day","holiday_id":"it-saints-faustinus-and-jovita-s-day","local_name":"Santi Faustino e Giovita"},
+    {"date":"2028-02-15","kind":"holiday","name":"Saints Faustinus and Jovita's Day","holiday_id":"it-saints-faustinus-and-jovita-s-day","local_name":"Santi Faustino e Giovita"}
+   ],
+   "remove": []},
+  {"code":"BT","name":"Barletta-Andria-Trani","iso_3166_2":"IT-BT",
+   "add": [
+    {"date":"2025-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2025-09-21","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2025-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2026-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2026-09-20","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2026-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2027-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2027-09-19","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2027-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2028-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2028-09-17","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2028-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"}
+   ],
+   "remove": []},
+  {"code":"BZ","name":"Bolzano","iso_3166_2":"IT-BZ",
+   "add": [
+    {"date":"2025-06-09","kind":"holiday","name":"Pentecost Monday","holiday_id":"it-pentecost-monday","local_name":"Lunedì di Pentecoste"},
+    {"date":"2026-05-25","kind":"holiday","name":"Pentecost Monday","holiday_id":"it-pentecost-monday","local_name":"Lunedì di Pentecoste"},
+    {"date":"2027-05-17","kind":"holiday","name":"Pentecost Monday","holiday_id":"it-pentecost-monday","local_name":"Lunedì di Pentecoste"},
+    {"date":"2028-06-05","kind":"holiday","name":"Pentecost Monday","holiday_id":"it-pentecost-monday","local_name":"Lunedì di Pentecoste"}
+   ],
+   "remove": []},
+  {"code":"CA","name":"Cagliari","iso_3166_2":"IT-CA",
+   "add": [
+    {"date":"2025-10-30","kind":"holiday","name":"Saint Saturninus of Cagliari's Day","holiday_id":"it-saint-saturninus-of-cagliari-s-day","local_name":"San Saturnino di Cagliari"},
+    {"date":"2026-10-30","kind":"holiday","name":"Saint Saturninus of Cagliari's Day","holiday_id":"it-saint-saturninus-of-cagliari-s-day","local_name":"San Saturnino di Cagliari"},
+    {"date":"2027-10-30","kind":"holiday","name":"Saint Saturninus of Cagliari's Day","holiday_id":"it-saint-saturninus-of-cagliari-s-day","local_name":"San Saturnino di Cagliari"},
+    {"date":"2028-10-30","kind":"holiday","name":"Saint Saturninus of Cagliari's Day","holiday_id":"it-saint-saturninus-of-cagliari-s-day","local_name":"San Saturnino di Cagliari"}
+   ],
+   "remove": []},
+  {"code":"CB","name":"Campobasso","iso_3166_2":"IT-CB",
+   "add": [
+    {"date":"2025-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2026-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2027-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2028-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"}
+   ],
+   "remove": []},
+  {"code":"CE","name":"Caserta","iso_3166_2":"IT-CE",
+   "add": [
+    {"date":"2025-01-20","kind":"holiday","name":"Saint Sebastian's Day","holiday_id":"it-saint-sebastian-s-day","local_name":"San Sebastiano"},
+    {"date":"2026-01-20","kind":"holiday","name":"Saint Sebastian's Day","holiday_id":"it-saint-sebastian-s-day","local_name":"San Sebastiano"},
+    {"date":"2027-01-20","kind":"holiday","name":"Saint Sebastian's Day","holiday_id":"it-saint-sebastian-s-day","local_name":"San Sebastiano"},
+    {"date":"2028-01-20","kind":"holiday","name":"Saint Sebastian's Day","holiday_id":"it-saint-sebastian-s-day","local_name":"San Sebastiano"}
+   ],
+   "remove": []},
+  {"code":"CH","name":"Chieti","iso_3166_2":"IT-CH",
+   "add": [
+    {"date":"2025-05-11","kind":"holiday","name":"Saint Justin of Chieti's Day","holiday_id":"it-saint-justin-of-chieti-s-day","local_name":"San Giustino di Chieti"},
+    {"date":"2026-05-11","kind":"holiday","name":"Saint Justin of Chieti's Day","holiday_id":"it-saint-justin-of-chieti-s-day","local_name":"San Giustino di Chieti"},
+    {"date":"2027-05-11","kind":"holiday","name":"Saint Justin of Chieti's Day","holiday_id":"it-saint-justin-of-chieti-s-day","local_name":"San Giustino di Chieti"},
+    {"date":"2028-05-11","kind":"holiday","name":"Saint Justin of Chieti's Day","holiday_id":"it-saint-justin-of-chieti-s-day","local_name":"San Giustino di Chieti"}
+   ],
+   "remove": []},
+  {"code":"CL","name":"Caltanissetta","iso_3166_2":"IT-CL",
+   "add": [
+    {"date":"2025-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2026-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2027-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2028-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"}
+   ],
+   "remove": []},
+  {"code":"CN","name":"Cuneo","iso_3166_2":"IT-CN",
+   "add": [
+    {"date":"2025-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2026-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2027-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"},
+    {"date":"2028-09-29","kind":"holiday","name":"Saint Michael the Archangel's Day","holiday_id":"it-saint-michael-the-archangel-s-day","local_name":"San Michele Arcangelo"}
+   ],
+   "remove": []},
+  {"code":"CO","name":"Como","iso_3166_2":"IT-CO",
+   "add": [
+    {"date":"2025-08-31","kind":"holiday","name":"Saint Abbondius's Day","holiday_id":"it-saint-abbondius-s-day","local_name":"Sant'Abbondio"},
+    {"date":"2026-08-31","kind":"holiday","name":"Saint Abbondius's Day","holiday_id":"it-saint-abbondius-s-day","local_name":"Sant'Abbondio"},
+    {"date":"2027-08-31","kind":"holiday","name":"Saint Abbondius's Day","holiday_id":"it-saint-abbondius-s-day","local_name":"Sant'Abbondio"},
+    {"date":"2028-08-31","kind":"holiday","name":"Saint Abbondius's Day","holiday_id":"it-saint-abbondius-s-day","local_name":"Sant'Abbondio"}
+   ],
+   "remove": []},
+  {"code":"CR","name":"Cremona","iso_3166_2":"IT-CR",
+   "add": [
+    {"date":"2025-11-13","kind":"holiday","name":"Saint Homobonus's Day","holiday_id":"it-saint-homobonus-s-day","local_name":"Sant'Omobono"},
+    {"date":"2026-11-13","kind":"holiday","name":"Saint Homobonus's Day","holiday_id":"it-saint-homobonus-s-day","local_name":"Sant'Omobono"},
+    {"date":"2027-11-13","kind":"holiday","name":"Saint Homobonus's Day","holiday_id":"it-saint-homobonus-s-day","local_name":"Sant'Omobono"},
+    {"date":"2028-11-13","kind":"holiday","name":"Saint Homobonus's Day","holiday_id":"it-saint-homobonus-s-day","local_name":"Sant'Omobono"}
+   ],
+   "remove": []},
+  {"code":"CS","name":"Cosenza","iso_3166_2":"IT-CS",
+   "add": [
+    {"date":"2025-02-12","kind":"holiday","name":"Our Lady of the Pilerio","holiday_id":"it-our-lady-of-the-pilerio","local_name":"Madonna del Pilerio"},
+    {"date":"2026-02-12","kind":"holiday","name":"Our Lady of the Pilerio","holiday_id":"it-our-lady-of-the-pilerio","local_name":"Madonna del Pilerio"},
+    {"date":"2027-02-12","kind":"holiday","name":"Our Lady of the Pilerio","holiday_id":"it-our-lady-of-the-pilerio","local_name":"Madonna del Pilerio"},
+    {"date":"2028-02-12","kind":"holiday","name":"Our Lady of the Pilerio","holiday_id":"it-our-lady-of-the-pilerio","local_name":"Madonna del Pilerio"}
+   ],
+   "remove": []},
+  {"code":"CT","name":"Catania","iso_3166_2":"IT-CT",
+   "add": [
+    {"date":"2025-02-05","kind":"holiday","name":"Saint Agatha's Day","holiday_id":"it-saint-agatha-s-day","local_name":"Sant'Agata"},
+    {"date":"2026-02-05","kind":"holiday","name":"Saint Agatha's Day","holiday_id":"it-saint-agatha-s-day","local_name":"Sant'Agata"},
+    {"date":"2027-02-05","kind":"holiday","name":"Saint Agatha's Day","holiday_id":"it-saint-agatha-s-day","local_name":"Sant'Agata"},
+    {"date":"2028-02-05","kind":"holiday","name":"Saint Agatha's Day","holiday_id":"it-saint-agatha-s-day","local_name":"Sant'Agata"}
+   ],
+   "remove": []},
+  {"code":"CZ","name":"Catanzaro","iso_3166_2":"IT-CZ",
+   "add": [
+    {"date":"2025-07-16","kind":"holiday","name":"Saint Vitalian's Day","holiday_id":"it-saint-vitalian-s-day","local_name":"San Vitaliano"},
+    {"date":"2026-07-16","kind":"holiday","name":"Saint Vitalian's Day","holiday_id":"it-saint-vitalian-s-day","local_name":"San Vitaliano"},
+    {"date":"2027-07-16","kind":"holiday","name":"Saint Vitalian's Day","holiday_id":"it-saint-vitalian-s-day","local_name":"San Vitaliano"},
+    {"date":"2028-07-16","kind":"holiday","name":"Saint Vitalian's Day","holiday_id":"it-saint-vitalian-s-day","local_name":"San Vitaliano"}
+   ],
+   "remove": []},
+  {"code":"EN","name":"Enna","iso_3166_2":"IT-EN",
+   "add": [
+    {"date":"2025-07-02","kind":"holiday","name":"Visitation of Mary Day","holiday_id":"it-visitation-of-mary-day","local_name":"Madonna della Visitazione"},
+    {"date":"2026-07-02","kind":"holiday","name":"Visitation of Mary Day","holiday_id":"it-visitation-of-mary-day","local_name":"Madonna della Visitazione"},
+    {"date":"2027-07-02","kind":"holiday","name":"Visitation of Mary Day","holiday_id":"it-visitation-of-mary-day","local_name":"Madonna della Visitazione"},
+    {"date":"2028-07-02","kind":"holiday","name":"Visitation of Mary Day","holiday_id":"it-visitation-of-mary-day","local_name":"Madonna della Visitazione"}
+   ],
+   "remove": []},
+  {"code":"FC","name":"Forli-Cesena","other_names":["Forlì-Cesena"],"iso_3166_2":"IT-FC",
+   "add": [
+    {"date":"2025-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"FE","name":"Ferrara","iso_3166_2":"IT-FE",
+   "add": [
+    {"date":"2025-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2026-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2027-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2028-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"}
+   ],
+   "remove": []},
+  {"code":"FG","name":"Foggia","iso_3166_2":"IT-FG",
+   "add": [
+    {"date":"2025-03-22","kind":"holiday","name":"Our Lady of the Seven Veils","holiday_id":"it-our-lady-of-the-seven-veils","local_name":"Madonna dei Sette Veli"},
+    {"date":"2026-03-22","kind":"holiday","name":"Our Lady of the Seven Veils","holiday_id":"it-our-lady-of-the-seven-veils","local_name":"Madonna dei Sette Veli"},
+    {"date":"2027-03-22","kind":"holiday","name":"Our Lady of the Seven Veils","holiday_id":"it-our-lady-of-the-seven-veils","local_name":"Madonna dei Sette Veli"},
+    {"date":"2028-03-22","kind":"holiday","name":"Our Lady of the Seven Veils","holiday_id":"it-our-lady-of-the-seven-veils","local_name":"Madonna dei Sette Veli"}
+   ],
+   "remove": []},
+  {"code":"FI","name":"Firenze","iso_3166_2":"IT-FI",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"FM","name":"Fermo","iso_3166_2":"IT-FM",
+   "add": [
+    {"date":"2025-08-15","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Assunzione della Beata Vergine Maria"},
+    {"date":"2025-08-16","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Maria Santissima Assunta"},
+    {"date":"2026-08-15","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Assunzione della Beata Vergine Maria"},
+    {"date":"2026-08-16","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Maria Santissima Assunta"},
+    {"date":"2027-08-15","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Assunzione della Beata Vergine Maria"},
+    {"date":"2027-08-16","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Maria Santissima Assunta"},
+    {"date":"2028-08-15","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Assunzione della Beata Vergine Maria"},
+    {"date":"2028-08-16","kind":"holiday","name":"Assumption Day","holiday_id":"it-assumption-day","local_name":"Maria Santissima Assunta"}
+   ],
+   "remove": []},
+  {"code":"FR","name":"Frosinone","iso_3166_2":"IT-FR",
+   "add": [
+    {"date":"2025-06-20","kind":"holiday","name":"Saint Silverius's Day","holiday_id":"it-saint-silverius-s-day","local_name":"San Silverio"},
+    {"date":"2026-06-20","kind":"holiday","name":"Saint Silverius's Day","holiday_id":"it-saint-silverius-s-day","local_name":"San Silverio"},
+    {"date":"2027-06-20","kind":"holiday","name":"Saint Silverius's Day","holiday_id":"it-saint-silverius-s-day","local_name":"San Silverio"},
+    {"date":"2028-06-20","kind":"holiday","name":"Saint Silverius's Day","holiday_id":"it-saint-silverius-s-day","local_name":"San Silverio"}
+   ],
+   "remove": []},
+  {"code":"GE","name":"Genova","iso_3166_2":"IT-GE",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"GO","name":"Gorizia","iso_3166_2":"IT-GO",
+   "add": [
+    {"date":"2025-03-16","kind":"holiday","name":"Saints Hilary and Tatian's Day","holiday_id":"it-saints-hilary-and-tatian-s-day","local_name":"Santi Ilario e Taziano"},
+    {"date":"2026-03-16","kind":"holiday","name":"Saints Hilary and Tatian's Day","holiday_id":"it-saints-hilary-and-tatian-s-day","local_name":"Santi Ilario e Taziano"},
+    {"date":"2027-03-16","kind":"holiday","name":"Saints Hilary and Tatian's Day","holiday_id":"it-saints-hilary-and-tatian-s-day","local_name":"Santi Ilario e Taziano"},
+    {"date":"2028-03-16","kind":"holiday","name":"Saints Hilary and Tatian's Day","holiday_id":"it-saints-hilary-and-tatian-s-day","local_name":"Santi Ilario e Taziano"}
+   ],
+   "remove": []},
+  {"code":"GR","name":"Grosseto","iso_3166_2":"IT-GR",
+   "add": [
+    {"date":"2025-08-10","kind":"holiday","name":"Saint Lawrence's Day","holiday_id":"it-saint-lawrence-s-day","local_name":"San Lorenzo"},
+    {"date":"2026-08-10","kind":"holiday","name":"Saint Lawrence's Day","holiday_id":"it-saint-lawrence-s-day","local_name":"San Lorenzo"},
+    {"date":"2027-08-10","kind":"holiday","name":"Saint Lawrence's Day","holiday_id":"it-saint-lawrence-s-day","local_name":"San Lorenzo"},
+    {"date":"2028-08-10","kind":"holiday","name":"Saint Lawrence's Day","holiday_id":"it-saint-lawrence-s-day","local_name":"San Lorenzo"}
+   ],
+   "remove": []},
+  {"code":"IM","name":"Imperia","iso_3166_2":"IT-IM",
+   "add": [
+    {"date":"2025-11-26","kind":"holiday","name":"Saint Leonard of Porto Maurizio's Day","holiday_id":"it-saint-leonard-of-porto-maurizio-s-day","local_name":"San Leonardo da Porto Maurizio"},
+    {"date":"2026-11-26","kind":"holiday","name":"Saint Leonard of Porto Maurizio's Day","holiday_id":"it-saint-leonard-of-porto-maurizio-s-day","local_name":"San Leonardo da Porto Maurizio"},
+    {"date":"2027-11-26","kind":"holiday","name":"Saint Leonard of Porto Maurizio's Day","holiday_id":"it-saint-leonard-of-porto-maurizio-s-day","local_name":"San Leonardo da Porto Maurizio"},
+    {"date":"2028-11-26","kind":"holiday","name":"Saint Leonard of Porto Maurizio's Day","holiday_id":"it-saint-leonard-of-porto-maurizio-s-day","local_name":"San Leonardo da Porto Maurizio"}
+   ],
+   "remove": []},
+  {"code":"IS","name":"Isernia","iso_3166_2":"IT-IS",
+   "add": [
+    {"date":"2025-05-19","kind":"holiday","name":"Saint Peter Celestine's Day","holiday_id":"it-saint-peter-celestine-s-day","local_name":"San Pietro Celestino"},
+    {"date":"2026-05-19","kind":"holiday","name":"Saint Peter Celestine's Day","holiday_id":"it-saint-peter-celestine-s-day","local_name":"San Pietro Celestino"},
+    {"date":"2027-05-19","kind":"holiday","name":"Saint Peter Celestine's Day","holiday_id":"it-saint-peter-celestine-s-day","local_name":"San Pietro Celestino"},
+    {"date":"2028-05-19","kind":"holiday","name":"Saint Peter Celestine's Day","holiday_id":"it-saint-peter-celestine-s-day","local_name":"San Pietro Celestino"}
+   ],
+   "remove": []},
+  {"code":"KR","name":"Crotone","iso_3166_2":"IT-KR",
+   "add": [
+    {"date":"2025-10-09","kind":"holiday","name":"Saint Dionysius's Day","holiday_id":"it-saint-dionysius-s-day","local_name":"San Dionigi"},
+    {"date":"2026-10-09","kind":"holiday","name":"Saint Dionysius's Day","holiday_id":"it-saint-dionysius-s-day","local_name":"San Dionigi"},
+    {"date":"2027-10-09","kind":"holiday","name":"Saint Dionysius's Day","holiday_id":"it-saint-dionysius-s-day","local_name":"San Dionigi"},
+    {"date":"2028-10-09","kind":"holiday","name":"Saint Dionysius's Day","holiday_id":"it-saint-dionysius-s-day","local_name":"San Dionigi"}
+   ],
+   "remove": []},
+  {"code":"LC","name":"Lecco","iso_3166_2":"IT-LC",
+   "add": [
+    {"date":"2025-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2026-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2027-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2028-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"}
+   ],
+   "remove": []},
+  {"code":"LE","name":"Lecce","iso_3166_2":"IT-LE",
+   "add": [
+    {"date":"2025-08-26","kind":"holiday","name":"Saint Orontius's Day","holiday_id":"it-saint-orontius-s-day","local_name":"Sant'Oronzo"},
+    {"date":"2026-08-26","kind":"holiday","name":"Saint Orontius's Day","holiday_id":"it-saint-orontius-s-day","local_name":"Sant'Oronzo"},
+    {"date":"2027-08-26","kind":"holiday","name":"Saint Orontius's Day","holiday_id":"it-saint-orontius-s-day","local_name":"Sant'Oronzo"},
+    {"date":"2028-08-26","kind":"holiday","name":"Saint Orontius's Day","holiday_id":"it-saint-orontius-s-day","local_name":"Sant'Oronzo"}
+   ],
+   "remove": []},
+  {"code":"LI","name":"Livorno","iso_3166_2":"IT-LI",
+   "add": [
+    {"date":"2025-05-22","kind":"holiday","name":"Saint Julia's Day","holiday_id":"it-saint-julia-s-day","local_name":"Santa Giulia"},
+    {"date":"2026-05-22","kind":"holiday","name":"Saint Julia's Day","holiday_id":"it-saint-julia-s-day","local_name":"Santa Giulia"},
+    {"date":"2027-05-22","kind":"holiday","name":"Saint Julia's Day","holiday_id":"it-saint-julia-s-day","local_name":"Santa Giulia"},
+    {"date":"2028-05-22","kind":"holiday","name":"Saint Julia's Day","holiday_id":"it-saint-julia-s-day","local_name":"Santa Giulia"}
+   ],
+   "remove": []},
+  {"code":"LO","name":"Lodi","iso_3166_2":"IT-LO",
+   "add": [
+    {"date":"2025-01-19","kind":"holiday","name":"Saint Bassianus's Day","holiday_id":"it-saint-bassianus-s-day","local_name":"San Bassiano"},
+    {"date":"2026-01-19","kind":"holiday","name":"Saint Bassianus's Day","holiday_id":"it-saint-bassianus-s-day","local_name":"San Bassiano"},
+    {"date":"2027-01-19","kind":"holiday","name":"Saint Bassianus's Day","holiday_id":"it-saint-bassianus-s-day","local_name":"San Bassiano"},
+    {"date":"2028-01-19","kind":"holiday","name":"Saint Bassianus's Day","holiday_id":"it-saint-bassianus-s-day","local_name":"San Bassiano"}
+   ],
+   "remove": []},
+  {"code":"LT","name":"Latina","iso_3166_2":"IT-LT",
+   "add": [
+    {"date":"2025-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2025-07-06","kind":"holiday","name":"Saint Maria Goretti's Day","holiday_id":"it-saint-maria-goretti-s-day","local_name":"Santa Maria Goretti"},
+    {"date":"2026-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2026-07-06","kind":"holiday","name":"Saint Maria Goretti's Day","holiday_id":"it-saint-maria-goretti-s-day","local_name":"Santa Maria Goretti"},
+    {"date":"2027-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2027-07-06","kind":"holiday","name":"Saint Maria Goretti's Day","holiday_id":"it-saint-maria-goretti-s-day","local_name":"Santa Maria Goretti"},
+    {"date":"2028-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2028-07-06","kind":"holiday","name":"Saint Maria Goretti's Day","holiday_id":"it-saint-maria-goretti-s-day","local_name":"Santa Maria Goretti"}
+   ],
+   "remove": []},
+  {"code":"LU","name":"Lucca","iso_3166_2":"IT-LU",
+   "add": [
+    {"date":"2025-07-12","kind":"holiday","name":"Saint Paulinus of Lucca's Day","holiday_id":"it-saint-paulinus-of-lucca-s-day","local_name":"San Paolino di Lucca"},
+    {"date":"2026-07-12","kind":"holiday","name":"Saint Paulinus of Lucca's Day","holiday_id":"it-saint-paulinus-of-lucca-s-day","local_name":"San Paolino di Lucca"},
+    {"date":"2027-07-12","kind":"holiday","name":"Saint Paulinus of Lucca's Day","holiday_id":"it-saint-paulinus-of-lucca-s-day","local_name":"San Paolino di Lucca"},
+    {"date":"2028-07-12","kind":"holiday","name":"Saint Paulinus of Lucca's Day","holiday_id":"it-saint-paulinus-of-lucca-s-day","local_name":"San Paolino di Lucca"}
+   ],
+   "remove": []},
+  {"code":"MB","name":"Monza e Brianza","iso_3166_2":"IT-MB",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"MC","name":"Macerata","iso_3166_2":"IT-MC",
+   "add": [
+    {"date":"2025-08-31","kind":"holiday","name":"Saint Julian the Hospitaller's Day","holiday_id":"it-saint-julian-the-hospitaller-s-day","local_name":"San Giuliano l'ospitaliere"},
+    {"date":"2026-08-31","kind":"holiday","name":"Saint Julian the Hospitaller's Day","holiday_id":"it-saint-julian-the-hospitaller-s-day","local_name":"San Giuliano l'ospitaliere"},
+    {"date":"2027-08-31","kind":"holiday","name":"Saint Julian the Hospitaller's Day","holiday_id":"it-saint-julian-the-hospitaller-s-day","local_name":"San Giuliano l'ospitaliere"},
+    {"date":"2028-08-31","kind":"holiday","name":"Saint Julian the Hospitaller's Day","holiday_id":"it-saint-julian-the-hospitaller-s-day","local_name":"San Giuliano l'ospitaliere"}
+   ],
+   "remove": []},
+  {"code":"ME","name":"Messina","iso_3166_2":"IT-ME",
+   "add": [
+    {"date":"2025-06-03","kind":"holiday","name":"Our Lady of the Letter","holiday_id":"it-our-lady-of-the-letter","local_name":"Madonna della Lettera"},
+    {"date":"2026-06-03","kind":"holiday","name":"Our Lady of the Letter","holiday_id":"it-our-lady-of-the-letter","local_name":"Madonna della Lettera"},
+    {"date":"2027-06-03","kind":"holiday","name":"Our Lady of the Letter","holiday_id":"it-our-lady-of-the-letter","local_name":"Madonna della Lettera"},
+    {"date":"2028-06-03","kind":"holiday","name":"Our Lady of the Letter","holiday_id":"it-our-lady-of-the-letter","local_name":"Madonna della Lettera"}
+   ],
+   "remove": []},
+  {"code":"MI","name":"Milano","iso_3166_2":"IT-MI",
+   "add": [
+    {"date":"2025-12-07","kind":"holiday","name":"Saint Ambrose's Day","holiday_id":"it-saint-ambrose-s-day","local_name":"Sant'Ambrogio"},
+    {"date":"2026-12-07","kind":"holiday","name":"Saint Ambrose's Day","holiday_id":"it-saint-ambrose-s-day","local_name":"Sant'Ambrogio"},
+    {"date":"2027-12-07","kind":"holiday","name":"Saint Ambrose's Day","holiday_id":"it-saint-ambrose-s-day","local_name":"Sant'Ambrogio"},
+    {"date":"2028-12-07","kind":"holiday","name":"Saint Ambrose's Day","holiday_id":"it-saint-ambrose-s-day","local_name":"Sant'Ambrogio"}
+   ],
+   "remove": []},
+  {"code":"MN","name":"Mantova","iso_3166_2":"IT-MN",
+   "add": [
+    {"date":"2025-03-18","kind":"holiday","name":"Saint Anselm of Baggio's Day","holiday_id":"it-saint-anselm-of-baggio-s-day","local_name":"Sant'Anselmo da Baggio"},
+    {"date":"2026-03-18","kind":"holiday","name":"Saint Anselm of Baggio's Day","holiday_id":"it-saint-anselm-of-baggio-s-day","local_name":"Sant'Anselmo da Baggio"},
+    {"date":"2027-03-18","kind":"holiday","name":"Saint Anselm of Baggio's Day","holiday_id":"it-saint-anselm-of-baggio-s-day","local_name":"Sant'Anselmo da Baggio"},
+    {"date":"2028-03-18","kind":"holiday","name":"Saint Anselm of Baggio's Day","holiday_id":"it-saint-anselm-of-baggio-s-day","local_name":"Sant'Anselmo da Baggio"}
+   ],
+   "remove": []},
+  {"code":"MO","name":"Modena","iso_3166_2":"IT-MO",
+   "add": [
+    {"date":"2025-01-31","kind":"holiday","name":"Saint Geminianus's Day","holiday_id":"it-saint-geminianus-s-day","local_name":"San Geminiano"},
+    {"date":"2026-01-31","kind":"holiday","name":"Saint Geminianus's Day","holiday_id":"it-saint-geminianus-s-day","local_name":"San Geminiano"},
+    {"date":"2027-01-31","kind":"holiday","name":"Saint Geminianus's Day","holiday_id":"it-saint-geminianus-s-day","local_name":"San Geminiano"},
+    {"date":"2028-01-31","kind":"holiday","name":"Saint Geminianus's Day","holiday_id":"it-saint-geminianus-s-day","local_name":"San Geminiano"}
+   ],
+   "remove": []},
+  {"code":"MS","name":"Massa-Carrara","iso_3166_2":"IT-MS",
+   "add": [
+    {"date":"2025-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"San Francesco d'Assisi"},
+    {"date":"2026-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"},
+    {"date":"2027-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"},
+    {"date":"2028-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"}
+   ],
+   "remove": []},
+  {"code":"MT","name":"Matera","iso_3166_2":"IT-MT",
+   "add": [
+    {"date":"2025-07-02","kind":"holiday","name":"Our Lady of the Bruna","holiday_id":"it-our-lady-of-the-bruna","local_name":"Madonna della Bruna"},
+    {"date":"2026-07-02","kind":"holiday","name":"Our Lady of the Bruna","holiday_id":"it-our-lady-of-the-bruna","local_name":"Madonna della Bruna"},
+    {"date":"2027-07-02","kind":"holiday","name":"Our Lady of the Bruna","holiday_id":"it-our-lady-of-the-bruna","local_name":"Madonna della Bruna"},
+    {"date":"2028-07-02","kind":"holiday","name":"Our Lady of the Bruna","holiday_id":"it-our-lady-of-the-bruna","local_name":"Madonna della Bruna"}
+   ],
+   "remove": []},
+  {"code":"NA","name":"Napoli","iso_3166_2":"IT-NA",
+   "add": [
+    {"date":"2025-09-19","kind":"holiday","name":"Saint Januarius's Day","holiday_id":"it-saint-januarius-s-day","local_name":"San Gennaro"},
+    {"date":"2026-09-19","kind":"holiday","name":"Saint Januarius's Day","holiday_id":"it-saint-januarius-s-day","local_name":"San Gennaro"},
+    {"date":"2027-09-19","kind":"holiday","name":"Saint Januarius's Day","holiday_id":"it-saint-januarius-s-day","local_name":"San Gennaro"},
+    {"date":"2028-09-19","kind":"holiday","name":"Saint Januarius's Day","holiday_id":"it-saint-januarius-s-day","local_name":"San Gennaro"}
+   ],
+   "remove": []},
+  {"code":"NO","name":"Novara","iso_3166_2":"IT-NO",
+   "add": [
+    {"date":"2025-01-22","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2026-01-22","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2027-01-22","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2028-01-22","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"}
+   ],
+   "remove": []},
+  {"code":"NU","name":"Nuoro","iso_3166_2":"IT-NU",
+   "add": [
+    {"date":"2025-08-05","kind":"holiday","name":"Our Lady of the Snows","holiday_id":"it-our-lady-of-the-snows","local_name":"Nostra Signora della Neve"},
+    {"date":"2026-08-05","kind":"holiday","name":"Our Lady of the Snows","holiday_id":"it-our-lady-of-the-snows","local_name":"Nostra Signora della Neve"},
+    {"date":"2027-08-05","kind":"holiday","name":"Our Lady of the Snows","holiday_id":"it-our-lady-of-the-snows","local_name":"Nostra Signora della Neve"},
+    {"date":"2028-08-05","kind":"holiday","name":"Our Lady of the Snows","holiday_id":"it-our-lady-of-the-snows","local_name":"Nostra Signora della Neve"}
+   ],
+   "remove": []},
+  {"code":"OR","name":"Oristano","iso_3166_2":"IT-OR",
+   "add": [
+    {"date":"2025-02-13","kind":"holiday","name":"Saint Archelaus's Day","holiday_id":"it-saint-archelaus-s-day","local_name":"Sant'Archelao"},
+    {"date":"2026-02-13","kind":"holiday","name":"Saint Archelaus's Day","holiday_id":"it-saint-archelaus-s-day","local_name":"Sant'Archelao"},
+    {"date":"2027-02-13","kind":"holiday","name":"Saint Archelaus's Day","holiday_id":"it-saint-archelaus-s-day","local_name":"Sant'Archelao"},
+    {"date":"2028-02-13","kind":"holiday","name":"Saint Archelaus's Day","holiday_id":"it-saint-archelaus-s-day","local_name":"Sant'Archelao"}
+   ],
+   "remove": []},
+  {"code":"PA","name":"Palermo","iso_3166_2":"IT-PA",
+   "add": [
+    {"date":"2025-07-15","kind":"holiday","name":"Saint Rosalia's Day","holiday_id":"it-saint-rosalia-s-day","local_name":"Santa Rosalia"},
+    {"date":"2026-07-15","kind":"holiday","name":"Saint Rosalia's Day","holiday_id":"it-saint-rosalia-s-day","local_name":"Santa Rosalia"},
+    {"date":"2027-07-15","kind":"holiday","name":"Saint Rosalia's Day","holiday_id":"it-saint-rosalia-s-day","local_name":"Santa Rosalia"},
+    {"date":"2028-07-15","kind":"holiday","name":"Saint Rosalia's Day","holiday_id":"it-saint-rosalia-s-day","local_name":"Santa Rosalia"}
+   ],
+   "remove": []},
+  {"code":"PC","name":"Piacenza","iso_3166_2":"IT-PC",
+   "add": [
+    {"date":"2025-07-04","kind":"holiday","name":"Saint Antoninus of Piacenza's Day","holiday_id":"it-saint-antoninus-of-piacenza-s-day","local_name":"Sant'Antonino di Piacenza"},
+    {"date":"2026-07-04","kind":"holiday","name":"Saint Antoninus of Piacenza's Day","holiday_id":"it-saint-antoninus-of-piacenza-s-day","local_name":"Sant'Antonino di Piacenza"},
+    {"date":"2027-07-04","kind":"holiday","name":"Saint Antoninus of Piacenza's Day","holiday_id":"it-saint-antoninus-of-piacenza-s-day","local_name":"Sant'Antonino di Piacenza"},
+    {"date":"2028-07-04","kind":"holiday","name":"Saint Antoninus of Piacenza's Day","holiday_id":"it-saint-antoninus-of-piacenza-s-day","local_name":"Sant'Antonino di Piacenza"}
+   ],
+   "remove": []},
+  {"code":"PD","name":"Padova","iso_3166_2":"IT-PD",
+   "add": [
+    {"date":"2025-06-13","kind":"holiday","name":"Saint Anthony of Padua's Day","holiday_id":"it-saint-anthony-of-padua-s-day","local_name":"Sant'Antonio di Padova"},
+    {"date":"2026-06-13","kind":"holiday","name":"Saint Anthony of Padua's Day","holiday_id":"it-saint-anthony-of-padua-s-day","local_name":"Sant'Antonio di Padova"},
+    {"date":"2027-06-13","kind":"holiday","name":"Saint Anthony of Padua's Day","holiday_id":"it-saint-anthony-of-padua-s-day","local_name":"Sant'Antonio di Padova"},
+    {"date":"2028-06-13","kind":"holiday","name":"Saint Anthony of Padua's Day","holiday_id":"it-saint-anthony-of-padua-s-day","local_name":"Sant'Antonio di Padova"}
+   ],
+   "remove": []},
+  {"code":"PE","name":"Pescara","iso_3166_2":"IT-PE",
+   "add": [
+    {"date":"2025-10-10","kind":"holiday","name":"Saint Cetteus's Day","holiday_id":"it-saint-cetteus-s-day","local_name":"San Cetteo"},
+    {"date":"2026-10-10","kind":"holiday","name":"Saint Cetteus's Day","holiday_id":"it-saint-cetteus-s-day","local_name":"San Cetteo"},
+    {"date":"2027-10-10","kind":"holiday","name":"Saint Cetteus's Day","holiday_id":"it-saint-cetteus-s-day","local_name":"San Cetteo"},
+    {"date":"2028-10-10","kind":"holiday","name":"Saint Cetteus's Day","holiday_id":"it-saint-cetteus-s-day","local_name":"San Cetteo"}
+   ],
+   "remove": []},
+  {"code":"PG","name":"Perugia","iso_3166_2":"IT-PG",
+   "add": [
+    {"date":"2025-08-11","kind":"holiday","name":"Saint Clare of Assisi's Day","holiday_id":"it-saint-clare-of-assisi-s-day","local_name":"Santa Chiara d'Assisi"},
+    {"date":"2025-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"San Francesco d'Assisi"},
+    {"date":"2026-08-11","kind":"holiday","name":"Saint Clare of Assisi's Day","holiday_id":"it-saint-clare-of-assisi-s-day","local_name":"Santa Chiara d'Assisi"},
+    {"date":"2026-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"},
+    {"date":"2027-08-11","kind":"holiday","name":"Saint Clare of Assisi's Day","holiday_id":"it-saint-clare-of-assisi-s-day","local_name":"Santa Chiara d'Assisi"},
+    {"date":"2027-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"},
+    {"date":"2028-08-11","kind":"holiday","name":"Saint Clare of Assisi's Day","holiday_id":"it-saint-clare-of-assisi-s-day","local_name":"Santa Chiara d'Assisi"},
+    {"date":"2028-10-04","kind":"holiday","name":"Saint Francis of Assisi's Day","holiday_id":"it-saint-francis-of-assisi-s-day","local_name":"Festa nazionale di San Francesco d'Assisi, patrono d'Italia"}
+   ],
+   "remove": []},
+  {"code":"PI","name":"Pisa","iso_3166_2":"IT-PI",
+   "add": [
+    {"date":"2025-06-17","kind":"holiday","name":"Saint Ranieri's Day","holiday_id":"it-saint-ranieri-s-day","local_name":"San Ranieri"},
+    {"date":"2026-06-17","kind":"holiday","name":"Saint Ranieri's Day","holiday_id":"it-saint-ranieri-s-day","local_name":"San Ranieri"},
+    {"date":"2027-06-17","kind":"holiday","name":"Saint Ranieri's Day","holiday_id":"it-saint-ranieri-s-day","local_name":"San Ranieri"},
+    {"date":"2028-06-17","kind":"holiday","name":"Saint Ranieri's Day","holiday_id":"it-saint-ranieri-s-day","local_name":"San Ranieri"}
+   ],
+   "remove": []},
+  {"code":"PN","name":"Pordenone","iso_3166_2":"IT-PN",
+   "add": [
+    {"date":"2025-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2025-09-08","kind":"holiday","name":"Our Lady of Graces","holiday_id":"it-our-lady-of-graces","local_name":"Madonna delle Grazie"},
+    {"date":"2026-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2026-09-08","kind":"holiday","name":"Our Lady of Graces","holiday_id":"it-our-lady-of-graces","local_name":"Madonna delle Grazie"},
+    {"date":"2027-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2027-09-08","kind":"holiday","name":"Our Lady of Graces","holiday_id":"it-our-lady-of-graces","local_name":"Madonna delle Grazie"},
+    {"date":"2028-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2028-09-08","kind":"holiday","name":"Our Lady of Graces","holiday_id":"it-our-lady-of-graces","local_name":"Madonna delle Grazie"}
+   ],
+   "remove": []},
+  {"code":"PO","name":"Prato","iso_3166_2":"IT-PO",
+   "add": [],
+   "remove": []},
+  {"code":"PR","name":"Parma","iso_3166_2":"IT-PR",
+   "add": [
+    {"date":"2025-01-13","kind":"holiday","name":"Saint Hilary of Poitiers's Day","holiday_id":"it-saint-hilary-of-poitiers-s-day","local_name":"Sant'Ilario di Poitiers"},
+    {"date":"2026-01-13","kind":"holiday","name":"Saint Hilary of Poitiers's Day","holiday_id":"it-saint-hilary-of-poitiers-s-day","local_name":"Sant'Ilario di Poitiers"},
+    {"date":"2027-01-13","kind":"holiday","name":"Saint Hilary of Poitiers's Day","holiday_id":"it-saint-hilary-of-poitiers-s-day","local_name":"Sant'Ilario di Poitiers"},
+    {"date":"2028-01-13","kind":"holiday","name":"Saint Hilary of Poitiers's Day","holiday_id":"it-saint-hilary-of-poitiers-s-day","local_name":"Sant'Ilario di Poitiers"}
+   ],
+   "remove": []},
+  {"code":"PT","name":"Pistoia","iso_3166_2":"IT-PT",
+   "add": [
+    {"date":"2025-07-25","kind":"holiday","name":"Saint James's Day","holiday_id":"it-saint-james-s-day","local_name":"San Jacopo"},
+    {"date":"2026-07-25","kind":"holiday","name":"Saint James's Day","holiday_id":"it-saint-james-s-day","local_name":"San Jacopo"},
+    {"date":"2027-07-25","kind":"holiday","name":"Saint James's Day","holiday_id":"it-saint-james-s-day","local_name":"San Jacopo"},
+    {"date":"2028-07-25","kind":"holiday","name":"Saint James's Day","holiday_id":"it-saint-james-s-day","local_name":"San Jacopo"}
+   ],
+   "remove": []},
+  {"code":"PU","name":"Pesaro e Urbino","iso_3166_2":"IT-PU",
+   "add": [
+    {"date":"2025-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2025-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2026-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2026-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2027-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2027-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2028-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2028-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"}
+   ],
+   "remove": []},
+  {"code":"PV","name":"Pavia","iso_3166_2":"IT-PV",
+   "add": [
+    {"date":"2025-12-09","kind":"holiday","name":"Saint Syrus's Day","holiday_id":"it-saint-syrus-s-day","local_name":"San Siro"},
+    {"date":"2026-12-09","kind":"holiday","name":"Saint Syrus's Day","holiday_id":"it-saint-syrus-s-day","local_name":"San Siro"},
+    {"date":"2027-12-09","kind":"holiday","name":"Saint Syrus's Day","holiday_id":"it-saint-syrus-s-day","local_name":"San Siro"},
+    {"date":"2028-12-09","kind":"holiday","name":"Saint Syrus's Day","holiday_id":"it-saint-syrus-s-day","local_name":"San Siro"}
+   ],
+   "remove": []},
+  {"code":"PZ","name":"Potenza","iso_3166_2":"IT-PZ",
+   "add": [
+    {"date":"2025-05-30","kind":"holiday","name":"Saint Gerard of Potenza's Day","holiday_id":"it-saint-gerard-of-potenza-s-day","local_name":"San Gerardo di Potenza"},
+    {"date":"2026-05-30","kind":"holiday","name":"Saint Gerard of Potenza's Day","holiday_id":"it-saint-gerard-of-potenza-s-day","local_name":"San Gerardo di Potenza"},
+    {"date":"2027-05-30","kind":"holiday","name":"Saint Gerard of Potenza's Day","holiday_id":"it-saint-gerard-of-potenza-s-day","local_name":"San Gerardo di Potenza"},
+    {"date":"2028-05-30","kind":"holiday","name":"Saint Gerard of Potenza's Day","holiday_id":"it-saint-gerard-of-potenza-s-day","local_name":"San Gerardo di Potenza"}
+   ],
+   "remove": []},
+  {"code":"RA","name":"Ravenna","iso_3166_2":"IT-RA",
+   "add": [
+    {"date":"2025-07-23","kind":"holiday","name":"Saint Apollinaris's Day","holiday_id":"it-saint-apollinaris-s-day","local_name":"Sant'Apollinare"},
+    {"date":"2026-07-23","kind":"holiday","name":"Saint Apollinaris's Day","holiday_id":"it-saint-apollinaris-s-day","local_name":"Sant'Apollinare"},
+    {"date":"2027-07-23","kind":"holiday","name":"Saint Apollinaris's Day","holiday_id":"it-saint-apollinaris-s-day","local_name":"Sant'Apollinare"},
+    {"date":"2028-07-23","kind":"holiday","name":"Saint Apollinaris's Day","holiday_id":"it-saint-apollinaris-s-day","local_name":"Sant'Apollinare"}
+   ],
+   "remove": []},
+  {"code":"RC","name":"Reggio Calabria","iso_3166_2":"IT-RC",
+   "add": [
+    {"date":"2025-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2026-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2027-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"},
+    {"date":"2028-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio"}
+   ],
+   "remove": []},
+  {"code":"RE","name":"Reggio Emilia","iso_3166_2":"IT-RE",
+   "add": [
+    {"date":"2025-11-24","kind":"holiday","name":"Saint Prosper of Reggio's Day","holiday_id":"it-saint-prosper-of-reggio-s-day","local_name":"San Prospero Vescovo"},
+    {"date":"2026-11-24","kind":"holiday","name":"Saint Prosper of Reggio's Day","holiday_id":"it-saint-prosper-of-reggio-s-day","local_name":"San Prospero Vescovo"},
+    {"date":"2027-11-24","kind":"holiday","name":"Saint Prosper of Reggio's Day","holiday_id":"it-saint-prosper-of-reggio-s-day","local_name":"San Prospero Vescovo"},
+    {"date":"2028-11-24","kind":"holiday","name":"Saint Prosper of Reggio's Day","holiday_id":"it-saint-prosper-of-reggio-s-day","local_name":"San Prospero Vescovo"}
+   ],
+   "remove": []},
+  {"code":"RG","name":"Ragusa","iso_3166_2":"IT-RG",
+   "add": [
+    {"date":"2025-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio Martire"},
+    {"date":"2025-08-29","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio Martire"},
+    {"date":"2026-08-29","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio Martire"},
+    {"date":"2027-08-29","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-04-23","kind":"holiday","name":"Saint George's Day","holiday_id":"it-saint-george-s-day","local_name":"San Giorgio Martire"},
+    {"date":"2028-08-29","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"RI","name":"Rieti","iso_3166_2":"IT-RI",
+   "add": [
+    {"date":"2025-12-04","kind":"holiday","name":"Saint Barbara's Day","holiday_id":"it-saint-barbara-s-day","local_name":"Santa Barbara"},
+    {"date":"2026-12-04","kind":"holiday","name":"Saint Barbara's Day","holiday_id":"it-saint-barbara-s-day","local_name":"Santa Barbara"},
+    {"date":"2027-12-04","kind":"holiday","name":"Saint Barbara's Day","holiday_id":"it-saint-barbara-s-day","local_name":"Santa Barbara"},
+    {"date":"2028-12-04","kind":"holiday","name":"Saint Barbara's Day","holiday_id":"it-saint-barbara-s-day","local_name":"Santa Barbara"}
+   ],
+   "remove": []},
+  {"code":"RM","name":"Roma","iso_3166_2":"IT-RM",
+   "add": [
+    {"date":"2025-06-29","kind":"holiday","name":"Saints Peter and Paul's Day","holiday_id":"it-saints-peter-and-paul-s-day","local_name":"Santi Pietro e Paolo"},
+    {"date":"2026-06-29","kind":"holiday","name":"Saints Peter and Paul's Day","holiday_id":"it-saints-peter-and-paul-s-day","local_name":"Santi Pietro e Paolo"},
+    {"date":"2027-06-29","kind":"holiday","name":"Saints Peter and Paul's Day","holiday_id":"it-saints-peter-and-paul-s-day","local_name":"Santi Pietro e Paolo"},
+    {"date":"2028-06-29","kind":"holiday","name":"Saints Peter and Paul's Day","holiday_id":"it-saints-peter-and-paul-s-day","local_name":"Santi Pietro e Paolo"}
+   ],
+   "remove": []},
+  {"code":"RN","name":"Rimini","iso_3166_2":"IT-RN",
+   "add": [
+    {"date":"2025-10-14","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2026-10-14","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2027-10-14","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"},
+    {"date":"2028-10-14","kind":"holiday","name":"Saint Gaudentius's Day","holiday_id":"it-saint-gaudentius-s-day","local_name":"San Gaudenzio"}
+   ],
+   "remove": []},
+  {"code":"RO","name":"Rovigo","iso_3166_2":"IT-RO",
+   "add": [
+    {"date":"2025-11-26","kind":"holiday","name":"Saint Bellinus's Day","holiday_id":"it-saint-bellinus-s-day","local_name":"San Bellino"},
+    {"date":"2026-11-26","kind":"holiday","name":"Saint Bellinus's Day","holiday_id":"it-saint-bellinus-s-day","local_name":"San Bellino"},
+    {"date":"2027-11-26","kind":"holiday","name":"Saint Bellinus's Day","holiday_id":"it-saint-bellinus-s-day","local_name":"San Bellino"},
+    {"date":"2028-11-26","kind":"holiday","name":"Saint Bellinus's Day","holiday_id":"it-saint-bellinus-s-day","local_name":"San Bellino"}
+   ],
+   "remove": []},
+  {"code":"SA","name":"Salerno","iso_3166_2":"IT-SA",
+   "add": [
+    {"date":"2025-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"it-saint-matthew-s-day","local_name":"San Matteo Evangelista"},
+    {"date":"2026-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"it-saint-matthew-s-day","local_name":"San Matteo Evangelista"},
+    {"date":"2027-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"it-saint-matthew-s-day","local_name":"San Matteo Evangelista"},
+    {"date":"2028-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"it-saint-matthew-s-day","local_name":"San Matteo Evangelista"}
+   ],
+   "remove": []},
+  {"code":"SI","name":"Siena","iso_3166_2":"IT-SI",
+   "add": [
+    {"date":"2025-12-01","kind":"holiday","name":"Saint Ansanus's Day","holiday_id":"it-saint-ansanus-s-day","local_name":"Sant'Ansano"},
+    {"date":"2026-12-01","kind":"holiday","name":"Saint Ansanus's Day","holiday_id":"it-saint-ansanus-s-day","local_name":"Sant'Ansano"},
+    {"date":"2027-12-01","kind":"holiday","name":"Saint Ansanus's Day","holiday_id":"it-saint-ansanus-s-day","local_name":"Sant'Ansano"},
+    {"date":"2028-12-01","kind":"holiday","name":"Saint Ansanus's Day","holiday_id":"it-saint-ansanus-s-day","local_name":"Sant'Ansano"}
+   ],
+   "remove": []},
+  {"code":"SO","name":"Sondrio","iso_3166_2":"IT-SO",
+   "add": [
+    {"date":"2025-06-19","kind":"holiday","name":"Saints Gervasius and Protasius's Day","holiday_id":"it-saints-gervasius-and-protasius-s-day","local_name":"San Gervasio e San Protasio"},
+    {"date":"2026-06-19","kind":"holiday","name":"Saints Gervasius and Protasius's Day","holiday_id":"it-saints-gervasius-and-protasius-s-day","local_name":"San Gervasio e San Protasio"},
+    {"date":"2027-06-19","kind":"holiday","name":"Saints Gervasius and Protasius's Day","holiday_id":"it-saints-gervasius-and-protasius-s-day","local_name":"San Gervasio e San Protasio"},
+    {"date":"2028-06-19","kind":"holiday","name":"Saints Gervasius and Protasius's Day","holiday_id":"it-saints-gervasius-and-protasius-s-day","local_name":"San Gervasio e San Protasio"}
+   ],
+   "remove": []},
+  {"code":"SP","name":"La Spezia","iso_3166_2":"IT-SP",
+   "add": [
+    {"date":"2025-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"it-saint-joseph-s-day","local_name":"San Giuseppe"},
+    {"date":"2026-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"it-saint-joseph-s-day","local_name":"San Giuseppe"},
+    {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"it-saint-joseph-s-day","local_name":"San Giuseppe"},
+    {"date":"2028-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"it-saint-joseph-s-day","local_name":"San Giuseppe"}
+   ],
+   "remove": []},
+  {"code":"SR","name":"Siracusa","iso_3166_2":"IT-SR",
+   "add": [
+    {"date":"2025-12-13","kind":"holiday","name":"Saint Lucy's Day","holiday_id":"it-saint-lucy-s-day","local_name":"Santa Lucia"},
+    {"date":"2026-12-13","kind":"holiday","name":"Saint Lucy's Day","holiday_id":"it-saint-lucy-s-day","local_name":"Santa Lucia"},
+    {"date":"2027-12-13","kind":"holiday","name":"Saint Lucy's Day","holiday_id":"it-saint-lucy-s-day","local_name":"Santa Lucia"},
+    {"date":"2028-12-13","kind":"holiday","name":"Saint Lucy's Day","holiday_id":"it-saint-lucy-s-day","local_name":"Santa Lucia"}
+   ],
+   "remove": []},
+  {"code":"SS","name":"Sassari","iso_3166_2":"IT-SS",
+   "add": [
+    {"date":"2025-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2026-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2027-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"},
+    {"date":"2028-12-06","kind":"holiday","name":"Saint Nicholas's Day","holiday_id":"it-saint-nicholas-s-day","local_name":"San Nicola"}
+   ],
+   "remove": []},
+  {"code":"SU","name":"Sud Sardegna","iso_3166_2":"IT-SU",
+   "add": [
+    {"date":"2025-05-15","kind":"holiday","name":"Saint Pontian's Day","holiday_id":"it-saint-pontian-s-day","local_name":"San Ponziano"},
+    {"date":"2026-05-14","kind":"holiday","name":"Saint Pontian's Day","holiday_id":"it-saint-pontian-s-day","local_name":"San Ponziano"},
+    {"date":"2027-05-13","kind":"holiday","name":"Saint Pontian's Day","holiday_id":"it-saint-pontian-s-day","local_name":"San Ponziano"},
+    {"date":"2028-05-18","kind":"holiday","name":"Saint Pontian's Day","holiday_id":"it-saint-pontian-s-day","local_name":"San Ponziano"}
+   ],
+   "remove": []},
+  {"code":"SV","name":"Savona","iso_3166_2":"IT-SV",
+   "add": [
+    {"date":"2025-03-18","kind":"holiday","name":"Our Lady of Mercy","holiday_id":"it-our-lady-of-mercy","local_name":"Nostra Signora della Misericordia"},
+    {"date":"2026-03-18","kind":"holiday","name":"Our Lady of Mercy","holiday_id":"it-our-lady-of-mercy","local_name":"Nostra Signora della Misericordia"},
+    {"date":"2027-03-18","kind":"holiday","name":"Our Lady of Mercy","holiday_id":"it-our-lady-of-mercy","local_name":"Nostra Signora della Misericordia"},
+    {"date":"2028-03-18","kind":"holiday","name":"Our Lady of Mercy","holiday_id":"it-our-lady-of-mercy","local_name":"Nostra Signora della Misericordia"}
+   ],
+   "remove": []},
+  {"code":"TA","name":"Taranto","iso_3166_2":"IT-TA",
+   "add": [
+    {"date":"2025-05-10","kind":"holiday","name":"Saint Catald's Day","holiday_id":"it-saint-catald-s-day","local_name":"San Cataldo"},
+    {"date":"2026-05-10","kind":"holiday","name":"Saint Catald's Day","holiday_id":"it-saint-catald-s-day","local_name":"San Cataldo"},
+    {"date":"2027-05-10","kind":"holiday","name":"Saint Catald's Day","holiday_id":"it-saint-catald-s-day","local_name":"San Cataldo"},
+    {"date":"2028-05-10","kind":"holiday","name":"Saint Catald's Day","holiday_id":"it-saint-catald-s-day","local_name":"San Cataldo"}
+   ],
+   "remove": []},
+  {"code":"TE","name":"Teramo","iso_3166_2":"IT-TE",
+   "add": [
+    {"date":"2025-12-19","kind":"holiday","name":"Saint Berardo's Day","holiday_id":"it-saint-berardo-s-day","local_name":"San Berardo da Pagliara"},
+    {"date":"2026-12-19","kind":"holiday","name":"Saint Berardo's Day","holiday_id":"it-saint-berardo-s-day","local_name":"San Berardo da Pagliara"},
+    {"date":"2027-12-19","kind":"holiday","name":"Saint Berardo's Day","holiday_id":"it-saint-berardo-s-day","local_name":"San Berardo da Pagliara"},
+    {"date":"2028-12-19","kind":"holiday","name":"Saint Berardo's Day","holiday_id":"it-saint-berardo-s-day","local_name":"San Berardo da Pagliara"}
+   ],
+   "remove": []},
+  {"code":"TN","name":"Trento","iso_3166_2":"IT-TN",
+   "add": [
+    {"date":"2025-06-26","kind":"holiday","name":"Saint Vigilius's Day","holiday_id":"it-saint-vigilius-s-day","local_name":"San Vigilio"},
+    {"date":"2026-06-26","kind":"holiday","name":"Saint Vigilius's Day","holiday_id":"it-saint-vigilius-s-day","local_name":"San Vigilio"},
+    {"date":"2027-06-26","kind":"holiday","name":"Saint Vigilius's Day","holiday_id":"it-saint-vigilius-s-day","local_name":"San Vigilio"},
+    {"date":"2028-06-26","kind":"holiday","name":"Saint Vigilius's Day","holiday_id":"it-saint-vigilius-s-day","local_name":"San Vigilio"}
+   ],
+   "remove": []},
+  {"code":"TO","name":"Torino","iso_3166_2":"IT-TO",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"TP","name":"Trapani","iso_3166_2":"IT-TP",
+   "add": [
+    {"date":"2025-08-07","kind":"holiday","name":"Saint Albert of Trapani's Day","holiday_id":"it-saint-albert-of-trapani-s-day","local_name":"Sant'Alberto degli Abati"},
+    {"date":"2026-08-07","kind":"holiday","name":"Saint Albert of Trapani's Day","holiday_id":"it-saint-albert-of-trapani-s-day","local_name":"Sant'Alberto degli Abati"},
+    {"date":"2027-08-07","kind":"holiday","name":"Saint Albert of Trapani's Day","holiday_id":"it-saint-albert-of-trapani-s-day","local_name":"Sant'Alberto degli Abati"},
+    {"date":"2028-08-07","kind":"holiday","name":"Saint Albert of Trapani's Day","holiday_id":"it-saint-albert-of-trapani-s-day","local_name":"Sant'Alberto degli Abati"}
+   ],
+   "remove": []},
+  {"code":"TR","name":"Terni","iso_3166_2":"IT-TR",
+   "add": [
+    {"date":"2025-02-14","kind":"holiday","name":"Saint Valentine's Day","holiday_id":"it-saint-valentine-s-day","local_name":"San Valentino"},
+    {"date":"2026-02-14","kind":"holiday","name":"Saint Valentine's Day","holiday_id":"it-saint-valentine-s-day","local_name":"San Valentino"},
+    {"date":"2027-02-14","kind":"holiday","name":"Saint Valentine's Day","holiday_id":"it-saint-valentine-s-day","local_name":"San Valentino"},
+    {"date":"2028-02-14","kind":"holiday","name":"Saint Valentine's Day","holiday_id":"it-saint-valentine-s-day","local_name":"San Valentino"}
+   ],
+   "remove": []},
+  {"code":"TS","name":"Trieste","iso_3166_2":"IT-TS",
+   "add": [
+    {"date":"2025-11-03","kind":"holiday","name":"Saint Justus's Day","holiday_id":"it-saint-justus-s-day","local_name":"San Giusto"},
+    {"date":"2026-11-03","kind":"holiday","name":"Saint Justus's Day","holiday_id":"it-saint-justus-s-day","local_name":"San Giusto"},
+    {"date":"2027-11-03","kind":"holiday","name":"Saint Justus's Day","holiday_id":"it-saint-justus-s-day","local_name":"San Giusto"},
+    {"date":"2028-11-03","kind":"holiday","name":"Saint Justus's Day","holiday_id":"it-saint-justus-s-day","local_name":"San Giusto"}
+   ],
+   "remove": []},
+  {"code":"TV","name":"Treviso","iso_3166_2":"IT-TV",
+   "add": [
+    {"date":"2025-04-27","kind":"holiday","name":"Saint Liberal's Day","holiday_id":"it-saint-liberal-s-day","local_name":"San Liberale"},
+    {"date":"2026-04-27","kind":"holiday","name":"Saint Liberal's Day","holiday_id":"it-saint-liberal-s-day","local_name":"San Liberale"},
+    {"date":"2027-04-27","kind":"holiday","name":"Saint Liberal's Day","holiday_id":"it-saint-liberal-s-day","local_name":"San Liberale"},
+    {"date":"2028-04-27","kind":"holiday","name":"Saint Liberal's Day","holiday_id":"it-saint-liberal-s-day","local_name":"San Liberale"}
+   ],
+   "remove": []},
+  {"code":"UD","name":"Udine","iso_3166_2":"IT-UD",
+   "add": [
+    {"date":"2025-07-12","kind":"holiday","name":"Saints Hermagoras and Fortunatus's Day","holiday_id":"it-saints-hermagoras-and-fortunatus-s-day","local_name":"Santi Ermacora e Fortunato"},
+    {"date":"2026-07-12","kind":"holiday","name":"Saints Hermagoras and Fortunatus's Day","holiday_id":"it-saints-hermagoras-and-fortunatus-s-day","local_name":"Santi Ermacora e Fortunato"},
+    {"date":"2027-07-12","kind":"holiday","name":"Saints Hermagoras and Fortunatus's Day","holiday_id":"it-saints-hermagoras-and-fortunatus-s-day","local_name":"Santi Ermacora e Fortunato"},
+    {"date":"2028-07-12","kind":"holiday","name":"Saints Hermagoras and Fortunatus's Day","holiday_id":"it-saints-hermagoras-and-fortunatus-s-day","local_name":"Santi Ermacora e Fortunato"}
+   ],
+   "remove": []},
+  {"code":"VA","name":"Varese","iso_3166_2":"IT-VA",
+   "add": [
+    {"date":"2025-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2026-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2027-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2028-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"}
+   ],
+   "remove": []},
+  {"code":"VB","name":"Verbano-Cusio-Ossola","iso_3166_2":"IT-VB",
+   "add": [
+    {"date":"2025-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2026-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2027-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"},
+    {"date":"2028-05-08","kind":"holiday","name":"Saint Victor the Moor's Day","holiday_id":"it-saint-victor-the-moor-s-day","local_name":"San Vittore il Moro"}
+   ],
+   "remove": []},
+  {"code":"VC","name":"Vercelli","iso_3166_2":"IT-VC",
+   "add": [
+    {"date":"2025-08-01","kind":"holiday","name":"Saint Eusebius of Vercelli's Day","holiday_id":"it-saint-eusebius-of-vercelli-s-day","local_name":"Sant'Eusebio di Vercelli"},
+    {"date":"2026-08-01","kind":"holiday","name":"Saint Eusebius of Vercelli's Day","holiday_id":"it-saint-eusebius-of-vercelli-s-day","local_name":"Sant'Eusebio di Vercelli"},
+    {"date":"2027-08-01","kind":"holiday","name":"Saint Eusebius of Vercelli's Day","holiday_id":"it-saint-eusebius-of-vercelli-s-day","local_name":"Sant'Eusebio di Vercelli"},
+    {"date":"2028-08-01","kind":"holiday","name":"Saint Eusebius of Vercelli's Day","holiday_id":"it-saint-eusebius-of-vercelli-s-day","local_name":"Sant'Eusebio di Vercelli"}
+   ],
+   "remove": []},
+  {"code":"VE","name":"Venezia","iso_3166_2":"IT-VE",
+   "add": [
+    {"date":"2025-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2025-11-21","kind":"holiday","name":"Our Lady of Health","holiday_id":"it-our-lady-of-health","local_name":"Madonna della Salute"},
+    {"date":"2026-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2026-11-21","kind":"holiday","name":"Our Lady of Health","holiday_id":"it-our-lady-of-health","local_name":"Madonna della Salute"},
+    {"date":"2027-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2027-11-21","kind":"holiday","name":"Our Lady of Health","holiday_id":"it-our-lady-of-health","local_name":"Madonna della Salute"},
+    {"date":"2028-04-25","kind":"holiday","name":"Saint Mark's Day","holiday_id":"it-saint-mark-s-day","local_name":"San Marco Evangelista"},
+    {"date":"2028-11-21","kind":"holiday","name":"Our Lady of Health","holiday_id":"it-our-lady-of-health","local_name":"Madonna della Salute"}
+   ],
+   "remove": []},
+  {"code":"VI","name":"Vicenza","iso_3166_2":"IT-VI",
+   "add": [
+    {"date":"2025-09-08","kind":"holiday","name":"Our Lady of Monte Berico","holiday_id":"it-our-lady-of-monte-berico","local_name":"Madonna di Monte Berico"},
+    {"date":"2026-09-08","kind":"holiday","name":"Our Lady of Monte Berico","holiday_id":"it-our-lady-of-monte-berico","local_name":"Madonna di Monte Berico"},
+    {"date":"2027-09-08","kind":"holiday","name":"Our Lady of Monte Berico","holiday_id":"it-our-lady-of-monte-berico","local_name":"Madonna di Monte Berico"},
+    {"date":"2028-09-08","kind":"holiday","name":"Our Lady of Monte Berico","holiday_id":"it-our-lady-of-monte-berico","local_name":"Madonna di Monte Berico"}
+   ],
+   "remove": []},
+  {"code":"VR","name":"Verona","iso_3166_2":"IT-VR",
+   "add": [
+    {"date":"2025-05-21","kind":"holiday","name":"Saint Zeno's Day","holiday_id":"it-saint-zeno-s-day","local_name":"San Zeno"},
+    {"date":"2026-05-21","kind":"holiday","name":"Saint Zeno's Day","holiday_id":"it-saint-zeno-s-day","local_name":"San Zeno"},
+    {"date":"2027-05-21","kind":"holiday","name":"Saint Zeno's Day","holiday_id":"it-saint-zeno-s-day","local_name":"San Zeno"},
+    {"date":"2028-05-21","kind":"holiday","name":"Saint Zeno's Day","holiday_id":"it-saint-zeno-s-day","local_name":"San Zeno"}
+   ],
+   "remove": []},
+  {"code":"VT","name":"Viterbo","iso_3166_2":"IT-VT",
+   "add": [
+    {"date":"2025-09-04","kind":"holiday","name":"Saint Rose of Viterbo's Day","holiday_id":"it-saint-rose-of-viterbo-s-day","local_name":"Santa Rosa da Viterbo"},
+    {"date":"2026-09-04","kind":"holiday","name":"Saint Rose of Viterbo's Day","holiday_id":"it-saint-rose-of-viterbo-s-day","local_name":"Santa Rosa da Viterbo"},
+    {"date":"2027-09-04","kind":"holiday","name":"Saint Rose of Viterbo's Day","holiday_id":"it-saint-rose-of-viterbo-s-day","local_name":"Santa Rosa da Viterbo"},
+    {"date":"2028-09-04","kind":"holiday","name":"Saint Rose of Viterbo's Day","holiday_id":"it-saint-rose-of-viterbo-s-day","local_name":"Santa Rosa da Viterbo"}
+   ],
+   "remove": []},
+  {"code":"VV","name":"Vibo Valentia","iso_3166_2":"IT-VV",
+   "add": [
+    {"date":"2025-03-01","kind":"holiday","name":"Saint Leoluca's Day","holiday_id":"it-saint-leoluca-s-day","local_name":"San Leoluca"},
+    {"date":"2026-03-01","kind":"holiday","name":"Saint Leoluca's Day","holiday_id":"it-saint-leoluca-s-day","local_name":"San Leoluca"},
+    {"date":"2027-03-01","kind":"holiday","name":"Saint Leoluca's Day","holiday_id":"it-saint-leoluca-s-day","local_name":"San Leoluca"},
+    {"date":"2028-03-01","kind":"holiday","name":"Saint Leoluca's Day","holiday_id":"it-saint-leoluca-s-day","local_name":"San Leoluca"}
+   ],
+   "remove": []},
+  {"code":"Andria","name":"Andria",
+   "add": [
+    {"date":"2025-09-21","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2026-09-20","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2027-09-19","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"},
+    {"date":"2028-09-17","kind":"holiday","name":"Saint Richard of Andria's Day","holiday_id":"it-saint-richard-of-andria-s-day","local_name":"San Riccardo di Andria"}
+   ],
+   "remove": []},
+  {"code":"Barletta","name":"Barletta",
+   "add": [
+    {"date":"2025-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2026-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2027-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"},
+    {"date":"2028-12-30","kind":"holiday","name":"Saint Roger's Day","holiday_id":"it-saint-roger-s-day","local_name":"San Ruggero"}
+   ],
+   "remove": []},
+  {"code":"Cesena","name":"Cesena",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"it-saint-john-s-day","local_name":"San Giovanni Battista"}
+   ],
+   "remove": []},
+  {"code":"Forli","name":"Forlì",
+   "add": [
+    {"date":"2025-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2026-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2027-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"},
+    {"date":"2028-02-04","kind":"holiday","name":"Our Lady of the Fire","holiday_id":"it-our-lady-of-the-fire","local_name":"Madonna del Fuoco"}
+   ],
+   "remove": []},
+  {"code":"Pesaro","name":"Pesaro",
+   "add": [
+    {"date":"2025-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2026-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2027-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"},
+    {"date":"2028-09-24","kind":"holiday","name":"Saint Terentius of Pesaro's Day","holiday_id":"it-saint-terentius-of-pesaro-s-day","local_name":"San Terenzio di Pesaro"}
+   ],
+   "remove": []},
+  {"code":"Trani","name":"Trani",
+   "add": [
+    {"date":"2025-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2026-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2027-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"},
+    {"date":"2028-05-03","kind":"holiday","name":"Saint Nicholas the Pilgrim's Day","holiday_id":"it-saint-nicholas-the-pilgrim-s-day","local_name":"San Nicola Pellegrino"}
+   ],
+   "remove": []},
+  {"code":"Urbino","name":"Urbino",
+   "add": [
+    {"date":"2025-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2026-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2027-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"},
+    {"date":"2028-06-01","kind":"holiday","name":"Saint Crescentinus's Day","holiday_id":"it-saint-crescentinus-s-day","local_name":"San Crescentino"}
+   ],
+   "remove": []}
+ ]
+}

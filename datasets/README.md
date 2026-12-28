@@ -152,8 +152,13 @@ shown free on the site but never ends up in files we sell.
   leader is published only when the Factbook's final edition names the same person in the same role,
   or when the change is listed in `approved.json` with the news or official page it was checked
   against. Where Wikidata is wrong, `corrections.json` names the checked officeholder; a correction
-  applies only while Wikidata still shows the person it replaced. Everything else is listed in `review.json` and that page keeps the Factbook text. To
-  approve a change, add it to `approved.json` and run `npm run refresh:leaders -- --offline`.
+  applies only while Wikidata still shows the person it replaced. Everything else is listed in `review.json`; that page keeps its last published leaders (or the
+  Factbook text if it never had any). A role Wikidata stops returning is also listed in `review.json`
+  and the last published leaders stay. To approve a change, add it to `approved.json` and run
+  `npm run refresh:leaders -- --offline`. `npm run check:leaders` (run in CI and before the refresh
+  commits) fails if a published name is not justified or a published role disappears; a role that
+  really ended goes in `allowed-removals.json` with an evidence URL. Refresh workflows never commit to
+  the branch they ran on (see `.github/workflows/refresh-data.yml`).
 - `diplomatica-derived/`: values we calculate (population density), built by `npm run build:derived`.
   It is the smallest working example of a dataset.
 - `iana-tz/`, `public-holidays/`: time zones, UTC offset, daylight saving (next clock changes), the capital's
@@ -161,6 +166,10 @@ shown free on the site but never ends up in files we sell.
   from two pinned Python packages (`pip install -r scripts/refresh/requirements.txt`): `tzdata` (the IANA tz
   database, public domain) and `holidays` (MIT). Holiday year pages live at `/holidays/<id>/<year>/` with an
   `.ics` calendar file.
+- `official-holiday-notices/`: other governments' official holiday lists, entered by hand in `notices.json`.
+  `notices` sets a year to announced or gazetted (per country, and per region), `corrections` fixes dates the
+  library has wrong, and `region_rules` copies a holiday between regions. `npm run refresh:time` applies it, and
+  stops if a correction no longer matches the library. China has its own folder, `cn-state-council-holidays/`.
 - `us-state-travel/`, `uk-fcdo-travel/`: the US State Department advisory level (1 to 4, with its reasons) and
   the UK FCDO's travel advice (from "see our advice" to "advise against all travel"), built by
   `npm run refresh:travel` and refreshed daily by the Travel advisories workflow. The UK data is under the

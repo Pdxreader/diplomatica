@@ -15,9 +15,20 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "2027 public holidays",
+   "title_en": "2027 public holidays",
+   "publisher": "Fair Work Ombudsman",
+   "url": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays",
+   "checked": "2026-12-23",
+   "note": "Victoria stays predicted: the Friday before the AFL Grand Final depends on the 2027 fixture."
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"au-new-year-s-day"},
   {"date":"2025-01-26","kind":"holiday","name":"Australia Day","holiday_id":"au-australia-day"},

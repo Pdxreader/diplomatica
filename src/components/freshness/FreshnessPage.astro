@@ -1,5 +1,6 @@
 ---
 import CardFigure from '../CardFigure.astro';
+import PageFigure from '../PageFigure.astro';
 // Data Freshness and Coverage (/freshness/ and /{lang}/freshness/): how recent the facts on
 // country pages are, when each source was last checked, what each covers, and the latest
 // values that changed (from data/changes, see scripts/build-changes.mjs). Every figure is
@@ -13,7 +14,8 @@ import { placeName } from '../../i18n/names.js';
 import { num, pct, period as fmtPeriod, value as fmtValue } from '../../i18n/format.js';
 import { getEntity, getField, SITE } from '../../lib/data.js';
 import { shortSource, showPeriod, FACTBOOK } from '../../lib/country-page.js';
-import { allChanges, latestChanges, changeValues, isNumericChange, sourceFreshness, freshnessTotals, licenseShort } from '../../lib/changes.js';
+import { allChanges, latestChanges, changeValues, isNumericChange, sourceFreshness, freshnessTotals, licenseShort, updateLog, recentlyChangedPlaces, changesMapImage } from '../../lib/changes.js';
+import { drawnImageObject } from '../../lib/page-images.js';
 import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { titleCase } from '../../lib/title-case.js';
 
@@ -49,9 +51,16 @@ const path = FRESHNESS_PATH;
 const url = `${SITE}${L(path)}`;
 const description = fitDescription([F.desc(x)]);
 const image = { path: '/media/cards/freshness.jpg', width: 1200, height: 630, alt: F.imageAlt };
-const modified = t.lastChecked ?? undefined;
+const modified = [t.lastChecked, t.latestChange].filter(Boolean).sort().pop() ?? undefined;
+// Update log: one row per day with changes in the last 30 days; the map shades each place
+// by how many of its values changed.
+const SL = F.stamp;
+const log = updateLog(30);
+const map = { ...changesMapImage(), alt: SL.mapAlt(N(recentlyChangedPlaces(30).size)), caption: SL.mapCaption };
+const mapLd = drawnImageObject(map, { lang });
+const SOURCES_SHOWN = 4;
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${url}#page`, url, name: F.title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: modified, mainEntity: { '@id': `${SITE}${L(path)}#dataset` }, primaryImageOfPage: ownImageObject(image) },
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: F.title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: modified, mainEntity: { '@id': `${SITE}${L(path)}#dataset` }, primaryImageOfPage: { '@id': mapLd['@id'] }, image: [mapLd, ownImageObject(image)] },
   breadcrumbs([['Diplomatica', L('/')], [F.crumb, '/data/'], [F.title, L(path)]]),
   { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, dateModified: modified, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
   {
@@ -84,6 +93,30 @@ const jsonld = [
       <h2 id="h-quick">{F.quickH}</h2>
       {qa.map((q) => <div class="qa" id={q.id}><h3>{q.q}</h3><p>{q.a}</p></div>)}
     </section>
+
+    {log.length > 0 && (
+      <section aria-labelledby="log" class="update-log">
+        <h2 id="log">{SL.logH}</h2>
+        <p class="muted small">{SL.logNote(D(t.since))}</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">{SL.logTh.date}</th><th scope="col" class="num">{SL.logTh.changes}</th><th scope="col" class="num">{SL.logTh.places}</th><th scope="col" class="num">{SL.logTh.fields}</th><th scope="col">{SL.logTh.sources}</th></tr></thead>
+            <tbody>
+              {log.map((d) => (
+                <tr>
+                  <th scope="row"><time datetime={d.date}>{D(d.date)}</time></th>
+                  <td class="num">{N(d.changes)}</td>
+                  <td class="num">{N(d.places)}</td>
+                  <td class="num">{N(d.fields)}</td>
+                  <td class="small"><span lang="en">{d.sources.slice(0, SOURCES_SHOWN).map((x) => `${x.name} (${N(x.n)})`).join(', ')}</span>{d.sources.length > SOURCES_SHOWN && <> {SL.more(N(d.sources.length - SOURCES_SHOWN))}</>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <PageFigure img={map} caption={SL.mapCaption} max={1000}>{SL.mapCredit}</PageFigure>
+      </section>
+    )}
 
     <section aria-labelledby="h-years">
       <h2 id="h-years">{F.yearsH}</h2>

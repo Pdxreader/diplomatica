@@ -1,0 +1,90 @@
+{
+ "entity_id": "tuvalu",
+ "iso2": "TV",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"FUN","name":"Funafuti","iso_3166_2":"TV-FUN",
+   "add": [
+    {"date":"2025-04-23","kind":"holiday","name":"The Day of the Bombing","holiday_id":"tv-the-day-of-the-bombing","local_name":"Te Aso o te Paula"},
+    {"date":"2025-10-21","kind":"holiday","name":"Cyclone Day","holiday_id":"tv-cyclone-day","local_name":"Aso o te matagi"},
+    {"date":"2026-04-23","kind":"holiday","name":"The Day of the Bombing","holiday_id":"tv-the-day-of-the-bombing","local_name":"Te Aso o te Paula"},
+    {"date":"2026-10-21","kind":"holiday","name":"Cyclone Day","holiday_id":"tv-cyclone-day","local_name":"Aso o te matagi"},
+    {"date":"2027-04-23","kind":"holiday","name":"The Day of the Bombing","holiday_id":"tv-the-day-of-the-bombing","local_name":"Te Aso o te Paula"},
+    {"date":"2027-10-21","kind":"holiday","name":"Cyclone Day","holiday_id":"tv-cyclone-day","local_name":"Aso o te matagi"},
+    {"date":"2028-04-23","kind":"holiday","name":"The Day of the Bombing","holiday_id":"tv-the-day-of-the-bombing","local_name":"Te Aso o te Paula"},
+    {"date":"2028-10-21","kind":"holiday","name":"Cyclone Day","holiday_id":"tv-cyclone-day","local_name":"Aso o te matagi"}
+   ],
+   "remove": []},
+  {"code":"NIT","name":"Niutao","iso_3166_2":"TV-NIT",
+   "add": [
+    {"date":"2025-09-17","kind":"holiday","name":"Niutao Day","holiday_id":"tv-niutao-day","local_name":"Te Aso o te Setema"},
+    {"date":"2026-09-17","kind":"holiday","name":"Niutao Day","holiday_id":"tv-niutao-day","local_name":"Te Aso o te Setema"},
+    {"date":"2027-09-17","kind":"holiday","name":"Niutao Day","holiday_id":"tv-niutao-day","local_name":"Te Aso o te Setema"},
+    {"date":"2028-09-17","kind":"holiday","name":"Niutao Day","holiday_id":"tv-niutao-day","local_name":"Te Aso o te Setema"}
+   ],
+   "remove": []},
+  {"code":"NKF","name":"Nukufetau","iso_3166_2":"TV-NKF",
+   "add": [
+    {"date":"2025-02-11","kind":"holiday","name":"Nukufetau Day","holiday_id":"tv-nukufetau-day","local_name":"Te Aso O Tutasi"},
+    {"date":"2026-02-11","kind":"holiday","name":"Nukufetau Day","holiday_id":"tv-nukufetau-day","local_name":"Te Aso O Tutasi"},
+    {"date":"2027-02-11","kind":"holiday","name":"Nukufetau Day","holiday_id":"tv-nukufetau-day","local_name":"Te Aso O Tutasi"},
+    {"date":"2028-02-11","kind":"holiday","name":"Nukufetau Day","holiday_id":"tv-nukufetau-day","local_name":"Te Aso O Tutasi"}
+   ],
+   "remove": []},
+  {"code":"NKL","name":"Nukulaelae","iso_3166_2":"TV-NKL",
+   "add": [
+    {"date":"2025-05-10","kind":"holiday","name":"Gospel Day","holiday_id":"tv-gospel-day","local_name":"Te Aso o te Tala Lei"},
+    {"date":"2026-05-10","kind":"holiday","name":"Gospel Day","holiday_id":"tv-gospel-day","local_name":"Te Aso o te Tala Lei"},
+    {"date":"2028-05-10","kind":"holiday","name":"Gospel Day","holiday_id":"tv-gospel-day","local_name":"Te Aso o te Tala Lei"}
+   ],
+   "remove": []},
+  {"code":"NMA","name":"Nanumea","iso_3166_2":"TV-NMA",
+   "add": [
+    {"date":"2025-01-08","kind":"holiday","name":"Golden Jubilee","holiday_id":"tv-golden-jubilee","local_name":"Te Po o Tefolaha"},
+    {"date":"2025-02-03","kind":"holiday","name":"Big Day","holiday_id":"tv-big-day","local_name":"Po Lahi"},
+    {"date":"2026-01-08","kind":"holiday","name":"Golden Jubilee","holiday_id":"tv-golden-jubilee","local_name":"Te Po o Tefolaha"},
+    {"date":"2026-02-03","kind":"holiday","name":"Big Day","holiday_id":"tv-big-day","local_name":"Po Lahi"},
+    {"date":"2027-01-08","kind":"holiday","name":"Golden Jubilee","holiday_id":"tv-golden-jubilee","local_name":"Te Po o Tefolaha"},
+    {"date":"2027-02-03","kind":"holiday","name":"Big Day","holiday_id":"tv-big-day","local_name":"Po Lahi"},
+    {"date":"2028-01-08","kind":"holiday","name":"Golden Jubilee","holiday_id":"tv-golden-jubilee","local_name":"Te Po o Tefolaha"},
+    {"date":"2028-02-03","kind":"holiday","name":"Big Day","holiday_id":"tv-big-day","local_name":"Po Lahi"}
+   ],
+   "remove": []},
+  {"code":"NMG","name":"Nanumaga","other_names":["Nanumanga"],"iso_3166_2":"TV-NMG",
+   "add": [
+    {"date":"2025-04-15","kind":"holiday","name":"Nanumaga Day","holiday_id":"tv-nanumaga-day","local_name":"Aho o te Fakavae"},
+    {"date":"2026-04-15","kind":"holiday","name":"Nanumaga Day","holiday_id":"tv-nanumaga-day","local_name":"Aho o te Fakavae"},
+    {"date":"2027-04-15","kind":"holiday","name":"Nanumaga Day","holiday_id":"tv-nanumaga-day","local_name":"Aho o te Fakavae"},
+    {"date":"2028-04-15","kind":"holiday","name":"Nanumaga Day","holiday_id":"tv-nanumaga-day","local_name":"Aho o te Fakavae"}
+   ],
+   "remove": []},
+  {"code":"NUI","name":"Nui","iso_3166_2":"TV-NUI",
+   "add": [
+    {"date":"2025-02-16","kind":"holiday","name":"Day of the Flood","holiday_id":"tv-day-of-the-flood","local_name":"Bogin te Ieka"},
+    {"date":"2026-02-16","kind":"holiday","name":"Day of the Flood","holiday_id":"tv-day-of-the-flood","local_name":"Bogin te Ieka"},
+    {"date":"2027-02-16","kind":"holiday","name":"Day of the Flood","holiday_id":"tv-day-of-the-flood","local_name":"Bogin te Ieka"},
+    {"date":"2028-02-16","kind":"holiday","name":"Day of the Flood","holiday_id":"tv-day-of-the-flood","local_name":"Bogin te Ieka"}
+   ],
+   "remove": []},
+  {"code":"VAI","name":"Vaitupu","iso_3166_2":"TV-VAI",
+   "add": [
+    {"date":"2025-11-25","kind":"holiday","name":"Happy Day","holiday_id":"tv-happy-day","local_name":"Te Aso Fiafia"},
+    {"date":"2026-11-25","kind":"holiday","name":"Happy Day","holiday_id":"tv-happy-day","local_name":"Te Aso Fiafia"},
+    {"date":"2027-11-25","kind":"holiday","name":"Happy Day","holiday_id":"tv-happy-day","local_name":"Te Aso Fiafia"},
+    {"date":"2028-11-25","kind":"holiday","name":"Happy Day","holiday_id":"tv-happy-day","local_name":"Te Aso Fiafia"}
+   ],
+   "remove": []}
+ ]
+}

@@ -15,9 +15,20 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "Hari Kelepasan Am Persekutuan dan Negeri 2027",
+   "title_en": "Federal and state public holidays 2027",
+   "publisher": "Cabinet Division, Prime Minister’s Department of Malaysia",
+   "url": "https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf",
+   "checked": "2026-12-23",
+   "note": "The list marks Eid al-Fitr, Eid al-Adha, the start of Ramadan and Deepavali as subject to change. Substitute days follow the Holidays Act 1951 and are not printed in the list."
+  }
+ },
  "days": [
   {"date":"2025-01-29","kind":"holiday","name":"Chinese New Year","holiday_id":"my-chinese-new-year","local_name":"Tahun Baharu Cina"},
   {"date":"2025-01-30","kind":"holiday","name":"Chinese New Year (Second Day)","holiday_id":"my-chinese-new-year-second-day","local_name":"Tahun Baharu Cina (Hari Kedua)"},
@@ -60,6 +71,7 @@
   {"date":"2027-05-20","kind":"holiday","name":"Vesak Day","holiday_id":"my-vesak-day","local_name":"Hari Wesak"},
   {"date":"2027-06-06","kind":"holiday","name":"Islamic New Year","holiday_id":"my-islamic-new-year","local_name":"Awal Muharam"},
   {"date":"2027-06-07","kind":"holiday","name":"Birthday of HM Yang di-Pertuan Agong","holiday_id":"my-birthday-of-hm-yang-di-pertuan-agong","local_name":"Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong"},
+  {"date":"2027-06-08","kind":"observed","name":"Islamic New Year (observed)","holiday_id":"my-islamic-new-year","local_name":"Cuti Awal Muharam","source_id":"official-holiday-notices","license_id":"facts-cited","url":"https://www.fmm.org.my/uploads/files/fmm/20260828_144306_GI15%20-%202027%20Public%20Holiday%20National%20&%20State%20-%2027%20Aug.pdf"},
   {"date":"2027-08-15","kind":"holiday","name":"Prophet Muhammad's Birthday","holiday_id":"my-prophet-muhammad-s-birthday","local_name":"Hari Keputeraan Nabi Muhammad S.A.W."},
   {"date":"2027-08-16","kind":"observed","name":"Prophet Muhammad's Birthday (observed)","holiday_id":"my-prophet-muhammad-s-birthday","local_name":"Cuti Hari Keputeraan Nabi Muhammad S.A.W."},
   {"date":"2027-08-31","kind":"holiday","name":"National Day","holiday_id":"my-national-day","local_name":"Hari Kebangsaan"},

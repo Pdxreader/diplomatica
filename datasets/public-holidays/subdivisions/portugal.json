@@ -1,0 +1,183 @@
+{
+ "entity_id": "portugal",
+ "iso2": "PT",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"01","name":"Aveiro","iso_3166_2":"PT-01",
+   "add": [
+    {"date":"2025-05-12","kind":"holiday","name":"Saint Joanna's Day","holiday_id":"pt-saint-joanna-s-day","local_name":"Dia de Santa Joana"},
+    {"date":"2026-05-12","kind":"holiday","name":"Saint Joanna's Day","holiday_id":"pt-saint-joanna-s-day","local_name":"Dia de Santa Joana"},
+    {"date":"2027-05-12","kind":"holiday","name":"Saint Joanna's Day","holiday_id":"pt-saint-joanna-s-day","local_name":"Dia de Santa Joana"},
+    {"date":"2028-05-12","kind":"holiday","name":"Saint Joanna's Day","holiday_id":"pt-saint-joanna-s-day","local_name":"Dia de Santa Joana"}
+   ],
+   "remove": []},
+  {"code":"02","name":"Beja","iso_3166_2":"PT-02",
+   "add": [
+    {"date":"2025-05-29","kind":"holiday","name":"Ascension Day","holiday_id":"pt-ascension-day","local_name":"Quinta-feira da Ascensão"},
+    {"date":"2026-05-14","kind":"holiday","name":"Ascension Day","holiday_id":"pt-ascension-day","local_name":"Quinta-feira da Ascensão"},
+    {"date":"2027-05-06","kind":"holiday","name":"Ascension Day","holiday_id":"pt-ascension-day","local_name":"Quinta-feira da Ascensão"},
+    {"date":"2028-05-25","kind":"holiday","name":"Ascension Day","holiday_id":"pt-ascension-day","local_name":"Quinta-feira da Ascensão"}
+   ],
+   "remove": []},
+  {"code":"03","name":"Braga","iso_3166_2":"PT-03",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"}
+   ],
+   "remove": []},
+  {"code":"04","name":"Bragança","iso_3166_2":"PT-04",
+   "add": [
+    {"date":"2025-08-22","kind":"holiday","name":"Feast of Our Lady of Graces","holiday_id":"pt-feast-of-our-lady-of-graces","local_name":"Dia de Nossa Senhora das Graças"},
+    {"date":"2026-08-22","kind":"holiday","name":"Feast of Our Lady of Graces","holiday_id":"pt-feast-of-our-lady-of-graces","local_name":"Dia de Nossa Senhora das Graças"},
+    {"date":"2027-08-22","kind":"holiday","name":"Feast of Our Lady of Graces","holiday_id":"pt-feast-of-our-lady-of-graces","local_name":"Dia de Nossa Senhora das Graças"},
+    {"date":"2028-08-22","kind":"holiday","name":"Feast of Our Lady of Graces","holiday_id":"pt-feast-of-our-lady-of-graces","local_name":"Dia de Nossa Senhora das Graças"}
+   ],
+   "remove": []},
+  {"code":"05","name":"Castelo Branco","iso_3166_2":"PT-05",
+   "add": [
+    {"date":"2025-05-06","kind":"holiday","name":"Feast of Our Lady of Mércoles","holiday_id":"pt-feast-of-our-lady-of-m-rcoles","local_name":"Dia de Nossa Senhora de Mércoles"},
+    {"date":"2026-04-21","kind":"holiday","name":"Feast of Our Lady of Mércoles","holiday_id":"pt-feast-of-our-lady-of-m-rcoles","local_name":"Dia de Nossa Senhora de Mércoles"},
+    {"date":"2027-04-13","kind":"holiday","name":"Feast of Our Lady of Mércoles","holiday_id":"pt-feast-of-our-lady-of-m-rcoles","local_name":"Dia de Nossa Senhora de Mércoles"},
+    {"date":"2028-05-02","kind":"holiday","name":"Feast of Our Lady of Mércoles","holiday_id":"pt-feast-of-our-lady-of-m-rcoles","local_name":"Dia de Nossa Senhora de Mércoles"}
+   ],
+   "remove": []},
+  {"code":"06","name":"Coimbra","iso_3166_2":"PT-06",
+   "add": [
+    {"date":"2025-07-04","kind":"holiday","name":"Saint Elizabeth's Day","holiday_id":"pt-saint-elizabeth-s-day","local_name":"Dia de Santa Isabel"},
+    {"date":"2026-07-04","kind":"holiday","name":"Saint Elizabeth's Day","holiday_id":"pt-saint-elizabeth-s-day","local_name":"Dia de Santa Isabel"},
+    {"date":"2027-07-04","kind":"holiday","name":"Saint Elizabeth's Day","holiday_id":"pt-saint-elizabeth-s-day","local_name":"Dia de Santa Isabel"},
+    {"date":"2028-07-04","kind":"holiday","name":"Saint Elizabeth's Day","holiday_id":"pt-saint-elizabeth-s-day","local_name":"Dia de Santa Isabel"}
+   ],
+   "remove": []},
+  {"code":"07","name":"Évora","iso_3166_2":"PT-07",
+   "add": [
+    {"date":"2025-06-29","kind":"holiday","name":"Saint Peter's Day","holiday_id":"pt-saint-peter-s-day","local_name":"Dia de São Pedro"},
+    {"date":"2026-06-29","kind":"holiday","name":"Saint Peter's Day","holiday_id":"pt-saint-peter-s-day","local_name":"Dia de São Pedro"},
+    {"date":"2027-06-29","kind":"holiday","name":"Saint Peter's Day","holiday_id":"pt-saint-peter-s-day","local_name":"Dia de São Pedro"},
+    {"date":"2028-06-29","kind":"holiday","name":"Saint Peter's Day","holiday_id":"pt-saint-peter-s-day","local_name":"Dia de São Pedro"}
+   ],
+   "remove": []},
+  {"code":"08","name":"Faro","iso_3166_2":"PT-08",
+   "add": [
+    {"date":"2025-09-07","kind":"holiday","name":"Municipal Holiday of Faro","holiday_id":"pt-municipal-holiday-of-faro","local_name":"Dia do Município de Faro"},
+    {"date":"2026-09-07","kind":"holiday","name":"Municipal Holiday of Faro","holiday_id":"pt-municipal-holiday-of-faro","local_name":"Dia do Município de Faro"},
+    {"date":"2027-09-07","kind":"holiday","name":"Municipal Holiday of Faro","holiday_id":"pt-municipal-holiday-of-faro","local_name":"Dia do Município de Faro"},
+    {"date":"2028-09-07","kind":"holiday","name":"Municipal Holiday of Faro","holiday_id":"pt-municipal-holiday-of-faro","local_name":"Dia do Município de Faro"}
+   ],
+   "remove": []},
+  {"code":"09","name":"Guarda","iso_3166_2":"PT-09",
+   "add": [
+    {"date":"2025-11-27","kind":"holiday","name":"Municipal Holiday of Guarda","holiday_id":"pt-municipal-holiday-of-guarda","local_name":"Dia do Município da Guarda"},
+    {"date":"2026-11-27","kind":"holiday","name":"Municipal Holiday of Guarda","holiday_id":"pt-municipal-holiday-of-guarda","local_name":"Dia do Município da Guarda"},
+    {"date":"2027-11-27","kind":"holiday","name":"Municipal Holiday of Guarda","holiday_id":"pt-municipal-holiday-of-guarda","local_name":"Dia do Município da Guarda"},
+    {"date":"2028-11-27","kind":"holiday","name":"Municipal Holiday of Guarda","holiday_id":"pt-municipal-holiday-of-guarda","local_name":"Dia do Município da Guarda"}
+   ],
+   "remove": []},
+  {"code":"10","name":"Leiria","iso_3166_2":"PT-10",
+   "add": [
+    {"date":"2025-05-22","kind":"holiday","name":"Municipal Holiday of Leiria","holiday_id":"pt-municipal-holiday-of-leiria","local_name":"Dia do Município de Leiria"},
+    {"date":"2026-05-22","kind":"holiday","name":"Municipal Holiday of Leiria","holiday_id":"pt-municipal-holiday-of-leiria","local_name":"Dia do Município de Leiria"},
+    {"date":"2027-05-22","kind":"holiday","name":"Municipal Holiday of Leiria","holiday_id":"pt-municipal-holiday-of-leiria","local_name":"Dia do Município de Leiria"},
+    {"date":"2028-05-22","kind":"holiday","name":"Municipal Holiday of Leiria","holiday_id":"pt-municipal-holiday-of-leiria","local_name":"Dia do Município de Leiria"}
+   ],
+   "remove": []},
+  {"code":"11","name":"Lisboa","iso_3166_2":"PT-11",
+   "add": [
+    {"date":"2025-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2026-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2027-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2028-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"}
+   ],
+   "remove": []},
+  {"code":"12","name":"Portalegre","iso_3166_2":"PT-12",
+   "add": [
+    {"date":"2025-05-23","kind":"holiday","name":"Municipal Holiday of Portalegre","holiday_id":"pt-municipal-holiday-of-portalegre","local_name":"Dia do Município de Portalegre"},
+    {"date":"2026-05-23","kind":"holiday","name":"Municipal Holiday of Portalegre","holiday_id":"pt-municipal-holiday-of-portalegre","local_name":"Dia do Município de Portalegre"},
+    {"date":"2027-05-23","kind":"holiday","name":"Municipal Holiday of Portalegre","holiday_id":"pt-municipal-holiday-of-portalegre","local_name":"Dia do Município de Portalegre"},
+    {"date":"2028-05-23","kind":"holiday","name":"Municipal Holiday of Portalegre","holiday_id":"pt-municipal-holiday-of-portalegre","local_name":"Dia do Município de Portalegre"}
+   ],
+   "remove": []},
+  {"code":"13","name":"Porto","iso_3166_2":"PT-13",
+   "add": [
+    {"date":"2025-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2026-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2027-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"},
+    {"date":"2028-06-24","kind":"holiday","name":"Saint John's Day","holiday_id":"pt-saint-john-s-day","local_name":"Dia de São João"}
+   ],
+   "remove": []},
+  {"code":"14","name":"Santarém","iso_3166_2":"PT-14",
+   "add": [
+    {"date":"2025-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"pt-saint-joseph-s-day","local_name":"Dia de São José"},
+    {"date":"2026-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"pt-saint-joseph-s-day","local_name":"Dia de São José"},
+    {"date":"2027-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"pt-saint-joseph-s-day","local_name":"Dia de São José"},
+    {"date":"2028-03-19","kind":"holiday","name":"Saint Joseph's Day","holiday_id":"pt-saint-joseph-s-day","local_name":"Dia de São José"}
+   ],
+   "remove": []},
+  {"code":"15","name":"Setúbal","iso_3166_2":"PT-15",
+   "add": [
+    {"date":"2025-09-15","kind":"holiday","name":"Bocage Day","holiday_id":"pt-bocage-day","local_name":"Dia de Bocage"},
+    {"date":"2026-09-15","kind":"holiday","name":"Bocage Day","holiday_id":"pt-bocage-day","local_name":"Dia de Bocage"},
+    {"date":"2027-09-15","kind":"holiday","name":"Bocage Day","holiday_id":"pt-bocage-day","local_name":"Dia de Bocage"},
+    {"date":"2028-09-15","kind":"holiday","name":"Bocage Day","holiday_id":"pt-bocage-day","local_name":"Dia de Bocage"}
+   ],
+   "remove": []},
+  {"code":"16","name":"Viana do Castelo","iso_3166_2":"PT-16",
+   "add": [
+    {"date":"2025-08-20","kind":"holiday","name":"Feast of Our Lady of Sorrows","holiday_id":"pt-feast-of-our-lady-of-sorrows","local_name":"Dia de Nossa Senhora da Agonia"},
+    {"date":"2026-08-20","kind":"holiday","name":"Feast of Our Lady of Sorrows","holiday_id":"pt-feast-of-our-lady-of-sorrows","local_name":"Dia de Nossa Senhora da Agonia"},
+    {"date":"2027-08-20","kind":"holiday","name":"Feast of Our Lady of Sorrows","holiday_id":"pt-feast-of-our-lady-of-sorrows","local_name":"Dia de Nossa Senhora da Agonia"},
+    {"date":"2028-08-20","kind":"holiday","name":"Feast of Our Lady of Sorrows","holiday_id":"pt-feast-of-our-lady-of-sorrows","local_name":"Dia de Nossa Senhora da Agonia"}
+   ],
+   "remove": []},
+  {"code":"17","name":"Vila Real","iso_3166_2":"PT-17",
+   "add": [
+    {"date":"2025-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2026-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2027-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"},
+    {"date":"2028-06-13","kind":"holiday","name":"Saint Anthony's Day","holiday_id":"pt-saint-anthony-s-day","local_name":"Dia de Santo António"}
+   ],
+   "remove": []},
+  {"code":"18","name":"Viseu","iso_3166_2":"PT-18",
+   "add": [
+    {"date":"2025-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"pt-saint-matthew-s-day","local_name":"Dia de São Mateus"},
+    {"date":"2026-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"pt-saint-matthew-s-day","local_name":"Dia de São Mateus"},
+    {"date":"2027-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"pt-saint-matthew-s-day","local_name":"Dia de São Mateus"},
+    {"date":"2028-09-21","kind":"holiday","name":"Saint Matthew's Day","holiday_id":"pt-saint-matthew-s-day","local_name":"Dia de São Mateus"}
+   ],
+   "remove": []},
+  {"code":"20","name":"Região Autónoma dos Açores","iso_3166_2":"PT-20",
+   "add": [
+    {"date":"2025-06-09","kind":"holiday","name":"Day of the Autonomous Region of the Azores","holiday_id":"pt-day-of-the-autonomous-region-of-the-azores","local_name":"Dia da Região Autónoma dos Açores"},
+    {"date":"2026-05-25","kind":"holiday","name":"Day of the Autonomous Region of the Azores","holiday_id":"pt-day-of-the-autonomous-region-of-the-azores","local_name":"Dia da Região Autónoma dos Açores"},
+    {"date":"2027-05-17","kind":"holiday","name":"Day of the Autonomous Region of the Azores","holiday_id":"pt-day-of-the-autonomous-region-of-the-azores","local_name":"Dia da Região Autónoma dos Açores"},
+    {"date":"2028-06-05","kind":"holiday","name":"Day of the Autonomous Region of the Azores","holiday_id":"pt-day-of-the-autonomous-region-of-the-azores","local_name":"Dia da Região Autónoma dos Açores"}
+   ],
+   "remove": []},
+  {"code":"30","name":"Região Autónoma da Madeira","iso_3166_2":"PT-30",
+   "add": [
+    {"date":"2025-07-01","kind":"holiday","name":"Day of the Autonomous Region of Madeira and the Madeiran Communities","holiday_id":"pt-day-of-the-autonomous-region-of-madeira-and-the-madeiran-communities","local_name":"Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"},
+    {"date":"2025-12-26","kind":"holiday","name":"1st Octave","holiday_id":"pt-1st-octave","local_name":"Primeira Oitava"},
+    {"date":"2026-07-01","kind":"holiday","name":"Day of the Autonomous Region of Madeira and the Madeiran Communities","holiday_id":"pt-day-of-the-autonomous-region-of-madeira-and-the-madeiran-communities","local_name":"Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"},
+    {"date":"2026-12-26","kind":"holiday","name":"1st Octave","holiday_id":"pt-1st-octave","local_name":"Primeira Oitava"},
+    {"date":"2027-07-01","kind":"holiday","name":"Day of the Autonomous Region of Madeira and the Madeiran Communities","holiday_id":"pt-day-of-the-autonomous-region-of-madeira-and-the-madeiran-communities","local_name":"Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"},
+    {"date":"2027-12-26","kind":"holiday","name":"1st Octave","holiday_id":"pt-1st-octave","local_name":"Primeira Oitava"},
+    {"date":"2028-07-01","kind":"holiday","name":"Day of the Autonomous Region of Madeira and the Madeiran Communities","holiday_id":"pt-day-of-the-autonomous-region-of-madeira-and-the-madeiran-communities","local_name":"Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"},
+    {"date":"2028-12-26","kind":"holiday","name":"1st Octave","holiday_id":"pt-1st-octave","local_name":"Primeira Oitava"}
+   ],
+   "remove": []}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "entity_id": "slovakia",
+ "iso2": "SK",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"BC","name":"Banskobystrický kraj","other_names":["BB"],"iso_3166_2":"SK-BC",
+   "add": [],
+   "remove": []},
+  {"code":"BL","name":"Bratislavský kraj","other_names":["BA"],"iso_3166_2":"SK-BL",
+   "add": [],
+   "remove": []},
+  {"code":"KI","name":"Košický kraj","other_names":["KE"],"iso_3166_2":"SK-KI",
+   "add": [],
+   "remove": []},
+  {"code":"NI","name":"Nitriansky kraj","other_names":["NR"],"iso_3166_2":"SK-NI",
+   "add": [],
+   "remove": []},
+  {"code":"PV","name":"Prešovský kraj","other_names":["PO"],"iso_3166_2":"SK-PV",
+   "add": [],
+   "remove": []},
+  {"code":"TA","name":"Trnavský kraj","other_names":["TT"],"iso_3166_2":"SK-TA",
+   "add": [],
+   "remove": []},
+  {"code":"TC","name":"Trenčiansky kraj","other_names":["TN"],"iso_3166_2":"SK-TC",
+   "add": [],
+   "remove": []},
+  {"code":"ZI","name":"Žilinský kraj","other_names":["ZA"],"iso_3166_2":"SK-ZI",
+   "add": [],
+   "remove": []}
+ ]
+}

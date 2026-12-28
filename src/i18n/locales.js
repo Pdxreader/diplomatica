@@ -43,13 +43,13 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/airports\/$/, /^\/airports\/[a-z0-9-]+\/$/,
   // Guides: how to cite country data, and the country facts API for AI assistants.
   /^\/how-to-cite-country-data\/$/, /^\/country-facts-api-for-ai\/$/,
-  /^\/(guides|how-to-cite-cia-world-factbook|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
+  /^\/(guides|how-to-cite-cia-world-factbook|fix-cia-world-factbook-links|country-codes|capital-cities|countries-by-continent|gdp-explained|why-population-figures-differ)\/$/,
   // List guides (src/lib/list-guide-paths.js).
   /^\/(largest-economies-in-the-world|richest-countries-in-the-world|most-populous-countries|largest-countries-by-area|smallest-countries-in-the-world|landlocked-countries|countries-with-the-most-time-zones|life-expectancy-by-country|easter-holidays-by-country|countries-with-the-most-public-holidays|countries-with-the-longest-coastline|extreme-poverty-by-country|daylight-saving-time-by-country)\/$/,
   // Data freshness and coverage.
   /^\/freshness\/$/,
   // Travel advisories compared, and the business-day API docs.
-  /^\/travel-advisories\/$/, /^\/business-day-api\/$/, /^\/pricing\/$/,
+  /^\/travel-advisories\/$/, /^\/travel-advisories\/alerts\/$/, /^\/business-day-api\/$/, /^\/pricing\/$/,
   // Country vs country: hub and the curated pairs (src/lib/versus.js).
   /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // World Monitor (what changed in the data; the Security Monitor stays English).
@@ -58,6 +58,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/widgets\/$/,
   // Brand guide and press kit.
   /^\/brand\/$/,
+  // Press and monthly updates.
+  /^\/press\/$/,
   // World clock: hub, UTC, meeting planner, and the time pages in src/lib/time-paths.js.
   TIME_TRANSLATED_RE];
 export const isTranslatable = (path, rankKeys) => {

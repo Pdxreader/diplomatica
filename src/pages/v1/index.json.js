@@ -36,17 +36,17 @@ export function GET() {
       comparison: `${SITE}/v1/compare/{a}-vs-{b}.json`,
       calendars_status: `${SITE}/v1/calendars/status.json`,
       calendar: `${SITE}/v1/calendars/{id}.json`,
-      workdays: `${SITE}/v1/workdays/{id}/{check|next|previous|add|between}`,
+      regional_calendars: `${SITE}/v1/calendars/{id}/subdivisions.json`,
+      workdays: `${SITE}/v1/workdays/{id or ISO 3166-2 code}/{check|next|previous|add|between|calendar}`,
       workdays_batch: `POST ${SITE}/v1/workdays/batch`,
       advisories: `${SITE}/v1/advisories.json`,
       advisories_in_place: `${SITE}/v1/advisories/{id}.json`,
       advisory_changes: `${SITE}/v1/advisories/changes.json`,
       advisory_history: `${SITE}/v1/advisories/history/{id}?issuer=&since=`,
-    },
-    plans: {
-      pricing: `${SITE}/pricing/`,
-      auth: 'Authorization: Bearer <key> (or X-API-Key). The core API needs no key.',
-      paid: ['workdays', 'workdays_batch', 'advisory_changes', 'advisory_history', 'calendar (years other than the current one)', 'advisories and advisories_in_place (Canada, Japan, Netherlands, consensus, history)'],
+      advisory_alerts: `${SITE}/v1/advisories/alerts.json`,
+      advisory_alert_feed: `${SITE}/v1/advisories/alerts/{id}.xml?levels=1&lang=`,
+      cia_link: `${SITE}/v1/cia-link?url={old cia.gov World Factbook link}&lang=`,
+      cia_link_tables: `${SITE}/v1/cia-factbook-links.json`,
     },
   }));
 }

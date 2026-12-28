@@ -47,7 +47,7 @@ const euEntity = getEntity('european-union');
                 <th scope="row"><a href={L(foodPath(r.crop.id))}>{F.crop[r.crop.id]}</a></th>
                 {MEAS.map((m) => (
                   <td class="num">
-                    {r[m] ? <>{amount(lang, r[m].value)}{r[m].rank && <span class="rk">{F.rankShort(r[m].rank)}</span>}</> : <span class="muted">–</span>}
+                    {r[m] ? <>{amount(lang, r[m].value)}{r[m].rank && <>{' '}<span class="rk">{F.rankShort(r[m].rank)}</span></>}</> : <span class="muted">–</span>}
                   </td>
                 ))}
               </tr>

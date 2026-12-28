@@ -5,9 +5,11 @@ import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { widgetStrings } from '../../i18n/widgets.js';
 import { brandStrings } from '../../i18n/brand.js';
+import { pressStrings } from '../../i18n/press.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 import { LIST_ORDER } from '../../lib/list-guide-paths.js';
 import { freshnessStrings } from '../../i18n/freshness.js';
+import { siteUpdated } from '../../lib/changes.js';
 import { monitorStrings } from '../../i18n/monitor.js';
 import { strings, translatedLangs } from '../../i18n/strings/index.js';
 import { placeName } from '../../i18n/names.js';
@@ -17,6 +19,7 @@ import { fin } from '../../i18n/finance/index.js';
 import { airportStrings } from '../../i18n/airports.js';
 import { timeStrings } from '../../i18n/time.js';
 import { foodStrings } from '../../i18n/food.js';
+import { alertStrings } from '../../i18n/advisory-alerts.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
 import { pricingStrings } from '../../i18n/pricing.js';
 import { workdayStrings } from '../../i18n/workdays.js';
@@ -47,16 +50,19 @@ ${G.cite(SITE, lang)}
 - MCP: ${SITE}/mcp (${G.mcp})
 - API: ${SITE}/v1/index.json (${G.api})
 - ${freshnessStrings(lang).linkText}: ${SITE}/${lang}/freshness/ (API: ${SITE}/v1/freshness.json, ${SITE}/v1/changes.json)
+- ${freshnessStrings(lang).stamp.logH}: ${SITE}/${lang}/freshness/#log (${freshnessStrings(lang).stamp.footer}${siteUpdated().date})
 - ${monitorStrings(lang).linkText}: ${SITE}/${lang}/world-monitor/ (RSS: ${SITE}/${lang}/world-monitor/feed.xml, JSON Feed: ${SITE}/${lang}/world-monitor/feed.json, API: ${SITE}/v1/monitor.json)
 - ${G.english}: ${SITE}/llms.txt
 
 ## ${GS.llmsH}
 - ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
 - ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
+- ${guideStrings(lang).fixlinks.link}: ${SITE}/${lang}${GUIDE_PATHS.fixlinks}
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
 - ${brandStrings(lang).llms}: ${SITE}/${lang}/brand/
+- ${pressStrings(lang).llms}: ${SITE}/${lang}/press/
 
 ## ${F.h}
 - ${F.hub}: ${SITE}/${lang}/finance/
@@ -80,6 +86,7 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 
 ## ${advisoryStrings(lang).section}
 - ${advisoryStrings(lang).h1}: ${SITE}/${lang}/travel-advisories/ (API: ${SITE}/v1/advisories.json)
+- ${alertStrings(lang).h1}: ${SITE}/${lang}/travel-advisories/alerts/ (RSS: ${SITE}/${lang}/travel-advisories/alerts/feed.xml; API: ${SITE}/v1/advisories/alerts.json)
 
 ## ${workdayStrings(lang).section}
 - ${workdayStrings(lang).h1}: ${SITE}/${lang}/business-day-api/ (API: ${SITE}/v1/workdays/china/check?date=2027-01-31, ${SITE}/v1/calendars/china.json)

@@ -1,0 +1,12 @@
+{
+ "id": "official-holiday-notices",
+ "publisher": "National governments and public authorities (one notice per place and year)",
+ "dataset": "Official public holiday lists and notices",
+ "url": "https://github.com/Pdxreader/diplomatica/blob/main/datasets/official-holiday-notices/notices.json",
+ "license_id": "facts-cited",
+ "cadence": "yearly; each government publishes on its own date",
+ "priority": 60,
+ "last_checked": "2026-12-23",
+ "short_name": "official holiday notices",
+ "refresh": "Add each notice to notices.json by hand after comparing its dates, then npm run refresh:time"
+}

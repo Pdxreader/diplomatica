@@ -15,9 +15,19 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "Federal holidays 2027",
+   "title_en": "Federal holidays 2027",
+   "publisher": "U.S. Office of Personnel Management",
+   "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/?year=2027",
+   "checked": "2026-12-23"
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"us-new-year-s-day"},
   {"date":"2025-01-20","kind":"holiday","name":"Martin Luther King Jr. Day","holiday_id":"us-martin-luther-king-jr-day"},

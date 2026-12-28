@@ -15,9 +15,19 @@
  "status": "predicted",
  "source_id": "public-holidays",
  "license_id": "mit",
- "release": "python-holidays 0.110",
+ "release": "python-holidays 0.111",
  "url": "https://github.com/vacanza/holidays",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-23",
+ "notices": {
+  "2027": {
+   "status": "announced",
+   "title": "Public holidays and anniversary dates",
+   "title_en": "Public holidays and anniversary dates",
+   "publisher": "Employment New Zealand (MBIE)",
+   "url": "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
+   "checked": "2026-12-23"
+  }
+ },
  "days": [
   {"date":"2025-01-01","kind":"holiday","name":"New Year's Day","holiday_id":"nz-new-year-s-day"},
   {"date":"2025-01-02","kind":"holiday","name":"Day after New Year's Day","holiday_id":"nz-day-after-new-year-s-day"},

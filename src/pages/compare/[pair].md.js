@@ -19,6 +19,8 @@ export function GET({ params }) {
     `Web page: ${SITE}/compare/${params.pair}/ · JSON: ${SITE}/v1/compare/${params.pair}.json · Retrieved up to ${v.modified}`, '',
     V.lede(A, B, v.rows.length), '',
     ...v.headlines.flatMap((h) => [`## ${h.q}`, '', h.a, '']),
+    ...(v.gdp ? [`## ${v.gdp.h}`, '', v.gdp.note, '', `| ${V.gdp.thMeasure} | ${V.gdp.thYear} | ${A} | ${B} | ${V.gdp.thSource} |`, '| --- | --- | --- | --- | --- |',
+      ...v.gdp.rows.map((r) => `| ${r.label} | ${r.year} | ${r.cells[0]} | ${r.cells[1]} | ${r.source} |`), ''] : []),
     `## ${V.tableH}`, '', V.mixNote, '',
     `| ${V.thField} | ${A} | ${B} | Note |`, '| --- | --- | --- | --- |',
     ...v.rows.map((r) => `| ${r.label} | ${cell(r.cells[0])} | ${cell(r.cells[1])} | ${flags(r).join(', ')} |`), '',

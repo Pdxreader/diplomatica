@@ -10,20 +10,20 @@
     },
     {
      "label": "Prime Minister of Laos (head of government)",
-     "text": "Sonexay Siphandone, since 30 December 2022"
+     "text": "Saleumxay Kommasith, since 5 October 2026"
     }
    ]
   },
   "value_num": null,
   "unit": null,
   "period": "2026-12",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-23",
   "source_id": "wikidata-leaders",
-  "license_id": "cc0-community",
+  "license_id": "facts-cited",
   "method": "reported",
-  "note": "From Wikidata, which volunteers edit; the same people were in office in the final CIA World Factbook (February 2026).",
-  "retrieved_at": "2026-12-03",
-  "release": "Wikidata, heads of state and government, queried 3 December 2026",
-  "url": "https://www.wikidata.org/wiki/Q819"
+  "note": "From Wikidata, which volunteers edit. A change since February 2026 was checked against an official or news source before publishing. Wikidata was out of date for Saleumxay Kommasith; that entry was checked against the linked page on 23 December 2026.",
+  "retrieved_at": "2026-12-23",
+  "release": "Wikidata, heads of state and government, queried 3 December 2026, with corrections checked by Diplomatica",
+  "url": "https://kpl.gov.la/En/detail.aspx?id=107870"
  }
 ]

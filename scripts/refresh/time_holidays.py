@@ -6,8 +6,9 @@ scripts/refresh/time-holidays.mjs writes the dataset files. Run it through `npm 
 
 - Time zones come from the IANA tz database (public domain), read from the pinned `tzdata`
   package rather than the machine's own copy, so every run uses the same release.
-- Public holidays come from the `holidays` package (MIT). National public holidays only, no
-  regional ones; holidays that follow a lunar calendar are marked "(estimated)" by the package
+- Public holidays come from the `holidays` package (MIT). The holiday facts are national;
+  regional (state, province, canton...) calendars are in "subdivisions", stored as differences
+  from the national calendar (see subdivisions_for). Holidays that follow a lunar calendar are marked "(estimated)" by the package
   and stay marked on the site.
 - Business-day calendars ("calendar" in the output): one row per day that differs from the
   normal week (holiday, observed substitute day, bridge day off from a weekend swap, make-up
@@ -15,6 +16,9 @@ scripts/refresh/time-holidays.mjs writes the dataset files. Run it through `npm 
   lists as observation rows. Every library row has status "predicted": it comes from rules,
   not from that year's official notice. Official notices (datasets/cn-state-council-holidays)
   override these rows at build time (src/lib/calendars.js).
+- Other governments' lists are in datasets/official-holiday-notices/notices.json. Its corrections
+  are applied here, so holiday lists, counts and calendars all agree, and its notices give each
+  checked year (and region) the status "announced" or "gazetted".
 """
 import json, sys, os, re, zoneinfo
 from datetime import datetime, timedelta, timezone, date
@@ -108,6 +112,61 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
+OFFICIAL_SRC = 'official-holiday-notices'
+OFFICIAL = json.load(open(os.path.join(ROOT, 'datasets', OFFICIAL_SRC, 'notices.json'), encoding='utf-8'))
+
+
+def corrections_for(cc, region):
+    """Corrections that apply to a country's national calendar (region None) or to one region."""
+    for c in OFFICIAL['corrections']:
+        if c['iso2'] != cc:
+            continue
+        if region in c.get('regions', []) or (c.get('national') and (region is None or (c.get('except_regions') != 'all' and region not in c.get('except_regions', [])))):
+            yield c
+
+
+def correct(cc, region, days):
+    """Apply the official corrections to calendar day rows. A corrected row names the notice as its source."""
+    for c in corrections_for(cc, region):
+        years = set(c['years'])
+        in_years = lambda r: int(r['date'][:4]) in years
+        gone = set(c['remove'])
+        missing = gone - {r['date'] for r in days}
+        if missing and years & set(CAL_YEARS):
+            raise SystemExit(f"{cc} {region or 'national'}: correction removes {sorted(missing)}, which the library no longer lists. Update {OFFICIAL_SRC}/notices.json.")
+        days = [r for r in days if r['date'] not in gone and not (in_years(r) and r.get('name') in c.get('remove_names', []))]
+        tag = {'source_id': OFFICIAL_SRC, 'license_id': 'facts-cited', 'url': c['source']['url']}
+        out = []
+        for r in days:
+            new = c.get('rename', {}).get(r.get('name')) if in_years(r) else None
+            out.append({**{k: v for k, v in r.items() if k != 'local_name'}, 'name': new, 'holiday_id': f"{cc.lower()}-{slug(new)}", **tag} if new else r)
+        days = out
+        for a in c['add']:
+            if int(a['date'][:4]) not in CAL_YEARS or any(r['date'] == a['date'] and r.get('name') == a['name'] for r in days):
+                continue
+            base = re.sub(r'\s*\(observed\)', '', a['name'])
+            days.append({'date': a['date'], 'kind': a['kind'], 'name': a['name'], 'holiday_id': f"{cc.lower()}-{slug(base)}",
+                         **({'local_name': a['local_name']} if a.get('local_name') else {}), **tag})
+    return sorted(days, key=lambda r: (r['date'], r['kind']))
+
+
+def notice_for(eid, year, region=None):
+    """The official notice that covers a year's national calendar, or one region of it."""
+    for n in OFFICIAL['notices']:
+        if n['entity_id'] != eid or n['year'] != year:
+            continue
+        if region is None:
+            if n['national']:
+                return n
+        elif region not in n.get('except_regions', []) and (n['regions'] == 'all' or region in n['regions']):
+            return n
+    return None
+
+
+NOTICE_KEYS = ('status', 'title', 'title_en', 'number', 'publisher', 'published', 'url', 'checked', 'note')
+notice_json = lambda n: {k: n[k] for k in NOTICE_KEYS if n.get(k)}
+
+
 def calendar_for(cc, kw):
     """Day rows for CAL_YEARS: holiday, observed, bridge (day off from a weekend swap), makeup_workday."""
     try:
@@ -140,8 +199,74 @@ def calendar_for(cc, kw):
             if d.isoformat() in swaps:
                 row['observes'] = swaps[d.isoformat()]
             days.append(row)
-    days.sort(key=lambda r: (r['date'], r['kind']))
-    return sorted(en.weekend), days
+    region = kw.get('subdiv')
+    if region and cc in SUBDIV and region == SUBDIV[cc][0]:
+        region = None
+    for rule in OFFICIAL['region_rules']:
+        if rule['iso2'] == cc and region in rule['copy']:
+            _, other = calendar_for(cc, {'subdiv': rule['copy'][region]})
+            have = {DAY_KEY(r) for r in days}
+            days += [r for r in other if (r.get('name') or '').endswith(rule['names_ending']) and DAY_KEY(r) not in have]
+    return sorted(en.weekend), correct(cc, region, days)
+
+
+def weekend_of(h, year):
+    """Python weekday numbers of the weekend in `year` (some places change it, or differ by region)."""
+    fn = getattr(h, '_get_weekend', None)
+    if fn:
+        try:
+            return sorted(fn(date(year, 7, 1)))
+        except Exception:  # noqa: BLE001
+            pass
+    return sorted(h.weekend)
+
+
+ISO_SUB_RE = re.compile(r'^[A-Z0-9]{1,3}$')
+DAY_KEY = lambda r: (r['date'], r['kind'], r.get('name'))
+
+
+def subdivisions_for(eid, cc, national_kw, national_weekend, national_days):
+    """Every region python-holidays knows for this country, stored as differences from the
+    national calendar: `add` (days off or make-up days only there), `remove` (national rows that
+    do not apply there) and `weekend` when it differs. Deprecated codes are left out."""
+    try:
+        cls = holidays.country_holidays(cc)
+    except (NotImplementedError, KeyError):
+        return []
+    codes = list(getattr(cls, 'subdivisions', ()) or ())
+    old = set(getattr(cls, '_deprecated_subdivisions', ()) or ())
+    aliases = cls.get_subdivision_aliases() if hasattr(cls, 'get_subdivision_aliases') else {}
+    base = national_kw.get('subdiv')
+    nat = {DAY_KEY(r): r for r in national_days}
+    out = []
+    for code in codes:
+        if code in old or code == base:
+            continue
+        try:
+            wk, days = calendar_for(cc, {'subdiv': code})
+            h = holidays.country_holidays(cc, subdiv=code, years=YEARS[0])
+            wk = weekend_of(h, YEARS[0])
+        except Exception as ex:  # noqa: BLE001
+            print(f'{cc}-{code}: {ex}', file=sys.stderr)
+            continue
+        mine = {DAY_KEY(r): r for r in days}
+        add = [r for k, r in mine.items() if k not in nat]
+        remove = [{'date': r['date'], 'kind': r['kind'], 'name': r.get('name')} for k, r in nat.items() if k not in mine]
+        names = aliases.get(code) or []
+        row = {'code': code, 'name': names[0] if names else code}
+        if len(names) > 1:
+            row['other_names'] = names[1:]
+        if ISO_SUB_RE.match(code):
+            row['iso_3166_2'] = f'{cc}-{code}'
+        if wk != national_weekend:
+            row['weekend'] = [i + 1 for i in wk]
+        confirmed = {str(y): notice_json(n) for y in CAL_YEARS if (n := notice_for(eid, y, code))}
+        if confirmed:
+            row['confirmed_years'] = confirmed
+        row['add'] = sorted(add, key=lambda r: (r['date'], r['kind']))
+        row['remove'] = sorted(remove, key=lambda r: (r['date'], r['kind']))
+        out.append(row)
+    return out
 
 
 def working_days(year, weekend, days):
@@ -157,7 +282,7 @@ def working_days(year, weekend, days):
     return n
 
 
-tz_rows, hol_rows, calendars = [], [], {}
+tz_rows, hol_rows, official_rows, calendars, subdivisions = [], [], [], {}, {}
 retrieved = os.environ.get('RETRIEVED_AT') or datetime.now(timezone.utc).date().isoformat()
 START = date.fromisoformat(retrieved)
 supported = holidays.list_supported_countries()
@@ -236,13 +361,25 @@ for e in entities:
             calendars[eid] = {'entity_id': eid, 'iso2': cc, 'subdivision': f"{cc}-{SUBDIV[cc][0]}" if cc in SUBDIV else None,
                               'weekend': [i + 1 for i in weekend], 'years': CAL_YEARS, 'status': 'predicted',
                               'source_id': 'public-holidays', 'license_id': 'mit', 'release': f"python-holidays {holidays.__version__}",
-                              'url': 'https://github.com/vacanza/holidays', 'as_of': retrieved, 'days': cal_days}
+                              'url': 'https://github.com/vacanza/holidays', 'as_of': retrieved,
+                              'notices': {str(y): notice_json(n) for y in CAL_YEARS if (n := notice_for(eid, y))}, 'days': cal_days}
+            subs = subdivisions_for(eid, cc, kw, weekend, cal_days)
+            if subs:
+                subdivisions[eid] = {'entity_id': eid, 'iso2': cc, 'national': calendars[eid]['subdivision'], 'years': CAL_YEARS, 'status': 'predicted',
+                                     'source_id': 'public-holidays', 'license_id': 'mit', 'release': f"python-holidays {holidays.__version__}",
+                                     'url': 'https://github.com/vacanza/holidays', 'as_of': retrieved, 'subdivisions': subs}
         for y in YEARS:
             try:
                 h = holidays.country_holidays(cc, years=y, language='en_US', **kw)
             except (NotImplementedError, KeyError):
                 h = holidays.country_holidays(cc, years=y, **kw)
+            # The holiday list is the library's, with the same corrections as the calendar.
             items = sorted(h.items())
+            fixes = [c for c in corrections_for(cc, None) if y in c['years']]
+            for c in fixes:
+                items = [(d, n) for d, n in items if d.isoformat() not in c['remove']]
+                items += [(date.fromisoformat(a['date']), a['name']) for a in c['add'] if a['date'].startswith(str(y))]
+            items.sort()
             if not items:
                 continue
             by_date = {}
@@ -251,9 +388,22 @@ for e in entities:
             lst = [f"{d.day} {MONTHS[d.month - 1]} ({DAYS[d.weekday()]}): {'; '.join(ns)}" for d, ns in sorted(by_date.items())]
             lunar = any(LUNAR_RE.search(n) for _, n in items)
             counted = {d for d, n in items if 'observed' not in n.lower()}
-            notes = [SUBDIV[cc][1]] if cc in SUBDIV else ['National public holidays only; regional holidays are not included.']
+            n_sub = len(subdivisions.get(eid, {}).get('subdivisions', []))
+            regional = f' Regional holidays for {n_sub} states, provinces or regions are on the holiday page and in the business-day API.' if n_sub else ''
+            notes = [SUBDIV[cc][1] + regional] if cc in SUBDIV else [('National public holidays only.' + regional) if regional else 'National public holidays only; regional holidays are not included.']
             if lunar:
                 notes.append('Holidays that follow a lunar calendar are calculated in advance and can move by a day when the government announces them.')
+            notice = notice_for(eid, y)
+            if notice:
+                ref = f"{notice['publisher']}: {notice['title_en']}" + (f" ({notice['number']})" if notice.get('number') else '')
+                notes.append(f"Checked against the official list ({ref}).")
+                if notice.get('note'):
+                    notes.append(notice['note'])
+                official_rows.append({'entity_id': eid, 'period': str(y), 'as_of': notice['checked'], 'source_id': OFFICIAL_SRC, 'license_id': 'facts-cited',
+                                      'method': 'reported', 'retrieved_at': notice['checked'], 'release': ref, 'url': notice['url'],
+                                      'field_key': 'travel.calendar_status', 'value': {'text': f"Confirmed by {ref}"}, 'value_num': None, 'unit': None, 'note': None})
+            if fixes:
+                notes.append('Dates the library had wrong were corrected: ' + ' '.join(c['reason'] for c in fixes))
             base = {'entity_id': eid, 'period': str(y), 'as_of': retrieved, 'source_id': 'public-holidays', 'license_id': 'mit',
                     'method': 'derived', 'retrieved_at': retrieved, 'release': f"python-holidays {holidays.__version__}",
                     'url': 'https://github.com/vacanza/holidays'}
@@ -265,12 +415,12 @@ for e in entities:
             if cal_days:
                 wd = working_days(y, weekend, cal_days)
                 hol_rows.append({**base, 'field_key': 'travel.working_days_count', 'value': wd, 'value_num': wd, 'unit': 'days',
-                                 'note': 'Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. Predicted from holiday rules; official notices can change it.'})
+                                 'note': 'Weekdays outside the usual weekend, minus public holidays, observed substitute days and swapped days off, plus make-up working days. ' + ('The dates match the official list for the year.' if notice else 'Predicted from holiday rules; official notices can change it.')})
                 mk = [r['date'] for r in cal_days if r['kind'] == 'makeup_workday' and r['date'].startswith(str(y))]
                 if mk:
                     lst = [f"{int(x[8:])} {MONTHS[int(x[5:7]) - 1]} ({DAYS[date.fromisoformat(x).weekday()]})" for x in mk]
                     hol_rows.append({**base, 'field_key': 'travel.makeup_workdays', 'value': {'list': lst, 'ordered': True}, 'value_num': len(mk), 'unit': 'days',
                                      'note': 'Weekend days that are working days, to make up for a weekday given off next to a holiday.'})
 
-json.dump({'tz': tz_rows, 'holidays': hol_rows, 'calendars': calendars, 'meta': {'tz_version': TZ_VERSION, 'holidays_version': holidays.__version__, 'years': YEARS}},
+json.dump({'tz': tz_rows, 'holidays': hol_rows, 'official': official_rows, 'calendars': calendars, 'subdivisions': subdivisions, 'meta': {'tz_version': TZ_VERSION, 'holidays_version': holidays.__version__, 'years': YEARS}},
           sys.stdout, default=str, ensure_ascii=False)

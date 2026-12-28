@@ -7,7 +7,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 11,
@@ -23,7 +23,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holiday_count",
   "value": 11,
@@ -39,7 +39,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -60,7 +60,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included."
+  "note": "National public holidays only. Regional holidays for 14 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "el-salvador",
@@ -70,7 +70,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.public_holidays",
   "value": {
@@ -91,7 +91,7 @@
   },
   "value_num": null,
   "unit": null,
-  "note": "National public holidays only; regional holidays are not included."
+  "note": "National public holidays only. Regional holidays for 14 states, provinces or regions are on the holiday page and in the business-day API."
  },
  {
   "entity_id": "el-salvador",
@@ -101,7 +101,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-08",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.weekend_days",
   "value": {
@@ -119,7 +119,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 253,
@@ -135,7 +135,7 @@
   "license_id": "mit",
   "method": "derived",
   "retrieved_at": "2026-12-15",
-  "release": "python-holidays 0.110",
+  "release": "python-holidays 0.111",
   "url": "https://github.com/vacanza/holidays",
   "field_key": "travel.working_days_count",
   "value": 252,

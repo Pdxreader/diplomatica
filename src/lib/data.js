@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CATEGORIES } from '../../scripts/lib/fields.mjs';
 import { valueList } from './display.js';
+import { neutralize, sizeBasis } from './neutral.js';
 
 const ROOT = process.cwd();
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -110,6 +111,10 @@ const getCurrent = once(() => {
     supersedeLeaders(best);
     out.set(id, best);
   }
+  // Areas are read before any rewording, so the order of entities does not matter.
+  const areaOf = (id) => sizeBasis(out.get(id)?.get('geography.area'));
+  const nameOf = (id) => nameIn(getEntity(id));
+  for (const [id, best] of out) neutralize(id, best, { areaOf, nameOf });
   return out;
 });
 
@@ -275,7 +280,7 @@ export function fact(e, obs) {
 export function entitySummary(e) {
   const pick = (k) => currentValue(e.id, k);
   return {
-    id: e.id, name: e.name, kind: e.kind, region: e.region,
+    id: e.id, name: e.name, ...(e.former_name ? { former_name: e.former_name } : {}), kind: e.kind, region: e.region,
     iso2: e.iso2, iso3: e.iso3, gec: e.gec, capital: e.capital,
     population: pick('people.population')?.value_num ?? null,
     url: pageUrl(e),

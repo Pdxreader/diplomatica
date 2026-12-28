@@ -1,0 +1,25 @@
+{
+ "entity_id": "macau",
+ "iso2": "MO",
+ "national": null,
+ "years": [
+  2025,
+  2026,
+  2027,
+  2028
+ ],
+ "status": "predicted",
+ "source_id": "public-holidays",
+ "license_id": "mit",
+ "release": "python-holidays 0.110",
+ "url": "https://github.com/vacanza/holidays",
+ "as_of": "2026-12-18",
+ "subdivisions": [
+  {"code":"I","name":"Concelho das Ilhas","other_names":["海島市","海岛市"],"iso_3166_2":"MO-I",
+   "add": [],
+   "remove": []},
+  {"code":"M","name":"Concelho de Macau","other_names":["澳門市","澳门市"],"iso_3166_2":"MO-M",
+   "add": [],
+   "remove": []}
+ ]
+}

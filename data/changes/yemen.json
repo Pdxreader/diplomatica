@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-22",
+  "entity_id": "yemen",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$200 (2024 est.)",
+    "note": "data in 2015 dollars"
+   },
+   "value_num": 200,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "estimate",
+   "value": {
+    "text": "$1,596 (2026 est.)",
+    "note": "in current international dollars (purchasing power parity)"
+   },
+   "value_num": 1596,
+   "unit": "USD",
+   "release": "International Monetary Fund estimate for 2026, via Wikipedia, \"List of countries by GDP (PPP) per capita\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(PPP)_per_capita"
+  },
+  "commit": "57b8bd5"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "yemen",
+  "field_key": "government.political_parties",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "General People’s Congress or GPC (3 factions: pro-Hadi, pro-Houthi, pro-Salih)<br>Nasserist Unionist People's Organization<br>National Arab Socialist Ba'ath Party<br>Southern Transitional Council or STC<br>Yemeni Reform Grouping or Islah<br>Yemeni Socialist Party or YSP"
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "text": "General People’s Congress or GPC (3 factions: pro-Hadi, pro-Houthi, pro-Salih)<br>Nasserist Unionist People's Organization<br>National Arab Socialist Ba'ath Party<br>Southern Transitional Council or STC (its dissolution was announced on 9 January 2026 and is disputed)<br>Yemeni Reform Grouping or Islah<br>Yemeni Socialist Party or YSP"
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Wikipedia, \"Southern Transitional Council\"",
+   "url": "https://en.wikipedia.org/wiki/Southern_Transitional_Council"
+  },
+  "commit": "57b8bd5"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "yemen",
   "field_key": "communications.mobile_phones",

@@ -1,5 +1,283 @@
 [
  {
+  "date": "2026-12-28",
+  "entity_id": "cuba",
+  "field_key": "travel.nl_travel_colour",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-24",
+   "as_of": "2026-12-24",
+   "retrieved_at": "2026-12-15",
+   "source_id": "nl-reisadvies",
+   "license_id": "cc0-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Orange: only necessary travel"
+   },
+   "value_num": 3,
+   "unit": "colour (1-4)",
+   "release": "Reisadvies Cuba, updated 24 December 2026",
+   "url": "https://www.nederlandwereldwijd.nl/reisadvies/cuba"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-28",
+   "source_id": "nl-reisadvies",
+   "license_id": "cc0-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Red: do not travel"
+   },
+   "value_num": 4,
+   "unit": "colour (1-4)",
+   "release": "Reisadvies Cuba, updated 28 December 2026",
+   "url": "https://www.nederlandwereldwijd.nl/reisadvies/cuba"
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "entity_id": "cuba",
+  "field_key": "travel.tw_warning_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025-05-01",
+   "as_of": "2025-05-01",
+   "retrieved_at": "2026-12-18",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 3 orange: avoid travel (橙色避免前往)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第三級：橙色避免前往 - 古巴 - Cuba",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2422-e18dd-1.html"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-28",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 4 red: leave as soon as possible (紅色儘速離境)"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第四級：紅色儘速離境 - 古巴 - Cuba",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2422-e18dd-1.html"
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "entity_id": "cuba",
+  "field_key": "government.citizenship",
+  "kind": "revised",
+  "prev": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes; under the citizenship law published in May 2026 Cubans can hold another citizenship, but must use their Cuban citizenship in legal acts inside Cuba"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "unknown"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "CiberCuba, on the migration and citizenship laws published on 5 May 2026",
+   "url": "https://en.cibercuba.com/noticias/2026-05-05-u1-e135253-s27061-nid328180-regimen-cubano-publica-nuevas-leyes-migracion"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-23",
+   "retrieved_at": "2026-12-23",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes; under the citizenship law in force since 1 November 2026 Cubans can hold another citizenship, but must use their Cuban citizenship in legal acts inside Cuba"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "unknown"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "Escambray, on the migration and citizenship laws in force since 1 November 2026",
+   "url": "https://www.escambray.cu/2026/entran-en-vigor-las-nuevas-leyes-de-migracion-ciudadania-y-extranjeria-en-cuba/"
+  },
+  "commit": "b7f18ac"
+ },
+ {
+  "date": "2026-12-22",
+  "entity_id": "cuba",
+  "field_key": "government.citizenship",
+  "kind": "new_period",
+  "prev": {
+   "period": null,
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "no"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "unknown"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "checked-corrections",
+   "license_id": "facts-cited",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "citizenship by birth",
+      "text": "yes"
+     },
+     {
+      "label": "citizenship by descent only",
+      "text": "yes"
+     },
+     {
+      "label": "dual citizenship recognized",
+      "text": "yes; under the citizenship law published in May 2026 Cubans can hold another citizenship, but must use their Cuban citizenship in legal acts inside Cuba"
+     },
+     {
+      "label": "residency requirement for naturalization",
+      "text": "unknown"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null,
+   "release": "CiberCuba, on the migration and citizenship laws published on 5 May 2026",
+   "url": "https://en.cibercuba.com/noticias/2026-05-05-u1-e135253-s27061-nid328180-regimen-cubano-publica-nuevas-leyes-migracion"
+  },
+  "commit": "366b76a"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "cuba",
+  "field_key": "agriculture.coffee_consumption",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 5400,
+   "value_num": 5400,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 5220,
+   "value_num": 5220,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
+  "date": "2026-12-18",
+  "entity_id": "cuba",
+  "field_key": "agriculture.coffee_exports",
+  "kind": "revised",
+  "prev": {
+   "period": "2025/26",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-16",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 600,
+   "value_num": 600,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "next": {
+   "period": "2025/26",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-18",
+   "source_id": "usda-psd",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 780,
+   "value_num": 780,
+   "unit": "tonnes",
+   "release": "USDA FAS, Production, Supply and Distribution (PSD) database, Coffee, Green",
+   "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/advQuery"
+  },
+  "commit": "9a7c9c2"
+ },
+ {
   "date": "2026-12-08",
   "entity_id": "cuba",
   "field_key": "communications.mobile_phones",
