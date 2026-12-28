@@ -148,3 +148,10 @@ of the security section.
 `src/i18n/brand/{lang}.js` (same keys as `en.js`; `tests/brand.test.mjs` checks). The logo
 files, X header and share card are shared by every language; their alt text is translated.
 The wordmark, font names, hex codes and the X header's English tagline stay as they are.
+
+## Bulk data license
+
+`/bulk-data-license/` (planned paid license, not on sale) is in all nine languages. Text is
+in `src/i18n/bulk-license/{lang}.js` (same keys as `en.js`; `tests/bulk-license.test.mjs`
+checks). Source names, license names and the chart (an SVG with English labels) stay in
+English; the chart's alt text and caption are translated. See `docs/bulk-data-license.md`.

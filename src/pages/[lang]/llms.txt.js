@@ -5,6 +5,7 @@ import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { widgetStrings } from '../../i18n/widgets.js';
 import { brandStrings } from '../../i18n/brand.js';
+import { bulkStrings } from '../../i18n/bulk-license.js';
 import { pressStrings } from '../../i18n/press.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 import { LIST_ORDER } from '../../lib/list-guide-paths.js';
@@ -61,6 +62,7 @@ ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].ma
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
 - ${brandStrings(lang).llms}: ${SITE}/${lang}/brand/
+- ${bulkStrings(lang).llms}: ${SITE}/${lang}/bulk-data-license/
 - ${pressStrings(lang).llms}: ${SITE}/${lang}/press/
 
 ## ${F.h}

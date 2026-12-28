@@ -70,6 +70,8 @@ export function pageLastmod(path) {
   if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
+  // The bulk data license page counts the resale-safe facts, so it follows the data.
+  if (p === '/bulk-data-license/') return dataDate();
   if (DATA_PAGES.test(p)) return dataDate();
   return null;
 }
