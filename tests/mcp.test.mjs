@@ -119,3 +119,72 @@ test('a limit outside the schema never returns more than asked for', { skip: !bu
     assert.equal(await rows(1e9), all, `${name} huge limit`);
   }
 });
+
+test('everyday country names reach the right country, and unclear ones are refused', { skip: !built && 'no dist/ build' }, async () => {
+  const idOf = async (country) => (await tool('get_country', { country })).structuredContent?.country.id ?? null;
+  // "UK" used to return Ukraine, "America" American Samoa and an empty name Afghanistan.
+  for (const [q, id] of [['UK', 'united-kingdom'], ['America', 'united-states'], ['U.S.', 'united-states'], ['United States of America', 'united-states'], ['EU', 'european-union'], ['Czech Republic', 'czechia'], ['Czech', 'czechia'], ['Antigua & Barbuda', 'antigua-and-barbuda'], ['Antigua', 'antigua-and-barbuda'], ['DE', 'germany'], ['Alemania', 'germany'], ['Niger', 'niger']]) assert.equal(await idOf(q), id, q);
+  for (const q of ['', '  ', '!!!', undefined, 'United', 'Congo', 'Korea', 'South']) assert.equal(await idOf(q), null, `${q}`);
+  assert.match((await tool('get_country', { country: 'Korea' })).content[0].text, /south-korea.*north-korea/);
+  assert.equal((await tool('search_countries', { query: 'UK' })).structuredContent.results[0].id, 'united-kingdom');
+  const { PLACE_ALIASES, AMBIGUOUS_NAMES } = await import('../src/lib/place-aliases.js');
+  const list = (await loadJson('/v1/entities.json')).data;
+  const ids = new Set(list.map((e) => e.id));
+  for (const id of [...Object.values(PLACE_ALIASES), ...Object.values(AMBIGUOUS_NAMES).flat()]) assert.ok(ids.has(id), id);
+  // An alias must not be some other country's code.
+  for (const [a, id] of Object.entries(PLACE_ALIASES)) for (const e of list) if ([e.iso2, e.iso3].some((c) => c?.toLowerCase() === a)) assert.equal(e.id, id, a);
+});
+
+test('arguments outside the fixed choices are errors, never a quiet default', { skip: !built && 'no dist/ build' }, async () => {
+  for (const [name, args] of [
+    ['get_country', { country: 'japan', categories: ['nonsense'] }], ['list_fields', { category: 'nonsense' }],
+    ['rank_countries', { field: 'people.population', order: 'ascending' }], ['get_food_trade', { crop: 'wheat', measure: 'export' }], ['get_food_trade', { crop: 'cheese' }],
+    ['recent_changes', { type: 'leaders' }], ['get_advisory_history', { country: 'japan', issuer: 'xx' }], ['get_advisory_history', { country: 'japan', since: 'soon' }],
+    ['get_advisory_alerts', { issuer: 'xx' }], ['get_advisory_alerts', { since: '2026-13-45' }], ['add_working_days', { country: 'US', date: '2027-01-04', days: null }],
+    ['get_local_time', { place: 'japan', at: '2027-01-20T15:00' }], ['get_local_time', { place: 'japan', at: '2027-02-30T10:00:00Z' }],
+  ]) {
+    const r = await tool(name, args);
+    assert.equal(r.isError, true, `${name} ${JSON.stringify(args)}`);
+    assert.doesNotMatch(r.content[0].text, /could not be read/, name);
+  }
+  assert.ok((await tool('get_country', { country: 'japan', categories: ['Economy'] })).structuredContent.facts.economy.length > 10);
+  assert.equal((await tool('get_food_trade', { crop: 'palm oil' })).structuredContent.crop, 'palm_oil');
+  assert.ok((await tool('get_travel_advisories', { min_level: 0 })).structuredContent.count > 100);
+  assert.equal((await tool('rank_countries', { field: 'people.population', limit: 1 })).structuredContent.results[0].country, 'India');
+});
+
+test('every government with travel advice can be picked as issuer', { skip: !built && 'no dist/ build' }, async () => {
+  const ids = (await loadJson('/v1/advisories/alerts.json')).issuers.map((i) => i.id).sort();
+  for (const name of ['get_advisory_history', 'get_advisory_alerts']) assert.deepEqual([...TOOLS.find((t) => t.name === name).inputSchema.properties.issuer.enum].sort(), ids, name);
+  const h = (await tool('get_advisory_history', { country: 'albania', issuer: 'nz' })).structuredContent.history;
+  assert.ok(h.length && h.every((x) => x.issuer === 'nz'));
+});
+
+test('local time gives offsets for the instant asked about', { skip: !built && 'no dist/ build' }, async () => {
+  const at = async (place, t) => (await tool('get_local_time', { place, at: t })).structuredContent;
+  const syd = await at('sydney', '2027-01-20T15:00:00Z');
+  // Melbourne is on summer time in January; its standard offset (UTC+10) used to be listed.
+  assert.equal(syd.other_time_zones.find((z) => z.zone === 'Australia/Melbourne').utc_offset, 'UTC+11:00');
+  assert.equal((await at('Canada', '2027-01-20T15:00:00Z')).other_time_zones.find((z) => z.zone === 'America/St_Johns').utc_offset, 'UTC-03:30');
+  assert.equal((await at('Tokyo', '2027-01-20T15:00:00Z')).id, 'japan');
+  assert.equal((await at('america/chicago', '2027-01-20T15:00:00Z')).id, 'united-states');
+  const ie = [await at('ireland', '2027-01-20T15:00:00Z'), await at('ireland', '2027-07-20T15:00:00Z')];
+  assert.deepEqual(ie.map((x) => [x.standard_offset_minutes, x.utc_offset_minutes, x.daylight_saving_now]), [[0, 0, false], [0, 60, true]]);
+  // Outside the years with holiday lists the answer says so.
+  const far = await at('japan', '2031-01-01T00:00:00Z');
+  assert.ok(far.holidays_note && far.next_public_holiday === null);
+  assert.equal(syd.holidays_note, undefined);
+});
+
+test('malformed JSON-RPC gets an error, not a crash', async () => {
+  assert.equal((await call(null)).body.error.code, -32600);
+  assert.equal((await call([null])).body[0].error.code, -32600);
+  assert.equal((await call([])).status, 400);
+  assert.equal((await call({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: null })).body.error.code, -32602);
+  for (const name of ['toString', 'constructor', '__proto__']) assert.equal((await call({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name } })).body.error.code, -32602, name);
+  assert.equal((await call({ jsonrpc: '2.0', id: 1, result: {} })).status, 202);
+});
+
+test('a dead link with broken % codes still resolves', { skip: !built && 'no dist/ build' }, async () => {
+  assert.equal((await tool('resolve_cia_factbook_link', { url: 'https://www.cia.gov/%E0%A4%A' })).isError, false);
+});

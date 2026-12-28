@@ -7,12 +7,18 @@
 
 import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRegion, placeCode } from '../lib/subdivisions.js';
 import { resolveCiaLink } from '../lib/cia-links.js';
+import { PLACE_ALIASES, AMBIGUOUS_NAMES } from '../lib/place-aliases.js';
 import { linkResult } from '../api/cia-link.js';
-import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, CalendarError } from '../lib/workdays.js';
+import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, parseDate, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.1', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
+// Governments with travel advice, in the order the tools name them.
+const ISSUERS = ['us', 'uk', 'ca', 'jp', 'nl', 'nz', 'fr', 'tw'];
+const EVENT_TYPES = ['leader', 'advisory', 'sanctions', 'source', 'update'];
+const CROPS = ['wheat', 'corn', 'rice', 'barley', 'sorghum', 'soybeans', 'rapeseed', 'palm_oil', 'sugar', 'coffee', 'cotton', 'beef', 'pork', 'chicken'];
+const MEASURES = ['production', 'consumption', 'imports', 'exports'];
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
@@ -26,13 +32,13 @@ export const TOOLS = [
     name: 'search_countries',
     title: 'Search countries',
     description: 'Find countries, territories and oceans by name (in English, Spanish, Chinese, Japanese, Korean, Arabic, French, Portuguese or German), ISO code or region. Returns ids to use with the other tools, plus capital and population.',
-    inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Name, ISO 2 or 3 letter code, or region, e.g. "japan", "DE", "West Africa". Leave empty to list all.' }, limit: { type: 'integer', minimum: 1, maximum: 261, default: 10, description: 'Most places to return (1-261, default 10).' } } },
+    inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Name, ISO 2 or 3 letter code, or region, e.g. "japan", "DE", "South Asia". Leave empty to list all.' }, limit: { type: 'integer', minimum: 1, maximum: 261, default: 10, description: 'Most places to return (1-261, default 10).' } } },
     annotations: { title: 'Search countries', ...READ_ONLY },
   },
   {
     name: 'get_country',
     title: 'Get a country profile',
-    description: 'Facts about one country, grouped by category. Without "categories" it returns a short profile of key facts; pass categories (intro, geography, people, environment, government, economy, energy, communications, transportation, military, space, terrorism, transnational) for everything in them.',
+    description: 'Facts about one country, grouped by category. Without "categories" it returns a short profile of key facts; pass categories (intro, geography, people, environment, government, economy, energy, communications, transportation, military, conflict, sanctions, space, terrorism, transnational, governance, agriculture, travel, derived) for everything in them.',
     inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "japan", "Japan", "JPN".' }, categories: { type: 'array', items: { type: 'string' }, description: 'Categories to return in full.' } } },
     annotations: { title: 'Get a country profile', ...READ_ONLY },
   },
@@ -61,7 +67,7 @@ export const TOOLS = [
     name: 'recent_changes',
     title: 'Recent changes (World Monitor)',
     description: 'What changed recently in the country data, newest first: changes of head of state or government, US and UK travel advisory changes, sanctions updates, new sources and data refreshes. Each event lists the changes behind it with both values, periods, sources and licenses. Filter by country or event type.',
-    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Only events for this country (id, name or ISO code). Data refreshes that include it count.' }, type: { type: 'string', enum: ['leader', 'advisory', 'sanctions', 'source', 'update'], description: 'Only this kind of event.' }, limit: { type: 'integer', minimum: 1, maximum: 50, default: 10, description: 'Most events to return (1-50, default 10).' } } },
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Only events for this country (id, name or ISO code). Data refreshes that include it count.' }, type: { type: 'string', enum: EVENT_TYPES, description: 'Only this kind of event.' }, limit: { type: 'integer', minimum: 1, maximum: 50, default: 10, description: 'Most events to return (1-50, default 10).' } } },
     annotations: { title: 'Recent changes', ...READ_ONLY },
   },
   {
@@ -103,28 +109,28 @@ export const TOOLS = [
     name: 'get_advisory_history',
     title: 'Get travel advisory history',
     description: 'Past travel advisory levels for a country (history starts 8 December 2026), with each change of level by each government.',
-    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
+    inputSchema: { type: 'object', required: ['country'], properties: { country: { type: 'string', description: 'Country id, name or ISO code.' }, issuer: { type: 'string', enum: ISSUERS, description: 'Only this government.' }, since: { type: 'string', description: 'Only entries on or after this date, YYYY-MM-DD.' } } },
     annotations: { title: 'Get travel advisory history', ...READ_ONLY },
   },
   {
     name: 'get_advisory_alerts',
     title: 'Get travel advisory alerts',
     description: 'Recent changes to government travel advice (US, UK, Canada, Japan, Netherlands, New Zealand, France, Taiwan), newest first: a level raised or lowered, parts of a country given a different level, or advice reissued with a new date. Each alert has both levels, the government\'s own wording, dates and a link to the full advice, plus the address of a free RSS feed for the country.',
-    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty for every country.' }, since: { type: 'string', description: 'Only alerts found on or after this date, YYYY-MM-DD.' }, levels_only: { type: 'boolean', default: false, description: 'Only level changes (raised, lowered, regional), not reissued advice.' }, issuer: { type: 'string', enum: ['us', 'uk', 'ca', 'jp', 'nl'], description: 'Only this government.' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: 'How many alerts (1-100, default 20).' } } },
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code. Leave empty for every country.' }, since: { type: 'string', description: 'Only alerts found on or after this date, YYYY-MM-DD.' }, levels_only: { type: 'boolean', default: false, description: 'Only level changes (raised, lowered, regional), not reissued advice.' }, issuer: { type: 'string', enum: ISSUERS, description: 'Only this government.' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: 'How many alerts (1-100, default 20).' } } },
     annotations: { title: 'Get travel advisory alerts', ...READ_ONLY },
   },
   {
     name: 'get_food_trade',
     title: 'Get crops and food trade',
     description: 'How much of major crops and meats (wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm oil, sugar, coffee, cotton, beef, pork, chicken) countries produce, use at home, import and export, in tonnes, with world rank and share of the world total, from the USDA Foreign Agricultural Service PSD database (CC BY 4.0). Give a crop for its ranking, a country for its crops, or both. The European Union is reported as one place for most crops.',
-    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "egypt", "BRA".' }, crop: { type: 'string', enum: ['wheat', 'corn', 'rice', 'barley', 'sorghum', 'soybeans', 'rapeseed', 'palm_oil', 'sugar', 'coffee', 'cotton', 'beef', 'pork', 'chicken'], description: 'Crop or meat.' }, measure: { type: 'string', enum: ['production', 'consumption', 'imports', 'exports'], default: 'production', description: 'For a crop ranking: which measure to rank by (default production).' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10, description: 'For a crop ranking: how many places (1-200, default 10).' } } },
+    inputSchema: { type: 'object', properties: { country: { type: 'string', description: 'Country id, name or ISO code, e.g. "egypt", "BRA".' }, crop: { type: 'string', enum: CROPS, description: 'Crop or meat.' }, measure: { type: 'string', enum: MEASURES, default: 'production', description: 'For a crop ranking: which measure to rank by (default production).' }, limit: { type: 'integer', minimum: 1, maximum: 200, default: 10, description: 'For a crop ranking: how many places (1-200, default 10).' } } },
     annotations: { title: 'Get crops and food trade', ...READ_ONLY },
   },
   {
     name: 'get_local_time',
     title: 'Get local time',
     description: 'The current local time (or the local time at a given instant) in a country, territory, big city or IANA time zone, with its UTC offset, whether daylight saving time is in effect, the country\'s other time zones, whether that local date is a weekend or public holiday, and the next public holiday. Use it to convert a time between places by passing the same "at" for each.',
-    inputSchema: { type: 'object', required: ['place'], properties: { place: { type: 'string', description: 'Country id, name or ISO code ("japan", "DE"), a city with its own page ("new-york", "Sydney"), an IANA zone ("America/Chicago") or "UTC". Countries use their capital\'s zone.' }, at: { type: 'string', description: 'Instant to convert, ISO 8601 with an offset or Z, e.g. "2027-01-20T15:00:00Z". Defaults to now.' } } },
+    inputSchema: { type: 'object', required: ['place'], properties: { place: { type: 'string', description: 'Country id, name or ISO code ("japan", "DE"), a capital or another city with its own page ("Tokyo", "new-york", "Sydney"), an IANA zone ("America/Chicago") or "UTC". Countries use their capital\'s zone.' }, at: { type: 'string', description: 'Instant to convert, ISO 8601 with an offset or Z, e.g. "2027-01-20T15:00:00Z". Defaults to now.' } } },
     annotations: { title: 'Get local time', ...READ_ONLY },
   },
   {
@@ -141,13 +147,40 @@ const KEY_FIELDS = ['intro.background', 'government.capital', 'government.countr
 class ToolError extends Error {}
 
 // Letters of every script count, so names in Japanese, Arabic or Korean match too.
-const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const norm = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // How many rows to return: a whole number from 1 to max. Clients do not always keep to the
 // schema, and slice(0, -1) would return nearly everything. Anything that is not a number gets the default.
 function rowLimit(limit, max, fallback = 10) {
   const n = limit == null || limit === '' ? NaN : Math.trunc(Number(limit));
   return Number.isNaN(n) ? fallback : Math.min(max, Math.max(1, n));
+}
+
+// A value from a fixed list, in any case, or the fallback when none is given. Anything else is an
+// error that names the choices: quietly using a default would answer a question nobody asked.
+function choice(value, options, name, fallback) {
+  if (value == null || value === '') return fallback;
+  const v = String(value).trim().toLowerCase();
+  if (!options.includes(v)) throw new ToolError(`${name} must be one of: ${options.join(', ')}.`);
+  return v;
+}
+
+// An instant: ISO 8601 with an offset or Z. Without one the time could be anywhere, so it is refused.
+const INSTANT_RE = /^(\d{4}-\d{2}-\d{2})[Tt ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?) ?(?:([Zz])|([+-]\d{2}):?(\d{2}))$/;
+function parseInstant(at) {
+  const m = String(at).trim().match(INSTANT_RE);
+  const t = m && parseDate(m[1], 'at') && new Date(`${m[1]}T${m[2]}${m[3] ? 'Z' : `${m[4]}:${m[5]}`}`);
+  if (!t || Number.isNaN(t.getTime())) throw new ToolError(`"${String(at).slice(0, 40)}" is not an ISO 8601 date and time with an offset or Z, e.g. 2027-01-20T15:00:00Z or 2027-01-20T10:00:00-05:00.`);
+  return t;
+}
+
+// Minutes as "+05:30".
+const offsetText = (min) => `${min < 0 ? '-' : '+'}${String(Math.floor(Math.abs(min) / 60)).padStart(2, '0')}:${String(Math.abs(min) % 60).padStart(2, '0')}`;
+// A zone's UTC offset at one instant, in minutes.
+function offsetMinutes(zone, when) {
+  const t = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' }).formatToParts(when).find((x) => x.type === 'timeZoneName')?.value ?? 'GMT';
+  const m = t.match(/GMT([+-])(\d\d):(\d\d)/);
+  return m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 0;
 }
 
 // A fact in the compact shape agents need.
@@ -173,13 +206,23 @@ export function createServer(loadJson) {
   async function findEntity(q) {
     const list = await entities();
     const n = norm(q);
+    if (!n) throw new ToolError('Give a country id, name or ISO code. Use search_countries to find one.');
+    const choices = (hits) => hits.slice(0, 8).map((e) => `${e.name} (${e.id})`).join(', ');
     // Names in other languages ("日本", "Alemania", "ألمانيا") match too.
     const local = (e) => [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
+    const byId = (id) => list.find((e) => e.id === id);
     const hit = list.find((e) => e.id === q || norm(e.id) === n || norm(e.name) === n || (e.iso3 && e.iso3.toLowerCase() === n) || (e.iso2 && e.iso2.toLowerCase() === n))
-      ?? (n ? list.find((e) => local(e).includes(n)) : undefined)
-      ?? list.find((e) => norm(e.name).startsWith(n));
-    if (!hit) throw new ToolError(`No country matches "${q}". Use search_countries to find its id.`);
-    return hit;
+      ?? (Object.hasOwn(PLACE_ALIASES, n) ? byId(PLACE_ALIASES[n]) : undefined);
+    if (hit) return hit;
+    if (Object.hasOwn(AMBIGUOUS_NAMES, n)) throw new ToolError(`"${q}" could be more than one place: ${choices(AMBIGUOUS_NAMES[n].map(byId).filter(Boolean))}. Pass the id of the one you mean.`);
+    const named = list.find((e) => local(e).includes(n));
+    if (named) return named;
+    // The start of a name counts when only one place fits: "Antigua" or "Czech", but not "United".
+    // A few letters are not enough, since they are more likely a code or abbreviation we don't know.
+    const starts = list.filter((e) => norm(e.name).startsWith(n.length < 5 ? `${n} ` : n));
+    if (starts.length === 1) return starts[0];
+    if (starts.length) throw new ToolError(`"${q}" could be more than one place: ${choices(starts)}. Pass the id of the one you mean.`);
+    throw new ToolError(`No country matches "${q}". Use search_countries to find its id.`);
   }
   async function findField(q) {
     const list = await fields();
@@ -236,10 +279,12 @@ export function createServer(loadJson) {
     async search_countries({ query = '', limit = 10 }) {
       const n = norm(query);
       const list = await entities();
+      const alias = Object.hasOwn(PLACE_ALIASES, n) ? PLACE_ALIASES[n] : null;
       const score = (e) => {
         if (!n) return 1;
         const name = norm(e.name);
         const local = [...Object.values(e.names ?? {}), e.former_name].filter(Boolean).map(norm);
+        if (alias === e.id) return 5;
         if (name === n || e.id === n || e.iso3?.toLowerCase() === n || e.iso2?.toLowerCase() === n || local.includes(n)) return 4;
         if (name.startsWith(n) || local.some((x) => x.startsWith(n))) return 3;
         if (name.includes(n)) return 2;
@@ -254,7 +299,9 @@ export function createServer(loadJson) {
       const { body, all } = await entityFacts(e.id);
       let facts;
       if (categories?.length) {
-        facts = Object.fromEntries(categories.map((c) => [c, (body.facts[c] ?? []).map((f) => slim(f))]));
+        const known = [...new Set((await fields()).map((f) => f.category))];
+        const wanted = [].concat(categories).map((c) => choice(c, known, 'categories'));
+        facts = Object.fromEntries(wanted.filter(Boolean).map((c) => [c, (body.facts[c] ?? []).map((f) => slim(f))]));
       } else {
         const byKey = new Map(all.map((f) => [f.field, f]));
         facts = KEY_FIELDS.map((k) => byKey.get(k)).filter(Boolean).map((f) => slim(f));
@@ -273,14 +320,17 @@ export function createServer(loadJson) {
       }
       return { results };
     },
-    async rank_countries({ field, order = 'desc', limit = 10 }) {
+    async rank_countries({ field, order: direction, limit = 10 }) {
+      const order = choice(direction, ['desc', 'asc'], 'order', 'desc');
       const f = await findField(field);
       if (!f.rankable) throw new ToolError(`Field "${f.key}" is not numeric, so it cannot be ranked. Use list_fields with rankable_only.`);
       const r = await get(`/v1/fields/${f.key}/ranking.json`);
+      const names = new Map((await entities()).map((e) => [e.id, e.name]));
       const rows = order === 'asc' ? [...r.data].reverse() : r.data;
-      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, rowLimit(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
+      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, rowLimit(limit, 200)).map((x) => ({ country: names.get(x.entity) ?? x.entity, id: x.entity, ...slim(x, x.rank) })) };
     },
-    async recent_changes({ country, type, limit = 10 }) {
+    async recent_changes({ country, type: kind, limit = 10 }) {
+      const type = choice(kind, EVENT_TYPES, 'type');
       const m = await get('/v1/monitor.json');
       const e = country ? await findEntity(country) : null;
       const list = m.data.filter((ev) => (!type || ev.type === type) && (!e || ev.entity?.id === e.id || ev.changes.some((c) => c.entity === e.id)));
@@ -300,7 +350,7 @@ export function createServer(loadJson) {
     },
     async add_working_days({ country, region, date, days }) {
       const { raw, cal } = await calendarFor(country, region);
-      const r = addWorkingDays(cal, date, Number(days));
+      const r = addWorkingDays(cal, date, days == null || days === '' ? NaN : Number(days));
       return withCalendar(raw, cal, date, r.date, { date, days: Number(days), result: r.date, result_day: r.info, holidays_skipped: r.skipped });
     },
     async count_working_days({ country, region, start, end }) {
@@ -319,7 +369,8 @@ export function createServer(loadJson) {
         ...(raw.subdivision?.place ? { region: raw.subdivision.name, place: raw.subdivision.place, national_calendar: raw.national_calendar } : {}),
         ...(file && !raw.subdivision?.place ? { regional_holidays: regionalSummary(file, y), regions: regionList(file), regional_calendars: file.url } : {}) };
     },
-    async get_travel_advisories({ country, min_level = 4 }) {
+    async get_travel_advisories({ country, min_level: min }) {
+      const min_level = rowLimit(min, 4, 4); // a whole number from 1 to 4
       const all = await get('/v1/advisories.json');
       if (country) {
         const e = await findEntity(country);
@@ -327,18 +378,21 @@ export function createServer(loadJson) {
         if (!p) throw new ToolError(`No travel advisories for ${e.name}.`);
         return { ...p, scale: all.scale, retrieved_at: all.retrieved_at, sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite };
       }
-      const list = all.data.filter((p) => (p.consensus?.level ?? 0) >= min_level).sort((a, b) => b.consensus.level - a.consensus.level || a.name.localeCompare(b.name));
+      const list = all.data.filter((p) => p.consensus && p.consensus.level >= min_level).sort((a, b) => b.consensus.level - a.consensus.level || a.name.localeCompare(b.name));
       return { min_level, count: list.length, scale: all.scale, retrieved_at: all.retrieved_at, page: all.page, results: list.map((p) => ({ country: p.name, id: p.entity_id, consensus: p.consensus, advisories: p.advisories.map((a) => ({ government: a.government, level: a.level, native_text: a.native_text, url: a.url })) })) };
     },
-    async get_advisory_history({ country, issuer, since }) {
+    async get_advisory_history({ country, issuer: gov, since }) {
+      const issuer = choice(gov, ISSUERS, 'issuer');
+      if (since) parseDate(since, 'since');
       const e = await findEntity(country);
       let p;
       try { p = await get(`/v1/advisories/${e.id}.json`); } catch { throw new ToolError(`No travel advisories for ${e.name}.`); }
       const keep = (x, d) => (!issuer || x.issuer === issuer) && (!since || d >= since);
       return { country: p.name, id: p.entity_id, scale: p.scale, consensus: p.consensus, history: p.history.filter((x) => keep(x, x.retrieved_at)), changes: p.changes.filter((x) => keep(x, x.date)), cite: p.cite };
     },
-    async get_advisory_alerts({ country, since, levels_only = false, issuer, limit = 20 }) {
-      if (since && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new ToolError('since must be YYYY-MM-DD.');
+    async get_advisory_alerts({ country, since, levels_only = false, issuer: iss, limit = 20 }) {
+      const issuer = choice(iss, ISSUERS, 'issuer');
+      if (since) parseDate(since, 'since');
       const all = await get('/v1/advisories/alerts.json');
       const e = country ? await findEntity(country) : null;
       if (e && !all.names[e.id]) throw new ToolError(`No travel advisories for ${e.name}.`);
@@ -352,11 +406,10 @@ export function createServer(loadJson) {
         sources: all.issuers.map((i) => ({ government: i.government, source: i.name, license: i.license?.name })), cite: all.cite,
       };
     },
-    async get_food_trade({ country, crop, measure = 'production', limit = 10 }) {
-      const slug = crop ? String(crop).toLowerCase().replace(/_/g, '-') : null;
-      if (slug && !/^[a-z0-9-]{1,40}$/.test(slug)) throw new ToolError(`No crop "${String(crop).slice(0, 40)}".`);
-      let c = null;
-      if (slug) { try { c = await get(`/v1/food/${slug}.json`); } catch { throw new ToolError(`No crop "${crop}". Use one of: wheat, corn, rice, barley, sorghum, soybeans, rapeseed, palm_oil, sugar, coffee, cotton, beef, pork, chicken.`); } }
+    async get_food_trade({ country, crop, measure, limit = 10 }) {
+      const slug = choice(crop && String(crop).trim().replace(/[\s-]+/g, '_'), CROPS, 'crop')?.replace(/_/g, '-');
+      const m = choice(measure, MEASURES, 'measure', 'production');
+      const c = slug ? await get(`/v1/food/${slug}.json`) : null;
       if (country) {
         const e = await findEntity(country);
         const all = await get('/v1/food/countries.json');
@@ -364,10 +417,9 @@ export function createServer(loadJson) {
         const base = { country: e.name, id: e.id, marketing_year: all.marketing_year, source: all.source.publisher + ', ' + all.source.dataset, license: all.source.license, retrieved_at: all.retrieved_at, notes: all.notes };
         if (!p) throw new ToolError(`No USDA crop figures for ${e.name}. For a European Union member, ask for country "european-union": USDA reports most EU crops as one total.`);
         const crops = c ? p.crops.filter((x) => x.crop === c.crop) : p.crops;
-        return { ...base, ...(p.eu_note ? { eu_note: p.eu_note } : {}), crops, url: p.url, cite: p.cite };
+        return { ...base, ...(p.eu_note ? { eu_note: p.eu_note } : {}), crops, ...(c && !crops.length ? { note: `USDA lists no ${c.name.toLowerCase()} figures for ${e.name} on its own.` } : {}), url: p.url, cite: p.cite };
       }
       if (c) {
-        const m = ['production', 'consumption', 'imports', 'exports'].includes(measure) ? measure : 'production';
         return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, rowLimit(limit, 200)), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
       }
       const hub = await get('/v1/food.json');
@@ -375,35 +427,47 @@ export function createServer(loadJson) {
     },
     async get_local_time({ place, at }) {
       const t = await get('/v1/time.json');
-      const when = at ? new Date(at) : new Date();
-      if (Number.isNaN(when.getTime())) throw new ToolError(`"${at}" is not an ISO 8601 date and time, e.g. 2027-01-20T15:00:00Z.`);
+      const when = at == null || at === '' ? new Date() : parseInstant(at);
       const q = String(place ?? '').trim();
       const n = norm(q);
       let zone, p = null, city = null;
       if (/^(utc|gmt|z|zulu)$/i.test(q)) zone = 'UTC';
       else if ((city = t.cities.find((c) => c.slug === q || norm(c.name) === n))) { zone = city.zone; p = t.places.find((x) => x.id === city.country); }
       else if (q.includes('/')) {
-        p = t.places.find((x) => x.time_zones.some((z) => z.zone === q)) ?? null;
-        zone = q;
-        try { new Intl.DateTimeFormat('en', { timeZone: zone }); } catch { throw new ToolError(`"${q}" is not an IANA time zone.`); }
+        // Any spelling the tz database accepts: "america/chicago", "US/Pacific", "Asia/Calcutta".
+        const canonical = (z) => new Intl.DateTimeFormat('en', { timeZone: z }).resolvedOptions().timeZone;
+        let same;
+        try { same = canonical(q); } catch { throw new ToolError(`"${q}" is not an IANA time zone.`); }
+        const listed = t.places.flatMap((x) => x.time_zones.map((z) => [z.zone, x]));
+        const row = listed.find(([z]) => z.toLowerCase() === q.toLowerCase()) ?? listed.find(([z]) => canonical(z) === same);
+        zone = row?.[0] ?? same;
+        p = row?.[1] ?? null;
       } else {
-        const e = await findEntity(q);
+        // A country, or a capital city ("Tokyo", "Mexico City"), which keeps its country's capital zone.
+        let e;
+        try { e = await findEntity(q); } catch (err) {
+          const inCapital = n ? t.places.filter((x) => norm(String(x.capital ?? '').split(/[(,;]/)[0]) === n) : [];
+          if (inCapital.length !== 1) throw err;
+          e = inCapital[0];
+        }
         p = t.places.find((x) => x.id === e.id);
         if (!p) throw new ToolError(`No time zone data for ${e.name}.`);
         zone = p.capital_time_zone;
       }
-      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', weekday: 'long', timeZoneName: 'longOffset' }).formatToParts(when).map((x) => [x.type, x.value]));
-      const off = (parts.timeZoneName || 'GMT').replace('GMT', '') || '+00:00';
-      const offMin = off === '+00:00' ? 0 : (off[0] === '-' ? -1 : 1) * (Number(off.slice(1, 3)) * 60 + Number(off.slice(4, 6)));
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', weekday: 'long' }).formatToParts(when).map((x) => [x.type, x.value]));
+      const offMin = offsetMinutes(zone, when);
+      const off = offsetText(offMin);
       const date = `${parts.year}-${parts.month}-${parts.day}`;
       const zinfo = p?.time_zones.find((z) => z.zone === zone);
+      // Holidays are known for some years only; outside them, say so rather than "not a holiday".
+      const known = t.holiday_years.map(Number).includes(Number(parts.year)) && p?.holidays.length > 0;
       const hol = p?.holidays.find((h) => h.date === date);
       const next = p?.holidays.find((h) => h.date > date);
       return {
         place: city ? city.name : p ? p.name : zone, ...(p ? { country: p.name, id: p.id } : {}), zone,
         local_time: `${date}T${parts.hour}:${parts.minute}:${parts.second}${off}`, weekday: parts.weekday, utc_offset: `UTC${off}`, utc_offset_minutes: offMin,
         ...(zinfo ? { standard_offset_minutes: zinfo.utc_offset_minutes, daylight_saving_now: zinfo.summer_offset_minutes != null && offMin === zinfo.summer_offset_minutes } : {}),
-        ...(p ? { weekend_day: p.weekend.includes(parts.weekday), public_holiday: hol?.name ?? null, next_public_holiday: next ?? null, daylight_saving: p.daylight_saving, other_time_zones: p.time_zones.filter((z) => z.zone !== zone).map((z) => ({ zone: z.zone, utc_offset: z.utc_offset })) } : {}),
+        ...(p ? { weekend_day: p.weekend.includes(parts.weekday), public_holiday: hol?.name ?? null, next_public_holiday: (known && next) || null, ...(known ? {} : { holidays_note: p.holidays.length ? `Public holidays are listed for ${t.holiday_years.join(', ')} only, so public_holiday is unknown for this date.` : `No public holiday list for ${p.name}, so public_holiday is unknown.` }), daylight_saving: p.daylight_saving, other_time_zones: p.time_zones.filter((z) => z.zone !== zone).map((z) => ({ zone: z.zone, utc_offset: `UTC${offsetText(offsetMinutes(z.zone, when))}` })) } : {}),
         instant_utc: when.toISOString(),
         page: city ? city.page : p ? p.page : t.pages.utc,
         sources: t.sources.map((s) => ({ name: s.name, license: s.license, url: s.url })), retrieved_at: t.retrieved_at,
@@ -418,15 +482,20 @@ export function createServer(loadJson) {
       if (r.error) throw new ToolError(`${r.error} Pass a link that starts with https://www.cia.gov/ (or an Internet Archive copy of one).`);
       return r;
     },
-    async list_fields({ category, query, rankable_only = false }) {
-      const n = norm(query);
-      const list = (await fields()).filter((f) => f.tier !== 'premium' && (!category || f.category === category) && (!rankable_only || f.rankable) && (!n || norm(`${f.label} ${f.key}`).includes(n)));
+    async list_fields({ category: cat, query, rankable_only = false }) {
+      const words = norm(query).split(' ').filter(Boolean);
+      const catalog = await fields();
+      const category = choice(cat, [...new Set(catalog.map((f) => f.category))], 'category');
+      const list = catalog.filter((f) => f.tier !== 'premium' && (!category || f.category === category) && (!rankable_only || f.rankable) && words.every((w) => norm(`${f.label} ${f.key}`).includes(w)));
       return { count: list.length, fields: list.map((f) => ({ key: f.key, label: f.label, category: f.category, unit: f.unit, rankable: f.rankable })) };
     },
   };
 
   async function handle(msg) {
-    const { id, method, params = {} } = msg;
+    // A client's answer to a server request: this server sends none, so there is nothing to do.
+    if (msg?.jsonrpc === '2.0' && msg.method === undefined && ('result' in msg || 'error' in msg)) return null;
+    const { id, method } = msg ?? {};
+    const params = msg?.params ?? {};
     const ok = (result) => ({ jsonrpc: '2.0', id, result });
     const fail = (code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
     if (msg?.jsonrpc !== '2.0' || typeof method !== 'string') return fail(-32600, 'Invalid request');
@@ -439,7 +508,7 @@ export function createServer(loadJson) {
       case 'ping': return ok({});
       case 'tools/list': return ok({ tools: TOOLS });
       case 'tools/call': {
-        const fn = tools[params.name];
+        const fn = Object.hasOwn(tools, String(params.name)) ? tools[params.name] : null;
         if (!fn) return fail(-32602, `Unknown tool: ${params.name}`);
         try {
           const data = await fn(params.arguments ?? {});
@@ -489,6 +558,7 @@ export async function handleRequest(request, loadJson, onMessage) {
   if (onMessage) { try { onMessage(msg); } catch { /* never break a call */ } }
   const server = createServer(loadJson);
   if (Array.isArray(msg)) {
+    if (!msg.length) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request' } }, 400);
     if (msg.length > MAX_BATCH) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } }, 400);
     const out = (await Promise.all(msg.map(server.handle))).filter(Boolean);
     return out.length ? json(out) : json(null, 202);

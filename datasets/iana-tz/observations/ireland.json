@@ -64,7 +64,7 @@
   "field_key": "travel.time_zones",
   "value": {
    "list": [
-    "Europe/Dublin: UTC+01:00, UTC+01:00 in summer"
+    "Europe/Dublin: UTC+00:00, UTC+01:00 in summer"
    ]
   },
   "value_num": null,
@@ -83,9 +83,9 @@
   "url": "https://www.iana.org/time-zones",
   "field_key": "travel.utc_offset",
   "value": {
-   "text": "UTC+01:00"
+   "text": "UTC+00:00"
   },
-  "value_num": 1,
+  "value_num": 0,
   "unit": "hours from UTC",
   "note": "Standard time (not summer time)."
  }

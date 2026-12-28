@@ -76,6 +76,10 @@ def zone_facts(name, start):
         t += timedelta(hours=1)
     if std is None:  # on summer time all year (rare): fall back to the January offset
         std = t.astimezone(z).utcoffset()
+    if name == 'Europe/Dublin' and changes:
+        # Irish law calls summer time "standard" and the tz database follows it (negative DST),
+        # which gave "UTC+01:00, UTC+01:00 in summer". Report winter time, as for every other zone.
+        std = min(offsets)
     return {'std': std, 'offsets': offsets, 'changes': changes}
 
 
