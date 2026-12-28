@@ -143,6 +143,13 @@ class ToolError extends Error {}
 // Letters of every script count, so names in Japanese, Arabic or Korean match too.
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+// How many rows to return: a whole number from 1 to max. Clients do not always keep to the
+// schema, and slice(0, -1) would return nearly everything. Anything that is not a number gets the default.
+function rowLimit(limit, max, fallback = 10) {
+  const n = limit == null || limit === '' ? NaN : Math.trunc(Number(limit));
+  return Number.isNaN(n) ? fallback : Math.min(max, Math.max(1, n));
+}
+
 // A fact in the compact shape agents need.
 function slim(f, rank) {
   const out = { field: f.field, label: f.label, value: f.value };
@@ -239,7 +246,7 @@ export function createServer(loadJson) {
         if (norm(e.region).includes(n) || norm(e.capital).includes(n)) return 1;
         return 0;
       };
-      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(limit, 261)).map(([, e]) => e);
+      const hits = list.map((e) => [score(e), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, rowLimit(limit, 261)).map(([, e]) => e);
       return { count: hits.length, results: hits.map(({ api, names, ...e }) => e) };
     },
     async get_country({ country, categories }) {
@@ -271,7 +278,7 @@ export function createServer(loadJson) {
       if (!f.rankable) throw new ToolError(`Field "${f.key}" is not numeric, so it cannot be ranked. Use list_fields with rankable_only.`);
       const r = await get(`/v1/fields/${f.key}/ranking.json`);
       const rows = order === 'asc' ? [...r.data].reverse() : r.data;
-      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, Math.min(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
+      return { field: f.key, label: f.label, unit: f.unit, scope: r.scope, of: r.count, order, url: `${SITE}/rank/${f.key}/`, results: rows.slice(0, rowLimit(limit, 200)).map((x) => ({ country: x.entity, ...slim(x, x.rank) })) };
     },
     async recent_changes({ country, type, limit = 10 }) {
       const m = await get('/v1/monitor.json');
@@ -285,7 +292,7 @@ export function createServer(loadJson) {
           url: ev.url, cite: ev.cite,
         };
       };
-      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, Math.min(limit, 50)).map(pick) };
+      return { since: m.since, page: m.pages.main, rss: m.feeds.rss, count: list.length, results: list.slice(0, rowLimit(limit, 50)).map(pick) };
     },
     async is_working_day({ country, region, date }) {
       const { raw, cal } = await calendarFor(country, region);
@@ -337,7 +344,7 @@ export function createServer(loadJson) {
       if (e && !all.names[e.id]) throw new ToolError(`No travel advisories for ${e.name}.`);
       const list = all.data.filter((a) => (!e || a.entity_id === e.id) && (!since || a.date >= since) && (!issuer || a.issuer === issuer) && (!levels_only || a.kind !== 'updated'));
       const gov = Object.fromEntries(all.issuers.map((i) => [i.id, i.government]));
-      const n = Math.min(100, Math.max(1, limit));
+      const n = rowLimit(limit, 100, 20);
       return {
         ...(e ? { country: e.name, id: e.id } : {}), count: list.length, history_since: all.history_since, retrieved_at: all.retrieved_at, kinds: all.kinds, scale: all.scale,
         results: list.slice(0, n).map((a) => ({ ...a, country: all.names[a.entity_id]?.en ?? a.entity_id, government: gov[a.issuer] ?? a.issuer })),
@@ -361,7 +368,7 @@ export function createServer(loadJson) {
       }
       if (c) {
         const m = ['production', 'consumption', 'imports', 'exports'].includes(measure) ? measure : 'production';
-        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, Math.min(200, Math.max(1, limit))), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
+        return { crop: c.crop, name: c.name, measure: m, marketing_year: c.marketing_year, world_tonnes: c.world_tonnes[m], unit: 'tonnes', results: c.rankings[m].slice(0, rowLimit(limit, 200)), source: c.source.publisher + ', ' + c.source.dataset, license: c.source.license, retrieved_at: c.retrieved_at, notes: c.notes, url: c.url, cite: c.cite };
       }
       const hub = await get('/v1/food.json');
       return { marketing_year: hub.marketing_year, crops: hub.crops, source: hub.source.publisher + ', ' + hub.source.dataset, license: hub.source.license, retrieved_at: hub.retrieved_at, notes: hub.notes, url: `${SITE}/food/`, cite: hub.cite };
