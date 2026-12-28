@@ -20,6 +20,9 @@ export const BULK_MODIFIED = '2026-12-24';
 export const SAMPLE_IDS = ['japan', 'germany', 'brazil', 'kenya'];
 
 // Placeholder price ranges in US dollars a year (estimates to test demand, not quotes).
+// Draft price ranges, kept for when pricing is set. While PRICES_PUBLIC is false the pages
+// show "Coming soon" instead (Jed, 2026-12-28: go live as Coming Soon, no way to buy).
+export const PRICES_PUBLIC = false;
 export const PLANS = [
   { id: 'team', from: 500, to: 2000 },
   { id: 'company', from: 5000, to: 25000 },

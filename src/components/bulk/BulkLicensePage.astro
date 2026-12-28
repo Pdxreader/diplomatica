@@ -13,7 +13,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 import { langPath, localeOf } from '../../i18n/locales.js';
 import { num, list } from '../../i18n/format.js';
 import { bulkStrings } from '../../i18n/bulk-license.js';
-import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkAddons, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, NOT_CARRIED } from '../../lib/bulk-license.js';
+import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkAddons, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, PRICES_PUBLIC, NOT_CARRIED } from '../../lib/bulk-license.js';
 
 const { lang = 'en' } = Astro.props;
 const B = bulkStrings(lang);
@@ -27,7 +27,7 @@ const email = (html) => html.replaceAll('{email}', CONTACT_EMAIL);
 const mailto = `mailto:${CONTACT_EMAIL}?subject=Bulk%20data%20license`;
 const sampleKb = Math.round(Buffer.byteLength(bulkSampleCsv()) / 1024);
 const money = (v) => new Intl.NumberFormat(localeOf(lang).intl ?? 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
-const range = (pl) => (pl.from == null ? B.quote : `${money(pl.from)} – ${money(pl.to)}`);
+const range = (pl) => (pl.from == null ? B.quote : !PRICES_PUBLIC ? B.priceSoon : `${money(pl.from)} – ${money(pl.to)}`);
 const card = { path: `/media/cards/${BULK_CARD}.jpg`, width: 1200, height: 630, alt: B.heroAlt };
 const hero = { path: BULK_HERO.path, width: BULK_HERO.width, height: BULK_HERO.height, alt: B.heroAlt };
 const chart = { ...bulkImage(), alt: B.imageAlt, caption: B.imageCaption, name: B.imageCaption };
@@ -196,7 +196,7 @@ const ICONS = [
         {PLANS.map((pl) => (
           <li class={pl.id === 'company' ? 'bl-plan-main' : ''}>
             <h3>{B.plans[pl.id][0]}</h3>
-            <p class="bl-price" dir="auto">{range(pl)}{pl.from != null && <span> {B.perYear}</span>}</p>
+            <p class="bl-price" dir="auto">{range(pl)}{pl.from != null && PRICES_PUBLIC && <span> {B.perYear}</span>}</p>
             <p>{B.plans[pl.id][1]}</p>
             <a class={`bl-btn ${pl.id === 'company' ? 'bl-btn-primary' : ''}`} href={mailto}>{B.ctaJoin}</a>
           </li>

@@ -8,11 +8,11 @@ export const FR = {
   crumb: 'Licence de données en masse',
   pitch: "Des données sur les pays qui disent à votre agent IA quoi dire, quoi vérifier et ce qu’il ne sait pas.",
   lede: 'Toutes les données de Diplomatica sont libres de lecture, d’interrogation et de citation. La licence de données en masse est une offre annuelle prévue pour les équipes qui ont besoin de tout le jeu de données en fichiers, avec des droits commerciaux écrits, l’historique et un calendrier de mise à jour garanti.',
-  status: '<strong>Prévue, pas encore en vente.</strong> Les prix ci-dessous sont des fourchettes provisoires, pas des devis, et les conditions de la licence sont en cours de rédaction. Pour rejoindre la liste d’attente ou nous dire ce dont vous avez besoin, écrivez à <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
+  status: "<strong>Bientôt disponible.</strong> Pas encore en vente : les prix seront annoncés au lancement et les conditions de la licence sont en cours de rédaction. Pour rejoindre la liste d’attente ou nous dire ce dont vous avez besoin, écrivez à <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Diagramme en barres des faits du paquet de données prévu par Diplomatica, par source : en tête l’édition finale du CIA World Factbook, les données de conflits UCDP, les indicateurs de la Banque mondiale et les données agricoles de l’USDA, avec une barre grise pour les lignes exclues parce que leur licence n’autorise pas la revente.',
   imageCaption: 'Données pays revendables, par source',
   imageCredit: 'Compté à partir de la licence de chaque fait lors de la génération du site. Graphique : Diplomatica, CC BY 4.0. Données : chaque source sous sa propre licence, indiquée ci-dessous.',
-  heroKicker: "Paquet de données pays · prévu",
+  heroKicker: "Paquet de données pays · bientôt disponible",
   ctaJoin: "Rejoindre la liste d’attente",
   heroAlt: "Boîte du paquet de données pays de Diplomatica avec une carte du monde en points, un bandeau doré de licence commerciale et les fichiers livrés : observations en CSV, Parquet et JSON Lines, un fichier des changements, des calendriers des jours ouvrés et un fichier de licences.",
   heroCredit: "Visuel du paquet : Diplomatica, CC BY 4.0. Carte du monde de Natural Earth (domaine public).",
@@ -56,8 +56,8 @@ export const FR = {
   freeH: 'Ce qui reste gratuit',
   freeP: 'La licence ne retire rien. Le site, l’API JSON, le serveur MCP pour assistants IA et l’instantané ouvert restent gratuits, sans clé. Une licence payante ajoute des droits, l’historique et un engagement de livraison.',
 
-  plansH: 'Offres et prix provisoires',
-  plansNote: 'Estimations pour tester la demande, en dollars américains par an. Ce ne sont pas des devis, et rien n’est encore en vente.',
+  plansH: "Offres (prix bientôt annoncés)",
+  plansNote: "Les prix seront annoncés au lancement, en dollars américains par an. Rien n’est encore en vente.",
   plans: {
     team: ['Équipe', 'Usage interne par une équipe : recherche, analyse, évaluation de modèles, tableaux de bord.'],
     company: ['Entreprise', 'Usage dans toute l’entreprise, avec le droit d’afficher et de redistribuer les données dans votre propre produit.'],
@@ -65,6 +65,7 @@ export const FR = {
   },
   perYear: 'par an',
   quote: 'Devis sur demande',
+  priceSoon: "Bientôt disponible",
 
   whoH: 'Pour qui',
   who: [
@@ -82,7 +83,7 @@ export const FR = {
   qa: (x) => [
     ['Qu’est-ce que la licence de données en masse de Diplomatica ?', `Une licence annuelle prévue pour les données pays revendables de Diplomatica, en fichiers : ${x.rows} faits sur ${x.places} lieux issus de ${x.sources} sources, avec des droits commerciaux écrits, l’historique et des mises à jour régulières.`],
     ['Ces données ne sont-elles pas déjà gratuites ?', 'Si. Tous les faits restent gratuits sur le site, l’API, le serveur MCP et l’instantané ouvert. La licence apporte la clarté commerciale, l’historique, un calendrier de mise à jour et les calendriers des jours ouvrés, livrés en fichiers.'],
-    ['Peut-on l’acheter maintenant ?', 'Pas encore. Les prix sont provisoires et les conditions de la licence sont en cours de rédaction. Écrivez-nous pour rejoindre la liste d’attente.'],
+    ['Peut-on l’acheter maintenant ?', "Pas encore. L’offre arrive bientôt : les prix seront annoncés au lancement et les conditions de la licence sont en cours de rédaction. Écrivez-nous pour rejoindre la liste d’attente."],
     ["Quels formats sont prévus ?", "CSV et Parquet pour chaque table, plus JSON Lines pour la table complète des faits, avec un datapackage.json qui décrit chaque colonne, un fichier des licences, un fichier des changements et des sommes de contrôle à chaque version."],
     ["Comment les données sont-elles organisées ?", "En dix tables reliées par un identifiant de lieu et une clé de champ : table des codes pays, catalogue des champs, tous les faits avec étiquettes et indicateurs de qualité, dernières valeurs avec rangs, une ligne par pays, panel pays par année, moyennes régionales, calendriers des jours ouvrés, fichier des changements et documentation."],
   ],

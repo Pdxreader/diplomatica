@@ -2,7 +2,7 @@
 import { SITE } from '../lib/data.js';
 import { CONTACT_EMAIL } from '../lib/seo.js';
 import { bulkStrings } from '../i18n/bulk-license.js';
-import { bulkPack, bulkFiles, bulkAddons, PLANS, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH } from '../lib/bulk-license.js';
+import { bulkPack, bulkFiles, bulkAddons, PLANS, PRICES_PUBLIC, NOT_CARRIED, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH } from '../lib/bulk-license.js';
 
 export function GET() {
   const B = bulkStrings('en');
@@ -24,7 +24,7 @@ export function GET() {
     ...p.sources.map((s) => `| ${s.publisher} | ${s.dataset} | ${s.license} | ${n(s.rows)} |`), '',
     `## ${B.outH}`, '', ...B.out(x).map((t) => `- ${t}`), '',
     `## ${B.freeH}`, '', B.freeP, '',
-    `## ${B.plansH}`, '', B.plansNote, '', ...PLANS.map((pl) => `- **${B.plans[pl.id][0]}** (${pl.from == null ? B.quote : `${usd(pl.from)} to ${usd(pl.to)} ${B.perYear}`}): ${B.plans[pl.id][1]}`), '',
+    `## ${B.plansH}`, '', B.plansNote, '', ...PLANS.map((pl) => `- **${B.plans[pl.id][0]}** (${pl.from == null ? B.quote : !PRICES_PUBLIC ? B.priceSoon : `${usd(pl.from)} to ${usd(pl.to)} ${B.perYear}`}): ${B.plans[pl.id][1]}`), '',
     `## ${B.whoH}`, '', ...B.who.map((t) => `- ${t}`), '',
     `## ${B.contactH}`, '', plain(B.contact), '',
     `## ${B.faqH}`, '', ...B.qa(x).flatMap(([q, a]) => [`### ${q}`, '', a, '']),

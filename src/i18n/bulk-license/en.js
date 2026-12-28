@@ -11,11 +11,11 @@ export const EN = {
   crumb: 'Bulk data license',
   pitch: "Country data that tells your AI agent what to say, what to check, and what it does not know.",
   lede: 'Every fact on Diplomatica is free to read, query and cite. The bulk data license is a planned yearly plan for teams that need the whole dataset as files, with written commercial rights, history and a promised refresh schedule.',
-  status: '<strong>Planned, not on sale yet.</strong> Prices below are placeholder ranges, not quotes, and the license terms are still being written. To join the early list or tell us what you need, email <a href="mailto:{email}?subject=Bulk%20data%20license">{email}</a>.',
+  status: "<strong>Coming soon.</strong> Not on sale yet: pricing will be announced at launch, and the license terms are still being written. To join the early list or tell us what you need, email <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Bar chart of the facts in the planned Diplomatica bulk data pack by source, led by the CIA World Factbook final edition, UCDP conflict data, World Bank indicators and USDA crop data, with a grey bar for rows left out because their license does not allow resale.',
   imageCaption: 'Resale-safe country data by source',
   imageCredit: 'Counted from each fact’s license when the site is built. Chart: Diplomatica, CC BY 4.0. Data: each source under its own license, listed below.',
-  heroKicker: "Country Data Pack · planned",
+  heroKicker: "Country Data Pack · coming soon",
   ctaJoin: "Join the early list",
   heroAlt: "Product box for the Diplomatica Country Data Pack with a dot-matrix world map, a gold commercial license band and the files it ships as: observations in CSV, Parquet and JSON Lines, a change file, business-day calendars and a license file.",
   heroCredit: "Package art: Diplomatica, CC BY 4.0. World map from Natural Earth (public domain).",
@@ -59,8 +59,8 @@ export const EN = {
   freeH: 'What stays free',
   freeP: 'The license takes nothing away. The website, the JSON API, the MCP server for AI assistants and the open snapshot stay free, with no key. A paid license adds rights, history and a delivery promise on top.',
 
-  plansH: 'Plans and placeholder prices',
-  plansNote: 'Estimates to test demand, in US dollars a year. Not quotes, and nothing can be bought yet.',
+  plansH: "Plans (pricing coming soon)",
+  plansNote: "Pricing will be announced at launch, in US dollars a year. Nothing can be bought yet.",
   plans: {
     team: ['Team', 'Internal use by one team: research, analysis, model evaluation, dashboards.'],
     company: ['Company', 'Use across your company, with the right to show and redistribute the data inside your own product.'],
@@ -68,6 +68,7 @@ export const EN = {
   },
   perYear: 'a year',
   quote: 'Quote on request',
+  priceSoon: "Coming soon",
 
   whoH: 'Who it is for',
   who: [
@@ -85,7 +86,7 @@ export const EN = {
   qa: (x) => [
     ['What is the Diplomatica bulk data license?', `A planned yearly license for the resale-safe Diplomatica country data as files: ${x.rows} facts on ${x.places} places from ${x.sources} sources, with written commercial rights, history and regular updates.`],
     ['Isn’t this data free already?', 'Yes. Every fact stays free on the website, the API, the MCP server and the open snapshot. The license is for commercial clarity, history, a refresh schedule and business-day calendars, delivered as files.'],
-    ['Can I buy it now?', 'Not yet. Prices are placeholders and the license terms are being written. Email us to join the early list.'],
+    ['Can I buy it now?', "Not yet. It is coming soon: pricing will be announced at launch, and the license terms are being written. Email us to join the early list."],
     ["Which formats are planned?", "CSV and Parquet for every table, plus JSON Lines for the full fact table, with a datapackage.json that describes every column, a license file, a change file and checksums in each release."],
     ["How is the data organized?", "As ten tables that join on one place id and one field key: a country code lookup, a field catalog, every fact with tags and quality flags, latest values with ranks, one row per country, a country-by-year panel, regional averages, business-day calendars, a change file and docs."],
   ],
