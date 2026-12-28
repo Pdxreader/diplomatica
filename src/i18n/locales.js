@@ -49,7 +49,7 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   // Data freshness and coverage.
   /^\/freshness\/$/,
   // Travel advisories compared, and the business-day API docs.
-  /^\/travel-advisories\/$/, /^\/travel-advisories\/alerts\/$/, /^\/business-day-api\/$/,
+  /^\/travel-advisories\/$/, /^\/travel-advisories\/alerts\/$/, /^\/business-day-api\/$/, /^\/pricing\/$/,
   // Country vs country: hub and the curated pairs (src/lib/versus.js).
   /^\/compare\/$/, /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/,
   // World Monitor (what changed in the data; the Security Monitor stays English).
@@ -58,6 +58,8 @@ const TRANSLATED = [/^\/$/, /^\/countries\/$/, /^\/country\/[a-z0-9-]+\/$/, /^\/
   /^\/widgets\/$/,
   // Brand guide and press kit.
   /^\/brand\/$/,
+  // Planned bulk data license (prices are placeholders; not on sale).
+  /^\/bulk-data-license\/$/,
   // Press and monthly updates.
   /^\/press\/$/,
   // World clock: hub, UTC, meeting planner, and the time pages in src/lib/time-paths.js.

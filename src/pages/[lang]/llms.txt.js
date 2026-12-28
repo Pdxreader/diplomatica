@@ -5,6 +5,7 @@ import { SITE, getEntities } from '../../lib/data.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { widgetStrings } from '../../i18n/widgets.js';
 import { brandStrings } from '../../i18n/brand.js';
+import { bulkStrings } from '../../i18n/bulk-license.js';
 import { pressStrings } from '../../i18n/press.js';
 import { GUIDE_PATHS } from '../../lib/guides-data.js';
 import { LIST_ORDER } from '../../lib/list-guide-paths.js';
@@ -21,6 +22,7 @@ import { timeStrings } from '../../i18n/time.js';
 import { foodStrings } from '../../i18n/food.js';
 import { alertStrings } from '../../i18n/advisory-alerts.js';
 import { advisoryStrings } from '../../i18n/advisories.js';
+import { pricingStrings } from '../../i18n/pricing.js';
 import { workdayStrings } from '../../i18n/workdays.js';
 import { versusStrings } from '../../i18n/versus.js';
 import { getPair } from '../../lib/versus.js';
@@ -61,6 +63,7 @@ ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].ma
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/
 - ${brandStrings(lang).llms}: ${SITE}/${lang}/brand/
+- ${bulkStrings(lang).llms}: ${SITE}/${lang}/bulk-data-license/
 - ${pressStrings(lang).llms}: ${SITE}/${lang}/press/
 
 ## ${F.h}
@@ -89,6 +92,7 @@ ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}$
 
 ## ${workdayStrings(lang).section}
 - ${workdayStrings(lang).h1}: ${SITE}/${lang}/business-day-api/ (API: ${SITE}/v1/workdays/china/check?date=2027-01-31, ${SITE}/v1/calendars/china.json)
+- ${pricingStrings(lang).h1}: ${SITE}/${lang}/pricing/
 
 ## ${versusStrings(lang).section}
 - ${versusStrings(lang).hubH1}: ${SITE}/${lang}/compare/ (API: ${SITE}/v1/compare.json)

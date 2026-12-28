@@ -39,6 +39,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run refresh:wb
+      - run: npm run refresh:wb-countries
+        continue-on-error: true
       - run: npm run refresh:wpp
         continue-on-error: true
       - run: npm run refresh:unhcr

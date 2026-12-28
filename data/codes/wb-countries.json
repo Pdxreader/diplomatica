@@ -1,0 +1,1744 @@
+{
+  "source": "World Bank country classifications (api.worldbank.org/v2/country)",
+  "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+  "license_id": "cc-by-4.0",
+  "retrieved_at": "2026-12-20",
+  "countries": [
+    {
+      "iso3": "ABW",
+      "entity_id": "aruba",
+      "wb_name": "Aruba",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "AFG",
+      "entity_id": "afghanistan",
+      "wb_name": "Afghanistan",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "AGO",
+      "entity_id": "angola",
+      "wb_name": "Angola",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ALB",
+      "entity_id": "albania",
+      "wb_name": "Albania",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "AND",
+      "entity_id": "andorra",
+      "wb_name": "Andorra",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ARE",
+      "entity_id": "united-arab-emirates",
+      "wb_name": "United Arab Emirates",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ARG",
+      "entity_id": "argentina",
+      "wb_name": "Argentina",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ARM",
+      "entity_id": "armenia",
+      "wb_name": "Armenia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ASM",
+      "entity_id": "american-samoa",
+      "wb_name": "American Samoa",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ATG",
+      "entity_id": "antigua-and-barbuda",
+      "wb_name": "Antigua and Barbuda",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "AUS",
+      "entity_id": "australia",
+      "wb_name": "Australia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "AUT",
+      "entity_id": "austria",
+      "wb_name": "Austria",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "AZE",
+      "entity_id": "azerbaijan",
+      "wb_name": "Azerbaijan",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BDI",
+      "entity_id": "burundi",
+      "wb_name": "Burundi",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "BEL",
+      "entity_id": "belgium",
+      "wb_name": "Belgium",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "BEN",
+      "entity_id": "benin",
+      "wb_name": "Benin",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "BFA",
+      "entity_id": "burkina-faso",
+      "wb_name": "Burkina Faso",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "BGD",
+      "entity_id": "bangladesh",
+      "wb_name": "Bangladesh",
+      "wb_region": "South Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "BGR",
+      "entity_id": "bulgaria",
+      "wb_name": "Bulgaria",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BHR",
+      "entity_id": "bahrain",
+      "wb_name": "Bahrain",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "BHS",
+      "entity_id": "the-bahamas",
+      "wb_name": "Bahamas, The",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "BIH",
+      "entity_id": "bosnia-and-herzegovina",
+      "wb_name": "Bosnia and Herzegovina",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BLR",
+      "entity_id": "belarus",
+      "wb_name": "Belarus",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BLZ",
+      "entity_id": "belize",
+      "wb_name": "Belize",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "BMU",
+      "entity_id": "bermuda",
+      "wb_name": "Bermuda",
+      "wb_region": "North America",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "BOL",
+      "entity_id": "bolivia",
+      "wb_name": "Bolivia",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BRA",
+      "entity_id": "brazil",
+      "wb_name": "Brazil",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BRB",
+      "entity_id": "barbados",
+      "wb_name": "Barbados",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "BRN",
+      "entity_id": "brunei",
+      "wb_name": "Brunei Darussalam",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "BTN",
+      "entity_id": "bhutan",
+      "wb_name": "Bhutan",
+      "wb_region": "South Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "BWA",
+      "entity_id": "botswana",
+      "wb_name": "Botswana",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "CAF",
+      "entity_id": "central-african-republic",
+      "wb_name": "Central African Republic",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "CAN",
+      "entity_id": "canada",
+      "wb_name": "Canada",
+      "wb_region": "North America",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CHE",
+      "entity_id": "switzerland",
+      "wb_name": "Switzerland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CHI",
+      "entity_id": null,
+      "wb_name": "Channel Islands",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CHL",
+      "entity_id": "chile",
+      "wb_name": "Chile",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "CHN",
+      "entity_id": "china",
+      "wb_name": "China",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "CIV",
+      "entity_id": "cote-divoire",
+      "wb_name": "Cote d'Ivoire",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "CMR",
+      "entity_id": "cameroon",
+      "wb_name": "Cameroon",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "COD",
+      "entity_id": "democratic-republic-of-the-congo",
+      "wb_name": "Congo, Dem. Rep.",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "COG",
+      "entity_id": "republic-of-the-congo",
+      "wb_name": "Congo, Rep.",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "COL",
+      "entity_id": "colombia",
+      "wb_name": "Colombia",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "COM",
+      "entity_id": "comoros",
+      "wb_name": "Comoros",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "CPV",
+      "entity_id": "cabo-verde",
+      "wb_name": "Cabo Verde",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "CRI",
+      "entity_id": "costa-rica",
+      "wb_name": "Costa Rica",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "CUB",
+      "entity_id": "cuba",
+      "wb_name": "Cuba",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CUW",
+      "entity_id": "curacao",
+      "wb_name": "Curacao",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CYM",
+      "entity_id": "cayman-islands",
+      "wb_name": "Cayman Islands",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CYP",
+      "entity_id": "cyprus",
+      "wb_name": "Cyprus",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "CZE",
+      "entity_id": "czechia",
+      "wb_name": "Czechia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "DEU",
+      "entity_id": "germany",
+      "wb_name": "Germany",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "DJI",
+      "entity_id": "djibouti",
+      "wb_name": "Djibouti",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "DMA",
+      "entity_id": "dominica",
+      "wb_name": "Dominica",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "DNK",
+      "entity_id": "denmark",
+      "wb_name": "Denmark",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "DOM",
+      "entity_id": "dominican-republic",
+      "wb_name": "Dominican Republic",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "DZA",
+      "entity_id": "algeria",
+      "wb_name": "Algeria",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ECU",
+      "entity_id": "ecuador",
+      "wb_name": "Ecuador",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "EGY",
+      "entity_id": "egypt",
+      "wb_name": "Egypt, Arab Rep.",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ERI",
+      "entity_id": "eritrea",
+      "wb_name": "Eritrea",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "ESP",
+      "entity_id": "spain",
+      "wb_name": "Spain",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "EST",
+      "entity_id": "estonia",
+      "wb_name": "Estonia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ETH",
+      "entity_id": "ethiopia",
+      "wb_name": "Ethiopia",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "FIN",
+      "entity_id": "finland",
+      "wb_name": "Finland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "FJI",
+      "entity_id": "fiji",
+      "wb_name": "Fiji",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "FRA",
+      "entity_id": "france",
+      "wb_name": "France",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "FRO",
+      "entity_id": "faroe-islands",
+      "wb_name": "Faroe Islands",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "FSM",
+      "entity_id": "micronesia",
+      "wb_name": "Micronesia, Fed. Sts.",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "GAB",
+      "entity_id": "gabon",
+      "wb_name": "Gabon",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "GBR",
+      "entity_id": "united-kingdom",
+      "wb_name": "United Kingdom",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "GEO",
+      "entity_id": "georgia",
+      "wb_name": "Georgia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "GHA",
+      "entity_id": "ghana",
+      "wb_name": "Ghana",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "GIB",
+      "entity_id": "gibraltar",
+      "wb_name": "Gibraltar",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "GIN",
+      "entity_id": "guinea",
+      "wb_name": "Guinea",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "GMB",
+      "entity_id": "the-gambia",
+      "wb_name": "Gambia, The",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "GNB",
+      "entity_id": "guinea-bissau",
+      "wb_name": "Guinea-Bissau",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "GNQ",
+      "entity_id": "equatorial-guinea",
+      "wb_name": "Equatorial Guinea",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "GRC",
+      "entity_id": "greece",
+      "wb_name": "Greece",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "GRD",
+      "entity_id": "grenada",
+      "wb_name": "Grenada",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "GRL",
+      "entity_id": "greenland",
+      "wb_name": "Greenland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "GTM",
+      "entity_id": "guatemala",
+      "wb_name": "Guatemala",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "GUM",
+      "entity_id": "guam",
+      "wb_name": "Guam",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "GUY",
+      "entity_id": "guyana",
+      "wb_name": "Guyana",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "HKG",
+      "entity_id": "hong-kong",
+      "wb_name": "Hong Kong SAR, China",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "HND",
+      "entity_id": "honduras",
+      "wb_name": "Honduras",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "HRV",
+      "entity_id": "croatia",
+      "wb_name": "Croatia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "HTI",
+      "entity_id": "haiti",
+      "wb_name": "Haiti",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "HUN",
+      "entity_id": "hungary",
+      "wb_name": "Hungary",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "IDN",
+      "entity_id": "indonesia",
+      "wb_name": "Indonesia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "IMN",
+      "entity_id": "isle-of-man",
+      "wb_name": "Isle of Man",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "IND",
+      "entity_id": "india",
+      "wb_name": "India",
+      "wb_region": "South Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "IRL",
+      "entity_id": "ireland",
+      "wb_name": "Ireland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "IRN",
+      "entity_id": "iran",
+      "wb_name": "Iran, Islamic Rep.",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "IRQ",
+      "entity_id": "iraq",
+      "wb_name": "Iraq",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ISL",
+      "entity_id": "iceland",
+      "wb_name": "Iceland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ISR",
+      "entity_id": "israel",
+      "wb_name": "Israel",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ITA",
+      "entity_id": "italy",
+      "wb_name": "Italy",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "JAM",
+      "entity_id": "jamaica",
+      "wb_name": "Jamaica",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "JOR",
+      "entity_id": "jordan",
+      "wb_name": "Jordan",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "JPN",
+      "entity_id": "japan",
+      "wb_name": "Japan",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "KAZ",
+      "entity_id": "kazakhstan",
+      "wb_name": "Kazakhstan",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "KEN",
+      "entity_id": "kenya",
+      "wb_name": "Kenya",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "KGZ",
+      "entity_id": "kyrgyzstan",
+      "wb_name": "Kyrgyz Republic",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "KHM",
+      "entity_id": "cambodia",
+      "wb_name": "Cambodia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "KIR",
+      "entity_id": "kiribati",
+      "wb_name": "Kiribati",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "KNA",
+      "entity_id": "saint-kitts-and-nevis",
+      "wb_name": "St. Kitts and Nevis",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "KOR",
+      "entity_id": "south-korea",
+      "wb_name": "Korea, Rep.",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "KWT",
+      "entity_id": "kuwait",
+      "wb_name": "Kuwait",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "LAO",
+      "entity_id": "laos",
+      "wb_name": "Lao PDR",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "LBN",
+      "entity_id": "lebanon",
+      "wb_name": "Lebanon",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "LBR",
+      "entity_id": "liberia",
+      "wb_name": "Liberia",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "LBY",
+      "entity_id": "libya",
+      "wb_name": "Libya",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "LCA",
+      "entity_id": "saint-lucia",
+      "wb_name": "St. Lucia",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "LIE",
+      "entity_id": "liechtenstein",
+      "wb_name": "Liechtenstein",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "LKA",
+      "entity_id": "sri-lanka",
+      "wb_name": "Sri Lanka",
+      "wb_region": "South Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "LSO",
+      "entity_id": "lesotho",
+      "wb_name": "Lesotho",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "LTU",
+      "entity_id": "lithuania",
+      "wb_name": "Lithuania",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "LUX",
+      "entity_id": "luxembourg",
+      "wb_name": "Luxembourg",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "LVA",
+      "entity_id": "latvia",
+      "wb_name": "Latvia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MAC",
+      "entity_id": "macau",
+      "wb_name": "Macao SAR, China",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MAF",
+      "entity_id": "saint-martin",
+      "wb_name": "St. Martin (French part)",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MAR",
+      "entity_id": "morocco",
+      "wb_name": "Morocco",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MCO",
+      "entity_id": "monaco",
+      "wb_name": "Monaco",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MDA",
+      "entity_id": "moldova",
+      "wb_name": "Moldova",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MDG",
+      "entity_id": "madagascar",
+      "wb_name": "Madagascar",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MDV",
+      "entity_id": "maldives",
+      "wb_name": "Maldives",
+      "wb_region": "South Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MEX",
+      "entity_id": "mexico",
+      "wb_name": "Mexico",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MHL",
+      "entity_id": "marshall-islands",
+      "wb_name": "Marshall Islands",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MKD",
+      "entity_id": "north-macedonia",
+      "wb_name": "North Macedonia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MLI",
+      "entity_id": "mali",
+      "wb_name": "Mali",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MLT",
+      "entity_id": "malta",
+      "wb_name": "Malta",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MMR",
+      "entity_id": "burma",
+      "wb_name": "Myanmar",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MNE",
+      "entity_id": "montenegro",
+      "wb_name": "Montenegro",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MNG",
+      "entity_id": "mongolia",
+      "wb_name": "Mongolia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MNP",
+      "entity_id": "northern-mariana-islands",
+      "wb_name": "Northern Mariana Islands",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "MOZ",
+      "entity_id": "mozambique",
+      "wb_name": "Mozambique",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MRT",
+      "entity_id": "mauritania",
+      "wb_name": "Mauritania",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MUS",
+      "entity_id": "mauritius",
+      "wb_name": "Mauritius",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "MWI",
+      "entity_id": "malawi",
+      "wb_name": "Malawi",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "MYS",
+      "entity_id": "malaysia",
+      "wb_name": "Malaysia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "NAM",
+      "entity_id": "namibia",
+      "wb_name": "Namibia",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "NCL",
+      "entity_id": "new-caledonia",
+      "wb_name": "New Caledonia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "NER",
+      "entity_id": "niger",
+      "wb_name": "Niger",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "NGA",
+      "entity_id": "nigeria",
+      "wb_name": "Nigeria",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "NIC",
+      "entity_id": "nicaragua",
+      "wb_name": "Nicaragua",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "NLD",
+      "entity_id": "netherlands",
+      "wb_name": "Netherlands",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "NOR",
+      "entity_id": "norway",
+      "wb_name": "Norway",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "NPL",
+      "entity_id": "nepal",
+      "wb_name": "Nepal",
+      "wb_region": "South Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "NRU",
+      "entity_id": "nauru",
+      "wb_name": "Naoero",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "NZL",
+      "entity_id": "new-zealand",
+      "wb_name": "New Zealand",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "OMN",
+      "entity_id": "oman",
+      "wb_name": "Oman",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "PAK",
+      "entity_id": "pakistan",
+      "wb_name": "Pakistan",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "PAN",
+      "entity_id": "panama",
+      "wb_name": "Panama",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PER",
+      "entity_id": "peru",
+      "wb_name": "Peru",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PHL",
+      "entity_id": "philippines",
+      "wb_name": "Philippines",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PLW",
+      "entity_id": "palau",
+      "wb_name": "Palau",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PNG",
+      "entity_id": "papua-new-guinea",
+      "wb_name": "Papua New Guinea",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "POL",
+      "entity_id": "poland",
+      "wb_name": "Poland",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PRI",
+      "entity_id": "puerto-rico",
+      "wb_name": "Puerto Rico (US)",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "PRK",
+      "entity_id": "north-korea",
+      "wb_name": "Korea, Dem. People's Rep.",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Low income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "PRT",
+      "entity_id": "portugal",
+      "wb_name": "Portugal",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "PRY",
+      "entity_id": "paraguay",
+      "wb_name": "Paraguay",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "PSE",
+      "entity_id": null,
+      "wb_name": "West Bank and Gaza",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "PYF",
+      "entity_id": "french-polynesia",
+      "wb_name": "French Polynesia",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "QAT",
+      "entity_id": "qatar",
+      "wb_name": "Qatar",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "ROU",
+      "entity_id": "romania",
+      "wb_name": "Romania",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "RUS",
+      "entity_id": "russia",
+      "wb_name": "Russian Federation",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "RWA",
+      "entity_id": "rwanda",
+      "wb_name": "Rwanda",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SAU",
+      "entity_id": "saudi-arabia",
+      "wb_name": "Saudi Arabia",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SDN",
+      "entity_id": "sudan",
+      "wb_name": "Sudan",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SEN",
+      "entity_id": "senegal",
+      "wb_name": "Senegal",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SGP",
+      "entity_id": "singapore",
+      "wb_name": "Singapore",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SLB",
+      "entity_id": "solomon-islands",
+      "wb_name": "Solomon Islands",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SLE",
+      "entity_id": "sierra-leone",
+      "wb_name": "Sierra Leone",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SLV",
+      "entity_id": "el-salvador",
+      "wb_name": "El Salvador",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "SMR",
+      "entity_id": "san-marino",
+      "wb_name": "San Marino",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SOM",
+      "entity_id": "somalia",
+      "wb_name": "Somalia, Fed. Rep.",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SRB",
+      "entity_id": "serbia",
+      "wb_name": "Serbia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "SSD",
+      "entity_id": "south-sudan",
+      "wb_name": "South Sudan",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "STP",
+      "entity_id": "sao-tome-and-principe",
+      "wb_name": "Sao Tome and Principe",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "SUR",
+      "entity_id": "suriname",
+      "wb_name": "Suriname",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "SVK",
+      "entity_id": "slovakia",
+      "wb_name": "Slovak Republic",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SVN",
+      "entity_id": "slovenia",
+      "wb_name": "Slovenia",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SWE",
+      "entity_id": "sweden",
+      "wb_name": "Sweden",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SWZ",
+      "entity_id": "eswatini",
+      "wb_name": "Eswatini",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "SXM",
+      "entity_id": "sint-maarten",
+      "wb_name": "Sint Maarten (Dutch part)",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "SYC",
+      "entity_id": "seychelles",
+      "wb_name": "Seychelles",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "SYR",
+      "entity_id": "syria",
+      "wb_name": "Syrian Arab Republic",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "TCA",
+      "entity_id": "turks-and-caicos-islands",
+      "wb_name": "Turks and Caicos Islands",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "TCD",
+      "entity_id": "chad",
+      "wb_name": "Chad",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "TGO",
+      "entity_id": "togo",
+      "wb_name": "Togo",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "THA",
+      "entity_id": "thailand",
+      "wb_name": "Thailand",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "TJK",
+      "entity_id": "tajikistan",
+      "wb_name": "Tajikistan",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "TKM",
+      "entity_id": "turkmenistan",
+      "wb_name": "Turkmenistan",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "TLS",
+      "entity_id": "timor-leste",
+      "wb_name": "Timor-Leste",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "TON",
+      "entity_id": "tonga",
+      "wb_name": "Tonga",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "TTO",
+      "entity_id": "trinidad-and-tobago",
+      "wb_name": "Trinidad and Tobago",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "TUN",
+      "entity_id": "tunisia",
+      "wb_name": "Tunisia",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "TUR",
+      "entity_id": "turkey",
+      "wb_name": "Turkiye",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "TUV",
+      "entity_id": "tuvalu",
+      "wb_name": "Tuvalu",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "TZA",
+      "entity_id": "tanzania",
+      "wb_name": "Tanzania",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "UGA",
+      "entity_id": "uganda",
+      "wb_name": "Uganda",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "UKR",
+      "entity_id": "ukraine",
+      "wb_name": "Ukraine",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "URY",
+      "entity_id": "uruguay",
+      "wb_name": "Uruguay",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "USA",
+      "entity_id": "united-states",
+      "wb_name": "United States",
+      "wb_region": "North America",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "UZB",
+      "entity_id": "uzbekistan",
+      "wb_name": "Uzbekistan",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "VCT",
+      "entity_id": "saint-vincent-and-the-grenadines",
+      "wb_name": "St. Vincent and the Grenadines",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "Blend"
+    },
+    {
+      "iso3": "VEN",
+      "entity_id": "venezuela",
+      "wb_name": "Venezuela, RB",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "VGB",
+      "entity_id": "british-virgin-islands",
+      "wb_name": "British Virgin Islands",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "VIR",
+      "entity_id": "virgin-islands",
+      "wb_name": "Virgin Islands (U.S.)",
+      "wb_region": "Latin America & Caribbean",
+      "wb_income_group": "High income",
+      "wb_lending_type": null
+    },
+    {
+      "iso3": "VNM",
+      "entity_id": "vietnam",
+      "wb_name": "Viet Nam",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "VUT",
+      "entity_id": "vanuatu",
+      "wb_name": "Vanuatu",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "WSM",
+      "entity_id": "samoa",
+      "wb_name": "Samoa",
+      "wb_region": "East Asia & Pacific",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "XKX",
+      "entity_id": "kosovo",
+      "wb_name": "Kosovo",
+      "wb_region": "Europe & Central Asia",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "YEM",
+      "entity_id": "yemen",
+      "wb_name": "Yemen, Rep.",
+      "wb_region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "wb_income_group": "Low income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "ZAF",
+      "entity_id": "south-africa",
+      "wb_name": "South Africa",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Upper middle income",
+      "wb_lending_type": "IBRD"
+    },
+    {
+      "iso3": "ZMB",
+      "entity_id": "zambia",
+      "wb_name": "Zambia",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "IDA"
+    },
+    {
+      "iso3": "ZWE",
+      "entity_id": "zimbabwe",
+      "wb_name": "Zimbabwe",
+      "wb_region": "Sub-Saharan Africa",
+      "wb_income_group": "Lower middle income",
+      "wb_lending_type": "Blend"
+    }
+  ]
+}

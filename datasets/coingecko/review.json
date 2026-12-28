@@ -39,16 +39,16 @@
       "market_cap_rank": 29
     },
     {
-      "id": "hashnote-usyc",
-      "symbol": "USYC",
-      "name": "Circle USYC",
-      "market_cap_rank": 30
-    },
-    {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
       "symbol": "BUIDL",
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
-      "market_cap_rank": 33
+      "market_cap_rank": 30
+    },
+    {
+      "id": "hashnote-usyc",
+      "symbol": "USYC",
+      "name": "Circle USYC",
+      "market_cap_rank": 31
     },
     {
       "id": "spiko-amundi-overnight-swap-fund-eur",
@@ -78,7 +78,7 @@
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
-      "market_cap_rank": 47
+      "market_cap_rank": 43
     },
     {
       "id": "falcon-finance",
@@ -123,33 +123,33 @@
       "market_cap_rank": 57
     },
     {
+      "id": "pump-fun",
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "market_cap_rank": 58
+    },
+    {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 58
+      "market_cap_rank": 59
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
-      "market_cap_rank": 59
-    },
-    {
-      "id": "pump-fun",
-      "symbol": "PUMP",
-      "name": "Pump.fun",
       "market_cap_rank": 60
-    },
-    {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 61
     },
     {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
+      "market_cap_rank": 61
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
       "market_cap_rank": 62
     },
     {
@@ -186,24 +186,24 @@
       "id": "societe-generale-forge-eurcv",
       "symbol": "EURCV",
       "name": "EUR CoinVertible",
-      "market_cap_rank": 74
+      "market_cap_rank": 75
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 75
-    },
-    {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 78
+      "market_cap_rank": 76
     },
     {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
+      "market_cap_rank": 78
+    },
+    {
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
       "market_cap_rank": 79
     },
     {
@@ -219,52 +219,46 @@
       "market_cap_rank": 83
     },
     {
-      "id": "pancakeswap-token",
-      "symbol": "CAKE",
-      "name": "PancakeSwap",
-      "market_cap_rank": 86
-    },
-    {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 87
+      "market_cap_rank": 86
     },
     {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 90
+      "market_cap_rank": 89
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 91
+      "market_cap_rank": 90
     },
     {
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
-      "market_cap_rank": 92
+      "market_cap_rank": 91
     },
     {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 93
+      "market_cap_rank": 92
     },
     {
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 94
+      "market_cap_rank": 93
     },
     {
       "id": "true-usd",
@@ -276,6 +270,12 @@
       "id": "eutbl",
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
+      "market_cap_rank": 97
+    },
+    {
+      "id": "pancakeswap-token",
+      "symbol": "CAKE",
+      "name": "PancakeSwap",
       "market_cap_rank": 98
     },
     {
@@ -285,9 +285,9 @@
       "market_cap_rank": 99
     },
     {
-      "id": "bitway",
-      "symbol": "BTW",
-      "name": "Bitway",
+      "id": "kucoin-shares",
+      "symbol": "KCS",
+      "name": "KuCoin",
       "market_cap_rank": 100
     }
   ]
