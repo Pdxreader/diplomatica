@@ -18,7 +18,7 @@
       "id": "whitebit",
       "symbol": "WBT",
       "name": "WhiteBIT Coin",
-      "market_cap_rank": 17
+      "market_cap_rank": 16
     },
     {
       "id": "canton-network",
@@ -42,7 +42,7 @@
       "id": "hashnote-usyc",
       "symbol": "USYC",
       "name": "Circle USYC",
-      "market_cap_rank": 31
+      "market_cap_rank": 30
     },
     {
       "id": "blackrock-usd-institutional-digital-liquidity-fund",
@@ -72,18 +72,18 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 42
-    },
-    {
-      "id": "falcon-finance",
-      "symbol": "USDF",
-      "name": "Falcon USD",
-      "market_cap_rank": 47
+      "market_cap_rank": 41
     },
     {
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
+      "market_cap_rank": 47
+    },
+    {
+      "id": "falcon-finance",
+      "symbol": "USDF",
+      "name": "Falcon USD",
       "market_cap_rank": 48
     },
     {
@@ -99,15 +99,15 @@
       "market_cap_rank": 52
     },
     {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
-      "market_cap_rank": 54
-    },
-    {
       "id": "bfusd",
       "symbol": "BFUSD",
       "name": "BFUSD",
+      "market_cap_rank": 54
+    },
+    {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
       "market_cap_rank": 55
     },
     {
@@ -129,15 +129,15 @@
       "market_cap_rank": 58
     },
     {
-      "id": "pump-fun",
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "market_cap_rank": 59
-    },
-    {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
+      "market_cap_rank": 59
+    },
+    {
+      "id": "pump-fun",
+      "symbol": "PUMP",
+      "name": "Pump.fun",
       "market_cap_rank": 60
     },
     {
@@ -168,7 +168,7 @@
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 71
+      "market_cap_rank": 70
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
@@ -180,31 +180,31 @@
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 74
+      "market_cap_rank": 73
     },
     {
       "id": "societe-generale-forge-eurcv",
       "symbol": "EURCV",
       "name": "EUR CoinVertible",
-      "market_cap_rank": 76
+      "market_cap_rank": 74
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 77
+      "market_cap_rank": 75
+    },
+    {
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_rank": 78
     },
     {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
       "market_cap_rank": 79
-    },
-    {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 80
     },
     {
       "id": "lighter",
@@ -225,15 +225,15 @@
       "market_cap_rank": 86
     },
     {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 88
-    },
-    {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
+      "market_cap_rank": 87
+    },
+    {
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 89
     },
     {
@@ -264,13 +264,13 @@
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
-      "market_cap_rank": 96
+      "market_cap_rank": 94
     },
     {
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 97
+      "market_cap_rank": 96
     },
     {
       "id": "eutbl",
