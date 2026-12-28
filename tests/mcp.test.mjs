@@ -188,3 +188,30 @@ test('malformed JSON-RPC gets an error, not a crash', async () => {
 test('a dead link with broken % codes still resolves', { skip: !built && 'no dist/ build' }, async () => {
   assert.equal((await tool('resolve_cia_factbook_link', { url: 'https://www.cia.gov/%E0%A4%A' })).isError, false);
 });
+
+test('list arguments also accept one value or a list written as text', { skip: !built && 'no dist/ build' }, async () => {
+  const ids = async (countries, fields = 'people.population') => { const r = await tool('get_facts', { countries, fields }); return r.isError ? r.content[0].text : r.structuredContent.results.map((x) => x.id); };
+  assert.deepEqual(await ids('japan'), ['japan']);
+  assert.deepEqual(await ids('japan, DE'), ['japan', 'germany']);
+  assert.deepEqual(await ids('["japan", "DE"]'), ['japan', 'germany']);
+  assert.equal((await ids('Saint Helena, Ascension, and Tristan da Cunha')).length, 1);
+  assert.equal((await tool('get_facts', { countries: 'japan', fields: 'people.population,government.capital' })).structuredContent.results[0].facts.length, 2);
+  assert.match(await ids([42]), /"countries" must be a list/);
+  assert.match(await ids({ a: 1 }), /"countries" must be a list/);
+  assert.match(await ids('Atlantis'), /No country matches "Atlantis"/);
+  assert.match(await ids(Array(21).fill('japan')), /at most 20 countries/);
+  assert.match(await ids(null), /at least one country/);
+  const c = await tool('get_country', { country: 'japan', categories: 'economy' });
+  assert.ok(c.structuredContent.facts.economy.length > 1);
+});
+
+test('results say when rows were left out', { skip: !built && 'no dist/ build' }, async () => {
+  const cases = [['search_countries', {}], ['rank_countries', { field: 'people.population' }], ['recent_changes', {}], ['get_advisory_alerts', {}], ['get_food_trade', { crop: 'wheat' }]];
+  for (const [name, args] of cases) {
+    const s = (await tool(name, { ...args, limit: 2 })).structuredContent;
+    assert.equal(s.returned, 2, name);
+    assert.ok(s.total > 2 && s.truncated === true && s.more.includes(`first 2 of ${s.total}`), name);
+  }
+  const all = (await tool('search_countries', { query: 'JPN' })).structuredContent;
+  assert.deepEqual([all.total, all.returned, all.truncated, all.more], [1, 1, false, undefined]);
+});
