@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-28",
+  "entity_id": "cuba",
+  "field_key": "travel.nl_travel_colour",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-24",
+   "as_of": "2026-12-24",
+   "retrieved_at": "2026-12-15",
+   "source_id": "nl-reisadvies",
+   "license_id": "cc0-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Orange: only necessary travel"
+   },
+   "value_num": 3,
+   "unit": "colour (1-4)",
+   "release": "Reisadvies Cuba, updated 24 December 2026",
+   "url": "https://www.nederlandwereldwijd.nl/reisadvies/cuba"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-28",
+   "source_id": "nl-reisadvies",
+   "license_id": "cc0-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Red: do not travel"
+   },
+   "value_num": 4,
+   "unit": "colour (1-4)",
+   "release": "Reisadvies Cuba, updated 28 December 2026",
+   "url": "https://www.nederlandwereldwijd.nl/reisadvies/cuba"
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "entity_id": "cuba",
+  "field_key": "travel.tw_warning_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025-05-01",
+   "as_of": "2025-05-01",
+   "retrieved_at": "2026-12-18",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 3 orange: avoid travel (橙色避免前往)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第三級：橙色避免前往 - 古巴 - Cuba",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2422-e18dd-1.html"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-28",
+   "source_id": "tw-boca-travel",
+   "license_id": "tw-ogdl-1.0",
+   "method": "reported",
+   "value": {
+    "text": "Level 4 red: leave as soon as possible (紅色儘速離境)"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "外交部領事事務局 國外旅遊警示分級表: 第四級：紅色儘速離境 - 古巴 - Cuba",
+   "url": "https://www.boca.gov.tw/sp-trwa-content-2422-e18dd-1.html"
+  }
+ },
+ {
   "date": "2026-12-23",
   "entity_id": "cuba",
   "field_key": "government.citizenship",

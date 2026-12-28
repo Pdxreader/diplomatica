@@ -5,7 +5,7 @@
 // Markdown, JSON) and Cloudflare Pages Free stops at 20,000 files.
 //
 // Keep slugs stable once published: add pairs, don't rename or reorder their sides.
-import { getEntity, getField, getFields, currentValues, isSecurityKey } from './data.js';
+import { getEntity, getField, getFields, currentValues, observationsOf, history, isSecurityKey } from './data.js';
 
 // [a, b, group]. Order inside a pair follows how people usually search it.
 const LIST = [
@@ -114,6 +114,32 @@ export function pairHeadlines(pair) {
     const hi = Math.max(a.value_num, b.value_num), lo = Math.min(a.value_num, b.value_num);
     return { id: h.id, key, a, b, lead, ratio: lo > 0 ? hi / lo : null, tie: a.value_num === b.value_num, diffYears: yearOf(a) !== yearOf(b), ppp: key.endsWith('_ppp') };
   }).filter(Boolean);
+}
+
+// When the page's own layout or text last changed (the figures carry their own dates).
+export const VERSUS_MODIFIED = '2026-12-28';
+
+// GDP by year and source: only rows where both places have a figure for the same year
+// from the same publisher, so every row is a fair comparison. Nominal GDP lists every
+// year and publisher we hold; growth lists each year, and the other measures the newest
+// shared year, from the source behind the current value.
+const GDP_ROWS = [
+  { key: 'economy.gdp_nominal', all: true },
+  { key: 'economy.gdp_ppp' },
+  { key: 'economy.gdp_per_capita_nominal' },
+  { key: 'economy.gdp_per_capita_ppp' },
+  { key: 'economy.gdp_growth_real', years: true },
+];
+export function pairGdp(pair) {
+  return GDP_ROWS.flatMap(({ key, all, years }) => {
+    const obs = (e) => (all ? observationsOf(e.id, key) : history(e.id, key)).filter((o) => o.value_num != null && o.period && o.method !== 'forecast');
+    const theirs = obs(pair.b);
+    const rows = obs(pair.a)
+      .map((a) => ({ key, period: String(a.period), a, b: theirs.find((o) => String(o.period) === String(a.period) && o.source_id === a.source_id) }))
+      .filter((r) => r.b)
+      .sort((x, y) => y.period.localeCompare(x.period) || Number(x.a.source_id === 'cia-factbook-final') - Number(y.a.source_id === 'cia-factbook-final'));
+    return all || years ? rows : rows.slice(0, 1);
+  });
 }
 
 // A pair page is indexed when the two places share at least this many figures.

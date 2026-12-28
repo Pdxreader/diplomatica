@@ -106,3 +106,16 @@ test('business-day tools take a state or province', { skip: !built && 'no dist/ 
   r = await tool('is_working_day', { country: 'US', region: 'Atlantis', date: '2027-03-31' });
   assert.equal(r.isError, true);
 });
+
+test('a limit outside the schema never returns more than asked for', { skip: !built && 'no dist/ build' }, async () => {
+  const cases = [['search_countries', {}, 10, 261], ['rank_countries', { field: 'people.population' }, 10, 200], ['recent_changes', {}, 10, 50], ['get_advisory_alerts', {}, 20, 100], ['get_food_trade', { crop: 'wheat' }, 10, 200]];
+  for (const [name, args, fallback, max] of cases) {
+    const rows = async (limit) => (await tool(name, { ...args, limit })).structuredContent.results.length;
+    const all = await rows(max);
+    assert.ok(all > 1 && all <= max, name);
+    for (const bad of [-1, -3, 0, 0.5]) assert.equal(await rows(bad), 1, `${name} limit ${bad}`);
+    for (const none of [undefined, null, '', 'many']) assert.equal(await rows(none), Math.min(fallback, all), `${name} limit ${none}`);
+    assert.equal(await rows('2'), 2, `${name} limit "2"`);
+    assert.equal(await rows(1e9), all, `${name} huge limit`);
+  }
+});

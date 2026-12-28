@@ -1,7 +1,7 @@
 // Country vs country pages: the curated list, the rows and answers, and translations.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getPairs, getPair, findPair, comparePath, pairRows, pairHeadlines, pairIndexable } from '../src/lib/versus.js';
+import { getPairs, getPair, findPair, comparePath, pairRows, pairHeadlines, pairGdp, pairIndexable } from '../src/lib/versus.js';
 import { pairView } from '../src/components/versus/view.js';
 import { versusStrings, VERSUS_LANGS } from '../src/i18n/versus.js';
 import { translatedLangs } from '../src/i18n/strings/index.js';
@@ -60,6 +60,24 @@ test('versus strings exist in every language with the same keys', () => {
   for (const l of VERSUS_LANGS) {
     const S = versusStrings(l);
     assert.equal(keys(S), keys(en), l);
-    for (const k of ['q', 'a', 'groups']) assert.equal(keys(S[k]), keys(en[k]), `${l}.${k}`);
+    for (const k of ['q', 'a', 'groups', 'gdp']) assert.equal(keys(S[k]), keys(en[k]), `${l}.${k}`);
+  }
+});
+
+test('GDP rows always compare the same year from the same publisher', () => {
+  for (const pair of getPairs()) {
+    for (const r of pairGdp(pair)) {
+      assert.equal(String(r.a.period), String(r.b.period), pair.slug);
+      assert.equal(r.a.source_id, r.b.source_id, pair.slug);
+    }
+  }
+  const p = getPair('france-vs-germany');
+  const nominal = pairGdp(p).filter((r) => r.key === 'economy.gdp_nominal');
+  assert.ok(nominal.length >= 3);
+  assert.deepEqual(nominal.map((r) => r.period), nominal.map((r) => r.period).sort().reverse());
+  for (const lang of VERSUS_LANGS) {
+    const v = pairView(p, lang);
+    assert.ok(v.gdp.rows.length >= 6, lang);
+    assert.doesNotMatch(JSON.stringify([v.gdp.h, v.gdp.note, v.gdp.rows.map((r) => [r.label, r.year, r.cells, r.source])]), /undefined|NaN|null/, lang);
   }
 });
