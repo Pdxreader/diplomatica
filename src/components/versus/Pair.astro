@@ -14,6 +14,10 @@ import { SITE, flagEmoji, getMedia } from '../../lib/data.js';
 import { strings } from '../../i18n/strings/index.js';
 import { breadcrumbs, dataset, fitDescription, yearSpan, ownImageObject } from '../../lib/seo.js';
 import { placeName } from '../../i18n/names.js';
+import Analysis from '../analysis/Analysis.astro';
+import { pairAnalysisView } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
+import { drawnImageObject } from '../../lib/page-images.js';
 import { qualityStrings } from '../../i18n/quality.js';
 
 const { lang = 'en', slug } = Astro.props;
@@ -36,7 +40,9 @@ const image = fs.existsSync(`public${pairCard}`)
   ? { path: pairCard, width: 1200, height: 630, alt: V.pairCardAlt(A, B) }
   : { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
 const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
-const pageModified = v.modified > VERSUS_MODIFIED ? v.modified : VERSUS_MODIFIED;
+// Written analysis with a chart, on the pairs in src/lib/analysis.js.
+const analysis = pairAnalysisView(slug, lang);
+const pageModified = [v.modified, VERSUS_MODIFIED, analysis ? ANALYSIS_DATE : ''].sort().at(-1);
 const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
 // Both countries' locator maps (Natural Earth, already on the country pages).
 const UI = en ? null : strings(lang).ui;
@@ -45,7 +51,7 @@ const mapAlt = (x) => (en ? x.m.alt : UI.mapAlt(placeName(x.e, lang)));
 const mapCredit = en ? 'Maps: Diplomatica, from Natural Earth (public domain)' : UI.mapCredit;
 const jsonld = [
   { '@type': 'WebPage', '@id': `${url}#page`, url, name: en ? titleCase(title) : title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: pageModified, primaryImageOfPage: ownImageObject(image),
-    about: [placeNode(a), placeNode(b)], ...(maps.length ? { image: maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) })) } : {}) },
+    about: [placeNode(a), placeNode(b)], ...(maps.length || analysis ? { image: [...(analysis ? [drawnImageObject(analysis.chart, { lang })] : []), ...maps.map((x) => ownImageObject({ path: x.m.path, width: x.m.width, height: x.m.height, alt: mapAlt(x) }))] } : {}) },
   dataset({
     path, name: V.datasetName(A, B), description: V.datasetDesc(A, B, v.rows.length),
     keywords: [`${a.name} vs ${b.name}`, `${a.name} and ${b.name} compared`, 'country comparison'], sourceIds: v.sourceIds,
@@ -78,6 +84,8 @@ const pairName = (p) => V.pairH1(v.title(p.a), v.title(p.b));
       </div>
     </section>
   )}
+
+  {analysis && <Analysis v={analysis} />}
 
   {v.gdp && (
     <section class="section" id="gdp" aria-labelledby="h-gdp">

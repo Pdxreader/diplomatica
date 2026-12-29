@@ -2,6 +2,7 @@
 // airport with its codes, city, type, scheduled flights and elevation.
 import { airportPlaces, placeAirports, airportsAsOf, metres, AIRPORT_TYPES } from '../../lib/airports.js';
 import { SITE, nameIn } from '../../lib/data.js';
+import { airportAnalysisView, analysisMarkdown } from '../../i18n/analysis.js';
 import { airportStrings } from '../../i18n/airports.js';
 
 export function getStaticPaths() {
@@ -20,6 +21,7 @@ export function GET({ params }) {
     `# Airports in ${place}`, '',
     `Source: OurAirports (public domain), retrieved ${airportsAsOf()}. Web page: ${SITE}/airports/${e.id}/ · JSON: ${SITE}/v1/airports/${e.id}.json`, '',
     `## ${A.qaHowManyH(place)}`, '', A.qaHowManyA(place, c, n(p.scheduled)), '',
+    ...analysisMarkdown(airportAnalysisView(params.id), SITE),
     `## ${A.countsH}`, '', `- Airports with scheduled passenger flights: ${n(p.scheduled)}`, ...AIRPORT_TYPES.map((t) => `- ${A.type[t]}: ${n(p.counts[t])}`), '',
     `## ${A.listH}`, '', A.listNote, '',
     '| Airport | City | IATA | ICAO | Type | Scheduled flights | Longest runway | Elevation |', '| --- | --- | --- | --- | --- | --- | --- | --- |',

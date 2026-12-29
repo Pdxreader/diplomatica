@@ -2,6 +2,7 @@
 // figure side by side with its year and source, and the sources and licenses used.
 import { getPairs, getPair } from '../../lib/versus.js';
 import { pairView } from '../../components/versus/view.js';
+import { pairAnalysisView, analysisMarkdown } from '../../i18n/analysis.js';
 import { SITE } from '../../lib/data.js';
 
 export function getStaticPaths() {
@@ -19,6 +20,7 @@ export function GET({ params }) {
     `Web page: ${SITE}/compare/${params.pair}/ · JSON: ${SITE}/v1/compare/${params.pair}.json · Retrieved up to ${v.modified}`, '',
     V.lede(A, B, v.rows.length), '',
     ...v.headlines.flatMap((h) => [`## ${h.q}`, '', h.a, '']),
+    ...analysisMarkdown(pairAnalysisView(params.pair), SITE),
     ...(v.gdp ? [`## ${v.gdp.h}`, '', v.gdp.note, '', `| ${V.gdp.thMeasure} | ${V.gdp.thYear} | ${A} | ${B} | ${V.gdp.thSource} |`, '| --- | --- | --- | --- | --- |',
       ...v.gdp.rows.map((r) => `| ${r.label} | ${r.year} | ${r.cells[0]} | ${r.cells[1]} | ${r.source} |`), ''] : []),
     `## ${V.tableH}`, '', V.mixNote, '',
