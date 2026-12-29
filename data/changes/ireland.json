@@ -1,5 +1,42 @@
 [
  {
+  "date": "2026-12-29",
+  "entity_id": "ireland",
+  "field_key": "travel.utc_offset",
+  "kind": "revised",
+  "prev": {
+   "period": "2026",
+   "as_of": "2026-12-08",
+   "retrieved_at": "2026-12-08",
+   "source_id": "iana-tz",
+   "license_id": "public-domain-iana-tz",
+   "method": "derived",
+   "value": {
+    "text": "UTC+01:00"
+   },
+   "value_num": 1,
+   "unit": "hours from UTC",
+   "release": "IANA tz database 2026f",
+   "url": "https://www.iana.org/time-zones"
+  },
+  "next": {
+   "period": "2026",
+   "as_of": "2026-12-08",
+   "retrieved_at": "2026-12-08",
+   "source_id": "iana-tz",
+   "license_id": "public-domain-iana-tz",
+   "method": "derived",
+   "value": {
+    "text": "UTC+00:00"
+   },
+   "value_num": 0,
+   "unit": "hours from UTC",
+   "release": "IANA tz database 2026f",
+   "url": "https://www.iana.org/time-zones"
+  },
+  "commit": "fb8655b"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "ireland",
   "field_key": "economy.public_debt",
