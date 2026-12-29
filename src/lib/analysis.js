@@ -1,5 +1,6 @@
 // Written analysis on the pages people actually searched for (12 country comparisons, five
-// airport pages and three group pages, picked from Search Console, 12 to 18 Dec 2026).
+// airport pages and three group pages, picked from Search Console, 12 to 18 Dec 2026), and on
+// ten country pages and five list guides (specs in ./analysis-places.js).
 //
 // The words are written by hand for each page and language (src/i18n/analysis/), and every
 // number in them is a {token} worked out here from a cited source: the World Bank's long-run
@@ -8,7 +9,8 @@
 // untrue ("passed in 2016", "less than half"), which is the signal to rewrite it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { getGroups, groupMembers, getSources, getLicenses } from './data.js';
+import { getGroups, groupMembers, getSources, getLicenses, getEntities, currentValue, ranking } from './data.js';
+import { COUNTRY_PAGES, GUIDE_PAGES, PLACE_SOURCES } from './analysis-places.js';
 import { placeAirports, metres } from './airports.js';
 import { getPair } from './versus.js';
 
@@ -107,7 +109,8 @@ function evaluate(expr, side) {
   if ((m = body.match(/^(\w+)\.(\w)\.(\d{4})\+(\d{4})$/))) { let t = 0; for (let y = +m[3]; y <= +m[4]; y++) t += read(`${m[1]}.${m[2]}.${y}`); return { n: t, kind }; }
   if ((m = body.match(/^(\w+)\.(\w)\.(\d{4})-(\d{4})$/))) { let t = 0; for (let y = +m[3] + 1; y <= +m[4]; y++) t += read(`${m[1]}.${m[2]}.${y}`) < read(`${m[1]}.${m[2]}.${y - 1}`) ? 1 : 0; return { n: t, kind: 'int' }; }
   if (body.includes('/')) { const [x, y] = body.split('/').map(read); return { n: kind === 'pct' ? (100 * x) / y : x / y, kind }; }
-  if (body.includes('^')) { const [x, y] = body.split('^').map(read); return { n: Math.abs(100 * (x / y - 1)), kind: 'pct' }; }
+  if (body.includes('^')) { const [x, y] = body.split('^').map(read); return { n: Math.abs(100 * (x / y - 1)), kind: kind === 'grow1' ? 'pct1' : 'pct' }; }
+  if (body.includes('~')) { const [x, y] = body.split('~').map(read); return { n: x - y, kind }; }
   return { n: read(body), kind };
 }
 
@@ -219,6 +222,32 @@ export const groupAnalysis = (slug) => {
   return { slug, ...rest, checks: check, series: ['m', 'n', 'p'].map((s) => ({ key: s, ...longRun().series[s] })) };
 };
 
+// ---- Country pages and list guides ------------------------------------------------------
+export const analysisCountries = () => Object.keys(COUNTRY_PAGES);
+export const analysisGuides = () => Object.keys(GUIDE_PAGES);
+const placeSpec = (kind, id) => (kind === 'countries' ? COUNTRY_PAGES : GUIDE_PAGES)[id];
+// Share of France's electricity from nuclear plants, as the country page shows it (Ember).
+const nuclear = () => {
+  const t = currentValue('france', 'energy.electricity_generation_sources')?.value.items.find((i) => i.label === 'nuclear')?.text;
+  const m = t?.match(/^([\d.]+)% .*\(2025\)$/);
+  if (!m) throw new Error('analysis: no 2025 nuclear share for France, rewrite the text');
+  return { n: Number(m[1]), kind: 'pct' };
+};
+export function placeAnalysis(kind, id) {
+  const spec = placeSpec(kind, id);
+  if (!spec) return null;
+  const value = (ref) => evaluate(`${ref}:raw`, {}).n;
+  const used = new Set([spec.chart[0], ...Object.values(spec.facts).flatMap((x) => [...x.matchAll(/\w+\.(\w)\.\d{4}/g)].map((m) => m[1]))]);
+  return {
+    id, chart: spec.chart,
+    facts: Object.fromEntries(Object.entries(spec.facts).map(([k, x]) => [k, x === 'nuclear' ? nuclear() : evaluate(x, {})])),
+    checks: spec.check(value, (key) => ranking(key).at(-1).entity.id, (key, n) => ranking(key)[n - 1].entity.id),
+    series: [...used].map((s) => ({ key: s, ...longRun().series[s] })),
+    also: (PLACE_SOURCES[id] ?? []).map(([name, url]) => ({ name, url })),
+  };
+}
+export const entityOf = (iso) => (iso === 'WLD' ? null : getEntities().find((e) => e.iso3 === iso));
+
 // Sources used in the words beyond the World Bank and OurAirports figures.
 const FACTBOOK_CAPITALS = ['CIA World Factbook, final edition (capital city coordinates)', getSources().get('cia-factbook-final').url];
 const IATA_CITIES = ['IATA and ATPCO, multi-airport city codes', 'https://www.iata.org/contentassets/c33c192da39a42fcac34cb5ac81fd2ea/ads_ab_2022_02-joint-iata-atpco-notification-ccd-list.pdf'];
@@ -241,8 +270,30 @@ const TITLES = {
   g: ['GDP per person', 'Purchasing power parity, constant 2021 international dollars'],
   m: ['Size of the economy', 'GDP at purchasing power parity, trillions of constant 2021 international dollars'],
   l: ['Life expectancy at birth', 'Years'],
+  n: ['Size of the economy', 'GDP at market exchange rates, trillions of current US dollars'],
+  p: ['Population', 'Millions of people'],
+  o: ['People aged 65 and over', 'Percent of the population'],
+  x: ['Exports', 'Goods and services sold abroad, percent of GDP'],
+  c: ['Carbon dioxide per person', 'Tonnes a year emitted inside the country, land use left out'],
+  f: ['Children per woman', 'Total fertility rate'],
+  d: ['Extreme poverty', 'Percent of people living on less than $3.00 a day (2021 prices, purchasing power parity)'],
 };
-const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy' };
+const AXIS = {
+  n: [1e12, (v) => `$${Number(v.toFixed(1))}T`], p: [1e6, (v) => `${Math.round(v).toLocaleString('en-US')}M`], m: [1e12, (v) => `$${v.toFixed(0)}T`],
+  g: [1, (v) => `$${Math.round(v).toLocaleString('en-US')}`], o: [1, (v) => `${Math.round(v)}%`], x: [1, (v) => `${Math.round(v)}%`], d: [1, (v) => `${Number(v.toFixed(1))}%`],
+  c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => String(Number(v.toFixed(2)))], l: [1, (v) => String(Number(v.toFixed(1)))],
+};
+const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty' };
+const PLACE_FILE = { economies: 'largest-economies', richest: 'richest-countries', populous: 'most-populous-countries', lifeexp: 'life-expectancy-by-country', poverty: 'poverty-by-country' };
+const slugOf = (iso) => entityOf(iso)?.id ?? 'world';
+export function placeChart(kind, id) {
+  const spec = placeSpec(kind, id);
+  if (!spec) return null;
+  const [key, a, b] = spec.chart, s = longRun().series[key];
+  const ys = [a, b].flatMap((iso) => Object.keys(s.values[iso])).sort();
+  const what = [...new Set([PLACE_FILE[id], slugOf(a), slugOf(b), NAMES[key]].filter(Boolean))].join('-');
+  return { path: `/media/charts/${what}-${ys[0]}-${ys.at(-1)}.svg`, width: 1000, height: 560, metric: key, from: ys[0], to: ys.at(-1), basedOn: `https://data.worldbank.org/indicator/${s.code}` };
+}
 
 export const pairChart = (slug) => {
   const p = PAIRS[slug];
@@ -257,6 +308,12 @@ export function chartSvg({ slug, kind }) {
   if (kind === 'group') {
     const g = GROUPS[slug]();
     return lineChart({ title: g.chartTitle, sub: 'Percent of the world total, 1990 to 2025', lines: g.lines, fmt: (v) => `${Math.round(v)}%`, source: `World Bank WDI (CC BY 4.0), updated ${longRun().series.m.updated}; members from Wikidata` });
+  }
+  if (kind === 'countries' || kind === 'guides') {
+    const [key, a, b, base] = placeSpec(kind, slug).chart, s = longRun().series[key], [scale, fmt] = AXIS[key];
+    const lines = [a, b].map((iso) => ({ name: entityOf(iso)?.name ?? 'World average', pts: Object.entries(s.values[iso]).map(([y, v]) => [+y, v / scale]) }));
+    const names = [a, b].map((iso) => entityOf(iso)?.name ?? 'the world');
+    return lineChart({ title: `${names[0]} and ${names[1]}: ${TITLES[key][0].toLowerCase()}`.replace('gdp', 'GDP'), sub: TITLES[key][1], lines, fmt, base, source: `World Bank WDI, ${s.code}, updated ${s.updated} (${s.license_id === 'cc-by-4.0' ? 'CC BY 4.0' : 'third-party series'})` });
   }
   const { a, b } = getPair(slug), key = PAIRS[slug].chart, s = longRun().series[key];
   const scale = key === 'm' ? 1e12 : 1;
@@ -305,5 +362,7 @@ ${g}
 export const analysisCharts = () => [
   ...analysisPairs().map((slug) => ({ slug, kind: 'pair', img: pairChart(slug) })),
   ...analysisGroups().map((slug) => ({ slug, kind: 'group', img: groupChart(slug) })),
+  ...analysisCountries().map((slug) => ({ slug, kind: 'countries', img: placeChart('countries', slug) })),
+  ...analysisGuides().map((slug) => ({ slug, kind: 'guides', img: placeChart('guides', slug) })),
 ];
 export const wdiSource = () => ({ ...getSources().get('wb-wdi'), retrieved: longRun().retrieved_at });

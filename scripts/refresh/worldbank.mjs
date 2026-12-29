@@ -59,7 +59,7 @@ export const INDICATORS = [
   { code: 'IT.NET.USER.ZS', name: 'Individuals using the Internet (% of population)', key: 'communications.internet_users', unit: 'percent of population', digits: 1, method: 'estimate', license: 'wdi-third-party', from: 'International Telecommunication Union, World Telecommunication/ICT Indicators Database' },
   { code: 'MS.MIL.XPND.GD.ZS', name: 'Military expenditure (% of GDP)', key: 'military.expenditures', unit: 'percent of GDP', digits: 1, method: 'estimate', license: 'wdi-third-party', from: 'Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database' },
   // Added for the 40 launch refresh indicators (data scope spec, Part 3).
-  { code: 'SM.POP.NETM', name: 'Net migration', key: 'people.net_migration', unit: 'people', digits: 0, method: 'estimate', from: 'UN DESA Population Division, World Population Prospects' },
+  { code: 'SM.POP.NETM', name: 'Net migration', key: 'people.net_migration', noWorld: true, unit: 'people', digits: 0, method: 'estimate', from: 'UN DESA Population Division, World Population Prospects' },
   { code: 'SH.STA.MMRT', name: 'Maternal mortality ratio (modeled estimate, per 100,000 live births)', key: 'people.maternal_mortality', unit: 'deaths per 100,000 live births', digits: 0, method: 'estimate', from: 'UN Maternal Mortality Estimation Inter-agency Group (WHO, UNICEF, UNFPA, World Bank, UN DESA)' },
   { code: 'SH.H2O.BASW.ZS', name: 'People using at least basic drinking water services (% of population)', key: 'people.drinking_water', unit: 'percent of population', digits: 1, method: 'estimate', from: 'WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene' },
   { code: 'SI.POV.DDAY', name: 'Poverty headcount ratio at the international poverty line (2021 PPP) (% of population)', key: 'economy.extreme_poverty', unit: 'percent', digits: 1, method: 'reported', from: 'World Bank Poverty and Inequality Platform' },
@@ -138,12 +138,13 @@ const base = (entityId, key, period, lastUpdated, license, method) => ({
   source_id: SOURCE, license_id: license, method, retrieved_at: TODAY,
 });
 
-// Latest YEARS years per mapped entity, newest first.
+// Latest YEARS years per mapped entity, newest first. The World Bank's world total (WLD)
+// goes on the World page.
 function byEntityYears(apiRows) {
   const m = new Map();
   for (const r of apiRows) {
     if (r.value == null) continue;
-    const id = entityByIso3.get(r.countryiso3code);
+    const id = r.countryiso3code === 'WLD' ? 'world' : entityByIso3.get(r.countryiso3code);
     if (!id) continue; // regional aggregates, PSE, economies without a page
     if (!m.has(id)) m.set(id, new Map());
     m.get(id).set(String(r.date), r.value);
@@ -154,6 +155,7 @@ function byEntityYears(apiRows) {
 export function rowsFor(ind, apiRows, lastUpdated, license = ind.license ?? 'cc-by-4.0') {
   const out = [];
   for (const [entityId, years] of byEntityYears(apiRows)) {
+    if (ind.noWorld && entityId === 'world') continue; // always 0
     const ys = [...years.keys()].sort((a, b) => Number(b) - Number(a)).slice(0, YEARS);
     for (const y of ys) {
       const v = round(years.get(y) * (ind.scale ?? 1), ind.digits);

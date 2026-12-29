@@ -31,7 +31,7 @@ export const PT = {
         ['Qual é a maior economia do mundo?', (x) => `${x.n1}, com PIB nominal de ${x.v1} em ${x.y1}. Em segundo: ${x.n2} (${x.v2}); em terceiro: ${x.n3} (${x.v3}).`],
         ['Qual país tem a maior economia em paridade do poder de compra?', (x) => `${x.pppTop}, com PIB de ${x.pppV} em PPC em ${x.pppY}. A PPC corrige as diferenças de preços, mais baixos em muitas grandes economias em desenvolvimento, por isso a ordem muda em relação ao ranking nominal.`],
         ['Quantos países têm PIB acima de 1 trilhão de dólares?', (x) => `${x.trillion}: ${x.trillionList}.`],
-        ['Qual é o tamanho da economia mundial?', (x) => `Cerca de ${x.worldV} em ${x.worldY} a taxas de câmbio de mercado, segundo a edição final do World Factbook da CIA.`],
+        ['Qual é o tamanho da economia mundial?', (x) => `Cerca de ${x.worldV} em ${x.worldY} a taxas de câmbio de mercado, segundo o Banco Mundial.`],
       ],
       tables: { top: { h: 'As 20 maiores economias por PIB nominal', intro: 'O PIB nominal está em dólares americanos correntes a taxas de câmbio de mercado. O PIB em PPC e o PIB per capita aparecem para os mesmos países, com a posição entre parênteses quando há.' } },
       about: [
@@ -71,7 +71,7 @@ export const PT = {
       qa: [
         ['Qual país tem a maior população?', (x) => `${x.n1}, com ${x.v1} habitantes em ${x.y1} (${x.s1}). Segundo estimativas da ONU, superou ${x.n2} em 2023.`],
         ['Quantos países têm mais de 100 milhões de habitantes?', (x) => `${x.over100m}: ${x.over100mList}.`],
-        ['Qual é a população mundial?', (x) => `Cerca de ${x.worldV} em ${x.worldY}, segundo a edição final do World Factbook da CIA. As estimativas da ONU e do Banco Mundial para anos posteriores são maiores.`],
+        ['Qual é a população mundial?', (x) => `Cerca de ${x.worldV} em ${x.worldY}, segundo o Banco Mundial.`],
         ['Qual país tem a menor população?', (x) => `${x.least}, com cerca de ${x.leastV} habitantes em ${x.leastY}.`],
       ],
       tables: { top: { h: 'Os 20 países mais populosos', intro: 'A estimativa de população mais recente de cada país, com ano e fonte, e o número de habitantes por quilômetro quadrado.' } },
@@ -172,7 +172,7 @@ export const PT = {
         ['Qual país tem a maior expectativa de vida?', (x) => `${x.n1}, com ${x.v1} em ${x.y1} (${x.s1}). Entre os países com mais de 50 milhões de habitantes, a maior é de ${x.bigV}: ${x.big}.`],
         ['Qual país tem a menor expectativa de vida?', (x) => `${x.low}, com ${x.lowV} em ${x.lowY}.`],
         ['Qual é a expectativa de vida nos Estados Unidos?', (x) => `${x.usV} em ${x.usY}, ${x.usRank}º lugar entre ${x.count} países.`],
-        ['Qual é a expectativa de vida média no mundo?', (x) => `${x.worldV} em ${x.worldY}, segundo a edição final do World Factbook da CIA.`],
+        ['Qual é a expectativa de vida média no mundo?', (x) => `${x.worldV} em ${x.worldY}, segundo o Banco Mundial.`],
       ],
       tables: {
         highest: { h: 'As 20 maiores', intro: 'Expectativa de vida ao nascer, em anos, para ambos os sexos.' },

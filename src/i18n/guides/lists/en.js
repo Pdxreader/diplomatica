@@ -32,7 +32,7 @@ export const EN = {
         ['What is the largest economy in the world?', (x) => `${cap(x.n1)}, with a nominal GDP of ${x.v1} in ${x.y1}. ${cap(x.n2)} is second (${x.v2}) and ${x.n3} third (${x.v3}).`],
         ['Which country has the largest economy at purchasing power parity?', (x) => `${cap(x.pppTop)}, with a GDP of ${x.pppV} at PPP in ${x.pppY}. PPP adjusts for prices, which are lower in many large developing economies, so the order differs from the nominal ranking.`],
         ['How many countries have a GDP of more than $1 trillion?', (x) => `${x.trillion}: ${x.trillionList}.`],
-        ['How big is the world economy?', (x) => `About ${x.worldV} in ${x.worldY} at market exchange rates, according to the final edition of the CIA World Factbook.`],
+        ['How big is the world economy?', (x) => `About ${x.worldV} in ${x.worldY} at market exchange rates, according to the World Bank.`],
       ],
       tables: { top: { h: 'The 20 largest economies by nominal GDP', intro: 'Nominal GDP is in current US dollars at market exchange rates. GDP at PPP and GDP per person are shown for the same countries, with their rank in brackets where there is one.' } },
       about: [
@@ -72,7 +72,7 @@ export const EN = {
       qa: [
         ['Which country has the largest population?', (x) => `${cap(x.n1)}, with ${x.v1} people in ${x.y1} (${x.s1}). It passed ${x.n2} in 2023, according to UN estimates.`],
         ['How many countries have more than 100 million people?', (x) => `${x.over100m}: ${x.over100mList}.`],
-        ['What is the population of the world?', (x) => `About ${x.worldV} in ${x.worldY}, according to the final edition of the CIA World Factbook. UN and World Bank estimates for later years are higher.`],
+        ['What is the population of the world?', (x) => `About ${x.worldV} in ${x.worldY}, according to the World Bank.`],
         ['Which country has the smallest population?', (x) => `${cap(x.least)}, with about ${x.leastV} people in ${x.leastY}.`],
       ],
       tables: { top: { h: 'The 20 most populous countries', intro: 'The latest population estimate for each country, with its year and source, and the number of people per square kilometre.' } },
@@ -173,7 +173,7 @@ export const EN = {
         ['Which country has the highest life expectancy?', (x) => `${cap(x.n1)}, at ${x.v1} in ${x.y1} (${x.s1}). Among countries of more than 50 million people, the highest is ${x.bigV}, in ${x.big}.`],
         ['Which country has the lowest life expectancy?', (x) => `${cap(x.low)}, at ${x.lowV} in ${x.lowY}.`],
         ['What is the life expectancy in the United States?', (x) => `${x.usV} in ${x.usY}, which ranks ${x.usRank} of ${x.count} countries.`],
-        ['What is the average life expectancy in the world?', (x) => `${cap(x.worldV)} in ${x.worldY}, according to the final edition of the CIA World Factbook.`],
+        ['What is the average life expectancy in the world?', (x) => `${cap(x.worldV)} in ${x.worldY}, according to the World Bank.`],
       ],
       tables: {
         highest: { h: 'The 20 highest', intro: 'Life expectancy at birth, in years, for both sexes.' },

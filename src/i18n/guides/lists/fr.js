@@ -31,7 +31,7 @@ export const FR = {
         ['Quelle est la plus grande économie du monde ?', (x) => `${x.n1}, avec un PIB nominal de ${x.v1} en ${x.y1}. Deuxième : ${x.n2} (${x.v2}) ; troisième : ${x.n3} (${x.v3}).`],
         ['Quel pays a la plus grande économie en parité de pouvoir d’achat ?', (x) => `${x.pppTop}, avec un PIB de ${x.pppV} en PPA en ${x.pppY}. La PPA corrige les écarts de prix, plus bas dans beaucoup de grandes économies en développement, d’où un ordre différent du classement nominal.`],
         ['Combien de pays ont un PIB de plus de 1 000 milliards de dollars ?', (x) => `${x.trillion} : ${x.trillionList}.`],
-        ['Quelle est la taille de l’économie mondiale ?', (x) => `Environ ${x.worldV} en ${x.worldY} aux taux de change du marché, selon l’édition finale du World Factbook de la CIA.`],
+        ['Quelle est la taille de l’économie mondiale ?', (x) => `Environ ${x.worldV} en ${x.worldY} aux taux de change du marché, selon la Banque mondiale.`],
       ],
       tables: { top: { h: 'Les 20 plus grandes économies par PIB nominal', intro: 'Le PIB nominal est en dollars américains courants aux taux de change du marché. Le PIB en PPA et le PIB par habitant sont donnés pour les mêmes pays, avec leur rang entre parenthèses quand il existe.' } },
       about: [
@@ -71,7 +71,7 @@ export const FR = {
       qa: [
         ['Quel pays a la plus grande population ?', (x) => `${x.n1}, avec ${x.v1} habitants en ${x.y1} (${x.s1}). Selon les estimations de l’ONU, il a dépassé ${x.n2} en 2023.`],
         ['Combien de pays comptent plus de 100 millions d’habitants ?', (x) => `${x.over100m} : ${x.over100mList}.`],
-        ['Quelle est la population mondiale ?', (x) => `Environ ${x.worldV} en ${x.worldY}, selon l’édition finale du World Factbook de la CIA. Les estimations de l’ONU et de la Banque mondiale pour les années suivantes sont plus élevées.`],
+        ['Quelle est la population mondiale ?', (x) => `Environ ${x.worldV} en ${x.worldY}, selon la Banque mondiale.`],
         ['Quel pays a la plus petite population ?', (x) => `${x.least}, avec environ ${x.leastV} habitants en ${x.leastY}.`],
       ],
       tables: { top: { h: 'Les 20 pays les plus peuplés', intro: 'La dernière estimation de population de chaque pays, avec son année et sa source, et le nombre d’habitants par kilomètre carré.' } },
@@ -172,7 +172,7 @@ export const FR = {
         ['Quel pays a l’espérance de vie la plus élevée ?', (x) => `${x.n1}, avec ${x.v1} en ${x.y1} (${x.s1}). Parmi les pays de plus de 50 millions d’habitants, la plus élevée est de ${x.bigV} : ${x.big}.`],
         ['Quel pays a l’espérance de vie la plus basse ?', (x) => `${x.low}, avec ${x.lowV} en ${x.lowY}.`],
         ['Quelle est l’espérance de vie aux États-Unis ?', (x) => `${x.usV} en ${x.usY}, soit le ${x.usRank}e rang sur ${x.count} pays.`],
-        ['Quelle est l’espérance de vie moyenne dans le monde ?', (x) => `${x.worldV} en ${x.worldY}, selon l’édition finale du World Factbook de la CIA.`],
+        ['Quelle est l’espérance de vie moyenne dans le monde ?', (x) => `${x.worldV} en ${x.worldY}, selon la Banque mondiale.`],
       ],
       tables: {
         highest: { h: 'Les 20 plus élevées', intro: 'Espérance de vie à la naissance, en années, pour les deux sexes.' },

@@ -46,8 +46,9 @@ Country vs country pages (`/compare/`, `/compare/{a}-vs-{b}/`) are translated fo
 stays English at `/compare/?a=...&b=...`; old `/compare/{a}-vs-{b}/` links for other pairs are sent there
 by the 404 page.
 
-Written analysis (12 of those pairs and five airport pages): hand-written text per page and language in
-`src/i18n/analysis/{lang}.js`, numbers filled in from cited data by `src/lib/analysis.js`. Every language
+Written analysis (12 of those pairs, five airport pages, ten country pages and five list guides):
+hand-written text per page and language in `src/i18n/analysis/{lang}.js` (country pages and list guides in
+`src/i18n/analysis/places/{lang}.js`, their figures and claims in `src/lib/analysis-places.js`), numbers filled in from cited data by `src/lib/analysis.js`. Every language
 has the same pages and the same `{tokens}` (`tests/analysis.test.mjs` checks). When a data refresh makes a
 sentence untrue the test fails and names the page: rewrite that sentence in all nine files. The G20, NATO
 and BRICS text is English only, like the rest of `/groups/`. Refresh the series with

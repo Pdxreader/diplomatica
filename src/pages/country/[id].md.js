@@ -8,6 +8,8 @@ import { rankingsFor, rankingSummary, nearby } from '../../lib/related.js';
 import { valueBlocks } from '../../lib/display.js';
 import { changesOf, changeValues, licenseShort } from '../../lib/changes.js';
 import { shortSource } from '../../lib/country-page.js';
+import { placeAnalysisView, analysisMarkdown } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
 import { qualityStrings, hasNameNote } from '../../i18n/quality.js';
 
 export function getStaticPaths() {
@@ -53,7 +55,8 @@ export function GET({ params }) {
   const out = [];
   out.push(`# ${headingName(e)}`, '');
   out.push(`${KIND_LABEL[e.kind]}${e.region ? ` in ${e.region}` : ''}.${e.iso3 ? ` ISO codes ${e.iso2} / ${e.iso3}.` : ''} Source page: ${pageUrl(e)} · JSON: ${SITE}/v1/entities/${e.id}.json`, '');
-  const updated = rows.map((r) => r.o.retrieved_at).filter(Boolean).sort().at(-1);
+  const analysis = placeAnalysisView('countries', e.id);
+  const updated = [...rows.map((r) => r.o.retrieved_at), analysis && ANALYSIS_DATE].filter(Boolean).sort().at(-1);
   if (updated) out.push(`Last updated: ${updated}.`, '');
   out.push(`From the Diplomatica Factbook. Every figure lists the period it describes and a numbered source (see "Sources" at the end). Cite the page URL with the field anchor, for example ${pageUrl(e, 'people.population')}.`, '');
   const Q = qualityStrings('en');
@@ -61,6 +64,8 @@ export function GET({ params }) {
   if (hasNameNote(e)) out.push(plain(Q.nameNote('/methodology/#names')), '');
   const legacy = rows.filter(({ o }) => o.source_id === FACTBOOK).length;
   if (legacy) out.push(plain(Q.legacyNote(legacy, '/methodology/#current')), '');
+
+  out.push(...analysisMarkdown(analysis, SITE));
 
   const fresh = rows.filter(({ o }) => o.source_id !== FACTBOOK && o.source_id !== 'diplomatica-derived' && o.value_num != null);
   if (fresh.length) {
