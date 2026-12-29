@@ -1,7 +1,7 @@
 // Written analysis on country pages and list guides, Spanish (see en.js).
 export default {
   world: 'la media mundial',
-  metric: { n: 'PIB a tipos de cambio de mercado', p: 'Población', x: 'Exportaciones en proporción del PIB', c: 'Emisiones de dióxido de carbono por persona', d: 'Personas en pobreza extrema' },
+  metric: { n: 'PIB a tipos de cambio de mercado', p: 'Población', x: 'Exportaciones en proporción del PIB', c: 'Emisiones de dióxido de carbono por persona', d: 'Personas en pobreza extrema', u: 'Población que vive en ciudades' },
   countries: {
     india: ['Los ingresos de la India se han multiplicado por más de cuatro desde 1990, pero no llegan a la mitad de la media mundial',
       'En 1990, el PIB por persona de la India equivalía al {r90} de la media mundial. En 2025 era el {r25}. Descontada la inflación, la cifra india es {gt} veces la de entonces.',
@@ -43,6 +43,22 @@ export default {
       'Un niño nacido en Nigeria en 2024 podía esperar vivir {l24} años. Son más que los {l90} de 1990, pero la media mundial es de {lw}. Las muertes tempranas pesan mucho: {j24} de cada 1000 bebés mueren antes de cumplir un año, frente a {jw} en el mundo.',
       'Aun así, la población ha crecido de {p90} en 1990 a {p25} en 2025. Superó a la de Brasil en 2019. Las mujeres tienen {f24} hijos de media, frente a {f90} en 1990.',
       'Los ingresos no han seguido el ritmo. El PIB por persona alcanzó su máximo en 2015 y en 2025 era un {g} menor. La proporción de personas que viven con menos de 3 dólares al día subió del {d18} en 2018 al {d22} en 2022, y el {z24} de la población tiene electricidad, frente al {zw} en el mundo.'],
+    'united-kingdom': ['El Reino Unido se enriqueció deprisa hasta 2007 y desde entonces apenas ha crecido por persona',
+      'Descontada la inflación, el PIB por persona subió un {g0} entre 1990 y 2007. En los 18 años siguientes subió un {g1}. Estados Unidos logró un {us} en esos mismos 18 años, y la cifra británica pasó del {r07} de la estadounidense al {r25}.',
+      'La economía en conjunto sí creció, un {m} desde 2007, pero se reparte entre {pop} de personas más. Los nacimientos no lo explican: las mujeres tienen {f24} hijos de media. La migración sí. En los diez años hasta 2025 llegaron {mig} de personas más de las que se fueron. La producción por trabajador solo ha subido un {w} desde 2007.',
+      'Lo que sí cambió es el aire. Las emisiones bajaron de {c90} toneladas de dióxido de carbono por persona en 1990 a {c24} en 2024 y están por debajo de la media mundial desde 2023. El carbón generaba el 39 % de la electricidad en 2012. La última central de carbón cerró en septiembre de 2024. Las fábricas también pesan menos: la industria manufacturera pasó del {k90} del PIB al {k25}.'],
+    mexico: ['La pobreza extrema casi ha desaparecido en México, aunque los ingresos apenas han crecido desde 2000',
+      'En 1992, el {d92} de la población de México vivía con menos de 3 dólares al día. La crisis del peso llevó esa proporción al {d98} en 1998. En 2024 era el {d24}. El crecimiento por sí solo no lo explica. Descontada la inflación, el PIB por persona es solo un {g} mayor que en 2000, mientras que la media mundial subió un {gw}. En 1990 México estaba un {r90} por encima de esa media. Ahora está al mismo nivel.',
+      'El ingreso se reparte mejor que antes. El índice de Gini, donde más alto significa más desigual, bajó de {q00} en 2000 a {q24} en 2024. Eso deja a México más o menos al nivel de Estados Unidos ({uq}).',
+      'México también cambia en cosas que tardan más en notarse. Las mujeres tenían {f90} hijos de media en 1990 y {f24} en 2024, y los mayores de 65 años pasaron del {o90} de la población al {o25}. La esperanza de vida cayó de {l19} años en 2019 a {l21} en 2021, uno de los golpes más duros de la pandemia, y en 2023 ya superaba su nivel anterior.'],
+    indonesia: ['Indonesia pasó de ser sobre todo rural a sobre todo urbana en una generación',
+      'En 1990, el {u90} de la población de Indonesia vivía en ciudades. En 2025 era el {u25}, y desde 2021 el país es más urbano que la media mundial. La agricultura bajó del {a90} del PIB al {a25}. En 1991 cerca de la mitad de la población tenía electricidad ({z91}). Hoy la tiene casi todo el mundo.',
+      'El camino no fue fácil. En 1998, durante la crisis financiera asiática, el PIB por persona cayó un {fall} en un solo año, y no volvió a su nivel anterior hasta 2005. Desde 2005 se ha duplicado, más o menos. Con {g25}, es el {r25} de la media mundial, frente al {r90} en 1990.',
+      'Las fábricas no impulsaron este crecimiento posterior. La industria manufacturera alcanzó su máximo en 2002, con el {k02} del PIB, y hoy es el {k25}. Las emisiones han subido de {c90} toneladas de dióxido de carbono por persona a {c24}, todavía por debajo de la media mundial de {cw}. Las mujeres tienen {f24} hijos de media, más o menos lo necesario para mantener estable una población.'],
+    egypt: ['Egipto tiene el doble de habitantes que en 1990, y menos de la mitad de sus adultos tiene empleo',
+      'La población creció de {p90} en 1990 a {p25} en 2025. La proporción de personas de 15 años o más con empleo apenas se ha movido: {e91} en 1991 y {e25} en 2025, frente al {ew} en el mundo. Los ingresos subieron porque cada trabajador produce más, {wt} veces lo que en 1991.',
+      'Los nacimientos no se limitaron a bajar. Las mujeres tenían {f90} hijos de media en 1990 y {f06} en 2006. Después la cifra subió durante años, hasta {f15} en 2015, antes de caer a {f24} en 2024. Aquellos nacimientos de más son hoy niños y adolescentes que necesitarán su propio empleo.',
+      'En dólares la economía parece más pequeña que antes: pasó de {n22} en 2022 a {n25} en 2025. Medida por lo que de verdad produce, creció un {m} en esos años. La diferencia es la moneda: la libra perdió valor y en marzo de 2024 el banco central dejó que cotizara libremente. Hay algo que casi no ha cambiado. Cerca del {u25} de la población vive en ciudades, como en 1990, mientras que el mundo pasó del {uw90} al {uw25}.'],
   },
   guides: {
     economies: ['El peso de Estados Unidos en la economía mundial es el mismo que en 1990. El de China es diez veces mayor',
