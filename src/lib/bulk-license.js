@@ -19,10 +19,10 @@ export const BULK_MODIFIED = '2026-12-24';
 // Countries in the free sample file: four continents, all with a full set of fields.
 export const SAMPLE_IDS = ['japan', 'germany', 'brazil', 'kenya'];
 
-// Placeholder price ranges in US dollars a year (estimates to test demand, not quotes).
-// Draft price ranges, kept for when pricing is set. While PRICES_PUBLIC is false the pages
-// show "Coming soon" instead (Jed, 2026-12-28: go live as Coming Soon, no way to buy).
-export const PRICES_PUBLIC = false;
+// Launch price ranges in US dollars a year (Jed, 2026-12-28: "add plans and pricing"). The
+// page is still Coming soon with no way to buy. With PRICES_PUBLIC false it shows
+// "Coming soon" in place of these numbers.
+export const PRICES_PUBLIC = true;
 export const PLANS = [
   { id: 'team', from: 500, to: 2000 },
   { id: 'company', from: 5000, to: 25000 },

@@ -8,7 +8,7 @@ export const PT = {
   crumb: 'Licença de dados em massa',
   pitch: "Dados de países que dizem ao seu agente de IA o que dizer, o que verificar e o que ele não sabe.",
   lede: 'Todos os fatos da Diplomatica podem ser lidos, consultados e citados de graça. A licença de dados em massa é um plano anual previsto para equipes que precisam do conjunto completo em arquivos, com direitos comerciais por escrito, histórico e um cronograma de atualização garantido.',
-  status: "<strong>Em breve.</strong> Ainda não está à venda: os preços serão anunciados no lançamento e os termos da licença ainda estão sendo redigidos. Para entrar na lista de interessados ou nos contar do que precisa, escreva para <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
+  status: "<strong>Em breve.</strong> Ainda não está à venda: os preços abaixo são os de lançamento, e os termos da licença ainda estão sendo redigidos. Para entrar na lista de interessados ou nos contar do que precisa, escreva para <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Gráfico de barras dos fatos do pacote de dados previsto da Diplomatica por fonte, liderado pela edição final do CIA World Factbook, dados de conflitos da UCDP, indicadores do Banco Mundial e dados agrícolas do USDA, com uma barra cinza para as linhas excluídas porque a licença não permite revenda.',
   imageCaption: 'Dados de países liberados para revenda, por fonte',
   imageCredit: 'Contado a partir da licença de cada fato quando o site é gerado. Gráfico: Diplomatica, CC BY 4.0. Dados: cada fonte com sua própria licença, listada abaixo.',
@@ -56,8 +56,8 @@ export const PT = {
   freeH: 'O que continua gratuito',
   freeP: 'A licença não tira nada. O site, a API JSON, o servidor MCP para assistentes de IA e o snapshot aberto continuam gratuitos e sem chave. Uma licença paga acrescenta direitos, histórico e um compromisso de entrega.',
 
-  plansH: "Planos (preços em breve)",
-  plansNote: "Os preços serão anunciados no lançamento, em dólares americanos por ano. Ainda não é possível comprar nada.",
+  plansH: "Planos e preços",
+  plansNote: "Preços de lançamento em dólares americanos por ano; quando há uma faixa, o preço depende do tamanho da equipe e do uso. Em breve: ainda não é possível comprar nada.",
   plans: {
     team: ['Equipe', 'Uso interno por uma equipe: pesquisa, análise, avaliação de modelos, painéis.'],
     company: ['Empresa', 'Uso em toda a empresa, com direito de exibir e redistribuir os dados dentro do seu próprio produto.'],
@@ -83,7 +83,7 @@ export const PT = {
   qa: (x) => [
     ['O que é a licença de dados em massa da Diplomatica?', `Uma licença anual prevista para os dados de países da Diplomatica liberados para revenda, em arquivos: ${x.rows} fatos sobre ${x.places} lugares de ${x.sources} fontes, com direitos comerciais por escrito, histórico e atualizações regulares.`],
     ['Esses dados já não são gratuitos?', 'Sim. Todos os fatos continuam gratuitos no site, na API, no servidor MCP e no snapshot aberto. A licença traz clareza comercial, histórico, um cronograma de atualização e calendários de dias úteis, entregues em arquivos.'],
-    ['Posso comprar agora?', "Ainda não. Chega em breve: os preços serão anunciados no lançamento e os termos da licença estão sendo redigidos. Escreva para entrar na lista de interessados."],
+    ['Posso comprar agora?', "Ainda não. Chega em breve. Os preços de lançamento estão em Planos e preços, e os termos da licença estão sendo redigidos. Escreva para entrar na lista de interessados."],
     ["Quais formatos estão previstos?", "CSV e Parquet para cada tabela, mais JSON Lines para a tabela completa de fatos, com um datapackage.json que descreve cada coluna, um arquivo de licenças, um arquivo de mudanças e somas de verificação em cada versão."],
     ["Como os dados estão organizados?", "Em dez tabelas ligadas por um identificador de lugar e uma chave de campo: tabela de códigos de países, catálogo de campos, todos os fatos com etiquetas e indicadores de qualidade, últimos valores com posições, uma linha por país, painel país por ano, médias regionais, calendários de dias úteis, arquivo de mudanças e documentação."],
   ],
