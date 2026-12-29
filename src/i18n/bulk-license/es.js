@@ -8,7 +8,7 @@ export const ES = {
   crumb: 'Licencia de datos masivos',
   pitch: "Datos de países que le dicen a su agente de IA qué decir, qué comprobar y qué no sabe.",
   lede: 'Todos los datos de Diplomatica se pueden leer, consultar y citar gratis. La licencia de datos masivos es un plan anual previsto para equipos que necesitan todo el conjunto en archivos, con derechos comerciales por escrito, historial y un calendario de actualizaciones garantizado.',
-  status: "<strong>Próximamente.</strong> Aún no está a la venta: los precios se anunciarán en el lanzamiento y los términos de la licencia todavía se están redactando. Para entrar en la lista de interesados o contarnos lo que necesita, escriba a <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
+  status: "<strong>Próximamente.</strong> Aún no está a la venta: los precios de abajo son los de lanzamiento y los términos de la licencia todavía se están redactando. Para entrar en la lista de interesados o contarnos lo que necesita, escriba a <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Gráfico de barras de los datos del paquete masivo previsto de Diplomatica por fuente, encabezado por la edición final del CIA World Factbook, los datos de conflictos de UCDP, los indicadores del Banco Mundial y los datos agrícolas del USDA, con una barra gris para las filas excluidas porque su licencia no permite la reventa.',
   imageCaption: 'Datos de países aptos para reventa, por fuente',
   imageCredit: 'Contado a partir de la licencia de cada dato al generar el sitio. Gráfico: Diplomatica, CC BY 4.0. Datos: cada fuente con su propia licencia, indicada abajo.',
@@ -56,8 +56,8 @@ export const ES = {
   freeH: 'Lo que sigue siendo gratis',
   freeP: 'La licencia no quita nada. El sitio web, la API JSON, el servidor MCP para asistentes de IA y la instantánea abierta siguen siendo gratuitos y sin clave. Una licencia de pago añade derechos, historial y un compromiso de entrega.',
 
-  plansH: "Planes (precios próximamente)",
-  plansNote: "Los precios se anunciarán en el lanzamiento, en dólares estadounidenses al año. Todavía no se puede comprar nada.",
+  plansH: "Planes y precios",
+  plansNote: "Precios de lanzamiento en dólares estadounidenses al año; cuando se muestra un rango, el precio depende del tamaño del equipo y del uso. Próximamente: todavía no se puede comprar nada.",
   plans: {
     team: ['Equipo', 'Uso interno de un equipo: investigación, análisis, evaluación de modelos, paneles.'],
     company: ['Empresa', 'Uso en toda la empresa, con derecho a mostrar y redistribuir los datos dentro de su propio producto.'],
@@ -83,7 +83,7 @@ export const ES = {
   qa: (x) => [
     ['¿Qué es la licencia de datos masivos de Diplomatica?', `Una licencia anual prevista para los datos de países de Diplomatica aptos para reventa, en archivos: ${x.rows} datos sobre ${x.places} lugares de ${x.sources} fuentes, con derechos comerciales por escrito, historial y actualizaciones periódicas.`],
     ['¿Estos datos no son ya gratuitos?', 'Sí. Todos los datos siguen siendo gratuitos en el sitio web, la API, el servidor MCP y la instantánea abierta. La licencia aporta claridad comercial, historial, un calendario de actualizaciones y calendarios laborables, entregados en archivos.'],
-    ['¿Se puede comprar ya?', "Todavía no. Llegará pronto: los precios se anunciarán en el lanzamiento y los términos de la licencia se están redactando. Escríbanos para entrar en la lista de interesados."],
+    ['¿Se puede comprar ya?', "Todavía no. Llegará pronto. Los precios de lanzamiento están en Planes y precios, y los términos de la licencia se están redactando. Escríbanos para entrar en la lista de interesados."],
     ["¿Qué formatos están previstos?", "CSV y Parquet para cada tabla, más JSON Lines para la tabla completa de datos, con un datapackage.json que describe cada columna, un archivo de licencias, un archivo de cambios y sumas de verificación en cada versión."],
     ["¿Cómo están organizados los datos?", "En diez tablas que se unen por un identificador de lugar y una clave de campo: tabla de códigos de países, catálogo de campos, todos los datos con etiquetas e indicadores de calidad, últimos valores con posiciones, una fila por país, panel país por año, promedios regionales, calendarios de días hábiles, archivo de cambios y documentación."],
   ],

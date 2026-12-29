@@ -107,7 +107,7 @@ const ICONS = [
     <section id="files" aria-labelledby="h-files">
       <h2 id="h-files">{B.filesH}</h2>
       <p class="prose">{B.filesP}</p>
-      <PageFigure img={diagram} alt={B.diagramAlt} caption={B.diagramCaption} max={1000}>{B.diagramCredit}</PageFigure>
+      <PageFigure class="bl-fig" img={diagram} alt={B.diagramAlt} caption={B.diagramCaption} max={1000}>{B.diagramCredit}</PageFigure>
       <ul class="bl-files">
         {files.map((f) => (
           <li>
@@ -151,13 +151,13 @@ const ICONS = [
     <section id="rows" aria-labelledby="h-rows">
       <h2 id="h-rows">{B.rowsH}</h2>
       <p class="prose">{B.rowsP}</p>
-      <PageFigure img={rowsImg} alt={B.rowsAlt} caption={B.rowsCaption} max={1000}>{B.rowsCredit}</PageFigure>
+      <PageFigure class="bl-fig" img={rowsImg} alt={B.rowsAlt} caption={B.rowsCaption} max={1000}>{B.rowsCredit}</PageFigure>
     </section>
 
     <section id="sources" aria-labelledby="h-sources">
       <h2 id="h-sources">{B.packH}</h2>
       <p class="prose">{B.packP}</p>
-      <PageFigure img={chart} alt={B.imageAlt} caption={B.imageCaption} max={1000}>{B.imageCredit}</PageFigure>
+      <PageFigure class="bl-fig" img={chart} alt={B.imageAlt} caption={B.imageCaption} max={1000}>{B.imageCredit}</PageFigure>
       <p><a class="bl-btn" href={BULK_SAMPLE_PATH} download>{B.sample(n(sampleKb))}</a> <span class="muted small">{B.sampleNote}</span></p>
       <details class="bl-details">
         <summary>{B.thSource} · {B.thLicense} · {B.thRows} ({n(p.sources.length)})</summary>
@@ -241,7 +241,12 @@ const ICONS = [
   .bl-status { font-size: .88rem; line-height: 1.5; color: #aab9bb; margin: 0; padding: 10px 14px; border-inline-start: 3px solid var(--bl-gold); background: rgba(243,217,164,.06); border-radius: 6px; }
   .bl-status a, .bl-status strong { color: var(--bl-gold); }
   .bl-hero-art { margin: 0; }
-  .bl-hero-art img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .bl-hero-art { margin-inline: auto; width: 100%; }
+  .bl-hero-art img { width: 100%; height: auto; border-radius: 14px; display: block; margin-inline: auto; }
+  /* Drawn figures fill the content width on any screen and sit centred. */
+  .bulkpage .bl-fig { max-width: none !important; width: 100%; margin-inline: auto; text-align: center; }
+  .bulkpage .bl-fig img { width: 100%; height: auto; display: block; margin-inline: auto; }
+  .bulkpage .bl-fig figcaption { text-align: start; }
   .bl-hero-art figcaption { font-size: .75rem; color: #7d969a; margin-top: 6px; }
   .bl-stats { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .bl-stats li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
