@@ -11,6 +11,7 @@ import { cropImagePath, HUB_IMAGE_PATH as FOOD_HUB_IMAGE } from './food-images.j
 import { ADVISORY_MAP_PATH, ALERT_MAP_PATH } from './advisories.js';
 import { CHANGES_MAP_PATH } from './changes.js';
 import { getPairs } from './versus.js';
+import { pairChart, groupChart } from './analysis.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
@@ -80,7 +81,7 @@ export const SITEMAPS = {
   // World Monitor in every language, and the English Security Monitor (security section).
   monitor: () => [['/world-monitor/', 0.7], ...translatedLangs().map((l) => [`/${l}/world-monitor/`, 0.6]), ['/security/monitor/', 0.6]],
   holidays: () => [...holidayYears()].flatMap(([id, ys]) => [...ys.keys()].filter((y) => ys.get(y).rows.length).map((y) => [`/holidays/${id}/${y}/`, 0.7, [holidayImagePath(id, y)]])),
-  groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8]),
+  groups: () => getGroups().filter((g) => groupMembers(g.slug).length).map((g) => [`/groups/${g.slug}/`, 0.8, groupChart(g.slug) ? [groupChart(g.slug).path] : []]),
   lessons: () => [
     ...LESSONS.map((l) => [`/teach/${l.slug}/`, 0.7, lessonImage(l) ? [lessonImage(l).path] : []]),
     ['/teach/quiz/', 0.8],
@@ -109,7 +110,7 @@ export const SITEMAPS = {
     ...TIME_CITIES.map((c) => [`/time/${c.slug}/`, 0.7, mapOf(c.country)]),
   ],
   // Country vs country: the hub and each curated pair.
-  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
+  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...(pairChart(p.slug) ? [pairChart(p.slug).path] : []), ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

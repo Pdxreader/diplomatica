@@ -15,6 +15,7 @@
 import { PRESS_MODIFIED } from './press.js';
 import { getEntities, getEntity, getSources, currentValue } from './data.js';
 import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
+import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups } from './analysis.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
@@ -57,11 +58,13 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/country\/([^/]+)\/(?:security\/)?$/))) return countryUpdated(m[1]);
   if ((m = p.match(/^\/compare\/([^/]+)\/$/))) {
     const pair = getPair(m[1]);
-    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED]);
+    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE]);
   }
   if ((m = p.match(/^\/(?:rank|field)\/([^/]+)\/$/))) return fieldUpdated(m[1]) ?? dataDate();
   if (/^\/(?:finance|currencies|crypto)\//.test(p)) return BUILD_DATE;
-  if (/^\/airports\//.test(p)) return sourceDate('ourairports');
+  // Pages with written analysis also carry the date it was written.
+  if ((m = p.match(/^\/airports\/(?:([^/]+)\/)?$/))) return max([sourceDate('ourairports'), analysisAirports().includes(m[1]) && ANALYSIS_DATE]);
+  if ((m = p.match(/^\/groups\/([^/]+)\/$/))) return max([dataDate(), analysisGroups().includes(m[1]) && ANALYSIS_DATE]);
   if (/^\/holidays\//.test(p) || /^\/business-day-api\//.test(p)) return sourceDate('public-holidays', 'official-holiday-notices', 'cn-state-council-holidays');
   if (/^\/time\//.test(p)) return sourceDate('iana-tz');
   if (/^\/food\//.test(p)) return sourceDate('usda-psd');

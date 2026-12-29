@@ -1,0 +1,29 @@
+---
+// Written analysis on a page (src/i18n/analysis.js): a finding as the heading, three
+// paragraphs, a chart, a "then and now" table, and every source with its licence.
+import PageFigure from '../PageFigure.astro';
+const { v } = Astro.props;
+---
+<section class="section analysis" id={v.id} aria-labelledby="h-analysis">
+  <h2 id="h-analysis">{v.heading}</h2>
+  <div class="prose">{v.paragraphs.map((p) => <p>{p}</p>)}</div>
+  {v.chart && <PageFigure img={v.chart} alt={v.chart.alt} caption={v.chart.caption}><a href={v.chart.path}>SVG</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="external license">CC BY 4.0</a>.</PageFigure>}
+  {v.rows && (
+    <>
+      <h3>{v.tableH}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><td></td>{v.names.map((n) => <th scope="col" class="num">{n}</th>)}</tr></thead>
+          <tbody>{v.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((xs) => <td class="num">{xs.map((c, i) => <span class="tn"><span class="small muted">{r.years[i]}</span> <span>{c}</span></span>)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </>
+  )}
+  <p class="small muted">{v.note} {v.source}{v.series.map((g) => <>{' '}<a href={g.license.url} rel="external license">{g.license.name}</a>: {g.series.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="external">{s.code}</a></>)}.</>)}{v.also.length > 0 && <>{' '}{v.alsoLabel} {v.also.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="external">{s.name}</a></>)}.</>}</p>
+</section>
+<style>
+  .analysis tbody th { background: none; color: inherit; font-size: 1em; font-weight: 400; letter-spacing: normal; text-transform: none; text-align: start; }
+  .analysis .tn { display: block; white-space: nowrap; }
+  .analysis p.small { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .analysis table { font-size: .86rem; } .analysis th, .analysis td { padding: 8px 6px; } }
+</style>

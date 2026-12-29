@@ -3,6 +3,10 @@ import { titleCase } from '../../lib/title-case.js';
 // One alliance or group: its members on a map and in a table with join dates.
 import Base from '../../layouts/Base.astro';
 import { getGroups, groupMembers, getEntities, flagEmoji, nameIn, SITE } from '../../lib/data.js';
+import Analysis from '../../components/analysis/Analysis.astro';
+import { groupAnalysisView } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
+import { drawnImageObject } from '../../lib/page-images.js';
 import { worldMap } from '../../lib/charts.js';
 import { breadcrumbs, dataset } from '../../lib/seo.js';
 
@@ -24,7 +28,10 @@ const qa = [
   ...(newest ? [{ id: 'newest', q: `Which country joined ${g.name} most recently?`, a: `${newest.entity.name} joined ${g.name} on ${longDate(newest.since)}.` }] : []),
   ...(founders.length && dated.length === members.length ? [{ id: 'founders', q: `Who were the first members of ${g.name}?`, a: `${names(founders)} ${founders.length > 1 ? 'were members' : 'was a member'} from ${longDate(founders[0].since)}.` }] : []),
 ];
+// Written analysis with a chart, on the groups in src/lib/analysis.js.
+const analysis = groupAnalysisView(g.slug);
 const jsonld = [
+  ...(analysis ? [{ '@type': 'WebPage', '@id': `${SITE}/groups/${g.slug}/#page`, url: `${SITE}/groups/${g.slug}/`, name: titleCase(title), description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, dateModified: ANALYSIS_DATE > asOf ? ANALYSIS_DATE : asOf, image: drawnImageObject(analysis.chart) }] : []),
   {
     '@type': 'ItemList', '@id': `${SITE}/groups/${g.slug}/#list`, name: `Members of ${g.name}`, numberOfItems: members.length,
     itemListElement: members.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.entity.name, url: `${SITE}/country/${m.entity.id}/` })),
@@ -60,6 +67,7 @@ const others = getGroups().filter((x) => x.slug !== g.slug && groupMembers(x.slu
     </svg>
     <figcaption class="rm-legend"><span><i class="q4"></i>Member ({members.length})</span><span><i class="q-none"></i>Not a member</span></figcaption>
   </figure>
+  {analysis && <Analysis v={analysis} />}
   <h2>All members, in order of joining</h2>
   <div class="table-wrap">
     <table>

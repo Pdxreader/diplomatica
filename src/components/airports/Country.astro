@@ -13,6 +13,9 @@ import { SITE, flagEmoji, nameIn } from '../../lib/data.js';
 import { breadcrumbs, dataset, fitDescription } from '../../lib/seo.js';
 import { airportsIndexable } from '../../lib/index-policy.js';
 import { airportImage, drawnImageObject } from '../../lib/page-images.js';
+import Analysis from '../analysis/Analysis.astro';
+import { airportAnalysisView } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
 import PageFigure from '../PageFigure.astro';
 
 const { lang = 'en', id } = Astro.props;
@@ -44,8 +47,11 @@ const listed = p.airports;
 const map = airportImage(id);
 const mapAlt = map && A.mapAlt(place, n(map.count), map.scope);
 const mapLd = map && drawnImageObject({ ...map, alt: mapAlt, name: A.mapCaption(place), caption: A.mapCaption(place) }, { lang, about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` } });
+// Written analysis, on the places in src/lib/analysis.js.
+const analysis = airportAnalysisView(id, lang);
+const pageModified = analysis && ANALYSIS_DATE > asOf ? ANALYSIS_DATE : asOf;
 const jsonld = [
-  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: asOf,
+  { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: pageModified,
     about: { '@type': 'Place', name: e.name, url: `${SITE}/country/${e.id}/` },
     ...(mapLd ? { primaryImageOfPage: { '@id': mapLd['@id'] }, image: mapLd } : {}) },
   {
@@ -78,6 +84,8 @@ const typeText = (a) => A.type[a.type] ?? a.type;
       {qa.map((x) => <div class="qa" id={x.id}><h2 class="qa-h">{x.q}</h2><p>{x.a}</p></div>)}
     </div>
   </section>
+
+  {analysis && <Analysis v={analysis} />}
 
   <section class="section" aria-labelledby="h-types">
     <h2 id="h-types">{A.countsH}</h2>
