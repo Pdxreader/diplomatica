@@ -58,6 +58,26 @@ export const COUNTRY_PAGES = {
     facts: { gap: 'WLD.l.2024~NGA.l.2024:int', l24: 'NGA.l.2024:dec1', l90: 'NGA.l.1990:dec1', lw: 'WLD.l.2024:dec1', j24: 'NGA.j.2024:int', jw: 'WLD.j.2024:int', p90: 'NGA.p.1990:people', p25: 'NGA.p.2025:people', f90: 'NGA.f.1990:dec', f24: 'NGA.f.2024:dec', g: 'NGA.g.2025^NGA.g.2015:grow', z24: 'NGA.z.2024:pct', zw: 'WLD.z.2024:pct', d18: 'NGA.d.2018:pct', d22: 'NGA.d.2022:pct' },
     check: (v, lowest) => [lowest('people.life_expectancy') === 'nigeria', years(2019, 2025).every((y) => v(`NGA.p.${y}`) > v(`BRA.p.${y}`)), v('NGA.p.2018') < v('BRA.p.2018'), years(1990, 2025).every((y) => y === 2015 || v(`NGA.g.${y}`) < v('NGA.g.2015')), v('NGA.d.2022') > v('NGA.d.2018')],
   },
+  'united-kingdom': {
+    chart: ['g', 'GBR', 'USA', 0],
+    facts: { g0: 'GBR.g.2007^GBR.g.1990:grow', g1: 'GBR.g.2025^GBR.g.2007:grow', us: 'USA.g.2025^USA.g.2007:grow', r07: 'GBR.g.2007/USA.g.2007:pct', r25: 'GBR.g.2025/USA.g.2025:pct', m: 'GBR.m.2025^GBR.m.2007:grow', pop: 'GBR.p.2025~GBR.p.2007:people', f24: 'GBR.f.2024:dec', mig: 'GBR.i.2016+2025:people', w: 'GBR.w.2025^GBR.w.2007:grow', c90: 'GBR.c.1990:dec1', c24: 'GBR.c.2024:dec1', k90: 'GBR.k.1990:pct', k25: 'GBR.k.2025:pct' },
+    check: (v) => [v('GBR.g.2025') / v('GBR.g.2007') < 1.1, v('GBR.w.2025') / v('GBR.w.2007') < 1.1, v('GBR.c.2022') > v('WLD.c.2022'), years(2023, 2024).every((y) => v(`GBR.c.${y}`) < v(`WLD.c.${y}`)), v('GBR.f.2024') < 2.1],
+  },
+  mexico: {
+    chart: ['d', 'MEX', 'WLD', 0],
+    facts: { d92: 'MEX.d.1992:pct', d98: 'MEX.d.1998:pct', d24: 'MEX.d.2024:pct1', g: 'MEX.g.2025^MEX.g.2000:grow', gw: 'WLD.g.2025^WLD.g.2000:grow', r90: 'MEX.g.1990^WLD.g.1990:grow', q00: 'MEX.q.2000:dec1', q24: 'MEX.q.2024:dec1', uq: 'USA.q.2024:dec1', f90: 'MEX.f.1990:dec', f24: 'MEX.f.2024:dec', o90: 'MEX.o.1990:pct', o25: 'MEX.o.2025:pct', l19: 'MEX.l.2019:dec1', l21: 'MEX.l.2021:dec1' },
+    check: (v) => [v('MEX.d.2024') < 2, v('MEX.d.1998') > v('MEX.d.1992'), v('MEX.g.2025') / v('MEX.g.2000') < 1.1, v('MEX.g.2025') > v('MEX.g.2000'), Math.abs(v('MEX.g.2025') / v('WLD.g.2025') - 1) < 0.01, Math.abs(v('MEX.q.2024') - v('USA.q.2024')) < 1.5, v('MEX.l.2022') < v('MEX.l.2019'), v('MEX.l.2023') > v('MEX.l.2019')],
+  },
+  indonesia: {
+    chart: ['u', 'IDN', 'WLD', 0],
+    facts: { u90: 'IDN.u.1990:pct', u25: 'IDN.u.2025:pct', a90: 'IDN.a.1990:pct', a25: 'IDN.a.2025:pct', z91: 'IDN.z.1991:pct', fall: 'IDN.g.1998^IDN.g.1997:grow', g25: 'IDN.g.2025:usd', r25: 'IDN.g.2025/WLD.g.2025:pct', r90: 'IDN.g.1990/WLD.g.1990:pct', k02: 'IDN.k.2002:pct', k25: 'IDN.k.2025:pct', c90: 'IDN.c.1990:dec1', c24: 'IDN.c.2024:dec1', cw: 'WLD.c.2024:dec1', f24: 'IDN.f.2024:dec' },
+    check: (v) => [v('IDN.u.2020') < v('WLD.u.2020'), years(2021, 2025).every((y) => v(`IDN.u.${y}`) > v(`WLD.u.${y}`)), v('IDN.z.2024') > 99, v('IDN.g.2004') < v('IDN.g.1997'), v('IDN.g.2005') > v('IDN.g.1997'), Math.abs(v('IDN.g.2025') / v('IDN.g.2005') - 2) < 0.2, years(1990, 2025).every((y) => v(`IDN.k.${y}`) <= v('IDN.k.2002')), v('IDN.c.2024') < v('WLD.c.2024'), Math.abs(v('IDN.f.2024') - 2.1) < 0.06],
+  },
+  egypt: {
+    chart: ['f', 'EGY', 'WLD', 0],
+    facts: { p90: 'EGY.p.1990:people', p25: 'EGY.p.2025:people', e91: 'EGY.e.1991:pct', e25: 'EGY.e.2025:pct', ew: 'WLD.e.2025:pct', wt: 'EGY.w.2025/EGY.w.1991:times', f90: 'EGY.f.1990:dec', f06: 'EGY.f.2006:dec', f15: 'EGY.f.2015:dec', f24: 'EGY.f.2024:dec', n22: 'EGY.n.2022:money', n25: 'EGY.n.2025:money', m: 'EGY.m.2025^EGY.m.2022:grow', u25: 'EGY.u.2025:pct', uw90: 'WLD.u.1990:pct', uw25: 'WLD.u.2025:pct' },
+    check: (v) => [Math.abs(v('EGY.p.2025') / v('EGY.p.1990') - 2) < 0.1, v('EGY.e.2025') < 50, Math.abs(v('EGY.e.2025') - v('EGY.e.1991')) < 1.5, years(2007, 2015).every((y) => v(`EGY.f.${y}`) >= v(`EGY.f.${y - 1}`)), v('EGY.f.2024') < v('EGY.f.2006'), v('EGY.n.2025') < v('EGY.n.2022'), v('EGY.m.2025') > v('EGY.m.2022'), Math.abs(v('EGY.u.2025') - v('EGY.u.1990')) < 1],
+  },
 };
 
 export const GUIDE_PAGES = {
@@ -93,5 +113,7 @@ export const PLACE_SOURCES = {
   france: [['Ember, Yearly Electricity Data', 'https://ember-energy.org/data/yearly-electricity-data/']],
   richest: [['US Energy Information Administration, Guyana', 'https://www.eia.gov/todayinenergy/detail.php?id=62103']],
   lifeexp: [['Lesotho Population-based HIV Impact Assessment, 2016 to 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8064033']],
+  'united-kingdom': [['Ember, The UK’s journey to a coal power phase-out', 'https://ember-energy.org/latest-insights/the-uks-journey-to-a-coal-power-phase-out']],
+  egypt: [['Al Jazeera, Egypt strikes expanded $8bn deal with the IMF, March 2024', 'https://www.aljazeera.com/news/2024/3/6/egypt-strikes-expanded-8-billion-deal-with-the-imf']],
   poverty: [['Himanshu, The India Forum, 2025', 'https://www.theindiaforum.in/economy/what-lies-behind-world-banks-estimates-low-poverty-and-inequality-india']],
 };

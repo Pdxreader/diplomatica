@@ -3,7 +3,7 @@
 // src/lib/analysis-places.js. Every language file has the same keys and tokens.
 export default {
   world: 'the world average',
-  metric: { n: 'GDP at market exchange rates', p: 'Population', x: 'Exports as a share of GDP', c: 'Carbon dioxide emissions per person', d: 'People in extreme poverty' },
+  metric: { n: 'GDP at market exchange rates', p: 'Population', x: 'Exports as a share of GDP', c: 'Carbon dioxide emissions per person', d: 'People in extreme poverty', u: 'People living in cities' },
   countries: {
     india: ['Incomes in India have more than quadrupled since 1990, yet are still under half the world average',
       'GDP per person in India was {r90} of the world average in 1990. By 2025 it was {r25}. The Indian figure is {gt} times what it was, after inflation.',
@@ -45,6 +45,22 @@ export default {
       'A child born in Nigeria in 2024 could expect to live {l24} years. That is up from {l90} in 1990, but the world average is {lw}. Early deaths weigh heavily on the figure: {j24} of every 1,000 babies die before their first birthday, against {jw} worldwide.',
       'Even so, the population has grown from {p90} in 1990 to {p25} in 2025. It passed Brazil\'s in 2019. Women have {f24} children on average, down from {f90} in 1990.',
       'Incomes have not kept up. GDP per person peaked in 2015 and was {g} lower in 2025. The share of people living on less than $3.00 a day rose from {d18} in 2018 to {d22} in 2022, and {z24} of people have electricity, against {zw} worldwide.'],
+    'united-kingdom': ['The United Kingdom got richer fast until 2007, and has barely grown per person since',
+      'GDP per person, after inflation, rose {g0} between 1990 and 2007. In the 18 years after that it rose {g1}. The United States managed {us} over the same 18 years, so the British figure slipped from {r07} of the American one to {r25}.',
+      'The economy as a whole did grow, by {m} since 2007, but it is shared among {pop} more people. Births do not explain that: women have {f24} children on average. Migration does. Over the ten years to 2025, {mig} more people moved in than moved out. Output per worker rose only {w} since 2007.',
+      "What did change is the air. Emissions fell from {c90} tonnes of carbon dioxide per person in 1990 to {c24} in 2024, and have been below the world average since 2023. Coal made 39% of the country's electricity in 2012. The last coal plant closed in September 2024. Factories also matter less now: manufacturing went from {k90} of GDP to {k25}."],
+    mexico: ['Extreme poverty has almost disappeared in Mexico, even though incomes have barely grown since 2000',
+      'In 1992, {d92} of people in Mexico lived on less than $3.00 a day. The peso crisis pushed that to {d98} by 1998. In 2024 it was {d24}. Growth alone does not explain it. GDP per person, after inflation, is only {g} higher than in 2000, while the world average rose {gw}. Mexico was {r90} above that average in 1990. Now it is level with it.',
+      'Income is shared more evenly than it was. The Gini index, where higher means more unequal, fell from {q00} in 2000 to {q24} in 2024. That puts Mexico about level with the United States ({uq}).',
+      "Mexico is also changing in ways that take longer to show. Women had {f90} children on average in 1990 and {f24} in 2024, and people aged 65 and over went from {o90} of the population to {o25}. Life expectancy fell from {l19} years in 2019 to {l21} in 2021, one of the pandemic's harder blows, and was back above its old level by 2023."],
+    indonesia: ['Indonesia went from mostly rural to mostly urban in one generation',
+      'In 1990, {u90} of people in Indonesia lived in cities. In 2025 it was {u25}, and the country has been more urban than the world average since 2021. Farming shrank from {a90} of GDP to {a25}. In 1991 about half the population had electricity ({z91}). Now almost everyone does.',
+      'The road was not smooth. In 1998, during the Asian financial crisis, GDP per person fell {fall} in a single year, and it took until 2005 to get back to where it had been. Since 2005 it has roughly doubled. At {g25}, it is {r25} of the world average, up from {r90} in 1990.',
+      'Factories did not carry this later growth. Manufacturing peaked at {k02} of GDP in 2002 and is {k25} now. Emissions have risen from {c90} tonnes of carbon dioxide per person to {c24}, still below the world average of {cw}. Women have {f24} children on average, about what it takes to keep a population steady.'],
+    egypt: ['Egypt has twice as many people as in 1990, and fewer than half of its adults have a job',
+      'The population grew from {p90} in 1990 to {p25} in 2025. The share of people aged 15 and over with a job has hardly moved: {e91} in 1991 and {e25} in 2025, against {ew} worldwide. Incomes rose because each worker produces more, {wt} times as much as in 1991.',
+      'Births did not simply fall. Women had {f90} children on average in 1990 and {f06} in 2006. Then the figure climbed for years, to {f15} in 2015, before dropping to {f24} in 2024. Those extra births are now children and teenagers who will need jobs of their own.',
+      'In dollars the economy looks smaller than it was, down from {n22} in 2022 to {n25} in 2025. Measured by what it actually produces, it grew {m} in those years. The difference is the currency: the pound lost value, and in March 2024 the central bank let it trade freely. One thing has hardly changed at all. About {u25} of people live in cities, as in 1990, while the world went from {uw90} to {uw25}.'],
   },
   guides: {
     economies: ['The US share of the world economy is the same as in 1990. China\'s is ten times bigger',

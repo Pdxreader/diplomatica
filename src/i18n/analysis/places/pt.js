@@ -1,7 +1,7 @@
 // Written analysis on country pages and list guides, Portuguese (Brazil) (see en.js).
 export default {
   world: 'a média mundial',
-  metric: { n: 'PIB a taxas de câmbio de mercado', p: 'População', x: 'Exportações em proporção do PIB', c: 'Emissões de dióxido de carbono por pessoa', d: 'Pessoas em extrema pobreza' },
+  metric: { n: 'PIB a taxas de câmbio de mercado', p: 'População', x: 'Exportações em proporção do PIB', c: 'Emissões de dióxido de carbono por pessoa', d: 'Pessoas em extrema pobreza', u: 'Pessoas que vivem em cidades' },
   countries: {
     india: ['A renda da Índia mais que quadruplicou desde 1990, mas ainda não chega à metade da média mundial',
       'Em 1990, o PIB por pessoa da Índia equivalia a {r90} da média mundial. Em 2025, era {r25}. Descontada a inflação, o número indiano é {gt} vezes o daquela época.',
@@ -43,6 +43,22 @@ export default {
       'Uma criança nascida na Nigéria em 2024 podia esperar viver {l24} anos. É mais do que os {l90} de 1990, mas a média mundial é {lw}. As mortes precoces pesam muito: {j24} de cada 1.000 bebês morrem antes de completar um ano, contra {jw} no mundo.',
       'Mesmo assim, a população cresceu de {p90} em 1990 para {p25} em 2025. Passou a do Brasil em 2019. As mulheres têm em média {f24} filhos, contra {f90} em 1990.',
       'A renda não acompanhou. O PIB por pessoa chegou ao máximo em 2015 e estava {g} menor em 2025. A parcela de pessoas que vivem com menos de 3 dólares por dia subiu de {d18} em 2018 para {d22} em 2022, e {z24} das pessoas têm eletricidade, contra {zw} no mundo.'],
+    'united-kingdom': ['O Reino Unido enriqueceu rápido até 2007 e quase não cresceu por pessoa desde então',
+      'Descontada a inflação, o PIB por pessoa subiu {g0} entre 1990 e 2007. Nos 18 anos seguintes, subiu {g1}. Os Estados Unidos conseguiram {us} nesses mesmos 18 anos, e o número britânico passou de {r07} do americano para {r25}.',
+      'A economia como um todo cresceu, {m} desde 2007, mas é dividida entre {pop} de pessoas a mais. Os nascimentos não explicam isso: as mulheres têm em média {f24} filho. A migração explica. Nos dez anos até 2025, chegaram {mig} de pessoas a mais do que saíram. A produção por trabalhador subiu só {w} desde 2007.',
+      'O que mudou foi o ar. As emissões caíram de {c90} toneladas de dióxido de carbono por pessoa em 1990 para {c24} em 2024 e estão abaixo da média mundial desde 2023. O carvão gerava 39% da eletricidade do país em 2012. A última usina a carvão fechou em setembro de 2024. As fábricas também pesam menos: a indústria de transformação foi de {k90} do PIB para {k25}.'],
+    mexico: ['A extrema pobreza quase desapareceu no México, embora a renda mal tenha crescido desde 2000',
+      'Em 1992, {d92} das pessoas no México viviam com menos de 3 dólares por dia. A crise do peso levou essa parcela a {d98} em 1998. Em 2024, eram {d24}. O crescimento sozinho não explica isso. Descontada a inflação, o PIB por pessoa é só {g} maior do que em 2000, enquanto a média mundial subiu {gw}. Em 1990, o México estava {r90} acima dessa média. Agora está no mesmo nível.',
+      'A renda está mais bem distribuída do que antes. O índice de Gini, em que mais alto significa mais desigual, caiu de {q00} em 2000 para {q24} em 2024. Isso deixa o México mais ou menos no nível dos Estados Unidos ({uq}).',
+      'O México também muda em coisas que demoram mais a aparecer. As mulheres tinham em média {f90} filhos em 1990 e {f24} em 2024, e as pessoas de 65 anos ou mais foram de {o90} da população para {o25}. A expectativa de vida caiu de {l19} anos em 2019 para {l21} em 2021, um dos golpes mais duros da pandemia, e em 2023 já passava do nível anterior.'],
+    indonesia: ['A Indonésia passou de um país sobretudo rural a um país sobretudo urbano em uma geração',
+      'Em 1990, {u90} das pessoas na Indonésia viviam em cidades. Em 2025, eram {u25}, e o país é mais urbano que a média mundial desde 2021. A agricultura encolheu de {a90} do PIB para {a25}. Em 1991, cerca de metade da população tinha eletricidade ({z91}). Hoje quase todos têm.',
+      'O caminho não foi tranquilo. Em 1998, durante a crise financeira asiática, o PIB por pessoa caiu {fall} em um só ano e só voltou ao nível anterior em 2005. Desde 2005, mais ou menos dobrou. Com {g25}, equivale a {r25} da média mundial, contra {r90} em 1990.',
+      'As fábricas não puxaram esse crescimento mais recente. A indústria de transformação chegou ao máximo de {k02} do PIB em 2002 e hoje é {k25}. As emissões subiram de {c90} tonelada de dióxido de carbono por pessoa para {c24}, ainda abaixo da média mundial de {cw}. As mulheres têm em média {f24} filhos, mais ou menos o necessário para manter uma população estável.'],
+    egypt: ['O Egito tem o dobro da população de 1990, e menos da metade dos adultos tem trabalho',
+      'A população cresceu de {p90} em 1990 para {p25} em 2025. A parcela de pessoas de 15 anos ou mais com trabalho quase não mudou: {e91} em 1991 e {e25} em 2025, contra {ew} no mundo. A renda subiu porque cada trabalhador produz mais, {wt} vezes o que produzia em 1991.',
+      'Os nascimentos não só caíram. As mulheres tinham em média {f90} filhos em 1990 e {f06} em 2006. Depois o número subiu durante anos, até {f15} em 2015, antes de cair para {f24} em 2024. Quem nasceu nessa alta é hoje criança ou adolescente e vai precisar de trabalho.',
+      'Em dólares, a economia parece menor do que era: foi de {n22} em 2022 para {n25} em 2025. Medida pelo que de fato produz, cresceu {m} nesses anos. A diferença é a moeda: a libra perdeu valor e, em março de 2024, o banco central deixou que ela fosse negociada livremente. Uma coisa quase não mudou. Cerca de {u25} das pessoas vivem em cidades, como em 1990, enquanto o mundo foi de {uw90} para {uw25}.'],
   },
   guides: {
     economies: ['O peso dos Estados Unidos na economia mundial é o mesmo de 1990. O da China é dez vezes maior',

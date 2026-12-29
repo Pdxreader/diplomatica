@@ -276,14 +276,15 @@ const TITLES = {
   x: ['Exports', 'Goods and services sold abroad, percent of GDP'],
   c: ['Carbon dioxide per person', 'Tonnes a year emitted inside the country, land use left out'],
   f: ['Children per woman', 'Total fertility rate'],
+  u: ['People living in cities', 'Percent of the population, as each country defines a city'],
   d: ['Extreme poverty', 'Percent of people living on less than $3.00 a day (2021 prices, purchasing power parity)'],
 };
 const AXIS = {
   n: [1e12, (v) => `$${Number(v.toFixed(1))}T`], p: [1e6, (v) => `${Math.round(v).toLocaleString('en-US')}M`], m: [1e12, (v) => `$${v.toFixed(0)}T`],
-  g: [1, (v) => `$${Math.round(v).toLocaleString('en-US')}`], o: [1, (v) => `${Math.round(v)}%`], x: [1, (v) => `${Math.round(v)}%`], d: [1, (v) => `${Number(v.toFixed(1))}%`],
-  c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => String(Number(v.toFixed(2)))], l: [1, (v) => String(Number(v.toFixed(1)))],
+  g: [1, (v) => `$${Math.round(v).toLocaleString('en-US')}`], o: [1, (v) => `${Math.round(v)}%`], x: [1, (v) => `${Math.round(v)}%`], u: [1, (v) => `${Math.round(v)}%`], d: [1, (v) => `${Number(v.toFixed(1))}%`],
+  c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => v.toLocaleString('en-US', { maximumFractionDigits: 2 })], l: [1, (v) => String(Number(v.toFixed(1)))],
 };
-const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty' };
+const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty', u: 'urban-population' };
 const PLACE_FILE = { economies: 'largest-economies', richest: 'richest-countries', populous: 'most-populous-countries', lifeexp: 'life-expectancy-by-country', poverty: 'poverty-by-country' };
 const slugOf = (iso) => entityOf(iso)?.id ?? 'world';
 export function placeChart(kind, id) {

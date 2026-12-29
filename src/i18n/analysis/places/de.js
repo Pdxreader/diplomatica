@@ -1,7 +1,7 @@
 // Written analysis on country pages and list guides, German (see en.js).
 export default {
   world: 'der Weltdurchschnitt',
-  metric: { n: 'BIP zu Marktwechselkursen', p: 'Bevölkerung', x: 'Exporte im Verhältnis zum BIP', c: 'Kohlendioxid-Ausstoß pro Kopf', d: 'Menschen in extremer Armut' },
+  metric: { n: 'BIP zu Marktwechselkursen', p: 'Bevölkerung', x: 'Exporte im Verhältnis zum BIP', c: 'Kohlendioxid-Ausstoß pro Kopf', d: 'Menschen in extremer Armut', u: 'Menschen, die in Städten leben' },
   countries: {
     india: ['Indiens Einkommen hat sich seit 1990 mehr als vervierfacht, liegt aber noch unter der Hälfte des Weltdurchschnitts',
       '1990 lag das BIP pro Kopf in Indien bei {r90} des Weltdurchschnitts. 2025 waren es {r25}. Ohne Inflation ist der indische Wert heute {gt}-mal so hoch wie damals.',
@@ -43,6 +43,22 @@ export default {
       'Ein Kind, das 2024 in Nigeria geboren wurde, konnte mit {l24} Lebensjahren rechnen. Das ist mehr als 1990 ({l90}), aber der Weltdurchschnitt liegt bei {lw}. Frühe Todesfälle drücken den Wert stark: Von 1.000 Babys sterben {j24} vor dem ersten Geburtstag, weltweit sind es {jw}.',
       'Trotzdem wuchs die Bevölkerung von {p90} im Jahr 1990 auf {p25} im Jahr 2025. 2019 überholte sie die Brasiliens. Frauen bekommen im Schnitt {f24} Kinder, 1990 waren es {f90}.',
       'Die Einkommen hielten nicht mit. Das BIP pro Kopf erreichte 2015 seinen Höchststand und lag 2025 um {g} darunter. Der Anteil der Menschen, die von weniger als 3 Dollar am Tag leben, stieg von {d18} im Jahr 2018 auf {d22} im Jahr 2022. Strom haben {z24} der Menschen, weltweit sind es {zw}.'],
+    'united-kingdom': ['Das Vereinigte Königreich wurde bis 2007 schnell reicher und ist pro Kopf seitdem kaum gewachsen',
+      'Ohne Inflation stieg das BIP pro Kopf zwischen 1990 und 2007 um {g0}. In den 18 Jahren danach stieg es um {g1}. Die Vereinigten Staaten schafften in denselben 18 Jahren {us}, und der britische Wert fiel von {r07} des amerikanischen auf {r25}.',
+      'Die Wirtschaft insgesamt ist seit 2007 um {m} gewachsen, verteilt sich aber auf {pop} mehr Menschen. An den Geburten liegt das nicht: Frauen bekommen im Schnitt {f24} Kinder. Es liegt an der Zuwanderung. In den zehn Jahren bis 2025 kamen {mig} Menschen mehr ins Land, als es verließen. Die Leistung pro Beschäftigten stieg seit 2007 nur um {w}.',
+      'Verändert hat sich die Luft. Der Ausstoß sank von {c90} Tonnen Kohlendioxid pro Kopf im Jahr 1990 auf {c24} im Jahr 2024 und liegt seit 2023 unter dem Weltdurchschnitt. Kohle lieferte 2012 noch 39 % des Stroms. Das letzte Kohlekraftwerk schloss im September 2024. Auch Fabriken zählen weniger: Das verarbeitende Gewerbe ging von {k90} des BIP auf {k25} zurück.'],
+    mexico: ['Extreme Armut ist in Mexiko fast verschwunden, obwohl die Einkommen seit 2000 kaum gewachsen sind',
+      '1992 lebten {d92} der Menschen in Mexiko von weniger als 3 Dollar am Tag. Die Peso-Krise trieb den Anteil bis 1998 auf {d98}. 2024 waren es {d24}. Wachstum allein erklärt das nicht. Ohne Inflation ist das BIP pro Kopf nur {g} höher als 2000, während der Weltdurchschnitt um {gw} stieg. 1990 lag Mexiko {r90} über diesem Durchschnitt. Heute liegt es gleichauf.',
+      'Das Einkommen ist gleichmäßiger verteilt als früher. Der Gini-Index, bei dem ein höherer Wert mehr Ungleichheit bedeutet, sank von {q00} im Jahr 2000 auf {q24} im Jahr 2024. Damit liegt Mexiko ungefähr auf dem Niveau der Vereinigten Staaten ({uq}).',
+      'Mexiko verändert sich auch auf eine Weise, die sich erst später zeigt. Frauen bekamen 1990 im Schnitt {f90} Kinder und 2024 {f24}, und der Anteil der Menschen ab 65 stieg von {o90} auf {o25}. Die Lebenserwartung fiel von {l19} Jahren im Jahr 2019 auf {l21} im Jahr 2021, einer der härteren Schläge der Pandemie, und lag 2023 wieder über dem alten Stand.'],
+    indonesia: ['Indonesien wurde in einer Generation vom Land der Dörfer zum Land der Städte',
+      '1990 lebten {u90} der Menschen in Indonesien in Städten. 2025 waren es {u25}, und seit 2021 ist das Land stärker verstädtert als der Weltdurchschnitt. Die Landwirtschaft schrumpfte von {a90} des BIP auf {a25}. 1991 hatte etwa die Hälfte der Bevölkerung Strom ({z91}). Heute haben ihn fast alle.',
+      'Der Weg war nicht glatt. 1998, während der Asienkrise, brach das BIP pro Kopf in einem einzigen Jahr um {fall} ein, und erst 2005 war der alte Stand wieder erreicht. Seit 2005 hat es sich ungefähr verdoppelt. Mit {g25} liegt es bei {r25} des Weltdurchschnitts, 1990 waren es {r90}.',
+      'Die Fabriken haben dieses spätere Wachstum nicht getragen. Das verarbeitende Gewerbe erreichte 2002 mit {k02} des BIP seinen Höchststand und liegt heute bei {k25}. Der Ausstoß stieg von {c90} Tonnen Kohlendioxid pro Kopf auf {c24} und liegt noch unter dem Weltdurchschnitt von {cw}. Frauen bekommen im Schnitt {f24} Kinder, ungefähr so viele, wie eine stabile Bevölkerung braucht.'],
+    egypt: ['Ägypten hat doppelt so viele Einwohner wie 1990, und weniger als die Hälfte der Erwachsenen hat eine Arbeit',
+      'Die Bevölkerung wuchs von {p90} im Jahr 1990 auf {p25} im Jahr 2025. Der Anteil der Beschäftigten unter den Menschen ab 15 Jahren hat sich kaum bewegt: {e91} im Jahr 1991 und {e25} im Jahr 2025, weltweit sind es {ew}. Die Einkommen stiegen, weil jeder Beschäftigte mehr erwirtschaftet, {wt}-mal so viel wie 1991.',
+      'Die Geburten gingen nicht einfach zurück. Frauen bekamen 1990 im Schnitt {f90} Kinder und 2006 {f06}. Dann stieg der Wert jahrelang, bis auf {f15} im Jahr 2015, bevor er bis 2024 auf {f24} fiel. Wer in dieser Zeit zusätzlich geboren wurde, ist heute Kind oder Jugendlicher und wird eine eigene Arbeit brauchen.',
+      'In Dollar sieht die Wirtschaft kleiner aus als früher: Sie ging von {n22} im Jahr 2022 auf {n25} im Jahr 2025 zurück. Gemessen an dem, was sie tatsächlich herstellt, wuchs sie in dieser Zeit um {m}. Der Unterschied liegt an der Währung: Das Pfund verlor an Wert, und im März 2024 gab die Zentralbank den Handel frei. Eines hat sich kaum verändert. Etwa {u25} der Menschen leben in Städten, wie schon 1990, während der Wert weltweit von {uw90} auf {uw25} stieg.'],
   },
   guides: {
     economies: ['Der Anteil der USA an der Weltwirtschaft ist so groß wie 1990. Der Anteil Chinas ist zehnmal so groß',

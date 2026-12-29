@@ -100,7 +100,7 @@ export function placeAnalysisView(kind, id, lang = 'en') {
   return {
     ...v, also: a.also,
     chart: { ...c, alt: ui.chartAlt(ui.metric[c.metric], ...names, c.from, c.to), caption, name: caption },
-    // The largest-economies text mixes market and price-adjusted GDP and says which is which.
+    // Texts that also use market GDP say in words which measure each figure is.
     note: a.series.some((s) => ['g', 'm', 'w', 'h'].includes(s.key)) && !a.series.some((s) => s.key === 'n') ? ui.note : '', source: ui.source(day(lang, longRun().retrieved_at)), series: seriesByLicense(a.series),
   };
 }

@@ -17,7 +17,7 @@ const SERIES = {
 };
 const PAIRS = ['ESP', 'ITA', 'RUS', 'UKR', 'BRA', 'MEX', 'CHN', 'JPN', 'DEU', 'POL', 'PRK', 'KOR', 'AUT', 'ARG', 'CHL', 'PRT', 'USA'];
 // Countries with written analysis on their own page, and the world total they are set against.
-const COUNTRIES = ['IND', 'FRA', 'GBR', 'SAU', 'NGA', 'EGY', 'IDN', 'WLD'];
+const COUNTRIES = ['IND', 'FRA', 'GBR', 'SAU', 'NGA', 'EGY', 'IDN', 'MEX', 'WLD'];
 // Countries the list guides name, in the series each guide uses.
 const GUIDES = { g: 'IRL SGP NOR GUY CHE LUX QAT ARE', h: 'IRL SGP NOR GUY CHE LUX QAT ARE', p: 'PAK NGA BGD ETH COD PHL VNM', l: 'ETH RWA CHE NGA LSO BGD', d: 'BGD ETH VNM COD MDG KEN PAK', n: 'NGA' };
 const GROUPS = 'AUS CAN FRA IND IDN SAU ZAF TUR GBR EGY ETH IRN ARE ALB BEL BGR HRV CZE DNK EST FIN GRC HUN ISL LVA LTU LUX MNE NLD MKD NOR ROU SVK SVN SWE CYP IRL MLT WLD'.split(' ');
