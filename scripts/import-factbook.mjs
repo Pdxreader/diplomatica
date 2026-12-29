@@ -9,6 +9,7 @@
 //
 // Usage: node scripts/import-factbook.mjs [path-to-factbook.json-checkout]
 
+import { latestPeriod } from './lib/period.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,23 +106,6 @@ function headline(node) {
   if (keys.includes('name')) return headline(node.name);
   if (keys.length === 1) return headline(node[keys[0]]);
   return null;
-}
-
-// The latest year a field describes, from "(2024 est.)" or year-suffixed keys. Ignores far-future dates.
-function latestPeriod(node) {
-  const years = [];
-  const walk = (n, k = '') => {
-    const km = k.match(/\b((?:19|20)\d{2})\s*$/);
-    if (km) years.push(+km[1]);
-    if (typeof n === 'string') {
-      for (const m of n.matchAll(/\((?:[^()]*?\b)?((?:19|20)\d{2})(?:\s*est\.?)?\)/g)) years.push(+m[1]);
-    } else if (n && typeof n === 'object') {
-      for (const [ck, cv] of Object.entries(n)) walk(cv, ck);
-    }
-  };
-  walk(node);
-  const valid = years.filter((y) => y <= 2026);
-  return valid.length ? String(Math.max(...valid)) : null;
 }
 
 // If every sub-key of a field ends in a year, returns one part per year; otherwise null.
@@ -242,7 +226,7 @@ function main() {
           const f = catalog.get(key);
           f.count += 1;
           // A value holding several years ("... 2024", "... 2023") becomes one observation per year.
-          const parts = splitYears(node) ?? [{ node, period: latestPeriod(node) }];
+          const parts = splitYears(node) ?? [{ node, period: latestPeriod(node, key) }];
           for (const part of parts) {
             const value = normalizeNode(part.node);
             if (part.note) value.note = part.note;
