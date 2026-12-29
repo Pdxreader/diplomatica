@@ -78,6 +78,31 @@ export const COUNTRY_PAGES = {
     facts: { p90: 'EGY.p.1990:people', p25: 'EGY.p.2025:people', e91: 'EGY.e.1991:pct', e25: 'EGY.e.2025:pct', ew: 'WLD.e.2025:pct', wt: 'EGY.w.2025/EGY.w.1991:times', f90: 'EGY.f.1990:dec', f06: 'EGY.f.2006:dec', f15: 'EGY.f.2015:dec', f24: 'EGY.f.2024:dec', n22: 'EGY.n.2022:money', n25: 'EGY.n.2025:money', m: 'EGY.m.2025^EGY.m.2022:grow', u25: 'EGY.u.2025:pct', uw90: 'WLD.u.1990:pct', uw25: 'WLD.u.2025:pct' },
     check: (v) => [Math.abs(v('EGY.p.2025') / v('EGY.p.1990') - 2) < 0.1, v('EGY.e.2025') < 50, Math.abs(v('EGY.e.2025') - v('EGY.e.1991')) < 1.5, years(2007, 2015).every((y) => v(`EGY.f.${y}`) >= v(`EGY.f.${y - 1}`)), v('EGY.f.2024') < v('EGY.f.2006'), v('EGY.n.2025') < v('EGY.n.2022'), v('EGY.m.2025') > v('EGY.m.2022'), Math.abs(v('EGY.u.2025') - v('EGY.u.1990')) < 1],
   },
+  bangladesh: {
+    chart: ['s', 'BGD', 'PAK', 0],
+    facts: { s90: 'BGD.s.1990:pct', s12: 'BGD.s.2012:pct', s22: 'BGD.s.2022:pct', s25: 'BGD.s.2025:pct', i07: 'BGD.i.2007:left', i25: 'BGD.i.2025:left', gt: 'BGD.g.2025/BGD.g.2000:times', r00: 'BGD.g.2000/WLD.g.2000:pct', r25: 'BGD.g.2025/WLD.g.2025:pct', k90: 'BGD.k.1990:pct', k25: 'BGD.k.2025:pct', kw: 'WLD.k.2025:pct', x12: 'BGD.x.2012:pct', x25: 'BGD.x.2025:pct', j90: 'BGD.j.1990:int', j24: 'BGD.j.2024:int', jw: 'WLD.j.2024:int', f90: 'BGD.f.1990:dec', f24: 'BGD.f.2024:dec', z91: 'BGD.z.1991:pct' },
+    check: (v) => [years(1990, 2025).every((y) => v(`BGD.s.${y}`) <= v('BGD.s.2012') && v(`BGD.x.${y}`) <= v('BGD.x.2012')), v('BGD.s.2025') > v('BGD.s.2022'), v('BGD.i.2025') > v('BGD.i.2007'), v('BGD.j.1990') > v('WLD.j.1990'), v('BGD.j.2024') < v('WLD.j.2024'), v('BGD.k.2025') > v('WLD.k.2025'), v('BGD.z.2024') > 99],
+  },
+  ukraine: {
+    chart: ['p', 'UKR', 'POL', 0],
+    facts: { p90: 'UKR.p.1990:people', p21: 'UKR.p.2021:people', p23: 'UKR.p.2023:people', p25: 'UKR.p.2025:people', out: 'UKR.i.2022:left', back: 'UKR.i.2024+2025:people', fall: 'UKR.p.2025^UKR.p.1990:grow', pl: 'POL.p.2025^POL.p.1990:grow', f90: 'UKR.f.1990:dec', f21: 'UKR.f.2021:dec', f24: 'UKR.f.2024:dec', o90: 'UKR.o.1990:pct', o25: 'UKR.o.2025:pct', n21: 'UKR.n.2021:money', n25: 'UKR.n.2025:money', m: 'UKR.m.2025^UKR.m.2021:grow', r: 'UKR.g.2025/UKR.g.1990:pct', k92: 'UKR.k.1992:pct', k25: 'UKR.k.2025:pct' },
+    check: (v) => [years(1994, 2023).every((y) => v(`UKR.p.${y}`) < v(`UKR.p.${y - 1}`)), v('UKR.p.2025') > v('UKR.p.2023'), v('POL.p.2025') < v('POL.p.1990'), v('UKR.p.1990') - v('UKR.p.2021') > v('UKR.p.2021') - v('UKR.p.2025'), v('UKR.n.2025') > v('UKR.n.2021'), v('UKR.m.2025') < v('UKR.m.2021'), years(1991, 2025).every((y) => v(`UKR.g.${y}`) < v('UKR.g.1990')), v('UKR.f.2024') < 1],
+  },
+  iceland: {
+    chart: ['p', 'ISL', 'LUX', 0],
+    facts: { p90: 'ISL.p.1990:people', p25: 'ISL.p.2025:people', up: 'ISL.p.2025^ISL.p.1990:grow', add: 'ISL.p.2025~ISL.p.2015:people', mig: 'ISL.i.2016+2025:people', fall: 'ISL.g.2010^ISL.g.2007:grow', out: 'ISL.i.2009:left', x07: 'ISL.x.2007:pct', x12: 'ISL.x.2012:pct', x25: 'ISL.x.2025:pct', f10: 'ISL.f.2010:dec', f24: 'ISL.f.2024:dec', fw: 'WLD.f.2024:dec', e25: 'ISL.e.2025:pct', ew: 'WLD.e.2025:pct', c24: 'ISL.c.2024:dec1', cw: 'WLD.c.2024:dec1' },
+    check: (v) => [v('ISL.g.2015') < v('ISL.g.2007'), v('ISL.g.2016') > v('ISL.g.2007'), years(2013, 2025).every((y) => v(`ISL.i.${y}`) > 0), years(2009, 2012).every((y) => v(`ISL.i.${y}`) < 0), v('ISL.f.2010') > 2.1, v('ISL.f.2024') < v('WLD.f.2024'), v('ISL.c.2024') > 1.6 * v('WLD.c.2024')],
+  },
+  canada: {
+    chart: ['c', 'CAN', 'USA', 0],
+    facts: { c90: 'CAN.c.1990:dec1', c24: 'CAN.c.2024:dec1', u90: 'USA.c.1990:dec1', u24: 'USA.c.2024:dec1', cw: 'WLD.c.2024:dec1', p15: 'CAN.p.2015:people', p25: 'CAN.p.2025:people', mig: 'CAN.i.2016+2025:people', f24: 'CAN.f.2024:dec', m: 'CAN.m.2025^CAN.m.2019:grow', us: 'USA.g.2025^USA.g.2019:grow', o90: 'CAN.o.1990:pct', o25: 'CAN.o.2025:pct' },
+    check: (v) => [years(2015, 2024).every((y) => v(`CAN.c.${y}`) > v(`USA.c.${y}`)), v('CAN.c.2014') < v('USA.c.2014'), Math.abs(v('CAN.g.2025') / v('CAN.g.2019') - 1) < 0.01, v('CAN.c.2024') / v('WLD.c.2024') > 2.8 && v('CAN.c.2024') / v('WLD.c.2024') < 3.2],
+  },
+  colombia: {
+    chart: ['q', 'COL', 'BRA', 40],
+    facts: { d01: 'COL.d.2001:pct', d24: 'COL.d.2024:pct', g: 'COL.g.2025^COL.g.2000:grow', q92: 'COL.q.1992:dec1', q24: 'COL.q.2024:dec1', b95: 'BRA.q.1995:dec1', b24: 'BRA.q.2024:dec1', mig: 'COL.i.2016+2025:people', r25: 'COL.g.2025^WLD.g.2025:grow', a13: 'COL.a.2013:pct', a25: 'COL.a.2025:pct', k90: 'COL.k.1990:pct', k25: 'COL.k.2025:pct', f90: 'COL.f.1990:dec', f24: 'COL.f.2024:dec', l19: 'COL.l.2019:dec1', l21: 'COL.l.2021:dec1', l24: 'COL.l.2024:dec1' },
+    check: (v) => [v('COL.q.2024') > v('COL.q.1992'), v('BRA.q.2024') < v('BRA.q.1995'), years(1990, 2015).every((y) => v(`COL.i.${y}`) < 0), years(2016, 2025).every((y) => v(`COL.i.${y}`) > 0), v('COL.g.2025') < v('WLD.g.2025'), v('COL.l.2024') > v('COL.l.2019'), v('COL.a.2025') > v('COL.k.2025')],
+  },
 };
 
 export const GUIDE_PAGES = {
@@ -115,5 +140,9 @@ export const PLACE_SOURCES = {
   lifeexp: [['Lesotho Population-based HIV Impact Assessment, 2016 to 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8064033']],
   'united-kingdom': [['Ember, The UK’s journey to a coal power phase-out', 'https://ember-energy.org/latest-insights/the-uks-journey-to-a-coal-power-phase-out']],
   egypt: [['Al Jazeera, Egypt strikes expanded $8bn deal with the IMF, March 2024', 'https://www.aljazeera.com/news/2024/3/6/egypt-strikes-expanded-8-billion-deal-with-the-imf']],
+  bangladesh: [['Migration Policy Institute, Bangladesh migration profile (UN migrant stock, 2020)', 'https://www.migrationpolicy.org/article/bangladesh-migration-remittances-profile']],
+  iceland: [['Ember, Yearly Electricity Data', 'https://ember-energy.org/data/yearly-electricity-data/']],
+  canada: [['Global News, Statistics Canada population estimates, first quarter of 2026', 'https://globalnews.ca/news/11909730/canada-population-lowers-again-first-quarter-2026/']],
+  colombia: [['Al Jazeera, Colombia Truth Commission presents final report, June 2022', 'https://www.aljazeera.com/news/2022/6/29/colombia-truth-commission-presents-final-report-on-civil-conflict'], ['UNHCR, Global Report 2025, Colombia', 'https://www.unhcr.org/sites/default/files/2026-06/global-report-2025-situation-overview-colombia.pdf']],
   poverty: [['Himanshu, The India Forum, 2025', 'https://www.theindiaforum.in/economy/what-lies-behind-world-banks-estimates-low-poverty-and-inequality-india']],
 };
