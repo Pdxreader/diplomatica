@@ -32,6 +32,10 @@ const ui = {
   remove: S.plRemove, first: S.plFirst, best: S.plBest, holiday: S.plHoliday, weekend: S.plWeekend, nextDay: S.plNextDay, prevDay: S.plPrevDay,
   copied: S.plCopied, copy: S.plCopy, notFound: S.plNotFound, max: S.plMax, selected: S.plSelected, ics: S.plIcs, copyText: S.plCopyText, meeting: S.plMeeting,
 };
+const defaults = ['utc', 'new-york', 'united-kingdom', 'japan'];
+// The default places and an empty 24-hour grid are in the HTML, so the page below
+// does not jump when the script fills them in.
+const start = defaults.map((k) => places.find((x) => x.k === k));
 const title = S.plTitle;
 const description = fitDescription([S.plDesc]);
 const url = `${SITE}${L(PLANNER_PATH)}`;
@@ -57,7 +61,7 @@ const { tz } = timeSources();
   <h1>{lang === 'en' ? titleCase(S.plH1) : S.plH1}</h1>
   <p class="lede">{S.plLede}</p>
 
-  <div class="planner" id="planner" hidden>
+  <div class="planner" id="planner">
     <div class="pl-controls">
       <form class="pl-add" id="pl-add">
         <label for="pl-input">{S.plAdd}</label>
@@ -75,13 +79,18 @@ const { tz } = timeSources();
         </div>
       </div>
     </div>
-    <ul class="pl-chips" id="pl-chips" aria-label={S.plChosen}></ul>
+    <ul class="pl-chips" id="pl-chips" aria-label={S.plChosen}>
+      {start.map((x, i) => <li class:list={['chip', { first: i === 0 }]}><span>{x.n}</span><span class="chip-off">UTC+00:00</span><span class="chip-x"></span></li>)}
+    </ul>
     <p class="pl-msg small" id="pl-msg" role="status"></p>
     <ul class="pl-key small" aria-label={S.plKey}>
       <li><i class="k work"></i>{S.plKeyWork}</li><li><i class="k edge"></i>{S.plKeyEdge}</li><li><i class="k night"></i>{S.plKeyNight}</li><li><i class="k off"></i>{S.plKeyOff}</li><li><span class="star">★</span> {S.plBest}</li>
     </ul>
     <div class="table-wrap pl-wrap">
-      <table class="pl-grid" id="pl-grid"><thead></thead><tbody></tbody></table>
+      <table class="pl-grid" id="pl-grid">
+        <thead><tr><th class="pl-star" aria-label="★"></th>{start.map((x) => <th scope="col"><span class="pl-n">{x.n}</span><span class="pl-s">&nbsp;</span></th>)}</tr></thead>
+        <tbody>{Array.from({ length: 24 }, () => <tr><td class="pl-star"></td>{start.map(() => <td class="night">&nbsp;</td>)}</tr>)}</tbody>
+      </table>
     </div>
     <p class="small muted">{S.plPick}</p>
     <div class="pl-sel" id="pl-sel" hidden>
@@ -90,7 +99,7 @@ const { tz } = timeSources();
       <p class="row"><button class="btn btn-sm" type="button" id="pl-copy-text">{S.plCopyText}</button> <button class="btn btn-sm" type="button" id="pl-ics">{S.plIcs}</button> <button class="btn btn-sm" type="button" id="pl-link">{S.plCopy}</button></p>
     </div>
   </div>
-  <noscript><p class="notice">{S.plNoJs}</p></noscript>
+  <noscript><style is:inline>#planner { display: none; }</style><p class="notice">{S.plNoJs}</p></noscript>
 
   <section class="section" aria-labelledby="h-how">
     <h2 id="h-how">{S.plHowH}</h2>
@@ -115,7 +124,7 @@ const { tz } = timeSources();
   <p class="row"><a class="btn btn-sm" href={L(TIME_HUB)}>{S.hubLink}</a> <a class="btn btn-sm" href={L(UTC_PATH)}>{S.utcLink}</a> <a class="btn btn-sm" href={L('/business-day-api/')}>{S.bizApi}</a> <a class="btn btn-sm" href="/v1/time.json">JSON</a></p>
   <p class="muted small">{S.plSource(tz?.short_name ?? 'IANA tz database', period(lang, tz?.last_checked ?? BUILD_DATE))}</p>
 
-  <script type="application/json" id="pl-data" set:html={JSON.stringify({ places, ui, defaults: ['utc', 'new-york', 'united-kingdom', 'japan'] }).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="pl-data" set:html={JSON.stringify({ places, ui, defaults }).replace(/</g, '\\u003c')} />
 </Base>
 
 <script>
@@ -128,7 +137,6 @@ const { tz } = timeSources();
   const lang = document.documentElement.lang || 'en';
   const here = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const $ = (id: string) => document.getElementById(id)!;
-  const root = $('planner');
   const input = $('pl-input') as HTMLInputElement;
   const dateEl = $('pl-date') as HTMLInputElement;
   const h12El = $('pl-h12') as HTMLInputElement;
@@ -315,7 +323,6 @@ const { tz } = timeSources();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
-  root.hidden = false;
   save();
   draw();
 </script>

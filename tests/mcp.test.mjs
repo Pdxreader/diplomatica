@@ -84,6 +84,8 @@ test('server card and AI catalog describe the remote server (SEP-2127)', async (
   const catalog = await GET().json();
   assert.equal(catalog.entries[0].type, 'application/mcp-server-card+json');
   assert.equal(catalog.entries[0].url, 'https://diplomatica.io/mcp/server-card');
+  // Required by the Agentic Resource Discovery spec, which Lighthouse checks.
+  assert.ok(catalog.entries.every((e) => e.displayName && e.representativeQueries.length >= 2 && e.representativeQueries.length <= 5));
 });
 
 test('every OpenAPI operation has a tag and the spec names a contact', { skip: !built && 'no dist/ build' }, () => {
