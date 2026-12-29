@@ -1,5 +1,926 @@
 [
  {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "communications.internet_users",
+  "kind": "source",
+  "prev": {
+   "period": "2025",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "percent of population",
+      "text": "74% (2025 est.)"
+     }
+    ]
+   },
+   "value_num": 74,
+   "unit": "percent of population"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 74.1,
+   "value_num": 74.1,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Individuals using the Internet (% of population) (IT.NET.USER.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "communications.mobile_phones",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "9.01 billion (2024 est.)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "110 (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "total subscriptions",
+      "text": "9.3 billion (2025)"
+     },
+     {
+      "label": "subscriptions per 100 inhabitants",
+      "text": "113 (2025)"
+     }
+    ]
+   },
+   "value_num": 113,
+   "unit": "subscriptions per 100 people",
+   "release": "World Development Indicators (IT.CEL.SETS, IT.CEL.SETS.P2), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "derived.population_density",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-12-22",
+   "retrieved_at": "2026-12-22",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 54.1,
+   "value_num": 54.1,
+   "unit": "people per sq km"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-29",
+   "retrieved_at": "2026-12-29",
+   "source_id": "diplomatica-derived",
+   "license_id": "cc0-1.0",
+   "method": "derived",
+   "value": 55.2,
+   "value_num": 55.2,
+   "unit": "people per sq km"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.exports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$32.379 trillion (2024 est.)",
+    "note": "balance of payments - exports of goods and services in current dollars"
+   },
+   "value_num": 32378999999999.996,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 35032445858985,
+   "value_num": 35032445858985,
+   "unit": "USD",
+   "release": "World Development Indicators: Exports of goods and services (current US$) (NE.EXP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.gdp_by_sector",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "note": "figures may not total 100% due to non-allocated consumption not captured in sector-reported data",
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "4% (2024 est.)"
+     },
+     {
+      "label": "industry",
+      "text": "26% (2024 est.)"
+     },
+     {
+      "label": "services",
+      "text": "66.2% (2024 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "items": [
+     {
+      "label": "agriculture",
+      "text": "4.1% (2025)"
+     },
+     {
+      "label": "industry",
+      "text": "25.6% (2025)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.gdp_nominal",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$111.326 trillion (2024 est.)",
+    "note": "data in current dollars at official exchange rate"
+   },
+   "value_num": 111326000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 118618878739043,
+   "value_num": 118618878739043,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP (current US$) (NY.GDP.MKTP.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.gdp_per_capita_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$21,300 (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 21300,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 21968,
+   "value_num": 21968,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP per capita, PPP (constant 2021 international $) (NY.GDP.PCAP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.gdp_ppp",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$173.163 trillion (2024 est.)",
+    "note": "data in 2021 dollars"
+   },
+   "value_num": 173163000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 180493383831582,
+   "value_num": 180493383831582,
+   "unit": "USD",
+   "release": "World Development Indicators: GDP, PPP (constant 2021 international $) (NY.GDP.MKTP.PP.KD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.imports",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "$31.244 trillion (2024 est.)",
+    "note": "balance of payments - imports of goods and services in current dollars"
+   },
+   "value_num": 31244000000000,
+   "unit": "USD"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 33944634423746,
+   "value_num": 33944634423746,
+   "unit": "USD",
+   "release": "World Development Indicators: Imports of goods and services (current US$) (NE.IMP.GNFS.CD), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.inflation_cpi",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "3% (2024 est.)",
+    "note": "annual % change based on consumer prices"
+   },
+   "value_num": 3,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "reported",
+   "value": 3.2,
+   "value_num": 3.2,
+   "unit": "percent",
+   "release": "World Development Indicators: Inflation, consumer prices (annual %) (FP.CPI.TOTL.ZG), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.labor_force",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "3.696 billion (2024 est.)",
+    "note": "number of people ages 15 or older who are employed or seeking work"
+   },
+   "value_num": 3696000000,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 3737034744,
+   "value_num": 3737034744,
+   "unit": "people",
+   "release": "World Development Indicators: Labor force, total (SL.TLF.TOTL.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.remittances",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "0.7% of GDP (2024 est.)",
+    "note": "personal transfers and compensation between resident and non-resident individuals/households/entities"
+   },
+   "value_num": 0.7,
+   "unit": "%"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": 0.8,
+   "value_num": 0.8,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Personal remittances, received (% of GDP) (BX.TRF.PWKR.DT.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "economy.unemployment_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "4.9% (2024 est.)",
+    "note": "% of labor force seeking employment"
+   },
+   "value_num": 4.9,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 4.8,
+   "value_num": 4.8,
+   "unit": "percent",
+   "release": "World Development Indicators: Unemployment, total (% of total labor force) (modeled ILO estimate) (SL.UEM.TOTL.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "energy.electricity_access",
+  "kind": "new_period",
+  "prev": {
+   "period": "2022",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "electrification - total population",
+      "text": "91.4% (2022 est.)"
+     },
+     {
+      "label": "electrification - urban areas",
+      "text": "97.7%"
+     },
+     {
+      "label": "electrification - rural areas",
+      "text": "84%"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 91.9,
+   "value_num": 91.9,
+   "unit": "percent of population",
+   "release": "World Development Indicators: Access to electricity (% of population) (EG.ELC.ACCS.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "military.expenditures",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.4% of GDP (2024 est.)"
+   },
+   "value_num": 2.4,
+   "unit": "percent of GDP"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 2.5,
+   "value_num": 2.5,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.birth_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "17 births/1,000 population (2024 est.)",
+    "note": "this rate results in about 260 worldwide births per minute or 4.3 births every second"
+   },
+   "value_num": 17,
+   "unit": "births per 1,000 people"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 16.3,
+   "value_num": 16.3,
+   "unit": "births per 1,000 people",
+   "release": "World Development Indicators: Birth rate, crude (per 1,000 people) (SP.DYN.CBRT.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.death_rate",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "7.9 deaths/1,000 population (2024 est.)",
+    "note": "this rate results in about 121 worldwide deaths per minute or 2 deaths every second"
+   },
+   "value_num": 7.9,
+   "unit": "deaths per 1,000 people"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 7.6,
+   "value_num": 7.6,
+   "unit": "deaths per 1,000 people",
+   "release": "World Development Indicators: Death rate, crude (per 1,000 people) (SP.DYN.CDRT.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.CDRT.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.fertility_rate",
+  "kind": "new_period",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "2.42 children born/woman (2020 est.)"
+   },
+   "value_num": 2.42,
+   "unit": "children per woman"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 2.19,
+   "value_num": 2.19,
+   "unit": "children per woman",
+   "release": "World Development Indicators: Fertility rate, total (births per woman) (SP.DYN.TFRT.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.health_expenditure",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "10.4% of GDP (2021)"
+   },
+   "value_num": 10.4,
+   "unit": "%"
+  },
+  "next": {
+   "period": "2023",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "Health expenditure (as % of GDP)",
+      "text": "10.1% of GDP (2023)"
+     }
+    ]
+   },
+   "value_num": 10.1,
+   "unit": "percent of GDP",
+   "release": "World Development Indicators (SH.XPD.CHEX.GD.ZS), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.infant_mortality",
+  "kind": "source",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "28.3 deaths/1,000 live births (2024 est.)"
+     }
+    ]
+   },
+   "value_num": 28.3,
+   "unit": "deaths per 1,000 live births"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "wdi-third-party",
+   "method": "estimate",
+   "value": 27.7,
+   "value_num": 27.7,
+   "unit": "deaths per 1,000 live births",
+   "release": "World Development Indicators: Mortality rate, infant (per 1,000 live births) (SP.DYN.IMRT.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.life_expectancy",
+  "kind": "new_period",
+  "prev": {
+   "period": "2020",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total population",
+      "text": "70.5 years (2020)"
+     },
+     {
+      "label": "male",
+      "text": "68.4 years"
+     },
+     {
+      "label": "female",
+      "text": "72.6 years"
+     }
+    ]
+   },
+   "value_num": 70.5,
+   "unit": "years"
+  },
+  "next": {
+   "period": "2024",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 73.5,
+   "value_num": 73.5,
+   "unit": "years",
+   "release": "World Development Indicators: Life expectancy at birth, total (years) (SP.DYN.LE00.IN), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.population",
+  "kind": "new_period",
+  "prev": {
+   "period": "2024",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "total",
+      "text": "8,057,236,243 (2024 est.)"
+     },
+     {
+      "label": "male",
+      "text": "4,046,854,454"
+     },
+     {
+      "label": "female",
+      "text": "4,010,381,789"
+     }
+    ]
+   },
+   "value_num": 8057236243,
+   "unit": "people"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 8216360214,
+   "value_num": 8216360214,
+   "unit": "people",
+   "release": "World Development Indicators: Population, total (SP.POP.TOTL), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.population_growth",
+  "kind": "new_period",
+  "prev": {
+   "period": "2021",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "text": "1.03% (2021 est.)",
+    "note": "this rate results in about 154 net additions to the worldwide population every minute or 2.6 people every second"
+   },
+   "value_num": 1.03,
+   "unit": "percent"
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": 0.91,
+   "value_num": 0.91,
+   "unit": "percent",
+   "release": "World Development Indicators: Population growth (annual %) (SP.POP.GROW), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+  },
+  "commit": "9968c3c"
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "world",
+  "field_key": "people.urbanization",
+  "kind": "new_period",
+  "prev": {
+   "period": "2023",
+   "as_of": "2026-01",
+   "retrieved_at": "2026-12-02",
+   "source_id": "cia-factbook-final",
+   "license_id": "public-domain-us-gov",
+   "method": "factbook_final",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "57.5% of total population (2023)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "1.73% annual rate of change (2020-25 est.)"
+     }
+    ]
+   },
+   "value_num": null,
+   "unit": null
+  },
+  "next": {
+   "period": "2025",
+   "as_of": "2026-12-16",
+   "retrieved_at": "2026-12-29",
+   "source_id": "wb-wdi",
+   "license_id": "cc-by-4.0",
+   "method": "estimate",
+   "value": {
+    "items": [
+     {
+      "label": "urban population",
+      "text": "57.8% of total population (2025)"
+     },
+     {
+      "label": "rate of urbanization",
+      "text": "1.36% annual rate of change (2025)"
+     }
+    ]
+   },
+   "value_num": 57.8,
+   "unit": "percent",
+   "release": "World Development Indicators (SP.URB.TOTL.IN.ZS, SP.URB.GROW), released 16 December 2026",
+   "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  "commit": "9968c3c"
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "world",
   "field_key": "derived.population_density",
