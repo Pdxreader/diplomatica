@@ -7,11 +7,11 @@
   "source_id": "ca-travel-advice",
   "license_id": "ogl-canada-2.0",
   "method": "reported",
-  "retrieved_at": "2026-12-15",
+  "retrieved_at": "2026-12-29",
   "value": {
-   "text": "Avoid non-essential travel"
+   "text": "Avoid all travel"
   },
-  "value_num": 2,
+  "value_num": 3,
   "unit": "level (0-3)",
   "note": "Government of Canada risk level for Canadians: 0 take normal security precautions, 1 exercise a high degree of caution, 2 avoid non-essential travel, 3 avoid all travel. \"Regional advisories\" means some areas carry a different level.",
   "release": "Travel advice and advisories: Cuba, updated 28 December 2026",

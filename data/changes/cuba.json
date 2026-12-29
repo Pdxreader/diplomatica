@@ -1,5 +1,257 @@
 [
  {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.advisory_consensus",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-28",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 3 (avoid non-essential travel) across 8 governments; highest level 4 (do not travel) from Netherlands, Taiwan"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2026-12-29",
+   "as_of": "2026-12-29",
+   "retrieved_at": "2026-12-29",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 4 (do not travel) across 8 governments; highest level 4 (do not travel) from United Kingdom, Canada, Japan, Netherlands, France, New Zealand, Taiwan"
+   },
+   "value_num": 4,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.ca_advisory_level",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-15",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid non-essential travel"
+   },
+   "value_num": 2,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Cuba, updated 28 December 2026",
+   "url": "https://travel.gc.ca/destinations/cuba"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-29",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid all travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Cuba, updated 28 December 2026",
+   "url": "https://travel.gc.ca/destinations/cuba"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.fr_vigilance_colour",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-03-27",
+   "as_of": "2026-03-27",
+   "retrieved_at": "2026-12-18",
+   "source_id": "fr-conseils-voyageurs",
+   "license_id": "etalab-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Green: normal vigilance (vigilance normale)"
+   },
+   "value_num": 1,
+   "unit": "colour (1-4)",
+   "release": "Conseils aux voyageurs, Cuba: sécurité, mis à jour le 27 March 2026",
+   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/conseils-aux-voyageurs-securite"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-29",
+   "source_id": "fr-conseils-voyageurs",
+   "license_id": "etalab-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Red: formally advised against (formellement déconseillé)"
+   },
+   "value_num": 4,
+   "unit": "colour (1-4)",
+   "release": "Conseils aux voyageurs, Cuba: sécurité, mis à jour le 28 December 2026",
+   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/conseils-aux-voyageurs-securite"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.jp_danger_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-06-24",
+   "as_of": "2026-06-24",
+   "retrieved_at": "2026-12-15",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 1: exercise caution"
+   },
+   "value_num": 1,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (キューバ): キューバの危険情報【一部地域の危険レベル引上げ】, 24 June 2026",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T068.html"
+  },
+  "next": {
+   "period": "2026-12-29",
+   "as_of": "2026-12-29",
+   "retrieved_at": "2026-12-29",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: do not travel (highest level; other areas lower)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (キューバ): キューバの危険情報【全土の危険レベル引上げ】, 29 December 2026",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T109.html"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.nz_advice_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-02-13",
+   "as_of": "2026-02-13",
+   "retrieved_at": "2026-12-18",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid non-essential travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Cuba, updated 13 February 2026",
+   "url": "https://www.safetravel.govt.nz/destinations/cuba"
+  },
+  "next": {
+   "period": "2026-12-29",
+   "as_of": "2026-12-29",
+   "retrieved_at": "2026-12-29",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Do not travel"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Cuba, updated 29 December 2026",
+   "url": "https://www.safetravel.govt.nz/destinations/cuba"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.uk_fcdo_advice",
+  "kind": "revised",
+  "prev": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-08",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "The FCDO advises against all but essential travel to the whole country."
+   },
+   "value_num": 3,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: Cuba travel advice, updated 28 December 2026",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+  },
+  "next": {
+   "period": "2026-12-28",
+   "as_of": "2026-12-28",
+   "retrieved_at": "2026-12-29",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "The FCDO advises against all travel to the whole country."
+   },
+   "value_num": 4,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: Cuba travel advice, updated 28 December 2026",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "entity_id": "cuba",
+  "field_key": "travel.us_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2025-05-06",
+   "as_of": "2025-05-06",
+   "retrieved_at": "2026-12-08",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 2: Exercise increased caution (due to crime and unreliable electrical power)"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Cuba travel advisory, issued or updated 6 May 2025",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html"
+  },
+  "next": {
+   "period": "2026-12-27",
+   "as_of": "2026-12-27",
+   "retrieved_at": "2026-12-29",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: Reconsider travel (due to unrest, crime, unreliable electric power, and the U)"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Cuba travel advisory, issued or updated 27 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html"
+  }
+ },
+ {
   "date": "2026-12-28",
   "entity_id": "cuba",
   "field_key": "travel.nl_travel_colour",

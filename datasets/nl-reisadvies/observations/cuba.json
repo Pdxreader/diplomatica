@@ -2,8 +2,8 @@
  {
   "entity_id": "cuba",
   "field_key": "travel.nl_travel_colour",
-  "period": "2026-12-28",
-  "as_of": "2026-12-28",
+  "period": "2026-12-29",
+  "as_of": "2026-12-29",
   "source_id": "nl-reisadvies",
   "license_id": "cc0-1.0",
   "method": "reported",
@@ -14,7 +14,7 @@
   "value_num": 4,
   "unit": "colour (1-4)",
   "note": "Netherlands Ministry of Foreign Affairs travel advice colour, the highest named for any part of the country: green (1) no special risks, yellow (2) pay attention, orange (3) only necessary travel, red (4) do not travel. Read from the advice text.",
-  "release": "Reisadvies Cuba, updated 28 December 2026",
+  "release": "Reisadvies Cuba, updated 29 December 2026",
   "url": "https://www.nederlandwereldwijd.nl/reisadvies/cuba",
   "regional": false
  }
