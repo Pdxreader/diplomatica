@@ -7,13 +7,13 @@
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
-  "retrieved_at": "2026-12-08",
+  "retrieved_at": "2026-12-28",
   "value": {
-   "text": "The FCDO advises against all but essential travel to the whole country."
+   "text": "The FCDO advises against all travel to the whole country."
   },
-  "value_num": 3,
+  "value_num": 4,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (28 December 2026): Information about US military action in Cuba ('Warnings and insurance')",
+  "note": "Latest FCDO update (28 December 2026): FCDO advises against all travel to Cuba",
   "release": "FCDO travel advice: Cuba travel advice, updated 28 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
  }
