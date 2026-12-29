@@ -15,7 +15,8 @@
 import { PRESS_MODIFIED } from './press.js';
 import { getEntities, getEntity, getSources, currentValue } from './data.js';
 import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
-import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups } from './analysis.js';
+import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
+import { LIST_PATHS } from './list-guide-paths.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
@@ -55,7 +56,7 @@ const stripLang = (p) => {
 export function pageLastmod(path) {
   const p = stripLang(path);
   let m;
-  if ((m = p.match(/^\/country\/([^/]+)\/(?:security\/)?$/))) return countryUpdated(m[1]);
+  if ((m = p.match(/^\/country\/([^/]+)\/(security\/)?$/))) return max([countryUpdated(m[1]), !m[2] && analysisCountries().includes(m[1]) && ANALYSIS_DATE]);
   if ((m = p.match(/^\/compare\/([^/]+)\/$/))) {
     const pair = getPair(m[1]);
     if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE]);
@@ -75,6 +76,6 @@ export function pageLastmod(path) {
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
   // The bulk data license page counts the resale-safe facts, so it follows the data.
   if (p === '/bulk-data-license/') return dataDate();
-  if (DATA_PAGES.test(p)) return dataDate();
+  if (DATA_PAGES.test(p)) return max([dataDate(), analysisGuides().some((k) => LIST_PATHS[k] === p) && ANALYSIS_DATE]);
   return null;
 }

@@ -4,6 +4,9 @@
 // figures, notes on the figures, links to the full rankings and related guides.
 // Data: src/lib/list-guides.js. Text: src/i18n/guides/lists/{lang}.js.
 import GuideShell from './GuideShell.astro';
+import Analysis from '../analysis/Analysis.astro';
+import { placeAnalysisView } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
 import { guideStrings } from '../../i18n/guides.js';
 import { strings } from '../../i18n/strings/index.js';
 import { langPath } from '../../i18n/locales.js';
@@ -21,6 +24,8 @@ const qa = K.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q: v(q), a: a(x) }));
 const n0 = (n) => num(lang, n, 0);
 const yr = (obs) => obs?.period ?? (obs?.as_of ? obs.as_of.slice(0, 4) : '');
 const fieldName = (key) => (lang === 'en' ? getField(key).label : strings(lang).fields[key] ?? getField(key).label);
+// Written analysis (the guides in src/lib/analysis-places.js).
+const analysis = placeAnalysisView('guides', k, lang);
 const linkTitle = (key) => (key === 'cite' ? G.common.linkCite : key === 'ai' ? G.common.linkAi : G.lists[key]?.link ?? G.links[key]);
 
 // One table cell: the formatted value, its year and, where it has one, its rank.
@@ -56,7 +61,8 @@ const first = data.tables[0];
 const ld = [{ '@type': 'ItemList', '@id': `${pageUrl}#list`, name: K.tables[first.id].h, numberOfItems: first.rows.length, itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: first.rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: rowName(r.e, lang), url: `${SITE}${L(`/country/${r.e.id}/`)}` })) }];
 const rankLinks = data.rankKeys.filter((key) => getField(key)?.rankable).map((key) => ({ href: L(`/rank/${key}/`), text: M.full(fieldName(key), n0(ranking(key).length)) }));
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS[k]} title={v(K.title)} desc={v(K.desc)} h1={K.h1} lede={v(K.lede)} qa={qa} card={LIST_CARDS[k]} imageAlt={K.imageAlt} extraLd={ld}>
+<GuideShell lang={lang} path={GUIDE_PATHS[k]} title={v(K.title)} desc={v(K.desc)} h1={K.h1} lede={v(K.lede)} qa={qa} card={LIST_CARDS[k]} imageAlt={K.imageAlt} extraLd={ld} chart={analysis?.chart} modified={analysis ? ANALYSIS_DATE : undefined}>
+  {analysis && <Analysis v={analysis} />}
   {data.tables.map((t) => (
     <section aria-labelledby={`t-${t.id}`}>
       <h2 id={`t-${t.id}`}>{K.tables[t.id].h}</h2>

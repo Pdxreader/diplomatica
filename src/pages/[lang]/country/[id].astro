@@ -20,6 +20,10 @@ import { SECURITY_CATEGORIES } from '../../../lib/data.js';
 import { breadcrumbs, dataset, yearSpan, licenseUrl, countryUpdated } from '../../../lib/seo.js';
 import { nearby, sameRegion, rankingsFor } from '../../../lib/related.js';
 import { pairsWith } from '../../../lib/versus.js';
+import Analysis from '../../../components/analysis/Analysis.astro';
+import { placeAnalysisView } from '../../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../../lib/analysis.js';
+import { drawnImageObject } from '../../../lib/page-images.js';
 import { versusStrings } from '../../../i18n/versus.js';
 import { strings, translatedLangs } from '../../../i18n/strings/index.js';
 import { localeOf } from '../../../i18n/locales.js';
@@ -92,7 +96,10 @@ const regionList = sameRegion(e);
 const VS = versusStrings(lang);
 const versus = pairsWith(e.id);
 const hasSecurity = [...values.keys()].some(isSecurityKey);
-const updated = countryUpdated(e.id);
+const checked = countryUpdated(e.id);
+// Written analysis (the countries in src/lib/analysis-places.js).
+const analysis = placeAnalysisView('countries', e.id, lang);
+const updated = analysis && ANALYSIS_DATE > checked ? ANALYSIS_DATE : checked;
 
 // Summary and meta description from the key figures.
 const pop = values.get('people.population');
@@ -158,6 +165,7 @@ const jsonld = {
       '@type': 'WebPage', '@id': url, url, name: `${pageTitle} | Diplomatica`, description, inLanguage: hreflang,
       isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${enUrl}#entity` }, mainEntity: { '@id': `${SITE}/${lang}/country/${e.id}/#dataset` },
       dateModified: updated,
+      ...(analysis ? { image: drawnImageObject(analysis.chart, { lang }) } : {}),
       ...(qa.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
       breadcrumb: breadcrumbs([[T.breadcrumb, `/${lang}/countries/`], [region, `/${lang}/countries/#${e.region_id}`], [n, `/${lang}/country/${e.id}/`]]),
     },
@@ -229,6 +237,7 @@ import { timeStrings } from '../../../i18n/time.js';
     links={[
       media.locator_map && { href: '#where', label: PB.map },
       L.lines.length > 0 && { href: '#leaders', label: PB.leaders },
+      analysis && { href: '#analysis', label: analysis.label },
       topics.length > 0 && { href: '#questions', label: PB.questions },
       fresh.length > 0 && { href: '#latest', label: PB.latest },
       rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
@@ -271,6 +280,8 @@ import { timeStrings } from '../../../i18n/time.js';
       </ul>
     </section>
   )}
+
+  {analysis && <Analysis v={analysis} />}
 
   {topics.length > 0 && (
     <section class="answers" aria-labelledby="questions">

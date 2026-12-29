@@ -28,6 +28,9 @@ import { quickAnswers, firstText, TOPICS } from '../../lib/answers.js';
 import { nearby, sameRegion, rankingsFor, rankingSummary } from '../../lib/related.js';
 import { pairsWith, comparePath } from '../../lib/versus.js';
 import { nameCase } from '../../lib/display.js';
+import { placeAnalysisView } from '../../i18n/analysis.js';
+import { ANALYSIS_DATE } from '../../lib/analysis.js';
+import { drawnImageObject } from '../../lib/page-images.js';
 import { sanitizeHtml, jsonForScript } from '../../lib/safe-html.js';
 import { changesOf, changeValues, changesSince, licenseShort } from '../../lib/changes.js';
 
@@ -167,7 +170,10 @@ const pageTitle = e.kind === 'ocean' || e.kind === 'world'
     .find((t) => t.length <= 60) ?? e.name;
 
 // Freshest dates on the page: when facts were last checked, and the newest release.
-const updated = countryUpdated(e.id);
+const checked = countryUpdated(e.id);
+// Written analysis (the countries in src/lib/analysis-places.js).
+const analysis = placeAnalysisView('countries', e.id);
+const updated = analysis && ANALYSIS_DATE > checked ? ANALYSIS_DATE : checked;
 const showDate = (d) => (d ? showPeriod(d) : '');
 const usedSources = [...new Set(shown.map((o) => o.source_id))].map((id) => sources.get(id)).filter(Boolean);
 const pageCitation = `Diplomatica Factbook, "${e.name}." ${url} (accessed ${new Date().toISOString().slice(0, 10)}).`;
@@ -242,12 +248,14 @@ const jsonld = {
       ...(answers.length ? { hasPart: { '@id': `${url}#faq` } } : {}),
       ...(hasSecurity ? { relatedLink: `${SITE}${securityPath(e)}` } : {}),
       ...(primaryImage ? { primaryImageOfPage: { '@id': `${SITE}${primaryImage.path}` } } : {}),
+      ...(analysis ? { image: drawnImageObject(analysis.chart) } : {}),
       isBasedOn: usedSources.map((s) => ({ '@type': 'CreativeWork', name: s.dataset, publisher: { '@type': 'Organization', name: s.publisher }, url: s.url })),
       breadcrumb: breadcrumbs([['Countries', '/countries/'], [e.region, `/countries/#${e.region_id}`], [e.name, `/country/${e.id}/`]]),
     },
   ],
 };
 import { titleCase } from '../../lib/title-case.js';
+import Analysis from '../../components/analysis/Analysis.astro';
 import { headingName } from '../../i18n/names.js';
 import { hasCard, countrySnippet } from '../../lib/widgets.js';
 import { widgetStrings } from '../../i18n/widgets.js';
@@ -322,6 +330,7 @@ const PB = searchStrings('en').page;
     links={[
       media.locator_map && { href: '#where', label: PB.map },
       leaderItems.length > 0 && { href: '#leaders', label: PB.leaders },
+      analysis && { href: '#analysis', label: analysis.label },
       answerGroups.length > 0 && { href: '#questions', label: PB.questions },
       freshTable.length > 0 && { href: '#latest', label: PB.latest },
       rankRows.length > 0 && { href: '#rankings', label: PB.rankings },
@@ -379,6 +388,8 @@ const PB = searchStrings('en').page;
       </ul>
     </section>
   )}
+
+  {analysis && <Analysis v={analysis} />}
 
   {answerGroups.length > 0 && (
     <section class="answers" aria-labelledby="questions">
@@ -491,6 +502,7 @@ const PB = searchStrings('en').page;
     <nav class="toc" aria-label="On this page">
       <div class="eyebrow">On this page</div>
       <ol>
+        {analysis && <li><a href="#analysis">{analysis.label}</a></li>}
         {answerGroups.length > 0 && <li><a href="#questions">Questions</a></li>}
         {freshTable.length > 0 && <li><a href="#latest">Latest figures</a></li>}
         {recentChanges.length > 0 && <li><a href="#changes">Recent changes</a></li>}

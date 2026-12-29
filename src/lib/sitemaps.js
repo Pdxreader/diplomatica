@@ -11,7 +11,7 @@ import { cropImagePath, HUB_IMAGE_PATH as FOOD_HUB_IMAGE } from './food-images.j
 import { ADVISORY_MAP_PATH, ALERT_MAP_PATH } from './advisories.js';
 import { CHANGES_MAP_PATH } from './changes.js';
 import { getPairs } from './versus.js';
-import { pairChart, groupChart } from './analysis.js';
+import { pairChart, groupChart, placeChart } from './analysis.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
@@ -35,12 +35,15 @@ const mapOf = (id) => { const m = getMedia(id).locator_map; return m ? [m.path] 
 // Drawn maps on guide pages, for the image sitemap (same images in every language).
 // List guides show their share card (a data map) as the page's content image.
 const LIST_CARD_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], `/media/cards/${LIST_CARDS[k]}.jpg`]));
-const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p)] : []);
+const GUIDE_KEY_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], k]));
+// The chart in the written analysis, on the country pages and list guides that have one.
+const placeChartOf = (kind, id) => { const c = id && placeChart(kind, id); return c ? [c.path] : []; };
+const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p), ...placeChartOf('guides', GUIDE_KEY_OF.get(p))] : []);
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
   [`/${lang}/`, 0.9], [`/${lang}/countries/`, 0.8], [`/${lang}/rank/`, 0.7],
-  ...getEntities().map((e) => [`/${lang}/country/${e.id}/`, e.kind === 'sovereign' ? 0.8 : 0.6]),
+  ...getEntities().map((e) => [`/${lang}/country/${e.id}/`, e.kind === 'sovereign' ? 0.8 : 0.6, placeChartOf('countries', e.id)]),
   ...[...translatedRankKeys(lang)].map((k) => [`/${lang}/rank/${k}/`, 0.7]),
   // World Finance in the language.
   ...SITEMAPS_FINANCE().map(([p, pr]) => [`/${lang}${p}`, Math.max(0.3, pr - 0.1)]),
@@ -72,7 +75,7 @@ export const SITEMAPS = {
     ['/image-credits/', 0.3], ['/corrections/', 0.3], ['/contact/', 0.3], ['/accessibility/', 0.2],
     ['/privacy/', 0.2], ['/terms/', 0.2],
   ],
-  countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, imagesOf(e.id)]),
+  countries: () => getEntities().map((e) => [`/country/${e.id}/`, e.kind === 'sovereign' ? 0.9 : 0.7, [...imagesOf(e.id), ...placeChartOf('countries', e.id)]]),
   // Sanctions programs named for each country (security section).
   sanctions: () => sanctionsPages().map((p) => [`/sanctions/${p.entity.id}/`, 0.7, mapOf(p.entity.id)]),
   // Each country's Security and conflict page (military, conflict, risk).
