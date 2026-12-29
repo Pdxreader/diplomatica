@@ -31,7 +31,7 @@ export const DE = {
         ['Welches Land hat die größte Volkswirtschaft der Welt?', (x) => `${x.n1}, mit einem nominalen BIP von ${x.v1} im Jahr ${x.y1}. Platz zwei: ${x.n2} (${x.v2}); Platz drei: ${x.n3} (${x.v3}).`],
         ['Welches Land hat die größte Volkswirtschaft in Kaufkraftparität?', (x) => `${x.pppTop}, mit einem BIP von ${x.pppV} in KKP im Jahr ${x.pppY}. KKP gleicht Preisunterschiede aus, und in vielen großen Schwellenländern sind die Preise niedriger, daher die andere Reihenfolge als in der nominalen Rangliste.`],
         ['Wie viele Länder haben ein BIP von mehr als 1 Billion Dollar?', (x) => `${x.trillion}: ${x.trillionList}.`],
-        ['Wie groß ist die Weltwirtschaft?', (x) => `Rund ${x.worldV} im Jahr ${x.worldY} zu Marktwechselkursen, laut der letzten Ausgabe des CIA World Factbook.`],
+        ['Wie groß ist die Weltwirtschaft?', (x) => `Rund ${x.worldV} im Jahr ${x.worldY} zu Marktwechselkursen, laut der Weltbank.`],
       ],
       tables: { top: { h: 'Die 20 größten Volkswirtschaften nach nominalem BIP', intro: 'Das nominale BIP ist in laufenden US-Dollar zu Marktwechselkursen angegeben. BIP in KKP und BIP pro Kopf stehen für dieselben Länder daneben, mit dem Rang in Klammern, wo es einen gibt.' } },
       about: [
@@ -71,7 +71,7 @@ export const DE = {
       qa: [
         ['Welches Land hat die meisten Einwohner?', (x) => `${x.n1}, mit ${x.v1} Einwohnern im Jahr ${x.y1} (${x.s1}). Nach Schätzungen der UN hat es 2023 ${x.n2} überholt.`],
         ['Wie viele Länder haben mehr als 100 Millionen Einwohner?', (x) => `${x.over100m}: ${x.over100mList}.`],
-        ['Wie viele Menschen leben auf der Welt?', (x) => `Rund ${x.worldV} im Jahr ${x.worldY}, laut der letzten Ausgabe des CIA World Factbook. Schätzungen der UN und der Weltbank für spätere Jahre liegen höher.`],
+        ['Wie viele Menschen leben auf der Welt?', (x) => `Rund ${x.worldV} im Jahr ${x.worldY}, laut der Weltbank.`],
         ['Welches Land hat die wenigsten Einwohner?', (x) => `${x.least}, mit rund ${x.leastV} Einwohnern im Jahr ${x.leastY}.`],
       ],
       tables: { top: { h: 'Die 20 bevölkerungsreichsten Länder', intro: 'Die neueste Bevölkerungsschätzung jedes Landes mit Jahr und Quelle sowie die Einwohner pro Quadratkilometer.' } },
@@ -172,7 +172,7 @@ export const DE = {
         ['Welches Land hat die höchste Lebenserwartung?', (x) => `${x.n1}, mit ${x.v1} im Jahr ${x.y1} (${x.s1}). Unter den Ländern mit mehr als 50 Millionen Einwohnern ist der höchste Wert ${x.bigV}: ${x.big}.`],
         ['Welches Land hat die niedrigste Lebenserwartung?', (x) => `${x.low}, mit ${x.lowV} im Jahr ${x.lowY}.`],
         ['Wie hoch ist die Lebenserwartung in den USA?', (x) => `${x.usV} im Jahr ${x.usY}, Platz ${x.usRank} von ${x.count} Ländern.`],
-        ['Wie hoch ist die durchschnittliche Lebenserwartung weltweit?', (x) => `${x.worldV} im Jahr ${x.worldY}, laut der letzten Ausgabe des CIA World Factbook.`],
+        ['Wie hoch ist die durchschnittliche Lebenserwartung weltweit?', (x) => `${x.worldV} im Jahr ${x.worldY}, laut der Weltbank.`],
       ],
       tables: {
         highest: { h: 'Die 20 höchsten', intro: 'Lebenserwartung bei Geburt in Jahren, beide Geschlechter.' },
