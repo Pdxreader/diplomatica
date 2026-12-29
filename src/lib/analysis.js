@@ -1,6 +1,6 @@
 // Written analysis on the pages people actually searched for (12 country comparisons, five
-// airport pages and three group pages, picked from Search Console, 12 to 18 Dec 2026), and on
-// ten country pages and five list guides (specs in ./analysis-places.js).
+// airport pages and four group pages, picked from Search Console, 12 to 18 Dec 2026), and on
+// country pages and five list guides (specs in ./analysis-places.js).
 //
 // The words are written by hand for each page and language (src/i18n/analysis/), and every
 // number in them is a {token} worked out here from a cited source: the World Bank's long-run
@@ -111,6 +111,7 @@ function evaluate(expr, side) {
   if (body.includes('/')) { const [x, y] = body.split('/').map(read); return { n: kind === 'pct' ? (100 * x) / y : x / y, kind }; }
   if (body.includes('^')) { const [x, y] = body.split('^').map(read); return { n: Math.abs(100 * (x / y - 1)), kind: kind === 'grow1' ? 'pct1' : 'pct' }; }
   if (body.includes('~')) { const [x, y] = body.split('~').map(read); return { n: x - y, kind }; }
+  if (kind === 'left') return { n: -read(body), kind: 'people' }; // net migration, when more people leave than arrive
   return { n: read(body), kind };
 }
 
@@ -214,6 +215,16 @@ const GROUPS = {
       chartTitle: 'BRICS and G7: share of world GDP (PPP)',
     };
   },
+  asean: () => {
+    const g = isoOf('asean'), eu = isoOf('european-union'), f = (n) => ({ n, kind: 'pct' }), f1 = (n) => ({ n, kind: 'pct1' });
+    const sum = (list, s) => list.reduce((t, c) => t + at(c, s, 2025), 0), within = (c, s) => (100 * at(c, s, 2025)) / sum(g, s), grew = (c) => at(c, 'm', 2025) / at(c, 'm', 1990);
+    return {
+      facts: { count: { n: g.length, kind: 'int' }, ppl: { n: sum(g, 'p'), kind: 'people' }, eup: { n: sum(eu, 'p'), kind: 'people' }, m90: f1(share(g, 'm', 1990)), m25: f1(share(g, 'm', 2025)), jm: f1(share(['JPN'], 'm', 2025)), n25: f1(share(g, 'n', 2025)), jn: f1(share(['JPN'], 'n', 2025)), idp: f(within('IDN', 'p')), idm: f(within('IDN', 'm')), sgp: f1(within('SGP', 'p')), sgn: f(within('SGP', 'n')), vn: { n: grew('VNM'), kind: 'times' }, tlp: f1(within('TLS', 'p')), m97: f1(share(g, 'm', 1997)), m98: f1(share(g, 'm', 1998)) },
+      check: [g.length === 11, g.includes('TLS'), sum(g, 'p') > 1.5 * sum(eu, 'p'), share(g, 'm', 2025) > 1.8 * share(['JPN'], 'm', 2025), share(g, 'n', 2025) < share(['JPN'], 'n', 2025), share(g, 'n', 2025) > 0.93 * share(['JPN'], 'n', 2025), g.filter((c) => grew(c) > grew('VNM')).length === 0, g.every((c) => c === 'TLS' || at(c, 'm', 2025) > at('TLS', 'm', 2025)), g.every((c) => c === 'IDN' || at(c, 'p', 2025) < at('IDN', 'p', 2025))],
+      lines: [{ name: 'Share of world GDP (PPP)', pts: YEARS.map((y) => [y, share(g, 'm', y)]) }, { name: 'Share of world population', pts: YEARS.map((y) => [y, share(g, 'p', y)]) }],
+      chartTitle: 'ASEAN members: share of world GDP and people',
+    };
+  },
 };
 export const analysisGroups = () => Object.keys(GROUPS);
 export const groupAnalysis = (slug) => {
@@ -258,6 +269,7 @@ const ALSO = {
   brazil: [IATA_CITIES, ['World Bank, SP.POP.TOTL', 'https://data.worldbank.org/indicator/SP.POP.TOTL']],
   g20: [['Spanish foreign ministry, Spain and the G20', 'https://exteriores.gob.es/en/PoliticaExterior/Paginas/G20OCDE.aspx']],
   nato: [['NATO, consensus decision-making', 'https://www.nato.int/cps/en/natohq/topics_49178.htm']],
+  asean: [['PBS News, East Timor joins ASEAN, October 2025', 'https://www.pbs.org/newshour/world/east-timor-joins-asean-in-blocs-first-expansion-since-the-1990s-on-opening-day-of-summit']],
   'north-korea-vs-south-korea': [['Goodkind and West, The North Korean Famine and Its Demographic Impact, 2001', 'https://econpapers.repec.org/RePEc:bla:popdev:v:27:y:2001:i:2:p:219-238']],
   'germany-vs-poland': [['Diplomatica, European Union members and join dates', 'https://diplomatica.io/groups/european-union/']],
 };
@@ -277,14 +289,16 @@ const TITLES = {
   c: ['Carbon dioxide per person', 'Tonnes a year emitted inside the country, land use left out'],
   f: ['Children per woman', 'Total fertility rate'],
   u: ['People living in cities', 'Percent of the population, as each country defines a city'],
+  s: ['Money sent home from abroad', 'Personal remittances received, percent of GDP'],
+  q: ['Income inequality', 'Gini index: 0 means everyone has the same income, 100 means one person has it all'],
   d: ['Extreme poverty', 'Percent of people living on less than $3.00 a day (2021 prices, purchasing power parity)'],
 };
 const AXIS = {
   n: [1e12, (v) => `$${Number(v.toFixed(1))}T`], p: [1e6, (v) => `${Math.round(v).toLocaleString('en-US')}M`], m: [1e12, (v) => `$${v.toFixed(0)}T`],
   g: [1, (v) => `$${Math.round(v).toLocaleString('en-US')}`], o: [1, (v) => `${Math.round(v)}%`], x: [1, (v) => `${Math.round(v)}%`], u: [1, (v) => `${Math.round(v)}%`], d: [1, (v) => `${Number(v.toFixed(1))}%`],
-  c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => v.toLocaleString('en-US', { maximumFractionDigits: 2 })], l: [1, (v) => String(Number(v.toFixed(1)))],
+  c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => v.toLocaleString('en-US', { maximumFractionDigits: 2 })], l: [1, (v) => String(Number(v.toFixed(1)))], q: [1, (v) => String(Number(v.toFixed(1)))], s: [1, (v) => `${Number(v.toFixed(1))}%`],
 };
-const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty', u: 'urban-population' };
+const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty', u: 'urban-population', s: 'remittances', q: 'income-inequality' };
 const PLACE_FILE = { economies: 'largest-economies', richest: 'richest-countries', populous: 'most-populous-countries', lifeexp: 'life-expectancy-by-country', poverty: 'poverty-by-country' };
 const slugOf = (iso) => entityOf(iso)?.id ?? 'world';
 export function placeChart(kind, id) {
@@ -308,13 +322,14 @@ export const groupChart = (slug) => (GROUPS[slug] ? { path: `/media/charts/${slu
 export function chartSvg({ slug, kind }) {
   if (kind === 'group') {
     const g = GROUPS[slug]();
-    return lineChart({ title: g.chartTitle, sub: 'Percent of the world total, 1990 to 2025', lines: g.lines, fmt: (v) => `${Math.round(v)}%`, source: `World Bank WDI (CC BY 4.0), updated ${longRun().series.m.updated}; members from Wikidata` });
+    return lineChart({ title: g.chartTitle, sub: 'Percent of the world total, 1990 to 2025', lines: g.lines, fmt: (v) => `${Math.max(...g.lines.flatMap((l) => l.pts.map(([, y]) => y))) < 15 ? Number(v.toFixed(1)) : Math.round(v)}%`, source: `World Bank WDI (CC BY 4.0), updated ${longRun().series.m.updated}; members from Wikidata` });
   }
   if (kind === 'countries' || kind === 'guides') {
-    const [key, a, b, base] = placeSpec(kind, slug).chart, s = longRun().series[key], [scale, fmt] = AXIS[key];
+    const [key, a, b, base] = placeSpec(kind, slug).chart, s = longRun().series[key], small = key === 'p' && Math.max(...[a, b].flatMap((iso) => Object.values(s.values[iso]))) < 2e6;
+    const [scale, fmt] = small ? [1, (v) => Math.round(v / 1000) ? `${Math.round(v / 1000)},000` : '0'] : AXIS[key];
     const lines = [a, b].map((iso) => ({ name: entityOf(iso)?.name ?? 'World average', pts: Object.entries(s.values[iso]).map(([y, v]) => [+y, v / scale]) }));
     const names = [a, b].map((iso) => entityOf(iso)?.name ?? 'the world');
-    return lineChart({ title: `${names[0]} and ${names[1]}: ${TITLES[key][0].toLowerCase()}`.replace('gdp', 'GDP'), sub: TITLES[key][1], lines, fmt, base, source: `World Bank WDI, ${s.code}, updated ${s.updated} (${s.license_id === 'cc-by-4.0' ? 'CC BY 4.0' : 'third-party series'})` });
+    return lineChart({ title: `${names[0]} and ${names[1]}: ${TITLES[key][0].toLowerCase()}`.replace('gdp', 'GDP'), sub: small ? 'People' : TITLES[key][1], lines, fmt, base, source: `World Bank WDI, ${s.code}, updated ${s.updated} (${s.license_id === 'cc-by-4.0' ? 'CC BY 4.0' : 'third-party series'})` });
   }
   const { a, b } = getPair(slug), key = PAIRS[slug].chart, s = longRun().series[key];
   const scale = key === 'm' ? 1e12 : 1;

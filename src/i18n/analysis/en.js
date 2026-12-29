@@ -100,5 +100,9 @@ export default {
       'Adjusted for prices, the original five members (Brazil, Russia, India, China and South Africa) produced {five90} of world GDP in 1990 and the G7 produced {g790}. The lines crossed in 2019. In 2025 the five had {five25} and the G7 {g725}.',
       'With the newer members, the {count} countries on this page reach {ten25} and are home to {tenp} of the world\'s people. China supplies {chn} of that output. Without it, the other nine add up to {nochn}, well below the G7.',
       'The measure matters. At market exchange rates, which is what counts when paying for imports or foreign debt, the {count} members make up {tenn} of world GDP and the G7 {g7n}. So "BRICS is bigger than the G7" is true for the volume of goods and services produced, and false for money at market rates.'],
+    asean: ['ASEAN has far more people than the European Union and an economy bigger than Japan\'s, depending on the measure',
+      'The {count} members of ASEAN have {ppl} people between them. The European Union has {eup}. Adjusted for prices, their share of world output went from {m90} in 1990 to {m25} in 2025, against {jm} for Japan. At market exchange rates the two are close: {n25} for ASEAN and {jn} for Japan.',
+      'The members are very different from each other. Indonesia alone has {idp} of the people and {idm} of the output. Singapore has {sgp} of the people and {sgn} of the GDP at market rates. Vietnam grew the most: its economy is {vn} times the size it was in 1990, after inflation.',
+      'The list changed recently. ASEAN had ten members until 26 October 2025, when Timor-Leste joined, the first new member since Cambodia in 1999. Lists from 2024 or earlier leave it out. It adds {tlp} of the people and has the smallest economy in the group. The path has not been steady either. In the Asian financial crisis, the members\' share of world output dropped from {m97} in 1997 to {m98} in 1998.'],
   },
 };
