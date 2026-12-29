@@ -185,6 +185,14 @@ test('malformed JSON-RPC gets an error, not a crash', async () => {
   assert.equal((await call({ jsonrpc: '2.0', id: 1, result: {} })).status, 202);
 });
 
+test('a fact with no data year says what date it stood at', { skip: !built && 'no dist/ build' }, async () => {
+  // Niger's Background used to be cited as "(1917)", from "the Tuareg uprising (1916-1917)".
+  const f = (await tool('get_facts', { countries: 'niger', fields: 'intro.background' })).structuredContent.results[0].facts[0];
+  assert.equal(f.period, undefined);
+  assert.equal(f.as_of, '2026-01');
+  assert.doesNotMatch(f.cite, /\(1917\)/);
+});
+
 test('a dead link with broken % codes still resolves', { skip: !built && 'no dist/ build' }, async () => {
   assert.equal((await tool('resolve_cia_factbook_link', { url: 'https://www.cia.gov/%E0%A4%A' })).isError, false);
 });

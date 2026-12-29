@@ -11,7 +11,7 @@ import { PLACE_ALIASES, AMBIGUOUS_NAMES } from '../lib/place-aliases.js';
 import { linkResult } from '../api/cia-link.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, parseDate, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.1', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.2', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 // Governments with travel advice, in the order the tools name them.
@@ -24,7 +24,7 @@ const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, ter
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
 For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy.
 Lists that take a limit say how many rows exist (total) and whether any were left out (truncated).
-When you use a fact, quote its period (most values are estimates for a given year) and cite it with its "cite" string or link its "url".`;
+When you use a fact, quote its period (most values are estimates for a given year), or its as_of date when it has none, and cite it with its "cite" string or link its "url".`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
@@ -210,6 +210,8 @@ function slim(f, rank) {
   if (f.value_num != null) out.value_num = f.value_num;
   if (f.unit) out.unit = f.unit;
   if (f.period) out.period = f.period;
+  // Text with no data year (a capital, a history) says which edition it stood in instead.
+  else if (f.as_of) out.as_of = f.as_of;
   if (rank) out.rank = rank;
   out.source = f.source?.name ?? f.source?.id;
   out.license = f.license?.name ?? f.license?.id;
