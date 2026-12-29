@@ -3,7 +3,7 @@
 // its icon shows dimmed and is not a link. To switch one on, set its url here.
 export const SOCIAL = [
   { key: 'x', name: 'X', handle: '@DiplomaticaIO', url: 'https://x.com/DiplomaticaIO' },
-  { key: 'facebook', name: 'Facebook', url: null },
+  { key: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61598177313930' },
   { key: 'instagram', name: 'Instagram', url: null },
   { key: 'linkedin', name: 'LinkedIn', url: null },
 ];
