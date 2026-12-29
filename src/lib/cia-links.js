@@ -33,6 +33,9 @@ const PAGES = {
   about: '/cia-world-factbook/', cite: '/how-to-cite-cia-world-factbook/',
 };
 
+// A path or hash with its %xx codes decoded, or as it is when they are broken ("%E0%A4%A").
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+
 // Read whatever the person pasted: with or without https://, inside an Archive link,
 // with stray quotes, angle brackets or a trailing full stop from a citation.
 export function parseCiaUrl(input) {
@@ -46,8 +49,8 @@ export function parseCiaUrl(input) {
   let u;
   try { u = new URL(s); } catch { return null; }
   if (!CIA_HOSTS.test(u.hostname.toLowerCase())) return { url: u, cia: false, archived };
-  const path = decodeURIComponent(u.pathname).toLowerCase().replace(/\/index\.html?$/, '/').replace(/\/{2,}/g, '/');
-  return { url: u, cia: true, archived, path, hash: decodeURIComponent(u.hash.slice(1)), query: u.searchParams };
+  const path = decode(u.pathname).toLowerCase().replace(/\/index\.html?$/, '/').replace(/\/{2,}/g, '/');
+  return { url: u, cia: true, archived, path, hash: decode(u.hash.slice(1)), query: u.searchParams };
 }
 
 // A place from a CIA country slug ("korea-south", "congo-democratic-republic-of-the",

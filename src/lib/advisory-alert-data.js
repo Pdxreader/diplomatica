@@ -20,7 +20,7 @@ export function alertsApi() {
     url: `${SITE}/v1/advisories/alerts.json`, page: `${SITE}/travel-advisories/alerts/`, history_since: historySince(), retrieved_at: advisoriesAsOf(),
     kinds: { raised: 'a government raised its level (own scale or shared scale)', lowered: 'a government lowered its level', regional: 'parts of the country now have a different level, or no longer do', updated: 'advice reissued with a new date, level unchanged' },
     scale: SCALE_NOTE, issuers: activeIssuers().map(issuerSource),
-    feeds: { rss: `${SITE}/travel-advisories/alerts/feed.xml`, json: `${SITE}/travel-advisories/alerts/feed.json`, country_rss: `${SITE}/v1/advisories/alerts/{id}.xml`, country_json: `${SITE}/v1/advisories/alerts/{id}.json`, all_rss: `${SITE}/v1/advisories/alerts/all.xml`, params: 'levels=1 (level changes only), issuer=us,uk,ca,jp,nl, lang=en|es|zh|ja|ko|ar|fr|pt|de' },
+    feeds: { rss: `${SITE}/travel-advisories/alerts/feed.xml`, json: `${SITE}/travel-advisories/alerts/feed.json`, country_rss: `${SITE}/v1/advisories/alerts/{id}.xml`, country_json: `${SITE}/v1/advisories/alerts/{id}.json`, all_rss: `${SITE}/v1/advisories/alerts/all.xml`, params: 'levels=1 (level changes only), issuer=us,uk,ca,jp,nl,nz,fr,tw, lang=en|es|zh|ja|ko|ar|fr|pt|de' },
     cite: `Travel advisory alerts. Diplomatica Factbook, ${SITE}/travel-advisories/alerts/ (retrieved ${advisoriesAsOf()}).`,
     names: alertPlaceNames(),
     data: advisoryAlerts(),
