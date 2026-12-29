@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -30,7 +30,7 @@
       "id": "ripple-usd",
       "symbol": "RLUSD",
       "name": "Ripple USD",
-      "market_cap_rank": 25
+      "market_cap_rank": 24
     },
     {
       "id": "global-dollar",
@@ -78,7 +78,7 @@
       "id": "venice-token",
       "symbol": "VVV",
       "name": "Venice Token",
-      "market_cap_rank": 43
+      "market_cap_rank": 42
     },
     {
       "id": "falcon-finance",
@@ -96,7 +96,7 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 52
+      "market_cap_rank": 53
     },
     {
       "id": "bfusd",
@@ -210,7 +210,7 @@
       "id": "lighter",
       "symbol": "LIT",
       "name": "Lighter",
-      "market_cap_rank": 81
+      "market_cap_rank": 82
     },
     {
       "id": "pi-network",
@@ -225,21 +225,21 @@
       "market_cap_rank": 86
     },
     {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 88
+      "id": "usual-usd",
+      "symbol": "USD0",
+      "name": "Usual USD",
+      "market_cap_rank": 89
     },
     {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
-      "id": "usual-usd",
-      "symbol": "USD0",
-      "name": "Usual USD",
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 90
     },
     {
@@ -249,15 +249,15 @@
       "market_cap_rank": 91
     },
     {
-      "id": "nexo",
-      "symbol": "NEXO",
-      "name": "NEXO",
-      "market_cap_rank": 92
-    },
-    {
       "id": "beldex",
       "symbol": "BDX",
       "name": "Beldex",
+      "market_cap_rank": 92
+    },
+    {
+      "id": "nexo",
+      "symbol": "NEXO",
+      "name": "NEXO",
       "market_cap_rank": 93
     },
     {
