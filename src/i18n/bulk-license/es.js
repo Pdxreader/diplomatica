@@ -4,10 +4,10 @@ export const ES = {
   llms: "Licencia de datos masivos (plan de pago previsto: los datos aptos para reventa en diez tablas listas para usar, con etiquetas, indicadores de calidad, tabla de códigos, catálogo de campos, versiones numeradas y derechos comerciales; aún no está a la venta)",
   title: 'Licencia de datos masivos de países',
   h1: 'Licencia de datos masivos',
-  desc: (x) => `Licencia anual prevista para los datos de Diplomatica aptos para reventa: ${x.rows} datos sobre ${x.places} lugares en archivos, con derechos comerciales, historial y actualizaciones programadas.`,
+  desc: (x) => `Licencia prevista para los datos de Diplomatica en archivos, con derechos comerciales: ${x.rows} datos sobre ${x.places} lugares, desde ${x.starter} en un pago único.`,
   crumb: 'Licencia de datos masivos',
   pitch: "Datos de países que le dicen a su agente de IA qué decir, qué comprobar y qué no sabe.",
-  lede: 'Todos los datos de Diplomatica se pueden leer, consultar y citar gratis. La licencia de datos masivos es un plan anual previsto para equipos que necesitan todo el conjunto en archivos, con derechos comerciales por escrito, historial y un calendario de actualizaciones garantizado.',
+  lede: "Todos los datos de Diplomatica se pueden leer, consultar y citar gratis. La licencia de datos masivos está pensada para equipos de IA y desarrollo que necesitan todo el conjunto en archivos, con derechos comerciales por escrito. Empiece con un pequeño paquete inicial de pago único o elija un plan anual con un calendario de actualizaciones garantizado.",
   status: "<strong>Próximamente.</strong> Aún no está a la venta: los precios de abajo son los de lanzamiento y los términos de la licencia todavía se están redactando. Para entrar en la lista de interesados o contarnos lo que necesita, escriba a <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Gráfico de barras de los datos del paquete masivo previsto de Diplomatica por fuente, encabezado por la edición final del CIA World Factbook, los datos de conflictos de UCDP, los indicadores del Banco Mundial y los datos agrícolas del USDA, con una barra gris para las filas excluidas porque su licencia no permite la reventa.',
   imageCaption: 'Datos de países aptos para reventa, por fuente',
@@ -57,13 +57,17 @@ export const ES = {
   freeP: 'La licencia no quita nada. El sitio web, la API JSON, el servidor MCP para asistentes de IA y la instantánea abierta siguen siendo gratuitos y sin clave. Una licencia de pago añade derechos, historial y un compromiso de entrega.',
 
   plansH: "Planes y precios",
-  plansNote: "Precios de lanzamiento en dólares estadounidenses al año; cuando se muestra un rango, el precio depende del tamaño del equipo y del uso. Próximamente: todavía no se puede comprar nada.",
+  plansNote: "Precios de lanzamiento en dólares estadounidenses. El precio del plan Equipo depende del tamaño del equipo y del uso. Próximamente: todavía no se puede comprar nada, y toda la API sigue siendo gratuita y sin clave hasta que se abran los planes de la API.",
   plans: {
-    team: ['Equipo', 'Uso interno de un equipo: investigación, análisis, evaluación de modelos, paneles.'],
-    company: ['Empresa', 'Uso en toda la empresa, con derecho a mostrar y redistribuir los datos dentro de su propio producto.'],
-    custom: ['A medida', 'Extracciones, campos adicionales, otros formatos o calendarios de entrega según sus especificaciones.'],
+    starter: ["Paquete inicial para IA", "Una versión del paquete básico en archivos, con un pago único. Para un equipo pequeño de IA o desarrollo que quiere fundamentar, probar y lanzar un agente o una aplicación con datos citados. Sin contrato anual."],
+    builder: ["API Builder", "Respuestas en vivo en lugar de archivos: una clave de API con 50.000 solicitudes al mes, cálculo de días hábiles y los avisos de viaje de todos los gobiernos que seguimos."],
+    team: ["Equipo", "Un año de versiones numeradas para el uso interno de un equipo: investigación, análisis, evaluación de modelos, paneles."],
+    custom: ["A medida", "Uso en toda la empresa, derecho a mostrar y redistribuir los datos dentro de su propio producto, o extracciones, campos adicionales y calendarios de entrega según sus especificaciones."],
   },
   perYear: 'al año',
+  oneTime: "pago único",
+  perMonth: "al mes",
+  ctaApi: "Ver los planes de la API",
   quote: 'Presupuesto a petición',
   priceSoon: "Próximamente",
 
@@ -81,7 +85,8 @@ export const ES = {
 
   faqH: 'Respuestas rápidas',
   qa: (x) => [
-    ['¿Qué es la licencia de datos masivos de Diplomatica?', `Una licencia anual prevista para los datos de países de Diplomatica aptos para reventa, en archivos: ${x.rows} datos sobre ${x.places} lugares de ${x.sources} fuentes, con derechos comerciales por escrito, historial y actualizaciones periódicas.`],
+    ['¿Qué es la licencia de datos masivos de Diplomatica?', `Una licencia prevista para los datos de países de Diplomatica aptos para reventa, en archivos: ${x.rows} datos sobre ${x.places} lugares de ${x.sources} fuentes, con derechos comerciales por escrito. Está prevista como paquete inicial de pago único o como plan anual con actualizaciones periódicas.`],
+    ["¿Cuál es la opción más pequeña para un equipo de IA?", `El Paquete inicial para IA, previsto a ${x.starter} en un pago único: una versión del paquete básico en archivos, con derechos comerciales para un agente o una aplicación. Si prefiere respuestas en vivo en lugar de archivos, el plan Builder de la API está previsto a ${x.builder} al mes. Ninguno está a la venta todavía.`],
     ['¿Estos datos no son ya gratuitos?', 'Sí. Todos los datos siguen siendo gratuitos en el sitio web, la API, el servidor MCP y la instantánea abierta. La licencia aporta claridad comercial, historial, un calendario de actualizaciones y calendarios laborables, entregados en archivos.'],
     ['¿Se puede comprar ya?', "Todavía no. Llegará pronto. Los precios de lanzamiento están en Planes y precios, y los términos de la licencia se están redactando. Escríbanos para entrar en la lista de interesados."],
     ["¿Qué formatos están previstos?", "CSV y Parquet para cada tabla, más JSON Lines para la tabla completa de datos, con un datapackage.json que describe cada columna, un archivo de licencias, un archivo de cambios y sumas de verificación en cada versión."],
@@ -123,7 +128,7 @@ export const ES = {
   schemaNote: "Todas las tablas, columnas, tipos y claves, para su equipo técnico. No contiene datos.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
   addonsH: "Complementos: seguridad, referencia, negocios e IA",
-  addonsP: "Cuatro complementos opcionales para cualquier plan, creados con fuentes oficiales y abiertas cuyas condiciones permiten la reventa. Llegan en el mismo formato y con los mismos identificadores de lugar, así que se unen a las tablas principales.",
+  addonsP: "Cuatro complementos opcionales para cualquier plan con archivos, creados con fuentes oficiales y abiertas cuyas condiciones permiten la reventa. Llegan en el mismo formato y con los mismos identificadores de lugar, así que se unen a las tablas principales.",
   addonGroups: {
     security: ["Complemento de seguridad y cumplimiento", "Para analistas de riesgo, cumplimiento normativo, seguridad de viajes y defensa."],
     reference: ["Complemento de referencia", "Para editoriales, viajes, educación y equipos de investigación que necesitan historial y tablas de consulta."],

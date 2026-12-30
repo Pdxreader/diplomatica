@@ -9,25 +9,33 @@ import { getLicenses, getSources, getEntities } from './data.js';
 import { exportable } from '../../scripts/lib/export.mjs';
 import { assemblePack, datapackage } from '../../scripts/lib/data-pack-repo.mjs';
 import { referenceTables } from '../../scripts/lib/data-pack-reference.mjs';
+import { PLANS as API_PLANS } from './plans.js';
 import { toCsv, OBS_COLUMNS, CHANGE_COLUMNS } from '../../scripts/lib/data-pack.mjs';
 
 export const BULK_PATH = '/bulk-data-license/';
 export const BULK_SAMPLE_PATH = '/bulk-data-license-sample.csv';
 export const BULK_IMAGE_PATH = '/media/data/resale-safe-country-data-by-source.svg';
 export const BULK_CARD = 'bulk-data-license';
+// The pack's build date (its version in the free schema).
 export const BULK_MODIFIED = '2026-12-24';
+// When the page's own text or prices last changed.
+export const BULK_PAGE_MODIFIED = '2026-12-30';
 // Countries in the free sample file: four continents, all with a full set of fields.
 export const SAMPLE_IDS = ['japan', 'germany', 'brazil', 'kenya'];
 
-// Launch price ranges in US dollars a year (Jed, 2026-12-28: "add plans and pricing"). The
+// Launch prices in US dollars (Jed, 2026-12-30: drop the $5,000-$25,000 Company plan and lead
+// with small offers for AI builder teams). `per` is once, month or year; Builder is the API
+// plan sold on /pricing/, so its price comes from src/lib/plans.js. The
 // page is still Coming soon with no way to buy. With PRICES_PUBLIC false it shows
 // "Coming soon" in place of these numbers.
 export const PRICES_PUBLIC = true;
 export const PLANS = [
-  { id: 'team', from: 500, to: 2000 },
-  { id: 'company', from: 5000, to: 25000 },
+  { id: 'starter', from: 199, to: 199, per: 'once' },
+  { id: 'builder', from: API_PLANS.builder.price.monthly, to: API_PLANS.builder.price.monthly, per: 'month', path: '/pricing/' },
+  { id: 'team', from: 500, to: 2000, per: 'year' },
   { id: 'custom', from: null, to: null },
 ];
+export const planPrice = (id) => PLANS.find((p) => p.id === id).from;
 
 // Sources we chose not to carry at all, because their terms forbid resale or ask for
 // share-alike (data scope spec, license verdicts checked 2026-12-02 and 2026-12-08).

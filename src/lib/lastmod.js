@@ -18,6 +18,7 @@ import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
 import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
 import { LIST_PATHS } from './list-guide-paths.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
+import { BULK_PAGE_MODIFIED } from './bulk-license.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
@@ -74,8 +75,9 @@ export function pageLastmod(path) {
   if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
-  // The bulk data license page counts the resale-safe facts, so it follows the data.
-  if (p === '/bulk-data-license/') return dataDate();
+  // The bulk data license page counts the resale-safe facts, so it follows the data
+  // and its own edits.
+  if (p === '/bulk-data-license/') return max([dataDate(), BULK_PAGE_MODIFIED]);
   if (DATA_PAGES.test(p)) return max([dataDate(), analysisGuides().some((k) => LIST_PATHS[k] === p) && ANALYSIS_DATE]);
   return null;
 }

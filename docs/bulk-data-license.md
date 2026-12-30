@@ -1,9 +1,21 @@
 # Bulk data license (planned, not on sale)
 
-`/bulk-data-license/` (9 languages) describes a planned yearly license for the
-resale-safe Diplomatica data as files. It is a demand test: prices are placeholder
-ranges, there is no checkout and no `Offer` markup, and the page asks people to email
+`/bulk-data-license/` (9 languages) describes a planned license for the
+resale-safe Diplomatica data as files. It is a demand test: prices are launch
+prices (`PLANS` in `src/lib/bulk-license.js`), there is no checkout and no `Offer` markup, and the page asks people to email
 hello@diplomatica.io.
+
+## Offers
+
+Since 2026-12-30 the page leads with small offers for AI builder teams: AI Starter Pack ($199,
+one release, one agent or app), Builder API (price from `src/lib/plans.js`, links to
+`/pricing/`), Team ($500 to $2,000 a year) and Custom (by quote; company-wide use and
+redistribution rights are here). There is no $5,000+ list price until small offers sell. Each
+email button names the offer in its subject line, so replies can be counted by offer.
+
+Do not quote the model test on corrected Factbook entries (12 of 48 right without our
+corrections, 47 of 48 with them) as a result of this pack: those corrections are `facts-cited`
+and are not in it until a lawyer clears them.
 
 ## What is in the pack
 
@@ -127,5 +139,5 @@ included until CEPII confirms resale in writing.
    that the OECD withholding and treaty rates are the OECD's own data, and EIA's use of commercial inputs.
 5. US arms sales and ports are fetched, or their "in preparation" lines are dropped.
 6. Billing (Stripe or invoices) and delivery (signed download links or a bucket).
-7. Then replace the placeholder prices and the "Planned, not on sale yet" note in every
+7. Then replace the launch prices and the "Planned, not on sale yet" note in every
    language file (`src/i18n/bulk-license/{lang}.js`).

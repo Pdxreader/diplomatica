@@ -1,13 +1,14 @@
 // Planned bulk data license (/bulk-data-license/): text in every language with the same
 // keys, the pack only holds rows whose license allows commercial use (never Wikidata,
 // news-reported facts, World Bank third-party series or CoinGecko), the sample file only
-// holds pack rows, and the page shows placeholder prices without a checkout.
+// holds pack rows, and the page shows launch prices without a checkout.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { bulkStrings, BULK_LANGS } from '../src/i18n/bulk-license.js';
 import { translatedLangs } from '../src/i18n/strings/index.js';
+import { PLANS as API_PLANS } from '../src/lib/plans.js';
 import { bulkPack, bulkSampleCsv, bulkSvg, PLANS, SAMPLE_IDS, BULK_CARD, BULK_HERO, bulkRowsSvg } from '../src/lib/bulk-license.js';
 import { getLicenses } from '../src/lib/data.js';
 
@@ -56,7 +57,18 @@ test('the free sample holds only pack rows for the sample countries', () => {
   assert.ok(licenses.size > 0);
 });
 
-test('placeholder prices only, no checkout, share card and chart exist', () => {
+test('small offers come first, and the API plan matches the pricing page', () => {
+  assert.deepEqual(PLANS.map((p) => p.id), ['starter', 'builder', 'team', 'custom']);
+  assert.equal(PLANS[1].from, API_PLANS.builder.price.monthly);
+  for (const p of PLANS) assert.ok(p.to == null || p.to <= 2000, `${p.id}: no large list price while nothing is on sale`);
+  for (const l of BULK_LANGS) {
+    const B = bulkStrings(l);
+    assert.deepEqual(Object.keys(B.plans), PLANS.map((p) => p.id), l);
+    assert.ok(B.desc({ ...X, starter: '$199' }).includes('$199') && B.qa({ ...X, starter: '$199', builder: '$29' })[1][1].includes('$29'), `${l}: prices come from the plan list`);
+  }
+});
+
+test('launch prices only, no checkout, share card and chart exist', () => {
   const page = fs.readFileSync(path.join(ROOT, 'src/components/bulk/BulkLicensePage.astro'), 'utf8');
   assert.ok(!/stripe|checkout|"Offer"|'Offer'/i.test(page.replace(/no checkout/gi, '')), 'no checkout or Offer markup on a page that sells nothing yet');
   assert.ok(fs.existsSync(path.join(ROOT, `public/media/cards/${BULK_CARD}.jpg`)));
