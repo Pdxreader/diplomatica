@@ -31,7 +31,7 @@ export class PageError extends Error {
 // ---- Which addresses may be opened ---------------------------------------------------
 
 const PRIVATE_NAMES = /(?:^|\.)(?:localhost|local|localdomain|internal|intranet|private|corp|home|lan|test|invalid|example|onion|alt|arpa)$/;
-const OWN = /(?:^|\.)(?:diplomatica\.io|diplomatica\.pages\.dev)$/;
+const OWN = /(?:^|\.)(?:diplomatica\.io|diplomatica[a-z0-9-]*\.pages\.dev)$/;
 
 export function pageUrl(input) {
   let s = String(input ?? '').trim().replace(/^[<"']+|[>"']+$/g, '');

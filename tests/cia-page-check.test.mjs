@@ -24,6 +24,10 @@ test('finds links in the forms pages use', () => {
   ]);
 });
 
+test('LibGuides markup: the hidden "opens in a new window" note is dropped', () => {
+  assert.equal(findFactbookLinks(`<a href="${N}/" target="_blank">CIA World Factbook<span class="sr-only"> This link opens in a new window</span></a>`).links[0].text, 'CIA World Factbook');
+});
+
 test('finds links behind library proxies', () => {
   assert.deepEqual(urls(`<a href="https://login.ezproxy.x.edu/login?url=https%3A%2F%2Fwww.cia.gov%2Fthe-world-factbook%2Fcountries%2Firan%2F&amp;x=1">a</a>
     <a href="https://login.x.edu/login?url=${N}/countries/iraq/">b</a><a href="https://www-cia-gov.ezproxy.x.edu/the-world-factbook/countries/mali/">c</a><a href="https://www.cia.gov.proxy.x.edu/the-world-factbook/countries/oman/">d</a>`),
@@ -52,7 +56,7 @@ test('a hostile 2 MB page is scanned quickly and the list is capped', () => {
 });
 
 test('only public web addresses are accepted', () => {
-  for (const u of ['http://127.0.0.1/', 'http://127.1', 'http://2130706433/', 'http://0x7f.1/', 'http://0177.0.0.1/', 'http://１２７.0.0.1/', 'http://[::1]/', 'http://[::ffff:169.254.169.254]/', 'http://169.254.169.254/latest/meta-data/', 'http://localhost/', 'localhost:3000/x', 'http://intranet/', 'http://db.internal/', 'http://printer.local/', 'http://localhost./', 'https://user:pass@guides.example.edu/', 'https://guides.example.edu:8443/', 'guides.example.edu:22/', 'https://diplomatica.io/', 'https://www.diplomatica.io./', 'file:///etc/passwd', 'ftp://guides.example.edu/', 'javascript:alert(1)', 'data:text/html,x', '', `https://a.edu/${'x'.repeat(2000)}`]) {
+  for (const u of ['http://127.0.0.1/', 'http://127.1', 'http://2130706433/', 'http://0x7f.1/', 'http://0177.0.0.1/', 'http://１２７.0.0.1/', 'http://[::1]/', 'http://[::ffff:169.254.169.254]/', 'http://169.254.169.254/latest/meta-data/', 'http://localhost/', 'localhost:3000/x', 'http://intranet/', 'http://db.internal/', 'http://printer.local/', 'http://localhost./', 'https://user:pass@guides.example.edu/', 'https://guides.example.edu:8443/', 'guides.example.edu:22/', 'https://diplomatica.io/', 'https://www.diplomatica.io./', 'https://70800427.diplomatica-b8o.pages.dev/', 'file:///etc/passwd', 'ftp://guides.example.edu/', 'javascript:alert(1)', 'data:text/html,x', '', `https://a.edu/${'x'.repeat(2000)}`]) {
     assert.throws(() => pageUrl(u), (e) => e.status === 400, u);
   }
   assert.equal(pageUrl(' guides.example.edu/countries#top ').href, 'https://guides.example.edu/countries');

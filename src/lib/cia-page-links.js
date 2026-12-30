@@ -41,8 +41,8 @@ function hiddenRanges(html) {
   return out;
 }
 
-// Link text as plain words, cut short. It comes from the page, so callers show it as text only.
-const plain = (html) => unescapeHtml(html.replace(/<[^<>]*>?/g, ' ')).replace(/[\s\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').trim().slice(0, 120);
+// Link text as plain words, cut short, without the hidden note LibGuides adds to every link. It comes from the page, so callers show it as text only.
+const plain = (html) => unescapeHtml(html.replace(/<[^<>]*>?/g, ' ')).replace(/[\s\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').trim().replace(/ ?This link opens in a new window$/, '').slice(0, 120);
 
 // The cia.gov address inside one address found on the page, or null. `raw` may be the link
 // itself, a proxy login with the link as a parameter, or a proxy-rewritten host.
