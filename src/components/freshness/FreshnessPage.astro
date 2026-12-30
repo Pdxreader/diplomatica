@@ -12,9 +12,9 @@ import { strings } from '../../i18n/strings/index.js';
 import { langPath } from '../../i18n/locales.js';
 import { placeName } from '../../i18n/names.js';
 import { num, pct, period as fmtPeriod, value as fmtValue } from '../../i18n/format.js';
-import { getEntity, getField, SITE } from '../../lib/data.js';
+import { getEntity, getField, getSources, SITE } from '../../lib/data.js';
 import { shortSource, showPeriod, FACTBOOK } from '../../lib/country-page.js';
-import { allChanges, latestChanges, changeValues, isNumericChange, sourceFreshness, freshnessTotals, licenseShort, updateLog, recentlyChangedPlaces, changesMapImage } from '../../lib/changes.js';
+import { allChanges, latestChanges, changeValues, isNumericChange, sourceFreshness, nonCountrySources, freshnessTotals, licenseShort, updateLog, recentlyChangedPlaces, changesMapImage } from '../../lib/changes.js';
 import { drawnImageObject } from '../../lib/page-images.js';
 import { breadcrumbs, dataset, fitDescription, ownImageObject } from '../../lib/seo.js';
 import { titleCase } from '../../lib/title-case.js';
@@ -38,7 +38,9 @@ const side = (c, r) => (lang === 'en' ? changeValues(c)[r === c.prev ? 'prev' : 
 const latest = allChanges().find((c) => lang === 'en' || S.fields[c.field_key]);
 const withYear = t.byYear.filter((b) => b.key !== 'none').reduce((s, b) => s + b.n, 0);
 const recent = t.byYear.filter((b) => b.key === '2026' || b.key === '2025').reduce((s, b) => s + b.n, 0);
+const others = nonCountrySources();
 const x = {
+  allSources: N(getSources().size), otherSources: N(others.length), otherNames: others.map((s) => s.publisher.replace(/ \(.*/, '')).join(', '),
   facts: N(t.facts), places: N(t.places), sources: N(t.sources), freshPct: pct(lang, (100 * t.fresh) / t.facts, 0), recent: N(recent),
   checked: D(t.lastChecked), changes30: N(t.changes30), places30: N(t.changedPlaces30),
   latestLabel: latest ? label(latest.field_key) : '', latestPlace: latest ? place(latest.entity_id) : '', latestDate: latest ? D(latest.date) : '',
@@ -83,6 +85,7 @@ const jsonld = [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href={L('/')}>Diplomatica</a> / <a href="/data/">{F.crumb}</a> / {F.title}</nav>
     <h1>{lang === 'en' ? titleCase(F.h1) : F.h1}</h1>
     <p class="lede">{F.lede(x)}</p>
+    {others.length > 0 && <p id="source-count" set:html={F.sourceCount(x)} />}
     <CardFigure image={image} lang={lang} />
 
     <ul class="fresh-tiles">

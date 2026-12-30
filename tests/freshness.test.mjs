@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { freshnessStrings, FRESHNESS_LANGS } from '../src/i18n/freshness.js';
 import { translatedLangs } from '../src/i18n/strings/index.js';
 import { getSources, getLicenses, getField } from '../src/lib/data.js';
-import { allChanges, changeValues, changeForApi, sourceFreshness, freshnessTotals } from '../src/lib/changes.js';
+import { allChanges, changeValues, changeForApi, sourceFreshness, nonCountrySources, freshnessTotals } from '../src/lib/changes.js';
 
 const shape = (v) => (typeof v === 'function' ? 'fn' : Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v);
 
@@ -40,4 +40,11 @@ test('freshness totals add up', () => {
   assert.equal(t.byYear.reduce((s, b) => s + b.n, 0), t.facts);
   assert.equal(sourceFreshness().reduce((s, r) => s + r.facts, 0), t.facts);
   assert.ok(t.fresh > 0 && t.fresh < t.facts);
+});
+
+test('the gap between the /sources/ and /freshness/ counts is what the pages say it is', () => {
+  assert.equal(freshnessTotals().sources + nonCountrySources().length, getSources().size);
+  // The text on both pages says these supply exchange rates and coin prices. A new source
+  // that feeds no country page needs that text (all languages) updated.
+  assert.deepEqual(nonCountrySources().map((s) => s.id).sort(), ['coingecko', 'ecb-eurofxref', 'nbp-rates']);
 });
