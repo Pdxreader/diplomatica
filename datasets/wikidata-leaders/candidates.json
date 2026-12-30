@@ -950,16 +950,6 @@
     "via": "office"
   },
   {
-    "entity_id": "cuba",
-    "role": "hos",
-    "person": "Q1932603",
-    "name": "Miguel Díaz-Canel",
-    "office": "President of Cuba",
-    "start": "2018-04-19",
-    "country": "Q241",
-    "via": "office"
-  },
-  {
     "entity_id": "curacao",
     "role": "hog",
     "person": "Q29030093",
@@ -1721,16 +1711,6 @@
   },
   {
     "entity_id": "hungary",
-    "role": "hog",
-    "person": "Q124488292",
-    "name": "Péter Magyar",
-    "office": "Prime Minister of Hungary",
-    "start": "2026-05-09",
-    "country": "Q28",
-    "via": "office"
-  },
-  {
-    "entity_id": "hungary",
     "role": "hos",
     "person": "Q788903",
     "name": "András Baka",
@@ -1812,10 +1792,10 @@
   {
     "entity_id": "iran",
     "role": "hos",
-    "person": "Q5933752",
-    "name": "Masoud Pezeshkian",
-    "office": "President of Iran",
-    "start": "2024-07-28",
+    "person": "Q2919350",
+    "name": "Mojtaba Khamenei",
+    "office": "Supreme Leader of Iran",
+    "start": "2026-03-08",
     "country": "Q794",
     "via": "office"
   },
@@ -1901,16 +1881,6 @@
   },
   {
     "entity_id": "italy",
-    "role": "hog",
-    "person": "Q451791",
-    "name": "Giorgia Meloni",
-    "office": "Prime Minister of Italy",
-    "start": "2022-10-22",
-    "country": "Q38",
-    "via": "office"
-  },
-  {
-    "entity_id": "italy",
     "role": "hos",
     "person": "Q3956186",
     "name": "Sergio Mattarella",
@@ -1962,10 +1932,10 @@
   {
     "entity_id": "jersey",
     "role": "hog",
-    "person": "Q16196549",
-    "name": "John Le Fondré",
+    "person": "Q12057510",
+    "name": "Lyndon Farnham",
     "office": null,
-    "start": null,
+    "start": "2024-01-30",
     "country": "Q785",
     "via": "direct"
   },
@@ -2842,12 +2812,12 @@
   {
     "entity_id": "north-korea",
     "role": "hog",
-    "person": "Q25035961",
-    "name": "Kim Tok-hun",
-    "office": "Premier of North Korea",
-    "start": "2020-08-13",
+    "person": "Q16905281",
+    "name": "Pak Thae-song",
+    "office": null,
+    "start": "2024-12-01",
     "country": "Q423",
-    "via": "office"
+    "via": "direct"
   },
   {
     "entity_id": "north-korea",
@@ -3288,6 +3258,16 @@
     "start": "2022-09-08",
     "country": "Q760",
     "via": "office"
+  },
+  {
+    "entity_id": "saint-martin",
+    "role": "hog",
+    "person": "Q111397019",
+    "name": "Louis Mussington",
+    "office": null,
+    "start": "2022-04-03",
+    "country": "Q126125",
+    "via": "direct"
   },
   {
     "entity_id": "saint-pierre-and-miquelon",
