@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `${b} لكل 1 ${a} منذ ${year}`,
     more: (aLink, bLink, back) => `المزيد عن ${aLink} و${bLink}، أو ${back}.`,
     back: (b, a) => `حوّل ${b} إلى ${a}`,
+    history: (a, b) => `متوسط سعر ${a} إلى ${b} حسب السنة`, year: 'السنة', yAvg: 'المتوسط', yHi: 'الأعلى', yLo: 'الأدنى', yCh: 'تغير المتوسط',
+    histNote: (date) => `متوسطات الأسعار المرجعية التي نشرتها البنوك المركزية في كل سنة. تمتد السنة الأخيرة حتى ${date}.`,
+    move: (year, month, pct) => `أكبر تغير في شهر واحد منذ ${year} كان في ${month}: ${pct}، عند مقارنة المتوسطات الشهرية.`,
+    faq3: (a, b, y) => `ما متوسط سعر ${a} إلى ${b} في ${y}؟`,
+    faq3A: (a, b, y, avg, hi, lo) => `بلغ متوسط قيمة 1 ${a} في ${y} ما يعادل ${avg} ${b}، وتراوح السعر بين ${lo} و${hi}.`,
     imageAlt: (an, bn, a, b) => `${an} إلى ${bn} (${a} إلى ${b}) على Diplomatica Factbook`,
   },
 

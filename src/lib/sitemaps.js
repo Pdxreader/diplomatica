@@ -12,6 +12,7 @@ import { ADVISORY_MAP_PATH, ALERT_MAP_PATH } from './advisories.js';
 import { CHANGES_MAP_PATH } from './changes.js';
 import { getPairs } from './versus.js';
 import { pairChart, groupChart, placeChart } from './analysis.js';
+import { trendChart } from './pair-trends.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
@@ -114,7 +115,7 @@ export const SITEMAPS = {
     ...TIME_CITIES.map((c) => [`/time/${c.slug}/`, 0.7, mapOf(c.country)]),
   ],
   // Country vs country: the hub and each curated pair.
-  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...(pairChart(p.slug) ? [pairChart(p.slug).path] : []), ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
+  compare: () => [['/compare/', 0.7], ...getPairs().filter(versusIndexable).map((p) => [`/compare/${p.slug}/`, 0.6, [`/media/cards/compare/${p.slug}.jpg`, ...[pairChart(p.slug) ?? trendChart(p.slug)].filter(Boolean).map((c) => c.path), ...mapOf(p.a.id), ...mapOf(p.b.id)]])],
   ...Object.fromEntries(translatedLangs().map((l) => [l, translated(l)])),
 };
 

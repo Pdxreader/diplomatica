@@ -16,7 +16,9 @@ import { breadcrumbs, dataset, fitDescription, yearSpan, ownImageObject } from '
 import { placeName } from '../../i18n/names.js';
 import Analysis from '../analysis/Analysis.astro';
 import { pairAnalysisView } from '../../i18n/analysis.js';
+import { pairTrendsView } from '../../i18n/pair-trends.js';
 import { ANALYSIS_DATE } from '../../lib/analysis.js';
+import { TRENDS_DATE } from '../../lib/pair-trends.js';
 import { drawnImageObject } from '../../lib/page-images.js';
 import { qualityStrings } from '../../i18n/quality.js';
 
@@ -40,9 +42,11 @@ const image = fs.existsSync(`public${pairCard}`)
   ? { path: pairCard, width: 1200, height: 630, alt: V.pairCardAlt(A, B) }
   : { path: '/media/cards/compare.jpg', width: 1200, height: 630, alt: V.imageAlt };
 const placeNode = (e) => ({ '@type': e.kind === 'sovereign' ? 'Country' : 'Place', name: e.name, url: `${SITE}${L(`/country/${e.id}/`)}` });
-// Written analysis with a chart, on the pairs in src/lib/analysis.js.
-const analysis = pairAnalysisView(slug, lang);
-const pageModified = [v.modified, VERSUS_MODIFIED, analysis ? ANALYSIS_DATE : ''].sort().at(-1);
+// Written analysis with a chart, on the pairs in src/lib/analysis.js; the other pairs get
+// what changed since 1990, worked out from the same World Bank series (src/lib/pair-trends.js).
+const written = pairAnalysisView(slug, lang);
+const analysis = written ?? pairTrendsView(slug, lang);
+const pageModified = [v.modified, VERSUS_MODIFIED, written ? ANALYSIS_DATE : analysis ? TRENDS_DATE : ''].sort().at(-1);
 const allObs = v.rows.flatMap((r) => [r.a, r.b]).filter(Boolean);
 // Both countries' locator maps (Natural Earth, already on the country pages).
 const UI = en ? null : strings(lang).ui;

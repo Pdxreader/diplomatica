@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `1 ${a}당 ${b}, ${year}년 이후`,
     more: (aLink, bLink, back) => `${aLink}, ${bLink} 더 알아보기 또는 ${back}.`,
     back: (b, a) => `${b}를 ${a}로 환산`,
+    history: (a, b) => `${a}/${b} 연도별 평균 환율`, year: '연도', yAvg: '평균', yHi: '최고', yLo: '최저', yCh: '평균 변화',
+    histNote: (date) => `각 연도에 발표된 중앙은행 기준 환율의 평균입니다. 가장 최근 연도는 ${date}까지의 값입니다.`,
+    move: (year, month, pct) => `월평균으로 비교하면 ${year}년 이후 한 달 변동이 가장 컸던 때는 ${month}입니다(${pct}).`,
+    faq3: (a, b, y) => `${y}년 ${a}/${b} 평균 환율은 얼마였나요?`,
+    faq3A: (a, b, y, avg, hi, lo) => `${y}년에 1 ${a}는 평균 ${avg} ${b}였습니다. 환율은 ${lo}에서 ${hi} 사이에서 움직였습니다.`,
     imageAlt: (an, bn, a, b) => `Diplomatica Factbook의 ${an} → ${bn}(${a} → ${b})`,
   },
 

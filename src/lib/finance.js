@@ -160,6 +160,15 @@ export function crossSeries(from, to) {
   return pts.length ? pts : null;
 }
 
+// Average, high and low of a cross rate in each calendar year, with the change in the average
+// from the year before; and the month whose average moved most from the month before.
+export function yearlyRates(pts) {
+  const stats = (n) => [...Map.groupBy(pts, ([d]) => d.slice(0, n))].map(([key, xs]) => { const v = xs.map((p) => p[1]); return { key, avg: v.reduce((a, b) => a + b, 0) / v.length, hi: Math.max(...v), lo: Math.min(...v) }; });
+  const withChange = (xs) => xs.map((x, i) => ({ ...x, change: i ? (x.avg / xs[i - 1].avg - 1) * 100 : null }));
+  const months = withChange(stats(7)).slice(1);
+  return { years: withChange(stats(4)), biggest: months.reduce((m, x) => (!m || Math.abs(x.change) > Math.abs(m.change) ? x : m), null) };
+}
+
 // The newest rate date across currency sources (for "as of" on hubs).
 export const fxAsOf = () => getCurrencies().reduce((m, c) => (c.date && c.date > m ? c.date : m), '');
 

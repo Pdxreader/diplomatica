@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `${b} pro 1 ${a} seit ${year}`,
     more: (aLink, bLink, back) => `Mehr über ${aLink} und ${bLink}, oder ${back}.`,
     back: (b, a) => `${b} in ${a} umrechnen`,
+    history: (a, b) => `Durchschnittskurs ${a} in ${b} nach Jahr`, year: 'Jahr', yAvg: 'Durchschnitt', yHi: 'Hoch', yLo: 'Tief', yCh: 'Veränderung des Durchschnitts',
+    histNote: (date) => `Durchschnitte der im jeweiligen Jahr veröffentlichten Referenzkurse der Zentralbanken. Das letzte Jahr reicht bis zum ${date}.`,
+    move: (year, month, pct) => `Die größte Bewegung innerhalb eines Monats seit ${year} gab es im ${month}: ${pct}, gemessen an Monatsdurchschnitten.`,
+    faq3: (a, b, y) => `Wie hoch war der Durchschnittskurs ${a} in ${b} im Jahr ${y}?`,
+    faq3A: (a, b, y, avg, hi, lo) => `1 ${a} war ${y} im Durchschnitt ${avg} ${b} wert. Der Kurs lag zwischen ${lo} und ${hi}.`,
     imageAlt: (an, bn, a, b) => `${an} in ${bn} (${a} in ${b}) im Diplomatica Factbook`,
   },
 

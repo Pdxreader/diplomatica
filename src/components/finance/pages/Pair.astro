@@ -6,9 +6,9 @@ import '../../../styles/finance.css';
 import LineChart from '../LineChart.astro';
 import Converter from '../Converter.astro';
 import FinanceNotice from '../FinanceNotice.astro';
-import { getCurrency, crossSeries, sourceInfo, financeCard } from '../../../lib/finance.js';
+import { getCurrency, crossSeries, yearlyRates, sourceInfo, financeCard } from '../../../lib/finance.js';
 import { fin, fmtRate, fmtPct, fmtDate, fmtInt, currencyName, capName } from '../../../i18n/finance/index.js';
-import { langPath } from '../../../i18n/locales.js';
+import { langPath, localeOf } from '../../../i18n/locales.js';
 import { titleCase } from '../../../lib/title-case.js';
 import { SITE } from '../../../lib/data.js';
 import { breadcrumbs, fitDescription, ownImageObject } from '../../../lib/seo.js';
@@ -27,6 +27,10 @@ const year = pts.filter(([d]) => d >= yearAgo);
 const hi = year.length ? Math.max(...year.map((p) => p[1])) : null, lo = year.length ? Math.min(...year.map((p) => p[1])) : null;
 const avg = year.length ? year.reduce((s, p) => s + p[1], 0) / year.length : null;
 const ch = year.length > 1 ? (rate / year[0][1] - 1) * 100 : null;
+// Every calendar year in the series, newest first, and the last complete one for the answers.
+const { years, biggest } = yearlyRates(pts);
+const lastFull = years.filter((y) => y.key < last[0].slice(0, 4)).at(-1);
+const bigMonth = biggest && new Intl.DateTimeFormat(localeOf(lang).intl, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${biggest.key}-01T00:00:00Z`));
 const srcIds = [...new Set([a.series?.source_id, b.series?.source_id].filter(Boolean))];
 const srcs = srcIds.map(sourceInfo).filter(Boolean);
 const scale = Math.pow(10, Math.max(0, Math.round(Math.log10(1 / rate || 1)) - 1));
@@ -37,6 +41,7 @@ const description = fitDescription([T.desc1(a.code, fr(rate), b.code, date), T.d
 const faq = [
   [T.faq1(an, bn), T.faq1A(a.code, fr(rate), b.code, fr(1 / rate), date)],
   [T.faq2(a.code, b.code), T.faq2A(fr(hi), b.code, a.code, fr(lo), fr(avg))],
+  ...(lastFull ? [[T.faq3(a.code, b.code, lastFull.key), T.faq3A(a.code, b.code, lastFull.key, fr(lastFull.avg), fr(lastFull.hi), fr(lastFull.lo))]] : []),
 ];
 const image = financeCard(`pair-${pair}`, T.imageAlt(An, bn, a.code, b.code));
 const url = L(`/currencies/convert/${pair}/`);
@@ -60,6 +65,17 @@ const link = (c, n) => `<a href="${L(`/currencies/${c.slug}/`)}">${n}</a>`;
   <Converter from={a.code} to={b.code} amount={amounts[5]} lang={lang} />
   <LineChart pts={year} label={T.chart1y(a.code, b.code)} format={fr} lang={lang} />
   {pts.length > year.length + 30 && <LineChart pts={pts} label={T.chartSince(a.code, b.code, pts[0][0].slice(0, 4))} format={fr} height={150} lang={lang} />}
+  <section class="section" id="by-year" aria-labelledby="h-by-year">
+    <h2 id="h-by-year">{T.history(a.code, b.code)}</h2>
+    {biggest && <p>{T.move(pts[0][0].slice(0, 4), bigMonth, fmtPct(lang, biggest.change))}</p>}
+    <div class="table-wrap">
+      <table class="fin-table">
+        <thead><tr><th scope="col">{T.year}</th><th scope="col" class="num">{T.yAvg}</th><th scope="col" class="num">{T.yHi}</th><th scope="col" class="num">{T.yLo}</th><th scope="col" class="num">{T.yCh}</th></tr></thead>
+        <tbody>{years.toReversed().map((y) => <tr><td>{y.key}</td><td class="num">{fr(y.avg)}</td><td class="num">{fr(y.hi)}</td><td class="num">{fr(y.lo)}</td><td class={`num chg ${y.change > 0 ? 'up' : y.change < 0 ? 'down' : ''}`}>{y.change == null ? '–' : fmtPct(lang, y.change)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="small muted">{T.histNote(date)}</p>
+  </section>
   <div class="two-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:720px">
     <div><h2>{T.codes(a.code, b.code)}</h2><table class="fin-table"><tbody>{amounts.map((x) => <tr><td class="num">{fmtInt(lang, x)} {a.code}</td><td class="num">{fr(x * rate)} {b.code}</td></tr>)}</tbody></table></div>
     <div><h2>{T.codes(b.code, a.code)}</h2><table class="fin-table"><tbody>{amounts.map((x) => x * Math.pow(10, Math.round(Math.log10(rate || 1)))).map((x) => <tr><td class="num">{fmtInt(lang, x)} {b.code}</td><td class="num">{fr(x / rate)} {a.code}</td></tr>)}</tbody></table></div>
