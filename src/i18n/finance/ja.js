@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `1 ${a}あたりの${b}、${year}年以降`,
     more: (aLink, bLink, back) => `${aLink}と${bLink}の詳細、または${back}。`,
     back: (b, a) => `${b}から${a}へ換算`,
+    history: (a, b) => `${a}/${b}の年平均レート`, year: '年', yAvg: '平均', yHi: '高値', yLo: '安値', yCh: '平均の変化',
+    histNote: (date) => `各年に公表された中央銀行の参照レートの平均です。最新の年は${date}までの値です。`,
+    move: (year, month, pct) => `月平均で比べると、${year}年以降で最も大きく動いた月は${month}でした（${pct}）。`,
+    faq3: (a, b, y) => `${y}年の${a}/${b}の平均レートはいくらでしたか？`,
+    faq3A: (a, b, y, avg, hi, lo) => `${y}年は1 ${a}が平均${avg} ${b}でした。レートは${lo}から${hi}の間で動きました。`,
     imageAlt: (an, bn, a, b) => `Diplomatica Factbook の${an}から${bn}（${a}から${b}）`,
   },
 

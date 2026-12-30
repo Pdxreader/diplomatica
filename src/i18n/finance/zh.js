@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `每 1 ${a} 兑 ${b}，${year} 年以来`,
     more: (aLink, bLink, back) => `了解更多：${aLink}、${bLink}，或${back}。`,
     back: (b, a) => `将 ${b} 换算为 ${a}`,
+    history: (a, b) => `${a} 兑 ${b} 历年平均汇率`, year: '年份', yAvg: '平均', yHi: '最高', yLo: '最低', yCh: '平均值变化',
+    histNote: (date) => `各年中央银行公布的参考汇率的平均值。最近一年截至${date}。`,
+    move: (year, month, pct) => `按月平均值比较，${year} 年以来单月变动最大的是${month}：${pct}。`,
+    faq3: (a, b, y) => `${y} 年 ${a} 兑 ${b} 的平均汇率是多少？`,
+    faq3A: (a, b, y, avg, hi, lo) => `${y} 年 1 ${a} 平均兑 ${avg} ${b}，汇率在 ${lo} 至 ${hi} 之间波动。`,
     imageAlt: (an, bn, a, b) => `Diplomatica Factbook 上的${an}兑${bn}（${a} 兑 ${b}）`,
   },
 

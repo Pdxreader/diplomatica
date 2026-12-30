@@ -16,6 +16,7 @@ import { PRESS_MODIFIED } from './press.js';
 import { getEntities, getEntity, getSources, currentValue } from './data.js';
 import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
 import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
+import { TRENDS_DATE, pairTrends } from './pair-trends.js';
 import { LIST_PATHS } from './list-guide-paths.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
 import { BULK_PAGE_MODIFIED } from './bulk-license.js';
@@ -60,7 +61,7 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/country\/([^/]+)\/(security\/)?$/))) return max([countryUpdated(m[1]), !m[2] && analysisCountries().includes(m[1]) && ANALYSIS_DATE]);
   if ((m = p.match(/^\/compare\/([^/]+)\/$/))) {
     const pair = getPair(m[1]);
-    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE]);
+    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE, pairTrends(m[1]) && TRENDS_DATE]);
   }
   if ((m = p.match(/^\/(?:rank|field)\/([^/]+)\/$/))) return fieldUpdated(m[1]) ?? dataDate();
   if (/^\/(?:finance|currencies|crypto)\//.test(p)) return BUILD_DATE;
