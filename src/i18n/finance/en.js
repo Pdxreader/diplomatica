@@ -152,6 +152,11 @@ export default {
     chartSince: (a, b, year) => `${b} per 1 ${a} since ${year}`,
     more: (aLink, bLink, back) => `More about the ${aLink} and the ${bLink}, or ${back}.`,
     back: (b, a) => `convert ${b} to ${a}`,
+    history: (a, b) => `${a} to ${b} average rate by year`, year: 'Year', yAvg: 'Average', yHi: 'High', yLo: 'Low', yCh: 'Change in average',
+    histNote: (date) => `Averages of the central bank reference rates published in each year. The latest year runs to ${date}.`,
+    move: (year, month, pct) => `The biggest one-month move since ${year} came in ${month}: ${pct}, comparing monthly averages.`,
+    faq3: (a, b, y) => `What was the average ${a} to ${b} rate in ${y}?`,
+    faq3A: (a, b, y, avg, hi, lo) => `1 ${a} was worth ${avg} ${b} on average in ${y}. The rate moved between ${lo} and ${hi}.`,
     imageAlt: (an, bn, a, b) => `${an} to ${bn} (${a} to ${b}) on the Diplomatica Factbook`,
   },
 

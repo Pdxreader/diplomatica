@@ -149,6 +149,11 @@ export default {
     chartSince: (a, b, year) => `${b} pour 1 ${a} depuis ${year}`,
     more: (aLink, bLink, back) => `En savoir plus : ${aLink} et ${bLink}, ou ${back}.`,
     back: (b, a) => `convertir ${b} en ${a}`,
+    history: (a, b) => `Taux moyen ${a}/${b} par année`, year: 'Année', yAvg: 'Moyenne', yHi: 'Plus haut', yLo: 'Plus bas', yCh: 'Évolution de la moyenne',
+    histNote: (date) => `Moyennes des taux de référence publiés par les banques centrales au cours de chaque année. La dernière année s’arrête au ${date}.`,
+    move: (year, month, pct) => `Plus forte variation en un mois depuis ${year} : ${month} (${pct}), en comparant les moyennes mensuelles.`,
+    faq3: (a, b, y) => `Quel a été le taux moyen ${a}/${b} en ${y} ?`,
+    faq3A: (a, b, y, avg, hi, lo) => `1 ${a} valait en moyenne ${avg} ${b} en ${y}. Le taux a évolué entre ${lo} et ${hi}.`,
     imageAlt: (an, bn, a, b) => `${an} en ${bn} (${a} en ${b}) sur le Diplomatica Factbook`,
   },
 
