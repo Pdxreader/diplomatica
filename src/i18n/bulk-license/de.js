@@ -4,10 +4,10 @@ export const DE = {
   llms: "Massendaten-Lizenz (geplanter Bezahltarif: die weiterverkaufsfähigen Fakten als zehn gebrauchsfertige Tabellen mit Schlagwörtern, Qualitätsmerkmalen, Code-Tabelle, Feldkatalog, nummerierten Versionen und kommerziellen Rechten; noch nicht erhältlich)",
   title: 'Massendaten-Lizenz für Länderdaten',
   h1: 'Massendaten-Lizenz',
-  desc: (x) => `Geplante Jahreslizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten: ${x.rows} Fakten zu ${x.places} Orten als Dateien, mit kommerziellen Rechten, Historie und festem Aktualisierungsplan.`,
+  desc: (x) => `Geplante Lizenz für die Diplomatica-Länderdaten als Dateien, mit kommerziellen Rechten: ${x.rows} Fakten zu ${x.places} Orten, ab ${x.starter} einmalig.`,
   crumb: 'Massendaten-Lizenz',
   pitch: "Länderdaten, die Ihrem KI-Agenten sagen, was er sagen kann, was er prüfen soll und was er nicht weiß.",
-  lede: 'Alle Fakten auf Diplomatica sind frei lesbar, abfragbar und zitierbar. Die Massendaten-Lizenz ist ein geplanter Jahrestarif für Teams, die den gesamten Datensatz als Dateien brauchen, mit schriftlich geregelten kommerziellen Rechten, Historie und einem zugesagten Aktualisierungsplan.',
+  lede: "Alle Fakten auf Diplomatica sind frei lesbar, abfragbar und zitierbar. Die Massendaten-Lizenz ist für KI- und Entwicklerteams geplant, die den gesamten Datensatz als Dateien mit schriftlich geregelten kommerziellen Rechten brauchen. Beginnen Sie mit einem kleinen Starterpaket zum Einmalpreis oder wählen Sie einen Jahrestarif mit zugesagtem Aktualisierungsplan.",
   status: "<strong>Demnächst verfügbar.</strong> Noch nicht erhältlich: Die Preise unten sind Einführungspreise, und die Lizenzbedingungen werden noch ausgearbeitet. Wenn Sie auf die Interessentenliste möchten oder uns Ihren Bedarf schildern wollen, schreiben Sie an <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Balkendiagramm der Fakten im geplanten Diplomatica-Datenpaket nach Quelle, angeführt von der letzten Ausgabe des CIA World Factbook, UCDP-Konfliktdaten, Weltbank-Indikatoren und USDA-Agrardaten, mit einem grauen Balken für Zeilen, die fehlen, weil ihre Lizenz keinen Weiterverkauf erlaubt.',
   imageCaption: 'Weiterverkaufsfähige Länderdaten nach Quelle',
@@ -57,13 +57,17 @@ export const DE = {
   freeP: 'Die Lizenz nimmt nichts weg. Website, JSON-API, MCP-Server für KI-Assistenten und offener Snapshot bleiben kostenlos und ohne Schlüssel. Eine bezahlte Lizenz bringt zusätzlich Rechte, Historie und eine Lieferzusage.',
 
   plansH: "Tarife und Preise",
-  plansNote: "Einführungspreise in US-Dollar pro Jahr; bei einer Preisspanne hängt der Preis von Teamgröße und Nutzung ab. Demnächst verfügbar: Noch kann nichts gekauft werden.",
+  plansNote: "Einführungspreise in US-Dollar. Der Preis für den Tarif Team hängt von Teamgröße und Nutzung ab. Demnächst verfügbar: Noch kann nichts gekauft werden, und die gesamte API bleibt kostenlos und ohne Schlüssel, bis die API-Tarife starten.",
   plans: {
-    team: ['Team', 'Interne Nutzung durch ein Team: Forschung, Analyse, Modellbewertung, Dashboards.'],
-    company: ['Unternehmen', 'Nutzung im ganzen Unternehmen, mit dem Recht, die Daten im eigenen Produkt anzuzeigen und weiterzugeben.'],
-    custom: ['Individuell', 'Auszüge, zusätzliche Felder, andere Formate oder Lieferpläne nach Ihren Vorgaben.'],
+    starter: ["KI-Starterpaket", "Eine Version des Kernpakets als Dateien, einmal bezahlt. Für kleine KI- oder Entwicklerteams, die einen Agenten oder eine App auf belegte Fakten stützen, testen und veröffentlichen wollen. Kein Jahresvertrag."],
+    builder: ["Builder-API", "Live-Antworten statt Dateien: ein API-Schlüssel mit 50.000 Anfragen im Monat, Arbeitstagsberechnung und den Reisewarnungen aller Regierungen, die wir verfolgen."],
+    team: ["Team", "Ein Jahr lang nummerierte Versionen zur internen Nutzung durch ein Team: Forschung, Analyse, Modellbewertung, Dashboards."],
+    custom: ["Individuell", "Nutzung im ganzen Unternehmen, das Recht, die Daten im eigenen Produkt anzuzeigen und weiterzugeben, oder Auszüge, zusätzliche Felder und Lieferpläne nach Ihren Vorgaben."],
   },
   perYear: 'pro Jahr',
+  oneTime: "einmalig",
+  perMonth: "pro Monat",
+  ctaApi: "API-Tarife ansehen",
   quote: 'Angebot auf Anfrage',
   priceSoon: "Demnächst",
 
@@ -81,7 +85,8 @@ export const DE = {
 
   faqH: 'Kurze Antworten',
   qa: (x) => [
-    ['Was ist die Diplomatica-Massendaten-Lizenz?', `Eine geplante Jahreslizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten als Dateien: ${x.rows} Fakten zu ${x.places} Orten aus ${x.sources} Quellen, mit schriftlichen kommerziellen Rechten, Historie und regelmäßigen Aktualisierungen.`],
+    ['Was ist die Diplomatica-Massendaten-Lizenz?', `Eine geplante Lizenz für die weiterverkaufsfähigen Diplomatica-Länderdaten als Dateien: ${x.rows} Fakten zu ${x.places} Orten aus ${x.sources} Quellen, mit schriftlichen kommerziellen Rechten. Geplant sind ein Starterpaket zum Einmalpreis und ein Jahrestarif mit regelmäßigen Aktualisierungen.`],
+    ["Was ist die kleinste Option für ein KI-Team?", `Das KI-Starterpaket, geplant für ${x.starter} einmalig: eine Version des Kernpakets als Dateien, mit kommerziellen Rechten für einen Agenten oder eine App. Für Live-Antworten statt Dateien ist der API-Tarif Builder für ${x.builder} pro Monat geplant. Beides ist noch nicht erhältlich.`],
     ['Sind diese Daten nicht schon kostenlos?', 'Ja. Alle Fakten bleiben auf der Website, in der API, im MCP-Server und im offenen Snapshot kostenlos. Die Lizenz bietet kommerzielle Klarheit, Historie, einen Aktualisierungsplan und Arbeitstagekalender, geliefert als Dateien.'],
     ['Kann ich sie jetzt kaufen?', "Noch nicht. Sie kommt bald. Die Einführungspreise stehen unter Tarife und Preise, und die Lizenzbedingungen werden ausgearbeitet. Schreiben Sie uns, um auf die Interessentenliste zu kommen."],
     ["Welche Formate sind geplant?", "CSV und Parquet für jede Tabelle, dazu JSON Lines für die vollständige Faktentabelle, mit einer datapackage.json, die jede Spalte beschreibt, einer Lizenzdatei, einer Änderungsdatei und Prüfsummen in jeder Version."],
@@ -123,7 +128,7 @@ export const DE = {
   schemaNote: "Alle Tabellen, Spalten, Typen und Schlüssel, für Ihr Technikteam. Ohne Daten.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
   addonsH: "Zusatzpakete: Sicherheit, Nachschlagewerk, Wirtschaft und KI",
-  addonsP: "Vier optionale Zusatzpakete für jeden Tarif, aus amtlichen und offenen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
+  addonsP: "Vier optionale Zusatzpakete für jeden Dateitarif, aus amtlichen und offenen Quellen, deren Bedingungen den Weiterverkauf erlauben. Gleiches Format, gleiche Orts-IDs, also mit den Kerntabellen verknüpfbar.",
   addonGroups: {
     security: ["Zusatzpaket Sicherheit und Compliance", "Für Analysten in Risiko, Compliance, Reisesicherheit und Verteidigung."],
     reference: ["Zusatzpaket Nachschlagewerk", "Für Verlage, Reisebranche, Bildung und Forschungsteams, die Historie und Nachschlagetabellen brauchen."],

@@ -3,7 +3,7 @@
 // out as a product page: hero with the package art and two calls to action, live counts,
 // what you pay for, real sample rows, sources in the pack (counted by src/lib/bulk-license.js
 // with the same gate as scripts/build-data-pack.mjs), what is left out, what stays free,
-// placeholder prices and how to ask. Nothing is sold here: no checkout, no Offer markup.
+// launch prices (small offers for AI builder teams first) and how to ask. Nothing is sold here: no checkout, no Offer markup.
 import Base from '../../layouts/Base.astro';
 import PageFigure from '../PageFigure.astro';
 import { SITE } from '../../lib/data.js';
@@ -13,7 +13,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 import { langPath, localeOf } from '../../i18n/locales.js';
 import { num, list } from '../../i18n/format.js';
 import { bulkStrings } from '../../i18n/bulk-license.js';
-import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkAddons, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_MODIFIED, PLANS, PRICES_PUBLIC, NOT_CARRIED } from '../../lib/bulk-license.js';
+import { bulkPack, bulkImage, bulkRowsImage, bulkDiagramImage, bulkFiles, bulkAddons, bulkSampleCsv, BULK_PATH, BULK_SAMPLE_PATH, BULK_SCHEMA_PATH, BULK_CARD, BULK_HERO, BULK_PAGE_MODIFIED, PLANS, planPrice, PRICES_PUBLIC, NOT_CARRIED } from '../../lib/bulk-license.js';
 
 const { lang = 'en' } = Astro.props;
 const B = bulkStrings(lang);
@@ -21,13 +21,16 @@ const L = (p) => langPath(lang, p);
 const url = `${SITE}${L(BULK_PATH)}`;
 const p = bulkPack();
 const n = (v) => num(lang, v, 0);
-const x = { rows: n(p.rows), places: n(p.places), fields: n(p.fields), sources: n(p.sources.length), thirdParty: n(p.leftOut.thirdParty), wikidata: n(p.leftOut.wikidata), news: n(p.leftOut.news), notCarried: list(lang, NOT_CARRIED) };
+const money = (v) => new Intl.NumberFormat(localeOf(lang).intl ?? 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
+const x = { starter: money(planPrice('starter')), builder: money(planPrice('builder')), rows: n(p.rows), places: n(p.places), fields: n(p.fields), sources: n(p.sources.length), thirdParty: n(p.leftOut.thirdParty), wikidata: n(p.leftOut.wikidata), news: n(p.leftOut.news), notCarried: list(lang, NOT_CARRIED) };
 const description = fitDescription([B.desc(x)]);
 const email = (html) => html.replaceAll('{email}', CONTACT_EMAIL);
 const mailto = `mailto:${CONTACT_EMAIL}?subject=Bulk%20data%20license`;
 const sampleKb = Math.round(Buffer.byteLength(bulkSampleCsv()) / 1024);
-const money = (v) => new Intl.NumberFormat(localeOf(lang).intl ?? 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
-const range = (pl) => (pl.from == null ? B.quote : !PRICES_PUBLIC ? B.priceSoon : `${money(pl.from)} – ${money(pl.to)}`);
+const range = (pl) => (pl.from == null ? B.quote : !PRICES_PUBLIC ? B.priceSoon : pl.from === pl.to ? money(pl.from) : `${money(pl.from)} – ${money(pl.to)}`);
+const PER = { once: B.oneTime, month: B.perMonth, year: B.perYear };
+// The subject line says which offer the person wants, so replies can be counted by plan.
+const planMail = (pl) => `${mailto}${encodeURIComponent(`: ${bulkStrings('en').plans[pl.id][0]}`)}`;
 const card = { path: `/media/cards/${BULK_CARD}.jpg`, width: 1200, height: 630, alt: B.heroAlt };
 const hero = { path: BULK_HERO.path, width: BULK_HERO.width, height: BULK_HERO.height, alt: B.heroAlt };
 const chart = { ...bulkImage(), alt: B.imageAlt, caption: B.imageCaption, name: B.imageCaption };
@@ -42,10 +45,10 @@ const addons = bulkAddons();
 const qa = B.qa(x).map(([q, a], i) => ({ id: `q${i + 1}`, q, a }));
 const sections = [['pack', B.statsH], ['why', B.whyH], ['files', B.filesH], ['flags', B.flagsH], ['addons', B.addonsH], ['rows', B.rowsH], ['sources', B.packH], ['left-out', B.outH], ['free', B.freeH], ['plans', B.plansH], ['who', B.whoH], ['contact', B.contactH]];
 const jsonld = [
-  { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BULK_MODIFIED,
+  { '@type': 'WebPage', '@id': `${url}#page`, url, name: B.title, description, inLanguage: localeOf(lang).hreflang, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#org` }, dateModified: BULK_PAGE_MODIFIED,
     primaryImageOfPage: heroLd, image: [heroLd, diagramLd, rowsLd, chartLd, ownImageObject(card)] },
   breadcrumbs([['Diplomatica', L('/')], [B.crumb, L(BULK_PATH)]]),
-  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: BULK_MODIFIED, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
+  { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: localeOf(lang).hreflang, dateModified: BULK_PAGE_MODIFIED, mainEntity: qa.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a, url: `${url}#${q.id}` } })) },
 ];
 const stats = [[n(p.rows), B.stats.rows], [n(p.places), B.stats.places], [n(p.fields), B.stats.fields], [n(p.sources.length), B.stats.sources], [`${p.minYear}–${p.maxYear}`, B.stats.years]];
 // Simple line icons for the five feature cards (shield, history, refresh, calendar, files).
@@ -194,11 +197,11 @@ const ICONS = [
       <p class="muted small">{B.plansNote}</p>
       <ul class="bl-plans">
         {PLANS.map((pl) => (
-          <li class={pl.id === 'company' ? 'bl-plan-main' : ''}>
+          <li class={pl.id === 'starter' ? 'bl-plan-main' : ''}>
             <h3>{B.plans[pl.id][0]}</h3>
-            <p class="bl-price" dir="auto">{range(pl)}{pl.from != null && PRICES_PUBLIC && <span> {B.perYear}</span>}</p>
+            <p class="bl-price" dir="auto">{range(pl)}{pl.from != null && PRICES_PUBLIC && <span> {PER[pl.per]}</span>}</p>
             <p>{B.plans[pl.id][1]}</p>
-            <a class={`bl-btn ${pl.id === 'company' ? 'bl-btn-primary' : ''}`} href={mailto}>{B.ctaJoin}</a>
+            <a class={`bl-btn ${pl.id === 'starter' ? 'bl-btn-primary' : ''}`} href={pl.path ? L(pl.path) : planMail(pl)}>{pl.path ? B.ctaApi : B.ctaJoin}</a>
           </li>
         ))}
       </ul>
