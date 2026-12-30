@@ -18,6 +18,7 @@ import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
 import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
 import { TRENDS_DATE, pairTrends } from './pair-trends.js';
 import { LIST_PATHS } from './list-guide-paths.js';
+import { FIXLINKS_MODIFIED } from './guides-data.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
 import { AUDIT_PATH, AUDIT_CHECKED } from './factbook-audit.js';
 import { BULK_PAGE_MODIFIED } from './bulk-license.js';
@@ -75,6 +76,7 @@ export function pageLastmod(path) {
   if (/^\/travel-advisories\//.test(p)) return sourceDate(...ADVISORY_SOURCES);
   if ((m = p.match(/^\/sanctions\/(?:([^/]+)\/)?$/))) return max([sourceDate(...SANCTIONS_SOURCES), m[1] && getEntity(m[1]) ? countryUpdated(m[1]) : null]);
   if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
+  if (p === '/fix-cia-world-factbook-links/') return FIXLINKS_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
   if (p === AUDIT_PATH) return AUDIT_CHECKED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;

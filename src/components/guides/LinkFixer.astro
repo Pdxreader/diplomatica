@@ -2,7 +2,9 @@
 // The dead-link fixer (/fix-cia-world-factbook-links/), in any language. Links are
 // matched in the browser by src/lib/cia-links.js with the tables at
 // /v1/cia-factbook-links.json; the same code runs in /v1/cia-link, the cia.gov path
-// redirects and the MCP tool, so all four give the same answer.
+// redirects and the MCP tool, so all four give the same answer. "Check a whole page" asks
+// /v1/cia-link/page (src/api/cia-page-check.js) to open the page and list its links; page
+// source pasted into the box is read in the browser by src/lib/cia-page-links.js.
 import GuideShell from './GuideShell.astro';
 import { guideStrings } from '../../i18n/guides.js';
 import { strings } from '../../i18n/strings/index.js';
@@ -10,9 +12,10 @@ import { langPath } from '../../i18n/locales.js';
 import { placeName } from '../../i18n/names.js';
 import { getEntities, getFields, SITE } from '../../lib/data.js';
 import { citeTemplate } from '../../lib/guides.js';
-import { GUIDE_PATHS } from '../../lib/guides-data.js';
+import { GUIDE_PATHS, FIXLINKS_MODIFIED } from '../../lib/guides-data.js';
 import { ciaLinkStats } from '../../lib/cia-link-map.js';
-import { ciaLinksImage, CIA_LINK_EXAMPLES } from '../../lib/cia-links-image.js';
+import PageFigure from '../PageFigure.astro';
+import { ciaLinksImage, ciaPageCheckImage, CIA_LINK_EXAMPLES } from '../../lib/cia-links-image.js';
 import { drawnImageObject } from '../../lib/page-images.js';
 import { resolveCiaLink } from '../../lib/cia-links.js';
 import { ciaLinkMap } from '../../lib/cia-link-map.js';
@@ -28,6 +31,8 @@ const st = ciaLinkStats();
 const x = { places: num(lang, st.places, 0), numbers: num(lang, st.fieldNumbers, 0), numbersAll: num(lang, st.fieldNumbersAll, 0) };
 const img = ciaLinksImage();
 const ld = drawnImageObject({ ...img, alt: F.imageAlt, caption: F.imageCaption, name: F.imageCaption }, { lang });
+const P = F.page;
+const pageImg = { ...ciaPageCheckImage(), alt: P.imageAlt, caption: P.imageCaption, name: P.imageCaption };
 const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a() }));
 const M = ciaLinkMap();
 const swapOld = 'https://www.cia.gov/the-world-factbook/countries/korea-south/';
@@ -46,15 +51,24 @@ const data = {
     match: F.match, notCia: F.notCia, notUrl: F.notUrl, noMatch: F.noMatch, oldField: F.oldField('{name}'), archive: F.archive, citeLabel: F.citeLabel,
     editionEarlier: F.editionEarlier, editionYear: F.editionYear('{year}'), copied: F.copied,
     thOld: F.thOld, thNew: F.thNew, thArchive: F.thArchive, styleNames: C.styleNames,
+    page: { checking: P.checking, checked: P.checked, found: P.found, none: P.none, archived: P.archived, other: P.other, cut: P.cut, more: P.more, limits: P.limits, linkText: P.linkText, times: P.times, errors: P.errors },
     copy: lang === 'en' ? 'Copy' : S.ui.copy,
   },
   cite: citeTemplate(lang),
   examples: CIA_LINK_EXAMPLES,
 };
 ---
-<GuideShell lang={lang} path={GUIDE_PATHS.fixlinks} title={F.title} desc={F.desc} h1={F.h1} lede={F.lede} card="fix-cia-links" imageAlt={F.h1} figure={{ img, alt: F.imageAlt, caption: F.imageCaption, credit: F.imageCredit, ld }}>
+<GuideShell lang={lang} path={GUIDE_PATHS.fixlinks} title={F.title} desc={F.desc} h1={F.h1} lede={F.lede} card="fix-cia-links" imageAlt={F.h1} figure={{ img, alt: F.imageAlt, caption: F.imageCaption, credit: F.imageCredit, ld }} chart={pageImg} qa={qa} qaLast modified={FIXLINKS_MODIFIED}>
   <section class="fixer card" aria-labelledby="h-tool" id="tool">
     <h2 id="h-tool">{F.toolH}</h2>
+    <form id="page-form" class="page-form">
+      <label for="page-input">{P.label}</label>
+      <div class="page-row">
+        <input id="page-input" name="page" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" dir="ltr" maxlength="2000" placeholder="https://guides.example.edu/countries" aria-describedby="page-note" />
+        <button class="btn btn-primary" type="submit" id="page-button">{P.button}</button>
+      </div>
+      <p class="muted small" id="page-note">{P.privacy}</p>
+    </form>
     <form id="fixer-form">
       <label for="fixer-input">{F.formLabel}</label>
       <textarea id="fixer-input" name="urls" rows="5" dir="ltr" spellcheck="false" autocomplete="off" placeholder={CIA_LINK_EXAMPLES[0]}></textarea>
@@ -73,6 +87,8 @@ const data = {
     </div>
   </section>
 
+  <PageFigure img={pageImg} caption={P.imageCaption} max={720}>{P.imageCredit}</PageFigure>
+
   <div class="prose">
     <h2 id="swap">{F.swapH}</h2>
     <p set:html={F.swap} />
@@ -88,7 +104,8 @@ const data = {
 
     <h2 id="api">{F.apiH}</h2>
     <p set:html={F.api} />
-    <pre dir="ltr"><code>{`curl "${SITE}/v1/cia-link?url=https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html"`}</code></pre>
+    <pre dir="ltr"><code>{`curl "${SITE}/v1/cia-link?url=https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html"
+curl "${SITE}/v1/cia-link/page?url=https://guides.example.edu/countries"`}</code></pre>
 
     <h2 id="related">{C.relatedH}</h2>
     <ul>
@@ -102,16 +119,21 @@ const data = {
 </GuideShell>
 <script type="application/json" id="fixer-data" set:html={jsonForScript(data)}></script>
 <script>
-  import { resolveCiaLink, titleOf } from '../../lib/cia-links.js';
+  import { resolveCiaLink, parseCiaUrl, titleOf } from '../../lib/cia-links.js';
+  import { findFactbookLinks } from '../../lib/cia-page-links.js';
 
   const D = JSON.parse(document.getElementById('fixer-data')!.textContent || '{}');
   const T = D.t;
   const form = document.getElementById('fixer-form') as HTMLFormElement;
   const input = document.getElementById('fixer-input') as HTMLTextAreaElement;
+  const pageForm = document.getElementById('page-form') as HTMLFormElement;
+  const pageInput = document.getElementById('page-input') as HTMLInputElement;
+  const pageButton = document.getElementById('page-button') as HTMLButtonElement;
   const out = document.getElementById('fixer-out')!;
   const bulk = document.getElementById('fixer-bulk')!;
   let M: any = null;
   let last: any[] = [];
+  let run_id = 0; // a newer check replaces an older one that is still waiting
 
   const el = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -140,7 +162,8 @@ const data = {
     return M;
   }
 
-  function render(results: any[]) {
+  // `page`, when a whole page was checked: { url?, total, archived, other, cut }.
+  function render(results: any[], page?: any) {
     out.replaceChildren();
     const count = { total: results.length, exact: 0, close: 0, none: 0 } as Record<string, number>;
     const list = el('ol', 'fix-results');
@@ -152,6 +175,9 @@ const data = {
       head.append(el('span', `badge b-${match}`, T.match[match]), ' ', el('code', 'fix-old', r.original ?? r.input));
       head.querySelector('code')!.setAttribute('dir', 'ltr');
       li.append(head);
+      // Link text comes from someone else's page: always set as text, never as HTML.
+      if (r.link_text) { const p = el('p', 'fix-text'); const b = el('bdi', '', r.link_text); p.append(el('strong', '', `${T.page.linkText}: `), b); li.append(p); }
+      if (r.times > 1) li.append(el('p', 'muted small', fill(T.page.times, { n: r.times })));
       if (!r.ok) { li.append(el('p', 'muted', r.reason === 'not-cia' ? T.notCia : T.notUrl)); list.append(li); continue; }
       const url = `https://diplomatica.io${r.path}`;
       const title = titleOf(r, D.names, D.labels, M);
@@ -186,30 +212,84 @@ const data = {
       }
       list.append(li);
     }
-    out.append(el('p', 'fix-summary', fill(T.summary, count)), list);
+    if (page) {
+      const head = el('div', 'fix-page');
+      if (page.url) {
+        const p = el('p'), a = el('a', '', page.url) as HTMLAnchorElement;
+        if (/^https?:/.test(page.url)) a.href = page.url;
+        a.rel = 'external nofollow noopener'; a.target = '_blank'; a.dir = 'ltr';
+        p.append(el('strong', '', `${T.page.checked}: `), a);
+        head.append(p);
+      }
+      head.append(el('p', 'fix-summary', page.total ? fill(T.page.found, { total: page.total }) : T.page.none));
+      const notes = [page.total > results.length && fill(T.page.more, { n: results.length }), page.archived && fill(T.page.archived, { n: page.archived }), page.other && fill(T.page.other, { n: page.other }), page.cut && T.page.cut, page.url && T.page.limits];
+      for (const n of notes) if (n) head.append(el('p', 'muted small', n));
+      out.append(head);
+    }
+    if (results.length) out.append(el('p', page ? 'muted small' : 'fix-summary', fill(T.summary, count)), list);
     bulk.hidden = !results.some((r) => r.ok && r.match !== 'none');
   }
 
+  // Links found on a page, resolved here so names and paths come out in the reader's language.
+  const fromPage = (links: any[]) => links.map((l) => ({ ...resolveCiaLink(l.url, M, { lang: D.lang }), link_text: l.text, times: l.times }));
+
+  async function checkPage() {
+    const address = pageInput.value.trim();
+    if (!address) { pageInput.focus(); return; }
+    // A single cia.gov link typed here belongs in the other box.
+    if (parseCiaUrl(address)?.cia) { input.value = address; run(); return; }
+    const id = ++run_id;
+    bulk.hidden = true;
+    pageButton.disabled = true;
+    out.replaceChildren(el('p', 'muted', T.page.checking));
+    const E = T.page.errors;
+    try {
+      const [, res] = await Promise.all([load(), fetch(`/v1/cia-link/page?url=${encodeURIComponent(address)}`)]);
+      const body = await res.json();
+      if (id !== run_id) return;
+      if (!res.ok) {
+        const text = ({ bad_url: E.bad, blocked_address: E.bad, too_long: E.bad, refused: E.refused, not_found: E.notFound, not_html: E.notHtml, too_slow: E.slow, rate_limited: E.limited } as Record<string, string>)[body.error?.code] ?? E.failed;
+        out.replaceChildren(el('p', 'fix-error', text));
+        return;
+      }
+      last = fromPage(body.links.map((l: any) => ({ url: l.input, text: l.link_text, times: l.times_on_page })));
+      render(last, { url: body.page, total: body.dead_links, archived: body.archived_links, other: body.other_cia_links, cut: !!body.page_note });
+    } catch { if (id === run_id) out.replaceChildren(el('p', 'fix-error', E.failed)); } finally { if (id === run_id) pageButton.disabled = false; }
+  }
+
   async function run() {
+    const id = ++run_id;
+    pageButton.disabled = false;
     const lines = input.value.split(/[\s]+/).map((s) => s.trim()).filter(Boolean).slice(0, 500);
     if (!lines.length) { out.replaceChildren(el('p', 'muted', T.empty)); bulk.hidden = true; return; }
     out.replaceChildren(el('p', 'muted', T.loading));
     try { await load(); } catch { out.replaceChildren(el('p', '', T.failed)); return; }
+    if (id !== run_id) return;
+    // A page's HTML source: find the links in it.
+    if (/<[a-z!/][^>]*>/i.test(input.value)) {
+      const f = findFactbookLinks(input.value);
+      last = fromPage(f.links);
+      render(last, f);
+      return;
+    }
     last = lines.map((s) => resolveCiaLink(s, M, { lang: D.lang }));
     render(last);
   }
 
+  pageForm.addEventListener('submit', (e) => { e.preventDefault(); checkPage(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
   document.getElementById('fixer-examples')!.addEventListener('click', () => { input.value = D.examples.join('\n'); run(); });
-  document.getElementById('fixer-clear')!.addEventListener('click', () => { input.value = ''; out.replaceChildren(); bulk.hidden = true; input.focus(); });
+  document.getElementById('fixer-clear')!.addEventListener('click', () => { run_id++; pageButton.disabled = false; pageInput.value = ''; input.value = ''; out.replaceChildren(); bulk.hidden = true; input.focus(); });
   document.getElementById('fixer-copy')!.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement, label = b.textContent;
     const text = last.map((r) => (r.ok && r.match !== 'none' ? `https://diplomatica.io${r.path}` : '')).join('\n');
     try { await navigator.clipboard.writeText(text); b.textContent = T.copied; setTimeout(() => (b.textContent = label), 2000); } catch { /* ignore */ }
   });
   document.getElementById('fixer-csv')!.addEventListener('click', () => {
-    const q = (s: string) => `"${String(s ?? '').replace(/"/g, '""')}"`;
-    const rows = [['old_link', 'match', 'working_page', 'archived_copy', 'edition'], ...last.map((r) => [r.original ?? r.input, r.ok ? r.match : 'none', r.ok && r.match !== 'none' ? `https://diplomatica.io${r.path}` : '', r.archive ?? '', r.edition ?? ''])];
+    // Text from someone else's page could start a spreadsheet formula, so that gets a leading '.
+    const q = (s: any) => `"${String(s ?? '').replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
+    const paged = last.some((r) => r.times);
+    const rows = [['old_link', 'match', 'working_page', 'archived_copy', 'edition', ...(paged ? ['link_text', 'times_on_page'] : [])], ...last.map((r) => [r.original ?? r.input, r.ok ? r.match : 'none', r.ok && r.match !== 'none' ? `https://diplomatica.io${r.path}` : '', r.archive ?? '', r.edition ?? '', ...(paged ? [r.link_text, r.times] : [])])];
     const blob = new Blob([rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'fixed-cia-world-factbook-links.csv';
@@ -223,6 +303,12 @@ const data = {
   .fixer { padding: 18px 20px; margin: 22px 0; max-width: 46em; }
   .fixer h2 { margin-top: 0; }
   .fixer label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .page-form { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .page-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .page-row input { flex: 1 1 260px; min-width: 0; font: .9rem var(--mono, monospace); padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .page-form p { margin: 8px 0 0; }
+  .fixer :global(.fix-page a) { overflow-wrap: anywhere; }
+  .fixer :global(.fix-error) { border-inline-start: 3px solid #c97b5a; padding-inline-start: 10px; }
   .fixer textarea { width: 100%; font: .85rem var(--mono, monospace); padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
   .fixer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
   .fixer :global(.btn-primary) { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -237,5 +323,6 @@ const data = {
   .fixer :global(.fix-cite summary) { cursor: pointer; font-weight: 600; margin-top: 6px; }
   .fixer :global(.fix-cite .cite) { border-top: 1px solid var(--line); padding: 8px 0; }
   .fixer :global(.fix-summary) { font-weight: 600; margin-top: 14px; }
-  .swap-pair code { overflow-wrap: anywhere; }
+  .swap-pair code, .prose :global(li code) { overflow-wrap: anywhere; }
+  .prose pre { overflow-x: auto; }
 </style>

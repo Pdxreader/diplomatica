@@ -1,7 +1,8 @@
 # Website security
 
-diplomatica.io is a static Astro site on Cloudflare Pages, plus three small Pages
-Functions (`/mcp`, `/v1/workdays/`, `/v1/advisories/history|changes`). There is no
+diplomatica.io is a static Astro site on Cloudflare Pages, plus a few small Pages
+Functions (`/mcp`, `/v1/workdays/`, `/v1/advisories/history|changes`, `/v1/cia-link` and
+`/v1/cia-link/page`). There is no
 database, no login and no user data, so the main risks are (1) someone getting
 script to run in our pages, (2) the site being framed or spoofed, (3) a function being
 abused for load, and (4) the accounts and pipeline that publish the site.
@@ -43,8 +44,33 @@ of it is rendered as HTML so bold, italics, line breaks and source links show.
 - `/mcp`: body at most 64 KB, at most 20 calls per JSON-RPC batch, crop names checked
   before building a file path.
 - `/v1/workdays/batch`: body at most 512 KB, at most 1,000 requests.
-- All set `X-Content-Type-Options: nosniff`. They only read static files of the same
-  deployment, hold no secrets and write nothing.
+- `/v1/cia-link/page` and the MCP tool `check_page_for_cia_links`: see "Page checker" below.
+- All set `X-Content-Type-Options: nosniff`. Apart from the page checker, they only read static files of the same
+  deployment. They hold no secrets and write nothing.
+
+### Page checker (`src/api/cia-page-check.js`)
+
+The only code that opens an address a visitor chose. The risks are server-side request
+forgery (reaching something private through our server), being used to hammer another
+site, and hostile page content. Rules:
+
+- http/https on default ports, public DNS names only: no IP addresses in any spelling, no
+  local names, no logins in the address, not our own site.
+- Every A and AAAA record (looked up over DNS-over-HTTPS) must be public, for the first
+  address and for each of at most 3 redirects. A failed lookup refuses the page.
+- One GET with no cookies or visitor headers, 8 seconds in all, HTML or plain text only, at
+  most 2 MB read. It names itself `DiplomaticaLinkChecker/1.0` with a link to the tool.
+- The page is never returned: only Factbook links, their link text (120 characters, shown
+  as text) and counts. The scan is linear, so a crafted page can't stall it. CSV cells that
+  could start a formula are escaped.
+- Per minute: 10 pages per visitor (30 per address on MCP, where agents share addresses),
+  30 per site checked, 2 per MCP request. Counted in memory and Cloudflare's local cache
+  under a one-way hash that lasts a minute, so the limits are approximate. For a hard limit,
+  include `/v1/cia-link/page` in the Cloudflare rate-limiting rule below.
+- Off on the Netlify standby, which doesn't promise that private networks are unreachable.
+- Between our DNS check and the fetch a name could change its answer (DNS rebinding).
+  Cloudflare Functions have no route to private networks, so that gains nothing there. Don't
+  move this code to a host where that isn't true.
 
 ## Pipeline
 
@@ -64,5 +90,5 @@ These protect the site more than any code change, and need the owner's logins:
 - Porkbun: registrar transfer lock on; DNSSEC on in Cloudflare with the DS record added at Porkbun.
 - GitHub: branch protection on `main` (require CI, no force-push), Dependabot alerts and
   security updates, secret scanning and push protection (free on public repos).
-- Cloudflare: a rate-limiting rule for `/mcp` and `/v1/workdays/*` (the Free plan
+- Cloudflare: a rate-limiting rule for `/mcp`, `/v1/cia-link/page` and `/v1/workdays/*` (the Free plan
   includes one rule), Bot Fight Mode on.
