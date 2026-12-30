@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Email from '../components/Email.astro';
 import { webPage, GA_ID, FOUNDER, COMPANY } from '../lib/seo.js';
-const PRIVACY_DATE = '2026-12-19'; // API/MCP usage counts; operator named; Quebec and classroom pages cookieless; browser storage, email and standby host listed
+const PRIVACY_DATE = '2026-12-30'; // link fixer page checker; API/MCP usage counts; operator named; Quebec and classroom pages cookieless; browser storage, email and standby host listed
 const description = 'What the Diplomatica Factbook collects when you visit (very little), the cookies it uses, who processes the data, and your choices.';
 const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description, PRIVACY_DATE)];
 ---
@@ -45,6 +45,7 @@ const jsonld = [webPage('WebPage', '/privacy/', 'Privacy policy', description, P
 
     <h3 id="quizzes-tools">Quizzes, search and tools</h3>
     <p>Practice quizzes, site search, the meeting planner, the link fixer and similar tools run entirely in your browser. What you type or answer is not sent to us or saved.</p>
+    <p>One part of the <a href="/fix-cia-world-factbook-links/">link fixer</a> works differently. If you enter the address of a page to check, that address is sent to our server, which opens the page once to read its links. The site you ask us to check sees a request from our server, not your IP address. We don't store the address or the page. To stop misuse we count checks per visitor and per site, using a one-way hash of the IP address that is deleted after about a minute.</p>
     <h2 id="cookies">Cookies and browser storage</h2>
     <p>We set no cookies of our own. The only cookies are Google Analytics', and only outside the regions and pages named above.</p>
     <p>If you pick a light or dark theme, or choose a language when the site suggests one, your browser remembers that choice in its local storage (<code>theme</code> and <code>lang-choice</code>). These stay on your device, are never sent to us, and hold no identifier.</p>

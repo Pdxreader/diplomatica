@@ -21,6 +21,8 @@ export const GUIDE_PATHS = {
   ...LIST_PATHS,
 };
 // Order on the hub page.
+// When the text or tool on /fix-cia-world-factbook-links/ last changed.
+export const FIXLINKS_MODIFIED = '2026-12-30';
 export const GUIDE_ORDER = ['cite', 'factbook', 'fixlinks', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
 
 const nm = (e, lang) => (lang === 'en' ? e.name : placeName(e, lang));

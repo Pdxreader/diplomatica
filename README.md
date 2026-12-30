@@ -40,6 +40,7 @@ Any other client: add `https://diplomatica.io/mcp` as a Streamable HTTP server.
 | `rank_countries` | Rank countries by about 300 numeric fields (population, GDP, life expectancy...) |
 | `list_fields` | List the fields you can ask for |
 | `resolve_cia_factbook_link` | Turn a dead cia.gov World Factbook link into the working page, with an archived copy and a citation |
+| `check_page_for_cia_links` | Find every dead World Factbook link on a public web page, each with its working page and archived copy |
 | `get_travel_advisories` | Current government travel advice on one 1-4 scale |
 | `get_advisory_alerts` | Recent travel advisory level changes |
 | `get_advisory_history` | Advisory history for a country |
