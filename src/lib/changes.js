@@ -156,6 +156,10 @@ export const sourceFreshness = once(() => {
     .sort((a, b) => b.facts - a.facts || a.source.publisher.localeCompare(b.source.publisher));
 });
 
+// Sources that supply no country page fact: exchange rates and coin prices for the currency
+// and crypto pages. This is the gap between the count on /sources/ and the one on /freshness/.
+export const nonCountrySources = once(() => sourceFreshness().filter((r) => !r.facts).map((r) => r.source));
+
 // Site-wide totals for the freshness page.
 export const freshnessTotals = once(() => {
   const FACTBOOK = 'cia-factbook-final';
