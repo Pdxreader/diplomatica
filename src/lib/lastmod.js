@@ -16,9 +16,11 @@ import { PRESS_MODIFIED } from './press.js';
 import { getEntities, getEntity, getSources, currentValue } from './data.js';
 import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
 import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
+import { TRENDS_DATE, pairTrends } from './pair-trends.js';
 import { LIST_PATHS } from './list-guide-paths.js';
 import { FIXLINKS_MODIFIED } from './guides-data.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
+import { BULK_PAGE_MODIFIED } from './bulk-license.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
@@ -60,7 +62,7 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/country\/([^/]+)\/(security\/)?$/))) return max([countryUpdated(m[1]), !m[2] && analysisCountries().includes(m[1]) && ANALYSIS_DATE]);
   if ((m = p.match(/^\/compare\/([^/]+)\/$/))) {
     const pair = getPair(m[1]);
-    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE]);
+    if (pair) return max([countryUpdated(pair.a.id), countryUpdated(pair.b.id), VERSUS_MODIFIED, analysisPairs().includes(m[1]) && ANALYSIS_DATE, pairTrends(m[1]) && TRENDS_DATE]);
   }
   if ((m = p.match(/^\/(?:rank|field)\/([^/]+)\/$/))) return fieldUpdated(m[1]) ?? dataDate();
   if (/^\/(?:finance|currencies|crypto)\//.test(p)) return BUILD_DATE;
@@ -76,8 +78,9 @@ export function pageLastmod(path) {
   if (p === '/fix-cia-world-factbook-links/') return FIXLINKS_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
-  // The bulk data license page counts the resale-safe facts, so it follows the data.
-  if (p === '/bulk-data-license/') return dataDate();
+  // The bulk data license page counts the resale-safe facts, so it follows the data
+  // and its own edits.
+  if (p === '/bulk-data-license/') return max([dataDate(), BULK_PAGE_MODIFIED]);
   if (DATA_PAGES.test(p)) return max([dataDate(), analysisGuides().some((k) => LIST_PATHS[k] === p) && ANALYSIS_DATE]);
   return null;
 }

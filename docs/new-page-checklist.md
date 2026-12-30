@@ -114,6 +114,9 @@ clearly on the legitimate side:
   listed airport, and crop fields (`agriculture.*`) are never indexed as field pages because
   `/food/{crop}/` ranks them.
 - Titles name the page once, in plain words. No keyword lists.
+- Text worked out from data must differ because the data differs: show a finding only where it
+  is true for that page, and pick the ones that stand out (`src/lib/pair-trends.js` does this
+  for comparison pages). Never paste the same paragraph with the names swapped.
 
 ## After it goes live
 

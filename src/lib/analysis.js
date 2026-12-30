@@ -278,7 +278,7 @@ export const alsoUsed = (id) => (ALSO[id] ?? []).map(([name, url]) => ({ name, u
 // ---- Charts ----------------------------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
-const TITLES = {
+export const TITLES = {
   g: ['GDP per person', 'Purchasing power parity, constant 2021 international dollars'],
   m: ['Size of the economy', 'GDP at purchasing power parity, trillions of constant 2021 international dollars'],
   l: ['Life expectancy at birth', 'Years'],
@@ -298,7 +298,7 @@ const AXIS = {
   g: [1, (v) => `$${Math.round(v).toLocaleString('en-US')}`], o: [1, (v) => `${Math.round(v)}%`], x: [1, (v) => `${Math.round(v)}%`], u: [1, (v) => `${Math.round(v)}%`], d: [1, (v) => `${Number(v.toFixed(1))}%`],
   c: [1, (v) => `${Number(v.toFixed(1))} t`], f: [1, (v) => v.toLocaleString('en-US', { maximumFractionDigits: 2 })], l: [1, (v) => String(Number(v.toFixed(1)))], q: [1, (v) => String(Number(v.toFixed(1)))], s: [1, (v) => `${Number(v.toFixed(1))}%`],
 };
-const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty', u: 'urban-population', s: 'remittances', q: 'income-inequality' };
+export const NAMES = { g: 'gdp-per-person', m: 'gdp', l: 'life-expectancy', n: 'gdp-market-rates', p: 'population', o: 'people-65-and-over', x: 'exports-share-of-gdp', c: 'co2-per-person', f: 'children-per-woman', d: 'extreme-poverty', u: 'urban-population', s: 'remittances', q: 'income-inequality' };
 const PLACE_FILE = { economies: 'largest-economies', richest: 'richest-countries', populous: 'most-populous-countries', lifeexp: 'life-expectancy-by-country', poverty: 'poverty-by-country' };
 const slugOf = (iso) => entityOf(iso)?.id ?? 'world';
 export function placeChart(kind, id) {
@@ -338,7 +338,7 @@ export function chartSvg({ slug, kind }) {
   return lineChart({ title: `${a.name} and ${b.name}: ${TITLES[key][0].toLowerCase().replace('gdp', 'GDP')}`, sub: TITLES[key][1], lines, fmt, base: key === 'l' ? 45 : 0, source: `World Bank WDI, ${s.code}, updated ${s.updated} (${getLicenses().get(s.license_id).id === 'cc-by-4.0' ? 'CC BY 4.0' : 'third-party series'})` });
 }
 
-function lineChart({ title, sub, lines, fmt, base = 0, source }) {
+export function lineChart({ title, sub, lines, fmt, base = 0, source }) {
   const W = 1000, H = 560, L = 84, R = 190, T = 112, B = 78;
   const xs = lines.flatMap((l) => l.pts.map(([x]) => x)), x0 = Math.min(...xs), x1 = Math.max(...xs);
   const top = Math.max(...lines.flatMap((l) => l.pts.map(([, y]) => y)));

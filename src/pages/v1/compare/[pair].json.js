@@ -3,6 +3,7 @@
 // flags where the two describe different years or come from different sources.
 import { getPairs, getPair, pairRows, pairGdp } from '../../../lib/versus.js';
 import { pairAnalysis, longRun } from '../../../lib/analysis.js';
+import { pairTrends, trendData } from '../../../lib/pair-trends.js';
 import { SITE, fact } from '../../../lib/data.js';
 
 export function getStaticPaths() {
@@ -12,7 +13,8 @@ export function getStaticPaths() {
 export function GET({ params }) {
   const p = getPair(params.pair);
   const rows = pairRows(p);
-  const long = pairAnalysis(p.slug);
+  const written = pairAnalysis(p.slug);
+  const long = written ?? pairTrends(p.slug);
   return new Response(JSON.stringify({
     pair: p.slug,
     url: `${SITE}/compare/${p.slug}/`,
@@ -26,10 +28,10 @@ export function GET({ params }) {
     })),
     // Same year and same publisher in every row.
     gdp_by_year: pairGdp(p).map((r) => ({ field: r.key, period: r.period, source_id: r.a.source_id, [p.a.id]: fact(p.a, r.a), [p.b.id]: fact(p.b, r.b) })),
-    // Yearly World Bank series behind the written analysis, on the pages that have one
+    // Yearly World Bank series behind the written analysis or the "since 1990" section
     // (CC BY 4.0 series only; third-party ones are linked on the page).
     ...(long ? { long_run: {
-      source_id: 'wb-wdi', retrieved_at: longRun().retrieved_at,
+      source_id: 'wb-wdi', retrieved_at: (written ? longRun() : trendData()).retrieved_at,
       cite: 'World Bank, World Development Indicators, via Diplomatica Factbook',
       series: long.series.filter((s) => s.license_id === 'cc-by-4.0').map((s) => ({ code: s.code, name: s.name, license: s.license_id, updated: s.updated, url: `https://data.worldbank.org/indicator/${s.code}`, [p.a.id]: s.values[p.a.iso3] ?? null, [p.b.id]: s.values[p.b.iso3] ?? null })),
     } } : {}),

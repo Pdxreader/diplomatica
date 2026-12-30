@@ -4,10 +4,10 @@ export const FR = {
   llms: "Licence de données en masse (offre payante prévue : les données revendables en dix tables prêtes à l’emploi, avec étiquettes, indicateurs de qualité, table des codes, catalogue des champs, versions numérotées et droits commerciaux ; pas encore en vente)",
   title: 'Licence de données en masse sur les pays',
   h1: 'Licence de données en masse',
-  desc: (x) => `Licence annuelle prévue pour les données Diplomatica revendables : ${x.rows} faits sur ${x.places} lieux en fichiers, avec droits commerciaux, historique et mises à jour planifiées.`,
+  desc: (x) => `Licence prévue pour les données Diplomatica en fichiers, avec droits commerciaux : ${x.rows} faits sur ${x.places} lieux, à partir de ${x.starter} en une fois.`,
   crumb: 'Licence de données en masse',
   pitch: "Des données sur les pays qui disent à votre agent IA quoi dire, quoi vérifier et ce qu’il ne sait pas.",
-  lede: 'Toutes les données de Diplomatica sont libres de lecture, d’interrogation et de citation. La licence de données en masse est une offre annuelle prévue pour les équipes qui ont besoin de tout le jeu de données en fichiers, avec des droits commerciaux écrits, l’historique et un calendrier de mise à jour garanti.',
+  lede: "Toutes les données de Diplomatica sont libres de lecture, d’interrogation et de citation. La licence de données en masse est prévue pour les équipes d’IA et de développement qui ont besoin de tout le jeu de données en fichiers, avec des droits commerciaux écrits. Commencez par un petit pack de démarrage payé une seule fois, ou choisissez une offre annuelle avec un calendrier de mise à jour garanti.",
   status: "<strong>Bientôt disponible.</strong> Pas encore en vente : les prix ci-dessous sont les prix de lancement, et les conditions de la licence sont en cours de rédaction. Pour rejoindre la liste d’attente ou nous dire ce dont vous avez besoin, écrivez à <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Diagramme en barres des faits du paquet de données prévu par Diplomatica, par source : en tête l’édition finale du CIA World Factbook, les données de conflits UCDP, les indicateurs de la Banque mondiale et les données agricoles de l’USDA, avec une barre grise pour les lignes exclues parce que leur licence n’autorise pas la revente.',
   imageCaption: 'Données pays revendables, par source',
@@ -57,13 +57,17 @@ export const FR = {
   freeP: 'La licence ne retire rien. Le site, l’API JSON, le serveur MCP pour assistants IA et l’instantané ouvert restent gratuits, sans clé. Une licence payante ajoute des droits, l’historique et un engagement de livraison.',
 
   plansH: "Offres et tarifs",
-  plansNote: "Prix de lancement en dollars américains par an ; quand une fourchette est indiquée, le prix dépend de la taille de l’équipe et de l’usage. Bientôt disponible : rien n’est encore en vente.",
+  plansNote: "Prix de lancement en dollars américains. Le prix de l’offre Équipe dépend de la taille de l’équipe et de l’usage. Bientôt disponible : rien n’est encore en vente, et toute l’API reste gratuite et sans clé jusqu’à l’ouverture des formules API.",
   plans: {
-    team: ['Équipe', 'Usage interne par une équipe : recherche, analyse, évaluation de modèles, tableaux de bord.'],
-    company: ['Entreprise', 'Usage dans toute l’entreprise, avec le droit d’afficher et de redistribuer les données dans votre propre produit.'],
-    custom: ['Sur mesure', 'Extraits, champs supplémentaires, autres formats ou calendriers de livraison selon votre cahier des charges.'],
+    starter: ["Pack de démarrage IA", "Une version du pack de base en fichiers, payée une seule fois. Pour une petite équipe d’IA ou de développement qui veut ancrer, tester et lancer un agent ou une application avec des faits sourcés. Sans contrat annuel."],
+    builder: ["API Builder", "Des réponses en direct au lieu de fichiers : une clé d’API avec 50 000 requêtes par mois, le calcul des jours ouvrés et les conseils aux voyageurs de tous les gouvernements que nous suivons."],
+    team: ["Équipe", "Un an de versions numérotées pour l’usage interne d’une équipe : recherche, analyse, évaluation de modèles, tableaux de bord."],
+    custom: ["Sur mesure", "Usage dans toute l’entreprise, droit d’afficher et de redistribuer les données dans votre propre produit, ou extraits, champs supplémentaires et calendriers de livraison selon votre cahier des charges."],
   },
   perYear: 'par an',
+  oneTime: "en une fois",
+  perMonth: "par mois",
+  ctaApi: "Voir les formules API",
   quote: 'Devis sur demande',
   priceSoon: "Bientôt disponible",
 
@@ -81,7 +85,8 @@ export const FR = {
 
   faqH: 'Réponses rapides',
   qa: (x) => [
-    ['Qu’est-ce que la licence de données en masse de Diplomatica ?', `Une licence annuelle prévue pour les données pays revendables de Diplomatica, en fichiers : ${x.rows} faits sur ${x.places} lieux issus de ${x.sources} sources, avec des droits commerciaux écrits, l’historique et des mises à jour régulières.`],
+    ['Qu’est-ce que la licence de données en masse de Diplomatica ?', `Une licence prévue pour les données pays revendables de Diplomatica, en fichiers : ${x.rows} faits sur ${x.places} lieux issus de ${x.sources} sources, avec des droits commerciaux écrits. Elle est prévue sous forme de pack de démarrage payé une seule fois ou d’offre annuelle avec des mises à jour régulières.`],
+    ["Quelle est la plus petite offre pour une équipe d’IA ?", `Le Pack de démarrage IA, prévu à ${x.starter} en une fois : une version du pack de base en fichiers, avec des droits commerciaux pour un agent ou une application. Pour des réponses en direct au lieu de fichiers, la formule API Builder est prévue à ${x.builder} par mois. Aucune des deux n’est encore en vente.`],
     ['Ces données ne sont-elles pas déjà gratuites ?', 'Si. Tous les faits restent gratuits sur le site, l’API, le serveur MCP et l’instantané ouvert. La licence apporte la clarté commerciale, l’historique, un calendrier de mise à jour et les calendriers des jours ouvrés, livrés en fichiers.'],
     ['Peut-on l’acheter maintenant ?', "Pas encore. L’offre arrive bientôt. Les prix de lancement figurent dans Offres et tarifs, et les conditions de la licence sont en cours de rédaction. Écrivez-nous pour rejoindre la liste d’attente."],
     ["Quels formats sont prévus ?", "CSV et Parquet pour chaque table, plus JSON Lines pour la table complète des faits, avec un datapackage.json qui décrit chaque colonne, un fichier des licences, un fichier des changements et des sommes de contrôle à chaque version."],
@@ -123,7 +128,7 @@ export const FR = {
   schemaNote: "Toutes les tables, colonnes, types et clés, pour vos ingénieurs. Aucune donnée à l’intérieur.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
   addonsH: "Modules : sécurité, référence, économie et IA",
-  addonsP: "Quatre modules optionnels pour toute offre, construits à partir de sources officielles et ouvertes dont les conditions autorisent la revente. Même format, mêmes identifiants de lieu : ils se joignent aux tables principales.",
+  addonsP: "Quatre modules optionnels pour toute offre avec fichiers, construits à partir de sources officielles et ouvertes dont les conditions autorisent la revente. Même format, mêmes identifiants de lieu : ils se joignent aux tables principales.",
   addonGroups: {
     security: ["Option sécurité et conformité", "Pour les analystes risque, conformité, sûreté des voyageurs et défense."],
     reference: ["Module référence", "Pour les éditeurs, le voyage, l’éducation et les équipes de recherche qui ont besoin d’historique et de tables de correspondance."],

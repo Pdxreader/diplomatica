@@ -7,10 +7,10 @@ export const EN = {
   llms: "Bulk data license (planned paid plan: the resale-safe facts as ten ready-to-use tables with tags, quality flags, a code lookup, field catalog, numbered releases and commercial rights; not on sale yet)",
   title: 'Bulk Data License for Country Facts',
   h1: 'Bulk Data License',
-  desc: (x) => `Planned yearly license for the resale-safe Diplomatica country data: ${x.rows} facts on ${x.places} places as files, with commercial rights, history and a set refresh schedule.`,
+  desc: (x) => `Planned license for the resale-safe Diplomatica country data as files: ${x.rows} facts on ${x.places} places, with commercial rights, from ${x.starter} once. Coming soon.`,
   crumb: 'Bulk data license',
   pitch: "Country data that tells your AI agent what to say, what to check, and what it does not know.",
-  lede: 'Every fact on Diplomatica is free to read, query and cite. The bulk data license is a planned yearly plan for teams that need the whole dataset as files, with written commercial rights, history and a promised refresh schedule.',
+  lede: "Every fact on Diplomatica is free to read, query and cite. The bulk data license is planned for AI and developer teams that need the whole dataset as files with written commercial rights. Start with a small one-time starter pack, or take a yearly plan with a promised refresh schedule.",
   status: "<strong>Coming soon.</strong> Not on sale yet: the prices below are launch prices, and the license terms are still being written. To join the early list or tell us what you need, email <a href=\"mailto:{email}?subject=Bulk%20data%20license\">{email}</a>.",
   imageAlt: 'Bar chart of the facts in the planned Diplomatica bulk data pack by source, led by the CIA World Factbook final edition, UCDP conflict data, World Bank indicators and USDA crop data, with a grey bar for rows left out because their license does not allow resale.',
   imageCaption: 'Resale-safe country data by source',
@@ -60,13 +60,17 @@ export const EN = {
   freeP: 'The license takes nothing away. The website, the JSON API, the MCP server for AI assistants and the open snapshot stay free, with no key. A paid license adds rights, history and a delivery promise on top.',
 
   plansH: "Plans and pricing",
-  plansNote: "Launch prices in US dollars a year; where a range is shown, the price depends on team size and use. Coming soon: nothing can be bought yet.",
+  plansNote: "Launch prices in US dollars. The Team price depends on team size and use. Coming soon: nothing can be bought yet, and the whole API stays free with no key until the API plans open.",
   plans: {
-    team: ['Team', 'Internal use by one team: research, analysis, model evaluation, dashboards.'],
-    company: ['Company', 'Use across your company, with the right to show and redistribute the data inside your own product.'],
-    custom: ['Custom', 'Extracts, extra fields, other formats or delivery schedules built to your spec.'],
+    starter: ["AI Starter Pack", "One release of the core pack as files, bought once. For a small AI or developer team that wants to ground, test and ship one agent or app with cited facts. No yearly contract."],
+    builder: ["Builder API", "Live answers in place of files: an API key with 50,000 requests a month, business-day math and travel advice from every government we track."],
+    team: ["Team", "A year of numbered releases for one team’s internal use: research, analysis, model evaluation, dashboards."],
+    custom: ["Custom", "Company-wide use, the right to show and redistribute the data inside your own product, or extracts, extra fields and delivery schedules built to your spec."],
   },
   perYear: 'a year',
+  oneTime: "one time",
+  perMonth: "a month",
+  ctaApi: "See the API plans",
   quote: 'Quote on request',
   priceSoon: "Coming soon",
 
@@ -84,7 +88,8 @@ export const EN = {
 
   faqH: 'Quick answers',
   qa: (x) => [
-    ['What is the Diplomatica bulk data license?', `A planned yearly license for the resale-safe Diplomatica country data as files: ${x.rows} facts on ${x.places} places from ${x.sources} sources, with written commercial rights, history and regular updates.`],
+    ['What is the Diplomatica bulk data license?', `A planned license for the resale-safe Diplomatica country data as files: ${x.rows} facts on ${x.places} places from ${x.sources} sources, with written commercial rights. It is planned as a one-time starter pack or a yearly plan with regular updates.`],
+    ["What is the smallest option for an AI team?", `The AI Starter Pack, planned at ${x.starter} one time: one release of the core pack as files, with commercial rights for one agent or app. For live answers in place of files, the Builder API plan is planned at ${x.builder} a month. Neither is on sale yet.`],
     ['Isn’t this data free already?', 'Yes. Every fact stays free on the website, the API, the MCP server and the open snapshot. The license is for commercial clarity, history, a refresh schedule and business-day calendars, delivered as files.'],
     ['Can I buy it now?', "Not yet. It is coming soon. The launch prices are listed under Plans and pricing, and the license terms are being written. Email us to join the early list."],
     ["Which formats are planned?", "CSV and Parquet for every table, plus JSON Lines for the full fact table, with a datapackage.json that describes every column, a license file, a change file and checksums in each release."],
@@ -126,7 +131,7 @@ export const EN = {
   schemaNote: "Every table, column, type and key, for your engineers. No data inside.",
   // Add-ons (scripts/lib/data-pack-extras.mjs); counts from data/pack-extras-summary.json.
   addonsH: "Add-ons: security, reference, business and AI",
-  addonsP: "Four optional add-ons for any plan, built from official and open sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
+  addonsP: "Four optional add-ons for any pack plan, built from official and open sources whose terms allow resale. They ship in the same format, with the same place ids, so they join the core tables.",
   addonGroups: {
     security: ["Security and compliance add-on", "For risk, compliance, travel security and defence analysts."],
     reference: ["Reference add-on", "For publishers, travel, education and research teams that need history and lookups."],
