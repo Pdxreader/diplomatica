@@ -1,0 +1,968 @@
+{
+ "checked": "2026-12-30",
+ "closed": "2026-02-04",
+ "license": "cc-by-4.0",
+ "findings": [
+  {
+   "id": "algeria-1",
+   "group": "citizenship",
+   "place": "algeria",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "eitherParent"
+   },
+   "since": "2005",
+   "source": "UNHCR, Background Note on Gender Equality, Nationality Laws and Statelessness (March 2026)",
+   "url": "https://www.refworld.org/sites/default/files/2026-03/background_note_gender-20269mar2678.pdf"
+  },
+  {
+   "id": "egypt-1",
+   "group": "citizenship",
+   "place": "egypt",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "eitherParent"
+   },
+   "since": "2004",
+   "source": "UNHCR, Background Note on Gender Equality, Nationality Laws and Statelessness (March 2026)",
+   "url": "https://www.refworld.org/sites/default/files/2026-03/background_note_gender-20269mar2678.pdf"
+  },
+  {
+   "id": "morocco-1",
+   "group": "citizenship",
+   "place": "morocco",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "eitherParent"
+   },
+   "since": "2007",
+   "source": "UNHCR, Background Note on Gender Equality, Nationality Laws and Statelessness (March 2026)",
+   "url": "https://www.refworld.org/sites/default/files/2026-03/background_note_gender-20269mar2678.pdf"
+  },
+  {
+   "id": "monaco-1",
+   "group": "citizenship",
+   "place": "monaco",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "eitherParent"
+   },
+   "since": "2011",
+   "source": "UNHCR, Background Note on Gender Equality, Nationality Laws and Statelessness (March 2026)",
+   "url": "https://www.refworld.org/sites/default/files/2026-03/background_note_gender-20269mar2678.pdf"
+  },
+  {
+   "id": "tonga-1",
+   "group": "citizenship",
+   "place": "tonga",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "eitherParent"
+   },
+   "since": "2007",
+   "source": "Tonga, Nationality (Amendment) Act 2007",
+   "url": "https://pacliirms.austlii.edu.au/to/legis/num_act/na2007230"
+  },
+  {
+   "id": "bhutan-1",
+   "group": "citizenship",
+   "place": "bhutan",
+   "field": "government.citizenship",
+   "line": "citizenship by descent only",
+   "correct": {
+    "t": "bothParents"
+   },
+   "since": "1985",
+   "source": "Bhutan Citizenship Act 1985 (UNHCR Refworld)",
+   "url": "https://www.refworld.org/node/47860"
+  },
+  {
+   "id": "bhutan-2",
+   "group": "citizenship",
+   "place": "bhutan",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 20
+   },
+   "since": "1985",
+   "source": "Bhutan Citizenship Act 1985 (UNHCR Refworld)",
+   "url": "https://www.refworld.org/node/47860"
+  },
+  {
+   "id": "the-gambia-1",
+   "group": "citizenship",
+   "place": "the-gambia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualLimited"
+   },
+   "source": "Constitution of The Gambia, amendments through 2018, sections 12 and 12A (Constitute)",
+   "url": "https://www.constituteproject.org/constitution/Gambia_2018.html"
+  },
+  {
+   "id": "the-gambia-2",
+   "group": "citizenship",
+   "place": "the-gambia",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 15
+   },
+   "source": "Constitution of The Gambia, amendments through 2018, sections 12 and 12A (Constitute)",
+   "url": "https://www.constituteproject.org/constitution/Gambia_2018.html"
+  },
+  {
+   "id": "liberia-1",
+   "group": "citizenship",
+   "place": "liberia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2022",
+   "source": "Executive Mansion, Republic of Liberia",
+   "url": "https://weah.emansion.gov.lr/node/6324"
+  },
+  {
+   "id": "malawi-1",
+   "group": "citizenship",
+   "place": "malawi",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2019",
+   "source": "Malawi Department of Immigration",
+   "url": "https://immigration.gov.mw/?p=1071"
+  },
+  {
+   "id": "rwanda-1",
+   "group": "citizenship",
+   "place": "rwanda",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "source": "Rwanda, Ministerial Order 007/01 of 23 March 2022 on nationality",
+   "url": "https://www.migration.gov.rw/fileadmin/user_upload/pdf_files/ministerial_order_relating_to_rwandan_nationality1.pdf"
+  },
+  {
+   "id": "rwanda-2",
+   "group": "citizenship",
+   "place": "rwanda",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 15
+   },
+   "since": "2022",
+   "source": "Rwanda, Ministerial Order 007/01 of 23 March 2022 on nationality",
+   "url": "https://www.migration.gov.rw/fileadmin/user_upload/pdf_files/ministerial_order_relating_to_rwandan_nationality1.pdf"
+  },
+  {
+   "id": "germany-1",
+   "group": "citizenship",
+   "place": "germany",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualNoPermission"
+   },
+   "since": "2024",
+   "source": "Government of Germany (Bundesregierung)",
+   "url": "https://www.bundesregierung.de/breg-de/aktuelles/modernisierung-staatsangehoerigkeitsrecht-2215610"
+  },
+  {
+   "id": "germany-2",
+   "group": "citizenship",
+   "place": "germany",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 5
+   },
+   "since": "2024",
+   "source": "Government of Germany (Bundesregierung)",
+   "url": "https://www.bundesregierung.de/breg-de/aktuelles/modernisierung-staatsangehoerigkeitsrecht-2215610"
+  },
+  {
+   "id": "malta-1",
+   "group": "citizenship",
+   "place": "malta",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2000",
+   "source": "Community Malta Agency",
+   "url": "https://komunita.gov.mt/en/services/acquisition-of-citizenship/"
+  },
+  {
+   "id": "moldova-1",
+   "group": "citizenship",
+   "place": "moldova",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2003",
+   "source": "Moldova, Law 1024-XIV on Citizenship, as amended in 2003, article 24 (ecoi.net)",
+   "url": "https://www.ecoi.net/en/file/local/1406847/1226_1487936835_moldova-citizenship-law-2000-am2003-eng.pdf"
+  },
+  {
+   "id": "czechia-1",
+   "group": "citizenship",
+   "place": "czechia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2014",
+   "source": "Ministry of Foreign Affairs of the Czech Republic",
+   "url": "https://mzv.gov.cz/washington/en/consular_information/family_related_issues/new_nationality_legislation_of_the_czech.html"
+  },
+  {
+   "id": "latvia-1",
+   "group": "citizenship",
+   "place": "latvia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualSome"
+   },
+   "source": "Office of Citizenship and Migration Affairs of Latvia",
+   "url": "https://pmlp.gov.lv/en/dual-citizenship"
+  },
+  {
+   "id": "north-macedonia-1",
+   "group": "citizenship",
+   "place": "north-macedonia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "source": "North Macedonia, Law on Citizenship as amended in 2016, articles 2 and 7 (UNHCR Refworld)",
+   "url": "https://www.refworld.org/sites/default/files/2026-10/law_on_citizenship_amended_as_of_2016.pdf"
+  },
+  {
+   "id": "north-macedonia-2",
+   "group": "citizenship",
+   "place": "north-macedonia",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 7
+   },
+   "source": "North Macedonia, Law on Citizenship as amended in 2016, articles 2 and 7 (UNHCR Refworld)",
+   "url": "https://www.refworld.org/sites/default/files/2026-10/law_on_citizenship_amended_as_of_2016.pdf"
+  },
+  {
+   "id": "micronesia-1",
+   "group": "citizenship",
+   "place": "micronesia",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "since": "2023",
+   "source": "Government of the Federated States of Micronesia",
+   "url": "https://gov.fm/president-simina-issues-executive-order-23-07-implementing-constitutional-amendment-for-dual-citizens-in-the-federated-states-of-micronesia/"
+  },
+  {
+   "id": "palau-1",
+   "group": "citizenship",
+   "place": "palau",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualYes"
+   },
+   "source": "Palau, Citizenship Act, RPPL 9-3 (PacLII)",
+   "url": "https://paclii.org/pw/legis/num_act/caarn9032013313"
+  },
+  {
+   "id": "papua-new-guinea-1",
+   "group": "citizenship",
+   "place": "papua-new-guinea",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualSome"
+   },
+   "since": "2016",
+   "source": "Papua New Guinea Immigration and Citizenship Authority",
+   "url": "https://ica.gov.pg/citizenship/citizenship-and-dual-citizenship"
+  },
+  {
+   "id": "philippines-1",
+   "group": "citizenship",
+   "place": "philippines",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualLimited"
+   },
+   "since": "2003",
+   "source": "Philippine Embassy in Hanoi, Republic Act 9225",
+   "url": "https://hanoipe.dfa.gov.ph/2014-01-08-03-35-32"
+  },
+  {
+   "id": "south-korea-1",
+   "group": "citizenship",
+   "place": "south-korea",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualLimited"
+   },
+   "since": "2011",
+   "source": "Republic of Korea, Nationality Act, articles 11-2 and 13 (Korea Legislation Research Institute)",
+   "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=61297"
+  },
+  {
+   "id": "turkmenistan-1",
+   "group": "citizenship",
+   "place": "turkmenistan",
+   "field": "government.citizenship",
+   "line": "dual citizenship recognized",
+   "correct": {
+    "t": "dualNo"
+   },
+   "since": "2013",
+   "source": "Turkmenistan, Law on Citizenship of 22 June 2013, articles 5 and 12 (ecoi.net)",
+   "url": "https://www.ecoi.net/en/file/local/1131984/1930_1384950762_527235634.pdf"
+  },
+  {
+   "id": "turkmenistan-2",
+   "group": "citizenship",
+   "place": "turkmenistan",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 5
+   },
+   "since": "2013",
+   "source": "Turkmenistan, Law on Citizenship of 22 June 2013, articles 5 and 12 (ecoi.net)",
+   "url": "https://www.ecoi.net/en/file/local/1131984/1930_1384950762_527235634.pdf"
+  },
+  {
+   "id": "switzerland-1",
+   "group": "citizenship",
+   "place": "switzerland",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 10
+   },
+   "source": "State Secretariat for Migration, Switzerland",
+   "url": "https://www.sem.admin.ch/en/ordinary-naturalisation"
+  },
+  {
+   "id": "finland-1",
+   "group": "citizenship",
+   "place": "finland",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 8
+   },
+   "since": "2024",
+   "source": "Finnish Immigration Service",
+   "url": "https://migri.fi/en/-/longer-period-of-residence-required-for-citizenship-as-of-1-october-2024"
+  },
+  {
+   "id": "luxembourg-1",
+   "group": "citizenship",
+   "place": "luxembourg",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 5
+   },
+   "since": "2017",
+   "source": "Guichet.lu, Government of Luxembourg",
+   "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/apres-5-ans/citoyen-UE/naturalisation"
+  },
+  {
+   "id": "denmark-1",
+   "group": "citizenship",
+   "place": "denmark",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 9
+   },
+   "source": "Life in Denmark (borger.dk), Government of Denmark",
+   "url": "https://lifeindenmark.borger.dk/settle-in-denmark/danish-citizenship/conditions-for-foreign-citizens--acquisition-of-danish-citizenship"
+  },
+  {
+   "id": "estonia-1",
+   "group": "citizenship",
+   "place": "estonia",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 8
+   },
+   "source": "Estonia, Citizenship Act, section 6 (Riigi Teataja)",
+   "url": "https://www.riigiteataja.ee/public-api/api/v1/en/akt/528072025002/blob-html"
+  },
+  {
+   "id": "greece-1",
+   "group": "citizenship",
+   "place": "greece",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 7
+   },
+   "source": "Ministry of the Interior of Greece",
+   "url": "https://www.ypes.gr/UserFiles/f0ff9297-f516-40ff-a70e-eca84e2ec9b9/HowCanIBecomeAGreekCitizen.pdf"
+  },
+  {
+   "id": "romania-1",
+   "group": "citizenship",
+   "place": "romania",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 8
+   },
+   "source": "Romania, Law 21/1991 on citizenship, article 8 (UNHCR Refworld)",
+   "url": "https://www.refworld.org/sites/default/files/2025-05/legea-nr-21-1991-a-cetateniei-romane.pdf"
+  },
+  {
+   "id": "new-zealand-1",
+   "group": "citizenship",
+   "place": "new-zealand",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "years",
+    "n": 5
+   },
+   "since": "2010",
+   "source": "Department of Internal Affairs, New Zealand",
+   "url": "https://www.dia.govt.nz/press.nsf/d77da9b523f12931cc256ac5000d19b6/958af2699cc1cc5dcc2576e2000b890c!OpenDocument"
+  },
+  {
+   "id": "norway-1",
+   "group": "citizenship",
+   "place": "norway",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "yearsOf",
+    "n": 8,
+    "of": 11
+   },
+   "source": "Norwegian Directorate of Immigration (UDI)",
+   "url": "https://www.udi.no/en/want-to-apply/citizenship/citizenship-for-people-who-hold-a-residence-permit-in-norway/?c=usa"
+  },
+  {
+   "id": "poland-1",
+   "group": "citizenship",
+   "place": "poland",
+   "field": "government.citizenship",
+   "line": "residency requirement for naturalization",
+   "correct": {
+    "t": "yearsPermanent",
+    "n": 3,
+    "other": 10
+   },
+   "source": "Ministry of the Interior and Administration of Poland",
+   "url": "https://www.gov.pl/web/mswia-en/apply-to-be-recognised-as-a-polish-citizen"
+  },
+  {
+   "id": "cote-divoire-1",
+   "group": "elections",
+   "place": "cote-divoire",
+   "field": "government.executive_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-10-25"
+   },
+   "source": "Constitutional Council of Côte d’Ivoire, decision of 4 November 2025",
+   "url": "https://www.conseil-constitutionnel.ci/sites/default/files/decision_2025-ep-007_du_04.11.2025.pdf"
+  },
+  {
+   "id": "malawi-2",
+   "group": "elections",
+   "place": "malawi",
+   "field": "government.executive_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-09-16"
+   },
+   "source": "EU Election Observation Mission to Malawi, final report",
+   "url": "https://www.eeas.europa.eu/sites/default/files/2025/documents/EU%20EOM%20Malawi%202025%20Final%20Report.pdf"
+  },
+  {
+   "id": "rwanda-3",
+   "group": "elections",
+   "place": "rwanda",
+   "field": "government.executive_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-07-14",
+    "to": "2024-07-16"
+   },
+   "source": "National Electoral Commission of Rwanda",
+   "url": "https://nec.gov.rw/wp-content/uploads/2024/07/Press-Release-18-July-Eng.pdf"
+  },
+  {
+   "id": "marshall-islands-1",
+   "group": "elections",
+   "place": "marshall-islands",
+   "field": "government.executive_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-01-02"
+   },
+   "source": "US House of Representatives, office of Delegate Radewagen, 2 January 2024",
+   "url": "https://radewagen.house.gov/media-center/press-releases/amata-congratulates-rmi-president-hilda-heine"
+  },
+  {
+   "id": "ireland-1",
+   "group": "elections",
+   "place": "ireland",
+   "field": "government.executive_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-10"
+   },
+   "source": "Presidential returning officer, Ireland (presidentialelection.ie)",
+   "url": "https://www.presidentialelection.ie/wp-content/uploads/2025/10/Presidential-Election-2025-result-press-release-1.pdf"
+  },
+  {
+   "id": "south-africa-1",
+   "group": "elections",
+   "place": "south-africa",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-05-29"
+   },
+   "source": "SAnews, South African Government News Agency",
+   "url": "https://www.sanews.gov.za/south-africa/sun-sets-2024-elections"
+  },
+  {
+   "id": "south-africa-2",
+   "group": "elections",
+   "place": "south-africa",
+   "field": "government.legislature_upper",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-06-15"
+   },
+   "source": "Parliament of South Africa",
+   "url": "https://www.parliament.gov.za/press-releases/ncop-hold-its-first-sitting-and-elects-its-office"
+  },
+  {
+   "id": "france-1",
+   "group": "elections",
+   "place": "france",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-06-30",
+    "to": "2024-07-07"
+   },
+   "source": "Ministry of the Interior, France",
+   "url": "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/legislatives2024/ensemble_geographique/index.php"
+  },
+  {
+   "id": "france-2",
+   "group": "elections",
+   "place": "france",
+   "field": "government.legislature_upper",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2023-09-24"
+   },
+   "source": "Senate of France",
+   "url": "https://www.senat.fr/fileadmin/Senateurs/Elections/2023/le_scrutin_de_septembre_2023_-_donnees_essentielles.pdf"
+  },
+  {
+   "id": "madagascar-1",
+   "group": "elections",
+   "place": "madagascar",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-05-29"
+   },
+   "source": "African Union Election Observation Mission, final report",
+   "url": "https://au.int/sites/default/files/documents/44061-doc-Rapport_final_Elections_Legislatives_-_Madagascar_2024.pdf"
+  },
+  {
+   "id": "madagascar-2",
+   "group": "elections",
+   "place": "madagascar",
+   "field": "government.legislature_upper",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2020-12-11"
+   },
+   "source": "Independent National Electoral Commission of Madagascar (CENI)",
+   "url": "https://www.ceni-madagascar.mg/wp-content/uploads/2021/01/RAPPORT-DES-ELECTIONS-SENATORIALES-2020-du-25.01.21-VF-p40-corrig%C3%A9-1.pdf"
+  },
+  {
+   "id": "republic-of-the-congo-1",
+   "group": "elections",
+   "place": "republic-of-the-congo",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2022-07"
+   },
+   "source": "Ministry for Europe and Foreign Affairs, France",
+   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/congo/presentation-du-congo"
+  },
+  {
+   "id": "ireland-2",
+   "group": "elections",
+   "place": "ireland",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-11-29"
+   },
+   "source": "Oireachtas Library and Research Service, Ireland",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/libraryResearch/2026/2026-11-17_spotlight-profile-of-the-34th-dail-and-27th-seanad_en.pdf"
+  },
+  {
+   "id": "guernsey-1",
+   "group": "elections",
+   "place": "guernsey",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-06-18"
+   },
+   "source": "States of Guernsey, declaration of result",
+   "url": "https://election2025.gg/media/zlkal3zl/2025-declaration-of-result.pdf"
+  },
+  {
+   "id": "sint-maarten-1",
+   "group": "elections",
+   "place": "sint-maarten",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-08-19"
+   },
+   "source": "Government of Sint Maarten, final results",
+   "url": "https://sintmaartengov.org/Election/Documents/Final%20Results%20District%20per%20List%20+%20Seat%20Calc%20-%20Sint%20Maarten%20Parliamentary%20Snap%20Elections%20-%2019%20Aug%2024.pdf"
+  },
+  {
+   "id": "bermuda-1",
+   "group": "elections",
+   "place": "bermuda",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-02-18"
+   },
+   "source": "Parliamentary Registry of Bermuda, General Election Report 2025",
+   "url": "https://cdn.elections.gov.bm/media/General_Election_Report_2025_310c2739d0.pdf"
+  },
+  {
+   "id": "argentina-1",
+   "group": "elections",
+   "place": "argentina",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-10-26"
+   },
+   "source": "Legislaturas Conectadas, Government of Argentina",
+   "url": "https://www.legislaturasconectadas.gob.ar/Prensa/Elecciones-Legislativas-2025-Argentina-renovo-parte-del-congreso-nacional/7069"
+  },
+  {
+   "id": "argentina-2",
+   "group": "elections",
+   "place": "argentina",
+   "field": "government.legislature_upper",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-10-26"
+   },
+   "source": "Legislaturas Conectadas, Government of Argentina",
+   "url": "https://www.legislaturasconectadas.gob.ar/Prensa/Elecciones-Legislativas-2025-Argentina-renovo-parte-del-congreso-nacional/7069"
+  },
+  {
+   "id": "chile-1",
+   "group": "elections",
+   "place": "chile",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-11-16"
+   },
+   "source": "Library of the National Congress of Chile",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F104033&periodo=1990-2022"
+  },
+  {
+   "id": "greenland-1",
+   "group": "elections",
+   "place": "greenland",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-03-11"
+   },
+   "source": "Government of Greenland (Naalakkersuisut)",
+   "url": "https://naalakkersuisut.gl/Nyheder/2025/03/1203_valg?sc_lang=da"
+  },
+  {
+   "id": "christmas-island-1",
+   "group": "elections",
+   "place": "christmas-island",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-10"
+   },
+   "source": "Shire of Christmas Island",
+   "url": "https://www.shire.gov.cx/public-notices-1/2025-local-council-election-results-for-the-shire-of-christmas-island"
+  },
+  {
+   "id": "guam-1",
+   "group": "elections",
+   "place": "guam",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-11-05"
+   },
+   "source": "Guam Legislature, document 38GL-26-2509",
+   "url": "https://guamlegislature.gov/38th_Guam_Legislature/Mess_Comms_38th/Doc.%20No.%2038GL-26-2509.pdf"
+  },
+  {
+   "id": "puerto-rico-1",
+   "group": "elections",
+   "place": "puerto-rico",
+   "field": "government.legislature_lower",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-11-05"
+   },
+   "source": "Puerto Rico State Elections Commission (CEE)",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE%20Proclama%20Elecciones%20Generales.pdf"
+  },
+  {
+   "id": "puerto-rico-2",
+   "group": "elections",
+   "place": "puerto-rico",
+   "field": "government.legislature_upper",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-11-05"
+   },
+   "source": "Puerto Rico State Elections Commission (CEE)",
+   "url": "https://www.ceepur.org/EleccionesGenerales2024/docs/2024-CEE%20Proclama%20Elecciones%20Generales.pdf"
+  },
+  {
+   "id": "cayman-islands-1",
+   "group": "elections",
+   "place": "cayman-islands",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-04-30"
+   },
+   "source": "Cayman Islands Government, statement of the Governor",
+   "url": "https://gov.ky/w/statement-6-may-in-parliament-from-governor-jane-owen"
+  },
+  {
+   "id": "montserrat-1",
+   "group": "elections",
+   "place": "montserrat",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2024-10-24"
+   },
+   "source": "Government of Montserrat",
+   "url": "https://www.gov.ms/2024/10/25/newly-elected-government-sworn-in-on-montserrat/"
+  },
+  {
+   "id": "curacao-1",
+   "group": "elections",
+   "place": "curacao",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-03-21"
+   },
+   "source": "CARICOM Electoral Observation Mission, report",
+   "url": "https://caricom.org/wp-content/uploads/Report-of-the-CEOM-to-Curacao-March-2025.pdf"
+  },
+  {
+   "id": "macau-1",
+   "group": "elections",
+   "place": "macau",
+   "field": "government.legislative_branch",
+   "line": "most recent election date",
+   "correct": {
+    "t": "date",
+    "from": "2025-09-14"
+   },
+   "source": "Government of Macao SAR",
+   "url": "https://www.gov.mo/en/news/368728/"
+  },
+  {
+   "id": "algeria-2",
+   "group": "other",
+   "place": "algeria",
+   "field": "government.executive_branch",
+   "line": "election results",
+   "quote": "Abdelmadjid TEBBOUNE (NLF) 94.7%",
+   "correct": {
+    "t": "share",
+    "who": "Tebboune",
+    "n": 84.3
+   },
+   "since": "2024",
+   "source": "Embassy of Algeria in Brussels, final results of the Constitutional Court",
+   "url": "https://embbrussels.mfa.gov.dz/en/news-and-press-releases/presidential-election-abdelmadjid-tebboune-elected-president-of-the-republic-for-second-term"
+  },
+  {
+   "id": "comoros-1",
+   "group": "other",
+   "place": "comoros",
+   "field": "government.executive_branch",
+   "line": "election results",
+   "quote": "AZALI Assoumani (CRC) 63%",
+   "correct": {
+    "t": "share",
+    "who": "Azali",
+    "n": 57.02
+   },
+   "since": "2024",
+   "source": "African Union Election Observation Mission, final report (figures of the Supreme Court)",
+   "url": "https://au.int/sites/default/files/documents/44058-doc-Rapport_final_Election_Presidentielle_Gouverneurs_-_Comoros_2024.pdf"
+  },
+  {
+   "id": "bhutan-3",
+   "group": "other",
+   "place": "bhutan",
+   "field": "government.legislature_upper",
+   "line": "term in office",
+   "correct": {
+    "t": "termYears",
+    "n": 5
+   },
+   "source": "National Council of Bhutan",
+   "url": "https://nationalcouncil.bt/page/composition-and-functions"
+  },
+  {
+   "id": "micronesia-2",
+   "group": "other",
+   "place": "micronesia",
+   "field": "government.legislative_branch",
+   "line": "term in office",
+   "correct": {
+    "t": "termMixed"
+   },
+   "source": "Government of the Federated States of Micronesia",
+   "url": "https://gov.fm/index.php/national-government/legislative"
+  },
+  {
+   "id": "australia-1",
+   "group": "other",
+   "place": "australia",
+   "field": "government.legislature_upper",
+   "line": "parties elected and seats per party",
+   "correct": {
+    "t": "halfSenate"
+   },
+   "since": "2025",
+   "source": "Parliamentary Library, Parliament of Australia",
+   "url": "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/August/2025_Australian_Federal_Election"
+  },
+  {
+   "id": "norfolk-island-1",
+   "group": "other",
+   "place": "norfolk-island",
+   "field": "government.legislative_branch",
+   "line": "parties elected and seats per party",
+   "correct": {
+    "t": "noCouncil"
+   },
+   "since": "2021",
+   "source": "Norfolk Island Regional Council, 7 December 2021",
+   "url": "https://nirc.gov.au/files/assets/public/v/1/your-council/documents/nirc-media-releases/2021-12-07-mr-dismissal-of-norfolk-island-regional-council.pdf"
+  },
+  {
+   "id": "nauru-1",
+   "group": "other",
+   "place": "nauru",
+   "field": "government.executive_branch",
+   "line": "election results",
+   "quote": "David ADEAGN",
+   "correct": {
+    "t": "name",
+    "to": "ADEANG"
+   },
+   "source": "Department of Foreign Affairs and Trade, Australia",
+   "url": "https://dfat.gov.au/geo/heads-of-government/nauru"
+  }
+ ]
+}

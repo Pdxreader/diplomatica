@@ -51,7 +51,18 @@ import { FR as FR4 } from './guides/fixlinks/fr.js';
 import { PT as PT4 } from './guides/fixlinks/pt.js';
 import { DE as DE4 } from './guides/fixlinks/de.js';
 
+// The audit of the final CIA World Factbook (/cia-world-factbook-errors/), under the key `errors`.
+import { EN as EN5 } from './guides/errors/en.js';
+import { ES as ES5 } from './guides/errors/es.js';
+import { ZH as ZH5 } from './guides/errors/zh.js';
+import { JA as JA5 } from './guides/errors/ja.js';
+import { KO as KO5 } from './guides/errors/ko.js';
+import { AR as AR5 } from './guides/errors/ar.js';
+import { FR as FR5 } from './guides/errors/fr.js';
+import { PT as PT5 } from './guides/errors/pt.js';
+import { DE as DE5 } from './guides/errors/de.js';
+
 // The first two guides (cite, ai) and the later reference guides, merged per language.
-const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2, EN3, EN4], es: [ES, ES2, ES3, ES4], zh: [ZH, ZH2, ZH3, ZH4], ja: [JA, JA2, JA3, JA4], ko: [KO, KO2, KO3, KO4], ar: [AR, AR2, AR3, AR4], fr: [FR, FR2, FR3, FR4], pt: [PT, PT2, PT3, PT4], de: [DE, DE2, DE3, DE4] }).map(([l, [a, b, c, d]]) => [l, { ...a, ...b, ...c, ...d }]));
+const ALL = Object.fromEntries(Object.entries({ en: [EN, EN2, EN3, EN4, EN5], es: [ES, ES2, ES3, ES4, ES5], zh: [ZH, ZH2, ZH3, ZH4, ZH5], ja: [JA, JA2, JA3, JA4, JA5], ko: [KO, KO2, KO3, KO4, KO5], ar: [AR, AR2, AR3, AR4, AR5], fr: [FR, FR2, FR3, FR4, FR5], pt: [PT, PT2, PT3, PT4, PT5], de: [DE, DE2, DE3, DE4, DE5] }).map(([l, parts]) => [l, Object.assign({}, ...parts)]));
 export const guideStrings = (lang) => ALL[lang] ?? ALL.en;
 export const GUIDE_LANGS = Object.keys(ALL);

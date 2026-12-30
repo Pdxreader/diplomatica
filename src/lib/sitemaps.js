@@ -16,6 +16,7 @@ import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
 import { CIA_LINKS_IMAGE_PATH } from './cia-links-image.js';
+import { AUDIT_IMAGE_PATH } from './factbook-audit.js';
 import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
 import { BULK_PATH, BULK_IMAGE_PATH, BULK_ROWS_IMAGE_PATH, BULK_DIAGRAM_PATH, BULK_HERO } from './bulk-license.js';
@@ -26,7 +27,7 @@ import { TIME_CITIES, TIME_TRANSLATED_RE } from './time-paths.js';
 // Brand guide images for the image sitemap (share card, X header, horizontal logo).
 const BRAND_IMAGES = [BRAND_CARD.path, X_HEADER.path, '/brand/diplomatica-logo-horizontal-on-light.png'];
 // Guides beyond the first two (how to cite, API for AI), and the guides hub.
-const GUIDE_EXTRA = ['hub', 'factbook', 'fixlinks', 'codes', 'capitals', 'continents', 'gdp', 'population', ...LIST_ORDER].map((k) => GUIDE_PATHS[k]);
+const GUIDE_EXTRA = ['hub', 'factbook', 'fixlinks', 'errors', 'codes', 'capitals', 'continents', 'gdp', 'population', ...LIST_ORDER].map((k) => GUIDE_PATHS[k]);
 import { translatedRankKeys } from '../i18n/country.js';
 import { fieldPage, securityIndexable, airportsIndexable, versusIndexable } from './index-policy.js';
 import { holidayImagePath, airportImage, continentIds, continentImagePath, CAPITALS_IMAGE_PATH, fieldImagePath, lessonImage, REGIONS_IMAGE_PATH, CODES_IMAGE_PATH } from './page-images.js';
@@ -38,7 +39,7 @@ const LIST_CARD_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], `/media/cards
 const GUIDE_KEY_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], k]));
 // The chart in the written analysis, on the country pages and list guides that have one.
 const placeChartOf = (kind, id) => { const c = id && placeChart(kind, id); return c ? [c.path] : []; };
-const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p), ...placeChartOf('guides', GUIDE_KEY_OF.get(p))] : []);
+const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH] : p === GUIDE_PATHS.errors ? [AUDIT_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p), ...placeChartOf('guides', GUIDE_KEY_OF.get(p))] : []);
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [

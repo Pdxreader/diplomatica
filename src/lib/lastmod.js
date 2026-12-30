@@ -18,6 +18,7 @@ import { BUILD_DATE, POLICY_DATE, countryUpdated } from './seo.js';
 import { ANALYSIS_DATE, analysisPairs, analysisAirports, analysisGroups, analysisCountries, analysisGuides } from './analysis.js';
 import { LIST_PATHS } from './list-guide-paths.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
+import { AUDIT_PATH, AUDIT_CHECKED } from './factbook-audit.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
 const once = (fn) => { let v; let done = false; return () => (done ? v : ((done = true), (v = fn()))); };
@@ -73,6 +74,7 @@ export function pageLastmod(path) {
   if ((m = p.match(/^\/sanctions\/(?:([^/]+)\/)?$/))) return max([sourceDate(...SANCTIONS_SOURCES), m[1] && getEntity(m[1]) ? countryUpdated(m[1]) : null]);
   if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
+  if (p === AUDIT_PATH) return AUDIT_CHECKED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
   // The bulk data license page counts the resale-safe facts, so it follows the data.
   if (p === '/bulk-data-license/') return dataDate();

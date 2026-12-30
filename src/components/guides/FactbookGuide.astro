@@ -9,6 +9,7 @@ import { placeName } from '../../i18n/names.js';
 import { getEntity } from '../../lib/data.js';
 import { BUILD_DATE } from '../../lib/seo.js';
 import { example, EXAMPLES, citeStyles } from '../../lib/guides.js';
+import { auditNumbers } from '../../lib/factbook-audit.js';
 import { GUIDE_PATHS, FACTBOOK_ARCHIVE, FACTBOOK_MIRROR, factbookSource, pageUrlOf } from '../../lib/guides-data.js';
 
 const { lang = 'en' } = Astro.props;
@@ -41,6 +42,7 @@ const qa = F.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a() }));
       <li><span set:html={F.linkArchive} /> <a href={FACTBOOK_ARCHIVE} rel="external nofollow">web.archive.org</a></li>
     </ul>
     <p class="callout"><a href={L(GUIDE_PATHS.fixlinks)}><strong>{G.fixlinks.link}</strong></a>. {G.fixlinks.pitch}</p>
+    <p class="callout"><a href={L(GUIDE_PATHS.errors)}><strong>{G.errors.link}</strong></a>. {G.errors.pitch(auditNumbers(lang))}</p>
 
     <h2 id="kept">{F.keptH}</h2>
     <p set:html={link(F.kept)} />
