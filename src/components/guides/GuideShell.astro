@@ -14,7 +14,7 @@ import { drawnImageObject } from '../../lib/page-images.js';
 import PageFigure from '../PageFigure.astro';
 import { imageStrings } from '../../i18n/images.js';
 
-const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown, images = [], figure, chart, modified = GUIDES_MODIFIED } = Astro.props;
+const { lang = 'en', path, title, desc, h1, lede, qa = [], card, imageAlt, extraLd = [], markdown, images = [], figure, chart, qaLast = false, modified = GUIDES_MODIFIED } = Astro.props;
 const G = guideStrings(lang);
 const L = (p) => langPath(lang, p);
 const description = fitDescription([desc]);
@@ -41,13 +41,14 @@ const jsonld = [
     <h1>{lang === 'en' ? titleCase(h1) : h1}</h1>
     <p class="lede">{lede}</p>
     {fig && <PageFigure img={fig.img} alt={fig.alt} caption={fig.caption} max={720}>{fig.credit}{fig.href && <>{' '}<a href={fig.href}>{fig.hrefText}</a>.</>}</PageFigure>}
+    {qaLast && <slot />}
     {qa.length > 0 && (
       <section class="answers prose" aria-labelledby="h-quick">
         <h2 id="h-quick">{G.cite.quickH}</h2>
         {qa.map((x) => <div class="qa" id={x.id}><h3>{x.q}</h3><p>{x.a}</p></div>)}
       </section>
     )}
-    <slot />
+    {!qaLast && <slot />}
   </div>
 </Base>
 <style is:global>

@@ -9,9 +9,10 @@ import { mergeSubdivision, findSubdivision, splitPlace, regionList, isNationalRe
 import { resolveCiaLink } from '../lib/cia-links.js';
 import { PLACE_ALIASES, AMBIGUOUS_NAMES } from '../lib/place-aliases.js';
 import { linkResult } from '../api/cia-link.js';
+import { PageError } from '../api/cia-page-check.js';
 import { makeCalendar, dayInfo, addWorkingDays, countWorkingDays, statusesBetween, parseDate, CalendarError } from '../lib/workdays.js';
 
-export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.7.2', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
+export const SERVER_INFO = { name: 'diplomatica-factbook', title: 'Diplomatica Factbook', version: '1.8.0', websiteUrl: 'https://diplomatica.io', icons: [{ src: 'https://diplomatica.io/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: 'https://diplomatica.io/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] }] };
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://diplomatica.io';
 // Governments with travel advice, in the order the tools name them.
@@ -22,7 +23,7 @@ const MEASURES = ['production', 'consumption', 'imports', 'exports'];
 
 const INSTRUCTIONS = `Diplomatica Factbook: cited facts about 261 countries, territories and oceans, the open successor to the CIA World Factbook (discontinued February 2026).
 Start with search_countries to get a country id, then get_country or get_facts. Use list_fields to find field keys (format category.field_name, e.g. people.population, economy.gdp_nominal). recent_changes lists what changed lately (new leaders, travel advisories, data refreshes).
-For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy.
+For dates: is_working_day, add_working_days and count_working_days use business-day calendars that include observed holidays and make-up working days (China's 调休); pass region (or a code like "US-CA", "DE-BY", "CA-QC") for a state or province's own holidays, in 650+ regions of 38 countries. Each answer says whether the year is predicted or confirmed by an official notice. get_travel_advisories compares US, UK, Canadian, Japanese, Dutch, New Zealand, French and Taiwanese advice on one 1-4 scale; get_advisory_history lists past levels; get_advisory_alerts lists recent changes (raised, lowered, regional, reissued) with links to free RSS alert feeds. get_food_trade gives crop and meat production, use, imports and exports (USDA) by country or as a world ranking. get_local_time gives the local time, UTC offset, daylight saving and holiday status in any country, big city or IANA zone, now or at a given instant. resolve_cia_factbook_link turns a dead cia.gov World Factbook link into the matching Diplomatica page and an archived copy; check_page_for_cia_links opens a public web page (a library guide, reading list or article) and does the same for every Factbook link on it.
 Lists that take a limit say how many rows exist (total) and whether any were left out (truncated).
 When you use a fact, quote its period (most values are estimates for a given year), or its as_of date when it has none, and cite it with its "cite" string or link its "url".`;
 
@@ -141,6 +142,13 @@ export const TOOLS = [
     inputSchema: { type: 'object', required: ['url'], properties: { url: { type: 'string', description: 'The old link, e.g. "https://www.cia.gov/library/publications/the-world-factbook/geos/fr.html" or "https://www.cia.gov/the-world-factbook/field/population/".' } } },
     annotations: { title: 'Fix a dead CIA World Factbook link', ...READ_ONLY },
   },
+  {
+    name: 'check_page_for_cia_links',
+    title: 'Find dead CIA World Factbook links on a page',
+    description: 'Open one public web page (for example a library guide, reading list, syllabus or article) and list every dead CIA World Factbook link on it, each with its link text, the matching Diplomatica page, an Internet Archive copy and a citation. Links that already go to an archived copy are counted separately. Reads the page\'s own HTML only: no sign-in pages, PDFs or links added by JavaScript.',
+    inputSchema: { type: 'object', required: ['page_url'], properties: { page_url: { type: 'string', description: 'The address of the web page to check, e.g. "https://guides.example.edu/country-information". For a single cia.gov link use resolve_cia_factbook_link.' } } },
+    annotations: { title: 'Find dead CIA World Factbook links on a page', ...READ_ONLY, openWorldHint: true },
+  },
 ];
 
 const KEY_FIELDS = ['intro.background', 'government.capital', 'government.country_name', 'government.government_type', 'government.executive_branch', 'people.population', 'geography.area', 'people.languages', 'people.religions', 'government.leaders', 'economy.gdp_nominal', 'economy.gdp_ppp', 'economy.gdp_per_capita_ppp', 'economy.gdp_growth_real', 'economy.exchange_rates', 'geography.location', 'geography.land_boundaries', 'derived.population_density'];
@@ -220,7 +228,11 @@ function slim(f, rank) {
   return out;
 }
 
-export function createServer(loadJson) {
+// checkPage (optional) opens a web page for check_page_for_cia_links; hosts that can't do
+// that safely leave it out. At most MAX_PAGE_CHECKS pages per request, batches included.
+const MAX_PAGE_CHECKS = 2;
+export function createServer(loadJson, { checkPage } = {}) {
+  let pageChecks = 0;
   const cache = new Map();
   const get = (p) => { if (!cache.has(p)) cache.set(p, loadJson(p)); return cache.get(p); };
   const entities = async () => (await get('/v1/entities.json')).data;
@@ -520,6 +532,15 @@ export function createServer(loadJson) {
       if (r.error) throw new ToolError(`${r.error} Pass a link that starts with https://www.cia.gov/ (or an Internet Archive copy of one).`);
       return r;
     },
+    async check_page_for_cia_links({ page_url: page }) {
+      if (typeof page !== 'string' || !page.trim()) throw new ToolError('Pass page_url, the address of one public web page.');
+      if (!checkPage) throw new ToolError('Pages can\'t be opened from here right now. Pass each cia.gov link to resolve_cia_factbook_link instead.');
+      if (++pageChecks > MAX_PAGE_CHECKS) throw new ToolError(`At most ${MAX_PAGE_CHECKS} pages can be checked per request. Send the rest separately.`);
+      try { return await checkPage(page); } catch (e) {
+        if (e instanceof PageError) throw new ToolError(e.message);
+        throw e;
+      }
+    },
     async list_fields({ category: cat, query, rankable_only = false }) {
       const words = norm(query).split(' ').filter(Boolean);
       const catalog = await fields();
@@ -579,7 +600,7 @@ const MAX_BATCH = 20;
 
 // HTTP entry point: POST JSON-RPC in, JSON out. No sessions, no server-sent events.
 // onMessage (optional) sees the parsed JSON-RPC body, for anonymous usage counts.
-export async function handleRequest(request, loadJson, onMessage) {
+export async function handleRequest(request, loadJson, onMessage, options) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ name: SERVER_INFO.title, description: 'MCP server (Streamable HTTP). Connect an MCP client to this URL; it accepts JSON-RPC over POST.', docs: `${SITE}/mcp-server/` }), { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Content-Type': 'application/json' } });
@@ -594,7 +615,7 @@ export async function handleRequest(request, loadJson, onMessage) {
     msg = JSON.parse(text);
   } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
   if (onMessage) { try { onMessage(msg); } catch { /* never break a call */ } }
-  const server = createServer(loadJson);
+  const server = createServer(loadJson, options);
   if (Array.isArray(msg)) {
     if (!msg.length) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request' } }, 400);
     if (msg.length > MAX_BATCH) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } }, 400);

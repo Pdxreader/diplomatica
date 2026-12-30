@@ -16,7 +16,7 @@ import { trendChart } from './pair-trends.js';
 import { sanctionsPages } from './sanctions.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 import { GUIDE_PATHS } from './guides-data.js';
-import { CIA_LINKS_IMAGE_PATH } from './cia-links-image.js';
+import { CIA_LINKS_IMAGE_PATH, CIA_PAGE_CHECK_IMAGE_PATH } from './cia-links-image.js';
 import { LIST_ORDER, LIST_PATHS, LIST_CARDS } from './list-guide-paths.js';
 import { BRAND_CARD, X_HEADER } from './brand.js';
 import { BULK_PATH, BULK_IMAGE_PATH, BULK_ROWS_IMAGE_PATH, BULK_DIAGRAM_PATH, BULK_HERO } from './bulk-license.js';
@@ -39,7 +39,7 @@ const LIST_CARD_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], `/media/cards
 const GUIDE_KEY_OF = new Map(LIST_ORDER.map((k) => [LIST_PATHS[k], k]));
 // The chart in the written analysis, on the country pages and list guides that have one.
 const placeChartOf = (kind, id) => { const c = id && placeChart(kind, id); return c ? [c.path] : []; };
-const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p), ...placeChartOf('guides', GUIDE_KEY_OF.get(p))] : []);
+const guideImages = (p) => (p === GUIDE_PATHS.fixlinks ? [CIA_LINKS_IMAGE_PATH, CIA_PAGE_CHECK_IMAGE_PATH] : p === GUIDE_PATHS.continents ? continentIds().map(continentImagePath) : p === GUIDE_PATHS.capitals ? [CAPITALS_IMAGE_PATH] : LIST_CARD_OF.has(p) ? [LIST_CARD_OF.get(p), ...placeChartOf('guides', GUIDE_KEY_OF.get(p))] : []);
 
 // One sitemap per translated language (/es/, /ja/ ...): home, countries, country pages, rankings and finance.
 const translated = (lang) => () => [
