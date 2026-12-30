@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageLastmod, dataDate, fieldUpdated, sourceDate } from '../src/lib/lastmod.js';
+import { pageLastmod, dataDate, fieldUpdated, sourceDate, childLastmod } from '../src/lib/lastmod.js';
 import { countryUpdated, BUILD_DATE } from '../src/lib/seo.js';
 import { ANALYSIS_DATE } from '../src/lib/analysis.js';
 import { SITEMAPS } from '../src/lib/sitemaps.js';
@@ -28,4 +28,13 @@ test('every sitemap lastmod is a valid date, not in the future', () => {
       assert.ok(d <= BUILD_DATE, `${p} ${d}`);
     }
   }
+});
+
+test('sitemap index children report their newest page date, not the build date', () => {
+  assert.equal(childLastmod(['/country/japan/', '/country/france/']), [countryUpdated('japan'), countryUpdated('france')].sort().at(-1));
+  assert.equal(childLastmod(['/brand/']), null);
+  assert.equal(childLastmod([]), null);
+  // Only sitemaps whose pages really change daily (finance rates) should carry the build date.
+  const daily = Object.entries(SITEMAPS).filter(([, fn]) => childLastmod(fn().map(([p]) => p)) === BUILD_DATE).map(([k]) => k);
+  assert.ok(daily.length < Object.keys(SITEMAPS).length, `every child claims ${BUILD_DATE}: ${daily.join(', ')}`);
 });
