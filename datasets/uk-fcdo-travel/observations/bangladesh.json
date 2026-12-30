@@ -2,8 +2,8 @@
  {
   "entity_id": "bangladesh",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-28",
-  "as_of": "2026-12-28",
+  "period": "2026-12-30",
+  "as_of": "2026-12-30",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 2,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (28 December 2026): Information on the risks related to an increase in political unrest in parts of Bangladesh (‘Warnings and insurance’ and 'Safety and Security' pages)",
-  "release": "FCDO travel advice: Bangladesh travel advice, updated 28 December 2026",
+  "note": "Latest FCDO update (30 December 2026): Updated information about the risks related to an increase in political unrest in parts of Bangladesh ('Warnings and insurance' and 'Safety and security' pages).",
+  "release": "FCDO travel advice: Bangladesh travel advice, updated 30 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/bangladesh"
  }
 ]
