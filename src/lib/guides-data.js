@@ -11,6 +11,7 @@ export const GUIDE_PATHS = {
   ai: '/country-facts-api-for-ai/',
   factbook: '/how-to-cite-cia-world-factbook/',
   fixlinks: '/fix-cia-world-factbook-links/',
+  errors: '/cia-world-factbook-errors/',
   codes: '/country-codes/',
   capitals: '/capital-cities/',
   continents: '/countries-by-continent/',
@@ -23,7 +24,7 @@ export const GUIDE_PATHS = {
 // Order on the hub page.
 // When the text or tool on /fix-cia-world-factbook-links/ last changed.
 export const FIXLINKS_MODIFIED = '2026-12-30';
-export const GUIDE_ORDER = ['cite', 'factbook', 'fixlinks', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
+export const GUIDE_ORDER = ['cite', 'factbook', 'fixlinks', 'errors', 'codes', 'capitals', 'continents', 'gdp', 'population', 'ai', ...LIST_ORDER];
 
 const nm = (e, lang) => (lang === 'en' ? e.name : placeName(e, lang));
 const collate = (lang) => new Intl.Collator(lang === 'zh' ? 'zh-CN' : lang).compare;

@@ -1,0 +1,144 @@
+---
+// The audit of the CIA World Factbook's final edition (/cia-world-factbook-errors/), in any
+// language. Findings, counts and the chart come from src/lib/factbook-audit.js.
+import GuideShell from './GuideShell.astro';
+import { guideStrings } from '../../i18n/guides.js';
+import { langPath } from '../../i18n/locales.js';
+import { placeName } from '../../i18n/names.js';
+import { num, pct, period } from '../../i18n/format.js';
+import { ORG } from '../../lib/seo.js';
+import { SITE } from '../../lib/data.js';
+import { GUIDE_PATHS } from '../../lib/guides-data.js';
+import { drawnImageObject } from '../../lib/page-images.js';
+import { AUDIT_CSV, AUDIT_JSON, AUDIT_MD, AUDIT_GROUPS, AUDIT_CHECKED, AUDIT_CLOSED, AUDIT_LICENSE, DEBT_KEY, auditFindings, auditImage, auditNumbers, archivedPage, correctText, pastNext, seatSums, debtYears, bodyOf, auditCite } from '../../lib/factbook-audit.js';
+
+const { lang = 'en' } = Astro.props;
+const G = guideStrings(lang), E = G.errors, C = G.cite;
+const L = (p) => langPath(lang, p);
+const link = (html) => html.replace(/href="@\//g, `href="${lang === 'en' ? '/' : `/${lang}/`}`);
+const nm = (e) => (lang === 'en' ? e.name : placeName(e, lang));
+const x = auditNumbers(lang);
+const img = auditImage(), alt = E.imageAlt(x);
+const ld = drawnImageObject({ ...img, alt, caption: E.imageCaption, name: E.imageCaption }, { lang });
+const qa = E.qa.map(([q, a], i) => ({ id: `q${i + 1}`, q, a: a(x) }));
+const path = GUIDE_PATHS.errors;
+const groups = AUDIT_GROUPS.map((g) => ({ g, rows: auditFindings().filter((f) => f.group === g) }));
+const lineName = (f) => {
+  const b = bodyOf(f.field);
+  return b ? `${E.lines[f.line]} (${E.bodies[b]})` : E.lines[f.line];
+};
+const debt = debtYears(), top = Math.max(...debt.years.map((y) => y.n));
+const dataset = {
+  '@type': 'Dataset', '@id': `${SITE}${L(path)}#dataset`, name: E.link, description: E.lede(x), url: `${SITE}${L(path)}`, inLanguage: lang,
+  isAccessibleForFree: true, license: AUDIT_LICENSE, dateModified: AUDIT_CHECKED, temporalCoverage: AUDIT_CLOSED, spatialCoverage: 'World',
+  creator: { '@type': 'Organization', '@id': ORG['@id'], name: ORG.name, url: ORG.url }, publisher: { '@id': `${SITE}/#org` },
+  isBasedOn: { '@type': 'CreativeWork', name: 'Central Intelligence Agency, The World Factbook (final edition)', url: 'https://www.cia.gov/the-world-factbook/' },
+  distribution: [['text/csv', AUDIT_CSV], ['application/json', AUDIT_JSON]].map(([f, p]) => ({ '@type': 'DataDownload', encodingFormat: f, contentUrl: `${SITE}${p}` })),
+};
+---
+<GuideShell lang={lang} path={path} title={E.title} desc={E.desc} h1={E.h1} lede={E.lede(x)} qa={qa} card="cia-factbook-errors" imageAlt={E.link} extraLd={[dataset]} figure={{ img, alt, caption: E.imageCaption, credit: E.imageCredit, ld }} modified={AUDIT_CHECKED} markdown={lang === 'en' ? AUDIT_MD : undefined}>
+  <div class="audit">
+    <p class="prose dl"><a class="btn btn-sm" href={AUDIT_CSV} download>{E.csv}</a> <a class="btn btn-sm" href="#list">{E.listH(x)}</a></p>
+    <div class="prose">
+      <h2 id="citizenship">{E.citizenshipH}</h2>
+      {E.citizenship(x).map((p) => <p>{p}</p>)}
+
+      <h2 id="elections">{E.electionsH}</h2>
+      {E.elections(x).map((p) => <p>{p}</p>)}
+      <ul>{E.electionKinds.map((k) => <li set:html={k} />)}</ul>
+
+      <h2 id="next">{E.nextH}</h2>
+      <p>{E.next(x)}</p>
+    </div>
+    <div class="table-wrap narrow">
+      <table>
+        <thead><tr><th scope="col">{E.thPlace}</th><th scope="col">{E.thBody}</th><th scope="col">{E.thNext}</th></tr></thead>
+        <tbody>{pastNext().map((r) => <tr><td><a href={`${L(`/country/${r.entity.id}/`)}#${r.field}`}>{nm(r.entity)}</a></td><td>{E.bodies[bodyOf(r.field)]}</td><td lang="en" dir="ltr">{r.said}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2 id="seats">{E.seatsH}</h2>
+      <p>{E.seats(x)}</p>
+    </div>
+    <div class="table-wrap narrow">
+      <table>
+        <thead><tr><th scope="col">{E.thPlace}</th><th scope="col">{E.thBody}</th><th scope="col" class="num">{E.thSeats}</th><th scope="col" class="num">{E.thSum}</th></tr></thead>
+        <tbody>{seatSums().map((r) => <tr><td><a href={`${L(`/country/${r.entity.id}/`)}#${r.field}`}>{nm(r.entity)}</a></td><td>{E.bodies[bodyOf(r.field)]}</td><td class="num">{num(lang, r.size, 0)}</td><td class="num">{num(lang, r.sum, 0)}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2 id="debt">{E.debtH}</h2>
+      <p>{E.debt(x)}</p>
+    </div>
+    <div class="table-wrap narrow">
+      <table class="years">
+        <caption>{E.debtCaption}</caption>
+        <thead><tr><th scope="col">{E.thYear}</th><th scope="col">{E.thPlaces}</th></tr></thead>
+        <tbody>{debt.years.map((y) => <tr><th scope="row">{y.year}</th><td><span class="bar" style={`width:${((y.n / top) * 80).toFixed(1)}%`}></span> {num(lang, y.n, 0)}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2 id="right">{E.goodH}</h2>
+      <p>{E.good(x)}</p>
+
+      <h2 id="list">{E.listH(x)}</h2>
+      <p>{E.listIntro}</p>
+    </div>
+    {groups.map(({ g, rows }) => (
+      <h3 id={`list-${g}`}>{E.groups[g]} ({num(lang, rows.length, 0)})</h3>
+      <div class="table-wrap">
+        <table class="found">
+          <thead><tr><th scope="col">{E.thPlace}</th><th scope="col">{E.thLine}</th><th scope="col">{E.thSaid}</th><th scope="col">{E.thCorrect}</th>{g === 'citizenship' && <th scope="col">{E.thSince}</th>}<th scope="col">{E.thSource}</th></tr></thead>
+          <tbody>{rows.map((f) => (
+            <tr id={f.id}>
+              <td><a href={`${L(`/country/${f.place}/`)}#${f.field}`}>{nm(f.entity)}</a></td>
+              <td>{lineName(f)}</td>
+              <td><span class="said" lang="en" dir="ltr">“{f.said}”</span> <a class="small" href={archivedPage(f.place)} rel="external nofollow noopener">{E.archived}</a></td>
+              <td>{correctText(lang, f.correct, E.correct)}</td>
+              {g === 'citizenship' && <td>{f.since ?? ''}</td>}
+              <td><a href={f.url} rel="external noopener"><bdi lang="en">{f.source}</bdi></a></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    ))}
+
+    <div class="prose">
+      <h2 id="method">{E.methodH}</h2>
+      <ul>{E.method(x).map((m) => <li set:html={m} />)}</ul>
+
+      <h2 id="download">{E.downloadH}</h2>
+      <p set:html={E.download} />
+      <ul>
+        <li><a href={AUDIT_CSV} download>{E.csv}</a></li>
+        <li><a href={AUDIT_JSON}>{E.json}</a></li>
+        <li><a href={AUDIT_MD}>{E.md}</a></li>
+      </ul>
+      <p><strong>{E.citeH}:</strong> <span lang="en" dir="ltr">{auditCite()}</span></p>
+      <p set:html={link(E.report)} />
+
+      <h2 id="related">{C.relatedH}</h2>
+      <ul>
+        <li><a href={L(GUIDE_PATHS.factbook)}>{G.links.factbook}</a></li>
+        <li><a href={L(GUIDE_PATHS.fixlinks)}>{G.fixlinks.link}</a></li>
+        <li><a href={L(GUIDE_PATHS.population)}>{G.links.population}</a></li>
+        <li><a href={L(GUIDE_PATHS.hub)}>{G.links.hub}</a></li>
+      </ul>
+    </div>
+  </div>
+</GuideShell>
+<style>
+  .audit .narrow { max-width: 46em; margin: 12px 0 20px; }
+  .audit .said { display: inline-block; }
+  .audit .num { text-align: end; }
+  .audit .found { font-size: .92rem; }
+  .audit .found td { vertical-align: top; min-width: 7em; }
+  .audit .found td:nth-child(3), .audit .found td:nth-child(4) { min-width: 12em; }
+  .audit .found td:last-child { min-width: 14em; }
+  .audit .years th[scope='row'] { width: 9em; font-weight: 500; }
+  .audit .bar { display: inline-block; height: 12px; min-width: 3px; border-radius: 0 3px 3px 0; background: var(--chart-bar); vertical-align: middle; }
+  .audit caption { text-align: start; font-weight: 600; padding: 8px 0; }
+</style>

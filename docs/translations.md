@@ -54,6 +54,13 @@ sentence untrue the test fails and names the page: rewrite that sentence in all 
 BRICS and ASEAN text is English only, like the rest of `/groups/`. Refresh the series with
 `node scripts/refresh/wb-long-run.mjs`.
 
+The audit of the CIA World Factbook's final edition (`/cia-world-factbook-errors/`, `/{lang}/...`) keeps its
+confirmed lines in `data/factbook-audit/findings.json` and its logic in `src/lib/factbook-audit.js`; text per
+language is in `src/i18n/guides/errors/{lang}.js`. The Factbook's words stay in English (read from
+`datasets/cia-factbook`), correct values are small tokens each language writes in its own words, and the chart's
+labels are in English with translated alt text and caption. The CSV, JSON and Markdown copies are English only.
+Add a line only when an official document confirms that exact point (`tests/factbook-audit.test.mjs`).
+
 Two guides are translated too: How to cite country data (`/how-to-cite-country-data/`) and Country
 facts API for AI assistants (`/country-facts-api-for-ai/`), at `/{lang}/...`. Templates in
 `src/components/guides/`, text in `src/i18n/guides/{lang}.js` (same keys as `en.js`; `tests/guides.test.mjs`

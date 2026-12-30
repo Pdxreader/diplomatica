@@ -20,6 +20,7 @@ import { TRENDS_DATE, pairTrends } from './pair-trends.js';
 import { LIST_PATHS } from './list-guide-paths.js';
 import { FIXLINKS_MODIFIED } from './guides-data.js';
 import { getPair, VERSUS_MODIFIED } from './versus.js';
+import { AUDIT_PATH, AUDIT_CHECKED } from './factbook-audit.js';
 import { BULK_PAGE_MODIFIED } from './bulk-license.js';
 import { translatedLangs } from '../i18n/strings/index.js';
 
@@ -77,6 +78,7 @@ export function pageLastmod(path) {
   if (p === '/cia-world-factbook-alternatives/') return ALTERNATIVES_MODIFIED;
   if (p === '/fix-cia-world-factbook-links/') return FIXLINKS_MODIFIED;
   if (p === '/press/') return PRESS_MODIFIED;
+  if (p === AUDIT_PATH) return AUDIT_CHECKED;
   if (POLICY_PAGES.has(p)) return POLICY_DATE;
   // The bulk data license page counts the resale-safe facts, so it follows the data
   // and its own edits.

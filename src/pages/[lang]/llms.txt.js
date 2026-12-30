@@ -59,6 +59,7 @@ ${G.cite(SITE, lang)}
 - ${GS.llmsCite}: ${SITE}/${lang}/how-to-cite-country-data/
 - ${GS.llmsAi}: ${SITE}/${lang}/country-facts-api-for-ai/
 - ${guideStrings(lang).fixlinks.link}: ${SITE}/${lang}${GUIDE_PATHS.fixlinks}
+- ${guideStrings(lang).errors.link}: ${SITE}/${lang}${GUIDE_PATHS.errors} (CSV: ${SITE}/cia-world-factbook-errors.csv)
 ${['factbook', 'codes', 'capitals', 'continents', 'gdp', 'population', 'hub'].map((k) => `- ${GL[k]}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 ${LIST_ORDER.map((k) => `- ${guideStrings(lang).lists[k].link}: ${SITE}/${lang}${GUIDE_PATHS[k]}`).join('\n')}
 - ${widgetStrings(lang).llms}: ${SITE}/${lang}/widgets/

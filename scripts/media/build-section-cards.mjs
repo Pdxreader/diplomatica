@@ -33,6 +33,7 @@ const card = ({ kicker, title, sub, foot, side }) => themePage(`${side}${source(
 ${signature('diplomatica.io')}`, `.wrap{position:absolute;left:64px;top:92px;width:560px}h1{margin:22px 0 20px}.sub{font-size:23px;max-width:520px}`);
 
 // Data maps for list guides: the gold dots are the countries in the guide's first table.
+const AUDIT_PLACES = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/factbook-audit/findings.json'), 'utf8')).findings.map((f) => f.place));
 const listIds = (k, n = Infinity) => new Set(LIST_DATA[k]().tables.flatMap((t) => t.rows).slice(0, n).map((r) => r.e.id));
 const dataMap = (k, n) => { const ids = listIds(k, n); return worldSvg((id) => (ids.has(id) ? '#c9a227' : '#cfe3e4')); };
 
@@ -47,6 +48,7 @@ const jobs = [
   ['guides', card({ kicker: 'Guides', title: 'Guides to Country Data', sub: 'Citing figures, country codes, capitals, continents, GDP and population.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],
   ['cite-factbook', card({ kicker: 'Guide', title: 'How to Cite the CIA World Factbook', sub: 'The final edition, which year and link to use, and APA, MLA and Chicago examples.', foot: 'Public-domain final edition, kept with its years', side: worldSvg(() => '#5aa9ae') })],
   ['fix-cia-links', card({ kicker: 'Free tool', title: 'Fix Dead CIA World Factbook Links', sub: 'Paste an old cia.gov link and get the working page, an archived copy and a citation.', foot: 'Every Factbook link shape, 1990s to 2026', side: worldSvg(() => '#5aa9ae') })],
+  ['cia-factbook-errors', card({ kicker: 'Data audit', title: 'Errors in the Final CIA World Factbook', sub: 'Lines that were already wrong when it closed, each checked in an official source.', foot: 'Free list with sources, CC BY 4.0', side: worldSvg((id) => (AUDIT_PLACES.has(id) ? '#c9a227' : '#cfe3e4')) })],
   ['country-codes', card({ kicker: 'Reference', title: 'Country Codes List', sub: 'ISO alpha-2, alpha-3 and numeric codes, UN M49 and CIA codes, with CSV and JSON.', foot: 'Every country and territory', side: worldSvg(() => '#9fcfd2') })],
   ['capital-cities', card({ kicker: 'Reference', title: 'Capital Cities of the World', sub: 'Every capital with its coordinates and time zone, and countries with more than one.', foot: 'From the CIA World Factbook final edition', side: worldSvg(() => '#5aa9ae') })],
   ['countries-by-continent', card({ kicker: 'Reference', title: 'Countries by Continent', sub: 'How many countries are on each continent, with capitals and populations.', foot: 'Live figures with their sources and years', side: worldSvg(() => '#9fcfd2') })],

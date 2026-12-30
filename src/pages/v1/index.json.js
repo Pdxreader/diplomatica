@@ -47,6 +47,7 @@ export function GET() {
       advisory_alert_feed: `${SITE}/v1/advisories/alerts/{id}.xml?levels=1&lang=`,
       cia_link_page: `${SITE}/v1/cia-link/page?url={address of a web page to check for dead Factbook links}`,
       cia_link: `${SITE}/v1/cia-link?url={old cia.gov World Factbook link}&lang=`,
+      factbook_audit: `${SITE}/v1/factbook-audit.json`,
       cia_link_tables: `${SITE}/v1/cia-factbook-links.json`,
     },
   }));
