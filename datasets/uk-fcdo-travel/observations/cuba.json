@@ -2,8 +2,8 @@
  {
   "entity_id": "cuba",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-28",
-  "as_of": "2026-12-28",
+  "period": "2026-12-30",
+  "as_of": "2026-12-30",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
@@ -13,8 +13,8 @@
   },
   "value_num": 4,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (28 December 2026): FCDO advises against all travel to Cuba",
-  "release": "FCDO travel advice: Cuba travel advice, updated 28 December 2026",
+  "note": "Latest FCDO update (30 December 2026): Updated information about leaving Cuba (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Cuba travel advice, updated 30 December 2026",
   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
  }
 ]
