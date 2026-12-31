@@ -42,7 +42,7 @@
       "id": "global-dollar",
       "symbol": "USDG",
       "name": "Global Dollar",
-      "market_cap_rank": 31
+      "market_cap_rank": 30
     },
     {
       "id": "hashnote-usyc",
@@ -72,7 +72,7 @@
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
-      "market_cap_rank": 42
+      "market_cap_rank": 41
     },
     {
       "id": "venice-token",
@@ -111,57 +111,57 @@
       "market_cap_rank": 55
     },
     {
+      "id": "usdgo",
+      "symbol": "USDGO",
+      "name": "USDGO",
+      "market_cap_rank": 56
+    },
+    {
       "id": "rain",
       "symbol": "RAIN",
       "name": "Rain",
-      "market_cap_rank": 56
+      "market_cap_rank": 57
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
-      "market_cap_rank": 57
-    },
-    {
-      "id": "usdgo",
-      "symbol": "USDGO",
-      "name": "USDGO",
       "market_cap_rank": 58
-    },
-    {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
-      "market_cap_rank": 59
     },
     {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 60
-    },
-    {
-      "id": "memecore",
-      "symbol": "M",
-      "name": "MemeCore",
-      "market_cap_rank": 61
+      "market_cap_rank": 59
     },
     {
       "id": "morpho",
       "symbol": "MORPHO",
       "name": "Morpho",
-      "market_cap_rank": 63
+      "market_cap_rank": 60
     },
     {
-      "id": "sky",
-      "symbol": "SKY",
-      "name": "Sky",
-      "market_cap_rank": 64
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 61
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "name": "MemeCore",
+      "market_cap_rank": 63
     },
     {
       "id": "aster-2",
       "symbol": "ASTER",
       "name": "Aster",
+      "market_cap_rank": 64
+    },
+    {
+      "id": "sky",
+      "symbol": "SKY",
+      "name": "Sky",
       "market_cap_rank": 65
     },
     {
@@ -171,82 +171,76 @@
       "market_cap_rank": 71
     },
     {
-      "id": "magma-finance",
-      "symbol": "MAGMA",
-      "name": "Magma Finance",
-      "market_cap_rank": 72
-    },
-    {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
-      "market_cap_rank": 73
-    },
-    {
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 74
+      "market_cap_rank": 72
+    },
+    {
+      "id": "magma-finance",
+      "symbol": "MAGMA",
+      "name": "Magma Finance",
+      "market_cap_rank": 73
     },
     {
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
+      "market_cap_rank": 74
+    },
+    {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
       "market_cap_rank": 75
     },
     {
       "id": "gho",
       "symbol": "GHO",
       "name": "GHO",
-      "market_cap_rank": 78
+      "market_cap_rank": 76
     },
     {
       "id": "societe-generale-forge-eurcv",
       "symbol": "EURCV",
       "name": "EUR CoinVertible",
-      "market_cap_rank": 79
-    },
-    {
-      "id": "pi-network",
-      "symbol": "PI",
-      "name": "Pi Network",
-      "market_cap_rank": 81
-    },
-    {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 82
-    },
-    {
-      "id": "lighter",
-      "symbol": "LIT",
-      "name": "Lighter",
-      "market_cap_rank": 85
+      "market_cap_rank": 78
     },
     {
       "id": "starknet",
       "symbol": "STRK",
       "name": "Starknet",
-      "market_cap_rank": 84
+      "market_cap_rank": 81
     },
     {
-      "id": "bianrensheng",
-      "symbol": "币安人生",
-      "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 88
+      "id": "pi-network",
+      "symbol": "PI",
+      "name": "Pi Network",
+      "market_cap_rank": 82
+    },
+    {
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "market_cap_rank": 84
     },
     {
       "id": "pearl-2",
       "symbol": "PEARL",
       "name": "Pearl",
-      "market_cap_rank": 89
+      "market_cap_rank": 87
     },
     {
-      "id": "beldex",
-      "symbol": "BDX",
-      "name": "Beldex",
-      "market_cap_rank": 91
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "name": "币安人生 (BinanceLife)",
+      "market_cap_rank": 89
     },
     {
       "id": "usual-usd",
@@ -261,6 +255,12 @@
       "market_cap_rank": 93
     },
     {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
+      "market_cap_rank": 94
+    },
+    {
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
@@ -270,7 +270,7 @@
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 96
+      "market_cap_rank": 97
     },
     {
       "id": "true-usd",
