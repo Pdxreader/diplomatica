@@ -86,3 +86,6 @@ export function pageLastmod(path) {
   if (DATA_PAGES.test(p)) return max([dataDate(), analysisGuides().some((k) => LIST_PATHS[k] === p) && ANALYSIS_DATE]);
   return null;
 }
+
+/** The <lastmod> a child sitemap reports in the index: the newest lastmod among its URLs, or null. */
+export const childLastmod = (paths) => max(paths.map(pageLastmod));
