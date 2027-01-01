@@ -96,7 +96,7 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 52
+      "market_cap_rank": 53
     },
     {
       "id": "bfusd",
@@ -117,21 +117,21 @@
       "market_cap_rank": 56
     },
     {
+      "id": "rain",
+      "symbol": "RAIN",
+      "name": "Rain",
+      "market_cap_rank": 57
+    },
+    {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 57
+      "market_cap_rank": 58
     },
     {
       "id": "just",
       "symbol": "JST",
       "name": "JUST",
-      "market_cap_rank": 58
-    },
-    {
-      "id": "rain",
-      "symbol": "RAIN",
-      "name": "Rain",
       "market_cap_rank": 59
     },
     {
@@ -147,15 +147,15 @@
       "market_cap_rank": 61
     },
     {
-      "id": "aster-2",
-      "symbol": "ASTER",
-      "name": "Aster",
-      "market_cap_rank": 63
-    },
-    {
       "id": "sky",
       "symbol": "SKY",
       "name": "Sky",
+      "market_cap_rank": 62
+    },
+    {
+      "id": "aster-2",
+      "symbol": "ASTER",
+      "name": "Aster",
       "market_cap_rank": 64
     },
     {
@@ -168,37 +168,37 @@
       "id": "gatechain-token",
       "symbol": "GT",
       "name": "Gate",
-      "market_cap_rank": 70
-    },
-    {
-      "id": "superstate-short-duration-us-government-securities-fund-ustb",
-      "symbol": "USTB",
-      "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 72
-    },
-    {
-      "id": "gho",
-      "symbol": "GHO",
-      "name": "GHO",
-      "market_cap_rank": 73
-    },
-    {
-      "id": "societe-generale-forge-eurcv",
-      "symbol": "EURCV",
-      "name": "EUR CoinVertible",
-      "market_cap_rank": 74
+      "market_cap_rank": 71
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 75
+      "market_cap_rank": 72
     },
     {
       "id": "midnight-3",
       "symbol": "NIGHT",
       "name": "Midnight",
-      "market_cap_rank": 78
+      "market_cap_rank": 73
+    },
+    {
+      "id": "superstate-short-duration-us-government-securities-fund-ustb",
+      "symbol": "USTB",
+      "name": "Invesco Short Duration US Government Securities Fund",
+      "market_cap_rank": 74
+    },
+    {
+      "id": "gho",
+      "symbol": "GHO",
+      "name": "GHO",
+      "market_cap_rank": 75
+    },
+    {
+      "id": "societe-generale-forge-eurcv",
+      "symbol": "EURCV",
+      "name": "EUR CoinVertible",
+      "market_cap_rank": 76
     },
     {
       "id": "pi-network",
@@ -207,15 +207,15 @@
       "market_cap_rank": 77
     },
     {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 80
-    },
-    {
       "id": "starknet",
       "symbol": "STRK",
       "name": "Starknet",
+      "market_cap_rank": 81
+    },
+    {
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
       "market_cap_rank": 82
     },
     {
@@ -225,28 +225,34 @@
       "market_cap_rank": 84
     },
     {
-      "id": "pearl-2",
-      "symbol": "PEARL",
-      "name": "Pearl",
-      "market_cap_rank": 86
-    },
-    {
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
       "market_cap_rank": 87
     },
     {
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "market_cap_rank": 88
+    },
+    {
+      "id": "magma-finance",
+      "symbol": "MAGMA",
+      "name": "Magma Finance",
+      "market_cap_rank": 89
+    },
+    {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 90
+      "market_cap_rank": 91
     },
     {
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
-      "market_cap_rank": 91
+      "market_cap_rank": 92
     },
     {
       "id": "beldex",
@@ -258,25 +264,19 @@
       "id": "xdce-crowd-sale",
       "symbol": "XDC",
       "name": "XDC Network",
-      "market_cap_rank": 94
-    },
-    {
-      "id": "magma-finance",
-      "symbol": "MAGMA",
-      "name": "Magma Finance",
-      "market_cap_rank": 98
+      "market_cap_rank": 95
     },
     {
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 95
+      "market_cap_rank": 96
     },
     {
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 97
+      "market_cap_rank": 98
     },
     {
       "id": "pancakeswap-token",
