@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "note": "Top-100 coins not in data/coins.json and not excluded there.",
   "coins": [
     {
@@ -69,22 +69,22 @@
       "market_cap_rank": 37
     },
     {
-      "id": "venice-token",
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "market_cap_rank": 41
-    },
-    {
       "id": "united-stables",
       "symbol": "U",
       "name": "United Stables",
+      "market_cap_rank": 39
+    },
+    {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
       "market_cap_rank": 42
     },
     {
       "id": "falcon-finance",
       "symbol": "USDF",
       "name": "Falcon USD",
-      "market_cap_rank": 48
+      "market_cap_rank": 47
     },
     {
       "id": "open-usd",
@@ -96,7 +96,7 @@
       "id": "usdd",
       "symbol": "USDD",
       "name": "USDD",
-      "market_cap_rank": 52
+      "market_cap_rank": 51
     },
     {
       "id": "bfusd",
@@ -105,15 +105,15 @@
       "market_cap_rank": 54
     },
     {
-      "id": "pump-fun",
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "market_cap_rank": 55
-    },
-    {
       "id": "usdgo",
       "symbol": "USDGO",
       "name": "USDGO",
+      "market_cap_rank": 55
+    },
+    {
+      "id": "pump-fun",
+      "symbol": "PUMP",
+      "name": "Pump.fun",
       "market_cap_rank": 56
     },
     {
@@ -123,21 +123,21 @@
       "market_cap_rank": 57
     },
     {
-      "id": "just",
-      "symbol": "JST",
-      "name": "JUST",
-      "market_cap_rank": 59
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_rank": 58
     },
     {
       "id": "htx-dao",
       "symbol": "HTX",
       "name": "HTX DAO",
-      "market_cap_rank": 58
+      "market_cap_rank": 59
     },
     {
-      "id": "pieverse",
-      "symbol": "PIEVERSE",
-      "name": "Pieverse",
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
       "market_cap_rank": 60
     },
     {
@@ -156,19 +156,19 @@
       "id": "aster-2",
       "symbol": "ASTER",
       "name": "Aster",
-      "market_cap_rank": 64
+      "market_cap_rank": 63
     },
     {
       "id": "memecore",
       "symbol": "M",
       "name": "MemeCore",
-      "market_cap_rank": 67
+      "market_cap_rank": 65
     },
     {
       "id": "sofiusd",
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "market_cap_rank": 70
+      "market_cap_rank": 69
     },
     {
       "id": "gatechain-token",
@@ -180,7 +180,7 @@
       "id": "superstate-short-duration-us-government-securities-fund-ustb",
       "symbol": "USTB",
       "name": "Invesco Short Duration US Government Securities Fund",
-      "market_cap_rank": 73
+      "market_cap_rank": 72
     },
     {
       "id": "gho",
@@ -195,39 +195,39 @@
       "market_cap_rank": 75
     },
     {
-      "id": "midnight-3",
-      "symbol": "NIGHT",
-      "name": "Midnight",
-      "market_cap_rank": 76
-    },
-    {
       "id": "pi-network",
       "symbol": "PI",
       "name": "Pi Network",
       "market_cap_rank": 77
     },
     {
-      "id": "janus-henderson-anemoy-aaa-clo-fund",
-      "symbol": "JAAA",
-      "name": "Janus Henderson Anemoy AAA CLO Fund",
-      "market_cap_rank": 80
-    },
-    {
       "id": "magma-finance",
       "symbol": "MAGMA",
       "name": "Magma Finance",
-      "market_cap_rank": 82
+      "market_cap_rank": 76
     },
     {
-      "id": "starknet",
-      "symbol": "STRK",
-      "name": "Starknet",
-      "market_cap_rank": 83
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "market_cap_rank": 78
+    },
+    {
+      "id": "janus-henderson-anemoy-aaa-clo-fund",
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_rank": 79
     },
     {
       "id": "lighter",
       "symbol": "LIT",
       "name": "Lighter",
+      "market_cap_rank": 83
+    },
+    {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
       "market_cap_rank": 84
     },
     {
@@ -240,19 +240,19 @@
       "id": "bianrensheng",
       "symbol": "币安人生",
       "name": "币安人生 (BinanceLife)",
-      "market_cap_rank": 89
+      "market_cap_rank": 88
     },
     {
       "id": "usual-usd",
       "symbol": "USD0",
       "name": "Usual USD",
-      "market_cap_rank": 91
+      "market_cap_rank": 90
     },
     {
       "id": "euro-coin",
       "symbol": "EURC",
       "name": "EURC",
-      "market_cap_rank": 92
+      "market_cap_rank": 91
     },
     {
       "id": "beldex",
@@ -276,13 +276,13 @@
       "id": "nexo",
       "symbol": "NEXO",
       "name": "NEXO",
-      "market_cap_rank": 97
+      "market_cap_rank": 96
     },
     {
       "id": "true-usd",
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "market_cap_rank": 98
+      "market_cap_rank": 97
     },
     {
       "id": "eutbl",
