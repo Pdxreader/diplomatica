@@ -2,14 +2,14 @@
  {
   "entity_id": "kuwait",
   "field_key": "travel.advisory_consensus",
-  "period": "2026-12-01",
-  "as_of": "2026-12-01",
+  "period": "2027-01-02",
+  "as_of": "2027-01-02",
   "source_id": "advisory-consensus",
   "license_id": "cc-by-4.0",
   "method": "derived",
-  "retrieved_at": "2026-12-18",
+  "retrieved_at": "2027-01-02",
   "value": {
-   "text": "Level 3 (avoid non-essential travel) across 8 governments; highest level 4 (do not travel) from France"
+   "text": "Level 3 (avoid non-essential travel) across 8 governments; highest level 4 (do not travel) from United States, Canada, Japan, France, New Zealand"
   },
   "value_num": 3,
   "unit": "level (1-4)",

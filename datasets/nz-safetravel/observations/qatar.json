@@ -2,19 +2,19 @@
  {
   "entity_id": "qatar",
   "field_key": "travel.nz_advice_level",
-  "period": "2026-09-28",
-  "as_of": "2026-09-28",
+  "period": "2027-01-02",
+  "as_of": "2027-01-02",
   "source_id": "nz-safetravel",
   "license_id": "cc-by-4.0",
   "method": "reported",
-  "retrieved_at": "2026-12-18",
+  "retrieved_at": "2027-01-02",
   "value": {
-   "text": "Exercise increased caution"
+   "text": "Do not travel"
   },
-  "value_num": 2,
+  "value_num": 4,
   "unit": "level (0-4)",
   "note": "New Zealand Ministry of Foreign Affairs and Trade (SafeTravel) advice level for the country as a whole: 1 exercise normal safety and security precautions, 2 exercise increased caution, 3 avoid non-essential travel, 4 do not travel; 0 means no advice level at this time. Some regions may carry a higher level.",
-  "release": "SafeTravel travel advice: Qatar, updated 28 September 2026",
+  "release": "SafeTravel travel advice: Qatar, updated 2 January 2027",
   "url": "https://www.safetravel.govt.nz/destinations/qatar",
   "regional": false
  }

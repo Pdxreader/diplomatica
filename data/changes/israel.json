@@ -1,5 +1,77 @@
 [
  {
+  "date": "2027-01-02",
+  "entity_id": "israel",
+  "field_key": "travel.ca_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-18",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-15",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid non-essential travel (with regional advisories)"
+   },
+   "value_num": 2,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Israel and Palestine, updated 18 December 2026",
+   "url": "https://travel.gc.ca/destinations/israel-and-palestine"
+  },
+  "next": {
+   "period": "2027-01-01",
+   "as_of": "2027-01-01",
+   "retrieved_at": "2027-01-02",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid all travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Israel and Palestine, updated 1 January 2027",
+   "url": "https://travel.gc.ca/destinations/israel-and-palestine"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "israel",
+  "field_key": "travel.nz_advice_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10-14",
+   "as_of": "2026-10-14",
+   "retrieved_at": "2026-12-18",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid non-essential travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Israel and the Occupied Palestinian Territories, updated 14 October 2026",
+   "url": "https://www.safetravel.govt.nz/destinations/israel-and-the-occupied-palestinian-territories"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Do not travel"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Israel and the Occupied Palestinian Territories, updated 2 January 2027",
+   "url": "https://www.safetravel.govt.nz/destinations/israel-and-the-occupied-palestinian-territories"
+  }
+ },
+ {
   "date": "2026-12-29",
   "entity_id": "israel",
   "field_key": "economy.exports",

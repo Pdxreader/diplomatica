@@ -1,5 +1,185 @@
 [
  {
+  "date": "2027-01-02",
+  "entity_id": "united-arab-emirates",
+  "field_key": "travel.ca_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-18",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-15",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Exercise a high degree of caution (with regional advisories)"
+   },
+   "value_num": 1,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: United Arab Emirates, updated 18 December 2026",
+   "url": "https://travel.gc.ca/destinations/united-arab-emirates"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid all travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: United Arab Emirates, updated 2 January 2027",
+   "url": "https://travel.gc.ca/destinations/united-arab-emirates"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "united-arab-emirates",
+  "field_key": "travel.jp_danger_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-06-25",
+   "as_of": "2026-06-25",
+   "retrieved_at": "2026-12-15",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 2: avoid non-essential travel"
+   },
+   "value_num": 2,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (アラブ首長国連邦): アラブ首長国連邦の危険情報【危険レベルの引下げ】, 25 June 2026",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T066.html"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: do not travel (highest level; other areas lower)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (アラブ首長国連邦): アラブ首長国連邦の危険情報【危険レベルの引上げ】, 2 January 2027",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2027T007.html"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "united-arab-emirates",
+  "field_key": "travel.nz_advice_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10-07",
+   "as_of": "2026-10-07",
+   "retrieved_at": "2026-12-18",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Exercise increased caution"
+   },
+   "value_num": 2,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: United Arab Emirates, updated 7 October 2026",
+   "url": "https://www.safetravel.govt.nz/destinations/united-arab-emirates"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Do not travel"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: United Arab Emirates, updated 2 January 2027",
+   "url": "https://www.safetravel.govt.nz/destinations/united-arab-emirates"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "united-arab-emirates",
+  "field_key": "travel.uk_fcdo_advice",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-11-18",
+   "as_of": "2026-11-18",
+   "retrieved_at": "2026-12-08",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "No FCDO advice against travel. Check the full advice for local laws, entry requirements and risks."
+   },
+   "value_num": 0,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: United Arab Emirates travel advice, updated 18 November 2026",
+   "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "uk-fcdo-travel",
+   "license_id": "ogl-uk-3.0",
+   "method": "reported",
+   "value": {
+    "text": "The FCDO advises against all but essential travel to the whole country."
+   },
+   "value_num": 3,
+   "unit": "warning level (0-4)",
+   "release": "FCDO travel advice: United Arab Emirates travel advice, updated 2 January 2027",
+   "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "united-arab-emirates",
+  "field_key": "travel.us_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-20",
+   "as_of": "2026-12-20",
+   "retrieved_at": "2026-12-08",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: Reconsider travel (due to terrorism and armed conflict)"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "United Arab Emirates travel advisory, issued or updated 20 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html"
+  },
+  "next": {
+   "period": "2026-12-31",
+   "as_of": "2026-12-31",
+   "retrieved_at": "2027-01-02",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 4: Do not travel (due to terrorism and armed conflict)"
+   },
+   "value_num": 4,
+   "unit": "level (1-4)",
+   "release": "United Arab Emirates travel advisory, issued or updated 31 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html"
+  }
+ },
+ {
   "date": "2026-12-29",
   "entity_id": "united-arab-emirates",
   "field_key": "economy.exports",

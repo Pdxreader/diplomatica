@@ -1,5 +1,77 @@
 [
  {
+  "date": "2027-01-02",
+  "entity_id": "saudi-arabia",
+  "field_key": "travel.ca_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-18",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-15",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid non-essential travel (with regional advisories)"
+   },
+   "value_num": 2,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Saudi Arabia, updated 18 December 2026",
+   "url": "https://travel.gc.ca/destinations/saudi-arabia"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid all travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Saudi Arabia, updated 2 January 2027",
+   "url": "https://travel.gc.ca/destinations/saudi-arabia"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "saudi-arabia",
+  "field_key": "travel.us_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10-22",
+   "as_of": "2026-10-22",
+   "retrieved_at": "2026-12-08",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: Reconsider travel (due to risk of drone and missile targeting of American interests by Iran and the Iranian-supported Houthis, armed conflict, terrorism, exit bans, and local laws regarding social media activity)"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Saudi Arabia travel advisory, issued or updated 22 October 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html"
+  },
+  "next": {
+   "period": "2026-12-31",
+   "as_of": "2026-12-31",
+   "retrieved_at": "2027-01-02",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 4: Do not travel (due to risk of drone and missile targeting of American interests by Iran and the Iranian-supported Houthis, armed conflict, terrorism, exit bans, and local laws regarding social media activity)"
+   },
+   "value_num": 4,
+   "unit": "level (1-4)",
+   "release": "Saudi Arabia travel advisory, issued or updated 31 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html"
+  }
+ },
+ {
   "date": "2026-12-29",
   "entity_id": "saudi-arabia",
   "field_key": "economy.exports",

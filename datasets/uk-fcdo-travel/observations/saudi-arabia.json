@@ -2,19 +2,19 @@
  {
   "entity_id": "saudi-arabia",
   "field_key": "travel.uk_fcdo_advice",
-  "period": "2026-12-15",
-  "as_of": "2026-12-15",
+  "period": "2027-01-02",
+  "as_of": "2027-01-02",
   "source_id": "uk-fcdo-travel",
   "license_id": "ogl-uk-3.0",
   "method": "reported",
-  "retrieved_at": "2026-12-08",
+  "retrieved_at": "2027-01-02",
   "value": {
-   "text": "The FCDO advises against all travel to parts of the country, and against all but essential travel to other parts."
+   "text": "The FCDO advises against all travel to parts of the country. The FCDO advises against all but essential travel to the whole country."
   },
   "value_num": 3,
   "unit": "warning level (0-4)",
-  "note": "Latest FCDO update (15 December 2026): Updated information about regional tensions (‘Warnings and insurance’ page)",
-  "release": "FCDO travel advice: Saudi Arabia travel advice, updated 15 December 2026",
+  "note": "Latest FCDO update (2 January 2027): Information added on how British nationals can register their presence with the UK government to receive updates (‘Warnings and insurance’ page).",
+  "release": "FCDO travel advice: Saudi Arabia travel advice, updated 2 January 2027",
   "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia"
  }
 ]

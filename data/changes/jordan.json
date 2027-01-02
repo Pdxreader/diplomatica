@@ -1,5 +1,185 @@
 [
  {
+  "date": "2027-01-02",
+  "entity_id": "jordan",
+  "field_key": "travel.advisory_consensus",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-17",
+   "as_of": "2026-12-17",
+   "retrieved_at": "2026-12-18",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 2 (increased caution) across 8 governments; highest level 4 (do not travel) from France"
+   },
+   "value_num": 2,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "advisory-consensus",
+   "license_id": "cc-by-4.0",
+   "method": "derived",
+   "value": {
+    "text": "Level 3 (avoid non-essential travel) across 8 governments; highest level 4 (do not travel) from United States, Canada, Japan, France, New Zealand"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Diplomatica comparison of United Kingdom, United States, Canada, Japan, Netherlands, France, New Zealand, Taiwan travel advisories",
+   "url": "https://diplomatica.io/travel-advisories/"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "jordan",
+  "field_key": "travel.ca_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-18",
+   "as_of": "2026-12-18",
+   "retrieved_at": "2026-12-15",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Exercise a high degree of caution (with regional advisories)"
+   },
+   "value_num": 1,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Jordan, updated 18 December 2026",
+   "url": "https://travel.gc.ca/destinations/jordan"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "ca-travel-advice",
+   "license_id": "ogl-canada-2.0",
+   "method": "reported",
+   "value": {
+    "text": "Avoid all travel"
+   },
+   "value_num": 3,
+   "unit": "level (0-3)",
+   "release": "Travel advice and advisories: Jordan, updated 2 January 2027",
+   "url": "https://travel.gc.ca/destinations/jordan"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "jordan",
+  "field_key": "travel.jp_danger_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-06-25",
+   "as_of": "2026-06-25",
+   "retrieved_at": "2026-12-15",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 2: avoid non-essential travel (highest level; other areas lower)"
+   },
+   "value_num": 2,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (ヨルダン): ヨルダンの危険情報【一部地域の危険レベル引下げ】, 25 June 2026",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T073.html"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "jp-mofa-anzen",
+   "license_id": "mofa-japan-opendata",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: do not travel (highest level; other areas lower)"
+   },
+   "value_num": 3,
+   "unit": "level (0-4)",
+   "release": "外務省 海外安全情報 (ヨルダン): ヨルダンの危険情報【危険レベル引上げ】, 2 January 2027",
+   "url": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2027T002.html"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "jordan",
+  "field_key": "travel.nz_advice_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-12-17",
+   "as_of": "2026-12-17",
+   "retrieved_at": "2026-12-18",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Exercise increased caution"
+   },
+   "value_num": 2,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Jordan, updated 17 December 2026",
+   "url": "https://www.safetravel.govt.nz/destinations/jordan"
+  },
+  "next": {
+   "period": "2027-01-02",
+   "as_of": "2027-01-02",
+   "retrieved_at": "2027-01-02",
+   "source_id": "nz-safetravel",
+   "license_id": "cc-by-4.0",
+   "method": "reported",
+   "value": {
+    "text": "Do not travel"
+   },
+   "value_num": 4,
+   "unit": "level (0-4)",
+   "release": "SafeTravel travel advice: Jordan, updated 2 January 2027",
+   "url": "https://www.safetravel.govt.nz/destinations/jordan"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "entity_id": "jordan",
+  "field_key": "travel.us_advisory_level",
+  "kind": "new_period",
+  "prev": {
+   "period": "2026-10-22",
+   "as_of": "2026-10-22",
+   "retrieved_at": "2026-12-08",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 3: Reconsider travel (due to terrorism and armed conflict)"
+   },
+   "value_num": 3,
+   "unit": "level (1-4)",
+   "release": "Jordan travel advisory, issued or updated 22 October 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html"
+  },
+  "next": {
+   "period": "2026-12-31",
+   "as_of": "2026-12-31",
+   "retrieved_at": "2027-01-02",
+   "source_id": "us-state-travel",
+   "license_id": "public-domain-us-gov",
+   "method": "reported",
+   "value": {
+    "text": "Level 4: Do not travel (due to terrorism and armed conflict)"
+   },
+   "value_num": 4,
+   "unit": "level (1-4)",
+   "release": "Jordan travel advisory, issued or updated 31 December 2026",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html"
+  }
+ },
+ {
   "date": "2026-12-22",
   "entity_id": "jordan",
   "field_key": "government.group_memberships",
